@@ -1,0 +1,85 @@
+// Review package for a layered character SVG, before any animation work.
+//   node review.mjs <character.svg> <original.png> [--out review]
+// Writes into --out:
+//   1_对照.png        original | SVG | difference (bright = differs)
+//   2_分层.png        every top-level layer on its own (checkerboard = transparent): parts hidden in the picture must be drawn complete
+//   3_发缕.png        every strand (data-spine group) in its own colour, its spine drawn as a line, its id written at the tip
+//   4_错位测试.png    every layer pushed a little left/right in turn: holes (checkerboard) inside the figure mean a part is incomplete
+//   结构检查.txt      layer order, required ids, transforms, embedded bitmaps, strands without spines, etc.
+import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright-core';
+const args = process.argv.slice(2), take = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
+const out = take('--out', 'review'), [svgPath, origPath] = args;
+if (!svgPath || !origPath) { console.error('usage: node review.mjs <character.svg> <original.png> [--out review]'); process.exit(2); }
+fs.mkdirSync(out, { recursive: true });
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(fs.existsSync);
+const svgText = fs.readFileSync(svgPath, 'utf8'), origB64 = fs.readFileSync(origPath).toString('base64');
+const browser = await chromium.launch({ executablePath: CHROME });
+const page = await browser.newPage({ deviceScaleFactor: 1 });
+await page.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff"><div id="h">${svgText}</div><img id="o" src="data:image/png;base64,${origB64}" style="display:none"></body>`);
+await page.waitForFunction(() => document.getElementById('o').complete);
+const report = await page.evaluate(async () => {
+  const svg = document.querySelector('#h svg'), vb = svg.viewBox.baseVal, W = Math.round(vb.width || svg.width.baseVal.value), H = Math.round(vb.height || svg.height.baseVal.value);
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.querySelectorAll('animate, animateTransform, set').forEach(a => a.remove());
+  const layers = [...svg.children].filter(e => e.tagName === 'g');
+  const toImg = async () => { const s = new XMLSerializer().serializeToString(svg), im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); await im.decode(); return im; };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const checker = (g, x, y, w, h, s = 12) => { for (let j = 0; j < h; j += s) for (let i = 0; i < w; i += s) { g.fillStyle = ((i + j) / s) % 2 ? '#d9dde3' : '#f4f6f8'; g.fillRect(x + i, y + j, Math.min(s, w - i), Math.min(s, h - j)); } };
+  const label = (g, text, x, y, size = 22) => { g.font = `bold ${size}px "Microsoft YaHei", "PingFang SC", sans-serif`; g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeText(text, x, y); g.fillStyle = '#222'; g.fillText(text, x, y); };
+  const out = {};
+  // 1. original | svg | difference
+  const orig = document.getElementById('o'), full = await toImg();
+  { const [c, g] = canvas(W * 3, H + 40); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(orig, 0, 40, W, H); g.drawImage(full, W, 40, W, H);
+    const [a, ga] = canvas(W, H), [b, gb] = canvas(W, H); ga.fillStyle = '#fff'; ga.fillRect(0, 0, W, H); ga.drawImage(orig, 0, 0, W, H); gb.fillStyle = '#fff'; gb.fillRect(0, 0, W, H); gb.drawImage(full, 0, 0, W, H);
+    const A = ga.getImageData(0, 0, W, H), B = gb.getImageData(0, 0, W, H), Dd = g.createImageData(W, H);
+    for (let i = 0; i < A.data.length; i += 4) { const d = Math.max(Math.abs(A.data[i] - B.data[i]), Math.abs(A.data[i + 1] - B.data[i + 1]), Math.abs(A.data[i + 2] - B.data[i + 2])); const v = Math.min(255, d * 3); Dd.data[i] = v; Dd.data[i + 1] = v * .5; Dd.data[i + 2] = 0; Dd.data[i + 3] = 255; }
+    g.putImageData(Dd, W * 2, 40); label(g, '原图', 10, 28); label(g, '分层 SVG', W + 10, 28); label(g, '差异（越亮差别越大；背景差异可忽略）', W * 2 + 10, 28); out.compare = c.toDataURL('image/png'); }
+  // 2. each layer alone
+  { const n = layers.length, cols = Math.min(6, n), rows = Math.ceil(n / cols), s = 360 / W, cw = Math.round(W * s), chh = Math.round(H * s);
+    const [c, g] = canvas(cols * (cw + 10), rows * (chh + 40)); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    for (let i = 0; i < n; i++) {
+      layers.forEach((l, j) => l.style.display = j === i ? '' : 'none');
+      const im = await toImg(), x = (i % cols) * (cw + 10), y = Math.floor(i / cols) * (chh + 40) + 34;
+      checker(g, x, y, cw, chh); g.drawImage(im, x, y, cw, chh); label(g, `${String(i + 1).padStart(2, '0')} ${layers[i].id}`, x + 4, y - 8, 18);
+    }
+    layers.forEach(l => l.style.display = ''); out.layers = c.toDataURL('image/png'); }
+  // 3. strands coloured, spines drawn
+  { const strands = [...svg.querySelectorAll('[data-spine]')], [c, g] = canvas(W, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalAlpha = .25; g.drawImage(full, 0, 0, W, H); g.globalAlpha = 1;
+    const keep = new Set(strands); const backup = [];
+    for (const [i, s] of strands.entries()) {
+      const col = `hsl(${(i * 137.5) % 360} 70% 55%)`;
+      for (const p of s.querySelectorAll('path')) { backup.push([p, p.getAttribute('fill'), p.getAttribute('stroke'), p.getAttribute('opacity')]); if (p.getAttribute('fill') !== 'none') p.setAttribute('fill', col); else p.setAttribute('stroke', col); p.removeAttribute('opacity'); }
+    }
+    const hidden = []; for (const el of svg.querySelectorAll('path')) if (![...keep].some(s => s.contains(el))) { hidden.push([el, el.style.display]); el.style.display = 'none'; }
+    const im = await toImg(); g.globalAlpha = .85; g.drawImage(im, 0, 0, W, H); g.globalAlpha = 1;
+    for (const [el, d] of hidden) el.style.display = d; for (const [p, f, s, o] of backup) { f === null ? p.removeAttribute('fill') : p.setAttribute('fill', f); s === null ? p.removeAttribute('stroke') : p.setAttribute('stroke', s); o === null ? p.removeAttribute('opacity') : p.setAttribute('opacity', o); }
+    for (const s of strands) { const pts = s.getAttribute('data-spine').trim().split(/\s+/).map(q => q.split(',').map(Number)); g.strokeStyle = '#111'; g.lineWidth = 2; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.fillStyle = '#111'; g.beginPath(); g.arc(pts[0][0], pts[0][1], 4, 0, 7); g.fill(); const e = pts[pts.length - 1]; label(g, s.id.replace(/^back_hair_|^bangs_/, ''), e[0] + 4, e[1] + 4, 15); }
+    out.strands = c.toDataURL('image/png'); out.strandCount = strands.length; }
+  // 4. displacement test: odd layers 10 px left, even layers 10 px right, then vertically
+  { const [c, g] = canvas(W * 2, H); for (const [k, [dx, dy]] of [[10, 0], [0, 10]].entries()) {
+      layers.forEach((l, j) => l.setAttribute('transform', `translate(${j % 2 ? -dx : dx} ${j % 2 ? -dy : dy})`));
+      const im = await toImg(); checker(g, k * W, 0, W, H); g.drawImage(im, k * W, 0, W, H); label(g, k ? '上下错位' : '左右错位', k * W + 10, 30);
+    } layers.forEach(l => l.removeAttribute('transform')); out.shift = c.toDataURL('image/png'); }
+  // structure report
+  const ids = new Set([...svg.querySelectorAll('[id]')].map(e => e.id)), need = ['eyes', 'eye_whites', 'irises_pupils', 'eye_highlights', 'upper_lashes', 'lower_lashes', 'eyebrows', 'mouth', 'oral_cavity', 'upper_lip', 'lower_lip'];
+  const strandGroups = [...svg.querySelectorAll('g')].filter(g => /^(back_hair|bangs|tail|hair|ponytail|side_hair)_/.test(g.id) && !/_base$/.test(g.id) && g.parentElement && layers.includes(g.parentElement));
+  out.text = [
+    `画布 ${W}×${H}`,
+    `顶层图层（从下到上）：${layers.map(l => l.id).join(' → ')}`,
+    `最上层是否为 eyes：${layers[layers.length - 1]?.id === 'eyes' ? '是' : '否（必须改成 eyes 在最上层）'}`,
+    `缺少的必要 id：${need.filter(i => !ids.has(i)).join(', ') || '无'}`,
+    `transform 属性数：${svg.querySelectorAll('[transform]').length}（应为 0）`,
+    `<image> 位图数：${svg.querySelectorAll('image').length}（应为 0）`,
+    `带 data-spine 的发缕/飘带：${out.strandCount}`,
+    `头发子组但没有 data-spine：${strandGroups.filter(g => !g.hasAttribute('data-spine')).map(g => g.id).join(', ') || '无'}`,
+    `eyes 里的遮罩（会让眼睛被头发挡住）：${[...svg.querySelectorAll('#eyes [mask], #eyes[mask]')].map(e => e.id || e.getAttribute('mask')).join(', ') || '无'}`,
+    `path 数：${svg.querySelectorAll('path').length}`,
+  ].join('\n');
+  return out;
+});
+const save = (name, url) => fs.writeFileSync(path.join(out, name), Buffer.from(url.split(',')[1], 'base64'));
+save('1_对照.png', report.compare); save('2_分层.png', report.layers); save('3_发缕.png', report.strands); save('4_错位测试.png', report.shift);
+fs.writeFileSync(path.join(out, '结构检查.txt'), report.text + '\n');
+console.log(report.text); console.log('->', out);
+await browser.close();
