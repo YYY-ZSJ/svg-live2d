@@ -6,9 +6,9 @@
 
 点击任一预览可查看原尺寸 GIF。
 
-| 钢甲龙 | 鼠耳少女 | 粉色发带少女 |
+| 真红眼超越黑龙 | 娜兹玲 | 亚美子 |
 | :---: | :---: | :---: |
-| [<img src="examples/previews/steel-dragon.gif" width="235" alt="钢甲龙的循环动画">](examples/steel-dragon.gif) | [<img src="examples/previews/mouse-eared-girl.gif" width="235" alt="鼠耳少女的循环动画">](examples/mouse-eared-girl.gif) | [<img src="examples/previews/pink-ribbon-girl.gif" width="235" alt="粉色发带少女的循环动画">](examples/pink-ribbon-girl.gif) |
+| [<img src="examples/previews/steel-dragon.gif" width="235" alt="真红眼超越黑龙的循环动画">](examples/steel-dragon.gif) | [<img src="examples/previews/mouse-eared-girl.gif" width="235" alt="娜兹玲的循环动画">](examples/mouse-eared-girl.gif) | [<img src="examples/previews/pink-ribbon-girl.gif" width="235" alt="亚美子的循环动画">](examples/pink-ribbon-girl.gif) |
 
 ## 安装
 
