@@ -10,6 +10,14 @@
 | :---: | :---: | :---: |
 | [<img src="examples/previews/steel-dragon.gif" width="235" alt="真红眼超越黑龙的循环动画">](examples/steel-dragon.gif) | [<img src="examples/previews/mouse-eared-girl.gif" width="235" alt="娜兹玲的循环动画">](examples/mouse-eared-girl.gif) | [<img src="examples/previews/pink-ribbon-girl.gif" width="235" alt="亚美子的循环动画">](examples/pink-ribbon-girl.gif) |
 
+### 沉默的双子 黑魔术师-甘多拉
+
+| 八秒循环成片 | 六张拆分审核图 |
+| :---: | :---: |
+| [<img src="svg-live2d/references/甘多拉/晶光_V6_预览.gif" width="264" alt="甘多拉挥翼、法阵旋转的 V6 循环动画">](examples/gandora.gif) | [<img src="svg-live2d/references/甘多拉/六图总览.jpg" width="450" alt="甘多拉从原图到发缕分层的六张拆分图">](svg-live2d/references/甘多拉图例.md#六张拆分图) |
+
+打开图例可以对照同一处龙爪下的生成参考和 SVG 补画，还可以查看移开武器后的粉色法阵、循环接点前后的翼缘高光。[查看完整制作图例](svg-live2d/references/甘多拉图例.md)
+
 ## 按原画还原材质
 
 宝石、金属和发丝可以按部件校色。工具先从可见区域取色拟合渐变，再用矢量路径补回镶边、墨线和细高光。下图从左至右是矢量底稿、加入渐变、补回细节和参考原图。[校色步骤与命令](svg-live2d/references/05_按原画还原材质.md)
