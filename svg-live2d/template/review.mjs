@@ -17,6 +17,8 @@ const browser = await chromium.launch({ executablePath: CHROME });
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 await page.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff"><div id="h">${svgText}</div><img id="o" src="data:image/png;base64,${origB64}" style="display:none"></body>`);
 await page.waitForFunction(() => document.getElementById('o').complete);
+if (process.env.SVG_LIVE2D_FONT)
+  await (await import('./review-font.mjs')).loadReviewFont(page, process.env.SVG_LIVE2D_FONT);
 const report = await page.evaluate(async () => {
   const svg = document.querySelector('#h svg'), vb = svg.viewBox.baseVal, W = Math.round(vb.width || svg.width.baseVal.value), H = Math.round(vb.height || svg.height.baseVal.value);
   svg.setAttribute('width', W); svg.setAttribute('height', H);
@@ -25,7 +27,7 @@ const report = await page.evaluate(async () => {
   const toImg = async () => { const s = new XMLSerializer().serializeToString(svg), im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); await im.decode(); return im; };
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   const checker = (g, x, y, w, h, s = 12) => { for (let j = 0; j < h; j += s) for (let i = 0; i < w; i += s) { g.fillStyle = ((i + j) / s) % 2 ? '#d9dde3' : '#f4f6f8'; g.fillRect(x + i, y + j, Math.min(s, w - i), Math.min(s, h - j)); } };
-  const label = (g, text, x, y, size = 22) => { g.font = `bold ${size}px "Microsoft YaHei", "PingFang SC", sans-serif`; g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeText(text, x, y); g.fillStyle = '#222'; g.fillText(text, x, y); };
+  const label = (g, text, x, y, size = 22) => { g.font = `bold ${size}px "SVG Live2D CJK", "Microsoft YaHei", "PingFang SC", sans-serif`; g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeText(text, x, y); g.fillStyle = '#222'; g.fillText(text, x, y); };
   const out = {};
   // 1. original | svg | difference
   const orig = document.getElementById('o'), full = await toImg();

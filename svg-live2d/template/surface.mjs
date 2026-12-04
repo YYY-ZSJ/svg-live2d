@@ -20,6 +20,8 @@ const browser = await chromium.launch(process.env.CHROME ? { executablePath: pro
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(path.resolve(svgPath)).href);
+  if (process.env.SVG_LIVE2D_FONT)
+    await (await import('./review-font.mjs')).loadReviewFont(page, process.env.SVG_LIVE2D_FONT);
   const images = await page.evaluate(async ({ mode, id, crop, reference }) => {
     const svg = document.documentElement, box = svg.viewBox.baseVal;
     const width = box.width, height = box.height, part = svg.getElementById(id);
@@ -78,7 +80,7 @@ try {
     const scale = Math.min(3, 440/w, 340/h), dw = Math.max(1,Math.round(w*scale)), dh = Math.max(1,Math.round(h*scale));
     const cell = Math.max(154, dw), sheet = canvas((cell+8)*4+8, dh+44), pen = sheet.getContext('2d');
     pen.fillStyle = '#211d28'; pen.fillRect(0,0,sheet.width,sheet.height);
-    pen.fillStyle = '#eee9f0'; pen.font = '16px "Microsoft YaHei", sans-serif';
+    pen.fillStyle = '#eee9f0'; pen.font = '16px "SVG Live2D CJK", "Microsoft YaHei", sans-serif';
     const titles = ['矢量底稿','加入原画渐变','补回亮边与墨线','参考原图'];
     const original = await decoded('data:image/png;base64,' + reference);
     if (original.naturalWidth !== width || original.naturalHeight !== height) throw Error('对照原图与底稿尺寸不一致。');

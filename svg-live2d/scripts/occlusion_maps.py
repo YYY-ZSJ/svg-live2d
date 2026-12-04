@@ -45,6 +45,8 @@ for i in range(n):
     vis.append(v)
 cols = [np.array(cv2.cvtColor(np.uint8([[[int(((i * .61803) % 1) * 179), int((.55 + .3 * (i % 2)) * 255), 242]]]), cv2.COLOR_HSV2RGB)[0, 0], np.float32) for i in range(n)]
 def font(sz, bold=False):
+    if os.environ.get('SVG_LIVE2D_FONT'):
+        return ImageFont.truetype(os.environ['SVG_LIVE2D_FONT'], sz)
     for f in (['C:/Windows/Fonts/msyhbd.ttc'] if bold else []) + ['C:/Windows/Fonts/msyh.ttc', '/System/Library/Fonts/PingFang.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc']:
         if os.path.exists(f): return ImageFont.truetype(f, sz)
     return ImageFont.load_default()

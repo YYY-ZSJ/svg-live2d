@@ -3,7 +3,7 @@
 Usage:
   python strand_outlines.py <in.svg> <out.svg> [--root 0.18] [--width 2.2]
 
-Strands are groups whose id ends in _<number> (e.g. tail_left_3) with a data-spine; their base is <prefix>_base.
+Strands use a numbered suffix (e.g. tail_left_3 or back_hair_R1) with a data-spine; their base is <prefix>_base.
 For every strand, the part of its silhouette outline that lies over another strand or the base of the same tail
 gets one dark stroke (the strand's darkest fill colour), drawn as the strand's first child so only its outer half shows.
 Not drawn: edges against the background (the drawing has them), and the first <root> of the strand's length (strands
@@ -11,12 +11,13 @@ start out of the base together there; lines would clutter). Needs Node with play
 to the path of playwright-core's index.mjs if it is not importable as 'playwright-core'.
 """
 import os, re, sys, json, subprocess, tempfile, numpy as np, cv2
+from pathlib import Path
 from PIL import Image
 a = sys.argv[1:]; src, dst = a[0], a[1]
 ROOT = float(a[a.index('--root') + 1]) if '--root' in a else .18; WID = a[a.index('--width') + 1] if '--width' in a else '2.2'
 s = open(src, encoding='utf-8').read(); Z = 4
 vb = list(map(float, re.search(r'viewBox="([^"]+)"', s).group(1).split())); W, H = int(vb[2]), int(vb[3])
-ids = re.findall(r'<g id="([\w-]+_(?:base|\d+))"', s)
+ids = re.findall(r'<g id="([\w-]+_(?:base|[A-Za-z]?\d+[a-z]?))"', s)
 def group(gid):
     i = s.index(f'<g id="{gid}"'); d = 0
     for m in re.finditer(r'<g\b|</g>', s[i:]):
@@ -24,16 +25,19 @@ def group(gid):
         if d == 0: return s[i:i + m.end()]
 head = re.sub(r'width="[^"]+" height="[^"]+"', f'width="{W * Z}" height="{H * Z}"', s[:s.index('>', s.index('<svg')) + 1], count=1)
 defs = re.search(r'<defs>.*?</defs>', s, re.S); head += defs.group(0) if defs else ''
-tmp = tempfile.mkdtemp(); files = []
+temporary = tempfile.TemporaryDirectory()
+tmp = temporary.name; files = []
 for gid in ids:
     f = os.path.join(tmp, gid + '.svg'); open(f, 'w', encoding='utf-8').write(head + group(gid) + '</svg>'); files.append(f)
-pw = os.environ.get('PLAYWRIGHT', 'playwright-core'); pw = pw if pw == 'playwright-core' else 'file:///' + pw.replace('\\', '/')
+pw = os.environ.get('PLAYWRIGHT', 'playwright-core')
+if pw != 'playwright-core':
+    pw = Path(pw).resolve().as_uri()
 js = os.path.join(tmp, 'shot.mjs')
-open(js, 'w').write(f"""import {{ chromium }} from '{pw}'; import fs from 'fs';
-const b = await chromium.launch(); const p = await b.newPage({{ viewport: {{ width: {W * Z}, height: {H * Z} }} }});
+open(js, 'w', encoding='utf-8').write(f"""import {{ chromium }} from {json.dumps(pw)}; import fs from 'fs';
+const b = await chromium.launch({{ executablePath: process.env.CHROME || undefined }}); const p = await b.newPage({{ viewport: {{ width: {W * Z}, height: {H * Z} }} }});
 for (const f of {json.dumps(files)}) {{ await p.setContent('<html><body style="margin:0">' + fs.readFileSync(f, 'utf8') + '</body></html>'); await p.screenshot({{ path: f.replace('.svg', '.png'), omitBackground: true }}); }}
 await b.close();""")
-subprocess.run(['node', js], check=True)
+subprocess.run([os.environ.get('SVG_LIVE2D_NODE', 'node'), js], check=True)
 A = {g: (np.array(Image.open(os.path.join(tmp, g + '.png')))[..., 3] > 128).astype(np.uint8) for g in ids}
 def lum(h): v = int(h[1:], 16); return ((v >> 16) + ((v >> 8) & 255) + (v & 255)) / 3
 def spine(gid):
@@ -77,3 +81,4 @@ for gid in ids:
     s = s[:j] + f'\n    <path class="strand-outline" fill="none" stroke="{col}" stroke-width="{WID}" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>' + s[j:]
     print(gid, 'outline', len(d))
 open(dst, 'w', encoding='utf-8').write(s)
+temporary.cleanup()

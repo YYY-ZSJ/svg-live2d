@@ -7,10 +7,15 @@ The screenshot must be a crop of the video at its real size (crops from a full-s
 Prints the three best matches: score, frame, time in seconds, and the crop's top-left in the video frame.
 Use it before changing anything: confirm which part and which moment the user means.
 """
-import sys, cv2
+import sys, cv2, numpy as np
 shot, video = sys.argv[1], sys.argv[2]; fps = float(sys.argv[sys.argv.index('--fps') + 1]) if '--fps' in sys.argv else 30
-tpl = cv2.cvtColor(cv2.imread(shot), cv2.COLOR_BGR2GRAY)
+image = cv2.imdecode(np.fromfile(shot, dtype=np.uint8), cv2.IMREAD_COLOR)
+if image is None:
+    sys.exit(f'无法读取截图 {shot}')
+tpl = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 cap = cv2.VideoCapture(video); res = []; n = 0
+if not cap.isOpened():
+    sys.exit(f'无法打开视频 {video}')
 while True:
     ok, f = cap.read()
     if not ok: break

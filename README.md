@@ -1,6 +1,8 @@
 # svg-live2d
 
-一个把角色立绘做成循环动画的 Codex 技能。你可以先看六张拆分图，决定是否用生图辅助补画，再检查可编辑的分层 SVG、选定动作。两次审核通过后，按选定动作制作并导出 MP4 或 GIF。
+把角色立绘做成循环木偶动画的工具集，提供 Windows x64 离线便携包和 Codex 技能。便携版可独立制作拆分图、审核 SVG、校色并导出 MP4 或 GIF。使用 Codex 时，先审六张拆分图，再选择补画方式、审核 SVG 和确定动作。
+
+**Windows 用户**可下载便携包，完整解压后双击 `svg-live2d.cmd`。Node.js、Chromium、FFmpeg、Python、Playwright 和绘图依赖均已内置。[下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/latest/download/svg-live2d-toolkit-windows-x64.zip) · [工具集使用说明](工具集使用说明.md)
 
 ## 动画示例
 
@@ -24,7 +26,7 @@
 
 ![沉默的双子 黑魔术师-甘多拉左翼红宝石的四阶段校色对照](svg-live2d/references/翼甲校色对照.png)
 
-## 安装
+## 安装 Codex 技能
 
 [下载技能 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/latest/download/svg-live2d.zip)，解压后将整个 `svg-live2d` 文件夹放到项目的 `.agents/skills/` 下。安装后的入口是 `.agents/skills/svg-live2d/SKILL.md`。如需跨项目使用，可将该文件夹放到用户目录下的 `~/.codex/skills/`。
 
@@ -39,4 +41,6 @@
 3. **审 SVG，选动作。** 查看可编辑 SVG、原画对照、独立图层和移开前景后的补画。默认让角色已有的头发、裙摆、袖口、眼皮、瞳孔和手臂动起来。可以回复「通过，按默认」，也可以指定「龙眼常睁，周期性发光」。
 4. **制作动画。** 按你确认的动作出片，循环作品再用成片连播检查接点。要调整时可圈出具体部位，下一版用同一时刻的画面对照修改。
 
-本地渲染使用 Node.js 20+、Chrome 或 Edge，以及 FFmpeg。在 `template/` 中运行 `npm install` 安装模板依赖。Python 工具使用 NumPy、OpenCV 和 Pillow，材质校色还用到 contourpy。[动画参数说明](svg-live2d/references/04_动画.md)
+使用便携版时，解压即可运行两个审核阶段和渲染工具。独立安装轻量技能或从源码运行时，准备 Node.js 20+、Chrome 或 Edge、FFmpeg 和 Python，在 `template/` 运行 `npm install`，并安装 NumPy、OpenCV、Pillow、contourpy。[动画参数说明](svg-live2d/references/04_动画.md)
+
+维护者可在 Windows x64 上用 Python 3.13+ 运行 `python toolkit/build_windows.py --output svg-live2d-toolkit-windows-x64.zip` 重建发行包。构建时下载并校验固定版本，成品可在离线机器上运行。[运行库清单](toolkit/windows-x64.json) · [第三方许可及对应源码](toolkit/THIRD_PARTY.md)

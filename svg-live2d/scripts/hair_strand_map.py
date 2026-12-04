@@ -24,6 +24,8 @@ files = sorted(glob.glob(os.path.join(a.parts_dir, '*.png')), key=lambda f: int(
 A = {int(re.match(r'(\d+)', os.path.basename(f)).group(1)): (np.array(Image.open(f).convert('RGBA').resize((W, H)))[..., 3] > 127).astype(np.uint8) for f in files}
 spec = json.load(open(a.spec, encoding='utf8'))
 def font(sz, bold=False):
+    if os.environ.get('SVG_LIVE2D_FONT'):
+        return ImageFont.truetype(os.environ['SVG_LIVE2D_FONT'], sz)
     for f in (['C:/Windows/Fonts/msyhbd.ttc'] if bold else []) + ['C:/Windows/Fonts/msyh.ttc', '/System/Library/Fonts/PingFang.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc']:
         if os.path.exists(f): return ImageFont.truetype(f, sz)
     return ImageFont.load_default()

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="256" height="256" viewBox="0 0 256 256">
+  <title>水晶精灵</title>
+  <defs>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#a9fbe9"/><stop offset=".55" stop-color="#65d6cb"/><stop offset="1" stop-color="#248a9e"/>
+    </linearGradient>
+  </defs>
+  <g id="back_hair" inkscape:label="水晶尾穗">
+    <g id="back_hair_R1" data-root="160,151" data-spine="160,151 177,151 192,161 201,178 204,195 216,204">
+      <path fill="#76c9c8" stroke="#295768" stroke-width="3" d="M151 151 Q182 137 196 156 C210 174 203 192 218 204 Q194 204 187 178 Q181 158 155 166 Z"/>
+      <path fill="#ccf4df" d="M166 152 Q190 146 200 173 Q190 155 166 156 Z"/>
+    </g>
+    <g id="back_hair_base"><path fill="#397b89" d="M145 147 Q163 143 176 151 L170 164 L146 168 Z"/></g>
+  </g>
+  <g id="body" inkscape:label="水晶">
+    <path fill="url(#glass)" stroke="#254958" stroke-width="4" stroke-linejoin="round" d="M125 38 L165 67 L185 123 L164 164 L126 199 L84 167 L68 124 L89 66 Z"/>
+    <path fill="#cdf9e4" d="M125 41 L108 79 L75 121 L91 68 Z"/>
+    <path fill="#48b5b7" d="M125 41 L163 68 L180 119 L149 79 Z"/>
+    <path fill="#318e9c" d="M182 125 L161 163 L128 194 L151 154 Z"/>
+    <path fill="#a1e6cd" d="M72 125 L105 157 L125 193 L86 165 Z"/>
+    <path fill="#eafcf0" d="M121 52 L110 78 L99 89 L105 72 Z"/>
+  </g>
+  <g id="mouth" inkscape:label="嘴">
+    <g id="oral_cavity"><path fill="#3a5263" d="M116 143 Q126 147 137 142 Q130 161 119 150 Z"/></g>
+    <g id="tongue"><path fill="#eda6a7" d="M121 150 Q128 147 134 147 Q129 155 124 153 Z"/></g>
+    <g id="upper_lip"><path fill="none" stroke="#354955" stroke-width="2" d="M116 143 Q127 147 137 142"/></g>
+    <g id="lower_lip"><path fill="none" stroke="#354955" stroke-width="1" d="M119 150 Q126 159 133 151"/></g>
+  </g>
+  <g id="eyes" inkscape:label="眼睛">
+    <g id="eye_whites" fill="#f5fff4">
+      <path d="M89 121 Q94 103 103 106 Q114 109 113 124 Q100 131 89 121 Z"/>
+      <path d="M138 123 Q140 107 151 105 Q159 106 163 119 Q154 129 138 123 Z"/>
+    </g>
+    <g id="irises_pupils" fill="#284c60">
+      <path d="M99 108 Q110 105 108 119 Q104 128 98 122 Q94 117 99 108 Z"/>
+      <path d="M148 107 Q157 104 157 116 Q155 126 147 122 Q144 116 148 107 Z"/>
+    </g>
+    <g id="eye_highlights" fill="#fcfff7">
+      <path d="M99 111 L103 110 L104 114 L100 116 Z"/><path d="M148 111 L152 109 L153 113 L149 115 Z"/>
+    </g>
+    <g id="upper_lashes" fill="#244856">
+      <path d="M88 121 Q92 99 103 103 Q112 105 114 119 Q106 98 95 112 Z"/>
+      <path d="M137 119 Q140 101 152 102 Q160 101 164 118 Q155 100 145 110 Z"/>
+    </g>
+    <g id="lower_lashes" fill="#38646b">
+      <path d="M90 122 Q102 129 113 123 Q101 132 90 122 Z"/><path d="M139 123 Q153 127 162 119 Q154 130 139 123 Z"/>
+    </g>
+    <g id="eyebrows" fill="#39868a">
+      <path d="M88 99 Q95 93 103 96 L102 98 Q94 97 88 101 Z"/><path d="M149 95 Q157 91 164 96 L163 98 Q156 95 149 98 Z"/>
+    </g>
+  </g>
+</svg>
