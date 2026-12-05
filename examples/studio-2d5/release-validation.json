@@ -1,6 +1,6 @@
 {
-  "archiveSha256": "4413b461df03f82a3304fb442a89f003593747b6b7e9f947c1f3871a9f64eba0",
-  "files": 342,
+  "archiveSha256": "63490d4846048a0db157b221437c801efe75875e955aa5ea89b5e2cd5788e667",
+  "files": 419,
   "hashes": "passed",
   "browser": "158.0.8127.91",
   "networkRequests": 0,
@@ -172,6 +172,30 @@
         "d5059ed5d88849f96e6dfeba7ebc144e4eeb9d4b6695846433a6d83b473c4247"
       ],
       "reopenedRgbSha256": "cda4873197c97f3108216117b564e4d1ae74b061ad051a3a4a3fb0a9df1291d3"
+    },
+    {
+      "id": "profile",
+      "sourceSvg": "42029f2b6624e00adbcac792a0e62b474708996e7222b576d2e977dc07c60584",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 7,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "74c5a64762423575e46e888344f8358b6faac4fd72970948c5c290e7dc223331",
+        "687b544c4f4e876a3895d3315d9a481ee1fc5de7b867561dacff1660bba6207e",
+        "74c5a64762423575e46e888344f8358b6faac4fd72970948c5c290e7dc223331"
+      ],
+      "reopenedRgbSha256": "687b544c4f4e876a3895d3315d9a481ee1fc5de7b867561dacff1660bba6207e"
     }
   ]
 }
