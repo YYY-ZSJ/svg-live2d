@@ -9,6 +9,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     selectPart('front','前件')+selectPart('back','随动后件组')+selectPart('material','后件填色路径')+
     '<label><input type="checkbox" data-e="bridge">由两侧现存衣纹延续，可检查半透明材质</label>'+
     '<label><input type="checkbox" data-e="contour">修复原生衣纹轮廓，共用原路径的透明度和填色</label>'+
+    '<label><input type="checkbox" data-e="corner">确认缺口内有一个由两侧直边相交形成的折角</label>'+
     selectPart('outline','已确认共用此边的独立描边（可选）')+
     '<label>接触区域 · 后件局部点列<textarea data-e="roi" rows="2"></textarea></label><button data-e="capture">在画布圈选</button>'+
     '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192"></label><button data-e="analyze">检查实际显露</button>'+
@@ -16,8 +17,9 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     '<label>已确认的局部补片<select data-e="applied"></select></label><button data-e="remove">移除补片</button></details>';
   const el=k=>host.querySelector(`[data-e="${k}"]`), val=k=>el(k).value.trim();let result,stop=null;
   function action(id,fn){el(id).onclick=async()=>{try{await fn();}catch(e){notify(e.message);}};}
-  el('bridge').onchange=()=>{if(el('bridge').checked)el('contour').checked=false;};
-  el('contour').onchange=()=>{if(el('contour').checked)el('bridge').checked=false;};
+  el('bridge').onchange=()=>{if(el('bridge').checked){el('contour').checked=false;el('corner').checked=false;}};
+  el('contour').onchange=()=>{if(el('contour').checked)el('bridge').checked=false;else el('corner').checked=false;};
+  el('corner').onchange=()=>{if(el('corner').checked){el('contour').checked=true;el('bridge').checked=false;}};
   function ready(){for(const id of ['preview','apply'])el(id).disabled=!result?.proposal;el('report').disabled=!result;}
   function refresh(){
     if(stop)stop();
@@ -50,7 +52,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   });
   function rule(){return {id:val('id'),front:val('front'),back:val('back'),material:val('material'),roi:JSON.parse(val('roi')),
     evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN),
-    ...(el('contour').checked?{coverage:'material-contour',...(val('outline')?{outline:val('outline')}:{})}:el('bridge').checked?{coverage:'material-bridge'}:{})};}
+    ...(el('contour').checked?{coverage:'material-contour',...(val('outline')?{outline:val('outline')}:{}),...(el('corner').checked?{contourMode:'corner'}:{})}:el('bridge').checked?{coverage:'material-bridge'}:{})};}
   function change(){return {op:'exposure.apply',candidate:result,note:val('note')};}
   action('analyze',async()=>{
     if(stop)stop();el('analyze').disabled=true;result=null;ready();el('result').textContent='正在采样';
@@ -59,7 +61,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
       result=checked;const peak=key=>Math.max(...checked.samples.map(s=>s[key]));
       const evidence=checked.proposal?.evidence;
       el('result').textContent=`${checked.samples.length} 个姿态 · 已有后件峰值 ${peak('complete')} px · 其他前件遮挡峰值 ${peak('otherForeground')} px · 已有几何被裁剪峰值 ${peak('maskedGeometry')} px · 缺失并集 ${checked.missingUnion} px · 缺少接触证据 ${checked.unsupported} px`+
-        (evidence?' · '+(evidence.method==='enclosed-void'?'原路径内孔':'两侧曲线吻合')+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
+        (evidence?' · '+({'enclosed-void':'原路径内孔','two-sided-polynomial':'两侧曲线吻合','confirmed-line-corner':'由两侧直线求得已确认的折角'}[evidence.method])+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
         (checked.proposal?.outline?' · 共边描边两侧控制点已核对':'')+(checked.withheld?' · '+checked.withheld:'');
     }catch(e){el('result').textContent=e.message;throw e;}finally{el('analyze').disabled=false;ready();}
   });

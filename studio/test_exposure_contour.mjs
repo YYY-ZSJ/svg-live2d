@@ -51,7 +51,21 @@ test('adaptive pieces use the registered material pitch, keep prior curves and d
   }
   assert.deepEqual(contourCandidates(d,[[3,1],[9,1],[6,3],[9,7],[3,7]],unit,.05),[]);
   assert.deepEqual(contourCandidates('M0 0L4 0L7 4',roi,unit,.2),[]);
-  assert.equal(contourCandidates(d,roi,unit,.05,false)[0].newSpans,1);
+  assert.equal(contourCandidates(d,roi,unit,.05,'unsplit')[0].newSpans,1);
+});
+
+test('a locally confirmed corner uses forward intersections of stable straight sides',()=>{
+  const source='M-8 -4L-2 -1L-2 2L2 2L2 -2L8 -8L8 8L-8 8Z',roi=[[-3,-2.5],[3,-2.5],[3,3],[-3,3]];
+  assert.deepEqual(contourCandidates(source,roi,unit,.05),[]);
+  for(const map of [unit,[-2,0,.3,1.6,10,-8]]){
+    const [c]=contourCandidates(source,roi.map(p=>at(invert(map),p)),map,.05,'corner');
+    assert.equal(c.method,'confirmed-line-corner');assert.ok(Math.hypot(...c.vertex)<1e-10);assert.equal(c.newSpans,2);
+  }
+  const shallow='M-8 0L-2 0L-2 2L2 2L2 .03L8 .12L8 8L-8 8Z';
+  assert.deepEqual(contourCandidates(shallow,roi,unit,.05,'corner'),[]);
+  const runsAway='M-8 -1L-2 -.25L-2 2L2 2L2 -2L8 -1L8 8L-8 8Z';
+  assert.deepEqual(contourCandidates(runsAway,roi,unit,.05,'corner'),[]);
+  assert.deepEqual(contourCandidates(source.replace('L-2 -1','Q-5 -8 -2 -1'),roi,unit,.05,'corner'),[]);
 });
 
 test('new paint must stay under the original occluder, inside the reviewed footprint, without removing existing material',()=>{

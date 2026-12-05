@@ -1,0 +1,123 @@
+{
+  "protocol": "H06 fourth author, one new character and two separately scored contacts on the same cape",
+  "solverHashes": {
+    "exposure-contour.mjs": "103cbc3a607eb4c8841041c6c91774a5da64f7ae41c1e616a9208ecff5828211",
+    "exposure-contour-dom.mjs": "56c0d2d193937775a7085dd41bfd26f1f2ef842f12cbb132d982f3e74d211020",
+    "exposure.mjs": "32fa136394628b78105e0dd603f8b320ad969bfea7c2ba7e5fc3060f5bf08973",
+    "exposure-commands.mjs": "02a17cc5d3c269d6060d09451c6ed599555d297e752f0e50603a0b43fb7a37c1",
+    "exposure-grid.mjs": "974494ca176a8d2e1437c460815915b9b505bede6391e48d792ab1e42ba8543b",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": false,
+  "materialDependencies": {
+    "exposure-grid.mjs": "974494ca176a8d2e1437c460815915b9b505bede6391e48d792ab1e42ba8543b",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967"
+  },
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex selected source IDs, contact and local motion range from original artwork before first scoring. 左靴遮住披风两段下摆交接处的原画折角。整个人体前层保持原作者内部画序，相对后方披风平移。",
+  "candidate": {
+    "method": "confirmed-line-corner",
+    "vertex": [
+      340.5000424101891,
+      1479.191975833595
+    ],
+    "crossingAngleDegrees": 9.531913783466988,
+    "ring": 0,
+    "start": 5,
+    "removed": 3,
+    "materialTolerance": 0.02857142857142857,
+    "extensions": [
+      0.051140324225592795,
+      0.03903071614502918
+    ],
+    "newSpans": 2,
+    "maxChordDeviationInBack": 0,
+    "added": 5197,
+    "witnessed": 5166,
+    "alwaysOtherForeground": 0
+  },
+  "reason": null,
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "missingUnion": 18528,
+  "condition": "confirmed corner",
+  "pairedOutline": null,
+  "accepted": true,
+  "saveReopenRemoveUndo": true,
+  "sourceVsDamagedNeutral": {
+    "max": 188,
+    "over2": 3,
+    "over8": 3,
+    "mean": 0.00030110677083333335
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": {
+    "width": 512,
+    "height": 1024,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "isolatedPeak": {
+    "pixelsOver8": 2,
+    "meanPremultipliedRgba": 0.0030155580750818845,
+    "alphaMae": 0.008030990173847317,
+    "underdrawn": 0,
+    "overdrawn": 2,
+    "partialAlphaPixelsInReference": 0,
+    "edgePositions": [
+      {
+        "row": 126,
+        "expectedX": 49.5,
+        "observedX": 49.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 133,
+        "expectedX": 65.5,
+        "observedX": 65.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 140,
+        "expectedX": 82.5,
+        "observedX": 82.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 148,
+        "expectedX": 95.5,
+        "observedX": 95.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 155,
+        "expectedX": 106.5,
+        "observedX": 106.5,
+        "absoluteError": 0.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.00013365410318096765,
+      "time": 0.75
+    },
+    "largestConnectedHole": {
+      "value": 0,
+      "time": 0.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 0,
+      "time": 0.0
+    },
+    "withinAreaAndBinaryHole": true,
+    "withinAreaAndSoftAlphaDeficit": true
+  }
+}

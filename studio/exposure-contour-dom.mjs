@@ -11,14 +11,14 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   for(const target of [material,outline])for(let n=target;n&&n!==svg;n=n.parentElement)if(n.id)ancestry.add('#'+n.id);
   if([...svg.querySelectorAll('use')].some(n=>ancestry.has(n.getAttribute('href')??n.getAttributeNS('http://www.w3.org/1999/xlink','href'))))
     return {withheld:'同一材质在其他 use 中重复显示，请先拆成独立表面'};
-  const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,refine);
+  const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,rule.contourMode==='corner'?'corner':refine?'adaptive':'unsplit');
   if(!choices.length)return {withheld:'缺口两端没有相互吻合的曲线证据，或没有完整的内孔'};
   if(choices.length>16)return {withheld:'局部候选过多，请收紧接触多边形'};
   const ctx=svg.ownerDocument.createElement('canvas').getContext('2d'),fill=css.fillRule,original=new Path2D(prior);
   const accepts=path=>(x,y)=>ctx.isPointInPath(path,x,y,fill);
   const checked=[];
   for(const choice of choices){
-    const hidden=choice.method==='two-sided-polynomial'?otherVisibility:null;
+    const hidden=choice.method==='enclosed-void'?null:otherVisibility;
     const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(new Path2D(choice.d)),frame.backToMaterial,hidden);
     if(seen)checked.push({...choice,...seen});
   }

@@ -38,8 +38,9 @@ export function validateExposure(model,index) {
     ids.add(r.id);
     if(!index.has(r.front)||index.get(r.back)?.[0]!=='g'||!index.has(r.material)||!record.objects?.every(id=>index.has(id)))throw Error('补片仍引用已移除的对象，请先解除该补片 '+r.id);
     const a=nodePath(model,r.back);
-    if(record.contour&&(!['enclosed-void','two-sided-polynomial'].includes(record.contour.evidence?.method)||
+    if(record.contour&&(!['enclosed-void','two-sided-polynomial','confirmed-line-corner'].includes(record.contour.evidence?.method)||
         typeof record.contour.beforeD!=='string'||typeof record.contour.d!=='string'||r.coverage!=='material-contour'))throw Error('源材质轮廓记录无效');
+    if(record.contour?.evidence.method==='confirmed-line-corner'&&r.contourMode!=='corner')throw Error('此折角缺少局部结构确认');
     const outline=record.contour?.outline;
     if(r.outline&&(outline?.target!==r.outline||r.outline===r.material||index.get(r.outline)?.[0]!=='path'||
         typeof outline.beforeD!=='string'||typeof outline.d!=='string'))throw Error('共同描边归属已改变，请先移除旧补全');
@@ -98,7 +99,8 @@ export function planExposure(model,index,cmd) {
     if(r.coverage!=='material-contour'||target!==r.material||beforeD!==index.get(target)[1].d||
        !Array.isArray(backToMaterial)||backToMaterial.length!==6||!backToMaterial.every(Number.isFinite)||
        !Number.isFinite(c.grid?.unitsPerPixel)||c.grid.unitsPerPixel<=0)throw Error('源材质轮廓与候选不一致');
-    const match=contourCandidates(beforeD,r.roi,backToMaterial,c.grid.unitsPerPixel,evidence?.representation!=='gap-only').find(row=>row.d===d&&row.method===evidence?.method);
+    const mode=r.contourMode==='corner'?'corner':evidence?.representation==='gap-only'?'unsplit':'adaptive';
+    const match=contourCandidates(beforeD,r.roi,backToMaterial,c.grid.unitsPerPixel,mode).find(row=>row.d===d&&row.method===evidence?.method);
     if(!match)throw Error('候选轮廓无法由当前源路径的两侧证据复算');
     record.contour={beforeD,d,evidence};changes.push(changePath(model,index,target,beforeD,d));
     const o=c.proposal.outline;

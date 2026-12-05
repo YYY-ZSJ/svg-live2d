@@ -17,7 +17,8 @@ function checkRule(model,r) {
   if(!/^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(r.id))throw Error('接触 ID 无效');
   if(!Array.isArray(r.times)||!r.times.length||r.times.some(t=>!Number.isFinite(t)||t<0||t>model.animation.duration))throw Error('请提供时间轴内需要检查的秒数');
   if(r.coverage!=null&&!['material-bridge','material-contour'].includes(r.coverage))throw Error('显露材质检查方式无效');
-  if(r.contourMode!=null&&(r.coverage!=='material-contour'||!['adaptive','unsplit'].includes(r.contourMode)))throw Error('衣纹轮廓模式无效');
+  if(r.contourMode!=null&&(r.coverage!=='material-contour'||!['adaptive','unsplit','corner'].includes(r.contourMode)))throw Error('衣纹轮廓模式无效');
+  if(r.contourMode==='corner'&&r.outline)throw Error('折角的独立描边需要单独确认');
   if(r.outline!=null&&(r.coverage!=='material-contour'||typeof r.outline!=='string'||!r.outline.trim()||r.outline===r.material))throw Error('共同描边需要独立的已确认源对象');
 }
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));

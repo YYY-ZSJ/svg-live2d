@@ -64,14 +64,26 @@ export function continuePolynomial(left,right,tolerance){
   const d={type:'C',command:'C',from:left.end,end:right.from,c1:add(left.end,p.v,s/3),c2:add(right.from,q.v,t/3)};
   return {d,error:Math.max(...errors),extensions:[s,t]};
 }
-function notch(ring,start,count,tol){
+function intersectHem(left,right,toBack){
+  if(left.type!=='L'||right.type!=='L')return null;
+  const p=at(toBack,left.end),q=at(toBack,right.from),u=sub(p,at(toBack,left.from)),v=sub(q,at(toBack,right.end));
+  const denom=cross(u,v),sine=Math.abs(denom)/(Math.hypot(...u)*Math.hypot(...v));
+  // Nearly parallel rays cannot localize a corner stably from the visible directions.
+  if(!(sine>=Math.sin(Math.PI/36)))return null;
+  const offset=sub(q,p),t=cross(offset,v)/denom,s=cross(offset,u)/denom;
+  if(!(Math.min(t,s)>0&&Math.max(t,s)<=maxExtrapolation))return null;
+  const vertex=add(left.end,sub(left.end,left.from),t),line=(from,end)=>({from,end,command:'L',type:'L'});
+  return {pieces:[line(left.end,vertex),line(vertex,right.from)],extensions:[t,s],vertex,
+    crossingAngleDegrees:Math.asin(Math.min(1,sine))*180/Math.PI};
+}
+function notch(ring,start,count,tol,corner,toBack){
   const n=ring.length,edge=i=>ring[(i+n)%n],before=edge(start-1),after=edge(start+count);
   const beforePts=controlPoints(before),afterPts=controlPoints(after),first=controlPoints(edge(start)),last=controlPoints(edge(start+count-1));
   if(!beforePts||!afterPts||!first||!last)return null;
   const inDir=p=>sub(p[3],p[2]),outDir=p=>sub(p[1],p[0]);
   if(!(tangentCos(inDir(beforePts),outDir(first))<bendLimit&&tangentCos(inDir(last),outDir(afterPts))<bendLimit))return null;
-  const recovery=continuePolynomial(before,after,tol);if(!recovery)return null;
-  return {...recovery,remaining:[recovery.d,...Array.from({length:n-count},(_,j)=>edge(start+count+j))]};
+  const recovery=corner?intersectHem(before,after,toBack):continuePolynomial(before,after,tol);if(!recovery)return null;
+  return {...recovery,remaining:Array.from({length:n-count},(_,j)=>edge(start+count+j))};
 }
 function chordDistance(p,a,b){
   const u=sub(b,a),n=dot(u,u);
@@ -91,8 +103,9 @@ function refinedGap(curve,toBack,pitch){
   }
   return {pieces,worst};
 }
-export function contourCandidates(d,roi,backToMaterial,pitch,refine=true){
+export function contourCandidates(d,roi,backToMaterial,pitch,mode='adaptive'){
   const rings=closedRings(d);if(!rings)return [];
+  const corner=mode==='corner',refine=mode!=='unsplit';
   const toBack=invert(backToMaterial);
   const inside=polygonContainsAll(roi.map(p=>at(backToMaterial,p)));
   const tol=pitch*.2*Math.max(Math.hypot(...backToMaterial.slice(0,2)),Math.hypot(...backToMaterial.slice(2,4)));
@@ -100,18 +113,20 @@ export function contourCandidates(d,roi,backToMaterial,pitch,refine=true){
   for(const [ri,ring] of rings.entries()){
     const within=ring.map(s=>s.type!=='A'&&hull(s).every(inside));
     if(within.every(Boolean)){
-      if(rings.length>1)candidates.push({method:'enclosed-void',d:pathOf(rings.filter((_,i)=>i!==ri)),ring:ri});
+      if(!corner&&rings.length>1)candidates.push({method:'enclosed-void',d:pathOf(rings.filter((_,i)=>i!==ri)),ring:ri});
       continue;
     }
     for(let i=0;i<ring.length;i++){
       if(!within[i]||within[(i+ring.length-1)%ring.length])continue;
       let n=1;while(within[(i+n)%ring.length])n++;
-      const result=notch(ring,i,n,tol);if(!result||!hull(result.d).every(inside))continue;
-      const gap=refine?refinedGap(result.d,toBack,pitch):{pieces:[result.d],worst:null};if(!gap)continue;
-      const replacement=[...gap.pieces,...result.remaining.slice(1)];
-      candidates.push({method:'two-sided-polynomial',d:pathOf(rings.map((r,j)=>j===ri?replacement:r)),representation:refine?'pitch-bounded':'gap-only',
-        ring:ri,start:i,removed:n,agreement:result.error,materialTolerance:tol,extensions:result.extensions,
-        newSpans:gap.pieces.length,maxChordDeviationInBack:gap.worst});
+      const result=notch(ring,i,n,tol,corner,toBack);if(!result)continue;
+      const gap=corner?{pieces:result.pieces,worst:0}:refine?refinedGap(result.d,toBack,pitch):{pieces:[result.d],worst:null};
+      if(!gap||!gap.pieces.every(piece=>hull(piece).every(inside)))continue;
+      const replacement=[...gap.pieces,...result.remaining];
+      const method=corner?{method:'confirmed-line-corner',vertex:result.vertex,crossingAngleDegrees:result.crossingAngleDegrees}:
+        {method:'two-sided-polynomial',agreement:result.error,representation:refine?'pitch-bounded':'gap-only'};
+      candidates.push({...method,d:pathOf(rings.map((r,j)=>j===ri?replacement:r)),ring:ri,start:i,removed:n,
+        materialTolerance:tol,extensions:result.extensions,newSpans:gap.pieces.length,maxChordDeviationInBack:gap.worst});
     }
   }
   return candidates;

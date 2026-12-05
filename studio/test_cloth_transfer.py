@@ -20,7 +20,7 @@ NAME='purple-skirt'
 def read(path):return json.loads(path.read_text(encoding='utf8'))
 def sha(data):return hashlib.sha256(data).hexdigest()
 
-def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME):
+def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME,corner=False):
     freeze=read(root/'freeze.json');c=freeze['cases'][name] if 'cases' in freeze else freeze['case'];damaged_paths=root/'damaged-paths.json'
     assert sha(damaged_paths.read_bytes())==freeze['damagedInputsSha256']
     hashes={p:sha((Path(__file__).resolve().parent/p).read_text(encoding='utf8').encode()) for p in freeze['solverLfSha256']}
@@ -30,11 +30,12 @@ def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME):
     for id_ in [c['material'],*c.get('pairedOutlines',[])]:assert path_d(ref['source']['svg'],id_) not in input_source
     spec=rule(name,'material-contour',c);view={'id':'cloth','view':c['view'],'width':c['pixels'],'height':c['pixels']}
     if outline:spec['outline']=c['pairedOutlines'][0]
+    if corner:spec['contourMode']='corner'
     editor=player(browser,tmp,'strict-missing',raw,'editor');truth=player(browser,tmp,'strict-truth',ref)
     full={'id':'whole','view':ref['view'],'width':round(ref['view'][2]),'height':round(ref['view'][3])}
     _,prior=capture(editor,tmp/'prior.zip',full,[0]);_,native=capture(truth,tmp/'native.zip',full,[0])
     _,before=capture(editor,tmp/'before.zip',view,spec['times'])
-    if outline:
+    if outline or corner:
         report=editor.evaluate('r=>studio.exposure(r)',spec)
         if report['proposal']:confirm_in_panel(editor,spec)
     else:report=proposal(editor,spec)
@@ -52,7 +53,7 @@ def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME):
             'reviewedBy':'Codex selected source IDs, contact and local motion range from original artwork before first scoring. '+c['basis'],
             'candidate':report.get('proposal',{}).get('evidence') if proved else None,'reason':report.get('withheld'),
             'intactCandidate':negative.get('proposal'),'intactReason':negative.get('withheld'),'missingUnion':report['missingUnion'],
-            'condition':'confirmed shared outline' if outline else 'named fill only',
+            'condition':'confirmed shared outline' if outline else 'confirmed corner' if corner else 'named fill only',
             'pairedOutline':({k:v for k,v in report['proposal']['outline'].items() if k not in ['beforeD','d']}
                              if proved and outline else None),
             'accepted':proved,'saveReopenRemoveUndo':proved,'sourceVsDamagedNeutral':difference(native[0],prior[0]),
