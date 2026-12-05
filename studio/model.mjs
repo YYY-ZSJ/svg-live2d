@@ -9,6 +9,7 @@ import {planModeling} from './modeling-commands.mjs';
 import {transferKey} from './keyform-transfer.mjs';
 import {bindContinuation,detachContinuation} from './hair-continuation.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
+import {planContactBinding} from './contact-binding.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
 import {planViewKey,validateViewShapes} from './view-shape.mjs';
@@ -71,7 +72,7 @@ function plan(model,index,cmd) {
     if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
     return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
   }
-  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planStructure,planExposure,planViewCorrection,planViewKey,planResources,planInterop,planVector];
+  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planStructure,planContactBinding,planExposure,planViewCorrection,planViewKey,planResources,planInterop,planVector];
   let deltas;
   for(const handler of handlers){deltas=handler(model,index,cmd);if(deltas)break;}
   if (!deltas) throw Error('未知文档命令 '+cmd.op);

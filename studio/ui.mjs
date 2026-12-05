@@ -32,6 +32,7 @@ import {mountPerformancePanel} from './performance-panel.mjs';
 import {performanceAudio} from './performance-audio.mjs';
 import {mountAuthoringPanel} from './authoring-panel.mjs';
 import {mountStructurePanel} from './structure-panel.mjs';
+import {mountContactBindingPanel} from './contact-binding-panel.mjs';
 import {mountInteropPanel} from './interop-panel.mjs';
 import {importSvgFile} from './import-browser.mjs';
 import {mountResourcePanel} from './resource-panel.mjs';
@@ -331,7 +332,7 @@ if(editor){
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
     pause,select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
     exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReplayPanel,mountReviewClock]){
+  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountContactBindingPanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReplayPanel,mountReviewClock]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
   if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}

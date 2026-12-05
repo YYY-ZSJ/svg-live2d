@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {contactWeights} from './contact-binding.mjs';
+import {documentSession} from './model.mjs';
+import {modelingFixture} from './test_modeling_fixture.mjs';
+
+const mesh={vertices:[[0,0],[10,0],[10,10],[0,10],[5,5]],triangles:[[0,1,4],[1,2,4],[2,3,4],[3,0,4]]};
+const pins=[{vertex:0,weights:{upper:1}},{vertex:2,weights:{lower:1}}],bones=new Set(['upper','lower']);
+const rows=contactWeights(mesh,pins,bones);
+assert.deepEqual(rows[0],{upper:1});assert.deepEqual(rows[2],{lower:1});
+for(const i of [1,3,4])assert.ok(Math.abs(rows[i].upper-.5)<1e-7&&Math.abs(rows[i].lower-.5)<1e-7);
+assert.throws(()=>contactWeights(mesh,[pins[0],pins[0]],bones),/重复/);
+assert.throws(()=>contactWeights({...mesh,vertices:[...mesh.vertices,[20,0],[30,0],[20,10]],triangles:[...mesh.triangles,[5,6,7]]},pins,bones),/独立网格片/);
+const session=documentSession(modelingFixture()),send=c=>session.dispatch(c);
+const change={op:'structure.bindContact',id:'review/woven',target:'sleeve',replace:{skin:'woven',curve:null},binding:{mode:'rigid',bone:'upper'},note:'衣料固定在此骨'};
+assert.throws(()=>send(change),/局部确认/);
+send({op:'structure.part',id:'woven',kind:'clothing',targets:['sleeve']});
+assert.throws(()=>send({...change,replace:{skin:'old',curve:null}}),/已经改变/);
+send({op:'skin.lock',id:'woven',bone:'lower',locked:true});
+const current=structuredClone(session.model);
+assert.throws(()=>send({op:'batch',commands:[{op:'pose',values:{smile:.4}},change]}),/解锁/);
+assert.deepEqual(session.model,current);
+send({op:'skin.lock',id:'woven',bone:'lower',locked:false});send(change);
+assert.equal(session.model.structure.parts.at(-1).contactBindings[0].bone,'upper');
+send({op:'undo'});assert.deepEqual(session.model.rig.skins[0].vertexWeights,current.rig.skins[0].vertexWeights);
+send({op:'redo'});assert.deepEqual(session.model.rig.skins[0].weights,{upper:1});
+send({op:'style',id:'textile',name:'fill',value:'#aabbcc'});
+assert.throws(()=>send(change),/原画依据已改变/);
+console.log('多锚权重、独立片、源指纹、旧绑定、锁和原子历史已通过');
