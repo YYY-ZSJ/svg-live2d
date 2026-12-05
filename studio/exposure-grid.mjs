@@ -36,6 +36,19 @@ export function classifyExposure(grid,restFront,front,back,others,unclipped,unio
   return counts;
 }
 
+// Source geometry establishes that paint is absent. The final composite establishes whether it is visible.
+export function orderCandidates(grid,restFront,back,unclipped,possible,otherVisibility) {
+  const counts={complete:0,missing:0,otherForeground:0,maskedGeometry:0,partial:0,orderCandidates:0};
+  for(let i=0;i<grid.inside.length;i++){
+    if(!grid.inside[i]||restFront[i]<254)continue;
+    if(otherVisibility)otherVisibility[i]|=2;
+    if(back[i]>4)continue;
+    if(unclipped?.[i]>4){counts.maskedGeometry++;continue;}
+    possible[i]=1;counts.orderCandidates++;
+  }
+  return counts;
+}
+
 // Keep only requested holes connected to the named material across at most one antialiased edge pixel.
 export function supportedPixels(grid,union,material,restFront) {
   const {w,h}=grid,out=new Uint8Array(union.length),seen=new Uint8Array(union.length);let unsupported=0;

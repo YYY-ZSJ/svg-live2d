@@ -67,7 +67,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
         (paint?.server?` · #${paint.server} 使用${paint.dependsOnBox?'对象包围框':'用户坐标'}`:'')+
         (checked.proposal?.paintBox?'，确认后将固定到修前的材质坐标':'')+
         (checked.compositing?' · 已在 '+checked.compositing.groups.length+' 个透明组的合成前核对遮挡':'')+
-        (checked.transmission?.poses?' · 穿过上层衣料仍可辨认 '+checked.transmission.additionalCells+' 个采样点（预乘通道差>'+checked.transmission.threshold+'）':'')+
+        (checked.transmission?.poses?' · '+(checked.transmission.defaultFrontRemoval?'切换绘序并核对默认前件后可辨认 ':'穿过上层衣料仍可辨认 ')+checked.transmission.additionalCells+' 个采样点（预乘通道差>'+checked.transmission.threshold+'）':'')+
         (checked.proposal?.outline?' · 共边描边两侧控制点已核对':'')+(checked.withheld?' · '+checked.withheld:'');
     }catch(e){el('result').textContent=e.message;throw e;}finally{el('analyze').disabled=false;ready();}
   });

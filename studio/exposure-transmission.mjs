@@ -1,5 +1,5 @@
 import {openExportFrame} from './export-frame.mjs';
-import {sampleRgba,viewOfBack} from './exposure-render.mjs';
+import {sampleComposite,sampleWithoutFront,visibleInstance,viewOfBack} from './exposure-render.mjs';
 
 // The display metric is an 8-bit premultiplied channel difference. Hidden RGB cannot count as evidence.
 const colorThreshold=8;
@@ -10,27 +10,41 @@ function colorDelta(a,b,i){
   return d;
 }
 
-export async function transmittedMaterial(draft,grid,report,direct,readSource) {
+export async function transmittedMaterial(draft,grid,report,direct,readSource,sourceWithoutFront) {
   const frame=await openExportFrame(draft,{}),back=frame.svg.getElementById(report.rule.back);
   const witnessed=direct.slice(),eligible=new Uint8Array(direct.length);
   let peakDelta=0,additionalCells=0;
   const poses=[];
   try{
-    for(const {time,translucentGaps} of report.samples){
-      if(!translucentGaps)continue;
+    let neutralGaps;
+    if(sourceWithoutFront){
+      const {surface}=viewOfBack(back,frame.render(null,report.referencePose,true),grid),front=visibleInstance(frame.svg.getElementById(report.rule.front));
+      const [before,after]=await Promise.all([sourceWithoutFront(),sampleWithoutFront(frame.svg,back,front,grid,surface)]);
+      neutralGaps=direct.map((_,i)=>Number(colorDelta(before,after,4*i)>colorThreshold));
+    }
+    let unattributed;
+    if(neutralGaps)unattributed=new Uint8Array(direct.length);
+    for(const {time,translucentGaps,orderCandidates} of report.samples){
+      if(!translucentGaps&&!orderCandidates)continue;
       eligible.fill(0);
       const before=await readSource(time,eligible);
       const {surface}=viewOfBack(back,frame.render(time,null,true),grid);
-      const after=await sampleRgba(frame.svg,back,grid,[frame.svg],[],false,surface);
+      const after=await sampleComposite(frame.svg,back,grid,surface);
       let changed=0,peak=0;
       for(let i=0;i<eligible.length;i++){
         if(!eligible[i]||direct[i])continue;
         const delta=colorDelta(before,after,4*i);peak=Math.max(peak,delta);
         if(delta<=colorThreshold)continue;
+        if(orderCandidates&&!neutralGaps[i]){unattributed[i]=1;continue;}
         changed++;if(!witnessed[i]){witnessed[i]=1;additionalCells++;}
       }
       poses.push({time,cellsOverThreshold:changed,peakDelta:peak});peakDelta=Math.max(peak,peakDelta);
     }
+    const evidence={threshold:colorThreshold,metric:'premultiplied-rgba-max',peakDelta,additionalCells,poses};
+    if(unattributed){
+      evidence.defaultFrontRemoval=true;
+      evidence.unattributedCells=unattributed.reduce((n,v,i)=>n+(!witnessed[i]?v:0),0);
+    }
+    return {witnessed,evidence};
   }finally{frame.close();}
-  return {witnessed,evidence:{threshold:colorThreshold,metric:'premultiplied-rgba-max',peakDelta,additionalCells,poses}};
 }

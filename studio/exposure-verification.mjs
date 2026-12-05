@@ -2,7 +2,7 @@ import {indexTree} from './model.mjs';
 import {applyDataChange} from './change-data.mjs';
 import {planExposure} from './exposure-commands.mjs';
 import {openExportFrame} from './export-frame.mjs';
-import {sampleRgba,viewOfBack} from './exposure-render.mjs';
+import {sampleComposite,viewOfBack} from './exposure-render.mjs';
 
 function pixelDelta(a,b) {
   let changedPixels=0,maxError=0;
@@ -34,7 +34,7 @@ export async function verifyRest(baseline,model,report,grid,whole) {
   let result;
   try{
     const back=check.svg.getElementById(report.rule.back),{surface}=viewOfBack(back,check.render(null,report.referencePose,true),grid);
-    const rgba=await sampleRgba(check.svg,back,grid,[check.svg],[],false,surface);
+    const rgba=await sampleComposite(check.svg,back,grid,surface);
     result={restCheck:pixelDelta(rgba,baseline)};
   }finally{check.close();}
   if(whole){

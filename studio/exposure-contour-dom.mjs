@@ -6,11 +6,7 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   const prior=material.getAttribute('d'),css=getComputedStyle(material);
   if(css.stroke!=='none'||css.markerStart!=='none'||css.markerMid!=='none'||css.markerEnd!=='none')
     return {withheld:'原生轮廓延续仅处理独立填色；描边或标记需单独确认'};
-  const ancestry=new Set();
   const outline=rule.outline?svg.getElementById(rule.outline):null;
-  for(const target of [material,outline])for(let n=target;n&&n!==svg;n=n.parentElement)if(n.id)ancestry.add('#'+n.id);
-  if([...svg.querySelectorAll('use')].some(n=>ancestry.has(n.getAttribute('href')??n.getAttributeNS('http://www.w3.org/1999/xlink','href'))))
-    return {withheld:'同一材质在其他 use 中重复显示，请先拆成独立表面'};
   const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,rule.contourMode==='corner'?'corner':refine?'adaptive':'unsplit');
   if(!choices.length)return {withheld:'缺口两端没有相互吻合的曲线证据，或没有完整的内孔'};
   if(choices.length>16)return {withheld:'局部候选过多，请收紧接触多边形'};

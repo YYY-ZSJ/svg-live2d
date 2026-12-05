@@ -1,9 +1,9 @@
 import {mountDrawing} from './runtime.mjs';
 import {sampleAuthoredMotion} from './motion-runtime.mjs';
-import {exposureGrid,classifyExposure,supportedPixels,traceExposure} from './exposure-grid.mjs';
-import {foregroundNeighbors,visibleInstance,viewOfBack,sampleAlpha,sampleRgba,hasLocalClip,relativeSpace} from './exposure-render.mjs';
+import {exposureGrid,classifyExposure,orderCandidates,supportedPixels,traceExposure} from './exposure-grid.mjs';
+import {foregroundNeighbors,visibleInstance,viewOfBack,sampleAlpha,sampleComposite,sampleWithoutFront,hasLocalClip,relativeSpace} from './exposure-render.mjs';
 import {exposurePaint,patchFrame} from './exposure-paint.mjs';
-import {exposureInput,exposureFingerprint} from './exposure-input.mjs';
+import {exposureInput,exposureFingerprint,reusedExposureMaterial,contactOrderRules} from './exposure-input.mjs';
 import {indexTree} from './model.mjs';
 import {nodePath} from './change-data.mjs';
 import {bridgeMaterial} from './exposure-bridge.mjs';
@@ -67,7 +67,7 @@ export async function analyzeExposure(model,rule) {
     const parent=get(parentId),patchId=rule.id+'-completion',frame=patchFrame(back,material,parent);
     const sourceObjects=contour?indexTree(model.source.svg):null;
     if(outline)frame.outlineToMaterial=relativeSpace(material,outline);
-    function inputs(observation) {
+    function inputs(observation,localOrder=false) {
       if(bridge){
         const paint=materialStyle(material);
         if(Object.keys(sourcePaint).some(k=>paint[k]!==sourcePaint[k]))throw Error('衣料路径的填色或透明度随姿态独立变化，请先统一其材质控制后再延续');
@@ -77,27 +77,36 @@ export async function analyzeExposure(model,rule) {
       if(holder && holder!==instance)throw Error('材质有独立网格，请选择同一运动后件内的材质');
       if(outline&&outline.closest('[data-model-surface]')!==holder)throw Error('描边与填色位于不同的非线性变形表面');
       const f=visibleInstance(front),later=foregroundNeighbors(svg,instance);
-      if(!later.some(s=>s===f||s.contains(f)))throw Error('采样姿态中的绘序与已确认的前后关系不符');
+      if(!localOrder&&!later.some(s=>s===f||s.contains(f)))throw Error('采样姿态中的绘序与已确认的前后关系不符');
       const current=patchFrame(back,material,parent);
       if(gap(frame.backToMaterial,current.backToMaterial)>1e-4||gap(frame.materialToParent,current.materialToParent)>1e-4)throw Error('材质相对后件有独立变形，请单独分组后检查');
       if(outline&&gap(frame.outlineToMaterial,relativeSpace(material,outline))>1e-4)throw Error('描边与填色在采样动作中分别运动，请核对其表面绑定');
       return {f,instance,surface,later:later.filter(s=>s!==f),compositing:contour?groupCoverage(svg,material,f,sourceObjects):null};
     }
-    const initial=inputs(neutral), [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[initial.f],[],false,initial.surface,[],initial.compositing),
+    const relevant=contour?contactOrderRules(model,sourceObjects,rule):new Set();
+    const activeOrder=state=>state.crossings.filter(id=>relevant.has(id));
+    const neutralOrder=activeOrder(neutral).length>0;
+    const initial=neutralOrder?inputs(drawing.draw(rest,{inspectGeometry:true,occlusion:false}),true):inputs(neutral);
+    const [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[initial.f],[],false,initial.surface,[],initial.compositing),
       sampleAlpha(svg,back,grid,[initial.instance],bridge?omitOutline:siblings,false,initial.surface,footprint,initial.compositing)]);
     const union=new Uint8Array(grid.w*grid.h),otherVisibility=contour?new Uint8Array(union.length):null,samples=[];
     const possible=contour?new Uint8Array(union.length):null;
     async function masksAt(time){
-      const state=drawing.draw(sampleAuthoredMotion(model,time),{animation:true,time,inspectGeometry:true});
-      const {f,later,instance,surface,compositing}=inputs(state);
+      const pose=sampleAuthoredMotion(model,time),context={animation:true,time,inspectGeometry:true},state=drawing.draw(pose,context);
+      const active=activeOrder(state),order=neutralOrder||active.length?active:null;
+      const {f,later,instance,surface,compositing}=order?inputs(drawing.draw(pose,{...context,occlusion:false}),true):inputs(state);
       const alpha=(nodes,exclude=[],clearClip=false,paintIds=[])=>sampleAlpha(svg,back,grid,nodes,exclude,clearClip,surface,paintIds,compositing);
-      const arrays=await Promise.all([alpha([f]),alpha([instance],omitOutline,false,footprint),alpha(later,[f]),hasLocalClip(svg,back)?alpha([instance],omitOutline,true,footprint):null]);
-      return {arrays,surface,compositing};
+      const arrays=await Promise.all([order?null:alpha([f]),alpha([instance],omitOutline,false,footprint),order?null:alpha(later,[f]),hasLocalClip(svg,back)?alpha([instance],omitOutline,true,footprint):null]);
+      if(order)drawing.draw(pose,context);
+      return {arrays,surface,compositing,order};
     }
+    const classify=(masks,direct,visible,candidates)=>masks.order
+      ?orderCandidates(grid,restFront,masks.arrays[1],masks.arrays[3],candidates,visible)
+      :classifyExposure(grid,restFront,...masks.arrays,direct,visible,candidates);
     for(const time of [...new Set(rule.times)].sort((a,b)=>a-b)){
-      const {arrays,surface,compositing}=await masksAt(time);
-      samples.push({time,...classifyExposure(grid,restFront,...arrays,union,otherVisibility,possible),...(surface?{materialTriangles:surface.regions.length}:{}),
-        ...(compositing?{groupOpacity:compositing.groups}: {})});
+      const masks=await masksAt(time),{surface,compositing,order}=masks;
+      samples.push({time,...classify(masks,union,otherVisibility,possible),...(surface?{materialTriangles:surface.regions.length}:{}),
+        ...(compositing?{groupOpacity:compositing.groups}: {}),...(order?{localOrderRules:order}:{})});
     }
     const needed=union.reduce((a,b)=>a+b,0);
     const report={schema:1,sourceRevision:model.revision,sourceHash:model.source.sha256??null,inputSha256:exposureFingerprint(model),rule,referencePose:rest,
@@ -111,7 +120,9 @@ export async function analyzeExposure(model,rule) {
       return report;
     }
     drawing.draw(rest);
-    const continuation=(cells,refine)=>nativeContour(material,svg,rule,grid,frame,restFront,cells,refine,otherVisibility);
+    const reused=contour&&reusedExposureMaterial(model.source.svg,rule);
+    const continuation=(cells,refine)=>reused?{withheld:'同一材质在其他 use 中重复显示，请先拆成独立表面'}:
+      nativeContour(material,svg,rule,grid,frame,restFront,cells,refine,otherVisibility);
     let searchMask=union;
     if(contour){
       const refine=rule.contourMode!=='unsplit';
@@ -134,7 +145,7 @@ export async function analyzeExposure(model,rule) {
       }
     }
     if(report.proposal){
-      const baseline=await sampleRgba(svg,back,grid,[svg],[],false,initial.surface),whole=contour?await wholeNeutral(model,rest):null;
+      const baseline=await sampleComposite(svg,back,grid,initial.surface),whole=contour?await wholeNeutral(model,rest):null;
       Object.assign(report,await verifyRest(baseline,model,report,grid,whole));
       const altered=()=>report.restCheck.changedPixels||report.fullRestCheck?.changedPixels;
       if(altered()&&report.proposal.evidence?.representation==='pitch-bounded'){
@@ -146,16 +157,19 @@ export async function analyzeExposure(model,rule) {
     }
     if(report.proposal&&report.transmission){
       const readSource=async(time,eligible)=>{
-        const {arrays,surface}=await masksAt(time);
-        classifyExposure(grid,restFront,...arrays,null,null,eligible);
-        return sampleRgba(svg,back,grid,[svg],[],false,surface);
+        const masks=await masksAt(time);classify(masks,null,null,eligible);
+        return sampleComposite(svg,back,grid,masks.surface);
       };
-      const {witnessed,evidence}=await transmittedMaterial(exposureDraft(model,report),grid,report,union,readSource);
+      const sourceWithoutFront=samples.some(s=>s.orderCandidates)?()=>{
+        const {surface}=viewOfBack(back,drawing.draw(rest,{inspectGeometry:true}),grid);
+        return sampleWithoutFront(svg,back,visibleInstance(front),grid,surface);
+      }:null;
+      const {witnessed,evidence}=await transmittedMaterial(exposureDraft(model,report),grid,report,union,readSource,sourceWithoutFront);
       Object.assign(report.transmission,evidence);report.missingUnion=needed+evidence.additionalCells;
       drawing.draw(rest);
       const verified=continuation(witnessed,report.proposal.evidence.representation!=='gap-only');
       if(verified.proposal?.d===report.proposal.d){report.proposal=verified.proposal;}
-      else{report.proposal=null;report.withheld='其他衣料透出的真实材质色差未覆盖足够的候选轮廓';}
+      else{report.proposal=null;report.withheld=sourceWithoutFront?(evidence.unattributedCells?'默认姿态单独移走指定前件仍不足以核实此处的底布，请确认共同遮挡':'局部绘序切换后的成品未显露足够的候选轮廓'):'其他衣料透出的真实材质色差未覆盖足够的候选轮廓';}
     }
     if(contour)report.unsupported=report.missingUnion-(report.proposal?.evidence.witnessed??0);
     return report;

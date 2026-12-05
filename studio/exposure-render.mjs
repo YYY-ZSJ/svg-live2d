@@ -75,7 +75,7 @@ async function pixels(outer,width,height) {
 // Copying only the owner pixels avoids cracks from separately antialiased adjoining triangle edges.
 async function materialPixels(scene,grid,surface) {
   const result=new Uint32Array(grid.w*grid.h),maxSide=2048;
-  let id='studio-exposure-scene';while(scene.getElementById(id))id+='-';
+  let id='studio-exposure-scene';while(scene.querySelector('#'+id))id+='-';
   const source=element('g',{id});source.append(scene);
   for(let first=0;first<surface.regions.length;){
     const outer=element('svg'),defs=element('defs'),placements=[];
@@ -99,13 +99,32 @@ async function materialPixels(scene,grid,surface) {
   return new Uint8ClampedArray(result.buffer);
 }
 
-export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[],compositing=null) {
-  const scene=isolate(svg,include,exclude,clearClip,footprint,compositing),v=svg.viewBox.baseVal;
-  for(const [k,n] of Object.entries({x:v.x,y:v.y,width:v.width,height:v.height,preserveAspectRatio:'none'}))scene.setAttribute(k,n);
+function intoMaterial(scene,svg,back,grid,surface) {
   if(surface)return materialPixels(scene,grid,surface);
   const outer=element('svg',{preserveAspectRatio:'none',viewBox:[grid.x,grid.y,grid.w*grid.step,grid.h*grid.step].join(' ')});
   const g=element('g',{transform:svgMatrix(relativeSpace(back,svg))});g.append(scene);outer.append(g);
   return pixels(outer,grid.w,grid.h);
+}
+
+export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[],compositing=null) {
+  const scene=isolate(svg,include,exclude,clearClip,footprint,compositing),v=svg.viewBox.baseVal;
+  for(const [k,n] of Object.entries({x:v.x,y:v.y,width:v.width,height:v.height,preserveAspectRatio:'none'}))scene.setAttribute(k,n);
+  return intoMaterial(scene,svg,back,grid,surface);
+}
+
+export function sampleComposite(svg,back,grid,surface=null) {
+  const stage=svg.ownerSVGElement;
+  if(!stage)return sampleRgba(svg,back,grid,[svg],[],false,surface);
+  const copy=stage.cloneNode(true),size=stage.getBoundingClientRect();
+  copyRenderedStyles(stage,copy);copy.setAttribute('width',size.width);copy.setAttribute('height',size.height);
+  const inSource=element('g',{transform:svgMatrix(relativeSpace(svg,stage))});inSource.append(copy);
+  return intoMaterial(inSource,svg,back,grid,surface);
+}
+
+export async function sampleWithoutFront(svg,back,front,grid,surface) {
+  const before=front.getAttribute('style');
+  try{front.style.setProperty('display','none','important');return await sampleComposite(svg,back,grid,surface);}
+  finally{if(before===null)front.removeAttribute('style');else front.setAttribute('style',before);}
 }
 
 export async function sampleAlpha(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[],compositing=null) {

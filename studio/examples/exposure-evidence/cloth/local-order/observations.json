@@ -1,0 +1,4196 @@
+{
+  "covered": {
+    "candidate": false,
+    "reason": "局部绘序切换后的成品未显露足够的候选轮廓",
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 117,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 104,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 49,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 45,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 45,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 49,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 104,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 117,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "e2bb56c6470dd418c3ad744f5a7eb33f8c260a34fffc7ca9673d04de7186c088",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 0,
+      "additionalCells": 0,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          73,
+          109,
+          117,
+          255
+        ],
+        "display": [
+          73,
+          109,
+          117,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          73,
+          109,
+          117,
+          255
+        ],
+        "display": [
+          73,
+          109,
+          117,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          73,
+          109,
+          117,
+          255
+        ],
+        "display": [
+          73,
+          109,
+          117,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    }
+  },
+  "visible": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 709,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1578,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2512,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2441,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2437,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2437,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2441,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2512,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1578,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 709,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "f1d3af35338b96764df4ad8b756d45a03ac86a1e1aa45e38fdaa97dfab4f094a",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 27,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5998,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5998,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          75,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  },
+  "opaque-at-rest": {
+    "candidate": false,
+    "reason": "默认姿态单独移走指定前件仍不足以核实此处的底布，请确认共同遮挡",
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 709,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1578,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2512,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2441,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2437,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2437,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2441,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2512,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1578,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 709,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "1"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "1"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "18c9457c9702c37cec87636dd8b9e0d3062b46d0071121141da89475b36a1805",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 27,
+      "additionalCells": 0,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 9180
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          75,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    }
+  },
+  "narrow-window": {
+    "candidate": false,
+    "reason": "局部绘序切换后的成品未显露足够的候选轮廓",
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 99,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 361,
+        "different": 372,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 395,
+        "different": 508,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 377,
+        "different": 436,
+        "max": 23
+      },
+      {
+        "pixelsOver8": 359,
+        "different": 415,
+        "max": 23
+      },
+      {
+        "pixelsOver8": 344,
+        "different": 352,
+        "max": 23
+      },
+      {
+        "pixelsOver8": 359,
+        "different": 415,
+        "max": 23
+      },
+      {
+        "pixelsOver8": 377,
+        "different": 436,
+        "max": 23
+      },
+      {
+        "pixelsOver8": 395,
+        "different": 508,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 361,
+        "different": 372,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 99,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "7deee10d3013fdf2267354aaee8b65305e1867b2bd7f2f389d82563fc919bb59",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 23,
+      "additionalCells": 1773,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 1422,
+          "peakDelta": 21
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 1556,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 1459,
+          "peakDelta": 23
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 1388,
+          "peakDelta": 23
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 1365,
+          "peakDelta": 23
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 1388,
+          "peakDelta": 23
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 1459,
+          "peakDelta": 23
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 1556,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 1422,
+          "peakDelta": 21
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          75,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    }
+  },
+  "pair": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 151,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 799,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1578,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2618,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2517,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2462,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2462,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2517,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2618,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1578,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 799,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 151,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": null,
+        "rules": [
+          "local-order"
+        ],
+        "mode": {},
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": null,
+        "rules": [
+          "local-order"
+        ],
+        "mode": {},
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "341fef43d51ff401dc0b226c502ebf3ce445bc7af79f0d7d088c1dad3a13a986",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 27,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5998,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5998,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          75,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  },
+  "mesh": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 201,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 177,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 415,
+        "different": 644,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1258,
+        "different": 1506,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 2110,
+        "different": 2336,
+        "max": 26
+      },
+      {
+        "pixelsOver8": 2373,
+        "different": 2838,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2368,
+        "different": 2785,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2376,
+        "different": 2593,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2368,
+        "different": 2785,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2373,
+        "different": 2838,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2110,
+        "different": 2336,
+        "max": 26
+      },
+      {
+        "pixelsOver8": 1258,
+        "different": 1506,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 415,
+        "different": 644,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 177,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 201,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "b897d3ebdc8152c7803014560e235d5993a8ceac71668be57092073d649ccbab",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 27,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 1652,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 4798,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 8162,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 8162,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 4798,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 1652,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          193.3823529411765,
+          168.08823529411765
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 1,
+        "pixel": [
+          197.76470588235293,
+          168.1764705882353
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          126,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          193.3823529411765,
+          168.08823529411765
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  },
+  "offset-mesh": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 201,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 177,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 415,
+        "different": 644,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1258,
+        "different": 1505,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 2110,
+        "different": 2334,
+        "max": 26
+      },
+      {
+        "pixelsOver8": 2374,
+        "different": 2834,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2368,
+        "different": 2784,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2376,
+        "different": 2589,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2368,
+        "different": 2784,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2374,
+        "different": 2834,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2110,
+        "different": 2334,
+        "max": 26
+      },
+      {
+        "pixelsOver8": 1258,
+        "different": 1505,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 415,
+        "different": 644,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 177,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 201,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "fddb6df5477340c02fade7b1f36258673521d3d26ae7f0afcb008eddfce9037c",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 27,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 1652,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 4798,
+          "peakDelta": 22
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 8163,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 8163,
+          "peakDelta": 27
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 4798,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 1652,
+          "peakDelta": 22
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          318,
+          114
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          322.38235294117646,
+          114.08823529411765
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 1,
+        "pixel": [
+          326.7647058823529,
+          114.1764705882353
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          126,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          322.38235294117646,
+          114.08823529411765
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 2,
+        "pixel": [
+          318,
+          114
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 225,
+      "height": 130,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  },
+  "rotated-mesh": {
+    "candidate": false,
+    "reason": "候选改变了静止画面，请细化接触轮廓",
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 321,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 359,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 424,
+        "max": 5
+      },
+      {
+        "pixelsOver8": 425,
+        "different": 901,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 1251,
+        "different": 1742,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 2116,
+        "different": 2609,
+        "max": 26
+      },
+      {
+        "pixelsOver8": 2372,
+        "different": 2880,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2373,
+        "different": 2881,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2384,
+        "different": 2872,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2373,
+        "different": 2881,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2372,
+        "different": 2880,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2116,
+        "different": 2609,
+        "max": 26
+      },
+      {
+        "pixelsOver8": 1251,
+        "different": 1742,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 425,
+        "different": 901,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 424,
+        "max": 5
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 359,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 321,
+        "max": 1
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "9ef80d6182cce2ffce424aa6ff37648b7516cdd06e58139521b70bc8860c13dc",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          318.2842990396925,
+          113.4884814492388
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          322.6422855922639,
+          113.95832820699397
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 1,
+        "pixel": [
+          327.00027214483526,
+          114.42817496474919
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          75,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          322.6422855922639,
+          113.95832820699397
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 2,
+        "pixel": [
+          318.2842990396925,
+          113.4884814492388
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 225,
+      "height": 130,
+      "changedPixels": 101,
+      "maxError": 2
+    }
+  },
+  "reversed-default": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 824,
+        "max": 106
+      },
+      {
+        "pixelsOver8": 1575,
+        "different": 1578,
+        "max": 132
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2622,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2441,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2391,
+        "different": 2437,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2391,
+        "different": 2437,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2441,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2622,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 1575,
+        "different": 1578,
+        "max": 132
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 824,
+        "max": 106
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "fdccd617e99ed353c0326c1ba90bcd40062b7392d8544144dbc73f9f74870fda",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 151,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.125,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2250,
+          "peakDelta": 107
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 6015,
+          "peakDelta": 133
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 151
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 6015,
+          "peakDelta": 133
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2250,
+          "peakDelta": 107
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 1.875,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 2,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          120,
+          127,
+          158,
+          255
+        ],
+        "display": [
+          121,
+          128,
+          159,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          120,
+          127,
+          158,
+          255
+        ],
+        "display": [
+          120,
+          128,
+          159,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          120,
+          127,
+          158,
+          255
+        ],
+        "display": [
+          121,
+          128,
+          159,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  },
+  "authored-use": {
+    "candidate": false,
+    "reason": "同一材质在其他 use 中重复显示，请先拆成独立表面",
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 97,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 141,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 731,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1621,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2581,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2441,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2437,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2300,
+        "different": 2437,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2334,
+        "different": 2441,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2581,
+        "max": 27
+      },
+      {
+        "pixelsOver8": 1500,
+        "different": 1621,
+        "max": 22
+      },
+      {
+        "pixelsOver8": 540,
+        "different": 731,
+        "max": 21
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 141,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 97,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "644a55d46c676f0d20db142990b2735a8e2ad2a6dd627b82694b0c4f853dbf3b",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9180
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          75,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          75,
+          91,
+          126,
+          255
+        ],
+        "display": [
+          76,
+          92,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": null
+  },
+  "separate-group": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 824,
+        "max": 106
+      },
+      {
+        "pixelsOver8": 1575,
+        "different": 1578,
+        "max": 132
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2578,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2441,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2391,
+        "different": 2437,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2391,
+        "different": 2437,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2441,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2578,
+        "max": 151
+      },
+      {
+        "pixelsOver8": 1575,
+        "different": 1578,
+        "max": 132
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 824,
+        "max": 106
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "7474f2e3dc2b54ad177bd008017ce9c6470a7799e993f6432d6440be350cc732",
+    "evaluatedFixtureSha256": "2243db92ee95c80a009deb27f3384adeb6010fb0eeb6074007214255c920cbac",
+    "proof": null,
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          120,
+          127,
+          158,
+          255
+        ],
+        "display": [
+          121,
+          128,
+          159,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          186,
+          177
+        ],
+        "local": [
+          120,
+          127,
+          158,
+          255
+        ],
+        "display": [
+          120,
+          128,
+          159,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          187.5,
+          172.5
+        ],
+        "local": [
+          120,
+          127,
+          158,
+          255
+        ],
+        "display": [
+          121,
+          128,
+          159,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          189,
+          168
+        ],
+        "local": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "display": [
+          120,
+          73,
+          93,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  },
+  "sleeve": {
+    "candidate": true,
+    "reason": null,
+    "missingToComplete": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 224,
+        "different": 231,
+        "max": 77
+      },
+      {
+        "pixelsOver8": 675,
+        "different": 689,
+        "max": 91
+      },
+      {
+        "pixelsOver8": 1082,
+        "different": 1104,
+        "max": 101
+      },
+      {
+        "pixelsOver8": 1142,
+        "different": 1167,
+        "max": 102
+      },
+      {
+        "pixelsOver8": 1143,
+        "different": 1201,
+        "max": 102
+      },
+      {
+        "pixelsOver8": 1139,
+        "different": 1173,
+        "max": 102
+      },
+      {
+        "pixelsOver8": 1143,
+        "different": 1201,
+        "max": 102
+      },
+      {
+        "pixelsOver8": 1142,
+        "different": 1167,
+        "max": 102
+      },
+      {
+        "pixelsOver8": 1082,
+        "different": 1104,
+        "max": 101
+      },
+      {
+        "pixelsOver8": 675,
+        "different": 689,
+        "max": 91
+      },
+      {
+        "pixelsOver8": 224,
+        "different": 231,
+        "max": 77
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "orderAtPoses": [
+      {
+        "t": 0,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      },
+      {
+        "t": 0.5,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 1,
+        "root": "",
+        "rules": [
+          "local-order"
+        ],
+        "mode": {
+          "local-order": "vector"
+        },
+        "otherOpacity": "1"
+      },
+      {
+        "t": 2,
+        "root": null,
+        "rules": [],
+        "mode": {},
+        "otherOpacity": "0"
+      }
+    ],
+    "importedSvgSha256": "c5faea18449b18944d87bb803ff37cf94cc2847e3d9c27811b003a149679dc7a",
+    "evaluatedFixtureSha256": "9048ee9d3b1a124032f5cbf62018d8a197f680331b01f87d7b15f7811c85cafa",
+    "proof": {
+      "directCells": 0,
+      "possibleCells": 9352,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 103,
+      "additionalCells": 6541,
+      "poses": [
+        {
+          "time": 0.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        },
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 1195,
+          "peakDelta": 78
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 3862,
+          "peakDelta": 92
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 6241,
+          "peakDelta": 102
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 103
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 103
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 103
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 103
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 103
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 6241,
+          "peakDelta": 102
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 3862,
+          "peakDelta": 92
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 1195,
+          "peakDelta": 78
+        },
+        {
+          "time": 1.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 0
+        }
+      ],
+      "defaultFrontRemoval": true,
+      "unattributedCells": 0
+    },
+    "localAgainstOutputPixels": [
+      {
+        "time": 0,
+        "pixel": [
+          373.8276218397744,
+          700.4409747946585
+        ],
+        "local": [
+          215,
+          188,
+          133,
+          255
+        ],
+        "display": [
+          215,
+          188,
+          133,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 0.5,
+        "pixel": [
+          375.193741882947,
+          700.9532698235712
+        ],
+        "local": [
+          156,
+          155,
+          126,
+          255
+        ],
+        "display": [
+          157,
+          156,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 1,
+        "pixel": [
+          376.5598619261196,
+          701.4655648524839
+        ],
+        "local": [
+          156,
+          155,
+          126,
+          255
+        ],
+        "display": [
+          156,
+          155,
+          126,
+          255
+        ],
+        "error": 0
+      },
+      {
+        "time": 1.5,
+        "pixel": [
+          375.193741882947,
+          700.9532698235712
+        ],
+        "local": [
+          156,
+          155,
+          126,
+          255
+        ],
+        "display": [
+          157,
+          156,
+          127,
+          255
+        ],
+        "error": 1
+      },
+      {
+        "time": 2,
+        "pixel": [
+          373.8276218397744,
+          700.4409747946585
+        ],
+        "local": [
+          215,
+          188,
+          133,
+          255
+        ],
+        "display": [
+          215,
+          188,
+          133,
+          255
+        ],
+        "error": 0
+      }
+    ],
+    "neutralCheck": {
+      "width": 365,
+      "height": 443,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "afterReopen": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 31,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 31,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ]
+  }
+}
