@@ -1,4 +1,5 @@
 import {makeCurveRig} from './skin-curve.mjs';
+import {makeCurveSheets} from './skin-curve-sheet.mjs';
 
 export function checkCurveDefinitions(rig,index,checkCage) {
   const curves=rig.curves??[];
@@ -7,7 +8,9 @@ export function checkCurveDefinitions(rig,index,checkCage) {
   const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
   function stations(uu){return uu.length>=2&&uu[0]===0&&uu.at(-1)===1&&uu.every((s,i)=>Number.isFinite(s)&&(!i||s>uu[i-1]));}
   const targets=new Set(curves.map(c=>c.target));
-  require(targets.size===curves.length,'每个目标只可指定一束中线');
+  const byId=new Map(curves.map(c=>[c.id,c]));
+  const singles=new Set(curves.filter(c=>!c.sheet).map(c=>c.target));
+  for(const target of singles)require(curves.filter(c=>c.target===target).length===1,'同一对象的多束中线需要显式确认连续材料');
   for (const c of curves){
     require(['g','path','use','polygon','polyline','rect','ellipse','circle'].includes(index.get(c.target)?.[0]),'绘制对象 '+c.target);
     require(Array.isArray(c.spine)&&c.spine.length>=3&&c.spine.every((p,i)=>pair(p)&&(!i||Math.hypot(p[0]-c.spine[i-1][0],p[1]-c.spine[i-1][1])>1e-8)),c.id+' 需要至少三个不同的连续节点');
@@ -25,10 +28,18 @@ export function checkCurveDefinitions(rig,index,checkCage) {
     require(c.segments==null||Number.isInteger(c.segments)&&c.segments>=2&&c.segments<=96,'均匀截面数');
     if(c.parent)require(typeof c.parent.id==='string'&&Number.isFinite(c.parent.at)&&c.parent.at>=0&&c.parent.at<=1&&
       pair(c.parent.span)&&c.parent.span[0]>=-1&&c.parent.span[1]<=1&&c.parent.span[0]<c.parent.span[1],'连接区间');
+    if(c.sheet!=null){
+      require(c.sheet.material==='continuous','共同材质必须显式确认连续');
+      const trim=c.sheet.trim??{};
+      require(typeof trim==='object'&&!Array.isArray(trim)&&Object.entries(trim).every(([key,rail])=>
+        ['start','end'].includes(key)&&Array.isArray(rail)&&rail.length>=2&&rail.every((p,i)=>pair(p)&&(!i||Math.hypot(p[0]-rail[i-1][0],p[1]-rail[i-1][1])>1e-8))),'材料静止分界需要有效折线');
+    }
+    if(c.parent)require(Boolean(c.sheet)===Boolean(byId.get(c.parent.id)?.sheet),'独立绘片与共同材料不能直接共用曲线截面');
     require(!(rig.skins??[]).find(s=>s.target===c.target)?.mesh,'同一目标的曲线和手绘网格只能选一个');
     function separate(n){for(const child of n.slice(2).filter(Array.isArray)){require(!targets.has(child[1].id),'互相穿插的发束需要独立绘制片段');separate(child);}}
     separate(index.get(c.target));
   }
   const graph=makeCurveRig(rig);
   for(const r of graph.items.values())checkCage(r.mesh);
+  for(const sheet of makeCurveSheets(graph.items).values())checkCage(sheet.mesh);
 }

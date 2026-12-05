@@ -1,6 +1,7 @@
 import {at,invert,mul,unit} from './geometry.mjs';
 import {element,transform} from './svg-dom.mjs';
 import {signedArea} from './keyforms.mjs';
+import {trianglePixelRuns,runPath} from './skin-pixel-ownership.mjs';
 
 const near=(a,b)=>Math.abs(a-b)<=1e-7;
 export const nearUnit=m=>m.every((n,i)=>near(n,unit[i]));
@@ -58,18 +59,20 @@ export function cageMotion(mesh,posed) {
 
 // Each triangle samples the entire styled SVG object in its bind-space window.
 // The authoring subtree and its paint servers remain live and unique in the DOM.
-export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances) {
+export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,continuousMaterial=false) {
   const holder=element('g',{id:fresh(),'data-model-surface':node.id}), tiles=element('g',{style:'isolation:isolate'});
   const hiddenSource=element('g',{display:'none'}), pieces=[];
   const localInverse=invert(local),perimeter=meshPerimeter(mesh.triangles);
   for (const t of mesh.triangles) {
     const clipId=fresh(),clip=element('mask',{id:clipId,'mask-type':'alpha',maskContentUnits:'userSpaceOnUse'});
-    const polygon=element('polygon',{fill:'white','shape-rendering':'crispEdges'});clip.append(polygon);defs.append(clip);
+    const polygon=element('polygon',{fill:'white','shape-rendering':'crispEdges'});
+    const mask=continuousMaterial?element('path',{fill:'white','shape-rendering':'crispEdges'}):polygon;
+    clip.append(mask);defs.append(clip);
     const piece=element('g',{mask:'url(#'+clipId+')','data-model-triangle':node.id}),mapping=element('g');
     const instance=element('use',{href:'#'+node.id,'data-model-object':node.id});
     mapping.append(instance);pickRegions.set(instance,{source:node.id,piece,polygon});
     const outer=t.map((v,i)=>perimeter.has(edgeKey(v,t[(i+1)%3])));
-    piece.append(mapping);tiles.append(piece);pieces.push({mapping,polygon,t,outer});
+    piece.append(mapping);tiles.append(piece);pieces.push({mapping,polygon,mask,t,outer});
   }
   holder.append(hiddenSource,tiles);
   return {
@@ -80,8 +83,17 @@ export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances)
       // All neighbouring clips use the identical destination vertex, in one parent space.
       // Computing separate transformed rest clips can leave subpixel cracks between them.
       const coords=vertices.map(p=>at(local,p)),view=holder.parentElement.getScreenCTM(),screen=[view.a,view.b,view.c,view.d,view.e,view.f],back=invert(screen);
-      pieces.forEach(({mapping,polygon,t,outer},i)=>{
-        polygon.setAttribute('points',coverageTriangle(t.map(j=>coords[j]),outer,screen,back).map(p=>p.join(',')).join(' '));
+      const ratio=node.ownerDocument.defaultView.devicePixelRatio||1;
+      const pixels=continuousMaterial?mul([ratio,0,0,ratio,0,0],screen):null,fromPixels=pixels?invert(pixels):null;
+      const rect=continuousMaterial?defs.ownerSVGElement.getBoundingClientRect():null;
+      const viewport=rect&&{left:Math.floor(rect.left*ratio),top:Math.floor(rect.top*ratio),right:Math.ceil(rect.right*ratio),bottom:Math.ceil(rect.bottom*ratio)};
+      pieces.forEach(({mapping,polygon,mask,t,outer},i)=>{
+        const boundary=coverageTriangle(t.map(j=>coords[j]),outer,screen,back);
+        polygon.setAttribute('points',boundary.map(p=>p.join(',')).join(' '));
+        if(continuousMaterial){
+          mask.setAttribute('d',runPath(trianglePixelRuns(boundary.map(p=>at(pixels,p)),viewport)));
+          transform(mask,fromPixels);
+        }
         transform(mapping,mul(local,mul(matrices[i],localInverse)));
       });
     },

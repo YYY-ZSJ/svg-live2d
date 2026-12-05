@@ -6,6 +6,7 @@ import {cageMotion,makeSkinSurface,nearUnit} from './skin-surface.mjs';
 import {selectorAppearance,authoredInstances,drawVisibility} from './skin-appearance.mjs';
 import {bindSpringTransform} from './dynamics-transform.mjs';
 import {makeCurveRig,curveEdge,matchEdge} from './skin-curve.mjs';
+import {makeCurveSheets} from './skin-curve-sheet.mjs';
 import {bindPathGuides} from './skeleton-path-dom.mjs';
 import {bindSlots} from './modeling-outfits.mjs';
 import {meshLinkFrame,meshLinkSource,linkedSurface} from './modeling-mesh-links.mjs';
@@ -52,6 +53,11 @@ function surfaceRecord(id,get,spaces,rig,svg,instances) {
   return {id,node,root,rootInverse:invert(root),local,forms,skin,spring:null,
     direct:bindSpringTransform(node),visibility:drawVisibility(node),instances:instances.get(id)??[],
     appearance:skin?.mesh?selectorAppearance(svg,node):null};
+}
+
+function curveMesh(record,mesh) {
+  const m=record.rootInverse,mirrored=m[0]*m[3]<m[1]*m[2];
+  return {vertices:mesh.vertices.map(p=>at(m,p)),triangles:mirrored?mesh.triangles.map(([a,b,c])=>[a,c,b]):mesh.triangles};
 }
 
 function localForms(record,pose,curveVertices,control) {
@@ -120,10 +126,16 @@ export function mountModeling(svg,model) {
     const spaces=sourceSpace(svg),instances=authoredInstances(svg);
     for (const id of ids) records.push(surfaceRecord(id,get,spaces,rig,svg,instances));
     const byId=new Map(records.map(r=>[r.id,r]));
+    for(const [id,sheet] of makeCurveSheets(curves.items)){
+      const r=byId.get(id);r.curveSheet=sheet;
+      r.skin={...r.skin,mesh:curveMesh(r,sheet.mesh)};
+      r.appearance??=selectorAppearance(svg,r.node);
+    }
     for (const c of curves.items.values()){
+      if(c.source.sheet)continue;
       const r=byId.get(c.source.target);
       r.curve=c;
-      r.skin={...r.skin,mesh:{vertices:c.mesh.vertices.map(p=>at(r.rootInverse,p)),triangles:c.mesh.triangles}};
+      r.skin={...r.skin,mesh:curveMesh(r,c.mesh)};
       r.appearance??=selectorAppearance(svg,r.node);
       if(c.source.parent)r.curveParent=byId.get(curves.items.get(c.source.parent.id).source.target);
     }
@@ -156,7 +168,7 @@ export function mountModeling(svg,model) {
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
-    return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances);
+    return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet));
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {
     guides.reset();
@@ -173,7 +185,7 @@ export function mountModeling(svg,model) {
       const weld=edge?.map(p=>at(invert(base),p));
       const fitEdges=r.sharedEdges?pts=>placeSharedEdges(pts,r.sharedEdges,screens,base,sharedEdges):null;
       const result=r.link?linkedSurface(r,masterPoints.get(r.link.master),mul(invert(base),screen),ancestor):
-        sampleSurface(r,pose,skeleton,ancestor,{curveVertices:curvePose.get(r.curve?.id)?.vertices,weldTo:weld,controls:controlPose,fitEdges});
+        sampleSurface(r,pose,skeleton,ancestor,{curveVertices:r.curveSheet?.posed(curvePose)??curvePose.get(r.curve?.id)?.vertices,weldTo:weld,controls:controlPose,fitEdges});
       absolute.set(r,result.absolute);
       showSurface(r,result,visible.get(r.id),ensureMesh);
       if(r.hasLinks){
@@ -187,6 +199,7 @@ export function mountModeling(svg,model) {
           const rootSpace=mul(toSvg,screen),points=result.affine?source:result.posedVertices;
           meshes[r.id].vertices=result.posedVertices;
           meshes[r.id].surfaceMap={source,triangles,svg:points.map(p=>at(rootSpace,p))};
+          if(r.curveSheet)meshes[r.id].curveRegions=r.curveSheet.regions;
         }
         if(result.motion.folds.length){
           folded[r.id]=result.motion.folds;foldDetails[r.id]=foldedFaces(r.skin.mesh,result.posedVertices,result.motion.folds);

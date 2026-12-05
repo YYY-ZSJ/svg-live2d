@@ -1,5 +1,6 @@
 import {at,mul,rad,unit} from './geometry.mjs';
 import {driverValue} from './skeleton.mjs';
+import {sectionTrimKnots} from './skin-curve-sheet.mjs';
 
 const lerp=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);
 const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -70,7 +71,7 @@ export function matchEdge(from,to) {
 
 function bindCurve(c,children,parameters) {
   const arc=arcTable(c.spine,c.tolerance??.3),regular=Math.max(2,c.segments??12);
-  const samples=[...arc.u,...c.controls.map(p=>p.u),...c.widths.map(w=>w[0]),...children.map(ch=>ch.parent.at),...Array.from({length:regular+1},(_,i)=>i/regular)];
+  const samples=[...arc.u,...sectionTrimKnots(c,arc),...c.controls.map(p=>p.u),...c.widths.map(w=>w[0]),...children.map(ch=>ch.parent.at),...Array.from({length:regular+1},(_,i)=>i/regular)];
   const knots=[...new Set(samples)].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>1e-8),u=[0];
   const controlU=c.controls.map(k=>k.u),drivers=c.controls.map(k=>{
     const coeffs=new Map();
