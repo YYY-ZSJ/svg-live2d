@@ -6,14 +6,16 @@
 | --- | --- | --- |
 | 曲边缺口，原渐变材质 | [同帧 A/B/C 对照](curved.png) | [逐帧误差与分类](curved.json) |
 | 直边缺口，原渐变材质 | [同帧 A/B/C 对照](straight.png) | [逐帧误差与分类](straight.json) |
+| 非线性后衣片，原渐变材质 | [同帧三栏](mesh.png) · [48 帧回放](mesh.mp4) | [坐标、分类和逐帧差异](mesh.json) · [可编辑补片](mesh.svgrig.json) |
 | 粉发裙边，完整大腿 | [接触区域及采样范围](../../exposure-pink.json) | [九个姿态的实际 SVG alpha](pink.json) |
 
 打开曲边条件下保存的工程，可选中 `garment-contact-completion` 继续改轮廓。`exposures` 记录确认说明、采样条件和推定来源。受控试件和素材由验收脚本生成。粉发原图及裙腿归属使用现有工程中的作者记录。[可编辑补片工程](curved.svgrig.json) · [源采样与复现说明](../../exposure.md)
 
-在仓库根目录运行以下命令可重新生成三组证据。
+在仓库根目录运行以下命令可重新生成各组证据。
 
 ```powershell
 python -X utf8 studio/test_exposure.py ./显露验收/曲边
 python -X utf8 studio/test_exposure.py ./显露验收/直边 --shape straight
+python -X utf8 studio/test_exposure.py ./显露验收/网格 --shape mesh
 python -X utf8 studio/exposure.py studio/examples/pink-costume.svgrig.json studio/exposure-pink.json ./显露验收/粉发.json
 ```

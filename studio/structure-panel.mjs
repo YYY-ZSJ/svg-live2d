@@ -40,6 +40,15 @@ export function mountStructurePanel({host,model,selected,select,dispatch,notify,
     } finally {vision.disabled=false;}
   });
   if(!vision.hidden){
+    vision.insertAdjacentHTML('afterend','<button data-paint>用已确认部件的颜色建议归属</button>');
+    action('paint',async()=>{
+      const button=field('paint');button.disabled=true;
+      try {
+        const value=await service({op:'structure.reviewPaint'});
+        await dispatch({op:'structure.import',value});
+        notify('已生成 '+value.localAppearanceReview.candidateCount+' 个待复核的颜色归属建议');
+      } finally {button.disabled=false;}
+    });
     vision.insertAdjacentHTML('afterend','<button data-raster>从图片生成矢量工程</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
     const input=field('image'),button=field('raster');
     button.onclick=()=>input.click();

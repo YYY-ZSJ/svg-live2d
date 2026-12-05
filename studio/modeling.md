@@ -62,3 +62,7 @@ python -X utf8 studio/verify_pink.py "$env:TEMP/pink-evidence"
 粉发工程的独立原始 SVG、默认姿态及循环接点在固定 561 × 701 视口的最大像素差均为 0。前腿爱心在 96 帧中有 12,044 个网格取样可见，52 个由真实裙面覆盖。前梢改绑手腕时，在正负极限检查的活动遮罩误差小于 0.00004 屏幕像素。[粉发成片](examples/pink-evidence/combined.mp4) · [关键姿态](examples/pink-evidence/poses.jpg) · [裙边与爱心](examples/pink-evidence/hem-heart.jpg) · [实测记录](examples/pink-evidence/verification.json)
 
 粉发工程沿用人工分层原画和人工骨点，38 条中线取自源 SVG。分叉示例是人工构造的数值夹具。完整创作质量、隐藏原形和未见角色自动识别需要独立数据验证。
+
+## 从角色原有中线建立非线性发束绑定
+
+水晶精灵的后发束含两条原始路径。在结构面板选择“沿静止中线弯曲”，或提交 `{"op":"structure.bind","id":"back_hair_R1","parameter":"swing","control":"curve"}`。工具读取现有中线、采样原轮廓和描边范围。若宽束的法向截面会相交，而中线在根梢轴上的投影单调，则用平行截面包住源图；未满足条件的形状需要给出可用的中线或调整表面。角域仍为 ±20°。41 个姿态下根部截面实测误差 0，极限距最佳全局仿射模型 4.16 个 SVG 单位，草案与提交、保存前后静止播放的像素差均为 0。[实测](modeling-evidence/curve-binding.json) · [三个姿态](modeling-evidence/curve-poses.png) · [复现脚本](test_auto_curve.py)

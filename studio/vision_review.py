@@ -1,0 +1,97 @@
+"""Suggest local, similarly painted surfaces using only explicitly reviewed source objects."""
+import argparse
+import collections
+import copy
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import cv2
+import numpy as np
+from vision_capture import grab
+from observe import HERE
+
+# CIE Lab (D65). Flat nearby paint can support a candidate; similar outlines and white paper cannot establish a part.
+MAX_COLOR_DISTANCE=12
+MAX_SPREAD=10
+MAX_CENTER_DISTANCE=.48
+MIN_SEPARATION=3
+MIN_PIXELS=12
+
+
+def appearance(model,codes,table,rgb):
+    """Aggregate actual visible pixels for source leaves and any candidate group that owns those leaves."""
+    members={}
+    def leaves(node):
+        if not isinstance(node,list):return []
+        nodes=[node[1].get("id")]+[k for child in node[2:] for k in leaves(child)]
+        if node[1].get("id"):members[node[1]["id"]]=nodes
+        return nodes
+    leaves(model["source"]["svg"])
+    code=codes.ravel();order=np.argsort(code,kind="stable");values=code[order]
+    runs=np.split(order,np.flatnonzero(np.diff(values))+1)
+    by_id={table[int(code[g[0]])]:g for g in runs if len(g) and int(code[g[0]]) in table}
+    lab=cv2.cvtColor(rgb.astype(np.float32)/255,cv2.COLOR_RGB2LAB).reshape(-1,3)
+    h,w=codes.shape;scale=math.hypot(w,h);out={}
+    for part in model["structure"]["parts"]:
+        ids={leaf for target in part["targets"] for leaf in members.get(target,[]) if leaf in by_id}
+        if not ids:continue
+        pixels=np.concatenate([by_id[id_] for id_ in sorted(ids)])
+        if len(pixels)<MIN_PIXELS:continue
+        colors=lab[pixels];color=np.median(colors,axis=0)
+        if np.quantile(np.linalg.norm(colors-color,axis=1),.8)>MAX_SPREAD:continue
+        if (color[0]<12 or color[0]>96) and np.hypot(*color[1:])<8:continue
+        y,x=np.unravel_index(pixels,(h,w))
+        out[part["id"]]=(color,np.array([np.median(x),np.median(y)])/scale)
+    return out
+
+
+def hypothesis(sample,seeds,styles):
+    scores=collections.defaultdict(list)
+    color,center=sample
+    for seed in seeds:
+        paint,where=styles[seed["id"]]
+        delta=float(np.linalg.norm(color-paint));dist=float(np.linalg.norm(center-where))
+        if delta<=MAX_COLOR_DISTANCE and dist<=MAX_CENTER_DISTANCE:
+            scores[seed["kind"]].append((delta+12*dist,seed["id"],delta,dist))
+    ranked=sorted((min(values),kind) for kind,values in scores.items())
+    if not ranked or (len(ranked)>1 and ranked[1][0][0]-ranked[0][0][0]<MIN_SEPARATION):return None
+    (_,id_,delta,dist),kind=ranked[0]
+    return {"kind":kind,"seed":id_,"deltaE76":round(delta,3),"normalizedDistance":round(dist,4)}
+
+
+def refine(project):
+    model=json.loads(project.read_text("utf8"));s=copy.deepcopy(model.get("structure"))
+    if not s:raise ValueError("请先生成结构候选并确认少量可见部件")
+    fp=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(project)]))["sha256"]
+    if s.get("sourceFingerprint")!=fp:raise ValueError("源图或画幅已改动，请重新分析后复核")
+    size=s.get("reference",{}).get("pixelSize",[640])
+    rgb,codes,table=grab(project,model["view"],max(size));styles=appearance(model,codes,table,rgb)
+    seeds=[p for p in s["parts"] if p["status"]=="confirmed" and p["id"] in styles and
+           p.get("confirmation",{}).get("sourceFingerprint")==fp and p["kind"] not in ("unknown","background")]
+    if not seeds:raise ValueError("请确认一个有充分可见像素的实色部件作为依据")
+    changed=0
+    for part in s["parts"]:
+        if part["status"] in ("confirmed","rejected"):continue
+        if "appearancePrior" in part:
+            part.update(part.pop("appearancePrior"));part.pop("appearanceSuggestion",None)
+        sample=styles.get(part["id"]);match=hypothesis(sample,seeds,styles) if sample is not None else None
+        if match is None or match["kind"]==part["kind"]:continue
+        prior={k:copy.deepcopy(part[k]) for k in ("kind","status","confidence","evidence")}
+        part.update(kind=match["kind"],status="candidate",appearancePrior=prior,appearanceSuggestion=match,
+                    confidence=round(max(0.,1-match["deltaE76"]/MAX_COLOR_DISTANCE),4),
+                    evidence=[*part["evidence"],"candidate from nearby paint of reviewed "+match["seed"]])
+        changed+=1
+    s["sourceRevision"]=model["revision"]
+    s["localAppearanceReview"]={"method":"local-visible-Lab","sourceFingerprint":fp,"seeds":[p["id"] for p in seeds],
+                                "candidateCount":changed,"confidenceMeaning":"paint similarity only"}
+    return s
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("project",type=Path);parser.add_argument("output",type=Path)
+    args=parser.parse_args()
+    if args.project.resolve()==args.output.resolve():parser.error("候选结果需另存")
+    result=refine(args.project);args.output.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf8")
+    print(json.dumps(result["localAppearanceReview"],ensure_ascii=False))

@@ -61,8 +61,8 @@ export async function serve(file,port) {
       if(cmd.expectRevision!==revision)return json({error:'工程版本冲突',revision},409);
       if(route==='/api/preview')return json(documentSession(m).preview(cmd));
       if(cmd.op==='structure.fromRaster')return json(await reconstructRaster(cmd));
-      if(cmd.op==='structure.vision'){
-        const candidate=await analyzeSnapshot(m);
+      if(cmd.op==='structure.vision'||cmd.op==='structure.reviewPaint'){
+        const candidate=await analyzeSnapshot(m,{reviewPaint:cmd.op==='structure.reviewPaint'});
         if(readModel().revision!==m.revision)return json({error:'视觉分析期间工程已改动，请重试',revision:readModel().revision},409);
         return json(candidate);
       }

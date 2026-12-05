@@ -10,14 +10,15 @@ import {sourceFingerprint} from './source-identity.mjs';
 
 const [op,file,arg,...rest]=process.argv.slice(2);
 async function run() {
-  if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|points|preview|apply|undo|redo|sample|svg|pack|observe|render|serve|live|resources|analyze 工程 [参数]');
+  if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|points|preview|apply|undo|redo|sample|svg|pack|observe|render|serve|live|resources|analyze|review-paint 工程 [参数]');
   if(op==='new'){
     const model=blankProject(arg??'新角色',Number(rest[0]??512),Number(rest[1]??768));
     fs.writeFileSync(file,JSON.stringify(model),{flag:'wx'});return {project:file,view:model.view};
   }
   if(op==='serve') { await serve(file,Number(arg??4173));return; }
-  if(op==='analyze'){
-    const result=spawnSync(process.env.PYTHON??'python',['-B','-X','utf8',path.join(home,'vision_structure.py'),file,arg,...rest],{stdio:'inherit'});
+  if(op==='analyze'||op==='review-paint'){
+    const script=op==='analyze'?'vision_structure.py':'vision_review.py';
+    const result=spawnSync(process.env.PYTHON??'python',['-B','-X','utf8',path.join(home,script),file,arg,...rest],{stdio:'inherit'});
     if(result.error)throw result.error;if(result.status!==0)process.exitCode=result.status??1;return;
   }
   if(op==='live') return postLive(file,JSON.parse(fs.readFileSync(arg==='-'?0:arg,'utf8').replace(/^\uFEFF/,'')));

@@ -14,6 +14,7 @@ export function checkCurveDefinitions(rig,index,checkCage) {
     require(c.space==null||c.space==='svg-rest','坐标系');
     require(Array.isArray(c.widths)&&c.widths.every(p=>pair(p)&&p[1]>0)&&stations(c.widths.map(p=>p[0])),'截面半宽');
     require(c.caps==null||pair(c.caps)&&c.caps.every(v=>v>=0),'根梢端盖长度');
+    require(c.sectionAxis==null||pair(c.sectionAxis)&&Math.abs(Math.hypot(...c.sectionAxis)-1)<1e-6,'平行截面需要单位方向');
     require(Array.isArray(c.controls)&&stations(c.controls.map(k=>k.u)),'沿静止弧长递增的控制站');
     require((c.controls[0].drivers??[]).length===0,'发根截面需要固定');
     for(const k of c.controls)for(const d of k.drivers??[]){

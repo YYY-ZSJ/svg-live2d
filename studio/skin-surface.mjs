@@ -63,7 +63,7 @@ export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances)
   for (const t of mesh.triangles) {
     const clipId=fresh(),clip=element('mask',{id:clipId,'mask-type':'alpha',maskContentUnits:'userSpaceOnUse'});
     const polygon=element('polygon',{fill:'white','shape-rendering':'crispEdges'});clip.append(polygon);defs.append(clip);
-    const piece=element('g',{mask:'url(#'+clipId+')'}),mapping=element('g');
+    const piece=element('g',{mask:'url(#'+clipId+')','data-model-triangle':node.id}),mapping=element('g');
     const instance=element('use',{href:'#'+node.id,'data-model-object':node.id});
     mapping.append(instance);pickRegions.set(instance,{source:node.id,piece,polygon});
     const outer=t.map((v,i)=>perimeter.has(edgeKey(v,t[(i+1)%3])));

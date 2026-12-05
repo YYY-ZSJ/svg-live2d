@@ -103,7 +103,7 @@ function bindCurve(c,children,parameters) {
     const a=segmentTangents[Math.max(0,i-1)],b=segmentTangents[Math.min(i,segmentTangents.length-1)];
     return [Math.cos(a)+Math.cos(b),Math.sin(a)+Math.sin(b)];
   });
-  const tangents=u.map(t=>{const [x,y]=interpolate(arc.u,t,tangentsAt);return Math.atan2(y,x);});
+  const tangents=u.map(t=>{const [x,y]=c.sectionAxis??interpolate(arc.u,t,tangentsAt);return Math.atan2(y,x);});
   const vertices=rings(rest,widths,tangents),triangles=[];
   for(let i=0;i<u.length-1;i++){const j=2*i;triangles.push([j,j+2,j+3],[j,j+3,j+1]);}
   return {id:c.id,source:c,u,rest,widths,mesh:{vertices,triangles},error:arc.error,length:arc.length};
@@ -117,7 +117,8 @@ function bindCaps(r) {
   for (const [i,neighbour,extent] of [[0,1,r.source.caps?.[0]],[last,last-1,r.source.caps?.[1]]]) {
     if(!extent)continue;
     const a=r.rest[i],b=r.rest[neighbour],factor=extent/length(a,b),start=vertices.length,j=2*i;
-    for(const p of vertices.slice(j,j+2))vertices.push(p.map((n,k)=>n+(a[k]-b[k])*factor));
+    const offset=r.source.sectionAxis?.map(n=>n*extent*(i===0?-1:1))??a.map((n,k)=>(n-b[k])*factor);
+    for(const p of vertices.slice(j,j+2))vertices.push(p.map((n,k)=>n+offset[k]));
     station.push(i,i);
     const [lo,hi]=i===0?[start,j]:[j,start];triangles.push([lo,hi,hi+1],[lo,hi+1,lo+1]);
   }

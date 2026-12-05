@@ -7,6 +7,7 @@ import {exposureInput,exposureFingerprint} from './exposure-input.mjs';
 import {indexTree} from './model.mjs';
 import {applyDataChange,nodePath} from './change-data.mjs';
 import {planExposure} from './exposure-commands.mjs';
+import {inverseSurfaceMap,materialRegions} from './exposure-mesh.mjs';
 
 function checkRule(model,r) {
   for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
@@ -15,11 +16,29 @@ function checkRule(model,r) {
 }
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
 
+function viewOfBack(back,observation,grid) {
+  const instance=visibleInstance(back),{meshes,folded}=observation.modeling,mesh=meshes[back.id];
+  if(folded[back.id]?.length)throw Error('后件网格折叠，拒绝逆向推定补片');
+  if(instance===back)return {instance,surface:null};
+  if(!mesh?.surfaceMap)throw Error('找不到后件在此姿态的材料网格');
+  const cells=inverseSurfaceMap(mesh.surfaceMap);
+  return {instance,surface:{cells,regions:materialRegions(cells,grid)}};
+}
+
+function siblingsOfMaterial(back,material) {
+  const exclude=[];
+  for(let n=material;n!==back;n=n.parentElement)for(const other of n.parentElement.children){
+    if(other!==n&&!['defs','style','metadata'].includes(other.localName))exclude.push(other);
+  }
+  return exclude;
+}
+
 async function verifyRest(host,baseline,model,report,grid) {
   const draft=structuredClone(model),changes=planExposure(draft,indexTree(draft.source.svg),{op:'exposure.apply',candidate:report,note:'派生渲染比对'});
   for(const d of changes)applyDataChange(draft,d,'after');
-  const check=mountDrawing(host,draft);check.draw(report.referencePose);
-  const rgba=await sampleRgba(check.svg,check.svg.getElementById(report.rule.back),grid,[check.svg]);
+  const check=mountDrawing(host,draft),back=check.svg.getElementById(report.rule.back);
+  const {surface}=viewOfBack(back,check.draw(report.referencePose,{inspectGeometry:true}),grid);
+  const rgba=await sampleRgba(check.svg,back,grid,[check.svg],[],false,surface);
   let changed=0,maxError=0;
   for(let i=0;i<rgba.length;i+=4){
     const error=Math.max(...[0,1,2,3].map(c=>Math.abs(rgba[i+c]-baseline[i+c])));
@@ -39,25 +58,28 @@ export async function analyzeExposure(model,rule) {
     const front=get(rule.front),back=get(rule.back),material=get(rule.material);
     if(back.localName!=='g'||material.localName!=='path'||!back.contains(material)||front.contains(back)||back.contains(front))throw Error('前后件须相互独立；后件组内需有指定材质路径');
     const rest={};for(const [id,p] of Object.entries(model.rig.parameters))rest[id]=p.default??Math.max(p.min,Math.min(0,p.max));
-    Object.assign(rest,rule.rest??{});drawing.draw(rest);
+    Object.assign(rest,rule.rest??{});const neutral=drawing.draw(rest,{inspectGeometry:true});
     const sourceParent=nodePath(model,rule.material).slice(0,-1).reduce((v,key)=>v[key],model),parentId=sourceParent[1].id;
     if(!parentId)throw Error('材质的源父组需要稳定 ID');
     const parent=get(parentId),patchId=rule.id+'-completion',frame=patchFrame(back,material,parent);
-    function inputs() {
-      if(back.closest('[data-model-surface]')||material.closest('[data-model-surface]'))throw Error('非线性后件需要逐单元逆映射，此接触请改选仿射后件');
-      const f=visibleInstance(front),later=foregroundNeighbors(svg,back);
+    function inputs(observation) {
+      const {instance,surface}=viewOfBack(back,observation,grid),holder=material.closest('[data-model-surface]');
+      if(holder && holder!==instance)throw Error('材质有独立网格，请选择同一运动后件内的材质');
+      const f=visibleInstance(front),later=foregroundNeighbors(svg,instance);
       if(!later.some(s=>s===f||s.contains(f)))throw Error('采样姿态中的绘序与已确认的前后关系不符');
       const current=patchFrame(back,material,parent);
       if(gap(frame.backToMaterial,current.backToMaterial)>1e-4||gap(frame.materialToParent,current.materialToParent)>1e-4)throw Error('材质相对后件有独立变形，请单独分组后检查');
-      return {f,later:later.filter(s=>s!==f)};
+      return {f,instance,surface,later:later.filter(s=>s!==f)};
     }
-    const {f}=inputs(), [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[f]),sampleAlpha(svg,back,grid,[material])]);
+    const initial=inputs(neutral), [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[initial.f],[],false,initial.surface),
+      sampleAlpha(svg,back,grid,[initial.instance],siblingsOfMaterial(back,material),false,initial.surface)]);
     const union=new Uint8Array(grid.w*grid.h),samples=[];
     for(const time of [...new Set(rule.times)].sort((a,b)=>a-b)){
-      drawing.draw(sampleMotion(model,time),{animation:true,time});const {f,later}=inputs();
-      const arrays=await Promise.all([sampleAlpha(svg,back,grid,[f]),sampleAlpha(svg,back,grid,[back]),sampleAlpha(svg,back,grid,later,[f]),
-        hasLocalClip(svg,back)?sampleAlpha(svg,back,grid,[back],[],true):null]);
-      samples.push({time,...classifyExposure(grid,restFront,...arrays,union)});
+      const state=drawing.draw(sampleMotion(model,time),{animation:true,time,inspectGeometry:true});
+      const {f,later,instance,surface}=inputs(state);
+      const alpha=(nodes,exclude=[],clearClip=false)=>sampleAlpha(svg,back,grid,nodes,exclude,clearClip,surface);
+      const arrays=await Promise.all([alpha([f]),alpha([instance]),alpha(later,[f]),hasLocalClip(svg,back)?alpha([instance],[],true):null]);
+      samples.push({time,...classifyExposure(grid,restFront,...arrays,union),...(surface?{materialTriangles:surface.regions.length}:{})});
     }
     const {mask,unsupported}=supportedPixels(grid,union,restMaterial,restFront);
     const traced=traceExposure(grid,mask,frame.backToMaterial),needed=union.reduce((a,b)=>a+b,0);
@@ -67,7 +89,7 @@ export async function analyzeExposure(model,rule) {
       drawing.draw(rest);let paint;
       try{paint=exposurePaint(svg,material,patchId);}catch(e){report.withheld=e.message;return report;}
       report.proposal={id:patchId,...traced,transform:frame.materialToParent,paint,inferred:true};
-      const baseline=await sampleRgba(svg,back,grid,[svg]);report.restCheck=await verifyRest(doc.body,baseline,model,report,grid);
+      const baseline=await sampleRgba(svg,back,grid,[svg],[],false,initial.surface);report.restCheck=await verifyRest(doc.body,baseline,model,report,grid);
       if(report.restCheck.changedPixels){report.proposal=null;report.withheld='候选改变了采样区域的静止像素，请细化接触轮廓';}
     }
     return report;

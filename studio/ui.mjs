@@ -20,7 +20,7 @@ import {mountProjectPanel} from './project-panel.mjs';
 const $=id=>document.getElementById(id);
 const editor=document.body.dataset.mode==='editor';
 let session,drawing,selected,pointIndex=0,time=0,playing=false,clockStart=0,frame=0,mode='pose',showHandle=false,report;
-let sendLive,draftModel;
+let sendLive,draftModel,displayOptions;
 const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
 const notify=text=>{$('msg').textContent=text;};
@@ -32,6 +32,7 @@ function saveAs(name,data,type) {
 function pause() {playing=false;cancelAnimationFrame(frame);$('play').textContent='▶';$('play').setAttribute('aria-label','播放');}
 function display(p, options) {
   report=drawing.draw(p,options);
+  displayOptions=options;
   $('time').value=time;$('current').textContent=time.toFixed(2);
   for(const [name,value] of Object.entries(p)) {
     const field=$('param-'+name);
@@ -143,7 +144,7 @@ function controls(){
 function refreshDepth(){const s=session.model.rig.surfaces.find(v=>v.id===$('surface').value);$('depth').value=s?.depth??'';}
 function snapshot(){
   const m=structuredClone(session.model);
-  m.workspace={time,mode,selected,point:pointIndex};
+  m.workspace={time,mode,playing,selected,point:pointIndex};
   return m;
 }
 function timelineSettings() {
@@ -174,6 +175,7 @@ function loadProject(m) {
   timelineSettings();refreshPanels();
   controls();if(mode==='animation')seek(time);else display(m.pose);
   inspector();layers();historyState();notify(m.source.name+'  ·  SVG');
+  if(w.playing===true&&mode==='animation'&&document.body.dataset.live!=='true')play();
 }
 $('search').oninput=layers;
 function setTransport(t,running,kind='animation'){
@@ -217,7 +219,11 @@ document.addEventListener('keydown',e=>{
   if(!editor||!(e.ctrlKey||e.metaKey)||!['z','y'].includes(e.key.toLowerCase())||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
   e.preventDefault();safe(()=>dispatch({op:e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo'}))();
 });
-window.addEventListener('resize',updateHandle);
+// The antialiasing apron of a deformed SVG surface uses device pixels.
+// A paused pose also needs its screen-space clips refreshed after a layout change.
+new ResizeObserver(([entry])=>{
+  if(report&&!playing&&entry.contentRect.width>0&&entry.contentRect.height>0)display(report.pose,displayOptions);
+}).observe($('board'));
 loadProject(JSON.parse($('project').textContent));
 if(editor){
   const ctx={model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,
@@ -247,4 +253,4 @@ if(document.body.dataset.live==='true'){
       seek(sampled.time);if(c.playing&&!sampled.ended)play();
     }
   });
-}else if(!editor)play();
+}else if(!editor&&session.model.workspace?.playing===undefined)play();

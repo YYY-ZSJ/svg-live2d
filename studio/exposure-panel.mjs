@@ -1,8 +1,9 @@
 import {analyzeExposure} from './exposure.mjs';
 import {element} from './svg-dom.mjs';
-import {relativeSpace,svgMatrix} from './exposure-render.mjs';
+import {visibleInstance} from './exposure-render.mjs';
+import {inverseSurfaceMap,materialPoint} from './exposure-mesh.mjs';
 
-export function mountExposurePanel({host,model,svg,selected,dispatch,preview,restore,notify,saveAs}) {
+export function mountExposurePanel({host,model,svg,selected,dispatch,preview,restore,notify,saveAs,inspectGeometry}) {
   const selectPart=(id,label)=>`<label>${label}<input data-e="${id}"></label><button data-e="pick-${id}">使用所选对象</button>`;
   host.innerHTML='<details><summary>局部显露与补全</summary><label>接触 ID<input data-e="id"></label>'+
     selectPart('front','前件')+selectPart('back','随动后件组')+selectPart('material','后件填色路径')+
@@ -24,12 +25,20 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   action('capture',()=>{
     if(stop){stop();return;}
     const root=svg(),back=root.getElementById(val('back'));if(back?.localName!=='g')throw Error('先选定接触区域所属的后件组');
-    const points=[],line=element('polygon',{fill:'#dc7744','fill-opacity':'.15',stroke:'#ec7943','stroke-width':1.5,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
+    const view=inspectGeometry().modeling,mesh=view.meshes[back.id];
+    const cells=visibleInstance(back)!==back||view.folded[back.id]?.length?inverseSurfaceMap(mesh.surfaceMap,view.folded[back.id]):null;
+    const points=[],drawn=[],line=element('polygon',{fill:'#dc7744','fill-opacity':'.15',stroke:'#ec7943','stroke-width':1.5,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
     root.append(line);
     function point(event){
-      event.preventDefault();event.stopImmediatePropagation();const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(back.getScreenCTM().inverse());
-      points.push([+p.x.toFixed(4),+p.y.toFixed(4)]);el('roi').value=JSON.stringify(points);
-      line.setAttribute('transform',svgMatrix(relativeSpace(root,back)));line.setAttribute('points',points.map(v=>v.join(',')).join(' '));
+      event.preventDefault();event.stopImmediatePropagation();
+      const mouse=new DOMPoint(event.clientX,event.clientY),p=mouse.matrixTransform(root.getScreenCTM().inverse());
+      try{
+        const local=cells?null:mouse.matrixTransform(back.getScreenCTM().inverse());
+        const pair=local?[local.x,local.y]:materialPoint(cells,[p.x,p.y]);
+        points.push(pair.map(n=>+n.toFixed(4)));
+      }
+      catch(e){notify(e.message);return;}
+      drawn.push([p.x,p.y]);el('roi').value=JSON.stringify(points);line.setAttribute('points',drawn.map(v=>v.join(',')).join(' '));
     }
     root.addEventListener('click',point,true);el('capture').textContent='完成圈选';
     stop=()=>{root.removeEventListener('click',point,true);line.remove();el('capture').textContent='在画布圈选';stop=null;};

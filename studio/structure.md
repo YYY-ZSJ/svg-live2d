@@ -40,3 +40,9 @@ node studio/cli.mjs observe ./绑定练习.json ./绑定极限.png --pose '{}'
 实时 `POST /api/command` 支持 `structure.vision`，返回基于当前文件的候选并保持磁盘工程原样；用 `structure.import` 提交。`structure.fromRaster` 接受 `title`、图像 `data` 的 base64、可选 `maxSide` 以及当前 `expectRevision`，返回一份新的可编辑工程。低置信部件可局部确认或拒绝，选择好的发束连接可用 `structure.connection` 登记。确认数据能随工程保存、撤销和重开。
 
 真实实验固定了画幅、输入和动作，分别记录“准确、错误、拒判”。现有角色的动作、划分、独立点位、失败转轴与原图许可见随附记录。可见点评分不能衡量未提供的隐藏轮廓；真实画师修正时间尚待测量。[可见归属及转轴实验](examples/holdout/README.md) · [位图回放与改色证据](examples/holdout/raster-evidence/results.json)
+
+## 根据少量确认提出材质建议
+
+本地会话中先确认可见对象，在结构面板点“用已确认部件的颜色建议归属”。命令行使用 `node studio/cli.mjs review-paint ./已确认工程.json ./待复核候选.json`；HTTP 使用 `structure.reviewPaint`，由 `structure.import` 提交。模型从当前工程已确认的稳定对象找近邻，只对足够可见、色差和空间距离符合条件、异类证据分开的表面提出候选。每个建议带有依据对象、CIELAB 色差、距离及原判断。源指纹失效的确认需要重新核对。该操作可撤销和保存。
+
+第三位作者的独立原图共 41 个点。没有确认时，材质合并版判对 8 个、错 13 个、拒判 20 个。另做四个对象的局部确认，排除这些对象上的全部点后，剩余 34 点的正确数由 8 升至 17，剩余 5 错和 12 个拒判。这组辅助结果只衡量同图操作。[预登记与两个实验](examples/holdout/third/README.md) · [权重准备](vision/README.md)

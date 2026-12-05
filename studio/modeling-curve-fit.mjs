@@ -2,7 +2,8 @@ import {sourceSpaces} from './binding-anchors.mjs';
 import {nodePath} from './change-data.mjs';
 import {contourEdges} from './eye-fit.mjs';
 import {at,mul} from './geometry.mjs';
-import {arcTable} from './skin-curve.mjs';
+import {arcTable,makeCurveRig} from './skin-curve.mjs';
+import {signedArea} from './keyforms.mjs';
 import {parseTransform} from './vector-transform.mjs';
 
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
@@ -58,26 +59,35 @@ function sampleOutline(model,treePath,basis,arc,callback){
   return {paths,points,chordTolerance:err};
 }
 
-function fitEnvelope(model,value,basis) {
+function fitEnvelope(model,value,basis,axis) {
   const arc=arcTable(value.spine,value.tolerance??.3),bins=Math.min(16,Math.max(4,2*value.spine.length));
   const widths=Array(bins+1).fill(0),caps=[0,0];
   const segments=arc.points.slice(1).map((b,i)=>{const a=arc.points[i],v=minus(b,a),l=Math.hypot(...v);return {a,d:v.map(n=>n/l),l};});
+  const coordinates=axis&&arc.points.map(p=>dot(minus(p,arc.points[0]),axis));
+  if(coordinates?.some((v,i)=>i&&v<=coordinates[i-1]))throw Error('中线回折使边缘截面交叉，请分段绑定或手动给出截面');
   const measured=sampleOutline(model,nodePath(model,value.target),basis,arc,(p,pad)=>{
     let nearest=Infinity,selected=0,t=0,along=0,perp=0;
-    for(const [i,{a,d,l}] of segments.entries()){
+    if(axis){
+      const pos=dot(minus(p,arc.points[0]),axis);
+      while(selected<segments.length-1&&coordinates[selected+1]<pos)selected++;
+      t=Math.max(0,Math.min(1,(pos-coordinates[selected])/(coordinates[selected+1]-coordinates[selected])));
+      const {a,d,l}=segments[selected],offset=minus(p,a.map((n,k)=>n+t*d[k]*l));
+      perp=Math.abs(axis[0]*offset[1]-axis[1]*offset[0]);
+      caps[0]=Math.max(caps[0],-pos+pad);caps[1]=Math.max(caps[1],pos-coordinates.at(-1)+pad);
+    }else for(const [i,{a,d,l}] of segments.entries()){
       const offset=minus(p,a),s=dot(offset,d),fraction=Math.max(0,Math.min(1,s/l)),normal=Math.abs(d[0]*offset[1]-d[1]*offset[0]);
       const distance=normal*normal+(s-fraction*l)**2;
       if(distance<nearest){nearest=distance;selected=i;t=fraction;along=s;perp=normal;}
     }
     const u=arc.u[selected]+t*(arc.u[selected+1]-arc.u[selected]),bin=Math.min(bins-1,Math.floor(u*bins));
     widths[bin]=Math.max(widths[bin],perp+pad);widths[bin+1]=Math.max(widths[bin+1],perp+pad);
-    if(selected===0)caps[0]=Math.max(caps[0],-along+pad);
-    if(selected===segments.length-1)caps[1]=Math.max(caps[1],along-segments[selected].l+pad);
+    if(!axis&&selected===0)caps[0]=Math.max(caps[0],-along+pad);
+    if(!axis&&selected===segments.length-1)caps[1]=Math.max(caps[1],along-segments[selected].l+pad);
   });
   // An empty interval can occur where only part of a segmented logical strand is visible.
   const minWidth=Math.max(measured.chordTolerance,Number.EPSILON);
   return {widths:widths.map((v,i)=>[i/bins,Math.max(minWidth,v)]),caps,
-    fit:{method:'source-path-cross-sections',...measured,intervals:bins}};
+    fit:{method:axis?'source-path-parallel-sections':'source-path-cross-sections',...measured,intervals:bins}};
 }
 
 export function prepareCurve(model,index,cmd,value) {
@@ -93,6 +103,15 @@ export function prepareCurve(model,index,cmd,value) {
   if(cmd.fit===true){
     if(!Array.isArray(value.spine)||value.spine.length<3||!value.spine.every(pair))throw Error('请传入至少三个有效的 SVG 静止中线点');
     Object.assign(value,fitEnvelope(model,value,basis));
+    // Inside a wide bend the normals of neighbouring sections can cross even at rest.
+    const isolated={...value,parent:undefined};
+    const {mesh}=makeCurveRig({curves:[isolated],parameters:model.rig.parameters}).items.get(value.id);
+    if(mesh.triangles.some(t=>signedArea(t.map(i=>mesh.vertices[i]))<=1e-8)){
+      const chord=minus(value.spine.at(-1),value.spine[0]),length=Math.hypot(...chord);
+      if(!length)throw Error('闭合中线需分段或手动指定截面');
+      value.sectionAxis=chord.map(n=>n/length);
+      Object.assign(value,fitEnvelope(model,value,basis,value.sectionAxis));
+    }
   }
   return value;
 }

@@ -66,6 +66,9 @@ node --test studio/test-model.mjs studio/test_vector.mjs studio/test_modeling.mj
 python -B -X utf8 studio/test_studio_chain.py ./水晶验收
 python -B -X utf8 studio/verify_pink.py ./粉发验收
 python -B -X utf8 studio/verify_vision_general.py ./可见归属对照
+python -B -X utf8 studio/test_auto_curve.py ./曲线验收
+python -B -X utf8 studio/test_exposure.py ./显露验收 --shape mesh
+python -B -X utf8 studio/verify_holdout.py ./角色初测 --compare-general
 python -B -X utf8 studio/release.py studio/examples/studio-release.json ./Studio.zip
 python -B -X utf8 studio/test_release.py ./Studio.zip ./发行验收.json
 ```

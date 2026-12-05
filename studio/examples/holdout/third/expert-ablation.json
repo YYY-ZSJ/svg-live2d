@@ -1,0 +1,18 @@
+{
+  "general": {
+    "correct": 8,
+    "wrong": 13,
+    "abstained": 20,
+    "expert": false,
+    "sourceHash": "6b927eff834ddd0eb24e93e68e23a15942658bf1daac725b91774dbc47ab5000",
+    "jointsWithPosition": 3
+  },
+  "default": {
+    "correct": 8,
+    "wrong": 13,
+    "abstained": 20,
+    "expert": true,
+    "sourceHash": "6b927eff834ddd0eb24e93e68e23a15942658bf1daac725b91774dbc47ab5000",
+    "jointsWithPosition": 3
+  }
+}

@@ -21,7 +21,7 @@ CURVED='M54 23Q57 13 69 17C75 19 83 12 91 16Q95 33 82 43Q69 49 55 38Q50 30 54 23
 STRAIGHT='M53 14H91V46H53Z'
 
 
-def fixture(tmp,missing,hole,masked=False):
+def fixture(tmp,missing,hole,masked=False,mesh=False):
     key='masked' if masked else 'missing' if missing else 'complete';svg=tmp/(key+'.svg')
     art=ART.format(hole=hole if missing else '')
     if masked:
@@ -31,6 +31,13 @@ def fixture(tmp,missing,hole,masked=False):
     m['rig']['forms']=[{'id':'outer','target':'coat','axes':[{'parameter':'sweep','keys':[0,1]}],'keys':[{'at':[1],'value':{'move':[44,0]}}]},
                        {'id':'inner','target':'rear','axes':[{'parameter':'shift','keys':[-1,0,1]}],'keys':[{'at':[-1],'value':{'move':[-5,-1]}},{'at':[1],'value':{'move':[7,2]}}]}]
     m['animation']={'duration':2,'tracks':{'sweep':[[0,0],[1,1],[2,0]],'shift':[[0,0],[.64,-1],[1.36,1],[2,0]]}}
+    if mesh:
+        vertices=[[-8,-6],[64,-6],[140,-6],[-8,36],[64,36],[140,36],[-8,84],[64,84],[140,84]]
+        triangles=[[0,1,4],[0,4,3],[1,2,5],[1,5,4],[3,4,7],[3,7,6],[4,5,8],[4,8,7]]
+        m['rig']['skins']=[{'id':'rear-grid','target':'rear','mesh':{'vertices':vertices,'triangles':triangles}}]
+        for shape_key in m['rig']['forms'][1]['keys']:
+            direction=shape_key['at'][0]
+            shape_key['value']['offsets']=[[direction*12,direction*8] if i==4 else [0,0] for i in range(len(vertices))]
     project=tmp/(key+'.svgrig.json');project.write_text(json.dumps(m),encoding='utf-8');return project
 
 
@@ -43,10 +50,32 @@ def differences(a,b):
     return {'changed':a.width*a.height-hist[0],'over8':sum(hist[9:]),'max':max(k for k,v in enumerate(hist) if v)}
 
 
+def pick_deformed_material(ui):
+    ui.locator('[data-e="back"]').fill('rear')
+    surface=ui.evaluate('''()=>{const p=studio.seek(1).pose;
+      return studio.preview(p,{time:1,animation:true,inspectGeometry:true}).modeling.meshes.rear.surfaceMap}''')
+    capture=ui.locator('[data-e="capture"]');capture.click()
+    errors=[]
+    for indices in surface['triangles'][1:4]:
+        center=lambda points:[sum(points[i][axis] for i in indices)/3 for axis in (0,1)]
+        svg=center(surface['svg']);source=center(surface['source'])
+        x,y=ui.evaluate('''p=>{const q=new DOMPoint(...p).matrixTransform(document.querySelector('#drawing svg').getScreenCTM());return [q.x,q.y]}''',svg)
+        ui.mouse.click(x,y)
+        local=json.loads(ui.locator('[data-e="roi"]').input_value())[-1]
+        errors.append(max(abs(a-b) for a,b in zip(source,local)))
+    capture.click()
+    assert len(json.loads(ui.locator('[data-e="roi"]').input_value()))==3
+    # Chrome quantizes pointer positions to CSS pixels.
+    assert max(errors)<.5,errors
+    ui.evaluate('studio.seek(0)')
+    return max(errors)
+
+
 def verify(output,shape):
     output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
-        tmp=Path(temp);hole=CURVED if shape=='curved' else STRAIGHT;missing=fixture(tmp,True,hole);full=fixture(tmp,False,hole);masked=fixture(tmp,False,hole,True)
+        tmp=Path(temp);hole=STRAIGHT if shape=='straight' else CURVED;mesh=shape=='mesh'
+        missing=fixture(tmp,True,hole,mesh=mesh);full=fixture(tmp,False,hole,mesh=mesh);masked=fixture(tmp,False,hole,True,mesh)
         for role,project in [('before',missing),('complete',full),('editor',missing),('masked',masked)]:pack(project,tmp/(role+'.html'),'editor' if role=='editor' else 'player')
         with sync_playwright() as api,browser_for(api) as browser:
             opened=lambda name:open_page(browser,tmp/(name+'.html'),(460,270),capture=True)
@@ -56,12 +85,14 @@ def verify(output,shape):
             clipped=opened('masked');masked_report=clipped.evaluate('r=>studio.exposure(r)',RULE);clipped.close()
             mask_peak=max(s['maskedGeometry'] for s in masked_report['samples']);assert masked_report['proposal'] is None and masked_report['missingUnion']==0 and mask_peak>1000,masked_report
             assert checked['proposal'] and checked['proposal']['paint']['gradient'] and checked['missingUnion']>1000,checked
+            if mesh:assert max(s.get('materialTriangles',0) for s in checked['samples'])>=2,checked['samples']
             assert checked['restCheck']=={'changedPixels':0,'maxError':0}
             assert max(s['otherForeground'] for s in checked['samples'])>100,checked['samples']
             assert checked['unsupported']==0
             # A change earlier in the same transaction also invalidates the sampled geometry.
             rejected=ui.evaluate('''c=>{try{studio.dispatch({op:'batch',commands:[{op:'pose',values:{sweep:0.1}},{op:'exposure.apply',candidate:c,note:'stale'}]});return false;}catch{return studio.snapshot().revision===c.sourceRevision;}}''',checked);assert rejected
             ui.locator('details').filter(has=ui.locator('[data-e="analyze"]')).locator('summary').click()
+            pick_error=pick_deformed_material(ui) if mesh else None
             values={**RULE,'roi':json.dumps(RULE['roi']),'times':','.join(map(str,RULE['times'])),'note':'固定动作区间，按源渐变和相邻后片确认推定轮廓。'}
             for name,v in values.items():ui.locator(f'[data-e="{name}"]').fill(str(v))
             ui.locator('[data-e="analyze"]').click();ui.locator('[data-e="preview"]:enabled').wait_for();ui.locator('[data-e="preview"]').click()
@@ -96,10 +127,12 @@ def verify(output,shape):
             assert int(decoded.stdout.strip())==48
             result={'rule':RULE,'shape':shape,'decodedFrames':48,'rest':rest,'inputSha256':checked['inputSha256'],'candidateRestCheck':checked['restCheck'],'missingUnion':checked['missingUnion'],'remainingMissingUnion':amended['missingUnion'],'completeMissingUnion':whole['missingUnion'],
                     'proposedVertices':checked['proposal']['vertices'],'otherForegroundPeak':max(s['otherForeground'] for s in checked['samples']),'peakPixelsOver8':[peak_before,peak_after],
-                    'maskedGeometryPeak':mask_peak,'maskedMissingUnion':masked_report['missingUnion'],'panelPreview':True,'removeUndoReopen':True,'frames':metrics}
+                    'maskedGeometryPeak':mask_peak,'maskedMissingUnion':masked_report['missingUnion'],'sampledMaterialTriangles':max(s.get('materialTriangles',0) for s in checked['samples']),
+                    'panelPreview':True,'removeUndoReopen':True,'frames':metrics}
+            if mesh:result['pickedMaterialMaxErrorSvgUnits']=pick_error
             (output/'显露评估.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');return {k:v for k,v in result.items() if k not in ('frames','rule')}
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);p.add_argument('--shape',choices=('curved','straight'),default='curved')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);p.add_argument('--shape',choices=('curved','straight','mesh'),default='curved')
     args=p.parse_args();print(json.dumps(verify(args.output,args.shape),ensure_ascii=False,indent=2))
