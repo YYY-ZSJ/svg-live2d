@@ -1,0 +1,32 @@
+{
+  "protocol": 1,
+  "task": "完整独立作者的衣料原层留出。本实验使用已完成首测的开发素材，研究显露补片；原始结构识别分数单独保存。",
+  "reference": "作者原稿的全路径和材质，按相同分组与动作独立渲染。输入副本实际移除裁切曲线内的材料，不给算法完整轮廓、圆心或圆半径。比较原稿、降质未修、现有方法、局部改进四种条件。",
+  "neutral": "完整与降质的可见源画面应在两个取景中相同。记录 RGBA 最大误差与阈值 8/255，保留抗锯齿差异。",
+  "motion": {"duration":2,"frames":17,"fps":8,"keys":[[0,0],[1,1],[2,0]],"backParameter":"same"},
+  "scoring": "固定各自取景和采样，逐帧对完整原层比较 RGB 与 alpha，统计 >8/255 像素和平均绝对误差。在最大显露的注册取景比较孤立衣料的预乘 RGBA，分别记录少绘、多绘和 alpha 的平均绝对误差。在围巾实际受损的固定行上测靠近挖缺中心的图案边位置偏差。没有对应边界则记未恢复。候选、接受与拒判均完整记录。",
+  "cases": {
+    "sleeve": {
+      "file":"niabot/Girl_in_chibi_style.svg",
+      "sha256":"5f6dd72ed80f0286f199474e20578dd02dc7bcb33eb2f835f15f13d3ef7d57a4",
+      "author":"Niabot","license":"CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Girl_in_chibi_style.svg",
+      "material":"path29612","foreground":["path29642"],
+      "basis":"原作者衣袖上从实色到透明的渐变折面，由相邻的实色褶边覆盖。保留衣袖底色及所有其他绘图。裁掉仍被褶边覆盖的一小块连续渐变。",
+      "cut":{"cx":135.38,"cy":248.74,"radius":1.65},
+      "roi":[[132.7,245.7],[138.7,245.7],[138.7,251.7],[132.7,251.7]],
+      "resolution":168,"frontMove":[8,-3],"backMove":[0.8,0.3],
+      "view":[112,216,28,28],"pixels":280
+    },
+    "scarf": {
+      "file":"stilg4r/Chibi-Neko.svg",
+      "sha256":"da7c054dc8fa4c93c3676daaab8b904b5ff8a3ab68f2e7ee7a5e9ccf21c305bf",
+      "author":"stilg4r","license":"CC0","url":"https://openclipart.org/detail/172524/chibi-neko",
+      "material":"path3949","foreground":["path3899","path3903","path3905"],
+      "basis":"围巾的浅色带在紫色带与两处深色折痕的后面。三条相邻前景路径共同移动。裁切跨过浅色带的原始图案边，受遮轮廓在降质副本中有开口。",
+      "cut":{"cx":-127.625,"cy":554.625,"radius":8.5},
+      "roi":[[-138.5,543.5],[-116.5,543.5],[-116.5,565.5],[-138.5,565.5]],
+      "resolution":176,"frontMove":[0,-35],"backMove":[1,1],
+      "view":[95,281,49,49],"pixels":294,"edgeOffsetsLocalY":[-6,-3,0,3,6]
+    }
+  }
+}
