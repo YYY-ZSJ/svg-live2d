@@ -20,15 +20,15 @@ NAME='purple-skirt'
 def read(path):return json.loads(path.read_text(encoding='utf8'))
 def sha(data):return hashlib.sha256(data).hexdigest()
 
-def study(browser,tmp,out,allow_current,outline=False):
-    freeze=read(ROOT/'freeze.json');c=freeze['case'];damaged_paths=ROOT/'damaged-paths.json'
+def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME):
+    freeze=read(root/'freeze.json');c=freeze['cases'][name] if 'cases' in freeze else freeze['case'];damaged_paths=root/'damaged-paths.json'
     assert sha(damaged_paths.read_bytes())==freeze['damagedInputsSha256']
     hashes={p:sha((Path(__file__).resolve().parent/p).read_text(encoding='utf8').encode()) for p in freeze['solverLfSha256']}
     assert allow_current or hashes==freeze['solverLfSha256'],'Use the frozen solver revision or a separate --current output'
-    def model(missing):return fixture(tmp,NAME,missing,case=c,asset_root=ROOT,damaged_paths=damaged_paths)
+    def model(missing):return fixture(tmp,name,missing,case=c,asset_root=root,damaged_paths=damaged_paths)
     raw=model(True);ref=model(False);input_source=json.dumps(raw['source']['svg'],ensure_ascii=False)
-    for id_ in [c['material'],*c['pairedOutlines']]:assert path_d(ref['source']['svg'],id_) not in input_source
-    spec=rule(NAME,'material-contour',c);view={'id':'cloth','view':c['view'],'width':c['pixels'],'height':c['pixels']}
+    for id_ in [c['material'],*c.get('pairedOutlines',[])]:assert path_d(ref['source']['svg'],id_) not in input_source
+    spec=rule(name,'material-contour',c);view={'id':'cloth','view':c['view'],'width':c['pixels'],'height':c['pixels']}
     if outline:spec['outline']=c['pairedOutlines'][0]
     editor=player(browser,tmp,'strict-missing',raw,'editor');truth=player(browser,tmp,'strict-truth',ref)
     full={'id':'whole','view':ref['view'],'width':round(ref['view'][2]),'height':round(ref['view'][3])}
@@ -39,17 +39,17 @@ def study(browser,tmp,out,allow_current,outline=False):
         if report['proposal']:confirm_in_panel(editor,spec)
     else:report=proposal(editor,spec)
     state=editor.evaluate('studio.snapshot()');proved=bool(report['proposal'])
-    if proved:_,shade=saved_patch(browser,editor,tmp,out,NAME,view,spec,before,c)
+    if proved:_,shade=saved_patch(browser,editor,tmp,out,name,view,spec,before,c)
     else:
-        write_report(out/(NAME+'.svgrig.json'),state)
+        write_report(out/(name+'.svgrig.json'),state)
         shade,_=material_at_peak(editor,view,c)
     original,rows=material_at_peak(truth,view,c);negative=truth.evaluate('r=>studio.exposure(r)',spec)
     _,after=capture(editor,tmp/'after.zip',full,[0]);editor.close();truth.close()
-    scores=measure(browser,tmp,out,NAME,state,case=c,make=model)
+    scores=measure(browser,tmp,out,name,state,case=c,make=model)
     result={'protocol':freeze['study'],'solverHashes':hashes,'matchesFrozenSolver':hashes==freeze['solverLfSha256'],
             'materialDependencies':{p:sha((Path(__file__).resolve().parent/p).read_text(encoding='utf8').encode()) for p in ['exposure-grid.mjs','exposure-outline.mjs'] if (Path(__file__).resolve().parent/p).exists()},
             'damageIncludesAllPairedOutlines':True,'sourceContainsFullFillOrFullOutline':False,
-            'reviewedBy':'Codex visually selected red skirt, belt, source IDs and local range before first scoring',
+            'reviewedBy':'Codex selected source IDs, contact and local motion range from original artwork before first scoring. '+c['basis'],
             'candidate':report.get('proposal',{}).get('evidence') if proved else None,'reason':report.get('withheld'),
             'intactCandidate':negative.get('proposal'),'intactReason':negative.get('withheld'),'missingUnion':report['missingUnion'],
             'condition':'confirmed shared outline' if outline else 'named fill only',

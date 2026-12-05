@@ -1,0 +1,120 @@
+{
+  "protocol": "H06 fourth author, one new character and two separately scored contacts on the same cape",
+  "solverHashes": {
+    "exposure-contour.mjs": "345d1a6c29127d9418ff80823d0ec3289f7c888792fa1e7f2e5fb1b3257c01e1",
+    "exposure-contour-dom.mjs": "b54caf2a224c3223e6b3324868bddbdd3fa1cb42d066702ba3af82fdd1f17053",
+    "exposure.mjs": "da1cd1db9ab5a6460961d2533a0b356b44e774d4cfc857a455ffee70e9939f94",
+    "exposure-commands.mjs": "0bace6c1661805cc6453d704a33dde9b20a97dd75862fa47fc328fa789064017",
+    "exposure-grid.mjs": "974494ca176a8d2e1437c460815915b9b505bede6391e48d792ab1e42ba8543b",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": true,
+  "materialDependencies": {
+    "exposure-grid.mjs": "974494ca176a8d2e1437c460815915b9b505bede6391e48d792ab1e42ba8543b",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967"
+  },
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex selected source IDs, contact and local motion range from original artwork before first scoring. 右靴掠过披风连续斜下摆。整个人体前层保持原作者内部画序，相对后方披风平移。",
+  "candidate": {
+    "method": "two-sided-polynomial",
+    "representation": "pitch-bounded",
+    "ring": 0,
+    "start": 4,
+    "removed": 3,
+    "agreement": 6.753850287597761e-05,
+    "materialTolerance": 0.02857142857142857,
+    "extensions": [
+      0.2012103240950295,
+      0.12783329045177635
+    ],
+    "newSpans": 1,
+    "maxChordDeviationInBack": 2.2512834309501453e-05,
+    "added": 4936,
+    "witnessed": 4910,
+    "alwaysOtherForeground": 0
+  },
+  "reason": null,
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "missingUnion": 19025,
+  "condition": "named fill only",
+  "pairedOutline": null,
+  "accepted": true,
+  "saveReopenRemoveUndo": true,
+  "sourceVsDamagedNeutral": {
+    "max": 197,
+    "over2": 4,
+    "over8": 4,
+    "mean": 0.00040798611111111114
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": {
+    "width": 512,
+    "height": 1024,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "isolatedPeak": {
+    "pixelsOver8": 1,
+    "meanPremultipliedRgba": 0.0015077790375409423,
+    "alphaMae": 0.004015495086923658,
+    "underdrawn": 1,
+    "overdrawn": 0,
+    "partialAlphaPixelsInReference": 0,
+    "edgePositions": [
+      {
+        "row": 126,
+        "expectedX": 103.5,
+        "observedX": 103.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 133,
+        "expectedX": 92.5,
+        "observedX": 92.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 140,
+        "expectedX": 82.5,
+        "observedX": 82.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 148,
+        "expectedX": 70.5,
+        "observedX": 70.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 155,
+        "expectedX": 59.5,
+        "observedX": 59.5,
+        "absoluteError": 0.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.0002673082063619353,
+      "time": 0.75
+    },
+    "largestConnectedHole": {
+      "value": 1,
+      "time": 0.125
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 1,
+      "time": 0.125
+    },
+    "withinAreaAndBinaryHole": true,
+    "withinAreaAndSoftAlphaDeficit": true
+  }
+}

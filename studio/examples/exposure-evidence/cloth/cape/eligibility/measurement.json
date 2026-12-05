@@ -1,0 +1,39 @@
+{
+  "inspectedPathZeroBased": 13,
+  "view": [
+    215,
+    248,
+    120,
+    160
+  ],
+  "sampleStep": 0.5,
+  "measured": [
+    {
+      "frontPathZeroBased": 15,
+      "overlapSamples": 32,
+      "maxInscribedAtHalfUnitGrid": 0.5
+    },
+    {
+      "frontPathZeroBased": 25,
+      "overlapSamples": 2,
+      "maxInscribedAtHalfUnitGrid": 0.5
+    },
+    {
+      "frontPathZeroBased": 32,
+      "overlapSamples": 2,
+      "maxInscribedAtHalfUnitGrid": 0.5
+    },
+    {
+      "frontPathZeroBased": 34,
+      "overlapSamples": 67,
+      "maxInscribedAtHalfUnitGrid": 0.5
+    },
+    {
+      "frontPathZeroBased": 38,
+      "overlapSamples": 3,
+      "maxInscribedAtHalfUnitGrid": 0.5
+    }
+  ],
+  "eligible": false,
+  "missingSolverWasRun": false
+}
