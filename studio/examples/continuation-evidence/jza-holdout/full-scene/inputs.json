@@ -1,0 +1,110 @@
+{
+  "narrow-band": {
+    "size": [
+      864,
+      634
+    ],
+    "sourceLayer": "layer1",
+    "layerToAnalysisPixels": [
+      2.001436204483961,
+      0,
+      0,
+      2.00075735366914,
+      -271.39476154382226,
+      -86.174618270252
+    ],
+    "visibleFragments": 11,
+    "files": {
+      "scene.svg": "ed99def70af7cef948b0def001fca4a71200cd322210bc310c3be7068dc5dc35",
+      "screen-alpha.png": "5dd825cdf6c05b82917a27431f83bd1b267a8f5ad84c6d91f5115be0f55c4409"
+    },
+    "neutralVersusIntactWithSameFront": {
+      "outsideMax": 33,
+      "outsideOver8": 93,
+      "interiorMax": 0,
+      "interiorOver8": 0,
+      "partialOver8": 7
+    }
+  },
+  "hand-left": {
+    "size": [
+      864,
+      634
+    ],
+    "sourceLayer": "layer1",
+    "layerToAnalysisPixels": [
+      2.001436204483961,
+      0,
+      0,
+      2.00075735366914,
+      -271.39476154382226,
+      -86.174618270252
+    ],
+    "visibleFragments": 11,
+    "files": {
+      "scene.svg": "51da08b2c5d34043b0f7a4f525c7cd9d16be4d87281fdffcc2938c0c105b3e16",
+      "screen-alpha.png": "48cc252d98afee3eee468cc7287a9ea8959a8aeb5c0c0b23165b1c219fbd8e84"
+    },
+    "neutralVersusIntactWithSameFront": {
+      "outsideMax": 33,
+      "outsideOver8": 98,
+      "interiorMax": 0,
+      "interiorOver8": 0,
+      "partialOver8": 6
+    }
+  },
+  "hand-right": {
+    "size": [
+      864,
+      634
+    ],
+    "sourceLayer": "layer1",
+    "layerToAnalysisPixels": [
+      2.001436204483961,
+      0,
+      0,
+      2.00075735366914,
+      -271.39476154382226,
+      -86.174618270252
+    ],
+    "visibleFragments": 11,
+    "files": {
+      "scene.svg": "94faad6a7ba3fd1d5b33fe7442367a78372be7dfd69569921a5afea2c80c739e",
+      "screen-alpha.png": "ebe032ccbc6a039c11eafa1af0a78f2c207cc4cd2403213713951bd0dfa1442b"
+    },
+    "neutralVersusIntactWithSameFront": {
+      "outsideMax": 97,
+      "outsideOver8": 37,
+      "interiorMax": 0,
+      "interiorOver8": 0,
+      "partialOver8": 11
+    }
+  },
+  "hand-lower": {
+    "size": [
+      864,
+      634
+    ],
+    "sourceLayer": "layer1",
+    "layerToAnalysisPixels": [
+      2.001436204483961,
+      0,
+      0,
+      2.00075735366914,
+      -271.39476154382226,
+      -86.174618270252
+    ],
+    "visibleFragments": 10,
+    "files": {
+      "scene.svg": "37e5045253aeda8aedf43d230924a2d118b7af87440ef3645407b826af6f73a2",
+      "screen-alpha.png": "8e8cd8be2660359eb6eb6b160a2ceb8ad94496211d4723854c7e62a36d761020"
+    },
+    "neutralVersusIntactWithSameFront": {
+      "outsideMax": 33,
+      "outsideOver8": 94,
+      "interiorMax": 0,
+      "interiorOver8": 0,
+      "partialOver8": 9
+    }
+  }
+}
