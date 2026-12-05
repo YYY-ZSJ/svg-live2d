@@ -1,0 +1,54 @@
+{
+  "image": "joint-before-after.png",
+  "orderedConditions": [
+    "separate",
+    "sheet"
+  ],
+  "frame": 5,
+  "sourcePixelCrop": [
+    319,
+    405,
+    369,
+    435
+  ],
+  "zoom": 8,
+  "interpolation": "nearest",
+  "fade": {
+    "sourcePath": "path26924",
+    "underlyingPaintHiddenForThisObservation": [
+      "path2058",
+      "path8296"
+    ],
+    "frames": [
+      0,
+      6,
+      12,
+      24,
+      36,
+      42,
+      48
+    ],
+    "triangleBarycentric": [
+      0.37,
+      0.29,
+      0.34
+    ],
+    "sourceAlphaRange": [
+      32.50969537361072,
+      236.0
+    ],
+    "uniqueProbes": 8,
+    "observations": 56,
+    "alphaP95": 50.53019284246561,
+    "alphaMax": 59.30680452692756,
+    "premultipliedP95": 50.53019284246561,
+    "premultipliedMax": 59.30680452692756,
+    "neutralToSupersampledAlphaMax": 42.7119411374857,
+    "nativeAffineP95": 0.670292348138311,
+    "nativeAffineMax": 0.953777457052098,
+    "interiorProbes": 48,
+    "interiorObservations": 336,
+    "interiorToSupersampledP95": 1.3977878093718061,
+    "interiorToSupersampledMax": 1.8150134147322774
+  }
+}
