@@ -25,8 +25,12 @@ export function hasLocalClip(svg,target) {
   return nodes.some(n=>{const s=getComputedStyle(n);return s.clipPath!=='none'||(s.maskImage&&s.maskImage!=='none');});
 }
 
-function isolate(svg,include,exclude,clearClip) {
+function isolate(svg,include,exclude,clearClip,footprint) {
   const copy=svg.cloneNode(true),above=new Set();
+  for(const id of footprint){
+    const path=copy.getElementById(id);
+    for(const [k,v] of [['fill','white'],['stroke','none'],['fill-opacity','1'],['opacity','1']])path.style.setProperty(k,v,'important');
+  }
   for(const item of include)for(let n=item;n&&n!==svg;n=n.parentElement)above.add(n);
   function visit(src,dst,active) {
     const sources=[...src.children],copies=[...dst.children];
@@ -81,8 +85,8 @@ async function materialPixels(scene,grid,surface) {
   return new Uint8ClampedArray(result.buffer);
 }
 
-export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null) {
-  const scene=isolate(svg,include,exclude,clearClip),v=svg.viewBox.baseVal;
+export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[]) {
+  const scene=isolate(svg,include,exclude,clearClip,footprint),v=svg.viewBox.baseVal;
   for(const [k,n] of Object.entries({x:v.x,y:v.y,width:v.width,height:v.height,preserveAspectRatio:'none'}))scene.setAttribute(k,n);
   if(surface)return materialPixels(scene,grid,surface);
   const outer=element('svg',{preserveAspectRatio:'none',viewBox:[grid.x,grid.y,grid.w*grid.step,grid.h*grid.step].join(' ')});
@@ -90,8 +94,8 @@ export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=fals
   return pixels(outer,grid.w,grid.h);
 }
 
-export async function sampleAlpha(svg,back,grid,include,exclude=[],clearClip=false,surface=null) {
+export async function sampleAlpha(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[]) {
   if(!include.length)return new Uint8Array(grid.w*grid.h);
-  const rgba=await sampleRgba(svg,back,grid,include,exclude,clearClip,surface),alpha=new Uint8Array(grid.w*grid.h);
+  const rgba=await sampleRgba(svg,back,grid,include,exclude,clearClip,surface,footprint),alpha=new Uint8Array(grid.w*grid.h);
   for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3];return alpha;
 }

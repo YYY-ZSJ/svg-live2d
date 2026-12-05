@@ -17,7 +17,13 @@ function patchNodes(index,proposal) {
   const fill=paint.fill,match=/^url\(#([^()'"\s]+)\)$/.exec(fill);
   if(typeof fill!=='string'||(!match&&!/^(?:#[0-9a-f]+|[a-z]+|(?:rgba?|hsla?|color)\([\w\d., %/+()-]+\))$/i.test(fill)))throw Error('补片填色无效');
   if(match&&!index.has(match[1])&&!(paint.gradient&&match[1]===id+'-paint'))throw Error('补片引用的材质不存在');
-  nodes.push(['path',{id,d,fill,'fill-rule':'evenodd',stroke:'none',transform:'matrix('+transform.join(' ')+')',style:`fill:${fill}!important;stroke:none!important;fill-rule:evenodd!important`}]);
+  const attrs={id,d,fill,'fill-rule':'evenodd',stroke:'none',transform:'matrix('+transform.join(' ')+')',style:`fill:${fill}!important;stroke:none!important;fill-rule:evenodd!important`};
+  for(const [key,property] of [['fillOpacity','fill-opacity'],['opacity','opacity']]){
+    if(paint[key]===undefined)continue;
+    if(!Number.isFinite(paint[key])||paint[key]<=0||paint[key]>1)throw Error('补片材质不透明度无效');
+    attrs[property]=String(paint[key]);attrs.style+=';'+property+':'+attrs[property]+'!important';
+  }
+  nodes.push(['path',attrs]);
   return nodes;
 }
 

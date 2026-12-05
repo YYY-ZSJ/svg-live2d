@@ -14,10 +14,13 @@ function numberInBox(v) {
   if(!Number.isFinite(n))throw Error('此渐变坐标不能换算为对象局部坐标');return n;
 }
 
-export function exposurePaint(svg,path,patchId) {
+export function exposurePaint(svg,path,patchId,allowAlpha=false) {
   const s=getComputedStyle(path),fill=s.fill,match=/^url\(\s*["']?[^#)]*#([^"')]+)["']?\s*\)/.exec(fill);
-  if(fill==='none'||Number(s.fillOpacity)<1||Number(s.opacity)<1)throw Error('请为不透明的后件填色选择材质路径');
+  if(fill==='none'||!(Number(s.fillOpacity)>0)||!(Number(s.opacity)>0))throw Error('请选择有可见填色的衣料路径');
+  if(!allowAlpha&&(Number(s.fillOpacity)<1||Number(s.opacity)<1))throw Error('半透明衣料可使用两侧延续检查');
   const paint={fill:match?'url(#'+match[1]+')':fill};
+  if(Number(s.fillOpacity)!==1)paint.fillOpacity=Number(s.fillOpacity);
+  if(Number(s.opacity)!==1)paint.opacity=Number(s.opacity);
   if(!match)return paint;
   const el=svg.getElementById(match[1]);if(!el)throw Error('找不到后件材质');
   if(el.localName==='pattern'){
@@ -37,7 +40,7 @@ export function exposurePaint(svg,path,patchId) {
   const coords=el.localName==='linearGradient'?{x1:0,y1:0,x2:1,y2:0}:{cx:.5,cy:.5,r:.5,fx:attr('cx',.5),fy:attr('cy',.5),fr:0};
   const attributes={id,href:'#'+el.id,gradientUnits:'userSpaceOnUse',gradientTransform:svgMatrix(binding)};
   for(const [k,v] of Object.entries(coords))attributes[k]=String(numberInBox(attr(k,v)));
-  return {fill:'url(#'+id+')',gradient:[el.localName,attributes]};
+  return {...paint,fill:'url(#'+id+')',gradient:[el.localName,attributes]};
 }
 
 export function patchFrame(back,material,parent) {

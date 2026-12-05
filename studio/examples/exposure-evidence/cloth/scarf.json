@@ -1,0 +1,960 @@
+{
+  "nativeNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "damagedNeutral": {
+    "max": 2,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.00047433939562219446
+  },
+  "legacyCandidate": {
+    "schema": 1,
+    "sourceRevision": 0,
+    "sourceHash": "54a64cfe15748bf4aafe0233d966a5ccef82e523761424419af958883fef28f6",
+    "inputSha256": "f010da55b8a5bfe2ab728818e29d5065ffd7f8372b07a459517804c00e97a6ec",
+    "rule": {
+      "id": "cloth-contact",
+      "back": "reviewed-garment",
+      "front": "moving-detail",
+      "material": "path3949",
+      "roi": [
+        [
+          -138.5,
+          543.5
+        ],
+        [
+          -116.5,
+          543.5
+        ],
+        [
+          -116.5,
+          565.5
+        ],
+        [
+          -138.5,
+          565.5
+        ]
+      ],
+      "resolution": 176,
+      "times": [
+        -0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1,
+        1.125,
+        1.25,
+        1.375,
+        1.5,
+        1.625,
+        1.75,
+        1.875,
+        2
+      ],
+      "evidence": "围巾的浅色带在紫色带与两处深色折痕的后面。三条相邻前景路径共同移动。裁切跨过浅色带的原始图案边，受遮轮廓在降质副本中有开口。"
+    },
+    "referencePose": {
+      "slide": 0
+    },
+    "samples": [
+      {
+        "time": 0,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      },
+      {
+        "time": 0.125,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      },
+      {
+        "time": 0.25,
+        "complete": 283,
+        "missing": 549,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 6
+      },
+      {
+        "time": 0.375,
+        "complete": 2842,
+        "missing": 6043,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 74
+      },
+      {
+        "time": 0.5,
+        "complete": 3970,
+        "missing": 14165,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 127
+      },
+      {
+        "time": 0.625,
+        "complete": 5948,
+        "missing": 21414,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 215
+      },
+      {
+        "time": 0.75,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 0.875,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1.125,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1.25,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1.375,
+        "complete": 5948,
+        "missing": 21414,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 215
+      },
+      {
+        "time": 1.5,
+        "complete": 3970,
+        "missing": 14165,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 127
+      },
+      {
+        "time": 1.625,
+        "complete": 2842,
+        "missing": 6043,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 74
+      },
+      {
+        "time": 1.75,
+        "complete": 283,
+        "missing": 549,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 6
+      },
+      {
+        "time": 1.875,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      },
+      {
+        "time": 2,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      }
+    ],
+    "grid": {
+      "width": 176,
+      "height": 176,
+      "unitsPerPixel": 0.125
+    },
+    "missingUnion": 22961,
+    "unsupported": 0,
+    "proposal": {
+      "id": "cloth-contact-completion",
+      "d": "M-127.25 543.5L-116.5 543.5L-116.5 565.5L-129.5 565.5L-129.5 565.125L-129.375 565.125L-129.375 564.5L-129.25 564.5L-129.25 564L-129.125 564L-129.125 563.375L-129 563.375L-129 563L-129.625 563L-129.625 562.875L-130.125 562.875L-130.125 562.75L-130.5 562.75L-130.5 562.625L-130.75 562.625L-130.75 562.5L-131.125 562.5L-131.125 562.375L-131.375 562.375L-131.375 562.25L-131.875 562.125L-132 561.875L-132.25 561.875L-132.375 561.625L-132.625 561.625L-132.625 561.5L-132.875 561.375L-132.875 561.25L-133.125 561.25L-133.125 561.125L-133.25 561.125L-133.25 561L-133.375 561L-133.375 560.875L-133.5 560.875L-133.5 560.75L-133.625 560.75L-133.625 560.625L-133.75 560.625L-133.75 560.5L-133.875 560.5L-134 560.25L-134.125 560.25L-134.125 560.125L-134.25 560.125L-134.25 559.875L-134.375 559.875L-134.5 559.625L-134.625 559.625L-134.625 559.375L-134.75 559.375L-134.75 559.25L-134.875 559.25L-134.875 559L-135.125 558.875L-135.125 558.625L-135.25 558.625L-135.25 558.375L-135.375 558.375L-135.5 557.875L-135.625 557.875L-135.75 557.125L-135.875 557.125L-135.875 556.625L-136 556.625L-136 556.125L-136.125 556.125L-136.125 554.625L-136.25 554.625L-136.25 554.5L-136.125 554.5L-136.125 553.125L-136 553.125L-136 552.5L-135.875 552.5L-135.875 552.125L-135.75 552.125L-135.625 551.375L-135.5 551.375L-135.5 551.125L-135.375 551.125L-135.375 550.875L-135.25 550.875L-135.125 550.375L-135 550.375L-135 550.25L-134.875 550.25L-134.875 550L-134.625 549.875L-134.625 549.625L-134.5 549.625L-134.375 549.375L-134.25 549.375L-134.25 549.125L-134.125 549.125L-134.125 549L-134 549L-134 548.875L-133.875 548.875L-133.875 548.75L-133.75 548.75L-133.75 548.625L-133.625 548.625L-133.625 548.5L-133.5 548.5L-133.5 548.375L-133.25 548.25L-133.25 548.125L-133.125 548.125L-133.125 548L-132.875 548L-132.875 547.875L-132.625 547.75L-132.625 547.625L-132.375 547.625L-132.25 547.375L-132 547.375L-131.875 547.125L-131.625 547.125L-131.625 547L-131.375 547L-131.375 546.875L-130.875 546.75L-130.875 546.625L-130.125 546.5L-130.125 546.375L-129.625 546.375L-129.625 546.25L-127.125 546Z",
+      "vertices": 134,
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        -2.842170943040401e-14
+      ],
+      "paint": {
+        "fill": "rgb(234, 232, 235)"
+      },
+      "inferred": true
+    },
+    "restCheck": {
+      "changedPixels": 0,
+      "maxError": 0
+    }
+  },
+  "missingLayer": {
+    "pixelsOver8": 4189,
+    "meanPremultipliedRgba": 11.123330159728292,
+    "alphaMae": 11.868110509509927,
+    "underdrawn": 4130,
+    "overdrawn": 56,
+    "partialAlphaPixelsInReference": 770,
+    "edgePositions": [
+      {
+        "row": 125,
+        "expectedX": 155.5,
+        "observedX": 116.5,
+        "absoluteError": 39.0
+      },
+      {
+        "row": 143,
+        "expectedX": 154.5,
+        "observedX": 104.5,
+        "absoluteError": 50.0
+      },
+      {
+        "row": 161,
+        "expectedX": 152.5,
+        "observedX": 101.5,
+        "absoluteError": 51.0
+      },
+      {
+        "row": 179,
+        "expectedX": 150.5,
+        "observedX": 104.5,
+        "absoluteError": 46.0
+      },
+      {
+        "row": 197,
+        "expectedX": 147.5,
+        "observedX": 116.5,
+        "absoluteError": 31.0
+      }
+    ]
+  },
+  "legacyLayer": {
+    "pixelsOver8": 9258,
+    "meanPremultipliedRgba": 24.83958109320826,
+    "alphaMae": 26.503262529501598,
+    "underdrawn": 82,
+    "overdrawn": 9171,
+    "partialAlphaPixelsInReference": 770,
+    "edgePositions": [
+      {
+        "row": 125,
+        "expectedX": 155.5,
+        "observedX": 219.5,
+        "absoluteError": 64.0
+      },
+      {
+        "row": 143,
+        "expectedX": 154.5,
+        "observedX": 219.5,
+        "absoluteError": 65.0
+      },
+      {
+        "row": 161,
+        "expectedX": 152.5,
+        "observedX": 219.5,
+        "absoluteError": 67.0
+      },
+      {
+        "row": 179,
+        "expectedX": 150.5,
+        "observedX": 219.5,
+        "absoluteError": 69.0
+      },
+      {
+        "row": 197,
+        "expectedX": 147.5,
+        "observedX": 219.5,
+        "absoluteError": 72.0
+      }
+    ]
+  },
+  "fullSourceNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "fullDamagedNeutral": {
+    "max": 17,
+    "over2": 42,
+    "over8": 5,
+    "mean": 0.0017877651238706247
+  },
+  "intactControl": {
+    "vertices": 0,
+    "peakAltered": 0,
+    "unsupported": 15875
+  },
+  "confirmedInEditor": true,
+  "improvedLayer": {
+    "pixelsOver8": 500,
+    "meanPremultipliedRgba": 0.7727004066932895,
+    "alphaMae": 0.8242283307880975,
+    "underdrawn": 440,
+    "overdrawn": 56,
+    "partialAlphaPixelsInReference": 770,
+    "edgePositions": [
+      {
+        "row": 125,
+        "expectedX": 155.5,
+        "observedX": 154.5,
+        "absoluteError": 1.0
+      },
+      {
+        "row": 143,
+        "expectedX": 154.5,
+        "observedX": 151.5,
+        "absoluteError": 3.0
+      },
+      {
+        "row": 161,
+        "expectedX": 152.5,
+        "observedX": 149.5,
+        "absoluteError": 3.0
+      },
+      {
+        "row": 179,
+        "expectedX": 150.5,
+        "observedX": 146.5,
+        "absoluteError": 4.0
+      },
+      {
+        "row": 197,
+        "expectedX": 147.5,
+        "observedX": 145.5,
+        "absoluteError": 2.0
+      }
+    ]
+  },
+  "improvedCandidate": {
+    "schema": 1,
+    "sourceRevision": 0,
+    "sourceHash": "54a64cfe15748bf4aafe0233d966a5ccef82e523761424419af958883fef28f6",
+    "inputSha256": "f010da55b8a5bfe2ab728818e29d5065ffd7f8372b07a459517804c00e97a6ec",
+    "rule": {
+      "id": "cloth-contact",
+      "back": "reviewed-garment",
+      "front": "moving-detail",
+      "material": "path3949",
+      "roi": [
+        [
+          -138.5,
+          543.5
+        ],
+        [
+          -116.5,
+          543.5
+        ],
+        [
+          -116.5,
+          565.5
+        ],
+        [
+          -138.5,
+          565.5
+        ]
+      ],
+      "resolution": 176,
+      "times": [
+        -0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1,
+        1.125,
+        1.25,
+        1.375,
+        1.5,
+        1.625,
+        1.75,
+        1.875,
+        2
+      ],
+      "evidence": "围巾的浅色带在紫色带与两处深色折痕的后面。三条相邻前景路径共同移动。裁切跨过浅色带的原始图案边，受遮轮廓在降质副本中有开口。",
+      "coverage": "material-bridge"
+    },
+    "referencePose": {
+      "slide": 0
+    },
+    "samples": [
+      {
+        "time": 0,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      },
+      {
+        "time": 0.125,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      },
+      {
+        "time": 0.25,
+        "complete": 283,
+        "missing": 549,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 6
+      },
+      {
+        "time": 0.375,
+        "complete": 2842,
+        "missing": 6043,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 74
+      },
+      {
+        "time": 0.5,
+        "complete": 3970,
+        "missing": 14165,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 127
+      },
+      {
+        "time": 0.625,
+        "complete": 5948,
+        "missing": 21414,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 215
+      },
+      {
+        "time": 0.75,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 0.875,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1.125,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1.25,
+        "complete": 7784,
+        "missing": 22961,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 231
+      },
+      {
+        "time": 1.375,
+        "complete": 5948,
+        "missing": 21414,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 215
+      },
+      {
+        "time": 1.5,
+        "complete": 3970,
+        "missing": 14165,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 127
+      },
+      {
+        "time": 1.625,
+        "complete": 2842,
+        "missing": 6043,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 74
+      },
+      {
+        "time": 1.75,
+        "complete": 283,
+        "missing": 549,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 6
+      },
+      {
+        "time": 1.875,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      },
+      {
+        "time": 2,
+        "complete": 0,
+        "missing": 0,
+        "otherForeground": 0,
+        "maskedGeometry": 0,
+        "partial": 0
+      }
+    ],
+    "grid": {
+      "width": 176,
+      "height": 176,
+      "unitsPerPixel": 0.125
+    },
+    "missingUnion": 22961,
+    "unsupported": 16390,
+    "proposal": {
+      "id": "cloth-contact-completion",
+      "d": "M-127.75 546L-127.125 546L-127.125 546.875L-127.25 546.875L-127.25 547.875L-127.375 547.875L-127.375 548.75L-127.5 548.75L-127.625 550.625L-127.75 550.625L-127.875 552.625L-128 552.625L-128 553.5L-128.125 553.5L-128.25 555.375L-128.375 555.375L-128.5 557.375L-128.625 557.375L-128.625 558.25L-128.75 558.25L-128.75 559.75L-128.875 559.75L-128.875 561.625L-129 561.625L-129 563L-129.625 563L-129.625 562.875L-130.125 562.875L-130.125 562.75L-130.5 562.75L-130.5 562.625L-130.75 562.625L-130.75 562.5L-131.125 562.5L-131.125 562.375L-131.375 562.375L-131.375 562.25L-131.875 562.125L-132 561.875L-132.25 561.875L-132.375 561.625L-132.625 561.625L-132.625 561.5L-132.875 561.375L-132.875 561.25L-133.125 561.25L-133.125 561.125L-133.25 561.125L-133.25 561L-133.375 561L-133.375 560.875L-133.5 560.875L-133.5 560.75L-133.625 560.75L-133.625 560.625L-133.75 560.625L-133.75 560.5L-133.875 560.5L-134 560.25L-134.125 560.25L-134.125 560.125L-134.25 560.125L-134.25 559.875L-134.375 559.875L-134.5 559.625L-134.625 559.625L-134.625 559.375L-134.875 559.25L-134.875 559L-135.125 558.875L-135.125 558.625L-135.25 558.625L-135.25 558.375L-135.375 558.375L-135.5 557.875L-135.625 557.875L-135.75 557.125L-135.875 557.125L-135.875 556.625L-136 556.625L-136 556.125L-136.125 556.125L-136.125 554.625L-136.25 554.625L-136.25 554.5L-136.125 554.5L-136.125 553.125L-136 553.125L-136 552.5L-135.875 552.5L-135.75 551.75L-135.625 551.75L-135.625 551.375L-135.5 551.375L-135.5 551.125L-135.375 551.125L-135.375 550.875L-135.25 550.875L-135.125 550.375L-135 550.375L-135 550.25L-134.875 550.25L-134.875 550L-134.625 549.875L-134.625 549.625L-134.5 549.625L-134.375 549.375L-134.25 549.375L-134.25 549.125L-134.125 549.125L-134.125 549L-134 549L-134 548.875L-133.875 548.875L-133.875 548.75L-133.75 548.75L-133.75 548.625L-133.625 548.625L-133.625 548.5L-133.5 548.5L-133.5 548.375L-133.25 548.25L-133.25 548.125L-133.125 548.125L-133.125 548L-132.875 548L-132.875 547.875L-132.625 547.75L-132.625 547.625L-132.375 547.625L-132.375 547.5L-132.25 547.5L-132.25 547.375L-132 547.375L-131.875 547.125L-131.625 547.125L-131.625 547L-131.375 547L-131.375 546.875L-130.875 546.75L-130.875 546.625L-130.125 546.5L-130.125 546.375L-129.625 546.375L-129.625 546.25L-129 546.25L-129 546.125L-127.75 546.125Z",
+      "vertices": 148,
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        -2.842170943040401e-14
+      ],
+      "paint": {
+        "fill": "rgb(234, 232, 235)"
+      },
+      "inferred": true
+    },
+    "restCheck": {
+      "changedPixels": 0,
+      "maxError": 0
+    }
+  },
+  "fullPatchNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "savedReopenedUndoRemove": true,
+  "frames": [
+    {
+      "time": 0.0,
+      "Missing": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00047433939562219446
+      },
+      "Previous": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00047433939562219446
+      },
+      "Inferred": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00047433939562219446
+      }
+    },
+    {
+      "time": 0.125,
+      "Missing": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0006131704382433246
+      },
+      "Previous": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0006131704382433246
+      },
+      "Inferred": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0006131704382433246
+      }
+    },
+    {
+      "time": 0.25,
+      "Missing": {
+        "max": 3,
+        "over2": 4,
+        "over8": 0,
+        "mean": 0.0011222175945208015
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 416,
+        "over8": 380,
+        "mean": 0.06811976491276783
+      },
+      "Inferred": {
+        "max": 3,
+        "over2": 4,
+        "over8": 0,
+        "mean": 0.0011222175945208015
+      }
+    },
+    {
+      "time": 0.375,
+      "Missing": {
+        "max": 17,
+        "over2": 640,
+        "over8": 577,
+        "mean": 0.11576195103891897
+      },
+      "Previous": {
+        "max": 18,
+        "over2": 2993,
+        "over8": 2927,
+        "mean": 0.5690684437040122
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 105,
+        "over8": 53,
+        "mean": 0.013188949049007357
+      }
+    },
+    {
+      "time": 0.5,
+      "Missing": {
+        "max": 17,
+        "over2": 2565,
+        "over8": 2500,
+        "mean": 0.4929427553334259
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 5680,
+        "over8": 5627,
+        "mean": 1.0981419778795871
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 266,
+        "over8": 201,
+        "mean": 0.042586422324031654
+      }
+    },
+    {
+      "time": 0.625,
+      "Missing": {
+        "max": 17,
+        "over2": 4143,
+        "over8": 4025,
+        "mean": 0.7936623629043454
+      },
+      "Previous": {
+        "max": 18,
+        "over2": 8292,
+        "over8": 8164,
+        "mean": 1.6049562682215743
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 399,
+        "over8": 264,
+        "mean": 0.05782312925170068
+      }
+    },
+    {
+      "time": 0.75,
+      "Missing": {
+        "max": 17,
+        "over2": 4099,
+        "over8": 4022,
+        "mean": 0.7920542366606507
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 9123,
+        "over8": 8998,
+        "mean": 1.7681984358369198
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 364,
+        "over8": 264,
+        "mean": 0.056134018233143596
+      }
+    },
+    {
+      "time": 0.875,
+      "Missing": {
+        "max": 17,
+        "over2": 4107,
+        "over8": 4026,
+        "mean": 0.7930839002267573
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 9183,
+        "over8": 9023,
+        "mean": 1.7683256976259891
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 360,
+        "over8": 276,
+        "mean": 0.05717525105280207
+      }
+    },
+    {
+      "time": 1.0,
+      "Missing": {
+        "max": 17,
+        "over2": 4105,
+        "over8": 4026,
+        "mean": 0.7927946688879633
+      },
+      "Previous": {
+        "max": 18,
+        "over2": 9134,
+        "over8": 9070,
+        "mean": 1.7703387477439956
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 365,
+        "over8": 273,
+        "mean": 0.05687445046045629
+      }
+    },
+    {
+      "time": 1.125,
+      "Missing": {
+        "max": 17,
+        "over2": 4107,
+        "over8": 4026,
+        "mean": 0.7930839002267573
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 9183,
+        "over8": 9023,
+        "mean": 1.7683256976259891
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 360,
+        "over8": 276,
+        "mean": 0.05717525105280207
+      }
+    },
+    {
+      "time": 1.25,
+      "Missing": {
+        "max": 17,
+        "over2": 4099,
+        "over8": 4022,
+        "mean": 0.7920542366606507
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 9123,
+        "over8": 8998,
+        "mean": 1.7681984358369198
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 364,
+        "over8": 264,
+        "mean": 0.056134018233143596
+      }
+    },
+    {
+      "time": 1.375,
+      "Missing": {
+        "max": 17,
+        "over2": 4143,
+        "over8": 4025,
+        "mean": 0.7936623629043454
+      },
+      "Previous": {
+        "max": 18,
+        "over2": 8292,
+        "over8": 8164,
+        "mean": 1.6049562682215743
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 399,
+        "over8": 264,
+        "mean": 0.05782312925170068
+      }
+    },
+    {
+      "time": 1.5,
+      "Missing": {
+        "max": 17,
+        "over2": 2565,
+        "over8": 2500,
+        "mean": 0.4929427553334259
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 5680,
+        "over8": 5627,
+        "mean": 1.0981419778795871
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 266,
+        "over8": 201,
+        "mean": 0.042586422324031654
+      }
+    },
+    {
+      "time": 1.625,
+      "Missing": {
+        "max": 17,
+        "over2": 640,
+        "over8": 577,
+        "mean": 0.11576195103891897
+      },
+      "Previous": {
+        "max": 18,
+        "over2": 2993,
+        "over8": 2927,
+        "mean": 0.5690684437040122
+      },
+      "Inferred": {
+        "max": 17,
+        "over2": 105,
+        "over8": 53,
+        "mean": 0.013188949049007357
+      }
+    },
+    {
+      "time": 1.75,
+      "Missing": {
+        "max": 3,
+        "over2": 4,
+        "over8": 0,
+        "mean": 0.0011222175945208015
+      },
+      "Previous": {
+        "max": 17,
+        "over2": 416,
+        "over8": 380,
+        "mean": 0.06811976491276783
+      },
+      "Inferred": {
+        "max": 3,
+        "over2": 4,
+        "over8": 0,
+        "mean": 0.0011222175945208015
+      }
+    },
+    {
+      "time": 1.875,
+      "Missing": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0006131704382433246
+      },
+      "Previous": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0006131704382433246
+      },
+      "Inferred": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0006131704382433246
+      }
+    },
+    {
+      "time": 2.0,
+      "Missing": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00047433939562219446
+      },
+      "Previous": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00047433939562219446
+      },
+      "Inferred": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00047433939562219446
+      }
+    }
+  ],
+  "decodedMovieFrames": 16
+}

@@ -8,6 +8,7 @@
 | 直边缺口，原渐变材质 | [同帧 A/B/C 对照](straight.png) | [逐帧误差与分类](straight.json) |
 | 非线性后衣片，原渐变材质 | [同帧三栏](mesh.png) · [48 帧回放](mesh.mp4) | [坐标、分类和逐帧差异](mesh.json) · [可编辑补片](mesh.svgrig.json) |
 | 粉发裙边，完整大腿 | [接触区域及采样范围](../../exposure-pink.json) | [九个姿态的实际 SVG alpha](pink.json) |
+| 两位独立作者的完整衣袖与围巾 | [原作、预登记和回放](cloth/README.md) | [渐透明衣褶](cloth/sleeve.json) · [衣纹边的位置](cloth/scarf.json) |
 
 打开曲边条件下保存的工程，可选中 `garment-contact-completion` 继续改轮廓。`exposures` 记录确认说明、采样条件和推定来源。受控试件和素材由验收脚本生成。粉发原图及裙腿归属使用现有工程中的作者记录。[可编辑补片工程](curved.svgrig.json) · [源采样与复现说明](../../exposure.md)
 

@@ -7,6 +7,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   const selectPart=(id,label)=>`<label>${label}<input data-e="${id}"></label><button data-e="pick-${id}">使用所选对象</button>`;
   host.innerHTML='<details><summary>局部显露与补全</summary><label>接触 ID<input data-e="id"></label>'+
     selectPart('front','前件')+selectPart('back','随动后件组')+selectPart('material','后件填色路径')+
+    '<label><input type="checkbox" data-e="bridge">由两侧现存衣纹延续，可检查半透明材质</label>'+
     '<label>接触区域 · 后件局部点列<textarea data-e="roi" rows="2"></textarea></label><button data-e="capture">在画布圈选</button>'+
     '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192"></label><button data-e="analyze">检查实际显露</button>'+
     '<p><output data-e="result"></output></p><label>确认说明<input data-e="note"></label><button data-e="preview">预览补片</button> <button data-e="cancel">返回编辑</button> <button data-e="apply">应用补片</button> <button data-e="report">保存报告</button>'+
@@ -44,7 +45,8 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     stop=()=>{root.removeEventListener('click',point,true);line.remove();el('capture').textContent='在画布圈选';stop=null;};
   });
   function rule(){return {id:val('id'),front:val('front'),back:val('back'),material:val('material'),roi:JSON.parse(val('roi')),
-    evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN)};}
+    evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN),
+    ...(el('bridge').checked?{coverage:'material-bridge'}:{})};}
   function change(){return {op:'exposure.apply',candidate:result,note:val('note')};}
   action('analyze',async()=>{
     if(stop)stop();el('analyze').disabled=true;result=null;ready();el('result').textContent='正在采样';
