@@ -38,6 +38,16 @@ Studio 可对单人原画中的上臂、前臂、大腿和小腿分别提出人�
 
 既有黑发开发角色从登记的 17 MB 全幅原作重新推理。现有手和两腿的控制骨、源层名称、修正蒙皮均未作为推理输入。原 8 个位置中，7 个在 512px 分析画幅下实际落在所指源绘片上。按“手臂或腿”粗分类，距离基线 4 对 3 错，算法 2 对 5 弃。6 个可见膝带点只有 1 个得到腿部属侧，另一条腿的对照点得到相反属侧，整条膝带的连续属腿仍不能自动确认。该试验保留原有已确认的可编辑绑定；这里只公开来源摘要和匿名计数。[逐点匿名结果](transfer/private-anonymous.json) · [原接触与回放登记](../contact-evidence/README.md)
 
+## 整件末端复核与双手道具
+
+实时界面可勾选“按整件可见轮廓复核袖口、手和鞋”，CLI 对应 `--terminals`。同一源绘片至少 80% 的可见像素要落在有明确间距的同一腕端或踝端邻域，且至少 30% 有可靠人体或衣料响应。与其他肢体冲突超过 10% 或仍可能被缺失末段覆盖的区域会限制扩展。近端延伸、另一肢体和显式非肢体材料不接受额外投票。保存的 `terminalEvidence` 给出轮廓支持像素、可靠材料像素、冲突数和实际补入票数。已存在的同源同轴前臂控制可复用。
+
+在已测 Noto 两图上，整件从 6/15 变为 7/15，局部均为 13/27。Twemoji 侧翻的整件从 2/7 变为 4/7，局部从 8/13 变为 9/13；上述新增选择都与登记归属一致。黑发原作的 7 个可见接触点仍为 2 对 5 弃。由此得到的覆盖增加属于开发回归。[Noto 完整分项](terminal/noto.json) · [侧翻分项](terminal/cartwheel.json) · [黑发匿名分项](terminal/black-anonymous.json)
+
+第三个创作来源为 OpenMoji 的双手举重作品。在提交 `cfee2cf` 预登记后，以两种方法读取同一次静止像素和姿态张量。各能输出 12/17 个有坐标的关节，但 12 个登记局部均弃判；距离基线在 12 处中有 7 处定位到正确肢体实例。原画同一条路径覆盖双腿，另有一条线同时经过双臂。三个跨体绘片及六个杠铃绘片都没有被两种方法错误接到单侧肢体。此例没有可直接单骨绑定的整件正样本。这里保留了全弃判的原始结果。[逐项成绩](prop/scores.json) · [两法之一的可导入原始结果](prop/terminalSurface.json) · [OpenMoji 原作和贡献者](https://github.com/hfg-gmuend/openmoji/blob/d638d9896acc2c850af92ad85ffeaab9d3f8c398/color/svg/1F3CB.svg) · [CC BY-SA 4.0](prop/LICENSE.txt)
+
+舞者的手部底色含 1,152 个可见像素，其中 463 个有可靠材料证据。实时界面提出与绿色袖口同属右前臂，作者确认手和指部色块两个源绘片后，工程复用了已有骨。2 秒 49 姿态下，腕缝的最大分离从 3.5336 降到 0 个 SVG 单位，指部色块与手部的分离也为零。新旧工程在原姿态逐像素相同，新工程循环首尾相同。同一 +12° 关键帧的手腕局部有 8,236 像素发生大于 8 通道级的变化。两件的确认计为创作操作。[完成接缝的可编辑工程](terminal/hand-and-cuff.svgrig.json) · [同动作局部比较](terminal/hand-seam.png) · [逐关节与像素统计](terminal/seam.json)
+
 从仓库根运行。完整权重路径与环境见项目视觉模块说明。局部观察文件可以是原稿用户坐标的二维数组，例如 `[[38,22],[55,71]]`。[本地模型准备](../../vision/README.md)
 
 ```powershell
@@ -49,6 +59,8 @@ node studio/cli.mjs pack studio/examples/limb-ownership/playback/cuff-and-shoe.s
 python -B -X utf8 studio/test_limb_ownership.py .\肢体归属测量
 python -B -X utf8 studio/test_limb_binding.py .\肢体归属测量\dance\inference.json .\肢体归属回放
 python -B -X utf8 studio/test_limb_transfer.py .\肢体归属迁移
+python -B -X utf8 studio/test_limb_prop.py .\双手杠铃
+python -B -X utf8 studio/test_limb_terminal_motion.py .\腕缝回放
 ```
 
 HTTP 查询 `structure.limbMeasure` 传当前 `expectRevision`。将结果作为 `structure.limbImport.value` 后，可用以下事务预览或应用。首次绑定空源件的 `replace` 值均为空。将其他绘片接到已存在的参考骨时，可显式传入 `bone`。每次应用均走正式的 `structure.bindContact`，保留旧蒙皮与曲线检查、历史和源身份。

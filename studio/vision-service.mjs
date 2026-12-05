@@ -41,6 +41,10 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.limbMeasure'&&options.terminals!==undefined){
+      if(typeof options.terminals!=='boolean')throw Error('terminals 应为布尔值');
+      if(options.terminals)args.push('--terminals');
+    }
     if(operation==='structure.inkMeasure'){
       if(typeof options.owner!=='string'||!options.owner)throw Error('需要主体源 path 的 ID');
       args.push('--owner='+options.owner);

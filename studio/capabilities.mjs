@@ -27,7 +27,7 @@ const groups=[
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
-const visionOps={'structure.limbMeasure':'','structure.vision':'','structure.animeVision':'','structure.animeRefine':'withoutExpert? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':'materials?'};
+const visionOps={'structure.limbMeasure':'terminals?','structure.vision':'','structure.animeVision':'','structure.animeRefine':'withoutExpert? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':'materials?'};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','resources','replay','replayIdentity','auditMotion','reviewStructure','sourceStroke','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];
 const fileQueries=['info','inspect','layers','selection','box-selection','points','resources','sample','properties','physics','events','fingerprint','review-identity','material-input',

@@ -3,11 +3,12 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {svgStructure} from './structure-svg.mjs';
 
 const segmentName=/^(left|right)-(upper-arm|forearm|thigh|shin)$/;
+const methods=new Set(['visible-limb-rgb-pose/1','visible-limb-rgb-pose/2','visible-limb-rgb-pose/3']);
 const xy=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
 const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 
 function validateReport(value,index){
-  if(!['visible-limb-rgb-pose/1','visible-limb-rgb-pose/2','visible-limb-rgb-pose/3'].includes(value?.method)||value.space!=='svg-rest-user'||
+  if(!methods.has(value?.method)||value.space!=='svg-rest-user'||
      !['rgb-rtmpose','reviewed-reference'].includes(value.jointSource)||!sha(value.sourceFingerprint)||!sha(value.rgbSha256)||
      !xy(value.pixelSize)||value.pixelSize.some(v=>!Number.isSafeInteger(v)||v<1)||!value.axes||Array.isArray(value.axes)||
      !Array.isArray(value.parts)||!Array.isArray(value.joints)||!Array.isArray(value.local))throw Error('缺少肢体观测的原图、关节来源或材料数据');
@@ -71,7 +72,7 @@ export function limbContact(model,cmd){
     const parameter=cmd.parameter??'limb-'+segment;
     if(existing){
       const origin=existing.evidence;
-      if(origin?.basis!==report.method||origin.sourceFingerprint!==report.sourceFingerprint||origin.segment!==segment||
+      if(!methods.has(origin?.basis)||origin.sourceFingerprint!==report.sourceFingerprint||origin.segment!==segment||
          origin.rgbSha256!==report.rgbSha256||origin.jointSource!==report.jointSource||
          JSON.stringify(origin.axis)!==JSON.stringify([axis.root,axis.tip]))throw Error('此骨已有其他来源，请明确选择参考骨或另建控制');
       if(!existing.drivers?.angle?.some(d=>d.parameter===parameter))throw Error('已有肢体骨使用不同参数，请指定对应参数或明确选择参考骨');

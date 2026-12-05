@@ -13,6 +13,9 @@ from vision_structure import HERE, Models, PARTS, analyze, grab, project_point
 
 METHOD = "visible-limb-rgb-pose/2"
 
+def fingerprint(path):
+    return json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(path)]))["sha256"]
+
 
 def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False):
     height, width = codes.shape
@@ -72,8 +75,7 @@ def measure(path, long_side=512, queries=(), *, offline=True, terminals=False):
     rgb,codes,table=grab(path,project["view"],long_side,offline=True)
     scene,arrays=analyze(rgb,Models(portrait=False,depth=False,offline=offline))
     out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals)
-    out["sourceFingerprint"]=json.loads(subprocess.check_output(
-        ["node",str(HERE/"cli.mjs"),"fingerprint",str(path)]))["sha256"]
+    out["sourceFingerprint"]=fingerprint(path)
     return out
 
 

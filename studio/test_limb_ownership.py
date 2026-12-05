@@ -2,13 +2,12 @@
 import argparse
 import hashlib
 import json
-import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 from import_svg import import_project
-from limb_ownership import HERE, Models, analyze, grab, observations
+from limb_ownership import HERE, Models, analyze, fingerprint, grab, observations
 from verify_structure import write
 
 BASE = HERE/"examples/limb-ownership"
@@ -56,7 +55,7 @@ def evaluate(out,terminals=False):
         scene,arrays=analyze(rgb,models)
         queries=[xy for xy,_ in ref["points"]]+ref.get("ambiguousPoints",[])
         obs=observations(m,rgb,codes,table,scene,arrays,queries,terminals=terminals)
-        obs["sourceFingerprint"]=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(f)]))["sha256"]
+        obs["sourceFingerprint"]=fingerprint(f)
         oracle=observations(m,rgb,codes,table,scene,arrays,queries,ref["joints"],terminals=terminals)
         write(root/"inference.json",obs)
         by={r["target"]:r for r in obs["parts"]}; known={r["target"]:r for r in oracle["parts"]}

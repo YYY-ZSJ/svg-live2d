@@ -8,6 +8,7 @@ const status={candidate:'整件可局部确认','weak-coverage':'同一归属的
 
 export function mountLimbPanel({host,model,selected,dispatch,preview,restore,notify,service}){
   host.innerHTML=`<details><summary>肢体归属与随骨绑定</summary>
+  <label data-limb="termLabel"><input type="checkbox" data-limb="terminals">按整件可见轮廓复核袖口、手和鞋</label>
   <button data-limb="measure">测量当前原画的肢体归属</button>
   <label>离线姿态与可见材料观测<input type="file" accept=".json" data-limb="file"></label>
   <label>源绘片<select data-limb="target"></select></label><button data-limb="pick">选用画布上的绘片</button>
@@ -23,6 +24,7 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
   function display(){
     const r=report(),row=r?.parts.find(p=>p.target===get('target').value);
     get('status').textContent=row?[status[row.status],...row.candidates.slice(0,3).map(s=>label(s.segment)+' '+Math.round(100*s.share)+'%')].join(' · '):'请导入 limb_ownership.py 对本工程生成的观测';
+    if(row?.terminalEvidence)get('status').textContent+=' · 整件末端复核新增 '+row.terminalEvidence.addedPixels+' 像素';
     get('local').textContent=(r?.local??[]).filter(p=>p.target===row?.target).map(p=>p.xy.join(', ')+' · '+(p.selected?label(p.selected):status[p.status])).join('　');
     get('segment').replaceChildren(new Option('请选择',''),...Object.keys(r?.axes??{}).map(x=>new Option(label(x),x)));
     get('segment').value=row?.selected??'';get('kind').value=row?.kind??'unknown';get('override').checked=false;
@@ -40,9 +42,9 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
       ...(get('bone').value?{bone:get('bone').value}:{}),replace:{...replace},reviewAlternative:get('override').checked,note:get('note').value};
   }
   const run=fn=>async()=>{try{await fn();}catch(e){notify(e.message);}};
-  get('measure').hidden=document.body.dataset.live!=='true';
+  get('measure').hidden=get('termLabel').hidden=document.body.dataset.live!=='true';
   get('measure').onclick=run(async()=>{get('measure').disabled=true;
-    try{await dispatch({op:'structure.limbImport',value:await service({op:'structure.limbMeasure'})});}
+    try{await dispatch({op:'structure.limbImport',value:await service({op:'structure.limbMeasure',terminals:get('terminals').checked})});}
     finally{get('measure').disabled=false;}});
   get('file').onchange=run(async()=>{const f=get('file').files[0];if(f)await dispatch({op:'structure.limbImport',value:JSON.parse(await f.text())});get('file').value='';});
   get('pick').onclick=run(()=>{const id=selected();if(!report()?.parts.some(p=>p.target===id))throw Error('画布所选绘片没有可见材料记录');
