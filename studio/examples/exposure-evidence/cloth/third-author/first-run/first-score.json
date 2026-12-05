@@ -1,0 +1,90 @@
+{
+  "protocol": "H06 out-of-development-character first test",
+  "solverHashes": {
+    "exposure-contour.mjs": "3471b3b9285e537c0a8db645f740b1960f36b24495f3cf85fdb2b620e02760ac",
+    "exposure-contour-dom.mjs": "a9146d18a6713a288cbdc4c524ae4a3115f1e231c96e0bd42133bae51ff4404a",
+    "exposure.mjs": "ceefbe31fb04ae66278eeb901c6e2dd1d7bc210f59738175057021453d2b9b4f",
+    "exposure-commands.mjs": "62a7f6ffb22e9c81b8c19b8ef0f20e0e7e881d35d73c160c8e85b43bcc7147aa",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": true,
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex visually selected red skirt, belt, source IDs and local range before first scoring",
+  "candidate": null,
+  "reason": "候选超出原前件覆盖或缺少实际显露证据",
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "missingUnion": 14134,
+  "accepted": false,
+  "saveReopenRemoveUndo": false,
+  "sourceVsDamagedNeutral": {
+    "max": 62,
+    "over2": 125,
+    "over8": 68,
+    "mean": 0.03213419283288279
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": null,
+  "isolatedPeak": {
+    "pixelsOver8": 1359,
+    "meanPremultipliedRgba": 2.0975577230892353,
+    "alphaMae": 3.991517857142857,
+    "underdrawn": 1321,
+    "overdrawn": 38,
+    "partialAlphaPixelsInReference": 338,
+    "edgePositions": [
+      {
+        "row": 149,
+        "expectedX": 133.5,
+        "observedX": 177.5,
+        "absoluteError": 44.0
+      },
+      {
+        "row": 144,
+        "expectedX": 142.5,
+        "observedX": 178.5,
+        "absoluteError": 36.0
+      },
+      {
+        "row": 140,
+        "expectedX": 150.5,
+        "observedX": 179.5,
+        "absoluteError": 29.0
+      },
+      {
+        "row": 136,
+        "expectedX": 158.5,
+        "observedX": 179.5,
+        "absoluteError": 21.0
+      },
+      {
+        "row": 131,
+        "expectedX": 168.5,
+        "observedX": 178.5,
+        "absoluteError": 10.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.16609375,
+      "time": 0.625
+    },
+    "largestConnectedHole": {
+      "value": 183,
+      "time": 0.375
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 190,
+      "time": 0.375
+    },
+    "withinAreaAndBinaryHole": false,
+    "withinAreaAndSoftAlphaDeficit": false
+  }
+}

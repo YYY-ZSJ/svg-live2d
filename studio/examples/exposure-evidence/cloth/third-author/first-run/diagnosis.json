@@ -1,0 +1,61 @@
+{
+  "inputOnlyWitnesses": {
+    "candidates": [
+      {
+        "parameters": {
+          "method": "two-sided-polynomial",
+          "representation": "pitch-bounded",
+          "ring": 0,
+          "start": 1,
+          "removed": 3,
+          "agreement": 2.5701810240810134e-06,
+          "materialTolerance": 0.008,
+          "extensions": [
+            0.402914991043042,
+            0.6106794472053233
+          ],
+          "newSpans": 2,
+          "maxChordDeviationInBack": 0.029659876701483144
+        },
+        "results": {
+          "added": 4899,
+          "removed": 0,
+          "originalFrontUnder254": 0,
+          "outside": 0,
+          "actuallyMissing": 2759,
+          "neverFrontLeaves": 0,
+          "alwaysOtherForeground": 2010
+        }
+      }
+    ],
+    "backToStage": [
+      1.25,
+      0,
+      0,
+      -1.25,
+      114.92001342773438,
+      192.0900115966797
+    ],
+    "missingUnion": 14134
+  },
+  "evaluationOnlyNeutralAttribution": {
+    "fill only": {
+      "changedInRegisteredRegion": 0,
+      "over8InRegisteredRegion": 0,
+      "over8Elsewhere": 0,
+      "maxInRegisteredRegion": 0.0
+    },
+    "outline only": {
+      "changedInRegisteredRegion": 0,
+      "over8InRegisteredRegion": 0,
+      "over8Elsewhere": 68,
+      "maxInRegisteredRegion": 0.0
+    },
+    "both": {
+      "changedInRegisteredRegion": 0,
+      "over8InRegisteredRegion": 0,
+      "over8Elsewhere": 68,
+      "maxInRegisteredRegion": 0.0
+    }
+  }
+}
