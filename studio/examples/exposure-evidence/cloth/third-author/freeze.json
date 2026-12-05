@@ -1,0 +1,115 @@
+{
+  "study": "H06 out-of-development-character first test",
+  "solverCommit": "3a1ff961b1625942ab74ead036b5c914f5489a41",
+  "solverLfSha256": {
+    "exposure-contour.mjs": "3471b3b9285e537c0a8db645f740b1960f36b24495f3cf85fdb2b620e02760ac",
+    "exposure-contour-dom.mjs": "a9146d18a6713a288cbdc4c524ae4a3115f1e231c96e0bd42133bae51ff4404a",
+    "exposure.mjs": "ceefbe31fb04ae66278eeb901c6e2dd1d7bc210f59738175057021453d2b9b4f",
+    "exposure-commands.mjs": "62a7f6ffb22e9c81b8c19b8ef0f20e0e7e881d35d73c160c8e85b43bcc7147aa",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "protocol": "开发结束后选取新角色。独立观察原作红裙和腰带，先登记两者的可见图层、动作、裁孔、区域和评分条件，之后首次运行识别与重建。无真实手工操作用时。",
+  "case": {
+    "file": "Purple-girl.svg",
+    "author": "dcatcherex",
+    "title": "Purple girl",
+    "license": "Openclipart public domain; original metadata permits reproduction, distribution and derivatives",
+    "url": "https://openclipart.org/detail/100411/purple-girl",
+    "download": "https://openclipart.org/download/100411",
+    "licenseRecord": "https://openclipart.org/share",
+    "sha256": "15efd05ab65a742b4b4b94918da7d848d27a26a221644c40c30b5f837522fb4c",
+    "material": "path5713",
+    "foreground": [
+      "g5719",
+      "g5723",
+      "g5727"
+    ],
+    "sharedBackLayers": [
+      "g5711",
+      "g5715"
+    ],
+    "basis": "原作者红裙的左侧腰口位于腰带下方。腰带的红色填充、外描边与横褶共同抬起；裙片和它独立绘制的黑色轮廓一同平移。",
+    "cut": {
+      "cx": -8.8,
+      "cy": 0.58,
+      "radius": 2.25
+    },
+    "roi": [
+      [
+        -12,
+        -2.62
+      ],
+      [
+        -5.6,
+        -2.62
+      ],
+      [
+        -5.6,
+        3.78
+      ],
+      [
+        -12,
+        3.78
+      ]
+    ],
+    "resolution": 160,
+    "frontMove": [
+      -3,
+      -15
+    ],
+    "backMove": [
+      1.25,
+      0.625
+    ],
+    "view": [
+      90,
+      178,
+      28,
+      28
+    ],
+    "pixels": 280,
+    "edgeOffsetsLocalY": [
+      -0.75,
+      -0.35,
+      0,
+      0.35,
+      0.75
+    ]
+  },
+  "originalMaterialSha256": "f015bb9225bf5e9213bc7d57ea8d2dde696d5b8e6264c5c2a9fd925c8d805d2d",
+  "damagedInputsSha256": "394ef4efd0331539b3d98df102cdd365dc72b000531e5fc685826f216bb39cbf",
+  "motion": {
+    "duration": 2,
+    "frames": 17,
+    "fps": 8,
+    "keys": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "backParameter": "same"
+  },
+  "outcomes": [
+    "untouched author ground truth",
+    "damaged untreated",
+    "legacy connected fill",
+    "48-direction material bridge",
+    "native contour including abstention"
+  ],
+  "thresholds": {
+    "displayPremulAnyChannelOver8FractionMax": 0.01,
+    "largestBinaryHole8Connected": 4,
+    "largestSoftAlphaDeficitOver8Connected": 4,
+    "fullNeutralChangeAllowed": 0
+  },
+  "failurePolicy": "源位置登记后不调整取景、缺损、动作、算法或阈值。无候选仍按缺损画面计分。首次结果保留。"
+}
