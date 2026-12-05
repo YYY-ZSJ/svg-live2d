@@ -36,6 +36,23 @@ test('tangency, shared edges, relative quadratics, smooth controls and several f
   assert.throws(()=>compile('M1 1A1 2 0 0 0 3 2Z'),/椭圆弧/);
 });
 
+test('unchanged primitives keep their relative source and do not acquire intersections from the cage',()=>{
+  const d='m1 2q2 0 4 4t3 2z';
+  const steady=drawMaterialPath(compile(d),[unit,unit]);
+  assert.equal(steady,'m1 2 q2 0 4 4 t3 2 Z');
+  // Closing an open path for fill must not shift the next relative moveto.
+  const open=pathSegments(drawMaterialPath(compile('M1 1l2 2m1 1l2 0z'),[unit,unit]));
+  assert.deepEqual(open.filter(s=>s.type==='M').map(s=>s.end),[[1,1],[4,4]]);
+  // A source smooth cubic uses the original incoming handle even when the preceding curve was split.
+  const smooth=pathSegments(drawMaterialPath(compile('M1 9C2 3 4 1 6 1s1 2 2 3z'),matrices));
+  const last=smooth.filter(s=>s.type==='C'||s.type==='S').at(-1);
+  close(last.c1,[8,1]);close(last.c2,[7,3]);close(last.end,[8,4]);
+  const huge={...mesh,vertices:mesh.vertices.map(p=>p.map(x=>x*1e9))};
+  const delta=5e-10,lift=[1-delta,-delta,delta,1+delta,0,0];
+  const giant=drawMaterialPath(materialPathCompiler(huge)('M1e9 2e9L3e9 1e9Z'),[unit,lift]);
+  close(pathSegments(giant)[0].end,at(lift,[1e9,2e9]));
+});
+
 
 test('a self-crossing rim, an annular mesh and disconnected meshes cannot render as one filled disk',()=>{
   const disk=simpleDiskBoundary(mesh);

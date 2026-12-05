@@ -176,7 +176,7 @@ export function mountModeling(svg,model) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
     const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet));
-    return r.link?.render==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample):sample();
+    return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample):sample();
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {
     guides.reset();
@@ -202,7 +202,7 @@ export function mountModeling(svg,model) {
       }
       if (result.motion) {
         meshes[r.id]={triangles:result.motion.matrices.length,affine:Boolean(result.affine)};
-        if(r.link?.render==='path')meshes[r.id].rendering=r.tiles?.rendering??{method:'source-affine'};
+        if((r.link?.render??r.skin.render)==='path')meshes[r.id].rendering=r.tiles?.rendering??{method:'source-affine'};
         if (inspectGeometry) {
           const {vertices:source,triangles}=r.skin.mesh;
           const screen=result.affine?six(r.node.getScreenCTM()):mul(six(r.tiles.holder.parentElement.getScreenCTM()),r.local);

@@ -1,0 +1,72 @@
+{
+  "historical": [
+    {
+      "time": 0.25,
+      "pose": {
+        "screenL": 6,
+        "screenR": 0
+      },
+      "fixedBody": {
+        "maxRGB": 126,
+        "pixelsGt8": 488
+      },
+      "inactiveFoot": {
+        "maxRGB": 86,
+        "pixelsGt8": 22
+      }
+    },
+    {
+      "time": 0.75,
+      "pose": {
+        "screenL": 0,
+        "screenR": -6
+      },
+      "fixedBody": {
+        "maxRGB": 126,
+        "pixelsGt8": 488
+      },
+      "inactiveFoot": {
+        "maxRGB": 99,
+        "pixelsGt8": 33
+      }
+    }
+  ],
+  "current": [
+    {
+      "time": 0.25,
+      "pose": {
+        "screenL": 6,
+        "screenR": 0
+      },
+      "fixedBody": {
+        "maxRGB": 3,
+        "pixelsGt8": 0
+      },
+      "inactiveFoot": {
+        "maxRGB": 23,
+        "pixelsGt8": 1
+      }
+    },
+    {
+      "time": 0.75,
+      "pose": {
+        "screenL": 0,
+        "screenR": -6
+      },
+      "fixedBody": {
+        "maxRGB": 0,
+        "pixelsGt8": 0
+      },
+      "inactiveFoot": {
+        "maxRGB": 4,
+        "pixelsGt8": 0
+      }
+    }
+  ],
+  "module": "studio/mesh-bezier.mjs",
+  "baselineRevision": "71e7e25f1ef493d03bdeeca65b400fd9981cdcda",
+  "dimensions": [
+    313,
+    640
+  ]
+}

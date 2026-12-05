@@ -4,6 +4,7 @@ import {cutBezier} from './path-topology.mjs';
 import {facesFor} from './skin-topology.mjs';
 
 const paramTolerance=1e-9;
+const materialTolerance=1e-7;
 const segmentCommands={2:'L',3:'Q',4:'C'};
 const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
 const bezierValue=(a,t)=>a.length===1?a[0]:bezierValue(a.slice(1).map((v,i)=>a[i]+(v-a[i])*t),t);
@@ -78,11 +79,13 @@ function splitCurve(points,edges,faces){
     last=t;
   }
   let remaining=points;last=0;
-  return spans.map(({face,end})=>{
+  const pieces=spans.map(({face,end})=>{
     const [part,rest]=end===1?[remaining,null]:cutBezier(remaining,(end-last)/(1-last));
     last=end;remaining=rest;
     return {face,points:part};
   });
+  if(pieces.length>1)pieces[0].whole={points,faces:pieces.map(p=>p.face)};
+  return pieces;
 }
 
 export function materialPathCompiler(mesh){
@@ -92,20 +95,24 @@ export function materialPathCompiler(mesh){
     const pieces=[];let start,last,open=false;
     function close(){
       if(!open)return;
-      if(last[0]!==start[0]||last[1]!==start[1])pieces.push(...splitCurve([last,start],edges,faces));
+      if(last[0]!==start[0]||last[1]!==start[1]){
+        const closure=splitCurve([last,start],edges,faces);closure[0].closing=true;pieces.push(...closure);
+      }
       pieces.push({type:'Z'});open=false;
     }
-    for(const s of pathSegments(d)){
+    for(const s of pathSegments(d,{sourceCommands:true})){
       if(s.type==='M'){
+        const afterOpen=open;
         close();start=last=at(into,s.end);const face=faceAt(faces,start);
         if(face<0)throw Error('笔触起点位于材质网格外');
-        pieces.push({type:'M',face,point:start});open=true;continue;
+        pieces.push({type:'M',face,point:start,raw:s.command==='m'&&afterOpen?null:s.raw});open=true;continue;
       }
       if(s.type==='Z'){close();last=start;continue;}
       if(s.type==='A')throw Error('椭圆弧笔触使用原生材质采样');
       if(!open)throw Error('闭合后的相连子路径需要单独起点');
       const controls=s.c1?[s.from,s.c1,s.c2,s.end]:s.q?[s.from,s.q,s.end]:[s.from,s.end];
-      const points=controls.map(p=>at(into,p));pieces.push(...splitCurve(points,edges,faces));last=points.at(-1);
+      const points=controls.map(p=>at(into,p)),sections=splitCurve(points,edges,faces);
+      sections[0].raw=s.raw;pieces.push(...sections);last=points.at(-1);
     }
     close();return pieces;
   };
@@ -114,10 +121,31 @@ export function materialPathCompiler(mesh){
 // Original source d is retained. Only the display path is written, in its original local space.
 export function drawMaterialPath(pieces,matrices,back=unit){
   const xy=(m,p)=>at(back,at(m,p)).map(v=>+v.toFixed(8)).join(' ');
-  return pieces.map(p=>{
-    if(p.type==='Z')return 'Z';
+  // Bounding the displacement on all control points also bounds it along the Bézier.
+  const sameAt=(a,b,[x,y])=>[0,1].every(j=>Math.abs((a[j]-b[j])*x+(a[j+2]-b[j+2])*y+(a[j+4]-b[j+4]))<=materialTolerance);
+  const out=[];
+  let penAtRest=true,startAtRest=true,rawPrevious=false;
+  for(let i=0;i<pieces.length;i++){
+    const p=pieces[i];
+    if(p.type==='Z'){out.push('Z');penAtRest=startAtRest;rawPrevious=false;continue;}
     const m=matrices[p.face];
-    if(p.type==='M')return 'M'+xy(m,p.point);
-    return segmentCommands[p.points.length]+p.points.slice(1).map(q=>xy(m,q)).join(' ');
-  }).join(' ');
+    if(p.type==='M'){
+      startAtRest=sameAt(m,unit,p.point);
+      out.push(p.raw&&startAtRest&&(p.raw[0]==='M'||penAtRest)?p.raw:'M'+xy(m,p.point));
+      penAtRest=startAtRest;rawPrevious=false;continue;
+    }
+    // Keep the source primitive if the intervening faces have the same affine map.
+    // Unnecessary subdivisions alter browser antialiasing even at zero local movement.
+    const together=!p.whole||p.whole.faces.every(f=>p.whole.points.every(q=>sameAt(matrices[f],m,q)));
+    let points=p.points;
+    if(p.whole&&together){
+      points=p.whole.points;i+=p.whole.faces.length-1;
+    }
+    if(p.closing&&together)continue;
+    const original=p.raw&&together&&points.every(q=>sameAt(m,unit,q))&&(penAtRest||p.raw[0]===p.raw[0].toUpperCase())&&
+      (!/^[sStT]/.test(p.raw)||rawPrevious);
+    out.push(original?p.raw:segmentCommands[points.length]+points.slice(1).map(q=>xy(m,q)).join(' '));
+    rawPrevious=Boolean(original);penAtRest=sameAt(m,unit,points.at(-1));
+  }
+  return out.join(' ');
 }

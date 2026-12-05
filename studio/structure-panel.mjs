@@ -3,12 +3,13 @@ import {readBase64File} from './import-browser.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
 import {mountAnimeReview} from './vision-anime-panel.mjs';
 import {addInkPanel} from './ink-companion-panel.mjs';
+import {addRegionSkinPanel} from './skin-region-panel.mjs';
 import {addStructureComparison} from './structure-compare-panel.mjs';
 import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
 import {mountLimbPanel} from './limb-binding-panel.mjs';
 
-export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs}) {
+export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs,service}) {
   const panel=document.createElement('details');
   panel.innerHTML='<summary>结构分析与局部确认</summary><button data-scan>从 SVG 提取候选</button><button data-load>导入视觉候选</button><button data-vision>分析本图可见部件</button><input type="file" accept=".json" hidden><label>部件<select data-part></select></label><output data-evidence></output><label>归属<select data-kind></select></label><label>逻辑父部件<input data-owner placeholder="独立部件可留空"></label><label>转轴<select data-axis></select></label><label>确认依据<input data-note></label><button data-confirm>确认归属</button><button data-reject>拒绝候选</button><label>驱动参数<input data-driver value="motion"></label><button data-preview>预览绑定</button><button data-bind>应用绑定</button><button data-return>返回文档</button><label>连接候选<select data-link></select></label><button data-acceptlink>确认连接</button><button data-rejectlink>拒绝连接</button>';
   host.append(panel);
@@ -45,10 +46,6 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   function action(name,fn){field(name).onclick=async()=>{try{await fn();refresh();}catch(e){notify(e.message);}};}
   action('scan',()=>dispatch({op:'structure.analyze'}));action('load',()=>file.click());
   file.onchange=async()=>{try{if(file.files[0])await dispatch({op:'structure.import',value:JSON.parse(await file.files[0].text())});refresh();}catch(e){notify(e.message);}file.value='';};
-  async function service(command){
-    const response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...command,expectRevision:model().revision})});
-    const value=await response.json();if(!response.ok)throw Error(value.error);return value;
-  }
   const vision=field('vision');vision.hidden=document.body.dataset.live!=='true';
   action('vision',async()=>{
     vision.disabled=true;notify('正在对当前工程运行视觉分析');
@@ -106,6 +103,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,notify});
   addInkPanel(panel,{model,selected,service,preview,dispatch,notify});
+  addRegionSkinPanel(panel,{model,selected,dispatch,preview,notify});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
   continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
   picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});

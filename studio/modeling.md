@@ -296,3 +296,16 @@ const link = studio.snapshot().rig.meshLinks.find(item => item.id === 'paint-lin
 studio.dispatch({op:'meshLink.set', value:{...link, render:'path'}})
 studio.preview({swing:14}).modeling.meshes[link.target].rendering
 ```
+
+### 在同一源绘片上分别绑定局部
+
+在“结构分析与局部确认”展开“同一绘片的独立局部运动”。选中一条路径或覆盖相关叠绘的组，指定外围骨骼。为每处局部选择骨骼并在原画拖出刚性范围，设置过渡宽度，记录确认依据。可编辑 1 至 4 处互不跨越过渡带的局部。预览或应用后，范围会生成普通蒙皮的顶点和权重，可以继续用权重笔刷编辑。按范围重建时会替换该蒙皮的拓扑和权重。工程里的 `regionBinding` 保留上一次生成依据。网格渲染支持直接在 `skin.render` 选择 `path` 或 `sample`。
+
+```js
+const skin = studio.snapshot().rig.skins.find(s => s.regionBinding)
+const {fixedBone, regions, note} = skin.regionBinding
+studio.previewCommand({op:'skin.bindRegions', id:skin.id, target:skin.target, fixedBone, regions, note, replace:true})
+studio.discardPreview()
+```
+
+画幅中的左、上、右、下坐标与过渡宽度使用静止 SVG 用户单位。生成器按源节点的完整父变换转到材料局部坐标，并处理镜像。已有的逐顶点修正、锁定权重或共享边需要先迁移。实色路径可直接分段导出，不适用的材质和翻折会报告采样原因。[双鞋可编辑工程、回放和验证命令](examples/holdout/footwear-context/post-hoc-two-shoes/README.md)

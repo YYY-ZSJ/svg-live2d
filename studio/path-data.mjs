@@ -3,7 +3,7 @@ const numberPattern = /[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?/y;
 const separator = /[\t\n\r ,]/;
 const reflected = (origin, control) => control.map((n,i) => 2*origin[i]-n);
 
-export function pathSegments(d) {
+export function pathSegments(d,{sourceCommands=false}={}) {
   if (typeof d !== 'string') throw Error('路径数据必须是字符串');
   if(/(?:^|[mlhvcsqtaz])\s*,|,\s*(?:,|$|[mlhvcsqtaz])/i.test(d))throw Error('路径逗号位置无效');
   const segments = [];
@@ -24,6 +24,7 @@ export function pathSegments(d) {
   while (true) {
     skip(); if (i>=d.length) break;
     if (Object.hasOwn(sizes,d[i].toUpperCase())) command=d[i++];
+    const valuesStart=i;
     if (!command) throw Error('路径缺少命令，位置 '+i);
     const type=command.toUpperCase(), rel=command!==type;
     if (!segments.length && type!=='M') throw Error('路径必须从 M 或 m 开始');
@@ -32,6 +33,7 @@ export function pathSegments(d) {
     const pair=k=>[values[k]+(rel?pen[0]:0),values[k+1]+(rel?pen[1]:0)];
     const previous=segments.at(-1);
     const s={command,type,from:pen,end:null};
+    if(sourceCommands)s.raw=command+d.slice(valuesStart,i);
     switch(type) {
       case 'Z': s.end=start; break;
       case 'H': s.end=[values[0]+(rel?pen[0]:0),pen[1]]; break;

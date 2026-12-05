@@ -1,0 +1,17 @@
+{
+  "source": "../culturalibre/source.svg",
+  "title": "Student · 双脚局部蒙皮",
+  "credit": "Student, culturalibre. CC0. https://openclipart.org/detail/325545/student",
+  "basis": "已见作品。Codex 根据原稿点选鞋帮上沿的两个局部轴与两个独立运动区，源内分层及脚侧均由本次局部确认指定。",
+  "rasterSize": [313, 640],
+  "target": "g2996",
+  "fixedBone": "body",
+  "sharedFill": "path3000",
+  "sharedOutline": "path2998",
+  "layers": ["path3010","path3008","path3006","path3004","path3002","path3000","path2998"],
+  "protected": [0, 0, 313, 555],
+  "zones": [
+    {"bone":"screenL","label":"画面左鞋","root":[114,578],"box":[54,584,130,634],"margin":12,"footROI":[38,567,149,640],"coreROI":[51,598,137,636],"degrees":[0,6,0,0,0,-6,0,6,0]},
+    {"bone":"screenR","label":"画面右鞋","root":[199,576],"box":[184,580,261,625],"margin":12,"footROI":[168,567,275,640],"coreROI":[181,594,266,633],"degrees":[0,0,0,-6,0,6,0,-6,0]}
+  ]
+}

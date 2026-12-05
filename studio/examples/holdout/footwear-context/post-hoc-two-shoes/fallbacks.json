@@ -1,0 +1,30 @@
+{
+  "gradient": {
+    "atDegrees": 6,
+    "method": "svg-sampling",
+    "reason": "材质含原生描边或非实色填充",
+    "folds": 0,
+    "vsExplicitSamplingMaxRGB": 0
+  },
+  "stroke": {
+    "atDegrees": 6,
+    "method": "svg-sampling",
+    "reason": "材质含原生描边或非实色填充",
+    "folds": 0,
+    "vsExplicitSamplingMaxRGB": 0
+  },
+  "mask": {
+    "atDegrees": 6,
+    "method": "svg-sampling",
+    "reason": "材质含裁剪、蒙版、滤镜或标记",
+    "folds": 0,
+    "vsExplicitSamplingMaxRGB": 0
+  },
+  "fold": {
+    "atDegrees": 115,
+    "method": "svg-sampling",
+    "reason": "材质三角退化或翻折",
+    "folds": 5,
+    "vsExplicitSamplingMaxRGB": 0
+  }
+}

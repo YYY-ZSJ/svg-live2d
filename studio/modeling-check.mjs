@@ -116,6 +116,7 @@ export function validateModeling(rig,index,tree) {
   const skins=rig.skins??[];check(unique(skins.map(s=>s.target)),'同一 SVG 对象只能有一个蒙皮');
   for (const s of skins) {
     requireDrawing(s.target);
+    if(s.render!=null)check(s.mesh&&['path','sample'].includes(s.render),'蒙皮材质绘制方式应为网格上的 path 或 sample');
     checkLocks(s,boneIds);
     if (s.mesh) {
       checkCage(s.mesh);checkRefinements(s.mesh);

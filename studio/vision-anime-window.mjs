@@ -14,6 +14,7 @@ export function mountMotionWindow(host,{model,part,region,direction}){
         line=element('line',{stroke:'#a63523','stroke-width':2,'vector-effect':'non-scaling-stroke'});
   stage.append(art,box,line);
   const mode=panel.querySelector('select'),focus=panel.querySelector('[data-focus]');
+  if(!direction)mode.closest('label').remove();
   let lastRevision=-1,drag=null;
   function screenPoint(e){
     const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse());
