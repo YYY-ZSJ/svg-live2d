@@ -1,6 +1,6 @@
 {
-  "archiveSha256": "22d8df89888bbfa488d7960c493d995cedf88ee537c0970a51679235018aec48",
-  "files": 289,
+  "archiveSha256": "4413b461df03f82a3304fb442a89f003593747b6b7e9f947c1f3871a9f64eba0",
+  "files": 342,
   "hashes": "passed",
   "browser": "158.0.8127.91",
   "networkRequests": 0,
@@ -28,6 +28,30 @@
         "5bf25866003f3600274fc349a16e48fa30f627ef497995aee64eac855824d3bc"
       ],
       "reopenedRgbSha256": "de2e05aa569d7bec7d2e0b21b7326d744798073e707b23a8487be4749af215b2"
+    },
+    {
+      "id": "mouse-dialogue",
+      "sourceSvg": "6fafc8fd91ea8a92842be36f1db806e78d279638c541e4e61ca93661ab200611",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.855,
+        5
+      ],
+      "resources": 1,
+      "editedRevision": 14,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 345
+      },
+      "editorPlayerRgbSha256": [
+        "3e9b80c22f0e48fb39ff70c73be76eaf668b3bcc6da4e0bb6170f864818d997b",
+        "045dd558b1c0c628ea796931fc35c20c18e2bd680c36fb158494c47376bb373c",
+        "3e9b80c22f0e48fb39ff70c73be76eaf668b3bcc6da4e0bb6170f864818d997b"
+      ],
+      "reopenedRgbSha256": "045dd558b1c0c628ea796931fc35c20c18e2bd680c36fb158494c47376bb373c"
     },
     {
       "id": "pink",

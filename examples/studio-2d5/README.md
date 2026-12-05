@@ -5,6 +5,7 @@
 | 工程 | 可观察的内容 |
 | --- | --- |
 | 鼠耳少女 | 转头、俯仰、眼睑与发束叠加。发束、吊坠及披肩有惯性响应。 |
+| 鼠耳对话 | 双眉与口型、可修改的 WAV 包络关键帧、表情层和惯性；与第一行是同一原画。[有声样片和源工程](../../studio/performance.md) |
 | 粉发少女 | 转身、眼睛和裙摆随动，爱心归属前腿。适合观察正负极限的局部遮挡。[96 帧回放](../../studio/examples/pink-evidence/combined.mp4) |
 | 水晶精灵 | 由原眼白轮廓拟合的双眼，可修改源形与样式后继续播放。[改稿验证](../../studio/examples/crystal-evidence/results.json) |
 | Animegirl | 可见归属候选与自动裙摆绑定。随包 A/B/C 回放使用相同的原图、相机、±6° 幅度。[三种结构回放](../../studio/examples/holdout/material-evidence/final-A-B-C.mp4) |
@@ -22,13 +23,13 @@ python -B -X utf8 studio/test_release.py ./Studio.zip ./断网验收.json
 
 原画刘海移开后的额头遮挡另有固定几何回归，使用同一份源 SVG 独立核验全部 49 个姿态。[原图局部与数值](authored-overlap/README.md)
 
-## 六工程研发版
+## 七工程研发版
 
-本次编译使用提交 `6d3d6ca877eb090a570f897412d651f36d27b9b8`。开发者可从该提交提取 Studio、工具集、研究规约、矢量原稿和额头遮挡回归。源码与离线入口的摘要如下。
+固定源码提交 `c7bc276655936069968134dc4bc49b98746e9599`。源码包包含 Studio、工具集、研究样例与验收规约。
 
 | 文件 | 大小（字节） | SHA-256 |
 | --- | ---: | --- |
-| svg-live2d-studio.zip | 9,650,257 | `22d8df89888bbfa488d7960c493d995cedf88ee537c0970a51679235018aec48` |
-| svg-live2d-studio-source.zip | 30,533,053 | `99e9911423646037e2b892f711e4fe8f2e57206c47b79038f31f5d0954047414` |
+| svg-live2d-studio.zip | 14,006,946 | `4413b461df03f82a3304fb442a89f003593747b6b7e9f947c1f3871a9f64eba0` |
+| svg-live2d-studio-source.zip | 33,273,560 | `db39207f511fa01fdbb8b53030df5d424d6325ee92979f4a4dc44c7b7de0c584` |
 
-Chrome 158.0.8127.91 在断网模式下从菜单打开六份工程，核对 289 个列入清单的文件。12 个编辑器与播放器入口均由随包源码逐字节重建。18 组编辑器与播放器姿态画面逐像素一致，六次修改、撤销、重做、下载和重新打开均通过，外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
+Chrome 158.0.8127.91 在断网模式从菜单打开 7 份工程，核验 342 个清单文件；随包源码逐字节重建 14 个编辑器与播放器入口。同姿态的 21 对画面逐像素一致，所有工程的实际编辑、撤销、重做、下载、重开通过。外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
