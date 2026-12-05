@@ -20,3 +20,10 @@ node studio/cli.mjs export-media ./发束验收/hair-hand.svgrig.json ./发束.m
 ```powershell
 python -B -X utf8 studio/test_visible_ink_motion.py ./鼠耳内纹定位.json
 ```
+
+
+相同密度的原生 SVG 仿射小视窗复现了 206 个水平漏测中的 203 个。另有 3 个只在 Studio 消失，14 个只在独立对照消失。按距三角边至少 1 像素、距锚点至多 2 像素取样，四支笔的 alpha 绝对差第 95 百分位分别为 28、6、3、19，最大值为 86、25、11、42（满量程 255）。多个水平取样窗跨越不同材质三角，细笔自身也会出现多次穿越。此对照用于定位误差来源，原 2 像素线保留。[取样协议](ink-density-protocol.json) · [逐支逐帧诊断](ink-density.json)
+
+```powershell
+python -B -X utf8 studio/test_ink_density.py ./原笔触同密度诊断.json
+```

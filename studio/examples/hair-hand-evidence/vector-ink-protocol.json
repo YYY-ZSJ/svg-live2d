@@ -1,0 +1,11 @@
+{
+  "comparison": [
+    "existing SVG sampling",
+    "piecewise affine native filled Bézier paths"
+  ],
+  "sourceAndScoring": "ink-position-protocol.json",
+  "matchedDensity": "ink-density-protocol.json",
+  "freeze": "同一源工程、四支笔、108 个原锚、49 帧、24 fps、1024×768、±14°、2 像素限值及 5 像素负例。单独核验每支实际使用的绘制方式。",
+  "extraAudit": "在既有四个最差 alpha 点对应帧，另以完整视窗直接变换原笔触，比较真实输出与小视窗。保留跨三角和多交点。",
+  "decision": "报告原定位、alpha 及独立对照。未超过门槛的指标才计实测通过；切换画法不改变原材料工程。"
+}

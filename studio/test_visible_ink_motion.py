@@ -39,7 +39,7 @@ def group_with_id(node,id_):
         if match is not None:return match
 
 
-def observe_ink(browser,work,spec,path_id):
+def observe_ink(browser,work,spec,path_id,score=score_positions):
     model=json.loads((AREA/spec['sourceProject']).read_bytes())
     paint=group_with_id(model['source']['svg'],PAINT)
     ids=[n[1]['id'] for n in paint[2:] if isinstance(n,list)]
@@ -53,7 +53,7 @@ def observe_ink(browser,work,spec,path_id):
     def frame(t):return maps(t),premul(capture(pg))
     x,y,w,h=spec['view'];step=spec['rowStepSvg']
     cfg={'view':spec['view'],'anchors':{PAINT:[[x,k] for k in range(y+step,y+h,step)]}}
-    try:return score_positions(spec,cfg,path_id,reference,maps(0),frame)
+    try:return score(spec,cfg,path_id,reference,maps(0),frame)
     finally:pg.close()
 
 
