@@ -8,6 +8,7 @@
 | 粉发少女 | 转身、眼睛和裙摆随动，爱心归属前腿。适合观察正负极限的局部遮挡。[96 帧回放](../../studio/examples/pink-evidence/combined.mp4) |
 | 水晶精灵 | 由原眼白轮廓拟合的双眼，可修改源形与样式后继续播放。[改稿验证](../../studio/examples/crystal-evidence/results.json) |
 | Animegirl | 可见归属候选与自动裙摆绑定。随包 A/B/C 回放使用相同的原图、相机、±6° 幅度。[三种结构回放](../../studio/examples/holdout/material-evidence/final-A-B-C.mp4) |
+| Wikipe-tan | 人工确认原 SVG 发饰及转轴，检验参数曲线、刚性骨、源填色与改稿后回放。[首次盲测和局部对照](../../studio/examples/holdout/wikipe/README.md) |
 | 主子发束 | 编辑弧长控制站，观察分叉和材质在弯曲时的连续性。[分叉回放](../../studio/modeling-evidence/fork.mp4) |
 
 本地角色工程和软件代码各自保留来源记录。视觉分析使用本地 Python、Chrome 和单独准备的模型权重。浏览、编辑、重开和播放包内角色只需浏览器。[功能矩阵](../../studio/功能矩阵.md) · [构建与依赖](../../studio/release.md)
@@ -21,13 +22,13 @@ python -B -X utf8 studio/test_release.py ./Studio.zip ./断网验收.json
 
 原画刘海移开后的额头遮挡另有固定几何回归，使用同一份源 SVG 独立核验全部 49 个姿态。[原图局部与数值](authored-overlap/README.md)
 
-## 此次本地发行
+## 六工程研发版
 
-源码固定到 `8388b2fef29505bad7fcfb9afe2d512f057842c3`。直接解压随附源码包可按上面的命令重建。同一源码在两个独立输出目录得到相同的发行 ZIP 字节。两个文件以十进制字节计。
+本次编译使用提交 `6d3d6ca877eb090a570f897412d651f36d27b9b8`。开发者可从该提交提取 Studio、工具集、研究规约、矢量原稿和额头遮挡回归。源码与离线入口的摘要如下。
 
-| 文件 | 大小 | SHA-256 |
+| 文件 | 大小（字节） | SHA-256 |
 | --- | ---: | --- |
-| svg-live2d-studio.zip | 6,669,174 | `9e347cb5b2f3ccdc02014744881f37d1813b0a7c3ca2cda679cfe9bd888f7c68` |
-| svg-live2d-studio-source.zip | 29,359,147 | `51e1d13d2cbadcc18b37e5d80ecb5f23257313857d1da477af26ca46a870902f` |
+| svg-live2d-studio.zip | 9,650,257 | `22d8df89888bbfa488d7960c493d995cedf88ee537c0970a51679235018aec48` |
+| svg-live2d-studio-source.zip | 30,533,053 | `99e9911423646037e2b892f711e4fe8f2e57206c47b79038f31f5d0954047414` |
 
-Chrome 158.0.8127.91 断网打开四个角色与一个教学工程，检查 203 个清单文件及 1 份清单。十个 HTML 入口均由随包源码逐字节重建，并通过实际菜单点击打开。编辑器与播放器的 15 组同姿态像素分别相同；五个工程的编辑、撤销、重做、下载和重开停帧全部通过。源码快照运行 Node 测试通过 31 项。[逐工程姿态、分辨率与 RGB 摘要](release-validation.json)
+Chrome 158.0.8127.91 在断网模式下从菜单打开六份工程，核对 289 个列入清单的文件。12 个编辑器与播放器入口均由随包源码逐字节重建。18 组编辑器与播放器姿态画面逐像素一致，六次修改、撤销、重做、下载和重新打开均通过，外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
