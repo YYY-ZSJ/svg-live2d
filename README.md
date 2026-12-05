@@ -12,6 +12,18 @@
 | :---: | :---: | :---: |
 | [<img src="examples/previews/steel-dragon.gif" width="235" alt="真红眼超越黑龙的循环动画">](examples/steel-dragon.gif) | [<img src="examples/previews/mouse-eared-girl.gif" width="235" alt="娜兹玲的循环动画">](examples/mouse-eared-girl.gif) | [<img src="examples/previews/pink-ribbon-girl.gif" width="235" alt="亚美子的循环动画">](examples/pink-ribbon-girl.gif) |
 
+### 牧濑红莉栖与电视墙
+
+| 六秒全幅循环 | 两次慢眨眼的特写 |
+| :---: | :---: |
+| [<img src="examples/previews/kurisu-tv-wall.gif" width="248" alt="红莉栖的发梢和领带摆动，身后的电视跳号并切换信号">](examples/kurisu-tv-wall.gif?raw=true) | [<img src="examples/previews/kurisu-blink.gif" width="280" alt="头向两侧摆动时，原画的整排上睫毛随眼睑缓缓合拢">](examples/kurisu-blink.gif?raw=true) |
+
+长发的细支随主束一起摆动，领带尖相对衣襟回摆。电视上的数字错时闪烁、跳变，两台屏幕先后切到黑屏、雪花和无信号画面。看特写的 1.63 秒和 4.53 秒，头部朝向不同，闭合的睫毛根部都与眉线平行，外眼角的长睫仍清晰可见。
+
+[高清 MP4（1060 × 1486，30 fps）](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-v7.mp4) · [可编辑 SVG 动画工程](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-project-v7.zip) · [手绘睫毛与原画睫毛的同帧对照](svg-live2d/references/闭眼睫毛同帧对照.png)
+
+角色出自《命运石之门》。原插画标注 ©2009–2012 5pb. / Nitroplus。
+
 ### 沉默的双子 黑魔术师-甘多拉
 
 | 八秒循环成片 | 六张拆分审核图 |
@@ -39,7 +51,7 @@
 1. **看六张拆分图。** 依次是原图、线稿、分区色块图、遮挡关系图、被遮挡区域和发缕分层图。确认衣料、道具各属于谁，以及移开后应该露出什么。
 2. **选补画方式。** 你可以选「用生图作参考」或「按原图手工补画」。例如移开前爪后，先用局部参考推断被挡住的躯甲，再沿原画可见的边缘将它补成 SVG 路径。[局部补画示例](svg-live2d/references/02_绘制分层SVG.md)
 3. **审 SVG，选动作。** 查看可编辑 SVG、原画对照、独立图层和移开前景后的补画。默认让角色已有的头发、裙摆、袖口、眼皮、瞳孔和手臂动起来。可以回复「通过，按默认」，也可以指定「龙眼常睁，周期性发光」。
-4. **制作动画。** 按你确认的动作出片，循环作品再用成片连播检查接点。要调整时可圈出具体部位，下一版用同一时刻的画面对照修改。
+4. **制作动画。** 按确认的动作出首版，在交付尺寸下看发梢、衣摆或领带相对身体的飘动。循环成片默认配同版全画幅 GIF，打开实际导出的文件原速连播三圈。返修时用同一时刻的画面对照。[动画检查与回放](svg-live2d/references/04_动画.md#检查)
 
 使用便携版时，解压即可运行两个审核阶段和渲染工具。独立安装轻量技能或从源码运行时，准备 Node.js 20+、Chrome 或 Edge、FFmpeg 和 Python，在 `template/` 运行 `npm install`，并安装 NumPy、OpenCV、Pillow、contourpy。[动画参数说明](svg-live2d/references/04_动画.md)
 
