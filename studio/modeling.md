@@ -61,6 +61,8 @@ node studio/cli.mjs redo "$env:TEMP/pink-study.json"
 
 ## 发束和分叉
 
+如果不同中线驱动的是同一块完整的 SVG 材质，可在每条曲线的「原画中线与绘制表面」内选择同一个目标，勾选「主束和子束同属一块完整材质」后保存。命令对应 `curve.set` 的 `value.sheet.material = 'continuous'`。先保存主束，再保存以 `parent.at = 1` 连接其末端的子束。父/子使用同一组接缝顶点和透明度采样。两支截面在静止时面积相交时，可在平行截面模式用 `sheet.trim.start` 或 `sheet.trim.end` 指定根 SVG 坐标中的源分界折线。不同材料和前后交叉保留各自的绘制对象。[真实作者的渐变分叉、完整工程与失败对照](examples/hair-fork-evidence/README.md)
+
 curve.fromSpine 接受目标 SVG 原有的 data-spine。给定 localToRoot 时，导入器按这份静止仿射矩阵换算中线，以支持带 CSS 变换的图层。曲线保存的中线、半宽和误差均使用 SVG 根静止坐标。驱动站的 u 为归一化静止弧长，u=0 的截面固定。宽度数据为 [u, 半宽]。子束的 parent.at 指向主束的弧长站，parent.span 在 [-1,1] 的主束截面上选取共享区间。夹具的两个子束分别使用 [-1,0] 和 [0,1]。
 
 中线使用原模板已有的 Catmull-Rom 和弧长思路。Studio 将每段转换成三次贝塞尔，按控制包络到弦的距离细分。绑定时再按授权动作范围和角度变化增加固定材料站。回放只更新这些站点的局部方向和位置。子束继承主束截面的移动和旋转，两个边端点则与屏幕上的实际主束截面配对。源图层、骨父级和逻辑主子束可以分别指定。通用模板的刚性 MLS 保留为局部对照。[通用模板](../svg-live2d/template/puppet.js) · [曲线求值](skin-curve.mjs)
