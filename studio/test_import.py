@@ -17,6 +17,21 @@ FIXTURE = """<svg xmlns="http://www.w3.org/2000/svg" width="96px" height="64">
 
 
 class ImportTests(unittest.TestCase):
+    def test_both_importers_share_ordered_namespace_and_prefixed_attributes(self):
+        art='<svg z="3" xmlns:z="urn:zee" width="32" xmlns="http://www.w3.org/2000/svg" xmlns:a="urn:aye" height="32"><g z:n="1" fill="red" xmlns:m="urn:middle" a:n="2" xmlns:b="urn:bee"><path d="M0 0h2v2z"/></g></svg>'
+        with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw,browser_for(pw) as browser:
+            folder=Path(tmp);svg=folder/'namespaces.svg';svg.write_text(art,encoding='utf8')
+            data=import_project(svg);data['title']='先载入 Python 工程';f=folder/'model.json';f.write_text(json.dumps(data),encoding='utf8')
+            html=folder/'editor.html';pack(f,html,'editor');page=open_page(browser,html,(600,500),False)
+            def identity():
+                return page.evaluate("""()=>{const s=studio.snapshot().source.svg;return [studio.replayIdentity().sourceFingerprint,
+                    Object.keys(s[1]),Object.keys(s[2][1]),s[2][1]['z:n'],s[2][1]['a:n']];}""")
+            before=identity();page.locator('#file').set_input_files(svg)
+            page.wait_for_function("studio.snapshot().title==='namespaces'")
+            self.assertEqual(identity(),before)
+            self.assertEqual(before[1],['xmlns','xmlns:a','xmlns:z','z','width','height','id'])
+            self.assertEqual(before[2],['xmlns:b','xmlns:m','z:n','fill','a:n','id'])
+            self.assertEqual(before[3:],['1','2'])
     def test_canvas(self):
         self.assertEqual(canvas_view({"width":"1in","height":"2cm"}),[0,0,96,2*96/2.54])
         with self.assertRaises(ValueError):canvas_view({"width":"100%"})

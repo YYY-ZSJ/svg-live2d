@@ -43,6 +43,15 @@ def screenshot(page):
     return page.screenshot(animations="allow")
 
 
+def download_blob_url(page,stage,url):
+    try:
+        with page.expect_download(timeout=15000) as pending:
+            page.evaluate("u=>{const a=document.createElement('a');a.href=u;a.download='result';a.click();}",url)
+        pending.value.save_as(stage)
+    finally:
+        page.evaluate("u=>URL.revokeObjectURL(u)",url)
+
+
 def render(page, output, duration, fps):
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
            "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-crf", "17", "-preset", "fast",

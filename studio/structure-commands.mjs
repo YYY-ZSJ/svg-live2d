@@ -5,6 +5,7 @@ import {curveProposal,curveIdFor} from './modeling-structure-bind.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
+import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 
 const supported=new Set(['skin','body','face','hair','strand','clothing','accessory','unknown','background']);
 const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]<=a[2]&&a[1]<=a[3];
@@ -12,6 +13,7 @@ const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]
 const reviewFingerprint=(review,structure)=>Object.hasOwn(review??{},'sourceFingerprint')?review.sourceFingerprint:structure?.sourceFingerprint??null;
 export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
+  if(s.nativeOrders)checkNativeOrders(s.nativeOrders,s.nativeOrders.sourceFingerprint===sourceFingerprint(model)?index:null);
   if(s.schema!==1||s.space!=='svg-rest-user'||s.sourceHash!==model.source.sha256||!Array.isArray(s.parts))throw Error('结构数据版本、坐标或原图不符');
   const ids=new Set();
   for(const p of s.parts){
@@ -33,6 +35,7 @@ export function checkStructure(model,index) {
   for(const c of s.connections??[]) if(!ids.has(c.part)||(c.owner!=null&&!ids.has(c.owner)))throw Error('连接缺少部件');
 }
 export function planStructure(model,index,cmd) {
+  const native=planNativeOrders(model,index,cmd);if(native)return native;
   if(cmd.op==='structure.part'){
     const part=reviewedPart(model,index,cmd),current=model.structure??svgStructure(model);
     if(!model.structure)return [setValue(model,['structure'],{...current,parts:[...current.parts,part]})];
@@ -54,6 +57,8 @@ export function planStructure(model,index,cmd) {
         latestInference:{kind:p.kind,confidence:p.confidence,evidence:p.evidence}};
     });
     preserveReviewedParts(model.structure,next);
+    if(model.structure?.nativeOrders)next.nativeOrders=model.structure.nativeOrders;
+    else delete next.nativeOrders;
     const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));
     next.connections=(next.connections??[]).map(c=>{
       const prior=reviewed.get(c.id);

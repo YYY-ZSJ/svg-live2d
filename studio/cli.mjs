@@ -21,14 +21,17 @@ const [op,file,arg,...rest]=process.argv.slice(2);
 async function run() {
   if(op==='capabilities')return capabilities('file',file);
   if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|selection|box-selection|points|preview|apply|undo|redo|sample|events|svg|pack|observe|render|serve|live|recover|resources|analyze|review-paint 工程 [参数]');
-  if(op==='recover')return recoverFile(file,arg);
+  if(op==='recover'){
+    if(rest.length && (rest.length!==1 || rest[0]!=='--latest-valid'))throw Error('用法：recover 原工程 新文件 [--latest-valid]');
+    return recoverFile(file,arg,rest.length===1);
+  }
   if(op==='new'){
     const model=blankProject(arg??'新角色',Number(rest[0]??512),Number(rest[1]??768));
     fs.writeFileSync(file,JSON.stringify(model),{flag:'wx'});return {project:file,view:model.view};
   }
   if(op==='serve') { await serve(file,Number(arg??4173));return; }
-  if(op==='analyze'||op==='review-paint'||op==='export-media'){
-    const script={'analyze':'vision_structure.py','review-paint':'vision_review.py','export-media':'export_media.py'}[op];
+  if(['analyze','review-paint','native-orders','export-media','replay','audit-motion'].includes(op)){
+    const script={'analyze':'vision_structure.py','review-paint':'vision_review.py','native-orders':'vision_native_orders.py','export-media':'export_media.py','replay':'replay_take.py','audit-motion':'audit_motion.py'}[op];
     const result=spawnSync(process.env.PYTHON??'python',['-B','-X','utf8',path.join(home,script),file,arg,...rest],{stdio:'inherit'});
     if(result.error)throw result.error;if(result.status!==0)process.exitCode=result.status??1;return;
   }

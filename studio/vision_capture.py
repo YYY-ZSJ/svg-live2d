@@ -1,4 +1,5 @@
 """Render the authoritative rest SVG and an ID pass with identical viewport and clipping."""
+from contextlib import contextmanager
 import io
 import base64
 import json
@@ -10,6 +11,7 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from observe import HERE, browser_for
+from release_assets import dependencies
 
 # Exclude votes within 1/16 of equal coverage on either side of 50%.
 BIT_MIDPOINT=127.5
@@ -53,19 +55,25 @@ ID_PASS = """() => {
  return table;
 }"""
 
-def grab(project, view, max_side):
+@contextmanager
+def source_page(project, view, max_side, *, offline=False):
     width, height = [max(1, round(v * max_side / max(view[2:]))) for v in view[2:]]
+    model=json.loads(Path(project).read_text(encoding="utf8"))
+    resources=model.get("resources",{})
+    if offline:
+        missing=sorted({uri for uri in dependencies(model["source"]["svg"])
+                        if not uri.startswith(("#","data:")) and uri not in resources})
+        if missing:raise ValueError("离线分析需先将引用的素材导入工程资源表 · "+", ".join(missing))
     with tempfile.TemporaryDirectory() as work, sync_playwright() as api, browser_for(api) as browser:
         svg = Path(work) / "drawing.svg"
         subprocess.run(["node", str(HERE/"cli.mjs"), "svg", str(project), str(svg)], check=True, stdout=subprocess.DEVNULL)
-        page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1,offline=offline)
         page.goto(svg.as_uri(),wait_until="load")
         page.evaluate("""([view,w,h])=>{
           const svg=document.documentElement;
           svg.setAttribute('viewBox',view.join(' '));svg.setAttribute('width',w);svg.setAttribute('height',h);
           svg.setAttribute('preserveAspectRatio','none');svg.style.backgroundColor='white';
         }""",[view,width,height])
-        resources=json.loads(Path(project).read_text(encoding="utf8")).get("resources")
         if resources:
             code=base64.b64encode((HERE/"release-resources.mjs").read_bytes()).decode("ascii")
             page.evaluate('''async ([code,resources])=>{
@@ -73,9 +81,16 @@ def grab(project, view, max_side):
               materializeResources(document.documentElement,resources);
               await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
             }''',[code,resources])
-        def capture():
-            return np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB"))
-        rgb=capture()
+        yield page,width,height
+
+
+def pixels(page):
+    return np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB"))
+
+
+def grab(project, view, max_side, *, offline=False):
+    with source_page(project,view,max_side,offline=offline) as (page,width,height):
+        rgb=pixels(page)
         table=page.evaluate(ID_PASS)
         # A translucent highlight often mixes two IDs. Binary channels recover the dominant
         # contributor, while ambiguous bit votes and impossible 24-bit object codes abstain.
@@ -83,7 +98,7 @@ def grab(project, view, max_side):
         certain=np.ones((height,width),dtype=bool)
         for shift in range(0,24,3):
             page.evaluate("shift=>window.studioIdPass(shift)",shift)
-            channels=capture()
+            channels=pixels(page)
             certain&=np.all(np.abs(channels.astype(np.float32)-BIT_MIDPOINT)>=MIN_BIT_MARGIN,axis=2)
             for channel in range(3):
                 codes|=(channels[:,:,channel]>BIT_MIDPOINT).astype(np.uint32)<<(shift+channel)

@@ -1,0 +1,169 @@
+{
+  "size": [
+    475,
+    512
+  ],
+  "basis": "Codex inspection of original SVG artwork, path fills, direct artist stacking and independent pointer hit lists before inference. No human artist check.",
+  "queries": [
+    {
+      "name": "下颌前缘覆盖颈部",
+      "front": "path2041",
+      "behind": "path8066",
+      "box": [
+        200,
+        394,
+        274,
+        426
+      ],
+      "sourceInspectionPoint": [
+        235,
+        416
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "画面左眼的虹膜覆盖眼白",
+      "front": "path2931",
+      "behind": "path3167",
+      "box": [
+        126,
+        228,
+        155,
+        253
+      ],
+      "sourceInspectionPoint": [
+        145,
+        247
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "画面左眼的瞳孔覆盖虹膜",
+      "front": "path2933",
+      "behind": "path2931",
+      "box": [
+        148,
+        217,
+        175,
+        240
+      ],
+      "sourceInspectionPoint": [
+        156,
+        232
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "脸侧覆盖画面右耳内缘",
+      "front": "path2041",
+      "behind": "path2925",
+      "box": [
+        362,
+        243,
+        381,
+        269
+      ],
+      "sourceInspectionPoint": [
+        370,
+        256
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "画面左鬓发覆盖睫线",
+      "front": "path3232",
+      "behind": "path3113",
+      "box": [
+        111,
+        211,
+        127,
+        239
+      ],
+      "sourceInspectionPoint": [
+        115,
+        223
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "画面右眼的瞳孔覆盖虹膜",
+      "front": "path8190",
+      "behind": "path8188",
+      "box": [
+        286,
+        213,
+        317,
+        246
+      ],
+      "sourceInspectionPoint": [
+        306,
+        229
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "下颌侧缘覆盖后发",
+      "front": "path2041",
+      "behind": "path8051",
+      "box": [
+        151,
+        355,
+        177,
+        382
+      ],
+      "sourceInspectionPoint": [
+        166,
+        370
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "鼻翼细线覆盖鼻底渐变",
+      "front": "path3163",
+      "behind": "path8178",
+      "box": [
+        239,
+        295,
+        254,
+        305
+      ],
+      "sourceInspectionPoint": [
+        245,
+        300
+      ],
+      "truth": "present"
+    },
+    {
+      "name": "眼球表面有独立虹膜与眼白隔开瞳孔和脸",
+      "front": "path2933",
+      "behind": "path2041",
+      "box": [
+        149,
+        220,
+        170,
+        239
+      ],
+      "sourceInspectionPoint": [
+        156,
+        232
+      ],
+      "truth": "no-direct-contact"
+    },
+    {
+      "name": "鼻梁两侧的虹膜互不相接",
+      "front": "path2931",
+      "behind": "path8188",
+      "box": [
+        188,
+        222,
+        279,
+        245
+      ],
+      "sourceInspectionPoint": [
+        232,
+        235
+      ],
+      "truth": "no-direct-contact"
+    }
+  ]
+}

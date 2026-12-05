@@ -39,7 +39,11 @@ def svg_tree(xml):
 
     def visit(node,path):
         tag = node.localName
-        attrs = dict(node.attributes.items())
+        pairs = node.attributes.items()
+        # XML parsers expose namespace declarations in different orders. Give new imports the same document identity.
+        namespaces = sorted((k for k,v in pairs if k == "xmlns" or k.startswith("xmlns:")), key=lambda k:k.encode("utf-16-be"))
+        attrs = {k:node.getAttribute(k) for k in namespaces}
+        attrs.update(pairs)
         reason = ""
         if tag.lower() in {"script", "foreignobject", "iframe"}:
             reason = "含主动或嵌入内容 " + tag

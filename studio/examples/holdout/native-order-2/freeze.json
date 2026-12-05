@@ -1,0 +1,47 @@
+{
+  "protocol": "README.md; first test after locking both authors, all 20 local queries and scoring code",
+  "settings": {
+    "side": 512,
+    "fronts": 40,
+    "neighbors": 18,
+    "minAfter": 212,
+    "minGain": 192,
+    "radius": 3,
+    "minimumPixels": 4,
+    "baselineStep": 3
+  },
+  "cases": {
+    "da5id1": {
+      "source": "https://openclipart.org/detail/2974/manga-face",
+      "license": "CC0-1.0",
+      "sha256": {
+        "source.svg": "50611e4c8efa905d411f5b07cae500005745bfdc848a24f2790e7ef92d482959",
+        "reference.json": "38f99d24bc16c22c1c75cbbbea9b5ea6208352edb58c2c1bea95da5712a664d2",
+        "registered-queries.png": "ce4d556f94a071aecc91a8a5f1a526705ce9f280b5d63debbb59d6fddcd48b68"
+      }
+    },
+    "marcelomotta": {
+      "source": "https://openclipart.org/detail/2887/manga",
+      "license": "CC0-1.0",
+      "sha256": {
+        "source.svg": "09b6b00afe53d7c43cab1b5f53a03e0a2bd443175436fa1059484bfaee14298a",
+        "reference.json": "1f620a3700ce6e6d89584014f2f6f0a72648334527b06ef21da682ea93290ea4",
+        "registered-queries.png": "233e65e73613f48d5c5d864606188dce5027cb938dc8b8aef5d61994300f46a8"
+      }
+    }
+  },
+  "programsSha256LF": {
+    "verify_native_order_holdout.py": "25e1e8d16f03ec55707940a970c0edf0877eee72b9f04d34877ff8e333f8d420",
+    "vision_native_orders.py": "f95d5e1204991db8f87defa1a5afc8c5711cb044076996dd8efd832b2f78701d",
+    "structure-native-probe.js": "77be6893441cd564c4c0be46ff0793a75fb7fe2b125b3f81e338034a974d5977",
+    "vision_capture.py": "0bd89dca8ee8ecb15b9ea7d88e3058c1dc54db043e942866ad1fe5e821d2e3da",
+    "import_svg.py": "1c7afc550f9fc3dda34a9c12cc0c7e6345d4f8dc02dce72ac3cc015ffe8d94ec",
+    "observe.py": "b6a11568146496ca2fe3d81ef6d668e3e64247c16b6915df5e2cc96b590fb062",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "source-identity.mjs": "107c4a327e6c9f6cd2593168f28954de3dfa9cad4e158f47c5f97cf40f2515fb",
+    "resource-digest.mjs": "3ada16fc621a95510af0f43145e009f235a95969922e6b869ccb216d01450aba",
+    "release_assets.py": "ef58af86f712e123883e967509554fb7ec95dd6f6908350af4f6a40e097292c2",
+    "release-resources.mjs": "9f1818970d504503c1e2ae6075c0e18a8aae1244acd906df48464b8ac3901621",
+    "cli.mjs": "ef195ee2fcca8f0dfd83fc923cc86910bc17f3b232e79406cf1cc3398eff298c"
+  }
+}

@@ -16,7 +16,9 @@ export async function importSvgFile(file) {
   const used=new Set(),counters=new Map();
   for(const n of [root,...root.querySelectorAll('[id]')])if(n.id){if(used.has(n.id))throw Error('原 SVG 中存在重复 ID '+n.id);used.add(n.id);}
   function tree(el,path){
-    const a=Object.fromEntries([...el.attributes].map(v=>[v.name,v.value])),tag=el.localName;
+    const attrs=[...el.attributes],ns=attrs.filter(v=>v.namespaceURI==='http://www.w3.org/2000/xmlns/');
+    ns.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+    const a=Object.fromEntries([...ns,...attrs].map(v=>[v.name,v.value])),tag=el.localName;
     const rejected=passiveSvgIssue(tag,a);
     if(rejected)throw Error('仅支持静态 SVG 图形与资源：'+(a.id??path)+' · '+rejected);
     if(editable.has(tag)&&!a.id){
