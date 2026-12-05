@@ -4,7 +4,7 @@ import {breakEndpoint,joinEndpoints} from './path-subpaths.mjs';
 
 const lerp=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
 const controls=s=>s.c1?[s.from,s.c1,s.c2,s.end]:s.q?[s.from,s.q,s.end]:[s.from,s.end];
-function cutBezier(points,t){
+export function cutBezier(points,t){
   let row=points;const left=[row[0]],right=[row.at(-1)];
   while(row.length>1){
     row=row.slice(1).map((p,k)=>lerp(row[k],p,t));left.push(row[0]);right.unshift(row.at(-1));

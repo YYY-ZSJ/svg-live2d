@@ -1,0 +1,129 @@
+import {pathSegments,serializeSegments} from './path-data.mjs';
+import {at,invert} from './geometry.mjs';
+import {cutBezier} from './path-topology.mjs';
+
+const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const add=(a,b,t)=>a.map((x,i)=>x+t*b[i]);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+const dist=(a,b)=>Math.hypot(...sub(a,b));
+const bendLimit=Math.cos(Math.PI/6);
+const maxExtrapolation=1.5;
+
+function closedRings(d){
+  const rings=[];let edges=null;
+  for(const s of pathSegments(d)){
+    if(s.type==='M'){if(edges)return null;edges=[];continue;}
+    if(!edges)return null;
+    if(s.type==='Z'){if(dist(s.from,s.end)>1e-9)edges.push({type:'L',command:'L',from:s.from,end:s.end});rings.push(edges);edges=null;continue;}
+    const type=({S:'C',T:'Q',V:'L',H:'L'})[s.type]??s.type;edges.push({...s,command:type,type});
+  }
+  return edges||rings.some(r=>!r.length)?null:rings;
+}
+function pathOf(rings){
+  return rings.map(edges=>{
+    const point=edges[0].from;
+    return serializeSegments([{command:'M',type:'M',from:[0,0],end:point},...edges,{command:'Z',type:'Z',from:edges.at(-1).end,end:point}]);
+  }).join(' ');
+}
+function hull(s){return [s.from,s.c1,s.c2,s.q,s.end].filter(Boolean);}
+function polygonContainsAll(roi){
+  const edges=roi.map((a,i)=>[a,sub(roi[(i+1)%roi.length],a)]);
+  const sides=p=>edges.map(([a,d])=>cross(d,sub(p,a)));
+  const turns=roi.flatMap(sides),sign=turns.every(x=>x>=-1e-8)?1:turns.every(x=>x<=1e-8)?-1:0;
+  return p=>sign!==0&&sides(p).every(v=>sign*v>=-1e-8);
+}
+function controlPoints(s){
+  if(s.type==='C')return [s.from,s.c1,s.c2,s.end];
+  if(s.type==='Q')return [s.from,add(s.from,sub(s.q,s.from),2/3),add(s.end,sub(s.q,s.end),2/3),s.end];
+  if(s.type==='L'){const d=sub(s.end,s.from);return [s.from,add(s.from,d,1/3),add(s.from,d,2/3),s.end];}
+  return null;
+}
+function outwardPolynomial(ctrl){
+  const [p0,p1,p2,p3]=ctrl,v=sub(p3,p2).map(x=>3*x),a=p3.map((x,i)=>3*(x-2*p2[i]+p1[i]));
+  const j=p3.map((x,i)=>x-3*p2[i]+3*p1[i]-p0[i]);
+  return {v,at:t=>p3.map((x,i)=>x+t*(v[i]+t*(a[i]+t*j[i]))),tangent:t=>v.map((x,i)=>x+t*(2*a[i]+3*t*j[i]))};
+}
+function reach(poly,to){
+  const length=Math.hypot(...poly.v);if(length<1e-8)return null;
+  let t=Math.min(maxExtrapolation,dist(poly.at(0),to)/length);
+  for(let i=0;i<12;i++){
+    const v=poly.tangent(t),n=dot(v,v);if(n<1e-12)return null;
+    const next=Math.min(maxExtrapolation,Math.max(0,t-dot(sub(poly.at(t),to),v)/n));
+    if(Math.abs(t-next)<1e-10){t=next;break;}t=next;
+  }
+  return t>1e-8?t:null;
+}
+const tangentCos=(v,w)=>dot(v,w)/(Math.hypot(...v)*Math.hypot(...w));
+export function continuePolynomial(left,right,tolerance){
+  const a=controlPoints(left),b=controlPoints(right);if(!a||!b)return null;
+  const p=outwardPolynomial(a),q=outwardPolynomial(b.toReversed());
+  const s=reach(p,right.from),t=reach(q,left.end);if(s===null||t===null)return null;
+  const errors=[0,.25,.5,.75,1].map(u=>dist(p.at(s*u),q.at(t*(1-u))));
+  if(Math.max(...errors)>tolerance)return null;
+  const d={type:'C',command:'C',from:left.end,end:right.from,c1:add(left.end,p.v,s/3),c2:add(right.from,q.v,t/3)};
+  return {d,error:Math.max(...errors),extensions:[s,t]};
+}
+function notch(ring,start,count,tol){
+  const n=ring.length,edge=i=>ring[(i+n)%n],before=edge(start-1),after=edge(start+count);
+  const beforePts=controlPoints(before),afterPts=controlPoints(after),first=controlPoints(edge(start)),last=controlPoints(edge(start+count-1));
+  if(!beforePts||!afterPts||!first||!last)return null;
+  const inDir=p=>sub(p[3],p[2]),outDir=p=>sub(p[1],p[0]);
+  if(!(tangentCos(inDir(beforePts),outDir(first))<bendLimit&&tangentCos(inDir(last),outDir(afterPts))<bendLimit))return null;
+  const recovery=continuePolynomial(before,after,tol);if(!recovery)return null;
+  return {...recovery,remaining:[recovery.d,...Array.from({length:n-count},(_,j)=>edge(start+count+j))]};
+}
+function chordDistance(p,a,b){
+  const u=sub(b,a),n=dot(u,u);
+  return n?dist(p,add(a,u,Math.max(0,Math.min(1,dot(sub(p,a),u)/n)))):dist(p,a);
+}
+function refinedGap(curve,toBack,pitch){
+  const pending=[controlPoints(curve)],pieces=[];let worst=0;
+  while(pending.length){
+    const controls=pending.pop(),[a,b,c,d]=controls.map(p=>at(toBack,p));
+    const error=Math.max(chordDistance(b,a,d),chordDistance(c,a,d));
+    if(error>pitch){
+      if(pending.length+pieces.length+2>64)return null;
+      const [left,right]=cutBezier(controls,.5);pending.push(right,left);continue;
+    }
+    worst=Math.max(worst,error);
+    const [from,c1,c2,end]=controls;pieces.push({type:'C',command:'C',from,c1,c2,end});
+  }
+  return {pieces,worst};
+}
+export function contourCandidates(d,roi,backToMaterial,pitch,refine=true){
+  const rings=closedRings(d);if(!rings)return [];
+  const toBack=invert(backToMaterial);
+  const inside=polygonContainsAll(roi.map(p=>at(backToMaterial,p)));
+  const tol=pitch*.2*Math.max(Math.hypot(...backToMaterial.slice(0,2)),Math.hypot(...backToMaterial.slice(2,4)));
+  const candidates=[];
+  for(const [ri,ring] of rings.entries()){
+    const within=ring.map(s=>s.type!=='A'&&hull(s).every(inside));
+    if(within.every(Boolean)){
+      if(rings.length>1)candidates.push({method:'enclosed-void',d:pathOf(rings.filter((_,i)=>i!==ri)),ring:ri});
+      continue;
+    }
+    for(let i=0;i<ring.length;i++){
+      if(!within[i]||within[(i+ring.length-1)%ring.length])continue;
+      let n=1;while(within[(i+n)%ring.length])n++;
+      const result=notch(ring,i,n,tol);if(!result||!hull(result.d).every(inside))continue;
+      const gap=refine?refinedGap(result.d,toBack,pitch):{pieces:[result.d],worst:null};if(!gap)continue;
+      const replacement=[...gap.pieces,...result.remaining.slice(1)];
+      candidates.push({method:'two-sided-polynomial',d:pathOf(rings.map((r,j)=>j===ri?replacement:r)),representation:refine?'pitch-bounded':'gap-only',
+        ring:ri,start:i,removed:n,agreement:result.error,materialTolerance:tol,extensions:result.extensions,
+        newSpans:gap.pieces.length,maxChordDeviationInBack:gap.worst});
+    }
+  }
+  return candidates;
+}
+export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial){
+  let added=0,witnessed=0;
+  for(let i=0;i<missing.length;i++){
+    const p=at(backToMaterial,[grid.x+(i%grid.w+.5)*grid.step,grid.y+(Math.floor(i/grid.w)+.5)*grid.step]);
+    const before=testOriginal(...p),after=testCandidate(...p);if(before===after)continue;
+    if(before||!grid.inside[i]||restFront[i]<254)return null;
+    added++;if(missing[i])witnessed++;
+  }
+  // Accept the full editable contour only if the registered motion exposes most of the addition.
+  return added&&witnessed/added>=.8?{added,witnessed}:null;
+}

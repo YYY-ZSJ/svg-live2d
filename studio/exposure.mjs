@@ -9,12 +9,15 @@ import {applyDataChange,nodePath} from './change-data.mjs';
 import {planExposure} from './exposure-commands.mjs';
 import {inverseSurfaceMap,materialRegions} from './exposure-mesh.mjs';
 import {bridgeMaterial} from './exposure-bridge.mjs';
+import {nativeContour} from './exposure-contour-dom.mjs';
+import {openExportFrame} from './export-frame.mjs';
 
 function checkRule(model,r) {
   for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
   if(!/^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(r.id))throw Error('接触 ID 无效');
   if(!Array.isArray(r.times)||!r.times.length||r.times.some(t=>!Number.isFinite(t)||t<0||t>model.animation.duration))throw Error('请提供时间轴内需要检查的秒数');
-  if(r.coverage!=null&&r.coverage!=='material-bridge')throw Error('显露材质检查方式无效');
+  if(r.coverage!=null&&!['material-bridge','material-contour'].includes(r.coverage))throw Error('显露材质检查方式无效');
+  if(r.contourMode!=null&&(r.coverage!=='material-contour'||!['adaptive','unsplit'].includes(r.contourMode)))throw Error('衣纹轮廓模式无效');
 }
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
 const materialStyle=path=>{
@@ -39,24 +42,41 @@ function siblingsOfMaterial(back,material) {
   return exclude;
 }
 
-async function verifyRest(host,baseline,model,report,grid) {
+function pixelDelta(a,b) {
+  let changedPixels=0,maxError=0;
+  for(let i=0;i<a.length;i+=4){
+    const error=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]),Math.abs(a[i+3]-b[i+3]));
+    if(error)changedPixels++;maxError=Math.max(maxError,error);
+  }
+  return {changedPixels,maxError};
+}
+async function wholeNeutral(model,pose) {
+  const [, ,w,h]=model.view,scale=Math.min(1,1024/Math.max(w,h));
+  const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
+  const view=await openExportFrame(model,{width,height,readPixels:true});
+  try{
+    const canvas=await view.pixels(null,pose);
+    return {width,height,rgba:canvas.getContext('2d').getImageData(0,0,width,height).data};
+  }finally{view.close();}
+}
+async function verifyRest(host,baseline,model,report,grid,whole) {
   const draft=structuredClone(model),changes=planExposure(draft,indexTree(draft.source.svg),{op:'exposure.apply',candidate:report,note:'派生渲染比对'});
   for(const d of changes)applyDataChange(draft,d,'after');
   const check=mountDrawing(host,draft),back=check.svg.getElementById(report.rule.back);
   const {surface}=viewOfBack(back,check.draw(report.referencePose,{inspectGeometry:true}),grid);
   const rgba=await sampleRgba(check.svg,back,grid,[check.svg],[],false,surface);
-  let changed=0,maxError=0;
-  for(let i=0;i<rgba.length;i+=4){
-    const error=Math.max(...[0,1,2,3].map(c=>Math.abs(rgba[i+c]-baseline[i+c])));
-    if(error)changed++;maxError=Math.max(maxError,error);
+  const result={restCheck:pixelDelta(rgba,baseline)};
+  if(whole){
+    const next=await wholeNeutral(draft,report.referencePose);
+    result.fullRestCheck={width:next.width,height:next.height,...pixelDelta(next.rgba,whole.rgba)};
   }
-  return {changedPixels:changed,maxError};
+  return result;
 }
 
 export async function analyzeExposure(model,rule) {
   checkRule(model,rule);
-  const bridge=rule.coverage==='material-bridge';
-  const footprint=bridge?[rule.material,...(model.exposures??[]).filter(r=>r.rule.material===rule.material&&r.rule.back===rule.back).map(r=>r.id+'-completion')]:[];
+  const contour=rule.coverage==='material-contour',bridge=contour||rule.coverage==='material-bridge';
+  const footprint=bridge?[rule.material,...(model.exposures??[]).filter(r=>!r.contour&&r.rule.material===rule.material&&r.rule.back===rule.back).map(r=>r.id+'-completion')]:[];
   model=structuredClone(exposureInput(model));rule=structuredClone(rule);
   const grid=exposureGrid(rule),iframe=document.createElement('iframe');
   iframe.setAttribute('aria-hidden','true');iframe.style.cssText=`position:fixed;left:-100000px;top:0;width:${Math.ceil(model.view[2])}px;height:${Math.ceil(model.view[3])}px;opacity:0;pointer-events:none;border:0`;
@@ -102,17 +122,35 @@ export async function analyzeExposure(model,rule) {
       const arrays=await Promise.all([alpha([f]),alpha([instance],[],false,footprint),alpha(later,[f]),hasLocalClip(svg,back)?alpha([instance],[],true,footprint):null]);
       samples.push({time,...classifyExposure(grid,restFront,...arrays,union),...(surface?{materialTriangles:surface.regions.length}:{})});
     }
-    const solid=sourcePaint.opacity==='1'&&sourcePaint.fillOpacity==='1'&&/^rgb\([\d.]+,\s*[\d.]+,\s*[\d.]+\)$/.test(sourcePaint.fill);
-    const {mask,unsupported}=bridge?bridgeMaterial(grid,union,restMaterial,restFront,solid):supportedPixels(grid,union,restMaterial,restFront);
-    const traced=traceExposure(grid,mask,frame.backToMaterial),needed=union.reduce((a,b)=>a+b,0);
+    const needed=union.reduce((a,b)=>a+b,0);
     const report={schema:1,sourceRevision:model.revision,sourceHash:model.source.sha256??null,inputSha256:exposureFingerprint(model),rule,referencePose:rest,
-      samples,grid:{width:grid.w,height:grid.h,unitsPerPixel:grid.step},missingUnion:needed,unsupported,proposal:null};
-    if(traced.d){
-      drawing.draw(rest);let paint;
-      try{paint=exposurePaint(svg,material,patchId,bridge);}catch(e){report.withheld=e.message;return report;}
-      report.proposal={id:patchId,...traced,transform:frame.materialToParent,paint,inferred:true};
-      const baseline=await sampleRgba(svg,back,grid,[svg],[],false,initial.surface);report.restCheck=await verifyRest(doc.body,baseline,model,report,grid);
-      if(report.restCheck.changedPixels){report.proposal=null;report.withheld='候选改变了采样区域的静止像素，请细化接触轮廓';}
+      samples,grid:{width:grid.w,height:grid.h,unitsPerPixel:grid.step},missingUnion:needed,unsupported:0,proposal:null};
+    if(!needed)return report;
+    drawing.draw(rest);
+    if(contour){
+      Object.assign(report,nativeContour(material,svg,rule,grid,frame,restFront,union,rule.contourMode!=='unsplit'));
+      report.unsupported=needed-(report.proposal?.evidence.witnessed??0);
+    }else{
+      const solid=sourcePaint.opacity==='1'&&sourcePaint.fillOpacity==='1'&&/^rgb\([\d.]+,\s*[\d.]+,\s*[\d.]+\)$/.test(sourcePaint.fill);
+      const {mask,unsupported}=bridge?bridgeMaterial(grid,union,restMaterial,restFront,solid):supportedPixels(grid,union,restMaterial,restFront);
+      report.unsupported=unsupported;const traced=traceExposure(grid,mask,frame.backToMaterial);
+      if(traced.d){
+        let paint;
+        try{paint=exposurePaint(svg,material,patchId,bridge);}catch(e){report.withheld=e.message;return report;}
+        report.proposal={id:patchId,...traced,transform:frame.materialToParent,paint,inferred:true};
+      }
+    }
+    if(report.proposal){
+      const baseline=await sampleRgba(svg,back,grid,[svg],[],false,initial.surface),whole=contour?await wholeNeutral(model,rest):null;
+      Object.assign(report,await verifyRest(doc.body,baseline,model,report,grid,whole));
+      const altered=()=>report.restCheck.changedPixels||report.fullRestCheck?.changedPixels;
+      if(altered()&&report.proposal.evidence?.representation==='pitch-bounded'){
+        report.rejectedRepresentation={name:'pitch-bounded',local:report.restCheck,whole:report.fullRestCheck};
+        const original=mountDrawing(doc.body,model);original.draw(rest);
+        const retry=nativeContour(original.svg.getElementById(rule.material),original.svg,rule,grid,frame,restFront,union,false);
+        if(retry.proposal){report.proposal=retry.proposal;Object.assign(report,await verifyRest(doc.body,baseline,model,report,grid,whole));}
+      }
+      if(altered()){report.proposal=null;report.withheld='候选改变了静止画面，请细化接触轮廓';}
     }
     return report;
   }finally{iframe.remove();}
