@@ -73,7 +73,8 @@ export function planStructure(model,index,cmd) {
   if(i<0)throw Error('找不到候选部件 '+cmd.id);
   const old=parts[i], value=cmd.value??{}, allowed=['kind','owner','targets','axis','completion','bounds','visible'];
   if(Object.keys(value).some(k=>!allowed.includes(k)))throw Error('未识别的局部确认字段');
-  const inference=old.origin==='local-selection'?null:old.inference??{kind:old.kind,confidence:old.confidence,evidence:old.evidence};
+  const inference=old.origin==='local-selection'?null:old.inference??{kind:old.kind,owner:old.owner??null,axis:old.axis??null,
+    confidence:old.confidence,evidence:old.evidence,sourceFingerprint:model.structure.sourceFingerprint??null};
   const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:{source:'local-review',note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
   return [setValue(model,['structure','parts',i],record)];
 }

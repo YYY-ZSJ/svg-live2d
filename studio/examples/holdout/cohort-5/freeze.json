@@ -1,0 +1,98 @@
+{
+  "protocol": "docs/结构验收.md v1; first inference only after committing this registry and all five point references",
+  "referenceAssessor": "Codex static visual review",
+  "codeHashNormalization": "SHA-256 after changing CRLF to LF; original artwork and weights hashed byte-for-byte",
+  "cases": {
+    "allorge": {
+      "author": "Lionel Allorge",
+      "license": "CC-BY-SA-3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg",
+      "original": "Chibi_boy01.svg",
+      "originalSha256": "585fac4853427516002d862dfa1effc742bcb888cfcca4e5bec393dbcac65b31",
+      "referenceSha256": "35266ebfe971a21b46f327ff924146e334a3044c34bb00a4e0d12d0cf7be3b69",
+      "scoredPoints": 57,
+      "rgbSha256": "342ac2427b9bfd5dba5deab705d407b244e8f55a5ba259ad1173aa8cae3fa471"
+    },
+    "bogdan": {
+      "author": "bogdan",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://openclipart.org/detail/250032/girl-with-a-tablet",
+      "original": "Girl-with-a-tablet.svg",
+      "originalSha256": "f030d0686bb7a53cf6189917164ce9cc1a4f0eaf1b8aed0438649c4b2ba1cb7b",
+      "referenceSha256": "be8001e62cfbb64081d6579d550fc9e9db0b55890c5f2309316bd35614c81e0e",
+      "scoredPoints": 67,
+      "rgbSha256": "34c6207242fa65ca9e942096ca5efb1cf93e23933b78ac134b8053f8d7fb9cfc"
+    },
+    "niabot": {
+      "author": "Niabot",
+      "license": "CC-BY-SA-3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Girl_in_chibi_style.svg",
+      "original": "Girl_in_chibi_style.svg",
+      "originalSha256": "5f6dd72ed80f0286f199474e20578dd02dc7bcb33eb2f835f15f13d3ef7d57a4",
+      "referenceSha256": "7a962602c36cf107ca3f12481a2b4414aa900e837f11de7255ea919f90dc67a4",
+      "scoredPoints": 57,
+      "rgbSha256": "b6018494542700ac870fe3555ede6dd8e4b9b08ed4aeae9d68bade49b379f8ea"
+    },
+    "seyer8": {
+      "author": "seyer8",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://openclipart.org/detail/201451/anime-girl",
+      "original": "Anime-Girl.svg",
+      "originalSha256": "348932a04f2aee1558fec8e034f1b81dd7996738c67f4f9d54ed554071d58d49",
+      "referenceSha256": "a030558a7f1de597eaae062c34e8d2dc1bc9f9530acf862b93ba55dcfc1b5e58",
+      "scoredPoints": 65,
+      "rgbSha256": "b3112063c91648e1adbc9111231477d4e6055f76a3f0a2f489f18453d7d2c502"
+    },
+    "stilg4r": {
+      "author": "stilg4r",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://openclipart.org/detail/172524/chibi-neko",
+      "original": "Chibi-Neko.svg",
+      "originalSha256": "da7c054dc8fa4c93c3676daaab8b904b5ff8a3ab68f2e7ee7a5e9ccf21c305bf",
+      "referenceSha256": "39f4cdaab49586059d8616ef3e783cc7030f6ceb4cf17386b5c81c7faa1b5134",
+      "scoredPoints": 60,
+      "rgbSha256": "12d0611284fa1e62ddbeab09f778b82abba1f32b8fa430f9f62c8d0d55287fec"
+    }
+  },
+  "codeSha256": {
+    "verify_structure_cohort.py": "254b1184542651624dc0a5f8a165915f620b3db7aa6dfca04049fdf6c945d3f7",
+    "verify_cohort_motion.py": "9c834701ca22df05d61cc5868bfd08d2a98a55e81eccca319627909af3bbd457",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "verify_head.py": "78977752971c7d695ad13e4bc27c59a2cea6576da3da35ba5a98180a8200f69e",
+    "vision_capture.py": "7e38ec6199df63afea6b07986a60fe562cc385d29fe3a9b491d0d97424e357f9",
+    "vision_structure.py": "523c7f83f50881afb368d7862c821fc5d2d53408dd005d1b23a306098fa0dd61",
+    "vision_review.py": "6b2b2b82e271e259d092f16da6dd5291e68468c155c16c4ff42c90f0e8e72df0",
+    "vision_evidence.py": "945635f0f17c62a730ab7dd9bf8259011309b1f72660f016e34a477a801f1a82",
+    "vision_vectorize.py": "4c9d69e19c809015d7b3b420a7debe75da56d6242d5a813d8f6d73fa76fcb4b2",
+    "import_svg.py": "0333629a63f0ca38694b15e5df9a1f6f1d9186cf1f83ec0240539966ba87f3f4",
+    "structure-svg.mjs": "1205245c5bdbbd0871091e393356bed57d03545ebdad3f10a1abf6a40b7a5e21",
+    "structure-commands.mjs": "fdc252500ea0b999d36e75da0808912927b445bbd82e05b126a4fe58548d44bc",
+    "modeling-structure-bind.mjs": "c39dfd8623728caa8525411371956ae9012e7bf967dd6e2d03468125f611a2eb",
+    "source-identity.mjs": "107c4a327e6c9f6cd2593168f28954de3dfa9cad4e158f47c5f97cf40f2515fb",
+    "modeling-runtime.mjs": "50463378928638746a39ac7d11f80771daca0e7a9db776f772002dc6bcc7ef19",
+    "skeleton.mjs": "d1a90a02f0ca0d0d59bdb7317f9a7b2d279207145200ae85c24826beea4b6910",
+    "geometry.mjs": "705b575b356987608db1e46e50b02c29ad95239923a0281cf2dd478daacd0578",
+    "vision/analyze.py": "219d18e36a353362477e9ad3b44de201d822f099032c14fbc93dc3df627ee8a4",
+    "vision/convert_portrait.py": "7a08c9c97b2b947d285711e162b3cb3fc35ebd235afefef32881eab0da872940",
+    "vision/depth_cues.py": "c6c8a3b2f56a035fe44cf60528fa4da0786850415834a414f21591ee2184b8c6",
+    "vision/hair_links.py": "1e4a94d861889ed9aa8913fc20a7192295aee1199bc71278c36a6e1cb4eaffaf",
+    "vision/hair_traces.py": "da5197dd4c7cead951cacae3a8efd3f864d19a7288a17ed8640c91e470114552",
+    "vision/image_junctions.py": "2e714a6741d3840dba71cc13506cc8af89afd96f1b8fef81e9a567bef33b4c7a",
+    "vision/materials.py": "8de9793a62f6a16af6f5362efb7dce7ba7a2524f2a21e0d79958504ebdc5d559",
+    "vision/models.py": "dd349bb6b367b42ab1819b891ed2efd196caf4f4239b8f1838f90d998f361c51",
+    "vision/occlusion.py": "89fbfdebec6e3b040f51374f015ecffaca7fb13a67c9f7c43ed42a6c24981787",
+    "vision/portrait.py": "7a27b3a6529e5bec5d2e4377a62a09b62cdf5b4ce878fa293f7b481cf337bcae",
+    "vision/strand_alignment.py": "82a781db9ba2840091e8c80282ac0c08f61b3a2d543f7dcc9c751a9ac974ad1b",
+    "vision/weights.py": "19d3a7531596e555412b33387f1c3998321026cc647cb1d7415e1008fa2bf213"
+  },
+  "weightsSha256": {
+    "parsing.onnx": "a93a8dac171b5c1fcc53632a8bfc180bfd9759ea69a3e207451bb07f76add54f",
+    "pose.onnx": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "portrait.onnx": "41e67803d308e10c0a9c7adf20af9cf20e71c68b005f04d39a604403916120bd",
+    "depth.onnx": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c"
+  },
+  "fitToCohort": false,
+  "referenceOnOriginalHiddenShape": false,
+  "humanTimeAvailable": false,
+  "registeredPoints": 306
+}
