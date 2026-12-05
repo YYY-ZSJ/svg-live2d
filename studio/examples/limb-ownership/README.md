@@ -62,6 +62,20 @@ Studio 可对单人原画中的上臂、前臂、大腿和小腿分别提出人�
 
 传 `xy:null` 可撤下该关节。HTTP 调用 `structure.limbMeasure` 时可传 `points:[[82,101],[47,102]]`，再用 `structure.limbImport` 导入观测。对于仍然弃判的整件，可在原画上确认后显式传 `reviewAlternative:true`、`segment`、`kind` 和确认依据给 `structure.bindLimb`。工程会保留模型当时的空选项。
 
+## 同一可见绘片的局部接触
+
+在实时面板勾选“检查局部观察点是否位于连接两端关节的同一可见绘片”。原画上测得的前臂或小腿两端需落在相同源对象的同一个四连通区域。再检查中线覆盖、整个连通区域相对骨长的宽度和长度、可靠材质与已有的同侧和竞争投票。结果中 `local[].spanEvidence` 记下支撑这些局部票的像素数。整件绑定继续使用原有的独立证据。[预登记条件](span/protocol.json) · [逐点结果及跨肢体的负例](span/scores.json)
+
+以下为已参与开发的四幅原画。倒立角色的 13 个局部从 9 对、4 弃变为 11 对、2 弃，均由模型给出关节；最近骨距离在该图 13 对。Noto 舞者维持 13/14 正确，盘腿纯自动仍 0/13。盘腿提供左右两踝后，5 个交叉小腿点由全弃变为 3 对、2 弃，全图 13 个登记点由 2 对变为 5 对；新增的三个点全在左踝直接点中的源片。扣除两个踝点直接命中的绘片，两法的其余 9 点均为 2 对、7 弃。举重画面仍为 0/12。各图既有整件候选全部保持。
+
+舞者连身衣的一个可见连通区同时包住 5 条骨的两端，另一件上衣还包住右上臂两端。其小腿中线覆盖都是 100%，但第 98 百分位的横向距离分别达骨长的 1.76 和 2.30 倍，超过登记的 0.30 倍。举重图同一描边包住两侧上臂。上述绘片均未得到新增的局部或整件绑定。这个对照保留了仅看两端重合时的错误证据。
+
+选择有局部证据的源片及位置，填写依据后可预览并确认“局部随动”。浏览器在静止原 SVG 中取得源件材料坐标。新网格用四角和动点构成四个三角形；已有网格需要对应顶点，并沿用其他顶点的原权重。可以选择原本无权重处跟随的参考骨。盘腿图 (71, 111) 在 ±8°、49 姿态下位移 4.6291 个原画单位，四个网格角与躯干最大漂移小于 0.000001，未发现折叠。另需确认一个局部绑定，工程中早先的两个踝点和右踝源片也有各自记录。[可编辑工程](span/lotus-local-pin.svgrig.json) · [同相位局部对照](span/local-pin.png)
+
+这张盘腿图保留了一处外观失败。前侧填色随动后，与独立的交叉线相对移动，显出了原来盖住的区域。在 546 × 192 的同一裁片逐帧比较，+8° 时有 20 个原本近不透明的像素变成近透明，−8° 有 73 个，最大连通空洞为 73 像素。原姿和循环端点没有像素差。材料点绑定和历史通过了验证，交叉线的实际运动归属及后件补全仍待确认。[49 帧透明度与绑定检查](span/motion.json)
+
+CLI 使用 `limb-ownership ... --terminals --local-span --points points.json`，HTTP 测量传 `localSpan:true`。导入后可向 `structure.bindLimb` 传 `pin:{"point":[71,111]}`。这个位置来自同一工程的局部材料观测。若既有网格缺少对应的材料顶点，界面会提示应补的顶点。
+
 ## 复现
 
 从仓库根运行。完整权重路径与环境见项目视觉模块说明。局部观察文件可以是原稿用户坐标的二维数组，例如 `[[38,22],[55,71]]`。[本地模型准备](../../vision/README.md)
@@ -79,6 +93,8 @@ python -B -X utf8 studio/test_limb_prop.py .\双手杠铃
 python -B -X utf8 studio/test_limb_terminal_motion.py .\腕缝回放
 python -B -X utf8 studio/verify_limb_ankle_views.py .\盘腿纠正\crops.json
 python -B -X utf8 studio/test_limb_joint_review.py .\盘腿纠正
+python -B -X utf8 studio/test_limb_span.py .\连通局部
+python -B -X utf8 studio/test_limb_span_motion.py .\连通局部回放
 ```
 
 HTTP 查询 `structure.limbMeasure` 传当前 `expectRevision`。将结果作为 `structure.limbImport.value` 后，可用以下事务预览或应用。首次绑定空源件的 `replace` 值均为空。将其他绘片接到已存在的参考骨时，可显式传入 `bone`。每次应用均走正式的 `structure.bindContact`，保留旧蒙皮与曲线检查、历史和源身份。

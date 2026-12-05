@@ -2,6 +2,7 @@ import {setValue} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {svgStructure} from './structure-svg.mjs';
 import {sameJointInputs,limbJoints} from './limb-joint-review.mjs';
+import {localSpanMethod,checkSpanEvidence,spanPoint,localLimbContact} from './limb-local-pin.mjs';
 
 const segmentName=/^(left|right)-(upper-arm|forearm|thigh|shin)$/;
 const methods=new Set(['visible-limb-rgb-pose/1','visible-limb-rgb-pose/2','visible-limb-rgb-pose/3']);
@@ -9,7 +10,7 @@ const xy=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
 const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 
 function validateReport(value,index){
-  if(!methods.has(value?.method)||value.space!=='svg-rest-user'||
+  if(!methods.has(value?.method)||value.space!=='svg-rest-user'||(value.localMethod!=null&&value.localMethod!==localSpanMethod)||
      !['rgb-rtmpose','rgb-rtmpose-with-local-review','reviewed-reference'].includes(value.jointSource)||!sha(value.sourceFingerprint)||!sha(value.rgbSha256)||
      !xy(value.pixelSize)||value.pixelSize.some(v=>!Number.isSafeInteger(v)||v<1)||!value.axes||Array.isArray(value.axes)||
      !Array.isArray(value.parts)||!Array.isArray(value.joints)||!Array.isArray(value.local))throw Error('缺少肢体观测的原图、关节来源或材料数据');
@@ -49,6 +50,7 @@ function validateReport(value,index){
   }
   for(const p of value.local){
     if(!xy(p?.xy)||(p.target!==null&&!targets.has(p.target))||(p.selected!=null&&!Object.hasOwn(value.axes,p.selected)))throw Error('指定位置与局部绘片不符');
+    checkSpanEvidence(p,value);
   }
 }
 
@@ -72,8 +74,9 @@ export function limbContact(model,cmd){
   if(!part||report.sourceFingerprint!==sourceFingerprint(model))throw Error('请先导入当前原画的肢体观察');
   if(!sameJointInputs(model,report))throw Error('已确认的关节位置已改变，请重新测量再绑定');
   if(typeof cmd.note!=='string'||!cmd.note.trim())throw Error('请写明本次局部确认的依据');
-  const segment=cmd.segment??part.selected;
-  if(!Object.hasOwn(report.axes,segment)||(!cmd.reviewAlternative&&segment!==part.selected))throw Error('此区域的运动归属尚无可靠候选，可在局部核对后选择参考轴');
+  const sample=cmd.pin?spanPoint(report,cmd.target,cmd.pin.point):null;
+  const segment=cmd.segment??sample?.selected??part.selected;
+  if(!Object.hasOwn(report.axes,segment)||(sample?segment!==sample.selected:!cmd.reviewAlternative&&segment!==part.selected))throw Error('此区域的运动归属尚无可靠候选，可在局部核对后选择参考轴');
   const axis=report.axes[segment];
   const axisSource=axis.reviewedJoints?.length?report.jointSource:report.jointSource==='rgb-rtmpose-with-local-review'?'rgb-rtmpose':report.jointSource;
   const kind=cmd.kind??part.kind;
@@ -107,7 +110,8 @@ export function limbContact(model,cmd){
       if(previous.confirmation?.sourceFingerprint!==report.sourceFingerprint)commands.push({op:'structure.confirm',id:partId,value:{kind},note:cmd.note});
     }else commands.push({op:'structure.part',id:label,targets:[part.target],kind,note:cmd.note});
   }
-  commands.push({op:'structure.bindContact',id:partId,target:part.target,binding:{mode:'rigid',bone},replace:cmd.replace,note:cmd.note,
-    limbChoice:{segment,existingBone:!!cmd.bone}});
+  const local=sample?localLimbContact(model,cmd,sample,bone,commands):null;
+  commands.push({op:'structure.bindContact',id:partId,target:part.target,binding:local?.binding??{mode:'rigid',bone},replace:cmd.replace,note:cmd.note,
+    limbChoice:{segment,existingBone:!!cmd.bone,...(local?{point:sample.xy,vertex:local.vertex}:{})}});
   return commands;
 }

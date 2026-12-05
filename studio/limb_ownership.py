@@ -9,6 +9,7 @@ import numpy as np
 
 from limb_votes import fields, plurality, summarize
 from limb_terminal import terminal_support
+from limb_span import METHOD as SPAN_METHOD,attach_material_frames,span_votes
 from vision_structure import HERE, Models, PARTS, analyze, grab, project_point
 
 METHOD = "visible-limb-rgb-pose/2"
@@ -17,7 +18,7 @@ def fingerprint(path):
     return json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(path)]))["sha256"]
 
 
-def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False,reviews=()):
+def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False,reviews=(),local_span=False):
     height, width = codes.shape
     size, view = [width,height], project["view"]
     capture_to_svg = lambda point: project_point(point, view, size)
@@ -35,13 +36,13 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
     _,material,fine,uncertain,*_ = arrays
     names, axes, best, nearest, parser, material_ok, terminal = fields(joints,material,fine,uncertain,PARTS,terminals=terminals)
     semantic_material=(np.isin(material,(1,2)) & ~np.isin(fine,[PARTS.index(k) for k in
-                       ("face","hair","background","bag","hat","sunglasses")])) if terminal is not None else None
+                       ("face","hair","background","bag","hat","sunglasses")])) if terminal is not None or local_span else None
     axis_svg = {key:{**axis,"root":capture_to_svg(axis["root"]),"tip":capture_to_svg(axis["tip"])}
                 for key,axis in axes.items()}
     parts = {}
-    def record(target, ids):
+    def record(target, ids, votes):
         pixels = len(ids)
-        choice, rank, reason = summarize(best.ravel()[ids], names)
+        choice, rank, reason = summarize(votes.ravel()[ids], names)
         m = np.bincount(material.ravel()[ids][material_ok.ravel()[ids]], minlength=4)
         kind = ("skin" if m[1]>m[2] else "clothing") if pixels and max(m[1:3]) >= .65*pixels else "unknown"
         return {"target":target, "visiblePixels":pixels, "kind":kind, "selected":choice, "status":reason,
@@ -56,8 +57,12 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
             extra=terminal_support(ids,terminal,best,material_ok,semantic_material) if terminal is not None else None
             if extra:
                 new_pixels,segment,support=extra;best.ravel()[new_pixels]=segment
-            parts[target]=record(target,ids)
+            parts[target]=record(target,ids,best)
             if extra:parts[target]["terminalEvidence"]={**support,"segment":names[segment]}
+    local_votes=best
+    if local_span and queries:
+        extra,proofs=span_votes(codes,table,names,axes,best,material_ok,semantic_material)
+        local_votes=np.where(extra>=0,extra,best)
     local=[]
     for xy in queries:
         px,py=svg_to_capture(xy)
@@ -70,22 +75,29 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
         region=codes[top:y+radius+1,left:x+radius+1]
         yy,xx=np.where(region==code); in_disc=(xx+left-x)**2+(yy+top-y)**2<=radius**2
         ids=(yy[in_disc]+top)*width + xx[in_disc]+left if code in table else np.array([],int)
-        local.append({"xy":xy,**record(table.get(code),ids)})
+        row={"xy":xy,**record(table.get(code),ids,local_votes)}
+        if local_span and row["selected"] is not None:
+            seg=names.index(row["selected"])
+            added=int((extra.ravel()[ids]==seg).sum())
+            if added:row["spanEvidence"]={**proofs[(code,seg)],"segment":names[seg],"localAdded":added}
+        local.append(row)
     source="reviewed-reference" if joint_override is not None else "rgb-rtmpose-with-local-review" if reviews else "rgb-rtmpose"
     return {"method":"visible-limb-rgb-pose/3" if terminals else METHOD, "space":"svg-rest-user", "jointSource":source,
             **({"jointReviews":list(reviews)} if reviews else {}),
+            **({"localMethod":SPAN_METHOD} if local_span else {}),
             "pixelSize":size,"rgbSha256":hashlib.sha256(rgb.tobytes()).hexdigest(),
             "joints":[{**j,"xy":capture_to_svg(j["xy"]) if j["xy"] is not None else None} for j in joints],
             "axes":axis_svg,"parts":list(parts.values()),"local":local}
 
 
-def measure(path, long_side=512, queries=(), *, offline=True, terminals=False):
+def measure(path, long_side=512, queries=(), *, offline=True, terminals=False,local_span=False):
     project=json.loads(path.read_bytes())
     rgb,codes,table=grab(path,project["view"],long_side,offline=True)
     scene,arrays=analyze(rgb,Models(portrait=False,depth=False,offline=offline))
     source=fingerprint(path)
     reviews=[r for r in (project.get("structure") or {}).get("limbJointReview",[]) if r["sourceFingerprint"]==source]
-    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals,reviews=reviews)
+    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals,reviews=reviews,local_span=local_span)
+    if local_span:attach_material_frames(path,project,long_side,out["local"])
     out["sourceFingerprint"]=source
     return out
 
@@ -96,12 +108,13 @@ def main():
     parser.add_argument("--points",type=Path,help="原画 SVG 用户坐标 [[x,y],…]，单独保留局部观察")
     parser.add_argument("--max-side",type=int,default=512)
     parser.add_argument("--terminals",action="store_true",help="以整片可见材料和唯一远端关节复核袖口、手或鞋")
+    parser.add_argument("--local-span",action="store_true",help="复核所测局部的两关节间可见连通绘片")
     parser.add_argument("--allow-model-download",action="store_true",help="按既有权重清单下载并核验")
     args=parser.parse_args()
     if not 64<=args.max_side<=2048:parser.error("长边范围 64–2048")
     if args.project.resolve()==args.output.resolve():parser.error("观测应与工程分开保存")
     queries=json.loads(args.points.read_bytes()) if args.points else []
-    value=measure(args.project,args.max_side,queries,offline=not args.allow_model_download,terminals=args.terminals)
+    value=measure(args.project,args.max_side,queries,offline=not args.allow_model_download,terminals=args.terminals,local_span=args.local_span)
     args.output.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(f"可见绘片 {len(value['parts'])}，可局部确认的整件候选 {sum(p['selected'] is not None for p in value['parts'])}")
 
