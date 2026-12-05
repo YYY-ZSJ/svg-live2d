@@ -21,6 +21,9 @@
 | 遮挡续线 | 在原画上点选遮挡两侧的可见端点，确认、绑定并回看发丝连接。[原作与失败样例](../../studio/examples/continuation-evidence/README.md) |
 | 手后原笔触 | 移开前手后，整条作者原笔沿已保存的弧段显露，可检查和重绑。[四种遮挡与回放](../../studio/examples/continuation-evidence/native/README.md) |
 | 衣带与膝带 | 分别牵动抓带手和前后腿，观察夹点、缝线及身体锚点。[错误与修正对照](../../studio/examples/contact-evidence/README.md) |
+| Noto 舞者 | 以源材质、人体关节和局部确认驱动袖口与鞋面，可从原画检查腕缝。[方法及开发回放](../../studio/examples/limb-ownership/README.md) |
+| 鼠耳发纹 | 十五条原生笔触共享材质网格，可以改控制点并输出可编辑姿态路径。[定位与编辑对照](../../studio/examples/hair-hand-evidence/README.md) |
+| Niabot 黄衣领 | 两条相隔 172 个绘片的路径在曲线范围内交换前后次序，附同条件回放及失败对照。[衣领与原图](../../studio/examples/material-order-evidence/curved-collar/README.md) |
 
 本地角色工程和软件代码各自保留来源记录。视觉分析使用本地 Python、Chrome 和单独准备的模型权重。浏览、编辑、重开和播放包内角色只需浏览器。[功能矩阵](../../studio/功能矩阵.md) · [构建与依赖](../../studio/release.md)
 

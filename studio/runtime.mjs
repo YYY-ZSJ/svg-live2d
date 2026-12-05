@@ -21,7 +21,7 @@ export function mountDrawing(host,model) {
   const rig=model.rig, legacy=Boolean(rig.bone||rig.surfaces.length||rig.strands.length||rig.eyes.length||rig.occlusion.length||rig.crossings?.length);
   const keyedMaterials=rig.materials?.length||model.animation.materials?.length||model.animation.clips?.some(c=>c.materials?.length);
   const svg=importDrawing(host,model.source.svg,model.view,model.resources,legacy||Boolean(keyedMaterials));
-  const get=id=>{const n=svg.getElementById(id);if(!n) throw Error('绑定缺少 SVG 对象 '+id);return n;};
+  const get=id=>{const n=svg.id===id?svg:svg.getElementById(id);if(!n) throw Error('绑定缺少 SVG 对象 '+id);return n;};
   const indexed=indexTree(model.source.svg);
   let restSpaces;
   const rest=(kind,s)=>s.anchors?resolveRest(kind,s,indexed,restSpaces??=sourceSpaces(model.source.svg)):s;
@@ -86,8 +86,8 @@ export function mountDrawing(host,model) {
     for(const eye of eyes) eye.draw(p[eye.parameter]);
     const gazePositions=gaze(p);
     const physics=dynamics(p,context),modeled=modeling(p,context);
-    return {pose:p,landmarks,gaze:gazePositions,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true),crossingIssues:crossings.issues};
+    return {pose:p,landmarks,gaze:gazePositions,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true),crossingIssues:crossings.issues,crossingCoverage:{...crossings.coverage}};
   }
   draw(model.pose);
-  return {svg,draw};
+  return {svg,get frame(){return crossings.frame();},draw};
 }

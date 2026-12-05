@@ -60,3 +60,13 @@ python -B -X utf8 studio/test_material_orders.py
 ```powershell
 node studio/cli.mjs native-orders 工程.json 遮挡推断.json --border-depth --side 640
 ```
+
+### 从复核方向制作局部动画
+
+在“局部交叉绘序”中选择已经确认的依据、实际前后绘片、裁剪轮廓及参数范围，再预览并保存。来源写入 `rig.crossings[].evidence`。中间的同父绘片保留实际的运动与原始顺序；不相容的交叉区间、重叠的父级绘序等会报告原因。单独一个交换区间可以复用整幅画面的原生绘片和当前材质来合成。对于离线目标尺寸，可选“采样原稿曲线”或导入采样 JSON。当前固定尺寸采样适用于含一条静止原生路径的父局部裁剪资源，支持该路径的孔洞；原始路径仍可改节点。曲线编辑或父坐标、相机、设备像素比变化后，旧采样自动失效，矢量预览继续工作。[蓝发与黄衣领实测](examples/material-order-evidence/curved-collar/README.md)
+
+```powershell
+node studio/cli.mjs crossing-coverage 工程.json 曲线覆盖.json --rule turn-under-collar --width 528 --height 640
+```
+
+本地服务可执行 `crossing.measureCoverage`，传 `rule`、`width`、`height` 和当前 `expectRevision`。将结果作为 `{op:'crossing.coverage',id:规则ID,value:结果}` 提交；`value:null` 移除已有采样。离线导入、撤销和重做使用同一文档命令。播放观察的 `crossingCoverage` 对每个生效区间报告 `registered-pixels` 或 `vector`。

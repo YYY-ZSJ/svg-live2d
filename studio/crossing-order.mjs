@@ -1,4 +1,6 @@
 import {element,fitMaskViewport,wrap} from './svg-dom.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+import {viewportCrossing} from './crossing-viewport.mjs';
 import {crossingDrawings} from './crossing-check.mjs';
 import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
 
@@ -47,8 +49,10 @@ function mountPair(svg,parent,nodes,ids,defs,fresh){
 }
 
 export function mountCrossings(svg,model,get,defs,fresh,index){
-  const pairs=new Map();
-  for(const c of model.rig.crossings??[]){
+  const pairs=new Map(),rules=model.rig.crossings??[];
+  const fingerprint=rules.some(r=>r.coverage)?sourceFingerprint(model):null;let currentFrame=()=>svg;
+  const oneSpan=new Set(rules.map(r=>r.lower)).size===1;const coverage={};
+  for(const c of rules){
     let pair=pairs.get(c.lower);
     if(!pair){
       const parent=get(c.parent),list=crossingDrawings(index.get(c.parent));
@@ -58,19 +62,31 @@ export function mountCrossings(svg,model,get,defs,fresh,index){
       if(!issue&&nodes.some(n=>[n,...n.querySelectorAll('*')].some(el=>{
         const css=getComputedStyle(el);return css.mixBlendMode!=='normal'||(css.backdropFilter&&css.backdropFilter!=='none');
       })))issue='绘制区间依赖外部背景混合，请在具有独立混合背景的绘片上建立规则';
-      pair={rules:[],issue,update:issue?null:mountPair(svg,parent,nodes,ids,defs,fresh)};pairs.set(c.lower,pair);
+      let update=null;
+      if(!issue){
+        if(oneSpan&&(nodes.length>2||rules.some(r=>r.stencil))){
+          const v=viewportCrossing(svg,parent,nodes[0],nodes.at(-1),fresh,fingerprint);
+          update=used=>Object.assign(coverage,v.update(used));currentFrame=()=>v.frame;
+        }else{
+          const local=mountPair(svg,parent,nodes,ids,defs,fresh);
+          update=used=>local(used.map(r=>r.stencil?{stencil:r.stencil}:r.region));
+        }
+      }
+      pair={rules:[],issue,update};pairs.set(c.lower,pair);
     }
     pair.rules.push(c);
   }
   const evaluate=(pose,enabled)=>{
     const active=[];
+    for(const key of Object.keys(coverage))delete coverage[key];
     for(const pair of pairs.values()){
       const used=enabled?pair.rules.filter(r=>pose[r.parameter]>=r.range[0]&&pose[r.parameter]<=r.range[1]):[];
       if(pair.issue)continue;
-      pair.update(used.map(r=>r.stencil?{stencil:r.stencil}:r.region));active.push(...used.map(r=>r.id));
+      pair.update(used);active.push(...used.map(r=>r.id));
     }
     return active;
   };
+  evaluate.frame=currentFrame;evaluate.coverage=coverage;
   evaluate.issues=Object.fromEntries([...pairs.values()].filter(p=>p.issue).flatMap(p=>p.rules.map(c=>[c.id,p.issue])));
   return evaluate;
 }

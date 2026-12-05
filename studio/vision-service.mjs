@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
+  'crossing.measureCoverage':fileURLToPath(new URL('./crossing_coverage.py',import.meta.url)),
   'structure.footwearReview':fileURLToPath(new URL('./vision_footwear.py',import.meta.url)),
   'structure.limbMeasure':fileURLToPath(new URL('./limb_ownership.py',import.meta.url)),
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
@@ -42,6 +43,11 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='crossing.measureCoverage'){
+      if(typeof options.rule!=='string'||!options.rule||![options.width,options.height].every(n=>Number.isInteger(n)&&n>0&&n<=8192))
+        throw Error('需要已有曲线规则和 1–8192 的输出宽高');
+      args.push('--rule='+options.rule,'--width',String(options.width),'--height',String(options.height));
+    }
     if(operation==='structure.limbMeasure'&&options.terminals!==undefined){
       if(typeof options.terminals!=='boolean')throw Error('terminals 应为布尔值');
       if(options.terminals)args.push('--terminals');

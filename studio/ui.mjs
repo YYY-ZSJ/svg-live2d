@@ -1,6 +1,6 @@
 import {documentSession,pointsOf,svgXml,checkedPose} from './model.mjs';
 import {mountDrawing} from './runtime.mjs';
-import {connectLive} from './live-client.mjs';
+import {connectLive,requestCommand} from './live-client.mjs';
 import {playbackTime,sampleAuthoredMotion} from './motion-runtime.mjs';
 import {motionEventCursor,motionEventsBetween} from './motion-events.mjs';
 import {propertiesAt} from './property-tracks.mjs';
@@ -330,7 +330,7 @@ new ResizeObserver(([entry])=>{
 }).observe($('board'));
 loadProject(JSON.parse($('project').textContent));
 if(editor){
-  const ctx={model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
+  const ctx={service:cmd=>requestCommand({...cmd,expectRevision:session.model.revision}),model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
     pause,select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
     exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};

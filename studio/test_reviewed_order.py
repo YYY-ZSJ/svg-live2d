@@ -75,6 +75,14 @@ def author(browser,file,work):
         assert page.evaluate('studio.preview({collar:1}).crossingIssues')=={}
         page.evaluate("studio.dispatch({op:'undo'})");assert not page.evaluate('studio.snapshot().rig.crossings?.length')
         page.evaluate("studio.dispatch({op:'redo'})");assert page.evaluate('studio.preview({collar:1}).crossings')==[RULE]
+        crossing.locator('[data-w]').fill(str(SIZE[0]));crossing.locator('[data-h]').fill(str(SIZE[1]))
+        crossing.locator('[data-measure]').click()
+        page.wait_for_function('!!studio.snapshot().rig.crossings[0].coverage',timeout=30000)
+        crossing.locator('[data-clear]').click()
+        page.wait_for_function('!studio.snapshot().rig.crossings[0].coverage')
+        page.evaluate("studio.dispatch({op:'undo'})")
+        assert page.evaluate('studio.snapshot().rig.crossings[0].coverage.pixels')==list(SIZE)
+        page.evaluate("studio.dispatch({op:'redo'})");page.evaluate("studio.dispatch({op:'undo'})")
         with page.expect_download() as artifact:page.locator('#save').evaluate('e=>e.click()')
         saved=work/'editable.json';artifact.value.save_as(saved);page.close()
         return saved,patch['id']
@@ -123,14 +131,18 @@ def replay(browser,saved,patch,tmp,out):
     errors=[];sheet=[]
     for i in [*range(49),12,36,0]:
         t=i/24;report=page.evaluate('t=>renderTruth(t)',t)
+        if report['crossings']:assert report['crossingCoverage']=={RULE:'registered-pixels'}
         actual=premul(capture(page));reference=local if report['pose']['collar']>=.4 else normal
         assert report['crossings']==([RULE] if report['pose']['collar']>=.4 else [])
-        delta=abs(actual-reference).max(axis=2);errors.append([i,int(delta.max()),int((delta>2).sum()),int((delta>8).sum())])
+        delta=abs(actual-reference).max(axis=2);errors.append([i,int(np.ceil(delta.max())),int((delta>2).sum()),int((delta>8).sum())])
         if i in (0,12) and len(sheet)<2:sheet.append(actual.astype('uint8'))
+    assert report['crossingCoverage']=={}
+    page.evaluate('document.querySelector("body>div").style.width="527px"')
+    resized=page.evaluate('renderTruth(.5).crossingCoverage');assert resized=={RULE:'vector'},resized
     page.close()
     worst=[max(r[j] for r in errors) for j in (1,2,3)]
     report={'art':'Niabot · Girl in chibi style (CC BY-SA 3.0)','size':SIZE,'reviewedCandidate':patch,'range':[.4,1],
-            'interveningSourceElements':span,'changedPixelsOver8':int(changed.sum()),'maxAcrossFrames':worst,'perFrame':errors,
+            'coverageCondition':'1×，固定 528 × 640 输出和父局部原姿，重开后使用原画曲线的覆盖采样。改尺寸另测回到矢量。','interveningSourceElements':span,'changedPixelsOver8':int(changed.sum()),'maxAcrossFrames':worst,'perFrame':errors,
             'conditions':'作者指定的局部曲线、材质方向和动画区间。独立原画先后两种实际绘序，按独立光栅化曲线的 alpha 混合。'}
     write(out/'checks.json',report);(out/'editable.svgrig.json').write_bytes(saved.read_bytes())
     Image.fromarray(np.concatenate(sheet,axis=1)).save(out/'poses.png')

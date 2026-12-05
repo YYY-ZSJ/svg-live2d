@@ -14,6 +14,15 @@ export function selectorList(source) {
 export const statefulSelector=/::|:(?:hover|active|focus[\w-]*|target(?:-within)?|visited|link|any-link|checked|enabled|disabled)\b/i;
 const scopeMarkers=new WeakMap();
 
+// cloneNode and reparenting rebuild <style> from its text and discard live CSSOM selector changes.
+export function copyRenderedStyles(source,copy) {
+  const original=source.querySelectorAll('style'),target=copy.querySelectorAll('style');
+  for(let i=0;i<original.length;i++){
+    const sheet=original[i].sheet;
+    if(sheet)target[i].textContent=[...sheet.cssRules].map(rule=>rule.cssText).join('\n');
+  }
+}
+
 export function sourceAppearanceRoot(svg,node,enabled=true) {
   const marker=scopeMarkers.get(svg);
   if(!marker)return false;

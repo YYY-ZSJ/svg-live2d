@@ -236,6 +236,52 @@
         "continuation-evidence/native/motion.mp4",
         "continuation-evidence/native/reveal.png"
       ]
+    },
+    {
+      "id": "cuff-and-shoes",
+      "title": "Noto 舞者 · 袖口与鞋面",
+      "project": "limb-ownership/playback/cuff-and-shoe.svgrig.json",
+      "source": "Google Noto Emoji 舞者原生 SVG。自动观测和局部确认分别保存；袖口、手和鞋的绑定可继续编辑。",
+      "license": "Google LLC，Apache License 2.0。原素材与许可说明随附。",
+      "assets": [
+        "limb-ownership/README.md",
+        "limb-ownership/LICENSE.txt",
+        "limb-ownership/emoji_u1f57a.svg",
+        "limb-ownership/playback/cuff.mp4",
+        "limb-ownership/playback/binding.json",
+        "limb-ownership/terminal/seam.json",
+        "limb-ownership/terminal/hand-seam.png"
+      ]
+    },
+    {
+      "id": "editable-hair-ink",
+      "title": "鼠耳少女 · 网格上的原生发纹",
+      "project": "hair-hand-evidence/vector-ink/edited-ink.svgrig.json",
+      "source": "鼠耳开发角色。十五条原发纹直接参与共享材质；修改一处原控制点后的工程。逐锚定位中的三支超限保留。",
+      "license": "沿用工程原有鼠耳案例素材说明。",
+      "assets": [
+        "hair-hand-evidence/README.md",
+        "hair-hand-evidence/vector-ink/editor.json",
+        "hair-hand-evidence/vector-ink/positions.json",
+        "hair-hand-evidence/full-viewport-density.json"
+      ]
+    },
+    {
+      "id": "curved-collar",
+      "title": "Niabot · 蓝发与黄衣领的局部绘序",
+      "project": "material-order-evidence/curved-collar/editable.svgrig.json",
+      "source": "Girl in chibi style 原画。单目深度和原绘序产生方向候选，作者确认发束与衣领的归属，指定 SVG 裁剪曲线和翻转时段。",
+      "license": "Niabot，原作与图像、动画及派生角色工程 CC BY-SA 3.0。https://commons.wikimedia.org/wiki/File:Girl_in_chibi_style.svg",
+      "assets": [
+        "holdout/cohort-5/niabot/Girl_in_chibi_style.svg",
+        "material-order-evidence/curved-collar/README.md",
+        "material-order-evidence/curved-collar/comparison.mp4",
+        "material-order-evidence/curved-collar/details.png",
+        "material-order-evidence/curved-collar/checks.json",
+        "material-order-evidence/curved-collar/comparison.json",
+        "material-order-evidence/curved-collar/before.json",
+        "material-order-evidence/curved-collar/translucent.json"
+      ]
     }
   ]
 }

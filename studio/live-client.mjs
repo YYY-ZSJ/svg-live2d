@@ -1,4 +1,8 @@
 // A loopback session owns the on-disk revision. Both tabs and the CLI use its command endpoint.
+export async function requestCommand(command){
+  const response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(command)});
+  const data=await response.json();if(!response.ok)throw Error(data.error);return data;
+}
 export function connectLive({currentRevision,replace,transport,selection,notify}) {
   let queue=Promise.resolve(),lastClock=-1,lastSelection=-1;
   function sync(state) {
@@ -19,9 +23,7 @@ export function connectLive({currentRevision,replace,transport,selection,notify}
   const events=new EventSource('/api/events');
   events.onmessage=e=>sync(JSON.parse(e.data)).catch(err=>notify(err.message));
   return async command=>{
-    const res=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({expectRevision:currentRevision(),...command})});
-    const data=await res.json();if(!res.ok)throw Error(data.error);
+    const data=await requestCommand({expectRevision:currentRevision(),...command});
     await sync(data);return data.revision;
   };
 }

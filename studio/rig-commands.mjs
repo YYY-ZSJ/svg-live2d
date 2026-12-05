@@ -1,6 +1,8 @@
 import {listSplice,setValue,removeValue,nodePath} from './change-data.mjs';
 import {attachRest,sourceSpaces} from './binding-anchors.mjs';
 import {bindingTypes,bindingId} from './rig-check.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+import {checkCoverage} from './crossing-coverage.mjs';
 import {fitEye} from './eye-fit.mjs';
 
 const safeId=id=>typeof id==='string' && /^[\p{L}_][\p{L}\d_.:-]*$/u.test(id) && !['constructor','prototype','__proto__'].includes(id);
@@ -19,6 +21,15 @@ function parameter(model,cmd) {
   return [setValue(model,p,{min,max,label,unit,default:neutral}),setValue(model,pose,initial)];
 }
 export function planRig(model,index,cmd) {
+  if(cmd.op==='crossing.coverage'){
+    const i=(model.rig.crossings??[]).findIndex(r=>r.id===cmd.id);
+    if(i<0)throw Error('请先保存局部绘序规则');
+    const path=['rig','crossings',i,'coverage'];
+    if(cmd.value===null){if(!model.rig.crossings[i].coverage)throw Error('此规则没有固定尺寸采样');return [removeValue(model,path)];}
+    checkCoverage(cmd.value,model.rig.crossings[i]);
+    if(cmd.value.sourceFingerprint!==sourceFingerprint(model))throw Error('原图或视图已变化，请重新采样');
+    return [setValue(model,path,structuredClone(cmd.value))];
+  }
   if(cmd.op==='binding.fitEye')return planRig(model,index,{op:'binding.set',kind:'eye',value:fitEye(index,cmd.value)});
   if(cmd.op==='param.set'||cmd.op==='param.remove') return parameter(model,cmd);
   if(!['binding.set','binding.remove','binding.rebind'].includes(cmd.op)) return null;

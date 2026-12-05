@@ -1,6 +1,7 @@
 import {mountDrawing} from './runtime.mjs';
 import {sampleAuthoredMotion} from './motion-runtime.mjs';
 import {validateView} from './project-settings.mjs';
+import {copyRenderedStyles} from './vector-runtime-css.mjs';
 import {sourceResourceUses} from './release-resources.mjs';
 
 export function exportSize(model,options) {
@@ -19,11 +20,7 @@ function checkResources(model) {
 
 function staticXml(svg,width,height) {
   const clone=svg.cloneNode(true);clone.setAttribute('width',width);clone.setAttribute('height',height);
-  // The runtime rewrites selector rules through CSSOM when the pose changes the original ancestry.
-  const original=[...svg.querySelectorAll('style')];
-  [...clone.querySelectorAll('style')].forEach((n,i)=>{
-    if(original[i].sheet)n.textContent=[...original[i].sheet.cssRules].map(r=>r.cssText).join('\n');
-  });
+  copyRenderedStyles(svg,clone);
   return new XMLSerializer().serializeToString(clone);
 }
 
@@ -46,7 +43,7 @@ export async function openExportFrame(model,options) {
       else report=drawing.draw(pose??model.pose,{inspectGeometry});
       return report;
     }
-    function xml(time,pose){render(time,pose);return staticXml(svg,width,height);}
+    function xml(time,pose){render(time,pose);return staticXml(drawing.frame,width,height);}
     async function pixels(time,pose){
       const url=URL.createObjectURL(new Blob([xml(time,pose)],{type:'image/svg+xml;charset=utf-8'})),image=new Image();
       try{image.src=url;await image.decode();ctx.clearRect(0,0,width,height);ctx.drawImage(image,0,0);}

@@ -1,3 +1,4 @@
+import {checkCoverage} from './crossing-coverage.mjs';
 const nonPaint=new Set(['defs','title','desc','style','metadata','linearGradient','radialGradient','pattern','symbol','clipPath','mask','marker','filter']);
 const usable=new Set(['g','a','path','rect','circle','ellipse','line','polygon','polyline','text','use','image']);
 export const crossingDrawings=parent=>parent.slice(2).filter(n=>Array.isArray(n)&&!nonPaint.has(n[0])).map(n=>n[1].id);
@@ -9,6 +10,7 @@ export function checkCrossings(model,index){
     const p=model.rig.parameters[c.parameter];
     if(typeof c.id!=='string'||!c.id.trim()||ids.has(c.id)||!p||!Array.isArray(c.range)||c.range.length!==2||!c.range.every(Number.isFinite)||c.range[0]<p.min||c.range[1]>p.max||c.range[0]>c.range[1])throw Error('区域绘序 ID、控制参数或范围无效');
     ids.add(c.id);
+    if(c.coverage!==undefined)checkCoverage(c.coverage,c);
     if(c.stencil!==undefined){
       const stencil=index.get(c.stencil);
       if(c.region!==undefined||stencil?.[0]!=='clipPath'||(stencil[1].clipPathUnits??'userSpaceOnUse')!=='userSpaceOnUse')

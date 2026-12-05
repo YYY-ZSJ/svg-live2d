@@ -1,6 +1,6 @@
-export function mountCrossingPanel({host,model,index,getSelection,dispatch,notify,preview,restore,observe}){
+export function mountCrossingPanel({host,model,index,getSelection,dispatch,notify,preview,restore,observe,service}){
   const box=document.createElement('details');
-  box.innerHTML='<summary>局部交叉绘序</summary><label>已有规则<select data-list></select></label><label>规则 ID<input data-id></label><label>静止遮挡依据<select data-evidence></select></label><label>原稿父组<input data-parent></label><label>原稿下层<input data-lower></label><label>原稿上层<input data-upper></label><button data-select>使用选中的两片</button><label>父局部裁剪轮廓<select data-stencil></select></label><label>父局部区域 x, y, 宽, 高<input data-region></label><label>参数<select data-param></select></label><label>生效下限<input type="number" step="any" data-min></label><label>生效上限<input type="number" step="any" data-max></label><button data-preview>预览交换</button><button data-apply>保存交叉规则</button><button data-reset>结束预览</button><button data-remove>删除交叉规则</button><output data-issue aria-live="polite"></output>';
+  box.innerHTML='<summary>局部交叉绘序</summary><label>已有规则<select data-list></select></label><label>规则 ID<input data-id></label><label>静止遮挡依据<select data-evidence></select></label><label>原稿父组<input data-parent></label><label>原稿下层<input data-lower></label><label>原稿上层<input data-upper></label><button data-select>使用选中的两片</button><label>父局部裁剪轮廓<select data-stencil></select></label><label>父局部区域 x, y, 宽, 高<input data-region></label><label>参数<select data-param></select></label><label>生效下限<input type="number" step="any" data-min></label><label>生效上限<input type="number" step="any" data-max></label><button data-preview>预览交换</button><button data-apply>保存交叉规则</button><button data-reset>结束预览</button><button data-remove>删除交叉规则</button><fieldset><legend>固定尺寸的曲线边缘</legend><label>输出宽度<input data-w type="number" min="1" max="8192"></label><label>输出高度<input data-h type="number" min="1" max="8192"></label><button data-measure>采样原稿曲线</button><button data-open>导入采样</button><input data-file type="file" accept=".json" hidden><button data-clear>移除采样</button><output data-coverage></output></fieldset><output data-issue aria-live="polite"></output>';
   host.append(box);const f=k=>box.querySelector('[data-'+k+']');
   const pairs=()=>model().rig.crossings??[];
   function fillOptions(control,rows){
@@ -60,6 +60,21 @@ export function mountCrossingPanel({host,model,index,getSelection,dispatch,notif
   }
   bind('preview',()=>preview(cmd()));bind('apply',async()=>{await dispatch(cmd());refresh();f('list').value=f('id').value;});
   bind('remove',()=>dispatch({op:'binding.remove',kind:'crossing',id:f('list').value}));bind('reset',restore);
-  refresh.observe=r=>{const note=Object.values(r?.crossingIssues??{}).join(' · ');if(note!==f('issue').textContent)f('issue').textContent=note;};
+  f('w').value=Math.round(model().view[2]);f('h').value=Math.round(model().view[3]);
+  f('measure').hidden=document.body.dataset.live!=='true';
+  const saveCoverage=value=>dispatch({op:'crossing.coverage',id:f('list').value,value});
+  bind('measure',async()=>{
+    f('measure').disabled=true;
+    try{await saveCoverage(await service({op:'crossing.measureCoverage',rule:f('list').value,width:f('w').valueAsNumber,height:f('h').valueAsNumber}));}
+    finally{f('measure').disabled=false;}
+  });
+  bind('open',()=>f('file').click());
+  f('file').onchange=async()=>{try{if(f('file').files[0])await saveCoverage(JSON.parse(await f('file').files[0].text()));}catch(e){notify(e.message);}finally{f('file').value='';}};
+  bind('clear',()=>saveCoverage(null));
+  refresh.observe=r=>{const note=Object.values(r?.crossingIssues??{}).join(' · ');if(note!==f('issue').textContent)f('issue').textContent=note;
+    const rule=pairs().find(c=>c.id===f('list').value),cache=rule?.coverage;
+    const label=cache?'采样 '+cache.pixels.join(' × ')+(r?.crossingCoverage?.[rule.id]==='registered-pixels'?' · 当前已使用':' · 匹配画幅、姿态后使用'):'';
+    if(f('coverage').textContent!==label)f('coverage').textContent=label;f('clear').disabled=!cache;
+  };
   refresh();f('param').onchange();refresh.observe(observe());return refresh;
 }
