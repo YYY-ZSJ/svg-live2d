@@ -1,0 +1,33 @@
+{
+  "author": "paulliu",
+  "title": "Anime Girl with Background",
+  "source": "https://openclipart.org/detail/176114/anime-girl-with-background",
+  "download": "https://openclipart.org/download/176114",
+  "license": "CC0, https://openclipart.org/share",
+  "sha256": "a3d8e94291d1b8abdb4719110a0ea1a68ccbaa716fa38d7c5a58f7da5597b45f",
+  "scope": "Codex inspected the original at rest. This character/author has not been run through the project's binding or evaluation. This is an authored setup for a new character, with no claimed hidden-shape ground truth.",
+  "view": [393,128,80,80],
+  "material": {"layer6":["path2058","path8296"],"layer8":["path26924"]},
+  "boundary": [[415,136],[435.8,136],[439,150],[440,157],[439,183],[434,201],[412,201],[413,169]],
+  "jointY":162,
+  "parting": [[428,162],[428,169],[427.5,175],[427,181],[427.4,188],[426.5,202]],
+  "curves": [
+    {"id":"shaft","target":"shaft-surface","spine":[[427.5,136],[428,149],[428,162]],"widths":[[0,12],[1,12]],"sectionAxis":[0,1],"gain":24},
+    {"id":"left-tip","target":"left-surface","parent":{"id":"shaft","at":1,"span":[0,1]},"spine":[[422,162],[422.5,175],[420.7,188],[415.7,197.8]],"widths":[[0,6],[0.45,6.4],[0.78,5.7],[1,2.4]],"sectionAxis":[0,1],"gain":16},
+    {"id":"right-tip","target":"right-surface","parent":{"id":"shaft","at":1,"span":[-1,0]},"spine":[[434,162],[432.5,174],[430.3,184.5],[427.8,190.8]],"widths":[[0,6],[0.45,5.8],[0.8,3.6],[1,2.2]],"sectionAxis":[0,1],"gain":-19}
+  ],
+  "clipPadding": 5,
+  "segments": 12,
+  "tolerance": 0.065,
+  "duration": 2,
+  "fps": 24,
+  "renderSide": 1024,
+  "anchors": {
+    "shaft-surface":[[421,141],[425,145],[430,148],[432,154],[422,157]],
+    "left-surface":[[422,168],[424,171],[420,177],[420,185],[418.5,190]],
+    "right-surface":[[431,167],[432,171],[430.5,177],[429.5,183],[429,187]]
+  },
+  "edgeRows": {"shaft-surface":[140,148,155],"left-surface":[168,173,180,187],"right-surface":[168,173,180,187]},
+  "limits": {"rootAndForkSvg":0.0001,"anchorP95Channels":5,"edgeP95Px":1.6,"edgePeakPx":3,"seamCoverageFloor":244,"farTipTravelSvg":3,"neutralMaxPremultiplied":4},
+  "registration": "Fixed after source inspection and before first motion replay. Anchor, camera, source paths, action amplitudes and thresholds stay fixed for before/after comparisons."
+}

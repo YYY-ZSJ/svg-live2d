@@ -1,0 +1,7 @@
+{
+  "sourceSha256": "a3d8e94291d1b8abdb4719110a0ea1a68ccbaa716fa38d7c5a58f7da5597b45f",
+  "referenceSha256": "f4b7d51cdd37b0b52087ed6ea5f5cbf0c67ddd76534c9773d53e242d2ee19db4",
+  "checkout": "c0a8bf93081184906795d238aaa156ac89f9f70c",
+  "runtimeAtRegistration": "c1b63b8e31d3864f105528b6ecb476171dba76cb08a0f15aa051dde4f626e8ad",
+  "referenceBasis": "Original isolated SVG paths and native colors inspected before the first motion run. Presence of a branch at y=162 confirmed from visible geometry only."
+}
