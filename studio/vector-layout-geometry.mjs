@@ -7,10 +7,15 @@ const containers=new Set(['g','a']);
 export const geometryStyle=/(?:^|[;{])\s*(?:transform(?:-origin|-box)?|translate|rotate|scale|d|x|y|width|height|cx|cy|r|rx|ry)\s*:/i;
 const transformStyle=/(?:^|[;{])\s*(?:transform(?:-origin|-box)?|translate|rotate|scale)\s*:/i;
 const zero=[0,0],length=/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:px)?$/i;
+export function userLength(value){
+  const text=String(value).trim();
+  return length.test(text)?parseFloat(text):NaN;
+}
 function measured(a,key,fallback=0){
   if(a[key]===undefined)return fallback;
-  if(!length.test(a[key]))throw Error('排版尺寸需要 SVG 用户单位或 px：'+key);
-  return parseFloat(a[key]);
+  const value=userLength(a[key]);
+  if(!Number.isFinite(value))throw Error('排版尺寸需要 SVG 用户单位或 px：'+key);
+  return value;
 }
 function box(points){
   let bounds=null;

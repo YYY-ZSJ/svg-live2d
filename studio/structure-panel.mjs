@@ -50,16 +50,17 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   action('vision',async()=>{
     vision.disabled=true;notify('正在对当前工程运行视觉分析');
     try {
-      const value=await service({op:'structure.vision'});
+      const value=await service({op:'structure.vision',hairMode:field('hair-mode').value});
       await dispatch({op:'structure.import',value});
     } finally {vision.disabled=false;}
   });
   if(!vision.hidden){
+    vision.insertAdjacentHTML('beforebegin','<label>遮挡两侧发丝配对<select data-hair-mode><option value="sampled-fraction">方向与覆盖比例</option><option value="single-interval">检查中途是否露出</option><option value="single-interval-wide">检查露出并扩大搜索距离</option></select></label>');
     vision.insertAdjacentHTML('afterend','<button data-anime>用动漫专用模型分析</button>');
     action('anime',async()=>{
       const button=field('anime');button.disabled=true;notify('正在本机测量 19 类动漫部件');
       try {
-        const value=await service({op:'structure.animeVision'});
+        const value=await service({op:'structure.animeVision',hairMode:field('hair-mode').value});
         await dispatch({op:'structure.import',value});
         notify('动漫模型已生成 '+value.parts.filter(p=>p.status==='candidate').length+' 个有归属依据的源件');
       }finally{button.disabled=false;}

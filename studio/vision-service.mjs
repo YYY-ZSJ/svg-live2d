@@ -43,6 +43,10 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(['structure.vision','structure.animeVision'].includes(operation)&&options.hairMode!==undefined){
+      if(!['sampled-fraction','single-interval','single-interval-wide'].includes(options.hairMode))throw Error('未知的发丝配对方式');
+      args.push('--hair-mode',options.hairMode);
+    }
     if(operation==='crossing.measureCoverage'){
       if(typeof options.rule!=='string'||!options.rule||![options.width,options.height].every(n=>Number.isInteger(n)&&n>0&&n<=8192))
         throw Error('需要已有曲线规则和 1–8192 的输出宽高');

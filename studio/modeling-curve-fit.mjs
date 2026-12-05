@@ -5,6 +5,7 @@ import {at,invert,mul} from './geometry.mjs';
 import {arcTable,makeCurveRig} from './skin-curve.mjs';
 import {signedArea} from './keyforms.mjs';
 import {parseTransform} from './vector-transform.mjs';
+import {userLength} from './vector-layout-geometry.mjs';
 
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
@@ -17,7 +18,7 @@ function strokeOf(attrs,previous) {
     const colon=s.indexOf(':');if(colon>=0)style[s.slice(0,colon).trim()]=s.slice(colon+1).trim().replace(/\s*!important$/i,'');
   }
   if(/(?:^|;)\s*transform\s*:/i.test(attrs.style??'')||style.filter||style['vector-effect']==='non-scaling-stroke')throw Error(drawableError);
-  const paint=style.stroke??previous.paint,width=Number(style['stroke-width']??previous.width);
+  const paint=style.stroke??previous.paint,width=userLength(style['stroke-width']??previous.width);
   if(!Number.isFinite(width)||width<0)throw Error(drawableError);
   return {paint,width,join:style['stroke-linejoin']??previous.join,miter:Number(style['stroke-miterlimit']??previous.miter)};
 }

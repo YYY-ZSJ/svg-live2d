@@ -1,0 +1,107 @@
+{
+  "inferenceUsedHiddenData": false,
+  "bindingConfirmation": "scripted local review",
+  "case": "hand-right",
+  "playback": {
+    "opaqueOccluderMaxChannelError": 0,
+    "isolatedStrokesPixelsOver8AtExtremes": {
+      "ink-1": [
+        33,
+        35
+      ],
+      "ink-6": [
+        222,
+        262
+      ]
+    },
+    "case": "hand-right",
+    "connection": "hair/91533230f14b1db3353e7f00",
+    "targets": [
+      "ink-1",
+      "ink-6"
+    ],
+    "rangeDegrees": [
+      -14,
+      14
+    ],
+    "size": [
+      500,
+      400
+    ],
+    "sampledPoses": 49,
+    "extraSeeks": [
+      1.5,
+      0.5,
+      0
+    ],
+    "sharedMeshMaxAbsSvg": 0.0,
+    "maxTravelSvg": 9.693992719890511,
+    "neutralVersusInputSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "truthAddedBehindOccluder": true,
+    "visibleTruthDifferencePixelsOver8ByFrame": [
+      8,
+      9,
+      7,
+      5,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      5,
+      7,
+      9,
+      8,
+      11,
+      13,
+      16,
+      16,
+      18,
+      17,
+      16,
+      18,
+      23,
+      25,
+      26,
+      23,
+      26,
+      25,
+      23,
+      18,
+      16,
+      17,
+      18,
+      16,
+      16,
+      13,
+      11,
+      8,
+      23,
+      4,
+      8
+    ]
+  }
+}

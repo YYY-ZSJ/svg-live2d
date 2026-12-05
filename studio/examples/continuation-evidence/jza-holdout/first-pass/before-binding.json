@@ -1,0 +1,26 @@
+{
+  "matcher": "6070fbd",
+  "replaySource": "dacc70b",
+  "case": "hand-right",
+  "ratingAtFailure": {
+    "nearest": {
+      "tp": 0,
+      "fp": 20,
+      "fn": 13
+    },
+    "ordered": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 5
+    },
+    "orderedPlusAlternatives": {
+      "tp": 10,
+      "fp": 6,
+      "fn": 3
+    }
+  },
+  "stage": "structure.bindConnection preview -> curve.set(fit:true) -> source cross-section fit",
+  "sourceStyle": "stroke-width:1px",
+  "message": "自动截面仅支持数值 SVG 路径轮廓与描边；请在建模面板给出实际半宽及根梢延伸",
+  "effect": "The preview produced no draft; no motion or quality result was counted for that run."
+}
