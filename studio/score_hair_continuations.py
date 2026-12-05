@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 import cv2
 import numpy as np
@@ -97,9 +98,12 @@ def save_candidate(folder,out,records,predictions,protocol):
         'sourceRevision':m['revision'],'sourceHash':m['source']['sha256'],'sourceFingerprint':fingerprint,
         'reference':{'view':m['view'],'pixelSize':[W,H]},'parts':parts,'hairTracks':tracks,'connections':links,'occlusion':[],
         'assumptions':['Supplied visible contours and occluder. Inferred hidden cubics carry no paint and require local review.']}
-    data=out/'candidates.svgrig.json';write_json(data,m)
+    data=out/'candidates.svgrig.json'
     cmd={'op':'structure.import','expectRevision':m['revision'],'value':candidate}
-    subprocess.run(['node',str(HERE/'cli.mjs'),'apply',str(data),'-'],input=json.dumps(cmd).encode(),stdout=subprocess.DEVNULL,check=True)
+    with tempfile.TemporaryDirectory() as td:
+        working=Path(td)/data.name;write_json(working,m)
+        subprocess.run(['node',str(HERE/'cli.mjs'),'apply',str(working),'-'],input=json.dumps(cmd).encode(),stdout=subprocess.DEVNULL,check=True)
+        data.write_bytes(working.read_bytes())
     return data
 
 

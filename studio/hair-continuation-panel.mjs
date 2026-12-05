@@ -1,3 +1,4 @@
+import {sourceFingerprint} from './source-identity.mjs';
 import {element} from './svg-dom.mjs';
 import {restImage} from './structure-rest-image.mjs';
 import {exclusiveContinuation,visibleConnectionEnds} from './hair-continuation.mjs';
@@ -13,7 +14,7 @@ export function mountContinuationPanel(host,{model,connection,parameter,note,dis
     const traces=c.review?.visibleContours??visibleConnectionEnds(m.structure,c)??[];
     const candidates=m.structure.connections.filter(v=>v!==c&&exclusiveContinuation(v,c));
     const configured=m.rig.curves?.find(v=>v.evidence?.continuation===c.id);
-    const state=c.hypothesis==='alternative'?'其他可行配对':'推测续线';
+    const state=c.hypothesis==='local-proposal'?'局部指定的续线':c.hypothesis==='alternative'?'其他可行配对':'推测续线';
     status.textContent=state+' · '+c.status+' · 共用端点的其他配对 '+candidates.length+(configured?' · 已绑定':'');
     if(configured)orient.value=configured.evidence.root;
     picture.replaceChildren();
@@ -34,7 +35,7 @@ export function mountContinuationPanel(host,{model,connection,parameter,note,dis
     const c=connection(),m=model();
     const bind={op:'structure.bindConnection',id:c.id,root:orient.value,parameter:parameter()};
     const confirm={op:'structure.connection',id:c.id,status:'confirmed',note:note()};
-    return {op:'batch',expectRevision:m.revision,commands:c.status==='confirmed'?[bind]:[confirm,bind]};
+    return {op:'batch',expectRevision:m.revision,commands:c.status==='confirmed'&&c.review?.sourceFingerprint===sourceFingerprint(m)?[bind]:[confirm,bind]};
   }
   for(const [key,action] of [['preview',()=>preview(command())],['bind',()=>dispatch(command())],
     ['withdraw',()=>dispatch({op:'structure.connection',id:connection().id,status:'candidate',note:note()})]]){

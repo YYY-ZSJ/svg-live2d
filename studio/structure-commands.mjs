@@ -1,3 +1,4 @@
+import {addLocalContinuation} from './hair-endpoints.mjs';
 import {exclusiveContinuation,validContinuation,visibleConnectionEnds} from './hair-continuation.mjs';
 import {listSplice,setValue} from './change-data.mjs';
 import {svgStructure} from './structure-svg.mjs';
@@ -46,6 +47,7 @@ export function checkStructure(model,index) {
 }
 export function planStructure(model,index,cmd) {
   const native=planNativeOrders(model,index,cmd);if(native)return native;
+  if(cmd.op==='structure.addContinuation')return addLocalContinuation(model,cmd);
   if(cmd.op==='structure.part'){
     const part=reviewedPart(model,index,cmd),current=model.structure??svgStructure(model);
     if(!model.structure)return [setValue(model,['structure'],{...current,parts:[...current.parts,part]})];
@@ -88,13 +90,20 @@ export function planStructure(model,index,cmd) {
       const conflict=s.connections.find((c,j)=>j!==i&&c.status==='confirmed'&&exclusiveContinuation(c,s.connections[i]));
       if(conflict)throw Error('此发束端点已有已确认续线，请先撤回 '+conflict.id);
     }
-    const connection=s.connections[i],review={note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)};
-    if(cmd.status==='confirmed'&&connection.type==='strand-continuation'&&connection.ends){
-      if((connection.review?.sourceFingerprint??s.sourceFingerprint)!==review.sourceFingerprint)
-        throw Error('续线的可见端点依据已过期，请重新分析当前原图');
-      const traces=connection.review?.visibleContours??visibleConnectionEnds(s,connection);
-      if(!traces?.every(Boolean))throw Error('缺少原图可见端点，请重新分析');
-      review.visibleContours=traces.map(t=>({id:t.id,points:structuredClone(t.points)}));
+    const connection=s.connections[i],current=sourceFingerprint(model),prior=connection.review;
+    const review={...prior,note:String(cmd.note??prior?.note??''),revision:model.revision,sourceFingerprint:current};
+    if(connection.type==='strand-continuation'&&connection.ends){
+      // A decision about an old source must not silently make its stored contour evidence current.
+      const recent=connection.currentInference!=='not-reproduced'&&s.sourceFingerprint===current
+        && (connection.hypothesis!=='local-proposal'||prior?.sourceFingerprint===current);
+      review.sourceFingerprint=recent?s.sourceFingerprint:prior?.sourceFingerprint??s.sourceFingerprint;
+      review.decisionFingerprint=current;
+      if(cmd.status==='confirmed'){
+        if(review.sourceFingerprint!==current)throw Error('续线的可见端点依据已过期，请重新分析当前原图');
+        const traces=recent?visibleConnectionEnds(s,connection):prior?.visibleContours;
+        if(traces?.length!==2||!traces.every(Boolean))throw Error('缺少原图可见端点，请重新分析');
+        review.visibleContours=traces.map(t=>({id:t.id,points:structuredClone(t.points)}));
+      }
     }
     const next={...connection,status:cmd.status,review};
     return [setValue(model,['structure','connections',i],next)];

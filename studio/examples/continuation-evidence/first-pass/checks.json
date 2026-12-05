@@ -1,0 +1,129 @@
+{
+  "review": {
+    "alternatives": [
+      "hair/fc74bfd6f6bba30767429c4e",
+      "hair/2cc71ab0685ba68b178221d9"
+    ],
+    "simultaneousRejected": true,
+    "withdrawAndChooseOther": true
+  },
+  "manualRecovery": {
+    "case": "hand-right",
+    "pairFromOriginalArtistReference": [
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "algorithmOfferedThisPair": false,
+    "manualId": "manual-hair/b162f559f425e8f480bee049",
+    "manualAcceptedAndBound": true,
+    "survivesDifferentAnalyzer": true
+  },
+  "playback": {
+    "opaqueOccluderMaxChannelError": 0,
+    "isolatedStrokesPixelsOver8AtExtremes": {
+      "ink-0": [
+        326,
+        322
+      ],
+      "ink-1": [
+        159,
+        160
+      ]
+    },
+    "case": "narrow-band",
+    "connection": "hair/7cf9d088c483e3707834bb17",
+    "targets": [
+      "ink-0",
+      "ink-1"
+    ],
+    "rangeDegrees": [
+      -14,
+      14
+    ],
+    "size": [
+      500,
+      400
+    ],
+    "sampledPoses": 49,
+    "extraSeeks": [
+      1.5,
+      0.5,
+      0
+    ],
+    "sharedMeshMaxAbsSvg": 0.0,
+    "maxTravelSvg": 10.39976628161659,
+    "neutralVersusInputSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "truthAddedBehindOccluder": true,
+    "visibleTruthDifferencePixelsOver8ByFrame": [
+      3,
+      0,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      0,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      4,
+      3
+    ]
+  }
+}

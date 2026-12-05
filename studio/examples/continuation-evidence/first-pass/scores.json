@@ -1,0 +1,668 @@
+{
+  "protocol": "conditional-occluded-author-strokes-v1",
+  "coordinateSpace": "analysis pixels",
+  "cases": {
+    "narrow-band": {
+      "visiblePieces": 13,
+      "predictions": {
+        "nearest": [
+          {
+            "ends": [
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ],
+            "gapPx": 11.677183151245117
+          },
+          {
+            "ends": [
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                1
+              ]
+            ],
+            "gapPx": 13.057199478149414
+          },
+          {
+            "ends": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "gapPx": 24.42620849609375
+          },
+          {
+            "ends": [
+              [
+                2,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "gapPx": 24.944482803344727
+          },
+          {
+            "ends": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "gapPx": 24.94912338256836
+          }
+        ],
+        "ordered": [
+          {
+            "ends": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "cost": 0.16367,
+            "cubic": [
+              [
+                38.55400085449219,
+                182.22300720214844
+              ],
+              [
+                39.33399963378906,
+                174.1179962158203
+              ],
+              [
+                40.11800003051758,
+                166.0070037841797
+              ],
+              [
+                41.3120002746582,
+                157.9530029296875
+              ]
+            ],
+            "status": "inferred"
+          },
+          {
+            "ends": [
+              [
+                2,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "cost": 0.14393,
+            "cubic": [
+              [
+                101.6729965209961,
+                182.44400024414062
+              ],
+              [
+                101.75499725341797,
+                174.1300048828125
+              ],
+              [
+                102.26399993896484,
+                165.79600524902344
+              ],
+              [
+                103.40899658203125,
+                157.55999755859375
+              ]
+            ],
+            "status": "inferred"
+          },
+          {
+            "ends": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "cost": 0.13094,
+            "cubic": [
+              [
+                202.9010009765625,
+                157.5659942626953
+              ],
+              [
+                203.23300170898438,
+                165.87600708007812
+              ],
+              [
+                203.9709930419922,
+                174.1739959716797
+              ],
+              [
+                204.99600219726562,
+                182.427001953125
+              ]
+            ],
+            "status": "inferred"
+          },
+          {
+            "ends": [
+              [
+                8,
+                1
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "cost": 0.13779,
+            "cubic": [
+              [
+                331.98699951171875,
+                157.9250030517578
+              ],
+              [
+                332.97601318359375,
+                166.01100158691406
+              ],
+              [
+                333.5050048828125,
+                174.1580047607422
+              ],
+              [
+                333.7590026855469,
+                182.30099487304688
+              ]
+            ],
+            "status": "inferred"
+          },
+          {
+            "ends": [
+              [
+                9,
+                1
+              ],
+              [
+                11,
+                0
+              ]
+            ],
+            "cost": 0.18887,
+            "cubic": [
+              [
+                345.0429992675781,
+                157.7480010986328
+              ],
+              [
+                345.34100341796875,
+                165.906005859375
+              ],
+              [
+                345.2640075683594,
+                174.07400512695312
+              ],
+              [
+                345.4360046386719,
+                182.23599243164062
+              ]
+            ],
+            "status": "inferred"
+          }
+        ],
+        "alternatives": [],
+        "eligibleEnds": 11,
+        "endsWithDirectionalCandidate": 10
+      },
+      "scores": {
+        "truthCount": 5,
+        "nearest": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 2
+        },
+        "ordered": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "orderedPlusAlternatives": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "geometryOfCorrectPairs": [
+          {
+            "ends": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "meanBidirectionalPx": 0.02843333915533955,
+            "hausdorffPx": 0.04818768894521216
+          },
+          {
+            "ends": [
+              [
+                2,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "meanBidirectionalPx": 0.06679340631639397,
+            "hausdorffPx": 0.10266230173019388
+          },
+          {
+            "ends": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "meanBidirectionalPx": 0.043925765278827814,
+            "hausdorffPx": 0.06787778792725122
+          },
+          {
+            "ends": [
+              [
+                8,
+                1
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "meanBidirectionalPx": 0.04646999988339519,
+            "hausdorffPx": 0.07118357837306503
+          },
+          {
+            "ends": [
+              [
+                9,
+                1
+              ],
+              [
+                11,
+                0
+              ]
+            ],
+            "meanBidirectionalPx": 0.01234552645191003,
+            "hausdorffPx": 0.02567584001396726
+          }
+        ]
+      },
+      "digests": {
+        "hidden-reference.json": "67e13078122693c520d472636f3096c376823e52202dcdbf9c2ca5750a733c83",
+        "occluder.png": "6bd56707dadf56291864a9ab6c5ff5213676fd049e1ea9ae831a0c8a66deb2e3",
+        "visible.json": "e65457a96b4f833d18bb5d97d28b89217cf4049c75f314fd72b69758c392118d",
+        "visible.svg": "2392516cb7bd5ac3c8223b26373991e3b0240b889338baf1e93ae533851294d0"
+      }
+    },
+    "hand-left": {
+      "visiblePieces": 11,
+      "predictions": {
+        "nearest": [
+          {
+            "ends": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "gapPx": 3.8014559745788574
+          },
+          {
+            "ends": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "gapPx": 7.985198497772217
+          },
+          {
+            "ends": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "gapPx": 10.468761444091797
+          },
+          {
+            "ends": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "gapPx": 37.41611099243164
+          },
+          {
+            "ends": [
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "gapPx": 56.04182052612305
+          }
+        ],
+        "ordered": [
+          {
+            "ends": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "cost": 0.08738,
+            "cubic": [
+              [
+                42.31999969482422,
+                151.0469970703125
+              ],
+              [
+                42.81700134277344,
+                147.59300231933594
+              ],
+              [
+                43.38100051879883,
+                144.1439971923828
+              ],
+              [
+                44.141998291015625,
+                140.73800659179688
+              ]
+            ],
+            "status": "inferred"
+          }
+        ],
+        "alternatives": [
+          {
+            "ends": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "cost": 0.20523,
+            "cubic": [
+              [
+                202.71600341796875,
+                153.5780029296875
+              ],
+              [
+                203.07200622558594,
+                166.0449981689453
+              ],
+              [
+                204.28500366210938,
+                178.4980010986328
+              ],
+              [
+                206.04200744628906,
+                190.8459930419922
+              ]
+            ],
+            "status": "alternative"
+          },
+          {
+            "ends": [
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "cost": 0.39376,
+            "cubic": [
+              [
+                202.71600341796875,
+                153.5780029296875
+              ],
+              [
+                203.26100158691406,
+                172.68699645996094
+              ],
+              [
+                205.67799377441406,
+                191.76300048828125
+              ],
+              [
+                209.07400512695312,
+                210.5760040283203
+              ]
+            ],
+            "status": "alternative"
+          }
+        ],
+        "eligibleEnds": 11,
+        "endsWithDirectionalCandidate": 5
+      },
+      "scores": {
+        "truthCount": 1,
+        "nearest": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 0
+        },
+        "ordered": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "orderedPlusAlternatives": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        "geometryOfCorrectPairs": [
+          {
+            "ends": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "meanBidirectionalPx": 0.06436345794561729,
+            "hausdorffPx": 0.09914781634924054
+          }
+        ]
+      },
+      "digests": {
+        "hidden-reference.json": "14eebcd60f31096e7ae3a4f5322834f5a1286de88d4e50faa67712de40ea47fb",
+        "occluder.png": "7c891b87b862c9367a74a59319758e47a9ff676347f6ae1fbfee6e153af8e9e3",
+        "visible.json": "0a0700261e4352e5b241918b30fdef5b02c0a33987ec943e69cd7acd81dc91b9",
+        "visible.svg": "f106558d9d29acd141dc8d47574aba7feba250f084006c5a5a09105a246ad12c"
+      }
+    },
+    "hand-right": {
+      "visiblePieces": 9,
+      "predictions": {
+        "nearest": [
+          {
+            "ends": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "gapPx": 18.554561614990234
+          }
+        ],
+        "ordered": [],
+        "alternatives": [],
+        "eligibleEnds": 5,
+        "endsWithDirectionalCandidate": 0
+      },
+      "scores": {
+        "truthCount": 1,
+        "nearest": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "ordered": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "orderedPlusAlternatives": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "geometryOfCorrectPairs": []
+      },
+      "digests": {
+        "hidden-reference.json": "344094d97c022bbb9bb030f976c6300887e9fe318bf2bb5dcf869ec792183d94",
+        "occluder.png": "be26495eebc20e61b2932b2427d73fc55a5aac3d80f874d30dfe0b7a5b96a781",
+        "visible.json": "8f41f9e725576dc91cffdfad7b6afd860f029442e3616445405f592c3f491de8",
+        "visible.svg": "1c7207fb48a2805a29434814c5769d471a7038ba2a9026f81f89df01bd9e06a2"
+      }
+    },
+    "hand-lower": {
+      "visiblePieces": 8,
+      "predictions": {
+        "nearest": [
+          {
+            "ends": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "gapPx": 15.715980529785156
+          }
+        ],
+        "ordered": [],
+        "alternatives": [],
+        "eligibleEnds": 3,
+        "endsWithDirectionalCandidate": 0
+      },
+      "scores": {
+        "truthCount": 0,
+        "nearest": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "ordered": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "orderedPlusAlternatives": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "geometryOfCorrectPairs": []
+      },
+      "digests": {
+        "hidden-reference.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "occluder.png": "d9b8ac04d54e5877fa674688e23fbdca48635cd288df6918fd01fdd6810a40fd",
+        "visible.json": "be692f838277c0cde31d6468a2a7bd0b7d430a5fceb553472d1091b4243fce64",
+        "visible.svg": "0af874ce85c097f9a8f7a4a198cb2f7bf7baa12fdc2c63199b3b158c4a62ac39"
+      }
+    }
+  },
+  "total": {
+    "nearest": {
+      "tp": 4,
+      "fp": 8,
+      "fn": 3
+    },
+    "ordered": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 2
+    },
+    "orderedPlusAlternatives": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 1
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {mountEndpointPicker} from './hair-endpoint-panel.mjs';
 import {readBase64File} from './import-browser.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
 import {addStructureComparison} from './structure-compare-panel.mjs';
@@ -11,7 +12,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
   const list=()=>model().structure?.parts??[], item=()=>list().find(p=>p.id===parts.value);
-  let comparison,native,continuation;
+  let comparison,native,continuation,picker;
   const entries=()=>model().structure?.connections??[];
   const optionId=(c,i)=>c.id??('index/'+i);
   const selectedLink=()=>entries().find((c,i)=>optionId(c,i)===field('link').value);
@@ -31,7 +32,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     field('link').replaceChildren(...links.map((c,i)=>new Option([c.part,c.type,c.owner,c.hypothesis==='alternative'?'其他可行配对':'',c.status].filter(Boolean).join(' · '),optionId(c,i))));
     if(links.some((c,i)=>optionId(c,i)===prev))field('link').value=prev;
     field('acceptlink').disabled=field('rejectlink').disabled=!links.length;
-    detail();native?.();continuation?.();
+    detail();native?.();continuation?.();picker?.();
   }
   function action(name,fn){field(name).onclick=async()=>{try{await fn();refresh();}catch(e){notify(e.message);}};}
   action('scan',()=>dispatch({op:'structure.analyze'}));action('load',()=>file.click());
@@ -97,6 +98,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
   continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
+  picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});
   field('link').onchange=continuation;
   refresh();return refresh;
 }

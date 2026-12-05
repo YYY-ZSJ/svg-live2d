@@ -22,7 +22,7 @@ const groups=[
   ['材质动画','material-set: id owner value clip?','material-key: id owner at value clip?','material-remove: id owner clip?'],
   ['骨与附件属性帧','property-set: id value clip?','property-key: id time value? curve? remove? clip?','property-remove: id clip?'],
   ['结构和显露','structure.analyze','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note?','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?',
-    'structure.bind: id parameter? control?','structure.bindConnection: id root parameter? tolerance? gain?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
+    'structure.bind: id parameter? control?','structure.bindConnection: id root parameter? tolerance? gain?','structure.addContinuation: ends note handles?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
@@ -41,6 +41,7 @@ const operationDetails={
   'form.influence':{requires:'已有修正形与参数轴；range 为 [起点,峰值,终点]，用 null 撤去该轴的限制'},
   'view.key':{requires:'已有表面及参数轴；首次写入指定 surface 和 axes'},
   'motion-keys-shift':{requires:'items 引用所选片段或主轨中现有的参数关键帧'},
+  'structure.addContinuation':{requires:'两段已定位的可见发丝端点与局部判断依据，可手工指定两枚 SVG 坐标控制柄'},
   'structure.bindConnection':{requires:'已局部确认的两段发束、可追踪端点及发根侧；按原稿共同拟合材料'},
   'structure.bind':{requires:'已存候选、可用附件轴及源图形'},
   'exposure.apply':{requires:'候选来自当前源指纹，并注明补全依据'},

@@ -60,3 +60,8 @@ node studio/cli.mjs observe ./绑定练习.json ./绑定极限.png --pose '{}'
 本地会话中先确认可见对象，在结构面板点“用已确认部件的颜色建议归属”。命令行使用 `node studio/cli.mjs review-paint ./已确认工程.json ./待复核候选.json`；HTTP 使用 `structure.reviewPaint`，由 `structure.import` 提交。模型从当前工程已确认的稳定对象找近邻，只对足够可见、色差和空间距离符合条件、异类证据分开的表面提出候选。每个建议带有依据对象、CIELAB 色差、距离及原判断。源指纹失效的确认需要重新核对。该操作可撤销和保存。
 
 第三位作者的独立原图共 41 个点。没有确认时，材质合并版判对 8 个、错 13 个、拒判 20 个。另做四个对象的局部确认，排除这些对象上的全部点后，剩余 34 点的正确数由 8 升至 17，剩余 5 错和 12 个拒判。这组辅助结果只衡量同图操作。[预登记与两个实验](examples/holdout/third/README.md) · [权重准备](vision/README.md)
+
+
+## 发丝连接的可见端与隐藏路径
+
+从可见发丝分析中查看自动配对、其他可行配对和已拒绝配对。确认后可用 `structure.bindConnection` 选择发根侧，各绘片共同沿原稿弧长运动；使用 `structure.connection` 撤回会移走此决定产生的绑定。漏配可以点选或用 `structure.addContinuation` 指定两端，并记录推断依据。原稿编辑后，过期端点需要重新分析和复核。两个绘片保留各自的稳定 ID 和源绘序，控制曲线可编辑。[配对成绩、完整操作和重放](examples/continuation-evidence/README.md)
