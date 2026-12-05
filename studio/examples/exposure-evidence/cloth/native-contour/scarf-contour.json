@@ -1,0 +1,106 @@
+{
+  "sourceMaterial": "path3949",
+  "inputMaterialSha256": "12d364963b4ae0bb1970fbd58cfc50c5e6fe144ac4d49316ac1dfc3334c346d1",
+  "solverInputs": [
+    "damaged project",
+    "reviewed material and foreground",
+    "registered ROI",
+    "17 motion times"
+  ],
+  "heldOutPathAbsentFromInput": true,
+  "manualInput": [
+    "foreground and garment IDs",
+    "contact region",
+    "motion range"
+  ],
+  "candidate": {
+    "method": "two-sided-polynomial",
+    "representation": "pitch-bounded",
+    "ring": 0,
+    "start": 6,
+    "removed": 3,
+    "agreement": 5.170160685157319e-05,
+    "materialTolerance": 0.025,
+    "extensions": [
+      0.6611495121391815,
+      0.8861237056313606
+    ],
+    "newSpans": 4,
+    "maxChordDeviationInBack": 0.0416981717066356,
+    "added": 7156,
+    "witnessed": 7048
+  },
+  "restCheck": {
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "fullRestCheck": {
+    "width": 399,
+    "height": 443,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "fullNeutralPixelsChanged": 0,
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "intactMissingUnion": 15875,
+  "isolatedPeak": {
+    "pixelsOver8": 94,
+    "meanPremultipliedRgba": 0.023069919577808448,
+    "alphaMae": 0.02460780230459531,
+    "underdrawn": 0,
+    "overdrawn": 89,
+    "partialAlphaPixelsInReference": 770,
+    "edgePositions": [
+      {
+        "row": 125,
+        "expectedX": 155.5,
+        "observedX": 155.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 143,
+        "expectedX": 154.5,
+        "observedX": 154.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 161,
+        "expectedX": 152.5,
+        "observedX": 152.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 179,
+        "expectedX": 150.5,
+        "observedX": 150.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 197,
+        "expectedX": 147.5,
+        "observedX": 147.5,
+        "absoluteError": 0.0
+      }
+    ]
+  },
+  "editorApplied": true,
+  "saveReopenUndoRemove": true,
+  "rawCoordinateSpace": "material-local SVG",
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.0,
+      "time": 0.0
+    },
+    "largestConnectedHole": {
+      "value": 0,
+      "time": 0.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 0,
+      "time": 0.0
+    },
+    "withinAreaAndBinaryHole": true,
+    "withinAreaAndSoftAlphaDeficit": true
+  }
+}

@@ -35,7 +35,7 @@ def confirm_in_panel(page,spec):
     values={**spec,'roi':json.dumps(spec['roi']),'times':','.join(map(str,spec['times'])), 'note':'根据两侧仍存在的围巾色带确认。'}
     for k in ['id','front','back','material','evidence','roi','times','resolution','note']:
         page.locator(f'[data-e="{k}"]').fill(str(values[k]))
-    page.locator('[data-e="bridge"]').check()
+    page.locator('[data-e="contour"]' if spec['coverage']=='material-contour' else '[data-e="bridge"]').check()
     page.locator('[data-e="analyze"]').click();page.locator('[data-e="apply"]:enabled').wait_for()
     page.locator('[data-e="apply"]').click();page.wait_for_function('studio.snapshot().exposures?.length===1')
     assert page.evaluate('studio.snapshot().exposures[0].rule.coverage')==spec['coverage']

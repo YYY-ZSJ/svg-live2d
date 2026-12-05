@@ -17,8 +17,8 @@ def write_report(path,value):
     path.write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
 
 
-def source(case):
-    path=COHORT/case['file']
+def source(case,root=COHORT):
+    path=root/case['file']
     if hashlib.sha256(path.read_bytes()).hexdigest()!=case['sha256']:
         raise ValueError('独立原画与预登记 SHA-256 不同')
     return path
@@ -59,27 +59,33 @@ def wrap(doc,group_id,nodes):
     for n in nodes:group.appendChild(n)
 
 
-def fixture(folder,name,missing):
-    c=FROZEN['cases'][name];doc=minidom.parse(str(source(c)));by_id=elements(doc)
+def fixture(folder,name,missing,*,case=None,asset_root=COHORT,damaged_paths=EVIDENCE/'damaged-paths.json'):
+    c=case or FROZEN['cases'][name];doc=minidom.parse(str(source(c,asset_root)));by_id=elements(doc)
     material=by_id[c['material']]
     if missing:
-        distorted=json.loads((EVIDENCE/'damaged-paths.json').read_text(encoding='utf8'))[name]
+        geometry=json.loads(damaged_paths.read_text(encoding='utf8'))
+        distorted=geometry[name]
         assert material.getAttribute('d')!=distorted
         material.setAttribute('d',distorted)
+        for id_ in c.get('pairedOutlines',[]):by_id[id_].setAttribute('d',geometry[id_])
+    back='reviewed-garment'
+    if c.get('sharedBackLayers'):
+        back='garment-motion'
+        wrap(doc,back,[by_id[id] for id in c['sharedBackLayers']])
     wrap(doc,'reviewed-garment',[material]);wrap(doc,'moving-detail',[by_id[id] for id in c['foreground']])
     svg=folder/(name+('-missing' if missing else '-reference')+'.svg');svg.write_bytes(doc.toxml(encoding='utf8'))
     m=import_project(svg);m['title']=name+' · '+c['author']+' · '+c['license']
     m['rig']['parameters']={'slide':{'min':0,'max':1,'default':0}}
     m['rig']['forms']=[{'id':id+'-motion','target':id,'axes':[{'parameter':'slide','keys':[0,1]}],
-                        'keys':[{'at':[1],'value':{'move':c[k]}}]} for id,k in [('reviewed-garment','backMove'),('moving-detail','frontMove')]]
+                        'keys':[{'at':[1],'value':{'move':c[k]}}]} for id,k in [(back,'backMove'),('moving-detail','frontMove')]]
     m['animation']={'duration':FROZEN['motion']['duration'],'tracks':{'slide':FROZEN['motion']['keys']}}
     m['pose']={'slide':0};m['provenance']['garmentStudy']={'author':c['author'],'license':c['license'],'url':c['url'],
        'originalSha256':c['sha256'],'condition':'held-out region' if missing else 'full author layer','confirmed':c['basis']}
     return m
 
 
-def rule(name,mode):
-    c=FROZEN['cases'][name];motion=FROZEN['motion']
+def rule(name,mode,case=None):
+    c=case or FROZEN['cases'][name];motion=FROZEN['motion']
     return {'id':'cloth-contact','back':'reviewed-garment','front':'moving-detail','material':c['material'],
             'roi':c['roi'],'resolution':c['resolution'],'times':[i/motion['fps'] for i in range(motion['frames'])],
             'evidence':c['basis'],**({'coverage':mode} if mode else {})}

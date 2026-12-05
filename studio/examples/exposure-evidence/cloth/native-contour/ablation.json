@@ -1,0 +1,82 @@
+{
+  "gap-only": {
+    "wholeNeutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "wholePixelsAnyChannelChanged": 0,
+    "registered": {
+      "displayMismatchFraction": {
+        "value": 0.0,
+        "time": 0.0
+      },
+      "largestConnectedHole": {
+        "value": 1,
+        "time": 0.5
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 9,
+        "time": 0.75
+      },
+      "withinAreaAndBinaryHole": true,
+      "withinAreaAndSoftAlphaDeficit": false
+    },
+    "geometricEvidence": {
+      "method": "two-sided-polynomial",
+      "ring": 0,
+      "start": 6,
+      "removed": 3,
+      "agreement": 5.170160685157319e-05,
+      "materialTolerance": 0.025,
+      "extensions": [
+        0.6611495121391815,
+        0.8861237056313606
+      ],
+      "added": 7156,
+      "witnessed": 7048
+    }
+  },
+  "joined-study": {
+    "wholeNeutral": {
+      "max": 4,
+      "over2": 7,
+      "over8": 0,
+      "mean": 0.000277216743891331
+    },
+    "wholePixelsAnyChannelChanged": 28,
+    "registered": {
+      "displayMismatchFraction": {
+        "value": 0.0,
+        "time": 0.0
+      },
+      "largestConnectedHole": {
+        "value": 0,
+        "time": 0.0
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 0,
+        "time": 0.0
+      },
+      "withinAreaAndBinaryHole": true,
+      "withinAreaAndSoftAlphaDeficit": true
+    },
+    "geometricEvidence": {
+      "method": "two-sided-polynomial",
+      "representation": "joined",
+      "ring": 0,
+      "start": 6,
+      "removed": 3,
+      "agreement": 5.170160685157319e-05,
+      "materialTolerance": 0.025,
+      "extensions": [
+        0.6611495121391815,
+        0.8861237056313606
+      ],
+      "survivorControlBound": 5.260175866952306e-05,
+      "added": 7156,
+      "witnessed": 7048
+    }
+  }
+}

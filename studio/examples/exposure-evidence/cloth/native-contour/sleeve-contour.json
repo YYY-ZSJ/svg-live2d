@@ -1,0 +1,64 @@
+{
+  "sourceMaterial": "path29612",
+  "inputMaterialSha256": "2cdf94e7b91decc296ed4a2b68e1ecc1eaa5e84ffec5cafce8bc215aaad1e2f6",
+  "solverInputs": [
+    "damaged project",
+    "reviewed material and foreground",
+    "registered ROI",
+    "17 motion times"
+  ],
+  "heldOutPathAbsentFromInput": true,
+  "manualInput": [
+    "foreground and garment IDs",
+    "contact region",
+    "motion range"
+  ],
+  "candidate": {
+    "method": "enclosed-void",
+    "ring": 1,
+    "added": 6704,
+    "witnessed": 6541
+  },
+  "restCheck": {
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "fullRestCheck": {
+    "width": 365,
+    "height": 443,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "fullNeutralPixelsChanged": 0,
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "intactMissingUnion": 2497,
+  "isolatedPeak": {
+    "pixelsOver8": 0,
+    "meanPremultipliedRgba": 0.0,
+    "alphaMae": 0.0,
+    "underdrawn": 0,
+    "overdrawn": 0,
+    "partialAlphaPixelsInReference": 15123,
+    "edgePositions": []
+  },
+  "editorApplied": true,
+  "saveReopenUndoRemove": true,
+  "rawCoordinateSpace": "material-local SVG",
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.0,
+      "time": 0.0
+    },
+    "largestConnectedHole": {
+      "value": 0,
+      "time": 0.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 0,
+      "time": 0.0
+    },
+    "withinAreaAndBinaryHole": true,
+    "withinAreaAndSoftAlphaDeficit": true
+  }
+}

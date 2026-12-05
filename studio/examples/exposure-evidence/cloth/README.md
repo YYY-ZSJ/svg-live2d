@@ -42,3 +42,5 @@ python -B -X utf8 studio/test_cloth_exposure.py ./衣料同条件对照
 python -B -X utf8 studio/test_cloth_metrics.py ./衣料门槛对照
 node --test studio/test_exposure_bridge.mjs studio/test_exposure_mesh.mjs
 ```
+
+后续使用相同动作、相机与阈值的[原生曲线修复及未采用表示](native-contour/README.md)，以及冻结算法后的[独立作者首测](third-author/README.md)。
