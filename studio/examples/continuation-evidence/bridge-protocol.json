@@ -1,0 +1,30 @@
+{
+  "experiment": "one-occluding-interval-v1",
+  "baseline": "3d1a0dc5a7540ceacbaed10cd364f0ba8f0b4dbf",
+  "development": "Use the four already examined conditions, strokes, anonymous endpoints, paint, alpha mask and ground truth hashes in protocol.json. The previous development failures informed this hypothesis.",
+  "hypothesis": "A single direct invisible continuation should have a connected run in the projected occluder on its proposed cubic. A visible interval between two occluder runs contradicts this particular bridge. Endpoints can be outside the mask because skeleton extraction erodes the visible strokes.",
+  "conditions": [
+    {
+      "rule": "sampled-fraction",
+      "maxGapPx": 96
+    },
+    {
+      "rule": "sampled-fraction",
+      "maxGapPx": 192
+    },
+    {
+      "rule": "single-interval",
+      "maxGapPx": 96
+    },
+    {
+      "rule": "single-interval",
+      "maxGapPx": 192
+    }
+  ],
+  "sampling": "Use visible inputs only, analysis pixel cells are half-open. Sample the proposed cubic with no more than half a pixel between samples. Require a single connected masked interval, retain the 54 percent central-coverage requirement, allow at most the existing six-pixel detector clearance at either end. A fully or partly visible bridge belongs in local review or a separate multi-span model.",
+  "comparison": "Keep the original score scaling for each maximum in the corresponding paired comparison. Produce per-case automatic true/wrong/missing counts and offered alternatives against sealed source strokes. Report distances for correctly paired hidden curves; endpoint identity across a hand is not proof of hidden material.",
+  "developmentCriterion": "At 96 px remove at least one existing incorrect acceptance with no previously correct acceptance lost. When extending to 192 px report all new false links and any recovered correct link; scaling the maximum alone is a separate control. Any failure stays in evidence.",
+  "motion": "Keep the original view 500 x 400, 24 fps, 2 s, +/-14 degrees. Select the first offered inferred link in hand-right, else the first condition with inferred links. Compare fixed occluder, visible fragments, neutral source, independent player, 49 frames, backward seeks, withdrawal/undo/reopen. Do not supply hidden geometry when binding.",
+  "independent": "After freezing the matcher, choose independently authored publicly licensed artwork not used in development, with multiple visible original open hair strokes. Freeze the source, geometry and occluder placement before scoring. Count all no-partner fragments, and report any failure of source inclusion or visibility. Do not count this developmental experiment as generalization.",
+  "scope": "Conditional pairing of supplied visible fragments and a foreground mask. Mask prediction, segmentation, material appearance and human review time require separate observations."
+}
