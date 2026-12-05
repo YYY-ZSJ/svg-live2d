@@ -76,6 +76,12 @@ Studio 可对单人原画中的上臂、前臂、大腿和小腿分别提出人�
 
 CLI 使用 `limb-ownership ... --terminals --local-span --points points.json`，HTTP 测量传 `localSpan:true`。导入后可向 `structure.bindLimb` 传 `pin:{"point":[71,111]}`。这个位置来自同一工程的局部材料观测。若既有网格缺少对应的材料顶点，界面会提示应补的顶点。
 
+## 独立手球原稿首测
+
+第四个创作来源是 Microsoft Fluent Emoji 的单人手球原稿。提交 `234fa4b` 先冻结 18 个局部、2 个鞋面、4 个整件负例以及用于评分的空间参考轴，再从该提交的独立归档运行 `78e0b29` 的算法。源文件中的多块肤色共享一个 path，另一个 path 把躯干色块、护腕和护膝合在一起。没有给分析器提供人工标记、原骨或作者部件名。参考轴只用于将侧视图的投球、伸手、前腿和后腿与模型预测配对。[原始 SVG](handball/handball.svg) · [作者上游](https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20playing%20handball/Default/Flat/person_playing_handball_flat_default.svg) · [MIT 授权](handball/LICENSE.txt) · [首测登记](handball/protocol.json)
+
+同一静止图中，模型给出了 17/17 个关节，8 条骨段都在登记的端点偏差范围内。原本的末端算法及加入可见连通支撑后都得到 15 对、1 错、2 弃；最近骨段为 17 对、1 错。两只鞋都接到正确的小腿，4 件负例均未被整件接到肢体。新增方法在这位独立作者上没有增加正确局部。错误位于 (17.5, 19.2)，这里可见的是前景浅灰短裤，局部 81 个像素却有 80 票投给位于其后的大腿。伸手一侧前臂和持球一侧护腕还各有一个弃判。此例保留了单张画无法从相邻骨的投影距离直接推断可见表面归属的问题。[逐点评分与竞争基线](handball/scores.json) · [原始可导入观测](handball/inference.json)
+
 ## 复现
 
 从仓库根运行。完整权重路径与环境见项目视觉模块说明。局部观察文件可以是原稿用户坐标的二维数组，例如 `[[38,22],[55,71]]`。[本地模型准备](../../vision/README.md)
@@ -95,6 +101,7 @@ python -B -X utf8 studio/verify_limb_ankle_views.py .\盘腿纠正\crops.json
 python -B -X utf8 studio/test_limb_joint_review.py .\盘腿纠正
 python -B -X utf8 studio/test_limb_span.py .\连通局部
 python -B -X utf8 studio/test_limb_span_motion.py .\连通局部回放
+python -B -X utf8 studio/test_limb_handball.py .\手球首测
 ```
 
 HTTP 查询 `structure.limbMeasure` 传当前 `expectRevision`。将结果作为 `structure.limbImport.value` 后，可用以下事务预览或应用。首次绑定空源件的 `replace` 值均为空。将其他绘片接到已存在的参考骨时，可显式传入 `bone`。每次应用均走正式的 `structure.bindContact`，保留旧蒙皮与曲线检查、历史和源身份。
