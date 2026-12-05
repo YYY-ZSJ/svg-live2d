@@ -1,6 +1,6 @@
 {
-  "archiveSha256": "dc4d4bd1d09d48e5dfbdbe79c30bc9db2ccf8deb9d10c4e21688fce7489db630",
-  "files": 497,
+  "archiveSha256": "0c518fafda74724da25e0ec54aca3780a5a173de3f0bb2e827f088610372abe6",
+  "files": 634,
   "hashes": "passed",
   "browser": "158.0.8127.108",
   "networkRequests": 0,
@@ -268,6 +268,150 @@
         "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0"
       ],
       "reopenedRgbSha256": "1d9f151ae4ce374aee66d711e01c4f14003bd61d253dd453c78cbc4a2881f6a5"
+    },
+    {
+      "id": "hand-weave",
+      "sourceSvg": "700a5c435dee50407d1d95aae0427071799bebeaf2700abf3ff8a68b834f1c28",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 8,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 288
+      },
+      "editorPlayerRgbSha256": [
+        "74d7031e9821009d525f1f69ffb785b565668a57590cce387fe08dbf56c04b4f",
+        "a23a109b6e735924e983ee5c93031ed02416fba91ec6eedeecca6a2758fe44fa",
+        "74d7031e9821009d525f1f69ffb785b565668a57590cce387fe08dbf56c04b4f"
+      ],
+      "reopenedRgbSha256": "a23a109b6e735924e983ee5c93031ed02416fba91ec6eedeecca6a2758fe44fa"
+    },
+    {
+      "id": "shoe-corrective",
+      "sourceSvg": "30f2b2bc8a951f822e8c60b07eed0c5090e59d3b219252cb9befbbfe5480f827",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 17,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 173,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0",
+        "6f2afbd47a010a0f60d8d54051d23436d7ccb788d2ca684207d78d3718ed4dd8",
+        "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0"
+      ],
+      "reopenedRgbSha256": "6f2afbd47a010a0f60d8d54051d23436d7ccb788d2ca684207d78d3718ed4dd8"
+    },
+    {
+      "id": "gradient-fork",
+      "sourceSvg": "b23652e2ede4fa0702aab0c04e6569f2b9dd80eeafdeb2aefcd3fe73a07a78d4",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 3,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "aeb335dc3ea0e90d2fd1803d99ea8fc6bf5d427ecedef2eda0522917c51762a1",
+        "d9317b099a3f28b2c374b9f72964b2066d7ab74acfab51b9f178cc07d7e4b122",
+        "aeb335dc3ea0e90d2fd1803d99ea8fc6bf5d427ecedef2eda0522917c51762a1"
+      ],
+      "reopenedRgbSha256": "d9317b099a3f28b2c374b9f72964b2066d7ab74acfab51b9f178cc07d7e4b122"
+    },
+    {
+      "id": "hair-continuation",
+      "sourceSvg": "4df804c076ccef4511d4ac9715c186a89ce9092c3e9167fdc2e945ac2dd10cdf",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 12,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 307
+      },
+      "editorPlayerRgbSha256": [
+        "5da20bee790bdbda5d2369154931650d02fe58f77759ac6f5715d74eafce8d32",
+        "f69702e5449ef97dd509eb80ac30a0f7d06cbf099e50df9081ef53e6ebb994d5",
+        "5da20bee790bdbda5d2369154931650d02fe58f77759ac6f5715d74eafce8d32"
+      ],
+      "reopenedRgbSha256": "f69702e5449ef97dd509eb80ac30a0f7d06cbf099e50df9081ef53e6ebb994d5"
+    },
+    {
+      "id": "sewing-study",
+      "sourceSvg": "2797646cae83caf6ce8f5284f36459b7007c531029097d2cb1f98d8250860e14",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.484,
+        4
+      ],
+      "resources": 0,
+      "editedRevision": 8,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 270,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "6c357c1c2a3cf93835079102a3ae13951666019a908a481cbf415b3d75613562",
+        "2e56cc341cda5990497b45149f4636fe9a7123de2cce90086390eab29c637961",
+        "6c357c1c2a3cf93835079102a3ae13951666019a908a481cbf415b3d75613562"
+      ],
+      "reopenedRgbSha256": "2e56cc341cda5990497b45149f4636fe9a7123de2cce90086390eab29c637961"
+    },
+    {
+      "id": "intact-ink",
+      "sourceSvg": "e2a063a9ea9eab4c67c348890334e454a0192f1e8728071132dcdda3466a7500",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 11,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 307
+      },
+      "editorPlayerRgbSha256": [
+        "333dff586c67742bd4918eec22ce4f086466cc02ba941f5157f93381ab1ac4c6",
+        "7f2d07da3154e91571c8fe677b8f19c07a3e8cc9c56aee1205ebe9d087b63998",
+        "333dff586c67742bd4918eec22ce4f086466cc02ba941f5157f93381ab1ac4c6"
+      ],
+      "reopenedRgbSha256": "7f2d07da3154e91571c8fe677b8f19c07a3e8cc9c56aee1205ebe9d087b63998"
     }
   ]
 }

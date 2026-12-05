@@ -35,11 +35,11 @@ python -B -X utf8 studio/test_release.py ./Studio.zip ./断网验收.json
 
 ## 当前离线研发版
 
-固定源码提交 `7b4e1c16e31f495a0da0b337aad621c62d7213bb`。源码包包含 Studio、工具集、研究样例与验收规约。
+固定源码提交 `f4914967787e7dc0cfc054f1430508337c4f28c7`。源码包包含 Studio、工具集、研究样例与验收规约。
 
 | 文件 | 大小（字节） | SHA-256 |
 | --- | ---: | --- |
-| svg-live2d-studio.zip | 23,496,025 | `dc4d4bd1d09d48e5dfbdbe79c30bc9db2ccf8deb9d10c4e21688fce7489db630` |
-| svg-live2d-studio-source.zip | 42,470,087 | `53b550d697b815fdf770829fcfd8381298d9af260190c7d3a6448566ff773f6c` |
+| svg-live2d-studio.zip | 31,978,792 | `0c518fafda74724da25e0ec54aca3780a5a173de3f0bb2e827f088610372abe6` |
+| svg-live2d-studio-source.zip | 49,771,555 | `517d1135aacb55be43463e3e22995681b60b263b562d97bdc84a65b3fcb6dd5a` |
 
-Chrome 158.0.8127.108 在断网模式从菜单打开 11 份工程，核验 497 个清单文件。随包源码逐字节重建 22 个编辑器与播放器入口。同姿态的 33 对画面逐像素一致，所有工程的实际编辑、撤销、重做、下载、重开通过。外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
+Chrome 158.0.8127.108 在断网模式从菜单打开 17 份工程，核验 634 个清单文件。随包源码逐字节重建 34 个编辑器与播放器入口。同姿态的 51 对画面逐像素一致，所有工程的实际编辑、撤销、重做、下载、重开通过。外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
