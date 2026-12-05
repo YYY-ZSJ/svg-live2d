@@ -5,6 +5,7 @@ import {exposureFingerprint} from './exposure-input.mjs';
 import {contourCandidates} from './exposure-contour.mjs';
 import {topologyRebinds} from './vector-topology-binding.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
+import {pinContourPaint,releaseContourPaint} from './exposure-paint-change.mjs';
 
 const allowedGradient=new Set(['id','href','gradientUnits','gradientTransform','x1','y1','x2','y2','cx','cy','r','fx','fy','fr']);
 function patchNodes(index,proposal) {
@@ -41,6 +42,9 @@ export function validateExposure(model,index) {
     if(record.contour&&(!['enclosed-void','two-sided-polynomial','confirmed-line-corner'].includes(record.contour.evidence?.method)||
         typeof record.contour.beforeD!=='string'||typeof record.contour.d!=='string'||r.coverage!=='material-contour'))throw Error('源材质轮廓记录无效');
     if(record.contour?.evidence.method==='confirmed-line-corner'&&r.contourMode!=='corner')throw Error('此折角缺少局部结构确认');
+    const pin=record.contour?.fixedPaint;
+    if(pin&&(r.paintFrame!=='keep-visible'||pin.node?.[1]?.id!==r.id+'-completion-paint'||!record.objects.includes(pin.node[1].id)||
+       !['fill','style'].includes(pin.attribute)||typeof pin.after!=='string'||pin.before!==null&&typeof pin.before!=='string'))throw Error('原材质参考记录不完整');
     const outline=record.contour?.outline;
     if(r.outline&&(outline?.target!==r.outline||r.outline===r.material||index.get(r.outline)?.[0]!=='path'||
         typeof outline.beforeD!=='string'||typeof outline.d!=='string'))throw Error('共同描边归属已改变，请先移除旧补全');
@@ -60,6 +64,7 @@ function removePatch(model,index,record) {
   if(record.contour){
     const {d,beforeD,outline}=record.contour,changes=[changePath(model,index,record.rule.material,d,beforeD)];
     if(outline)changes.push(changePath(model,index,outline.target,outline.d,outline.beforeD));
+    if(record.contour.fixedPaint)changes.push(...releaseContourPaint(model,index,record.rule.material,record.contour.fixedPaint));
     return changes;
   }
   const removals=record.objects.map(id=>index.get(id));
@@ -104,6 +109,10 @@ export function planExposure(model,index,cmd) {
     if(!match)throw Error('候选轮廓无法由当前源路径的两侧证据复算');
     record.contour={beforeD,d,evidence,...(c.proposal.paintBinding?{paintBinding:c.proposal.paintBinding}:{})};
     changes.push(changePath(model,index,target,beforeD,d));
+    if(c.proposal.paintBox){
+      const pin=pinContourPaint(model,index,r,c.proposal);
+      record.contour.fixedPaint=pin.record;record.objects.push(pin.record.node[1].id);changes.push(...pin.changes);
+    }
     const o=c.proposal.outline;
     if(r.outline||o){
       if(o?.target!==r.outline||o.target===target||index.get(o.target)?.[0]!=='path'||!Array.isArray(o.toMaterial)||

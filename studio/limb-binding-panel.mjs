@@ -1,3 +1,4 @@
+import {mountLimbJointPanel} from './limb-joint-panel.mjs';
 const segments={"upper-arm":"上臂",forearm:"前臂",thigh:"大腿",shin:"小腿"};
 function label(name){
   const [side,...rest]=name.split('-');
@@ -11,6 +12,7 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
   <label data-limb="termLabel"><input type="checkbox" data-limb="terminals">按整件可见轮廓复核袖口、手和鞋</label>
   <button data-limb="measure">测量当前原画的肢体归属</button>
   <label>离线姿态与可见材料观测<input type="file" accept=".json" data-limb="file"></label>
+  <div data-limb="joints"></div>
   <label>源绘片<select data-limb="target"></select></label><button data-limb="pick">选用画布上的绘片</button>
   <output data-limb="status"></output><output data-limb="local"></output><label>运动归属<select data-limb="segment"></select></label>
   <label>实际材料<select data-limb="kind"><option value="unknown">待判断</option><option value="skin">皮肤</option><option value="clothing">衣物</option><option value="accessory">饰品</option></select></label>
@@ -19,6 +21,7 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
   <label>局部判断依据<input data-limb="note"></label>
   <button data-limb="preview">预览随骨绑定</button> <button data-limb="cancel">退出预览</button> <button data-limb="apply">确认并绑定</button></details>`;
   const get=k=>host.querySelector('[data-limb="'+k+'"]');
+  const local=mountLimbJointPanel(get('joints'),{model,dispatch,notify});
   const report=()=>model().structure?.limbOwnership;
   let replace={skin:null,curve:null};
   function display(){
@@ -36,6 +39,7 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
     get('target').replaceChildren(...rows.map(r=>new Option(r.target+(r.selected?' · '+label(r.selected):''),r.target)));
     get('target').value=rows.some(r=>r.target===old)?old:(rows.find(r=>r.selected)?.target??rows[0]?.target??'');
     get('bone').replaceChildren(new Option('据所选关节点生成或复用',''),...(model().rig.bones??[]).map(b=>new Option(b.id,b.id)));display();
+    local.refresh();
   }
   function command(){
     return {op:'structure.bindLimb',target:get('target').value,segment:get('segment').value,kind:get('kind').value,
@@ -44,7 +48,7 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
   const run=fn=>async()=>{try{await fn();}catch(e){notify(e.message);}};
   get('measure').hidden=get('termLabel').hidden=document.body.dataset.live!=='true';
   get('measure').onclick=run(async()=>{get('measure').disabled=true;
-    try{await dispatch({op:'structure.limbImport',value:await service({op:'structure.limbMeasure',terminals:get('terminals').checked})});}
+    try{await dispatch({op:'structure.limbImport',value:await service({op:'structure.limbMeasure',terminals:get('terminals').checked,points:local.queries()})});}
     finally{get('measure').disabled=false;}});
   get('file').onchange=run(async()=>{const f=get('file').files[0];if(f)await dispatch({op:'structure.limbImport',value:JSON.parse(await f.text())});get('file').value='';});
   get('pick').onclick=run(()=>{const id=selected();if(!report()?.parts.some(p=>p.target===id))throw Error('画布所选绘片没有可见材料记录');

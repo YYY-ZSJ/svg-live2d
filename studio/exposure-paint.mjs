@@ -1,5 +1,6 @@
 import {mul,unit} from './geometry.mjs';
-import {relativeSpace,svgMatrix} from './exposure-render.mjs';
+import {relativeSpace} from './exposure-render.mjs';
+import {localGradient} from './exposure-local-paint.mjs';
 
 function paintChain(svg,first) {
   const chain=[],seen=new Set();let el=first;
@@ -9,11 +10,6 @@ function paintChain(svg,first) {
   }
   return chain;
 }
-function numberInBox(v) {
-  const text=String(v).trim(),n=text.endsWith('%')?Number(text.slice(0,-1))/100:Number(text);
-  if(!Number.isFinite(n))throw Error('此渐变坐标不能换算为对象局部坐标');return n;
-}
-
 function referencedPaint(svg,path){
   const s=getComputedStyle(path),fill=s.fill,match=/^url\(\s*["']?[^#)]*#([^"')]+)["']?\s*\)/.exec(fill);
   if(fill==='none'||!(Number(s.fillOpacity)>0)||!(Number(s.opacity)>0))throw Error('请选择有可见填色的衣料路径');
@@ -52,11 +48,8 @@ export function exposurePaint(svg,path,patchId,allowAlpha=false) {
   if(t)for(let i=0;i<t.gradientTransform.baseVal.numberOfItems;i++){
     const m=t.gradientTransform.baseVal.getItem(i).matrix;matrix=mul(matrix,[m.a,m.b,m.c,m.d,m.e,m.f]);
   }
-  const binding=mul([box.width,0,0,box.height,box.x,box.y],matrix),id=patchId+'-paint';
-  const coords=el.localName==='linearGradient'?{x1:0,y1:0,x2:1,y2:0}:{cx:.5,cy:.5,r:.5,fx:attr('cx',.5),fy:attr('cy',.5),fr:0};
-  const attributes={id,href:'#'+el.id,gradientUnits:'userSpaceOnUse',gradientTransform:svgMatrix(binding)};
-  for(const [k,v] of Object.entries(coords))attributes[k]=String(numberInBox(attr(k,v)));
-  return {...paint,fill:'url(#'+id+')',gradient:[el.localName,attributes]};
+  const id=patchId+'-paint',gradient=localGradient(el.localName,attr,matrix,[box.x,box.y,box.width,box.height],id,el.id);
+  return {...paint,fill:'url(#'+id+')',gradient};
 }
 
 export function patchFrame(back,material,parent) {

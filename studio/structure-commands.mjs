@@ -10,6 +10,7 @@ import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
 import {checkLimbOwnership,importLimbOwnership} from './limb-binding.mjs';
+import {checkJointReviews,planJointReview} from './limb-joint-review.mjs';
 
 const supported=new Set(['skin','body','face','hair','strand','clothing','accessory','unknown','background']);
 const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]<=a[2]&&a[1]<=a[3];
@@ -19,6 +20,7 @@ export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
   checkSourceStrokes(model,index);
   checkLimbOwnership(model,index);
+  if(s.limbJointReview)checkJointReviews(model);
   for(const cache of [s.nativeOrders,s.materialOrders])if(cache)checkNativeOrders(cache,cache.sourceFingerprint===sourceFingerprint(model)?index:null);
   if(s.schema!==1||s.space!=='svg-rest-user'||s.sourceHash!==model.source.sha256||!Array.isArray(s.parts))throw Error('结构数据版本、坐标或原图不符');
   const ids=new Set();
@@ -52,6 +54,7 @@ export function checkStructure(model,index) {
 export function planStructure(model,index,cmd) {
   if(cmd.op==='structure.strokeImport')return importStrokeRecord(model,index,cmd);
   if(cmd.op==='structure.limbImport')return importLimbOwnership(model,index,cmd);
+  if(cmd.op==='structure.limbJoint')return planJointReview(model,cmd);
   const native=planNativeOrders(model,index,cmd);if(native)return native;
   if(cmd.op==='structure.addContinuation')return addLocalContinuation(model,cmd);
   if(cmd.op==='structure.part'){
@@ -79,6 +82,8 @@ export function planStructure(model,index,cmd) {
     else delete next.sourceStrokes;
     if(model.structure?.limbOwnership)next.limbOwnership=model.structure.limbOwnership;
     else delete next.limbOwnership;
+    if(model.structure?.limbJointReview)next.limbJointReview=model.structure.limbJointReview;
+    else delete next.limbJointReview;
     for(const key of ['nativeOrders','materialOrders']){
       if(model.structure?.[key])next[key]=model.structure[key];else delete next[key];
     }

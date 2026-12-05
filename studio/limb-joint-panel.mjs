@@ -1,0 +1,63 @@
+import {restImage} from './structure-rest-image.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+import {currentJointReviews,limbJoints} from './limb-joint-review.mjs';
+
+const labels={shoulder:'肩',elbow:'肘',wrist:'腕',hip:'髋',knee:'膝',ankle:'踝'};
+export function mountLimbJointPanel(host,{model,dispatch,notify}){
+  host.innerHTML=`<details><summary>在原画上确认关节或取局部观察点</summary>
+  <label>关节<select data-lj="name"></select></label>
+  <svg data-lj="board" style="width:100%;height:220px;background:#f4f4f4;cursor:crosshair" aria-label="点选静止原图位置"><image/><g/></svg>
+  <label>原画 X<input data-lj="x" type="number" step="any"></label><label>原画 Y<input data-lj="y" type="number" step="any"></label>
+  <output data-lj="status"></output><label>关节判断依据<input data-lj="note"></label>
+  <button data-lj="save">保存这个关节</button> <button data-lj="remove">撤下这个确认</button>
+  <button data-lj="probe">加入局部观察点</button> <button data-lj="clear">清空待测点</button><output data-lj="points"></output></details>`;
+  const get=k=>host.querySelector('[data-lj="'+k+'"]'),board=get('board'),image=board.querySelector('image'),dots=board.querySelector('g');
+  const details=host.firstElementChild,name=get('name');
+  name.replaceChildren(...limbJoints.map(n=>{const [s,j]=n.split('_');return new Option((s==='left'?'人物左':'人物右')+labels[j],n);}));
+  let lastSource=null,points=null;
+  function queries(fp=sourceFingerprint(model())){
+    if(fp===lastSource&&points!==null)return points;
+    const r=model().structure?.limbOwnership;
+    return r?.sourceFingerprint===fp?r.local.map(p=>p.xy):[];
+  }
+  function pos(){
+    const xy=[get('x').valueAsNumber,get('y').valueAsNumber];
+    if(!xy.every(Number.isFinite))throw Error('请在静止原图中选取位置');
+    return xy;
+  }
+  function showPoints(fp){get('points').textContent=queries(fp).map(p=>p.join(', ')).join('　');}
+  function dot(p,color){
+    const circle=document.createElementNS(board.namespaceURI,'circle');
+    for(const [key,value] of Object.entries({cx:p[0],cy:p[1],r:Math.max(...model().view.slice(2))*.012,fill:color,stroke:'white','stroke-width':Math.max(...model().view.slice(2))*.002}))circle.setAttribute(key,value);
+    dots.append(circle);
+  }
+  function refresh(){
+    if(!details.open)return;
+    const m=model(),fp=sourceFingerprint(m),r=m.structure?.limbOwnership;
+    if(lastSource!==fp){
+      const [x,y,w,h]=m.view;board.setAttribute('viewBox',m.view.join(' '));
+      for(const [k,v] of Object.entries({x,y,width:w,height:h,href:restImage(m)}))image.setAttribute(k,v);
+      points=null;lastSource=fp;
+    }
+    const manual=currentJointReviews(m,fp),review=manual.find(j=>j.name===name.value);
+    const automatic=r?.sourceFingerprint===fp?r.joints.find(j=>j.name===name.value):null;
+    const p=review?.xy??(automatic?.support==='local-confirmation'?automatic.modelXY:automatic?.xy);
+    get('x').value=p?.[0]??'';get('y').value=p?.[1]??'';get('note').value=review?.note??'';
+    get('remove').disabled=!review;
+    const original=automatic?.support==='local-confirmation'?automatic.modelXY:automatic?.xy;
+    get('status').textContent='模型原值 '+(original?original.join(', '):'未定位')+' · 本图已确认 '+manual.length+' 个关节';
+    dots.replaceChildren();if(original)dot(original,'#466eae');if(review)dot(review.xy,'#a23930');showPoints(fp);
+  }
+  board.addEventListener('click',e=>{
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse()),[x,y,w,h]=model().view;
+    if(p.x<x||p.x>x+w||p.y<y||p.y>y+h)return;
+    get('x').value=p.x.toFixed(4);get('y').value=p.y.toFixed(4);dots.replaceChildren();dot([p.x,p.y],'#a23930');
+  });
+  const run=fn=>async()=>{try{await fn();}catch(e){notify(e.message);}};
+  get('save').onclick=run(()=>dispatch({op:'structure.limbJoint',name:name.value,xy:pos(),note:get('note').value}));
+  get('remove').onclick=run(()=>dispatch({op:'structure.limbJoint',name:name.value,xy:null}));
+  get('probe').onclick=run(()=>{const xy=pos(),old=queries();if(old.length>=64)throw Error('一次最多测量 64 个局部位置');
+    points=old.some(p=>p[0]===xy[0]&&p[1]===xy[1])?old:[...old,xy];showPoints();});
+  get('clear').onclick=()=>{points=[];showPoints();};name.onchange=refresh;details.ontoggle=refresh;
+  return {refresh,queries};
+}

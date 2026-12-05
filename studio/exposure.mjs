@@ -19,6 +19,7 @@ function checkRule(model,r) {
   if(r.coverage!=null&&!['material-bridge','material-contour'].includes(r.coverage))throw Error('显露材质检查方式无效');
   if(r.contourMode!=null&&(r.coverage!=='material-contour'||!['adaptive','unsplit','corner'].includes(r.contourMode)))throw Error('衣纹轮廓模式无效');
   if(r.contourMode==='corner'&&r.outline)throw Error('折角的独立描边需要单独确认');
+  if(r.paintFrame!=null&&(r.coverage!=='material-contour'||r.paintFrame!=='keep-visible'))throw Error('材质参考方式无效');
   if(r.outline!=null&&(r.coverage!=='material-contour'||typeof r.outline!=='string'||!r.outline.trim()||r.outline===r.material))throw Error('共同描边需要独立的已确认源对象');
 }
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
@@ -99,7 +100,8 @@ export async function analyzeExposure(model,rule) {
     }
     const rest={};for(const [id,p] of Object.entries(model.rig.parameters))rest[id]=p.default??Math.max(p.min,Math.min(0,p.max));
     Object.assign(rest,rule.rest??{});const neutral=drawing.draw(rest,{inspectGeometry:true});
-    const sourcePaint=materialStyle(material);
+    const sourcePaint=materialStyle(material),paintBox=rule.paintFrame==='keep-visible'?material.getBBox():null;
+    let stablePaintBox=true;
     const sourceParent=nodePath(model,rule.material).slice(0,-1).reduce((v,key)=>v[key],model),parentId=sourceParent[1].id;
     if(!parentId)throw Error('材质的源父组需要稳定 ID');
     const parent=get(parentId),patchId=rule.id+'-completion',frame=patchFrame(back,material,parent);
@@ -108,6 +110,7 @@ export async function analyzeExposure(model,rule) {
       if(bridge){
         const paint=materialStyle(material);
         if(Object.keys(sourcePaint).some(k=>paint[k]!==sourcePaint[k]))throw Error('衣料路径的填色或透明度随姿态独立变化，请先统一其材质控制后再延续');
+        if(paintBox&&stablePaintBox){const box=material.getBBox();stablePaintBox=['x','y','width','height'].every(k=>Math.abs(box[k]-paintBox[k])<=1e-6);}
       }
       const {instance,surface}=viewOfBack(back,observation,grid),holder=material.closest('[data-model-surface]');
       if(holder && holder!==instance)throw Error('材质有独立网格，请选择同一运动后件内的材质');
@@ -136,6 +139,7 @@ export async function analyzeExposure(model,rule) {
     drawing.draw(rest);
     if(contour){
       Object.assign(report,nativeContour(material,svg,rule,grid,frame,restFront,union,rule.contourMode!=='unsplit',otherVisibility));
+      if(report.proposal?.paintBox&&!stablePaintBox){report.proposal=null;report.withheld='源材质框在动作中独立改变，应绑定到同一局部表面';}
       report.unsupported=needed-(report.proposal?.evidence.witnessed??0);
     }else{
       const solid=sourcePaint.opacity==='1'&&sourcePaint.fillOpacity==='1'&&/^rgb\([\d.]+,\s*[\d.]+,\s*[\d.]+\)$/.test(sourcePaint.fill);

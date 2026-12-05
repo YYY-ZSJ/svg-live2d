@@ -32,6 +32,9 @@ def family(name):
     side, segment = name.split("-", 1)
     return side, "arm" if segment in ("forearm", "upper-arm") else "leg"
 
+def joint_support(joint):
+    return 1. if joint["support"] in ("local-confirmation","reviewed-reference") else joint["response"]
+
 
 def missing_distal_reach(by_name, xx, yy, frame_radius):
     # A discarded wrist/ankle removes a real competitor. Its absent segment can still reach the local paint.
@@ -39,7 +42,7 @@ def missing_distal_reach(by_name, xx, yy, frame_radius):
     for side in ("left","right"):
         for group,chain in (("arm",("shoulder","elbow","wrist")),("leg",("hip","knee","ankle"))):
             entries=[by_name.get(side+"_"+key) for key in chain]
-            known=[e is not None and e["xy"] is not None and e["response"]>=MIN_JOINT for e in entries]
+            known=[e is not None and e["xy"] is not None and joint_support(e)>=MIN_JOINT for e in entries]
             if known!=[True,True,False]:continue
             proximal,joint=(np.asarray(e["xy"]) for e in entries[:2])
             radius=np.linalg.norm(joint-proximal)+frame_radius
@@ -59,7 +62,7 @@ def fields(joints, material, fine, uncertain, part_names, *, terminals=False):
     unresolved=missing_distal_reach(by_name,xx,yy,frame_radius)
     for name, start, end in SEGMENTS:
         a, b = by_name.get(start), by_name.get(end)
-        if not a or not b or a["xy"] is None or b["xy"] is None or min(a["response"], b["response"]) < MIN_JOINT:
+        if not a or not b or a["xy"] is None or b["xy"] is None or min(joint_support(a),joint_support(b)) < MIN_JOINT:
             continue
         p, q = np.array(a["xy"]), np.array(b["xy"])
         u = q - p
@@ -86,12 +89,15 @@ def fields(joints, material, fine, uncertain, part_names, *, terminals=False):
             distal=(fine==foot)&(np.hypot(xx-q[0],yy-q[1])<=2*radius)
             score=np.maximum(score,np.where(distal,1.,0.))
         # A cuff near a wrist may have only the generic clothing label. Its distance still counts.
-        score *= .76 + .24 * np.clip(min(a["response"], b["response"]), 0, 1)
+        support=min(joint_support(a),joint_support(b))
+        score *= .76 + .24 * np.clip(support, 0, 1)
         score=np.where(unresolved[agreement[1]],0,score)
         scores.append(np.where(valid_material, score, 0).astype(np.float32))
         distance.append(d)
         axes[name] = {"root": a["xy"], "tip": b["xy"], "joints": [start, end],
-                      "response": round(min(a["response"], b["response"]), 4)}
+                      "response": round(support, 4)}
+        reviewed=[j["name"] for j in (a,b) if j["support"]=="local-confirmation"]
+        if reviewed:axes[name]["reviewedJoints"]=reviewed
     names = list(axes)
     if not names:
         empty = np.full((h,w), -1, np.int8)

@@ -25,14 +25,17 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   if(checked.length!==1)return {withheld:checked.length?'存在多处满足的轮廓，请缩小区域分开确认':'候选超出原前件覆盖或缺少实际显露证据'};
   const choice=checked[0];let paintBinding;
   try{paintBinding=nativePaintFrame(svg,material);}catch(error){return {withheld:error.message};}
-  const before=material.getBBox(),oldCss=css.d;
+  const before=material.getBBox(),oldCss=css.d;let paintBox;
   try{
     material.setAttribute('d',choice.d);const after=material.getBBox();
     if(oldCss&&oldCss===getComputedStyle(material).d)return {withheld:'样式表接管了实际路径，请先编辑其几何来源'};
-    if(paintBinding.dependsOnBox&&['x','y','width','height'].some(k=>Math.abs(after[k]-before[k])>1e-6))
-      return {withheld:'修正会改变源包围框与材质坐标，请先将该渐变或图案固定在后件的用户坐标'};
+    if(paintBinding.dependsOnBox&&['x','y','width','height'].some(k=>Math.abs(after[k]-before[k])>1e-6)){
+      if(rule.paintFrame!=='keep-visible')return {withheld:'修正会改变源包围框与材质坐标；如要保持现有花纹的位置，请勾选固定可见材质坐标'};
+      paintBox=[before.x,before.y,before.width,before.height];
+    }
   }finally{material.setAttribute('d',prior);}
   const {d,...evidence}=choice,proposal={id:rule.id+'-completion',kind:'source-contour',target:rule.material,beforeD:prior,d,evidence,paintBinding,backToMaterial:frame.backToMaterial,inferred:true};
+  if(paintBox)proposal.paintBox=paintBox;
   if(outline){
     const s=getComputedStyle(outline);
     if(s.fill!=='none'||s.stroke==='none'||s.strokeDasharray!=='none'||s.strokeLinecap!=='butt'||

@@ -95,8 +95,11 @@ export function planContactBinding(model,index,cmd){
     const {segment,existingBone}=cmd.limbChoice;
     if(cmd.binding.mode!=='rigid'||report?.sourceFingerprint!==fingerprint||!observation||!Object.hasOwn(report.axes,segment)||
        typeof existingBone!=='boolean')throw Error('所选肢体归属缺少当前原稿观测');
+    const reviewedJoints=report.axes[segment].reviewedJoints??[];
+    const axisSource=reviewedJoints.length?'locally-reviewed-joints':'observed-joints';
     review.limb={segment,modelChoice:observation.selected,source:report.jointSource,method:report.method,
-      rgbSha256:report.rgbSha256,axisSource:existingBone?'specified-rig-bone':'observed-joints',visiblePixels:observation.visiblePixels};
+      rgbSha256:report.rgbSha256,axisSource:existingBone?'specified-rig-bone':axisSource,visiblePixels:observation.visiblePixels};
+    if(reviewedJoints.length)review.limb.reviewedJoints=[...reviewedJoints];
   }
   if(cmd.binding.mode==='anchors')review.anchors=structuredClone(cmd.binding.anchors);
   const contacts=[...(part.contactBindings??[]).filter(c=>c.target!==cmd.target),review];

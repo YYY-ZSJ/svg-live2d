@@ -48,6 +48,22 @@ Studio 可对单人原画中的上臂、前臂、大腿和小腿分别提出人�
 
 舞者的手部底色含 1,152 个可见像素，其中 463 个有可靠材料证据。实时界面提出与绿色袖口同属右前臂，作者确认手和指部色块两个源绘片后，工程复用了已有骨。2 秒 49 姿态下，腕缝的最大分离从 3.5336 降到 0 个 SVG 单位，指部色块与手部的分离也为零。新旧工程在原姿态逐像素相同，新工程循环首尾相同。同一 +12° 关键帧的手腕局部有 8,236 像素发生大于 8 通道级的变化。两件的确认计为创作操作。[完成接缝的可编辑工程](terminal/hand-and-cuff.svgrig.json) · [同动作局部比较](terminal/hand-seam.png) · [逐关节与像素统计](terminal/seam.json)
 
+## 在盘腿原图上纠正两个踝点
+
+在实时编辑器展开“肢体归属与随骨绑定”，打开“在原画上确认关节或取局部观察点”。选择人物自身的左右侧，在静止原稿上点中关节并记录判断依据。可将需要复查的位置加入局部观察点，再次测量。工程保存确认位置、原始模型位置与响应，以及每条参考轴采用了哪一个人工端点。修改源图、画幅或两点位置后须重新测量才能应用后续绑定。离线编辑器支持保存确认及导入由 CLI 对同一工程生成的观测。[实际编辑界面](joint-review/joint-review.png) · [含两处踝点和右足独立动作的工程](joint-review/lotus-two-joints.svgrig.json)
+
+对之前登记的盘腿原图，在九种取景和镜像条件下，左踝响应为 0.238–0.312，右踝为 0.227–0.302，均低于模型的 0.35 门槛。两处登记的踝点在原图上分别为 (46, 104) 和 (87, 102)。代入它们后，可以建立两个小腿控制轴。五个交叉小腿局部在两种条件下均为 0 对、0 错、5 弃；最近骨段基线从 0 对 5 错变为 2 对 3 错。由 Codex 在界面额外确认一个右踝皮肤源片后，49 个姿态下其局部最大位移为 7.6294 个 SVG 单位，躯干漂移为零。两处关节点和一处源片计入人工输入；没有真实画师操作时间。[九种取景逐点测量](joint-review/crops.json) · [归属、保存重开、撤销重做与回放统计](joint-review/checks.json)
+
+程序化操作使用同一事务，例如：
+
+```json
+{"op":"structure.limbJoint","name":"right_ankle","xy":[87,102],"note":"对照原图中跨过另一条腿的踝端"}
+```
+
+传 `xy:null` 可撤下该关节。HTTP 调用 `structure.limbMeasure` 时可传 `points:[[82,101],[47,102]]`，再用 `structure.limbImport` 导入观测。对于仍然弃判的整件，可在原画上确认后显式传 `reviewAlternative:true`、`segment`、`kind` 和确认依据给 `structure.bindLimb`。工程会保留模型当时的空选项。
+
+## 复现
+
 从仓库根运行。完整权重路径与环境见项目视觉模块说明。局部观察文件可以是原稿用户坐标的二维数组，例如 `[[38,22],[55,71]]`。[本地模型准备](../../vision/README.md)
 
 ```powershell
@@ -61,6 +77,8 @@ python -B -X utf8 studio/test_limb_binding.py .\肢体归属测量\dance\inferen
 python -B -X utf8 studio/test_limb_transfer.py .\肢体归属迁移
 python -B -X utf8 studio/test_limb_prop.py .\双手杠铃
 python -B -X utf8 studio/test_limb_terminal_motion.py .\腕缝回放
+python -B -X utf8 studio/verify_limb_ankle_views.py .\盘腿纠正\crops.json
+python -B -X utf8 studio/test_limb_joint_review.py .\盘腿纠正
 ```
 
 HTTP 查询 `structure.limbMeasure` 传当前 `expectRevision`。将结果作为 `structure.limbImport.value` 后，可用以下事务预览或应用。首次绑定空源件的 `replace` 值均为空。将其他绘片接到已存在的参考骨时，可显式传入 `bone`。每次应用均走正式的 `structure.bindContact`，保留旧蒙皮与曲线检查、历史和源身份。

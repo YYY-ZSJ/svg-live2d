@@ -1,0 +1,1816 @@
+{
+  "box-tile": {
+    "defaultWithheld": "修正会改变源包围框与材质坐标；如要保持现有花纹的位置，请勾选固定可见材质坐标",
+    "oldSourceBox": [
+      14,
+      62,
+      82,
+      37
+    ],
+    "generatedResource": [
+      "pattern",
+      {
+        "id": "textile-completion-paint",
+        "href": "#cloth-paint",
+        "patternUnits": "userSpaceOnUse",
+        "x": "14",
+        "y": "62",
+        "width": "13.120000000000001",
+        "height": "8.51"
+      }
+    ],
+    "appliedThrough": "command",
+    "fullRest": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "sourceStyle": "fill",
+    "sourceRestoredAfterRemovalUndoRedo": true,
+    "isolatedPeakReference": {
+      "unsplitReferenceRaw": {
+        "pixelsOver8": 47,
+        "different": 184,
+        "max": 255
+      },
+      "unsplitReferencePremultiplied": {
+        "max": 10,
+        "over2": 104,
+        "over8": 5,
+        "mean": 0.006328719291682255
+      },
+      "segmentedReferenceRaw": {
+        "pixelsOver8": 0,
+        "different": 22,
+        "max": 3
+      },
+      "segmentedReferencePremultiplied": {
+        "max": 1,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.00022862368541380886
+      }
+    },
+    "defaultChangesIfJoinedToAuthorBoundary": {
+      "pixelsOver8": 0,
+      "different": 44,
+      "max": 4
+    },
+    "passesZeroPixelsOver8AgainstFullUnsplitArtwork": false,
+    "frames": [
+      {
+        "time": 0.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 72,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 7,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5884,
+          "different": 7305,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      },
+      {
+        "time": 0.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 69,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 5,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 6066,
+          "different": 7595,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 132,
+          "max": 3
+        }
+      },
+      {
+        "time": 0.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 165,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 5,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 6434,
+          "different": 8060,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 117,
+          "different": 386,
+          "max": 83
+        }
+      },
+      {
+        "time": 0.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 33,
+          "different": 274,
+          "max": 15
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 10,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7267,
+          "different": 8992,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 651,
+          "different": 982,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 123,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 6,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7766,
+          "different": 9462,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1365,
+          "different": 1378,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 163,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 10,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7839,
+          "different": 9662,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1486,
+          "different": 1696,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 47,
+          "different": 362,
+          "max": 16
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 10,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7911,
+          "different": 9728,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1490,
+          "different": 1802,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 54,
+          "different": 352,
+          "max": 16
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 4,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7896,
+          "different": 9701,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1485,
+          "different": 1660,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 167,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 6,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7834,
+          "different": 9531,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1452,
+          "different": 1464,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 54,
+          "different": 352,
+          "max": 16
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 4,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7896,
+          "different": 9701,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1485,
+          "different": 1660,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 47,
+          "different": 362,
+          "max": 16
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 10,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7911,
+          "different": 9728,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1490,
+          "different": 1802,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 163,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 10,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7839,
+          "different": 9662,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1486,
+          "different": 1696,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 123,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 6,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7766,
+          "different": 9462,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 1365,
+          "different": 1378,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 33,
+          "different": 274,
+          "max": 15
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 10,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7267,
+          "different": 8992,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 651,
+          "different": 982,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 165,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 5,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 6434,
+          "different": 8060,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 117,
+          "different": 386,
+          "max": 83
+        }
+      },
+      {
+        "time": 1.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 69,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 5,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 6066,
+          "different": 7595,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 132,
+          "max": 3
+        }
+      },
+      {
+        "time": 2.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 72,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 7,
+          "max": 1
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5884,
+          "different": 7305,
+          "max": 121
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      }
+    ]
+  },
+  "box-content": {
+    "defaultWithheld": "修正会改变源包围框与材质坐标；如要保持现有花纹的位置，请勾选固定可见材质坐标",
+    "oldSourceBox": [
+      14,
+      62,
+      82,
+      37
+    ],
+    "generatedResource": [
+      "pattern",
+      {
+        "id": "textile-completion-paint",
+        "href": "#cloth-paint",
+        "patternUnits": "userSpaceOnUse",
+        "viewBox": "0 0 0.2073170731707317 0.35135135135135137",
+        "preserveAspectRatio": "none"
+      }
+    ],
+    "appliedThrough": "editor",
+    "fullRest": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "sourceStyle": "style",
+    "sourceRestoredAfterRemovalUndoRedo": true,
+    "isolatedPeakReference": {
+      "unsplitReferenceRaw": {
+        "pixelsOver8": 37,
+        "different": 107,
+        "max": 255
+      },
+      "unsplitReferencePremultiplied": {
+        "max": 10,
+        "over2": 66,
+        "over8": 8,
+        "mean": 0.004333458037161741
+      },
+      "segmentedReferenceRaw": {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      "segmentedReferencePremultiplied": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    "defaultChangesIfJoinedToAuthorBoundary": {
+      "pixelsOver8": 0,
+      "different": 34,
+      "max": 4
+    },
+    "passesZeroPixelsOver8AgainstFullUnsplitArtwork": false,
+    "frames": [
+      {
+        "time": 0.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 53,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 4830,
+          "different": 6200,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      },
+      {
+        "time": 0.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 39,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 4978,
+          "different": 6418,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 82,
+          "max": 2
+        }
+      },
+      {
+        "time": 0.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 110,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5297,
+          "different": 6803,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 57,
+          "different": 234,
+          "max": 83
+        }
+      },
+      {
+        "time": 0.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 23,
+          "different": 183,
+          "max": 16
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5518,
+          "different": 7140,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 262,
+          "different": 482,
+          "max": 83
+        }
+      },
+      {
+        "time": 0.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 82,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5815,
+          "different": 7435,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 798,
+          "different": 825,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 124,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5915,
+          "different": 7684,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 871,
+          "different": 1026,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 28,
+          "different": 236,
+          "max": 14
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5956,
+          "different": 7682,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 881,
+          "different": 1091,
+          "max": 112
+        }
+      },
+      {
+        "time": 0.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 31,
+          "different": 226,
+          "max": 15
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5914,
+          "different": 7691,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 872,
+          "different": 993,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 102,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5876,
+          "different": 7564,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 853,
+          "different": 884,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 31,
+          "different": 226,
+          "max": 15
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5914,
+          "different": 7691,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 872,
+          "different": 993,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 28,
+          "different": 236,
+          "max": 14
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5956,
+          "different": 7682,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 881,
+          "different": 1091,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 124,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5915,
+          "different": 7684,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 871,
+          "different": 1026,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 82,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5815,
+          "different": 7435,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 798,
+          "different": 825,
+          "max": 112
+        }
+      },
+      {
+        "time": 1.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 23,
+          "different": 183,
+          "max": 16
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5518,
+          "different": 7140,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 262,
+          "different": 482,
+          "max": 83
+        }
+      },
+      {
+        "time": 1.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 110,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 5297,
+          "different": 6803,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 57,
+          "different": 234,
+          "max": 83
+        }
+      },
+      {
+        "time": 1.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 39,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 4978,
+          "different": 6418,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 82,
+          "max": 2
+        }
+      },
+      {
+        "time": 2.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 53,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 4830,
+          "different": 6200,
+          "max": 89
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      }
+    ]
+  },
+  "gradient": {
+    "defaultWithheld": "修正会改变源包围框与材质坐标；如要保持现有花纹的位置，请勾选固定可见材质坐标",
+    "oldSourceBox": [
+      14,
+      62,
+      82,
+      37
+    ],
+    "generatedResource": [
+      "linearGradient",
+      {
+        "id": "textile-completion-paint",
+        "href": "#cloth-paint",
+        "gradientUnits": "userSpaceOnUse",
+        "gradientTransform": "matrix(79.8983453123893 -8.323189010723006 18.44598645619693 36.051692397053706 5.617668646945818 65.80342940576234)",
+        "x1": "0",
+        "y1": "0",
+        "x2": "1",
+        "y2": "0"
+      }
+    ],
+    "appliedThrough": "command",
+    "fullRest": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "sourceStyle": "style",
+    "sourceRestoredAfterRemovalUndoRedo": true,
+    "isolatedPeakReference": {
+      "unsplitReferenceRaw": {
+        "pixelsOver8": 44,
+        "different": 163,
+        "max": 128
+      },
+      "unsplitReferencePremultiplied": {
+        "max": 10,
+        "over2": 118,
+        "over8": 10,
+        "mean": 0.007856341189674524
+      },
+      "segmentedReferenceRaw": {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      "segmentedReferencePremultiplied": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    "defaultChangesIfJoinedToAuthorBoundary": {
+      "pixelsOver8": 0,
+      "different": 44,
+      "max": 5
+    },
+    "passesZeroPixelsOver8AgainstFullUnsplitArtwork": false,
+    "frames": [
+      {
+        "time": 0.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 65,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 125,
+          "different": 15654,
+          "max": 11
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      },
+      {
+        "time": 0.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 65,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 205,
+          "different": 15835,
+          "max": 12
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 107,
+          "max": 3
+        }
+      },
+      {
+        "time": 0.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 149,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 659,
+          "different": 16643,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 118,
+          "different": 347,
+          "max": 146
+        }
+      },
+      {
+        "time": 0.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 45,
+          "different": 260,
+          "max": 24
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1261,
+          "different": 17862,
+          "max": 31
+        },
+        "toDamaged": {
+          "pixelsOver8": 652,
+          "different": 948,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 122,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1823,
+          "different": 18885,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 1368,
+          "different": 1379,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 153,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1915,
+          "different": 19112,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 1490,
+          "different": 1710,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 82,
+          "different": 352,
+          "max": 21
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1997,
+          "different": 19095,
+          "max": 28
+        },
+        "toDamaged": {
+          "pixelsOver8": 1494,
+          "different": 1775,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 76,
+          "different": 340,
+          "max": 28
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1989,
+          "different": 19138,
+          "max": 32
+        },
+        "toDamaged": {
+          "pixelsOver8": 1492,
+          "different": 1625,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 162,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1953,
+          "different": 19069,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 1454,
+          "different": 1465,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 76,
+          "different": 340,
+          "max": 28
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1989,
+          "different": 19138,
+          "max": 32
+        },
+        "toDamaged": {
+          "pixelsOver8": 1492,
+          "different": 1625,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 82,
+          "different": 352,
+          "max": 21
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1997,
+          "different": 19095,
+          "max": 28
+        },
+        "toDamaged": {
+          "pixelsOver8": 1494,
+          "different": 1775,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 153,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1915,
+          "different": 19112,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 1490,
+          "different": 1710,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 122,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1823,
+          "different": 18885,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 1368,
+          "different": 1379,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 45,
+          "different": 260,
+          "max": 24
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 1261,
+          "different": 17862,
+          "max": 31
+        },
+        "toDamaged": {
+          "pixelsOver8": 652,
+          "different": 948,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 149,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 659,
+          "different": 16643,
+          "max": 14
+        },
+        "toDamaged": {
+          "pixelsOver8": 118,
+          "different": 347,
+          "max": 146
+        }
+      },
+      {
+        "time": 1.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 65,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 205,
+          "different": 15835,
+          "max": 12
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 107,
+          "max": 3
+        }
+      },
+      {
+        "time": 2.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 65,
+          "max": 5
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 125,
+          "different": 15654,
+          "max": 11
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      }
+    ]
+  },
+  "radial-mixed": {
+    "defaultWithheld": "修正会改变源包围框与材质坐标；如要保持现有花纹的位置，请勾选固定可见材质坐标",
+    "oldSourceBox": [
+      14,
+      62,
+      82,
+      37
+    ],
+    "generatedResource": [
+      "radialGradient",
+      {
+        "id": "textile-completion-paint",
+        "href": "#cloth-paint",
+        "gradientUnits": "userSpaceOnUse",
+        "gradientTransform": "matrix(79.8983453123893 -8.323189010723006 18.44598645619693 36.051692397053706 5.617668646945818 65.80342940576234)",
+        "cx": "0.18",
+        "cy": "0.28",
+        "r": "0.71",
+        "fx": "0.28",
+        "fy": "0.3",
+        "fr": "0"
+      }
+    ],
+    "appliedThrough": "command",
+    "fullRest": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "sourceStyle": "fill",
+    "sourceRestoredAfterRemovalUndoRedo": true,
+    "isolatedPeakReference": {
+      "unsplitReferenceRaw": {
+        "pixelsOver8": 43,
+        "different": 161,
+        "max": 255
+      },
+      "unsplitReferencePremultiplied": {
+        "max": 10,
+        "over2": 115,
+        "over8": 5,
+        "mean": 0.006952238433719915
+      },
+      "segmentedReferenceRaw": {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      "segmentedReferencePremultiplied": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    "defaultChangesIfJoinedToAuthorBoundary": {
+      "pixelsOver8": 0,
+      "different": 40,
+      "max": 4
+    },
+    "passesZeroPixelsOver8AgainstFullUnsplitArtwork": false,
+    "frames": [
+      {
+        "time": 0.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 64,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7700,
+          "different": 12803,
+          "max": 45
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      },
+      {
+        "time": 0.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 60,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7890,
+          "different": 13120,
+          "max": 52
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 113,
+          "max": 3
+        }
+      },
+      {
+        "time": 0.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 153,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 8226,
+          "different": 13870,
+          "max": 63
+        },
+        "toDamaged": {
+          "pixelsOver8": 118,
+          "different": 329,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 32,
+          "different": 259,
+          "max": 27
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 8938,
+          "different": 15102,
+          "max": 68
+        },
+        "toDamaged": {
+          "pixelsOver8": 652,
+          "different": 907,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 117,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 9824,
+          "different": 16049,
+          "max": 63
+        },
+        "toDamaged": {
+          "pixelsOver8": 1367,
+          "different": 1379,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 147,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10085,
+          "different": 16297,
+          "max": 63
+        },
+        "toDamaged": {
+          "pixelsOver8": 1487,
+          "different": 1691,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 65,
+          "different": 344,
+          "max": 20
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10072,
+          "different": 16385,
+          "max": 66
+        },
+        "toDamaged": {
+          "pixelsOver8": 1492,
+          "different": 1786,
+          "max": 151
+        }
+      },
+      {
+        "time": 0.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 60,
+          "different": 342,
+          "max": 27
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10063,
+          "different": 16346,
+          "max": 67
+        },
+        "toDamaged": {
+          "pixelsOver8": 1488,
+          "different": 1635,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 157,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10102,
+          "different": 16243,
+          "max": 62
+        },
+        "toDamaged": {
+          "pixelsOver8": 1453,
+          "different": 1464,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.125,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 60,
+          "different": 342,
+          "max": 27
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10063,
+          "different": 16346,
+          "max": 67
+        },
+        "toDamaged": {
+          "pixelsOver8": 1488,
+          "different": 1635,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.25,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 65,
+          "different": 344,
+          "max": 20
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10072,
+          "different": 16385,
+          "max": 66
+        },
+        "toDamaged": {
+          "pixelsOver8": 1492,
+          "different": 1786,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.375,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 147,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 10085,
+          "different": 16297,
+          "max": 63
+        },
+        "toDamaged": {
+          "pixelsOver8": 1487,
+          "different": 1691,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.5,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 117,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 9824,
+          "different": 16049,
+          "max": 63
+        },
+        "toDamaged": {
+          "pixelsOver8": 1367,
+          "different": 1379,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.625,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 32,
+          "different": 259,
+          "max": 27
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 8938,
+          "different": 15102,
+          "max": 68
+        },
+        "toDamaged": {
+          "pixelsOver8": 652,
+          "different": 907,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.75,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 153,
+          "max": 7
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 8226,
+          "different": 13870,
+          "max": 63
+        },
+        "toDamaged": {
+          "pixelsOver8": 118,
+          "different": 329,
+          "max": 151
+        }
+      },
+      {
+        "time": 1.875,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 60,
+          "max": 6
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7890,
+          "different": 13120,
+          "max": 52
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 113,
+          "max": 3
+        }
+      },
+      {
+        "time": 2.0,
+        "toUnsplitAuthorContour": {
+          "pixelsOver8": 0,
+          "different": 64,
+          "max": 4
+        },
+        "paintOnIndependentSegmentedContour": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        },
+        "toUnpinnedComplete": {
+          "pixelsOver8": 7700,
+          "different": 12803,
+          "max": 45
+        },
+        "toDamaged": {
+          "pixelsOver8": 0,
+          "different": 0,
+          "max": 0
+        }
+      }
+    ]
+  }
+}

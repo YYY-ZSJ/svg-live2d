@@ -46,6 +46,12 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
       if(typeof options.terminals!=='boolean')throw Error('terminals 应为布尔值');
       if(options.terminals)args.push('--terminals');
     }
+    if(operation==='structure.limbMeasure'&&options.points!==undefined){
+      const points=options.points;
+      if(!Array.isArray(points)||points.length>64||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('局部观察需要最多 64 个 SVG 坐标');
+      const list=path.join(scratch,'points.json');await fs.writeFile(list,JSON.stringify(points));
+      args.push('--points',list);
+    }
     if(operation==='structure.inkMeasure'){
       if(typeof options.owner!=='string'||!options.owner)throw Error('需要主体源 path 的 ID');
       args.push('--owner='+options.owner);

@@ -17,13 +17,19 @@ def fingerprint(path):
     return json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(path)]))["sha256"]
 
 
-def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False):
+def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False,reviews=()):
     height, width = codes.shape
     size, view = [width,height], project["view"]
     capture_to_svg = lambda point: project_point(point, view, size)
     svg_to_capture = lambda point: [(point[i]-view[i])*size[i]/view[i+2] for i in (0,1)]
     joints = scene["pose"]["joints"]
+    if reviews:
+        by_name={r["name"]:r for r in reviews}
+        joints=[{**j,"xy":svg_to_capture(by_name[j["name"]]["xy"]),"support":"local-confirmation",
+                 "modelXY":capture_to_svg(j["xy"]) if j["xy"] is not None else None,
+                 "modelSupport":j["support"]} if j["name"] in by_name else j for j in joints]
     if joint_override is not None:
+        if reviews:raise ValueError("完整参考关节与局部确认条件应分别运行")
         joints = [{"name":key,"xy":svg_to_capture(xy),"support":"reviewed-reference","response":1.}
                   for key,xy in joint_override.items()]
     _,material,fine,uncertain,*_ = arrays
@@ -54,9 +60,10 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
             if extra:parts[target]["terminalEvidence"]={**support,"segment":names[segment]}
     local=[]
     for xy in queries:
-        x,y=map(round,svg_to_capture(xy))
-        if not (0<=x<width and 0<=y<height):
+        px,py=svg_to_capture(xy)
+        if not (0<=px<=width and 0<=py<=height):
             raise ValueError("局部点在登记的原画画幅外")
+        x,y=min(width-1,round(px)),min(height-1,round(py))
         code=int(codes[y,x])
         radius=max(1,round(.007*np.hypot(width,height)))
         left,top=max(0,x-radius),max(0,y-radius)
@@ -64,7 +71,9 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
         yy,xx=np.where(region==code); in_disc=(xx+left-x)**2+(yy+top-y)**2<=radius**2
         ids=(yy[in_disc]+top)*width + xx[in_disc]+left if code in table else np.array([],int)
         local.append({"xy":xy,**record(table.get(code),ids)})
-    return {"method":"visible-limb-rgb-pose/3" if terminals else METHOD, "space":"svg-rest-user", "jointSource":"reviewed-reference" if joint_override is not None else "rgb-rtmpose",
+    source="reviewed-reference" if joint_override is not None else "rgb-rtmpose-with-local-review" if reviews else "rgb-rtmpose"
+    return {"method":"visible-limb-rgb-pose/3" if terminals else METHOD, "space":"svg-rest-user", "jointSource":source,
+            **({"jointReviews":list(reviews)} if reviews else {}),
             "pixelSize":size,"rgbSha256":hashlib.sha256(rgb.tobytes()).hexdigest(),
             "joints":[{**j,"xy":capture_to_svg(j["xy"]) if j["xy"] is not None else None} for j in joints],
             "axes":axis_svg,"parts":list(parts.values()),"local":local}
@@ -74,8 +83,10 @@ def measure(path, long_side=512, queries=(), *, offline=True, terminals=False):
     project=json.loads(path.read_bytes())
     rgb,codes,table=grab(path,project["view"],long_side,offline=True)
     scene,arrays=analyze(rgb,Models(portrait=False,depth=False,offline=offline))
-    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals)
-    out["sourceFingerprint"]=fingerprint(path)
+    source=fingerprint(path)
+    reviews=[r for r in (project.get("structure") or {}).get("limbJointReview",[]) if r["sourceFingerprint"]==source]
+    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals,reviews=reviews)
+    out["sourceFingerprint"]=source
     return out
 
 
