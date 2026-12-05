@@ -110,18 +110,23 @@ def score_one(name,case,data,where,cache,*,fixed_motion=False):
     if result['axis'] and result['axis']['axis']:
         next(p for p in posed['parts'] if p['id']==target)['axis']=result['axis']['axis']
     result['motion']=compare_motion(m,{'A':first,'B':first,'C':posed},ref,codes,table,where)
-    if fixed_motion:result['givenSource']=fixed_source_check(m,first,old,rgb,codes,table,ref,where/'given-source')
+    if fixed_motion:
+        confirmed=fixed_source_check(m,first,old,rgb,codes,table,ref,where/'given-source')
+        if old_run is None:result['givenSource']=confirmed
+        else:write(where/'given-source/result.json',confirmed)
     # Save the real input to the CLI/UI exercise locally; output evidence includes no model weights.
     saved=cache/(name+'-anime-input.svgrig.json');write(saved,m);command(saved,[{'op':'structure.import','value':first}])
     write(where/'result.json',result);return result
 
 
-def run(out,cache):
+def run(out,cache,fixed_cases):
     out.mkdir(exist_ok=False,parents=True);cache.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory() as folder:
-        t=Path(folder);items=cases(t);raw=raw_for(items,cache,t);summary={}
+        t=Path(folder);items=cases(t)
+        if set(fixed_cases)-items.keys():raise ValueError('未登记的固定源件案例')
+        raw=raw_for(items,cache,t);summary={}
         for name,case in items.items():
-            local=out/name;local.mkdir();r=score_one(name,case,raw[name],local,cache)
+            local=out/name;local.mkdir();r=score_one(name,case,raw[name],local,cache,fixed_motion=name in fixed_cases)
             summary[name]={k:[v[y] for y in ('correct','wrong','abstained')] for k,v in r['methods'].items()}
             print(name,summary[name],flush=True)
     write(out/'summary.json',{'cohort':'seven previously seen authors, post-hoc','results':summary})
@@ -129,4 +134,5 @@ def run(out,cache):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('output',type=Path);ap.add_argument('--cache',required=True,type=Path)
-    args=ap.parse_args();run(args.output,args.cache)
+    ap.add_argument('--fixed-source',action='append',default=[],help='另比较已知源件的全件轴、可见截面与矩形中轴，可重复')
+    args=ap.parse_args();run(args.output,args.cache,args.fixed_source)

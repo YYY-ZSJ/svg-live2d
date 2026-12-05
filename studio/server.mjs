@@ -87,7 +87,7 @@ export async function serve(file,port) {
       if(route==='/api/preview')return json(documentSession(m).preview(cmd));
       if(cmd.op==='structure.fromRaster')return json(await reconstructRaster(cmd));
       if(isSnapshotAnalysis(cmd.op)){
-        const candidate=await analyzeSnapshot(m,cmd.op);
+        const candidate=await analyzeSnapshot(m,cmd.op,cmd);
         if(readModel().revision!==m.revision)return json({error:'视觉分析期间工程已改动，请重试',revision:readModel().revision},409);
         return json(candidate);
       }

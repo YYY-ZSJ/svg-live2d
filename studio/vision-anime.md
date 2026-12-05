@@ -51,6 +51,21 @@ node studio/cli.mjs pack drawing.svgrig.json drawing-editor.html editor
 - 临时模型包仅装载解析所需模块。SAM 包入口略去自动掩码和交互预测器，训练辅助导入改为当前张量推理所需的最小函数。编码器、权重、掩码解码和缩放/归一化执行原作者代码。临时数据包含改动标记、LICENSE 及权重 NOTICE，退出时释放。[原始推理入口](https://github.com/shitagaki-lab/see-through/blob/fc4440db7c076518e313f378e28b1504e9886a95/inference/scripts/infer_sam.py)
 - 备选 AnimeSeg 的代码 `8a7a6532e7f19ae9ca31f1ded2ca1db1b2322675` 与模型仓库 `c96402281c15e7761392012ec04f171ec884866f` 在核验时均未见授权条款，未下载其权重、未接入产品。[代码](https://github.com/suzukimain/AnimeSeg/tree/8a7a6532e7f19ae9ca31f1ded2ca1db1b2322675) · [模型卡](https://huggingface.co/suzukimain/AnimeSeg/tree/c96402281c15e7761392012ec04f171ec884866f)
 
-解析器对 19 个部件分别输出分数。Studio 使用事先固定的粗材质映射：头发归 hair；头饰、眼镜、耳饰、颈饰和鞋归 accessory；脸、眼、耳、鼻和嘴归 face；颈部归 skin；上装、手套、下装和腿部衣物归 clothing；尾与翼归 body；泛化 objects 留作 unknown。没有裸臂、裸腿或背景的专有输出通道。源图每个可见件至少需要 6 个支持像素，且某材质占其全部可见像素 65% 以上；单像素的最高材质分值须大于零，并超过第二名至少 0.5。分数接近的像素、空判和完全被挡的源件保留未知状态。[作者标签定义](https://github.com/shitagaki-lab/see-through/blob/fc4440db7c076518e313f378e28b1504e9886a95/common/live2d/scrap_model.py)
+解析器对 19 个部件分别输出分数。Studio 将头发映射为 hair，头饰、眼镜、耳饰、颈饰和鞋映射为 accessory，脸、眼、耳、鼻和嘴映射为 face，颈部映射为 skin。上装、手套、下装和腿部衣物归 clothing，尾与翼归 body，泛化 objects 留作 unknown。模型缺少裸臂、裸腿或背景的专有输出通道。源图每个可见件至少需要 6 个支持像素，且某材质占其全部可见像素 65% 以上。单像素的最高材质分值须大于零，并超过第二名至少 0.5。分数接近的像素、空判和完全被挡的源件保留未知状态。[作者标签定义](https://github.com/shitagaki-lab/see-through/blob/fc4440db7c076518e313f378e28b1504e9886a95/common/live2d/scrap_model.py)
 
 源件投票、细标签与模型摘要写入候选文件。发区中的可见亮度轮廓和几何续接由项目现有发丝模块生成。跨遮挡线是候选，隐藏面的真实性和人工修正耗时仍待独立验证。首测还发现裸露皮肤会被归到衣物，长发即使选对源件，默认的外接框转轴也可能偏离发根。
+
+## 检查手脚材质与下垂部件的摆轴
+
+将专用动漫候选导入工程后，结构面板会显示「复核肢体材质和局部摆轴」。点击复核会比较源件实色、可见肢体掩码和已缓存的独立自然人分类结果。原始分类、复核建议、当前已确认值和依据可以并排检查。遇到贴近脸部画色的鞋或面料时可以保留未知。不安装第二模型时仍可执行实色审查，无法交叉支持的裸肤建议会保留未知。[开发集上的误判与拒判](structure-evidence/anime-see-through/limb-motion-review/README.md)
+
+选中一个绘图，在「动作范围」输入静止 SVG 坐标中的左、上、右、下四个值，用「根至梢方向」描述期望的方向。若根端和梢端截面有充分可见绘图，复核会产生一根候选轴；过宽、多束或采样不足的范围会给出拒判原因。只有在「转轴」选中 `visible-motion-window-terminal-sections` 后点击「确认归属」，它才成为绑定使用的轴。历史记录能撤回材质与轴的变更。
+
+以下命令展示 wuhon 开发回归中的原始用户坐标。实时服务可用 `structure.animeRefine`，可选字段 `part`、`region`、`direction` 与 CLI 一致，`withoutExpert:true` 关闭第二模型。只读服务返回候选，写入继续使用 `structure.import`。从照片重建的工程要先对该矢量工程重新跑一次动漫解析，使两次复核的 RGB 和绘图指纹一致。独立专家运行在普通 `PYTHON` 环境，离线缺少依赖时会在结果中写明情况。
+
+```powershell
+node studio/cli.mjs review-anime wuhon.svgrig.json local-review.json --part path2991 --region 372.86854 277.88939 466.49632 470.27436 --direction 0 1
+node studio/cli.mjs review-anime wuhon.svgrig.json paint-only.json --without-expert
+```
+
+如果已保存同一源指纹、同一 RGB 的自然人 `material-consensus` 候选，CLI 的 `--expert-file prior-candidates.json` 可以复用它。每个判断的原始投票、复核条件、先前分类和可见画色来源保存在 `parts[].materialReview`。视窗截面只是可见动作中的转轴假设。[可重开的确认示例](structure-evidence/anime-see-through/review-editor/README.md)

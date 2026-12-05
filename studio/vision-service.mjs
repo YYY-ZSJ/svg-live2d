@@ -8,6 +8,7 @@ const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
+  'structure.animeRefine':fileURLToPath(new URL('./vision_anime_refine.py',import.meta.url)),
   'structure.reviewPaint':fileURLToPath(new URL('./vision_review.py',import.meta.url)),
   'structure.nativeMeasure':fileURLToPath(new URL('./vision_native_orders.py',import.meta.url))
 };
@@ -18,13 +19,27 @@ async function inWorkspace(run) {
 }
 export const isSnapshotAnalysis=op=>Object.hasOwn(analyzers,op);
 const runVision=(args,script=program,python=process.env.PYTHON??'python')=>execute(python,['-B','-X','utf8',script,...args],{windowsHide:true,maxBuffer:1024*1024});
-export function analyzeSnapshot(model,operation='structure.vision') {
+function animeRefineArgs({withoutExpert=false,part,region,direction}={}){
+  if(typeof withoutExpert!=='boolean')throw Error('withoutExpert 应为布尔值');
+  const args=withoutExpert?['--without-expert']:[];
+  if(part===undefined&&region===undefined&&direction===undefined)return args;
+  const numbers=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
+  if(typeof part!=='string'||!part.length||!numbers(region,4)||region[2]<=region[0]||region[3]<=region[1])throw Error('需要部件和有效的左上右下 SVG 动作范围');
+  args.push('--part='+part,'--region',...region.map(String));
+  if(direction!==undefined){
+    if(!numbers(direction,2)||!direction.some(v=>v!==0))throw Error('发根至发梢方向必须是非零二维向量');
+    args.push('--direction',...direction.map(String));
+  }
+  return args;
+}
+export function analyzeSnapshot(model,operation='structure.vision',options={}) {
   if(!isSnapshotAnalysis(operation))throw Error('未知分析操作');
   return inWorkspace(async scratch=>{
     const project=path.join(scratch,'source.json'),candidate=path.join(scratch,'candidate.json');
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
-    await runVision([project,candidate],analyzers[operation],python);
+    const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    await runVision([project,candidate,...args],analyzers[operation],python);
     return JSON.parse(await fs.readFile(candidate,'utf8'));
   });
 }

@@ -1,6 +1,7 @@
 import {mountEndpointPicker} from './hair-endpoint-panel.mjs';
 import {readBase64File} from './import-browser.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
+import {mountAnimeReview} from './vision-anime-panel.mjs';
 import {addStructureComparison} from './structure-compare-panel.mjs';
 import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
@@ -12,17 +13,22 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
   const list=()=>model().structure?.parts??[], item=()=>list().find(p=>p.id===parts.value);
-  let comparison,native,continuation,picker;
+  let comparison,native,continuation,picker,animeReview,axisPart;
   const entries=()=>model().structure?.connections??[];
   const optionId=(c,i)=>c.id??('index/'+i);
   const selectedLink=()=>entries().find((c,i)=>optionId(c,i)===field('link').value);
   function detail() {
     const p=item();
     field('evidence').textContent=p?[p.status,p.evidence.join(' · '),p.confirmation?.note].filter(Boolean).join(' · '):'尚无候选';
-    field('axis').replaceChildren(new Option('当前轴或范围轴',''),...(p?.anchorCandidates??[]).map((v,i)=>new Option(v.basis,String(i))));
+    const axes=field('axis'),previous=axisPart===p?.id?axes.selectedOptions[0]?.dataset.geometry:null;
+    axes.replaceChildren(new Option('当前轴或范围轴',''),...(p?.anchorCandidates??[]).map((v,i)=>{
+      const option=new Option(v.basis,String(i));option.dataset.geometry=JSON.stringify([v.basis,v.root,v.tip]);
+      option.selected=option.dataset.geometry===previous;return option;
+    }));
+    axisPart=p?.id;
     if(p){kind.value=p.kind;field('owner').value=p.owner??'';}
     for(const k of ['confirm','reject','bind','preview'])field(k).disabled=!p;
-    comparison?.();
+    comparison?.();animeReview?.();
   }
   function refresh(){
     const id=parts.value;
@@ -96,6 +102,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   action('preview',()=>preview(proposal()));action('bind',()=>dispatch(proposal()));action('return',restore);
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
+  animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,notify});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
   continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
   picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});
