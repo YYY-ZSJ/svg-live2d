@@ -59,7 +59,7 @@ node studio/cli.mjs pack drawing.svgrig.json drawing-editor.html editor
 
 将专用动漫候选导入工程后，结构面板会显示「复核肢体材质和局部摆轴」。点击复核会比较源件实色、可见肢体掩码和已缓存的独立自然人分类结果。原始分类、复核建议、当前已确认值和依据可以并排检查。遇到贴近脸部画色的鞋或面料时可以保留未知。不安装第二模型时仍可执行实色审查，无法交叉支持的裸肤建议会保留未知。[开发集上的误判与拒判](structure-evidence/anime-see-through/limb-motion-review/README.md)
 
-选中一个绘图，在「动作范围」输入静止 SVG 坐标中的左、上、右、下四个值，用「根至梢方向」描述期望的方向。若根端和梢端截面有充分可见绘图，复核会产生一根候选轴；过宽、多束或采样不足的范围会给出拒判原因。只有在「转轴」选中 `visible-motion-window-terminal-sections` 后点击「确认归属」，它才成为绑定使用的轴。历史记录能撤回材质与轴的变更。
+选中绘图后展开「在原画上拖选动作范围」，在静止原画上拖出矩形。需要其他方向时切换为「从根向梢」再拖一次。也可以直接输入静止 SVG 中的左、上、右、下坐标。若根端和梢端截面有充分可见绘图，复核会产生候选轴。过宽、多束或采样不足会显示拒判原因。在「转轴」选中 `visible-motion-window-terminal-sections` 并点击「确认归属」后，绑定会使用该轴。历史记录能撤回材质与轴的变更。[原画拖选示例](structure-evidence/anime-see-through/review-editor/drag-window.png)
 
 以下命令展示 wuhon 开发回归中的原始用户坐标。实时服务可用 `structure.animeRefine`，可选字段 `part`、`region`、`direction` 与 CLI 一致，`withoutExpert:true` 关闭第二模型。只读服务返回候选，写入继续使用 `structure.import`。从照片重建的工程要先对该矢量工程重新跑一次动漫解析，使两次复核的 RGB 和绘图指纹一致。独立专家运行在普通 `PYTHON` 环境，离线缺少依赖时会在结果中写明情况。
 
