@@ -1,0 +1,40 @@
+{
+  "referenceBasis": "Codex 在原作者的中立 SVG 及按实际源绘片分色的可见区域上登记。编号来自一般 SVG 导入。没有作者骨架或标注；坐标、属侧与多义标记属于静态审读。左右均为人物自身。手、脚作为其前臂或小腿的远端刚性附件评分。两幅同源团队作品合计一个新的作者来源。",
+  "upstreamRevision": "99701e07d3d1fe1bdbcdb14964547f0fd592966f",
+  "pose": "512px 长边、原画相机和白色背景。回放选同一登记袖口，0 → +12 → 0 → −12 → 0 度，2秒，24fps。局部材料取以给定坐标为圆心、半径为画面像素对角线 0.7% 的同一可见源绘片。仅报告真实按帧执行的部分。",
+  "protocol": "先提交原图、以下全部基准位置、候选算法、阈值与权重摘要，再执行首次模型推理。给定真关节条件仅使用这里的关节。人工四件只修正指定四个源绘片上的预测，另计排除这些绘片后的分母。混合源对象不适合整件刚性绑定。盘腿边线无法从可见原画确定单侧运动，不强制归为前腿或后腿。",
+  "weights": {
+    "parsing.onnx": "a93a8dac171b5c1fcc53632a8bfc180bfd9759ea69a3e207451bb07f76add54f",
+    "pose.onnx": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c"
+  },
+  "cases": {
+    "dance": {
+      "file": "emoji_u1f57a.svg",
+      "sha256": "5b5f861d91150f3b5b30d4c73e06a13faf0c70944ea56a4da6322a0c5675f6cf",
+      "joints": {"right_shoulder":[57,39],"right_elbow":[41,37],"right_wrist":[37,20],"left_shoulder":[74,41],"left_elbow":[90,51],"left_wrist":[90,68],"right_hip":[54,75],"right_knee":[42,92],"right_ankle":[44,117],"left_hip":[68,76],"left_knee":[75,96],"left_ankle":[85,118]},
+      "points": [
+        [[35,14],"right-forearm"],[[38,22],"right-forearm"],[[41,31],"right-forearm"],[[48,39],"right-upper-arm"],
+        [[89,54],"left-forearm"],[[91,64],"left-forearm"],[[86,72],"left-forearm"],[[91,60],"left-forearm"],
+        [[82,100],"left-shin"],[[86,110],"left-shin"],[[49,103],"right-shin"],[[42,110],"right-shin"],
+        [[86,120],"left-shin"],[[42,119],"right-shin"]
+      ],
+      "whole": {"native-path-1":"left-shin","native-path-2":"right-shin","native-path-5":"left-forearm","native-path-6":"left-forearm","native-path-7":"left-forearm","native-path-8":"right-forearm","native-path-25":"right-forearm"},
+      "unsafeRigid": {"native-path-3":"一条连身衣源路径连续覆盖左右腿、躯干和左臂","native-path-4":"同一袖布和上衣表面跨肘及躯干"},
+      "reviewOrder": ["native-path-25","native-path-6"]
+    },
+    "lotus": {
+      "file":"emoji_u1f9d8.svg",
+      "sha256":"8af73cde400a288ca2bc86e67550c1c071f22b82a9521b3bb37d4b7ee0e48f84",
+      "joints":{"right_shoulder":[48,55],"right_elbow":[41,90],"right_wrist":[26,98],"left_shoulder":[80,55],"left_elbow":[88,90],"left_wrist":[104,98],"right_hip":[54,92],"right_knee":[32,114],"right_ankle":[87,102],"left_hip":[75,92],"left_knee":[99,114],"left_ankle":[46,104]},
+      "points":[
+        [[40,84],"right-upper-arm"],[[36,92],"right-forearm"],[[24,99],"right-forearm"],[[18,104],"right-forearm"],
+        [[90,84],"left-upper-arm"],[[92,92],"left-forearm"],[[105,99],"left-forearm"],[[110,104],"left-forearm"],
+        [[82,101],"right-shin"],[[87,104],"right-shin"],[[47,102],"left-shin"],[[54,105],"left-shin"],[[71,111],"left-shin"]
+      ],
+      "ambiguousPoints":[[56,110],[63,95]],
+      "whole":{"native-path-13":"right-forearm","native-path-14":"right-forearm","native-path-15":"right-forearm","native-path-18":"left-forearm","native-path-19":"left-forearm","native-path-20":"left-forearm","native-path-5":"right-shin","native-path-6":"right-shin"},
+      "unsafeRigid":{"native-path-26":"上衣整体包含躯干和两袖","native-path-4":"胯部织物跨两腿","native-path-9":"交叉处的接触边线，无法仅由可见共边确定其运动父级"},
+      "reviewOrder":["native-path-13","native-path-18"]
+    }
+  }
+}
