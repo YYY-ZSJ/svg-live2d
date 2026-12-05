@@ -1,0 +1,17 @@
+{
+  "study":"补测真实透明画笔在运动中的空间位置",
+  "characterBasis":"paulliu 已参加本项目开发。源原件和动作用既有 fixture.json，新增观测不算新作者盲测。",
+  "strokes":["path8296","path26924"],
+  "scanlines":"Use every registered anchor Y for each branch. On the independent 2048-side rest SVG isolate the tested original ink only. At each scanline retain every in-sheet alpha crossing of the declared levels, provided alpha changes at least eight levels across one display pixel. Preserve rising/falling sign. Do not discard poses or landmarks after observing animation.",
+  "alphaLevels":[64,128],
+  "minimumSlopePerDisplayPixel":8,
+  "truthSide":2048,
+  "displaySide":1024,
+  "subpixelsPerPixel":16,
+  "searchRadiusDisplayPx":8,
+  "frames":49,
+  "fps":24,
+  "thresholdDisplayPx":2,
+  "negativeControl":"shift the observed image horizontally by five display pixels at each extremum and at neutral; report whether the same checker rejects it",
+  "measurement":"map each original crossing through the material triangle with rest barycentric weights and measure signed-direction alpha threshold crossings in the actual rendered stroke; report maximum displacement, all misses, ambiguous near crossings, and both materials separately"
+}
