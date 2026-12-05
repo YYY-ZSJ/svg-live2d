@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "registeredEntry": "07b2ed9c4471ce45162d53b81047a0fc8794c0ae8a524a1d0a0e2ecd9c340c09",
+  "trialId": "P01-01-allorge-baseline",
+  "caseId": "allorge",
+  "operator": "P01",
+  "operatorType": "automation",
+  "condition": "baseline",
+  "registeredSource": "585fac4853427516002d862dfa1effc742bcb888cfcca4e5bec393dbcac65b31",
+  "status": "accepted",
+  "events": [
+    {
+      "at": "2026-12-05T20:40:41.079Z",
+      "activeMs": 0.19999999925494194,
+      "event": "start"
+    },
+    {
+      "at": "2026-12-05T20:40:41.080Z",
+      "activeMs": 0.8999999985098839,
+      "event": "document",
+      "via": "already-open",
+      "source": null,
+      "title": "结构评测",
+      "revision": 0,
+      "identity": "208aa00109f58baceb5fd372eaf9cb38a13228f3ddfb28d88040e1500ebb4004"
+    },
+    {
+      "at": "2026-12-05T20:40:41.115Z",
+      "activeMs": 35.80000000074506,
+      "event": "document",
+      "via": "open",
+      "source": "585fac4853427516002d862dfa1effc742bcb888cfcca4e5bec393dbcac65b31",
+      "title": "Chibi_boy01",
+      "revision": 0,
+      "identity": "07b2ed9c4471ce45162d53b81047a0fc8794c0ae8a524a1d0a0e2ecd9c340c09"
+    },
+    {
+      "at": "2026-12-05T20:40:49.329Z",
+      "activeMs": 8250.599999997765,
+      "event": "document",
+      "via": "open",
+      "source": "585fac4853427516002d862dfa1effc742bcb888cfcca4e5bec393dbcac65b31",
+      "title": "Chibi_boy01",
+      "revision": 1,
+      "identity": "006702978fb62df4edeea5aab3371fa99833335aab40c1e230f2fdc70ce07860"
+    },
+    {
+      "at": "2026-12-05T20:40:49.605Z",
+      "activeMs": 8526.300000000745,
+      "event": "accepted",
+      "note": "自动化采集完成，独立帧评分另外执行"
+    }
+  ],
+  "finalModelIdentity": "006702978fb62df4edeea5aab3371fa99833335aab40c1e230f2fdc70ce07860",
+  "elapsedMs": 8526.300000000745,
+  "localDecisions": 0,
+  "selfReportedHumanMs": null
+}

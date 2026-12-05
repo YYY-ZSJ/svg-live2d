@@ -181,6 +181,47 @@
         "corrective-evidence/checks.json",
         "corrective-evidence/commands.json"
       ]
+    },
+    {
+      "id": "gradient-fork",
+      "title": "紫发梢 · 透明材质分叉",
+      "project": "hair-fork-evidence/joint-coverage/hair.svgrig.json",
+      "source": "paulliu 的 Anime Girl with Background 原画局部。保留底色、描边和透明高光；三曲线及共享截面经局部确认。",
+      "license": "paulliu，Openclipart，CC0 1.0。",
+      "assets": [
+        "hair-fork-evidence/README.md",
+        "hair-fork-evidence/paulliu-anime-girl.svg",
+        "hair-fork-evidence/joint-coverage/metrics.json",
+        "hair-fork-evidence/joint-coverage/fork.mp4",
+        "hair-fork-evidence/joint-coverage/extremes.png"
+      ]
+    },
+    {
+      "id": "hair-continuation",
+      "title": "原画笔触 · 遮挡续线复核",
+      "project": "continuation-evidence/first-pass/reviewed.svgrig.json",
+      "source": "paulliu 原画的八条连续开放笔触，示例在窄条遮挡条件下选择配对并生成共享曲线，保留上游证据与可编辑片段。",
+      "license": "发丝原图由 paulliu 以 CC0 1.0 在 Openclipart 发布。此工程的遮挡物是实验矩形。",
+      "assets": [
+        "continuation-evidence/README.md",
+        "continuation-evidence/first-pass/checks.json",
+        "continuation-evidence/first-pass/reviewed.mp4",
+        "continuation-evidence/prepared/narrow-band/visible.svg"
+      ]
+    },
+    {
+      "id": "sewing-study",
+      "title": "衣带与膝带 · 多点接触绑定",
+      "project": "contact-evidence/confirmed.svgrig.json",
+      "source": "本项目绘制的制版教具。抓带手、固定内带和交叉腿使用原生 SVG 与局部确认的刚性或多锚绑定。",
+      "license": "制版教具及附图以 CC0 1.0 提供。",
+      "assets": [
+        "contact-evidence/README.md",
+        "contact-evidence/protocol.json",
+        "contact-evidence/sewing-study.svg",
+        "contact-evidence/contacts.json",
+        "contact-evidence/contact-loop.mp4"
+      ]
     }
   ]
 }

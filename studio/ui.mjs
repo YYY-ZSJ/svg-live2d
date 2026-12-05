@@ -56,7 +56,7 @@ const notify=text=>{$('msg').textContent=text;};
 const indicator=workspaceIndicator($('viewLabel'));
 const voice=performanceAudio(notify);
 const review=reviewClock();
-const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:review.change,read:review.read};
+const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:(action,note)=>review.change(action,note,session.model),read:review.read};
 const layerView=layerBrowser({list:$('layerList'),count:$('layerCount'),search:$('search'),model:()=>session.model,selection:getSelection,pick,onError:notify});
 const safe=fn=>(...args)=>{try{const result=fn(...args);return result?.catch?result.catch(e=>notify(e.message)):result;}catch(e){notify(e.message);}};
 function saveAs(name,data,type) {
@@ -132,7 +132,7 @@ function rebuild() {
 }
 function dispatch(command) {
   if(command.op==='selection.set')return setSelection(command.ids,command.point??0,command);
-  function success(rev){review.operation(command,rev);return rev;}
+  function success(rev){review.operation(command,rev,true,'',session.model);return rev;}
   function failed(err){review.operation(command,session.model.revision,false,err.message);throw err;}
   try{const result=editDocument(command);return result?.then?result.then(success,failed):success(result);}
   catch(e){return failed(e);}

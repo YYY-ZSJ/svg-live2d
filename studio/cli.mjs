@@ -6,6 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {documentSession,pointsOf,svgXml,sample} from './model.mjs';
 import {resourceInfo} from './resource-commands.mjs';
 import {blankProject} from './project-settings.mjs';
+import {reviewModelIdentity} from './review-clock.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {readSelection} from './workspace-selection.mjs';
 import {boxSelection} from './vector-selection.mjs';
@@ -17,7 +18,7 @@ import {capabilities} from './capabilities.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
 
-const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-paint':'vision_review.py',
+const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-anime':'vision_anime_refine.py','review-paint':'vision_review.py',
   'native-orders':'vision_native_orders.py','export-media':'export_media.py',replay:'replay_take.py','audit-motion':'audit_motion.py'};
 const [op,file,arg,...rest]=process.argv.slice(2);
 async function run() {
@@ -43,6 +44,7 @@ async function run() {
     return mutateFile(file, command);
   }
   const model=JSON.parse(fs.readFileSync(file==='-'?0:file,'utf8')), savedVersion=model.version,session=documentSession(model);
+  if(op==='review-identity')return {sha256:reviewModelIdentity(model)};
   if(op==='fingerprint')return {sha256:sourceFingerprint(model)};
   if(op==='inspect')return session.inspect(arg);
   if(op==='review-structure')return inspectStructure(model,arg);

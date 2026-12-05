@@ -21,15 +21,15 @@ const groups=[
     'physics-set: id target? driver? group? weight? root? tip? kind? gain? frequency? damping? limit? initial? anchor?','physics-remove: id'],
   ['材质动画','material-set: id owner value clip?','material-key: id owner at value clip?','material-remove: id owner clip?'],
   ['骨与附件属性帧','property-set: id value clip?','property-key: id time value? curve? remove? clip?','property-remove: id clip?'],
-  ['结构和显露','structure.analyze','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note?','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?',
+  ['结构和显露','structure.analyze','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note?','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?','structure.bindContact: id target replace binding note owner?',
     'structure.bind: id parameter? control?','structure.bindConnection: id root parameter? tolerance? gain?','structure.addContinuation: ends note handles?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
-const visionOps={'structure.vision':'','structure.animeVision':'','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':''};
+const visionOps={'structure.vision':'','structure.animeVision':'','structure.animeRefine':'withoutExpert? part? region? direction?','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':''};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','resources','replay','replayIdentity','auditMotion','reviewStructure','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];
-const fileQueries=['info','inspect','layers','selection','box-selection','points','resources','sample','properties','physics','events','fingerprint',
+const fileQueries=['info','inspect','layers','selection','box-selection','points','resources','sample','properties','physics','events','fingerprint','review-identity',
   'observe','export-media','replay','audit-motion','review-structure','diagnostics','capabilities'];
 const httpQueries=['/api/state','/api/project','/api/object?id=','/api/layers','/api/selection','/api/resources','/api/fingerprint','/api/recovery',
   '/api/events','/api/properties?time=','/api/physics?time=','/api/diagnostics','/api/review-structure?id=','/api/capabilities'];
@@ -44,6 +44,7 @@ const operationDetails={
   'structure.addContinuation':{requires:'两段已定位的可见发丝端点与局部判断依据，可手工指定两枚 SVG 坐标控制柄'},
   'structure.bindConnection':{requires:'已局部确认的两段发束、可追踪端点及发根侧；按原稿共同拟合材料'},
   'structure.bind':{requires:'已存候选、可用附件轴及源图形'},
+  'structure.bindContact':{requires:'已确认当前源部件并列出需替换的蒙皮和曲线 ID，多锚使用材料网格顶点与骨权重'},
   'exposure.apply':{requires:'候选来自当前源指纹，并注明补全依据'},
   'skin.weight':{requires:'已存在的蒙皮与骨 ID'},
   'constraint.move':{requires:'已存在的约束与有效求值位置'},
@@ -64,7 +65,7 @@ export function capabilities(mode='file',op) {
     commands.push({op:name,group:'工作区',fields:args.split(' '),scope:'workspace',entry,preview:null,history:'none',batchable:false});
   }
   if(live)for(const [name,args] of Object.entries(visionOps))commands.push({op:name,group:'视觉候选',fields:args?args.split(' '):[],scope:'analysis',
-    entry,preview:null,history:'none',batchable:false,requires:name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.nativeMeasure'||name==='structure.reviewPaint'?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
+    entry,preview:null,history:'none',batchable:false,requires:name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.animeRefine'?'当前 SVG 的动漫候选、Python 与 Chrome，可选本机独立解析器':name==='structure.nativeMeasure'||name==='structure.reviewPaint'?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
   if(op!==undefined){
     const match=commands.find(c=>c.op===op);
     if(!match)throw Error('当前模式未提供命令 '+op);
@@ -72,7 +73,7 @@ export function capabilities(mode='file',op) {
   }
   const catalog={apiVersion:1,projectVersions:[1,2],mode,commands,queries:file?fileQueries:live?httpQueries:browserQueries,
     guards:{revision:live?'required':'optional',sourceFingerprint:'expectSourceFingerprint',selectionRevision:'expectSelectionSequence'}};
-  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-paint','native-orders','serve','live']};
+  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-paint','native-orders','serve','live']};
   if(live)return {...catalog,post:['/api/command','/api/preview'],browserQueries};
   return {...catalog,actions:['dispatch','previewCommand','discardPreview','preview','select','setSelection','load','seek','play','pause']};
 }

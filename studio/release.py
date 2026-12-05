@@ -88,6 +88,7 @@ def copy_source(root):
         for path in (HERE/area).rglob('*'):
             if not path.is_file() or '__pycache__' in path.parts:continue
             evidence=path.parent.name in {'exposure-evidence','motion-event-evidence','export-evidence'}
+            if path.parent.name=='contact-evidence' and path.name in {'protocol.json','sewing-study.svg'}:evidence=True
             if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json','anime-see-through.json'}:continue
             dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
 

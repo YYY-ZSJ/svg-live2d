@@ -15,6 +15,11 @@
 | Chibi Neko | 可编辑的围巾条纹随骨、关键形、惯性和局部前后变化。[CC0 原料、源工程与回放](../../studio/examples/creation-evidence/README.md) |
 | Chibi boy01 | 鞋面、鞋带与小腿的接触支持改稿与混合播放。[CC BY-SA 3.0 署名、工程与回放](../../studio/examples/creation-evidence/README.md) |
 | 主子发束 | 编辑弧长控制站，观察分叉和材质在弯曲时的连续性。[分叉回放](../../studio/modeling-evidence/fork.mp4) |
+| 手前与手后的发束 | 鼠耳后发与十五条可编辑笔触沿同一中线摆动，两处穿插分别指定前后。[原稿与回放](../../studio/examples/hair-hand-evidence/README.md) |
+| 双轴鞋面修形 | Allorge 鞋面随骨与惯性运动，在两个参数同时达到峰值时做局部修正。[关键姿态](../../studio/examples/corrective-evidence/poses.png) |
+| 紫发透明分叉 | 原画渐变与描边跨三条可变曲线，在镜像与动作极限检查分叉接缝。[实测与局限](../../studio/examples/hair-fork-evidence/README.md) |
+| 遮挡续线 | 在原画上点选遮挡两侧的可见端点，确认、绑定并回看发丝连接。[原作与失败样例](../../studio/examples/continuation-evidence/README.md) |
+| 衣带与膝带 | 分别牵动抓带手和前后腿，观察夹点、缝线及身体锚点。[错误与修正对照](../../studio/examples/contact-evidence/README.md) |
 
 本地角色工程和软件代码各自保留来源记录。视觉分析使用本地 Python、Chrome 和单独准备的模型权重。浏览、编辑、重开和播放包内角色只需浏览器。[功能矩阵](../../studio/功能矩阵.md) · [构建与依赖](../../studio/release.md)
 
