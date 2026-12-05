@@ -1,5 +1,7 @@
 # svg-live2d
 
+持续研发从[总任务、冻结版本和接续入口](docs/MASTER_TASK.md)开始。
+
 svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画工具集。Studio 可以修改原生路径、渐变与裁剪，组合参数形状、骨骼、曲线、局部投影、惯性和遮挡，并保存为可继续编辑的工程。[启动 Studio](studio/README.md) · [功能与验收范围](studio/功能矩阵.md)
 
 **多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
