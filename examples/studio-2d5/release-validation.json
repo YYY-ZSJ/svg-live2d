@@ -1,8 +1,8 @@
 {
-  "archiveSha256": "63490d4846048a0db157b221437c801efe75875e955aa5ea89b5e2cd5788e667",
-  "files": 419,
+  "archiveSha256": "dc4d4bd1d09d48e5dfbdbe79c30bc9db2ccf8deb9d10c4e21688fce7489db630",
+  "files": 497,
   "hashes": "passed",
-  "browser": "158.0.8127.91",
+  "browser": "158.0.8127.108",
   "networkRequests": 0,
   "projects": [
     {
@@ -72,10 +72,10 @@
       },
       "editorPlayerRgbSha256": [
         "16859e32b8cfd43da60a7b2b78773264240634965a079cfac250f03adaaa61ba",
-        "dbf0fc63f3c5353f5844cdc441a506cfe7556fc9af0a96b69204b01e92237d0d",
+        "9e670b42844f6bed219534308f2deab3cf703047501196babaf3e7ca3da85b28",
         "16859e32b8cfd43da60a7b2b78773264240634965a079cfac250f03adaaa61ba"
       ],
-      "reopenedRgbSha256": "dbf0fc63f3c5353f5844cdc441a506cfe7556fc9af0a96b69204b01e92237d0d"
+      "reopenedRgbSha256": "9e670b42844f6bed219534308f2deab3cf703047501196babaf3e7ca3da85b28"
     },
     {
       "id": "crystal",
@@ -196,6 +196,78 @@
         "74c5a64762423575e46e888344f8358b6faac4fd72970948c5c290e7dc223331"
       ],
       "reopenedRgbSha256": "687b544c4f4e876a3895d3315d9a481ee1fc5de7b867561dacff1660bba6207e"
+    },
+    {
+      "id": "mouse-view-keys",
+      "sourceSvg": "6fafc8fd91ea8a92842be36f1db806e78d279638c541e4e61ca93661ab200611",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.855,
+        5
+      ],
+      "resources": 1,
+      "editedRevision": 18,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 345
+      },
+      "editorPlayerRgbSha256": [
+        "910cd950e9a6bdbb326aaaf3e5d2923548f4aca2f3cdf044caa4cd1ddf0ac673",
+        "c69d44939b42fad5799d6f0c154bd80318b842add681ce44d84658b511c7c52b",
+        "910cd950e9a6bdbb326aaaf3e5d2923548f4aca2f3cdf044caa4cd1ddf0ac673"
+      ],
+      "reopenedRgbSha256": "c69d44939b42fad5799d6f0c154bd80318b842add681ce44d84658b511c7c52b"
+    },
+    {
+      "id": "stilg4r",
+      "sourceSvg": "474652a4fbf8620454a036033d34f4ded7d7670085def0e95094fdd6070f3d7e",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 9,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 346,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "985fdfd54c10132f4363718f423105eb5482a680b9dbac84c9ea7e863836ff34",
+        "41fa1c4e2f5ceeec89fbe17fba6bf8de1da7dd2cbc4a797dc9f16507d4672b4d",
+        "985fdfd54c10132f4363718f423105eb5482a680b9dbac84c9ea7e863836ff34"
+      ],
+      "reopenedRgbSha256": "41fa1c4e2f5ceeec89fbe17fba6bf8de1da7dd2cbc4a797dc9f16507d4672b4d"
+    },
+    {
+      "id": "allorge",
+      "sourceSvg": "30f2b2bc8a951f822e8c60b07eed0c5090e59d3b219252cb9befbbfe5480f827",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 10,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 173,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0",
+        "1d9f151ae4ce374aee66d711e01c4f14003bd61d253dd453c78cbc4a2881f6a5",
+        "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0"
+      ],
+      "reopenedRgbSha256": "1d9f151ae4ce374aee66d711e01c4f14003bd61d253dd453c78cbc4a2881f6a5"
     }
   ]
 }

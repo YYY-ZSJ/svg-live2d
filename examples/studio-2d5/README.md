@@ -11,6 +11,9 @@
 | Animegirl | 可见归属候选与自动裙摆绑定。随包 A/B/C 回放使用相同的原图、相机、±6° 幅度。[三种结构回放](../../studio/examples/holdout/material-evidence/final-A-B-C.mp4) |
 | Wikipe-tan | 人工确认原 SVG 发饰及转轴，检验参数曲线、刚性骨、源填色与改稿后回放。[首次盲测和局部对照](../../studio/examples/holdout/wikipe/README.md) |
 | 银铃信使 | 从另一份可编辑侧视 SVG 引入耳廓与银夹，扩展右转极限，保留原有角域。[两幅原稿与对照](../../studio/examples/profile-view/README.md) |
+| 鼠耳五表面修形 | 同一组左右转头与俯仰参数驱动脸型、口、刘海和两眼。[五秒回放、工程与独立比较](../../studio/examples/pose-evidence/README.md) |
+| Chibi Neko | 可编辑的围巾条纹随骨、关键形、惯性和局部前后变化。[CC0 原料、源工程与回放](../../studio/examples/creation-evidence/README.md) |
+| Chibi boy01 | 鞋面、鞋带与小腿的接触支持改稿与混合播放。[CC BY-SA 3.0 署名、工程与回放](../../studio/examples/creation-evidence/README.md) |
 | 主子发束 | 编辑弧长控制站，观察分叉和材质在弯曲时的连续性。[分叉回放](../../studio/modeling-evidence/fork.mp4) |
 
 本地角色工程和软件代码各自保留来源记录。视觉分析使用本地 Python、Chrome 和单独准备的模型权重。浏览、编辑、重开和播放包内角色只需浏览器。[功能矩阵](../../studio/功能矩阵.md) · [构建与依赖](../../studio/release.md)
@@ -26,11 +29,11 @@ python -B -X utf8 studio/test_release.py ./Studio.zip ./断网验收.json
 
 ## 当前离线研发版
 
-固定源码提交 `059a4fb46b8ba405f6927905158cf8cdb46c5ad8`。源码包包含 Studio、工具集、研究样例与验收规约。
+固定源码提交 `7b4e1c16e31f495a0da0b337aad621c62d7213bb`。源码包包含 Studio、工具集、研究样例与验收规约。
 
 | 文件 | 大小（字节） | SHA-256 |
 | --- | ---: | --- |
-| svg-live2d-studio.zip | 16,073,246 | `63490d4846048a0db157b221437c801efe75875e955aa5ea89b5e2cd5788e667` |
-| svg-live2d-studio-source.zip | 36,052,313 | `8ca12e16803bc6717d1a921a4935310a1b69dae78aa999b5068f142b8b38c05b` |
+| svg-live2d-studio.zip | 23,496,025 | `dc4d4bd1d09d48e5dfbdbe79c30bc9db2ccf8deb9d10c4e21688fce7489db630` |
+| svg-live2d-studio-source.zip | 42,470,087 | `53b550d697b815fdf770829fcfd8381298d9af260190c7d3a6448566ff773f6c` |
 
-Chrome 158.0.8127.91 在断网模式从菜单打开 8 份工程，核验 419 个清单文件。随包源码逐字节重建 16 个编辑器与播放器入口。同姿态的 24 对画面逐像素一致，所有工程的实际编辑、撤销、重做、下载、重开通过。外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
+Chrome 158.0.8127.108 在断网模式从菜单打开 11 份工程，核验 497 个清单文件。随包源码逐字节重建 22 个编辑器与播放器入口。同姿态的 33 对画面逐像素一致，所有工程的实际编辑、撤销、重做、下载、重开通过。外部请求数为 0。[逐工程画幅和像素摘要](release-validation.json)
