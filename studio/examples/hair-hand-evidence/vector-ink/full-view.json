@@ -1,0 +1,189 @@
+{
+  "registration": "05d95f0",
+  "observations": [
+    {
+      "path": "native-path-13",
+      "frame": 31,
+      "anchor": 35,
+      "studioVsFull": {
+        "n": 5,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "studioVsTile": {
+        "n": 5,
+        "p95": 74.6,
+        "max": 86.0
+      },
+      "tileVsFull": {
+        "n": 5,
+        "p95": 74.6,
+        "max": 86.0
+      },
+      "mode": "sample"
+    },
+    {
+      "path": "native-path-13",
+      "frame": 31,
+      "anchor": 35,
+      "studioVsFull": {
+        "n": 5,
+        "p95": 27.999999999999993,
+        "max": 35.0
+      },
+      "studioVsTile": {
+        "n": 5,
+        "p95": 46.599999999999994,
+        "max": 51.0
+      },
+      "tileVsFull": {
+        "n": 5,
+        "p95": 74.6,
+        "max": 86.0
+      },
+      "rendering": [
+        "bezier-paths",
+        "source-affine"
+      ],
+      "mode": "path"
+    },
+    {
+      "path": "native-path-14",
+      "frame": 6,
+      "anchor": 26,
+      "studioVsFull": {
+        "n": 14,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "studioVsTile": {
+        "n": 14,
+        "p95": 25.0,
+        "max": 25.0
+      },
+      "tileVsFull": {
+        "n": 14,
+        "p95": 25.0,
+        "max": 25.0
+      },
+      "mode": "sample"
+    },
+    {
+      "path": "native-path-14",
+      "frame": 6,
+      "anchor": 26,
+      "studioVsFull": {
+        "n": 14,
+        "p95": 20.099999999999998,
+        "max": 24.0
+      },
+      "studioVsTile": {
+        "n": 14,
+        "p95": 22.099999999999998,
+        "max": 26.0
+      },
+      "tileVsFull": {
+        "n": 14,
+        "p95": 25.0,
+        "max": 25.0
+      },
+      "rendering": [
+        "bezier-paths",
+        "source-affine"
+      ],
+      "mode": "path"
+    },
+    {
+      "path": "native-path-15",
+      "frame": 4,
+      "anchor": 13,
+      "studioVsFull": {
+        "n": 10,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "studioVsTile": {
+        "n": 10,
+        "p95": 10.549999999999999,
+        "max": 11.0
+      },
+      "tileVsFull": {
+        "n": 10,
+        "p95": 10.549999999999999,
+        "max": 11.0
+      },
+      "mode": "sample"
+    },
+    {
+      "path": "native-path-15",
+      "frame": 4,
+      "anchor": 13,
+      "studioVsFull": {
+        "n": 10,
+        "p95": 9.549999999999999,
+        "max": 10.0
+      },
+      "studioVsTile": {
+        "n": 10,
+        "p95": 20.099999999999998,
+        "max": 21.0
+      },
+      "tileVsFull": {
+        "n": 10,
+        "p95": 10.549999999999999,
+        "max": 11.0
+      },
+      "rendering": [
+        "bezier-paths",
+        "source-affine"
+      ],
+      "mode": "path"
+    },
+    {
+      "path": "native-path-16",
+      "frame": 25,
+      "anchor": 4,
+      "studioVsFull": {
+        "n": 11,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "studioVsTile": {
+        "n": 11,
+        "p95": 39.5,
+        "max": 42.0
+      },
+      "tileVsFull": {
+        "n": 11,
+        "p95": 39.5,
+        "max": 42.0
+      },
+      "mode": "sample"
+    },
+    {
+      "path": "native-path-16",
+      "frame": 25,
+      "anchor": 4,
+      "studioVsFull": {
+        "n": 11,
+        "p95": 10.0,
+        "max": 11.0
+      },
+      "studioVsTile": {
+        "n": 11,
+        "p95": 32.0,
+        "max": 33.0
+      },
+      "tileVsFull": {
+        "n": 11,
+        "p95": 39.5,
+        "max": 42.0
+      },
+      "rendering": [
+        "bezier-paths",
+        "source-affine"
+      ],
+      "mode": "path"
+    }
+  ]
+}

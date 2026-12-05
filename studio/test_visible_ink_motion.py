@@ -39,8 +39,9 @@ def group_with_id(node,id_):
         if match is not None:return match
 
 
-def observe_ink(browser,work,spec,path_id,score=score_positions):
+def observe_ink(browser,work,spec,path_id,score=score_positions,render=None):
     model=json.loads((AREA/spec['sourceProject']).read_bytes())
+    if render:model['rig']['meshLinks'][0]['render']=render
     paint=group_with_id(model['source']['svg'],PAINT)
     ids=[n[1]['id'] for n in paint[2:] if isinstance(n,list)]
     reference=original_reference(browser,AREA/spec['art'],ids.index(path_id),spec['truthSize'],work)
@@ -48,16 +49,23 @@ def observe_ink(browser,work,spec,path_id,score=score_positions):
     file=work/'isolated.json';file.write_text(json.dumps(model),encoding='utf8')
     html=work/'view.html';pack(file,html)
     pg=truth_page(browser,html,spec['pixelSize'],geometry=True)
+    methods=set()
     def maps(t):
-        return {PAINT:pg.evaluate('t=>renderTruth(t).modeling.meshes["strand-paint-lines"].surfaceMap',t)}
+        mesh=pg.evaluate('t=>renderTruth(t).modeling.meshes["strand-paint-lines"]',t)
+        report=mesh.get('rendering')
+        if report:methods.add(report.get('reason',report['method']))
+        return {PAINT:mesh['surfaceMap']}
     def frame(t):return maps(t),premul(capture(pg))
     x,y,w,h=spec['view'];step=spec['rowStepSvg']
     cfg={'view':spec['view'],'anchors':{PAINT:[[x,k] for k in range(y+step,y+h,step)]}}
-    try:return score(spec,cfg,path_id,reference,maps(0),frame)
+    try:
+        result=score(spec,cfg,path_id,reference,maps(0),frame)
+        if render:result['rendering']=sorted(methods)
+        return result
     finally:pg.close()
 
 
-def main(output):
+def main(output,render=None):
     spec=json.loads((AREA/'ink-position-protocol.json').read_bytes())
     for name,key in [('sourceProject','projectSha256LF'),('art','svgSha256LF')]:
         actual=hashlib.sha256((AREA/spec[name]).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
@@ -66,13 +74,14 @@ def main(output):
     with tempfile.TemporaryDirectory() as folder,sync_playwright() as api,browser_for(api) as browser:
         for id_ in spec['testedPaths']:
             work=Path(folder)/id_;work.mkdir()
-            result=observe_ink(browser,work,spec,id_);rows.append(result)
-            print(id_,{k:result.get(k) for k in ('uniqueAnchors','attempted','located','maxPx','nonuniqueCrossings','passedTwoPx')},flush=True)
+            result=observe_ink(browser,work,spec,id_,render=render);rows.append(result)
+            print(id_,{k:result.get(k) for k in ('uniqueAnchors','attempted','located','maxPx','nonuniqueCrossings','passedTwoPx','rendering')},flush=True)
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps({'registration':'f61e98f','strokes':rows},separators=(',',':'))+'\n',encoding='utf8')
+    output.write_text(json.dumps({'registration':'05d95f0' if render else 'f61e98f','strokes':rows},separators=(',',':'))+'\n',encoding='utf8')
     return all(row['passedTwoPx'] is True and row['shiftedControl']['rejected'] for row in rows)
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path)
-    raise SystemExit(0 if main(p.parse_args().output) else 1)
+    p.add_argument('--render',choices=['path']);args=p.parse_args()
+    raise SystemExit(0 if main(args.output,args.render) else 1)

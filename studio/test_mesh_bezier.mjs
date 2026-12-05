@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {materialPathCompiler,drawMaterialPath,simpleDiskBoundary} from './mesh-bezier.mjs';
+import {pathSegments} from './path-data.mjs';
+import {segmentPoint} from './path-topology.mjs';
+import {at,unit} from './geometry.mjs';
+
+const mesh={vertices:[[0,0],[10,0],[10,10],[0,10]],triangles:[[0,1,2],[0,2,3]]};
+const compile=materialPathCompiler(mesh);
+const matrices=[unit,[.75,-.25,.25,1.25,0,0]];
+const close=(a,b)=>assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<2e-6,[a,b]);
+
+test('a filled cubic crosses a shared diagonal three times and maps all subcurves continuously',()=>{
+  // x increases linearly. y-x has roots at .2, .5, .8.
+  const start=[1,.6],d='M1 .6 C3 3.7 5 4.3 7 7.4 L7 1Z';
+  const source=pathSegments(d)[1],pieces=compile(d);
+  const curves=pieces.filter(p=>p.points?.length===4);
+  assert.deepEqual(curves.map(p=>p.face),[0,1,0,1]);
+  const posed=pathSegments(drawMaterialPath(pieces,matrices)).filter(p=>p.type==='C');
+  for(let i=0;i<curves.length;i++){
+    const pts=curves[i].points,t0=(pts[0][0]-start[0])/6,t1=(pts.at(-1)[0]-start[0])/6;
+    for(let n=0;n<=256;n++){
+      const t=n/256,original=segmentPoint(source,t0+t*(t1-t0));
+      close(segmentPoint(posed[i],t),at(matrices[original[1]>original[0]?1:0],original));
+    }
+  }
+});
+
+test('tangency, shared edges, relative quadratics, smooth controls and several filled subpaths',()=>{
+  const pieces=compile('m1 2q2 0 4 4t3 2z M2 2l5 5h1z');
+  assert.equal(pieces.filter(p=>p.type==='Z').length,2);
+  const tangent=compile('M1 2 Q3 2 5 6 Z').filter(p=>p.points?.length===3);
+  assert.equal(tangent.length,1);assert.equal(tangent[0].face,1);
+  assert.ok(!drawMaterialPath(pieces,matrices).includes('NaN'));
+  assert.throws(()=>compile('M1 2Q50 -20 8 6Z'),/网格/);
+  assert.throws(()=>compile('M1 1A1 2 0 0 0 3 2Z'),/椭圆弧/);
+});
+
+
+test('a self-crossing rim, an annular mesh and disconnected meshes cannot render as one filled disk',()=>{
+  const disk=simpleDiskBoundary(mesh);
+  assert.ok(disk(mesh.vertices));assert.ok(!disk([[0,0],[10,10],[10,0],[0,10]]));
+  const v=[...mesh.vertices,[3,3],[7,3],[7,7],[3,7]];
+  const ring={vertices:v,triangles:[[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]]};
+  assert.ok(!simpleDiskBoundary(ring)(v));
+  assert.ok(!simpleDiskBoundary({vertices:v,triangles:[[0,1,2],[4,5,6]]})(v));
+});

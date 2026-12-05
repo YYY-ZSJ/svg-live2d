@@ -11,6 +11,7 @@ export function meshLinkSource(rig,link){
 export function checkMeshLinks(rig,index,requireDrawing){
   const skins=rig.skins??[],links=rig.meshLinks??[],targets=new Set();
   for(const link of links){
+    if(link.render!=null&&!['path','sample'].includes(link.render))throw Error('链接材质绘制方式应为 path 或 sample');
     requireDrawing(link.target);const master=meshLinkSource(rig,link);
     if(!master)throw Error('链接材质需要已有主网格蒙皮或发束曲线 '+link.id);
     requireDrawing(master.target);const source=index.get(master.target),target=index.get(link.target);
@@ -36,7 +37,7 @@ export function meshLinkFrame(link,record,master){
   const {vertices,triangles}=master.skin.mesh,reflected=map[0]*map[3]-map[1]*map[2]<0;
   const mesh={vertices:vertices.map(p=>at(back,p)),triangles:reflected?triangles.map(([a,b,c])=>[a,c,b]):triangles};
   const rootToRoot=link.materialToSource?mul(record.root,mul(back,master.rootInverse)):unit;
-  return {master,mesh,rootToRoot};
+  return {master,mesh,rootToRoot,render:link.render};
 }
 
 export function linkedSurface(record,masterPoints,toLocal,ancestor){

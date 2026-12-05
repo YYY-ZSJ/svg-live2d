@@ -11,6 +11,8 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
   const sourceKind=field(panel,'材质形变来源',tag('select'));
   sourceKind.add(new Option('蒙皮网格','skin'));sourceKind.add(new Option('发束曲线','curve'));
   const master=field(panel,'共享主网格',tag('select')),resource=field(panel,'裁剪或蒙版资源',tag('select'));
+  const render=field(panel,'链接材质绘制方式',tag('select'));
+  render.add(new Option('采样原 SVG','sample'));render.add(new Option('分段矢量笔触（实色路径）','path'));
   const bone=field(panel,'附件运动骨',tag('select')),points=field(panel,'附件局部坐标',tag('input')),angle=field(panel,'点附件方向',tag('input'));
   angle.type='number';angle.step='any';
   const slot=field(panel,'启用附件的插槽',tag('select')),choice=field(panel,'启用附件的选项',tag('select'));
@@ -19,7 +21,7 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
   const hide=(e,value)=>{e.parentElement.hidden=value;};
   function toggle(){
     const linked=category==='meshLink',clip=!linked&&type.value==='clip';
-    hide(type,linked);hide(sourceKind,!linked);hide(master,!linked);hide(target,!linked&&!clip);pick.hidden=!linked&&!clip;hide(resource,!clip);
+    hide(type,linked);hide(sourceKind,!linked);hide(master,!linked);hide(render,!linked);hide(target,!linked&&!clip);pick.hidden=!linked&&!clip;hide(resource,!clip);
     hide(bone,linked||clip);hide(points,linked||clip);hide(angle,linked||type.value!=='point');
     hide(slot,linked);hide(choice,linked||!slot.value);
   }
@@ -36,6 +38,7 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
       let value;
       if(category==='meshLink'){
         value={...editing,id:id.value,target:target.value,source:master.value};
+        if(render.value==='path')value.render='path';else delete value.render;
         if(sourceKind.value==='curve')value.sourceKind='curve';else delete value.sourceKind;
       }else{
         value={id:id.value,kind:type.value};
@@ -50,14 +53,16 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
   function report(r){
     if(panel.hidden||!editing)return;
     const a=r?.modeling?.attachments?.[editing.id];
-    const text=category==='attachment'&&a?(a.active?'启用　':'停用　')+JSON.stringify(a.point??a.points??a.resource):'';
+    const rendering=r?.modeling?.meshes?.[editing.target]?.rendering;
+    const method={'bezier-paths':'分段矢量笔触','source-affine':'原稿仿射','svg-sampling':'原生材质采样'};
+    const text=category==='meshLink'&&rendering?(method[rendering.method]+(rendering.reason?' · '+rendering.reason:'')):category==='attachment'&&a?(a.active?'启用　':'停用　')+JSON.stringify(a.point??a.points??a.resource):'';
     if(live.textContent!==text)live.textContent=text;
   }
   return {refresh(kind,item){
     panel.hidden=!['attachment','meshLink'].includes(kind);if(panel.hidden)return;
     if(kind===category&&editing===item)return;category=kind;editing=item;
     id.value=item?.id??'';target.value=item?.target??selected()??'';
-    type.value=item?.kind??'point';sourceKind.value=item?.sourceKind??'skin';masters(item?.source);
+    type.value=item?.kind??'point';sourceKind.value=item?.sourceKind??'skin';render.value=item?.render??'sample';masters(item?.source);
     options(resource,[...index()].filter(([,node])=>['mask','clipPath'].includes(node[0])).map(([key])=>key),item?.resource);
     options(bone,(model().rig.bones??[]).map(b=>b.id),item?.bone??'','SVG 根坐标');points.value=JSON.stringify(item?.point??item?.points??[0,0]);angle.value=item?.angle??0;
     options(slot,(model().rig.slots??[]).map(s=>s.id),item?.when?.slot??'','始终启用');setChoice(item?.when?.choice);live.textContent='';report(observe());

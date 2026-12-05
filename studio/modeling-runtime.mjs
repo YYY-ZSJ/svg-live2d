@@ -9,6 +9,7 @@ import {makeCurveRig,curveEdge,matchEdge} from './skin-curve.mjs';
 import {makeCurveSheets} from './skin-curve-sheet.mjs';
 import {bindPathGuides} from './skeleton-path-dom.mjs';
 import {bindSlots} from './modeling-outfits.mjs';
+import {makeLinkedPathSurface} from './mesh-path-surface.mjs';
 import {meshLinkFrame,meshLinkSource,linkedSurface} from './modeling-mesh-links.mjs';
 import {bindAttachments} from './modeling-attachments.mjs';
 import {propertySampler} from './property-tracks.mjs';
@@ -111,7 +112,7 @@ function showSurface(r,{affine,motion,opacity,visible,posedVertices},slot,ensure
     r.tiles?.clear();r.direct(nearUnit(affine)?null:affine);
   } else {
     r.direct(null);
-    r.tiles??=ensureMesh(r);r.tiles.apply(motion.matrices,posedVertices);
+    r.tiles??=ensureMesh(r);r.tiles.apply(motion.matrices,posedVertices,motion.folds);
   }
   r.visibility(opacity,visible,slot);
 }
@@ -174,7 +175,8 @@ export function mountModeling(svg,model) {
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
-    return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet));
+    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet));
+    return r.link?.render==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample):sample();
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {
     guides.reset();
@@ -200,6 +202,7 @@ export function mountModeling(svg,model) {
       }
       if (result.motion) {
         meshes[r.id]={triangles:result.motion.matrices.length,affine:Boolean(result.affine)};
+        if(r.link?.render==='path')meshes[r.id].rendering=r.tiles?.rendering??{method:'source-affine'};
         if (inspectGeometry) {
           const {vertices:source,triangles}=r.skin.mesh;
           const screen=result.affine?six(r.node.getScreenCTM()):mul(six(r.tiles.holder.parentElement.getScreenCTM()),r.local);

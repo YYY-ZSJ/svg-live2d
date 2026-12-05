@@ -27,3 +27,15 @@ python -B -X utf8 studio/test_visible_ink_motion.py ./鼠耳内纹定位.json
 ```powershell
 python -B -X utf8 studio/test_ink_density.py ./原笔触同密度诊断.json
 ```
+
+
+**全画幅复核与矢量导出。** 在四个各自差异最大的原画点，改用实际 1024×768 的完整视窗，只对原画作该三角的仿射，再读取同一组 5、14、10、11 个内点。原采样与完整视窗的最大 alpha 差全为 0；小视窗与完整视窗相差 86、25、11、42。先前的这四个峰值由对照取景产生，此结果只覆盖登记的极值帧与点。[完整视窗逐项对照](vector-ink/full-view.json)
+
+新选项按原画贝塞尔曲线与各条实际网格边的交点精确拆段。实色笔触的姿态导出保留原 ID 和可编辑的 d。在原材质组实测 15 支笔，保存重开和撤销重做通过，编辑过的笔触导出后独立打开与运行时逐像素一致。渐变退回 SVG 采样并在建模面板说明原因。用同一 108 个锚、同一组 49 姿态比较，分段绘制漏测 220/5,292（原采样 206），四支笔峰差 6.764、7.998、5.901、1.529 像素，前三支仍超出 2 像素。分段画法作为单独的姿态路径输出选项，默认仍使用原方式。[已编辑工程](vector-ink/edited-ink.svgrig.json) · [编辑和导出验收](vector-ink/editor.json) · [同条件定位](vector-ink/positions.json) · [采样明细](vector-ink/density.json)
+
+```powershell
+node --test studio/test_mesh_bezier.mjs
+python -B -X utf8 studio/test_mesh_path_editor.py ./发纹编辑
+python -B -X utf8 studio/test_ink_full_view.py ./全视窗原画对照.json
+python -B -X utf8 studio/test_visible_ink_motion.py ./分段矢量定位.json --render path
+```

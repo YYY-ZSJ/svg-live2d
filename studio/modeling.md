@@ -285,3 +285,14 @@ python studio/test_modeling_seam_editor.py studio/modeling-evidence --project st
 [鞋面双轴工程](examples/corrective-evidence/shoe.svgrig.json)和[命令](examples/corrective-evidence/commands.json)使用 Lionel Allorge 的 CC BY-SA 3.0 角色；保留原工程署名并加入两轴局部修正。[原作与许可](examples/creation-evidence/README.md) · [成品三姿态](examples/corrective-evidence/poses.png) · [解析权重对照](examples/corrective-evidence/checks.json)
 
 从仓库根目录运行 `python -B -X utf8 studio/test_form_influence.py ./修正形验收`。
+
+
+### 将共享表面的实色笔触导出为路径
+
+在“参数形状、骨骼与附件”选择共享材质，设置“链接材质绘制方式”。默认使用原 SVG 材质采样。选择“分段矢量笔触”可把非线性姿态保存为沿网格边分段、包含原始对象 ID 的贝塞尔路径。修改源节点会重新建立分段。根组和内部实色路径支持局部矩阵、透明度与填充规则。资源填充、原生描边、椭圆弧、局部裁剪、动态材质、网格外的笔触及翻折等情况由原生采样处理。面板与姿态查询同时给出实际画法和回退原因。[可编辑发纹和像素对照](examples/hair-hand-evidence/README.md)
+
+```js
+const link = studio.snapshot().rig.meshLinks.find(item => item.id === 'paint-link')
+studio.dispatch({op:'meshLink.set', value:{...link, render:'path'}})
+studio.preview({swing:14}).modeling.meshes[link.target].rendering
+```

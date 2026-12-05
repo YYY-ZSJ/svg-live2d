@@ -1,0 +1,22 @@
+{
+  "extentDegrees": [
+    -14,
+    14
+  ],
+  "pathCount": 15,
+  "sourceRestored": true,
+  "saveReopenUndoRedo": true,
+  "gradientFallback": {
+    "method": "svg-sampling",
+    "reason": "材质含原生描边或非实色填充"
+  },
+  "exportedPoseRetainsStrokeId": "native-path-16",
+  "directlyOpenedSvgVsRuntime": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "editedRest": "M72 472 C88.7 477.5 103 478.6 117.4 472.7 C105.4 480.5 87.3 479.4 72 472 Z",
+  "posedCommands": 207
+}
