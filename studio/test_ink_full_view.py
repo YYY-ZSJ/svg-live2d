@@ -69,7 +69,7 @@ def run(output):
                 result=observe_ink(browser,work,spec,path,score,render)
                 results.append({**result,'mode':render or 'sample'})
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps({'registration':'05d95f0','observations':results},indent=2)+'\n',encoding='utf8')
+    output.write_text(json.dumps({'registration':'05d95f0','observations':results},indent=2)+'\n',encoding='utf8',newline='\n')
     for row in results:print(row['path'],row['mode'],row['studioVsFull'],row['tileVsFull'])
 
 

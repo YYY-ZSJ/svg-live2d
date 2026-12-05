@@ -1,5 +1,6 @@
-"""At matched pixel density, render an independent tile of the original SVG for each material triangle."""
+"""Compare each material triangle with an independent native render at the same pixel density."""
 from collections import Counter
+from ink_full_reference import FullReference
 import math
 
 import numpy as np
@@ -44,10 +45,13 @@ def metrics(values):
     return {'n':len(values),'p95':float(np.percentile(values,95)) if values else None,'max':max(values,default=None)}
 
 
-def observe(browser,work,spec,cfg,path,ref,rest,frame,side):
+def observe(browser,work,spec,cfg,path,ref,rest,frame,side,full_group=None):
     sites=anchors(spec,cfg,ref,rest);count=len(sites);columns=min(8,max(1,count));rows=math.ceil(count/columns)
-    oracle=browser.new_page(viewport={'width':columns*side,'height':max(1,rows)*side})
-    oracle.goto((work/'reference.svg').as_uri());oracle.evaluate(INSTALL,[columns,rows,side])
+    if full_group:
+        oracle=FullReference(browser,work/'reference.svg',spec['pixelSize'],full_group)
+    else:
+        oracle=browser.new_page(viewport={'width':columns*side,'height':max(1,rows)*side})
+        oracle.goto((work/'reference.svg').as_uri());oracle.evaluate(INSTALL,[columns,rows,side])
     view=np.array(cfg['view']);scale=spec['displaySide']/view[2]
     dr=.5/scale;steps=np.arange(-spec['searchRadiusDisplayPx'],spec['searchRadiusDisplayPx']+.001,1/spec['subpixelsPerPixel'])
     gradients=[]
@@ -66,9 +70,13 @@ def observe(browser,work,spec,cfg,path,ref,rest,frame,side):
             horizontal=A[0]/np.linalg.norm(A[0]);normal=np.linalg.solve(A,np.array(gradients[i]));normal/=np.linalg.norm(normal)
             tiles.append([box,transform.ravel().tolist()])
             locations.append((point,origin,(posed-view[:2])*scale,horizontal,normal,level,sign))
-        oracle.evaluate('v=>referenceTiles(v)',tiles);sheet=premul(capture(oracle));frame_errors=[]
+        if full_group:references=oracle.tiles(tiles,locations,side)
+        else:
+            oracle.evaluate('v=>referenceTiles(v)',tiles);sheet=premul(capture(oracle))
+            references=[sheet[(i//columns)*side:(i//columns+1)*side,(i%columns)*side:(i%columns+1)*side] for i in range(count)]
+        frame_errors=[]
         for i,(point,origin,triangle,horizontal,normal,level,sign) in enumerate(locations):
-            x,y=(i%columns)*side,(i//columns)*side;tile=sheet[y:y+side,x:x+side]
+            tile=references[i]
             px,py=origin;actual=image[py:py+side,px:px+side];center=point-origin
             gy,gx=np.mgrid[:side,:side];grid=np.column_stack([gx.ravel()+.5,gy.ravel()+.5])
             interior=(np.linalg.norm(grid-center,axis=1)<=2)&corners_clear(grid+origin,triangle,1)

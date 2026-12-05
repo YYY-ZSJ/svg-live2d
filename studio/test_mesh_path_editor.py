@@ -58,7 +58,7 @@ def run(out):
         evidence={'extentDegrees':[-14,14],'pathCount':extreme[0]['paths'],'sourceRestored':True,
                   'saveReopenUndoRedo':True,'gradientFallback':fallback,'exportedPoseRetainsStrokeId':stroke,
                   'directlyOpenedSvgVsRuntime':diff,'editedRest':edit_rest,'posedCommands':len(edit[1].split())}
-        (out/'editor.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+        (out/'editor.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
         print(evidence)
 
 

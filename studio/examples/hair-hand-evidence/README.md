@@ -39,3 +39,10 @@ python -B -X utf8 studio/test_mesh_path_editor.py ./发纹编辑
 python -B -X utf8 studio/test_ink_full_view.py ./全视窗原画对照.json
 python -B -X utf8 studio/test_visible_ink_motion.py ./分段矢量定位.json --render path
 ```
+
+
+扩展到同一批全部 49 帧和 108 个锚后，全画幅原生仿射也缺少原渲染的全部 206 个水平交点。四支原笔各自有 19,002、21,515、8,403、4,923 个符合三角内部与锚距约束的像素，alpha 峰差分别为 0、0、0、1/255。跨过三角的搜索窗仍包含非仿射变化。第二支的法向搜索会遇到多条邻线，仍有 6.731 像素最大匹配差；原先三支超限的定位成绩完整保留。[全画幅 5,292 次诊断](full-viewport-density.json)
+
+```powershell
+python -B -X utf8 studio/test_ink_density.py ./完整视窗原画.json --full
+```

@@ -77,7 +77,7 @@ def main(output,render=None):
             result=observe_ink(browser,work,spec,id_,render=render);rows.append(result)
             print(id_,{k:result.get(k) for k in ('uniqueAnchors','attempted','located','maxPx','nonuniqueCrossings','passedTwoPx','rendering')},flush=True)
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps({'registration':'05d95f0' if render else 'f61e98f','strokes':rows},separators=(',',':'))+'\n',encoding='utf8')
+    output.write_text(json.dumps({'registration':'05d95f0' if render else 'f61e98f','strokes':rows},separators=(',',':'))+'\n',encoding='utf8',newline='\n')
     return all(row['passedTwoPx'] is True and row['shiftedControl']['rejected'] for row in rows)
 
 
