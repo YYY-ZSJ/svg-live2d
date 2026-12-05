@@ -6,6 +6,7 @@ import {addInkPanel} from './ink-companion-panel.mjs';
 import {addStructureComparison} from './structure-compare-panel.mjs';
 import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
+import {mountLimbPanel} from './limb-binding-panel.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs}) {
   const panel=document.createElement('details');
@@ -109,5 +110,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
   picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});
   field('link').onchange=continuation;
-  refresh();return refresh;
+  const limbHost=document.createElement('div');host.append(limbHost);
+  const updateLimb=mountLimbPanel({host:limbHost,model,selected,dispatch,preview,restore,notify,service});
+  refresh();return ()=>{refresh();updateLimb();};
 }

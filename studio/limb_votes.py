@@ -33,6 +33,20 @@ def family(name):
     return side, "arm" if segment in ("forearm", "upper-arm") else "leg"
 
 
+def missing_distal_reach(by_name, xx, yy, frame_radius):
+    # A discarded wrist/ankle removes a real competitor. Its absent segment can still reach the local paint.
+    reach={key:np.zeros(xx.shape,bool) for key in ("arm","leg")}
+    for side in ("left","right"):
+        for group,chain in (("arm",("shoulder","elbow","wrist")),("leg",("hip","knee","ankle"))):
+            entries=[by_name.get(side+"_"+key) for key in chain]
+            known=[e is not None and e["xy"] is not None and e["response"]>=MIN_JOINT for e in entries]
+            if known!=[True,True,False]:continue
+            proximal,joint=(np.asarray(e["xy"]) for e in entries[:2])
+            radius=np.linalg.norm(joint-proximal)+frame_radius
+            reach[group]|=np.hypot(xx-joint[0],yy-joint[1])<=radius
+    return reach
+
+
 def fields(joints, material, fine, uncertain, part_names):
     h, w = material.shape
     yy, xx = np.indices((h, w), dtype=np.float32)
@@ -41,6 +55,8 @@ def fields(joints, material, fine, uncertain, part_names):
     distance, scores, axes = [], [], {}
     semantic = {i: semantic_family(name) for i, name in enumerate(part_names)}
     valid_material = ~uncertain & np.isin(material, (1, 2))
+    frame_radius=RADIUS_FRAME*np.hypot(w,h)
+    unresolved=missing_distal_reach(by_name,xx,yy,frame_radius)
     for name, start, end in SEGMENTS:
         a, b = by_name.get(start), by_name.get(end)
         if not a or not b or a["xy"] is None or b["xy"] is None or min(a["response"], b["response"]) < MIN_JOINT:
@@ -53,7 +69,7 @@ def fields(joints, material, fine, uncertain, part_names):
         t = ((xx-p[0])*u[0]+(yy-p[1])*u[1]) / length**2
         along = np.clip(t, 0, 1)
         d = np.hypot(xx-p[0]-along*u[0], yy-p[1]-along*u[1]).astype(np.float32)
-        radius = max(RADIUS_FRAME*np.hypot(w,h), RADIUS_LENGTH*length)
+        radius = max(frame_radius, RADIUS_LENGTH*length)
         score = np.exp(-.5 * (d/radius)**2)
         # Both sides share an elbow/knee. Favor the segment interior over its backward extrapolation.
         score *= np.clip(1 + .8*np.minimum(0, t), .35, 1)
@@ -63,8 +79,15 @@ def fields(joints, material, fine, uncertain, part_names):
         for code, label in semantic.items():
             if label is not None:
                 score *= np.where(fine != code, 1., 1. if label == agreement else .54)
+        if name.endswith("shin"):
+            foot=part_names.index(agreement[0]+"_shoe")
+            # Shoes extend past and sideways from the ankle. Require both a side-labelled shoe pixel
+            # and the matching terminal joint in its neighborhood, before treating it as an attachment.
+            distal=(fine==foot)&(np.hypot(xx-q[0],yy-q[1])<=2*radius)
+            score=np.maximum(score,np.where(distal,1.,0.))
         # A cuff near a wrist may have only the generic clothing label. Its distance still counts.
         score *= .76 + .24 * np.clip(min(a["response"], b["response"]), 0, 1)
+        score=np.where(unresolved[agreement[1]],0,score)
         scores.append(np.where(valid_material, score, 0).astype(np.float32))
         distance.append(d)
         axes[name] = {"root": a["xy"], "tip": b["xy"], "joints": [start, end],
@@ -79,6 +102,13 @@ def fields(joints, material, fine, uncertain, part_names):
     first = np.take_along_axis(scores, best[None], axis=0)[0]
     second = np.take_along_axis(scores, order[-2][None], axis=0)[0] if len(names)>1 else 0
     accepted = (first >= MIN_PIXEL_SCORE) & (first-second >= MIN_PIXEL_GAP)
+    # A forearm running over a missing shin, for example, needs independent same-side paint
+    # evidence before removing the missing limb opens a large artificial lead.
+    for i,name in enumerate(names):
+        side,group=family(name)
+        support=np.isin(fine,[k for k,label in semantic.items() if label==(side,group)])
+        other="leg" if group=="arm" else "arm"
+        accepted&=~((best==i)&unresolved[other]&~support)
     nearest = np.argmin(distance, axis=0)
     # Strong baseline uses the parser's anatomical side and nearest subsegment of that family.
     exact = np.full((h,w), -1, np.int8)

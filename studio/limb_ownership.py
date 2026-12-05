@@ -10,7 +10,7 @@ import numpy as np
 from limb_votes import fields, plurality, summarize
 from vision_structure import HERE, Models, PARTS, analyze, grab, project_point
 
-METHOD = "visible-limb-rgb-pose/1"
+METHOD = "visible-limb-rgb-pose/2"
 
 
 def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None):
@@ -61,7 +61,7 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
 
 def measure(path, long_side=512, queries=(), *, offline=True):
     project=json.loads(path.read_bytes())
-    rgb,codes,table=grab(path,project["view"],long_side,offline=offline)
+    rgb,codes,table=grab(path,project["view"],long_side,offline=True)
     scene,arrays=analyze(rgb,Models(portrait=False,depth=False,offline=offline))
     out=observations(project,rgb,codes,table,scene,arrays,queries)
     out["sourceFingerprint"]=json.loads(subprocess.check_output(

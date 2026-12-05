@@ -90,6 +90,14 @@ export function planContactBinding(model,index,cmd){
   const review={source:'local-confirmation',target:cmd.target,mode:cmd.binding.mode,
     previous:{skin:skin?.id??null,curve:curve?.id??null},skin:next?.id??null,note:cmd.note,sourceFingerprint:fingerprint,revision:model.revision};
   if(cmd.binding.mode==='rigid')review.bone=cmd.binding.bone;
+  if(cmd.limbChoice){
+    const report=model.structure.limbOwnership,observation=report?.parts.find(p=>p.target===cmd.target);
+    const {segment,existingBone}=cmd.limbChoice;
+    if(cmd.binding.mode!=='rigid'||report?.sourceFingerprint!==fingerprint||!observation||!Object.hasOwn(report.axes,segment)||
+       typeof existingBone!=='boolean')throw Error('所选肢体归属缺少当前原稿观测');
+    review.limb={segment,modelChoice:observation.selected,source:report.jointSource,method:report.method,
+      rgbSha256:report.rgbSha256,axisSource:existingBone?'specified-rig-bone':'observed-joints',visiblePixels:observation.visiblePixels};
+  }
   if(cmd.binding.mode==='anchors')review.anchors=structuredClone(cmd.binding.anchors);
   const contacts=[...(part.contactBindings??[]).filter(c=>c.target!==cmd.target),review];
   deltas.push(setValue(model,['structure','parts',partIndex],{...part,...(Object.hasOwn(cmd,'owner')?{owner:cmd.owner}:{}),contactBindings:contacts}));

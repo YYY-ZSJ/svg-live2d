@@ -9,6 +9,7 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
+import {checkLimbOwnership,importLimbOwnership} from './limb-binding.mjs';
 
 const supported=new Set(['skin','body','face','hair','strand','clothing','accessory','unknown','background']);
 const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]<=a[2]&&a[1]<=a[3];
@@ -17,6 +18,7 @@ const reviewFingerprint=(review,structure)=>Object.hasOwn(review??{},'sourceFing
 export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
   checkSourceStrokes(model,index);
+  checkLimbOwnership(model,index);
   for(const cache of [s.nativeOrders,s.materialOrders])if(cache)checkNativeOrders(cache,cache.sourceFingerprint===sourceFingerprint(model)?index:null);
   if(s.schema!==1||s.space!=='svg-rest-user'||s.sourceHash!==model.source.sha256||!Array.isArray(s.parts))throw Error('结构数据版本、坐标或原图不符');
   const ids=new Set();
@@ -49,6 +51,7 @@ export function checkStructure(model,index) {
 }
 export function planStructure(model,index,cmd) {
   if(cmd.op==='structure.strokeImport')return importStrokeRecord(model,index,cmd);
+  if(cmd.op==='structure.limbImport')return importLimbOwnership(model,index,cmd);
   const native=planNativeOrders(model,index,cmd);if(native)return native;
   if(cmd.op==='structure.addContinuation')return addLocalContinuation(model,cmd);
   if(cmd.op==='structure.part'){
@@ -74,6 +77,8 @@ export function planStructure(model,index,cmd) {
     preserveReviewedParts(model.structure,next);
     if(model.structure?.sourceStrokes)next.sourceStrokes=model.structure.sourceStrokes;
     else delete next.sourceStrokes;
+    if(model.structure?.limbOwnership)next.limbOwnership=model.structure.limbOwnership;
+    else delete next.limbOwnership;
     for(const key of ['nativeOrders','materialOrders']){
       if(model.structure?.[key])next[key]=model.structure[key];else delete next[key];
     }

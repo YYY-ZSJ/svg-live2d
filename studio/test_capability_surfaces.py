@@ -53,7 +53,7 @@ def run():
             url=server.stdout.readline().strip();assert url.startswith('http://127.0.0.1:')
             status,cat=call(url,'/api/capabilities');assert status==200
             live=operations(cat)
-            assert set(live)-set(ops)=={'transport','structure.vision','structure.animeVision','structure.animeRefine','structure.inkMeasure','structure.fromRaster','structure.reviewPaint','structure.nativeMeasure'}
+            assert set(live)-set(ops)=={'transport','structure.vision','structure.animeVision','structure.animeRefine','structure.inkMeasure','structure.limbMeasure','structure.fromRaster','structure.reviewPaint','structure.nativeMeasure'}
             assert cat['post']==['/api/command','/api/preview']
             for name in ('view.key','binding.rebind','constraint.move','motion-keys-shift'):
                 assert call(url,'/api/capabilities?op='+name)[1]['fields']==ops[name]['fields']
