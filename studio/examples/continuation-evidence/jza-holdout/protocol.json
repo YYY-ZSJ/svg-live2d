@@ -79,5 +79,23 @@
     }
   ],
   "success": "Measure all four protocol conditions without changing thresholds or omitting the no-partner endpoints. Independent preference for the new default-range rule only if no fewer of the original-author pairs survive and at least one false acceptance is eliminated; report count, alternatives, and geometry errors even if it fails. Extended range is a separate condition. No hidden-paint or segmentation generalization follows from supplied visible contours.",
-  "bindingCaseSelection": "First inferred hand-right connection at the extended range, else first case in protocol order with an inferred connection. Record false chosen connections in the evidence. All review is scripted; human time is uncollected."
+  "bindingCaseSelection": "First inferred hand-right connection at the extended range, else first case in protocol order with an inferred connection. Record false chosen connections in the evidence. All review is scripted; human time is uncollected.",
+  "preparedSha256": {
+    "prepared/hand-left/hidden-reference.json": "c5cf4adeb3ffbca1136dc330adf5356e30c1a02e44b70535b5b832be193a1697",
+    "prepared/hand-left/occluder.png": "a477cb85ab33862746b5d1bcab8e5b00cf2915cfc6a0e1484119c726748cdd3f",
+    "prepared/hand-left/visible.json": "488ab54c9bc811c35a36e9b14e158e47a7e14ced97955cce5256f353239594ca",
+    "prepared/hand-left/visible.svg": "767eec4506d888eb9b8485b1289a2eed0430596e2ae9693bf8c63c639d0d64cf",
+    "prepared/hand-lower/hidden-reference.json": "ecd83a249b44b6a622d937842af9cce472973dec33207a5406c1a3700dd32dbd",
+    "prepared/hand-lower/occluder.png": "227a1f82817bae4b3ceac4aae9582fcc30eb30ad0ce786f3f7ca98a1c9dab999",
+    "prepared/hand-lower/visible.json": "605d59664da24de5cfbef9e8d15edb856adaa1f4c42140d40062dccf41a1c3ad",
+    "prepared/hand-lower/visible.svg": "d060399ec6caa3b82888a37782514e575ba795793a7095d8558adb960fdd71a4",
+    "prepared/hand-right/hidden-reference.json": "e51cd1b29c0aee942b673968c2024b247a9e25374fac8fe174abba1be010974b",
+    "prepared/hand-right/occluder.png": "313f3f56ffadea50b6e5712d503c3650c59ef5f839de44f2af58d2280e6ddd6f",
+    "prepared/hand-right/visible.json": "8105b7c0c8552af9c5a4e0ea20158afc9c3f890f5bd8ef3d413494a8e7b4c92f",
+    "prepared/hand-right/visible.svg": "bf8a96d8a5daaea3a55b6c40605900a2a6c1a2d53cee3b7ffc228ff93ff3aa74",
+    "prepared/narrow-band/hidden-reference.json": "192151f4bc56c8ae9da72b8cd79d4b65e9c9d3ce6b67323ae5be48085031f665",
+    "prepared/narrow-band/occluder.png": "25dc154d2b38435cde51a0faed3429443fb4899d4569fe399b4cc28fb9287076",
+    "prepared/narrow-band/visible.json": "c847f0799bc48197d88187abf319af4071509067eb3e0801a4cc5f62d6410dfe",
+    "prepared/narrow-band/visible.svg": "3768036fd6d261d6fa61fed379e0252a02f1854b46cf2da048a85fae521ea439"
+  }
 }
