@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90">
+<rect id="skin" x="6" y="8" width="104" height="72" rx="10" fill="#bd896c"/>
+<g id="cuff"><rect id="backing" x="36" y="17" width="54" height="52" rx="6" fill="#476975"/>
+<rect id="print" x="36" y="17" width="54" height="52" rx="6" fill="#4c6f89"/></g>
+<rect id="right-skin" x="123" y="8" width="106" height="72" rx="10" fill="#bd896c"/>
+<rect id="other-surface" x="141" y="19" width="64" height="50" rx="4" fill="#725e45"/>
+<rect id="other-cuff" x="141" y="19" width="64" height="50" rx="4" fill="#4c6f89"/>
+</svg>

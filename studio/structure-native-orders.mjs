@@ -1,5 +1,7 @@
 import {setValue} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {materialBasis,materialInput,surfaceKinds} from './structure-material-input.mjs';
+import {digestText} from './resource-digest.mjs';
 import {svgStructure} from './structure-svg.mjs';
 
 const statuses=new Set(['candidate','confirmed','rejected']);
@@ -23,31 +25,47 @@ function checkRegion(region,w,h,view,index,seen){
 }
 
 export function checkNativeOrders(cache,index){
-  if(cache.schema!==1||cache.basis!=='svg-rest-paint-removal'||cache.space!=='svg-rest-user'
+  const materials=cache.basis===materialBasis;
+  if(cache.schema!==1||(!materials&&cache.basis!=='svg-rest-paint-removal')||cache.space!=='svg-rest-user'
     ||!hash(cache.sourceFingerprint)||!hash(cache.imageSha256)||!Number.isInteger(cache.sourceRevision)
     ||!Array.isArray(cache.view)||cache.view.length!==4||!cache.view.every(Number.isFinite)||cache.view[2]<=0||cache.view[3]<=0
     ||!Array.isArray(cache.pixelSize)||cache.pixelSize.length!==2||!cache.pixelSize.every(n=>Number.isInteger(n)&&n>0)
     ||![cache.candidates,cache.trials,cache.unsupported].every(Array.isArray))throw Error('原生局部测量格式无效');
-  const seen=new Set();for(const c of cache.candidates)checkRegion(c,...cache.pixelSize,cache.view,index,seen);
+  const ids=materials?new Set(surfaceKinds):index,seen=new Set();
+  if(materials){
+    if(!Array.isArray(cache.owners)||cache.owners.some(r=>!Array.isArray(r)||r.length!==3||!surfaceKinds.includes(r[1])||!r.every(x=>typeof x==='string'&&x.length))
+      ||new Set(cache.owners.map(r=>r[0])).size!==cache.owners.length||digestText(JSON.stringify(cache.owners))!==cache.materialFingerprint)
+      throw Error('材质归属记录或其指纹无效');
+    const targets=new Map(cache.owners.map(([id,kind])=>[id,kind]));
+    for(const c of cache.candidates)for(const [list,kind] of [[c.frontSources,c.front],[c.visibleNeighbors,c.behind]]){
+      if(!Array.isArray(list)||list.some(id=>targets.get(id)!==kind||(index&&!index.has(id))))throw Error('局部源材质引用无效');
+    }
+  }
+  for(const c of cache.candidates)checkRegion(c,...cache.pixelSize,cache.view,ids,seen);
 }
 
 export function planNativeOrders(model,index,cmd){
   if(!['structure.nativeImport','structure.nativeReview'].includes(cmd.op))return null;
-  const source=sourceFingerprint(model),old=model.structure?.nativeOrders;
+  const category=cmd.op==='structure.nativeImport'?cmd.value?.basis:cmd.basis;
+  if(category!==undefined&&category!==materialBasis&&category!=='svg-rest-paint-removal')throw Error('未知的原图遮挡依据');
+  const key=category===materialBasis?'materialOrders':'nativeOrders',source=sourceFingerprint(model),old=model.structure?.[key];
+  const identity=key==='materialOrders'?materialInput(model).materialFingerprint:null;
   if(cmd.op==='structure.nativeReview'){
+    if(old&&identity&&old.materialFingerprint!==identity)throw Error('材质归属已经变化，请重新测量');
     if(!old||old.sourceFingerprint!==source)throw Error('源几何、画幅或资源已变化，请重新测量局部遮挡');
     const i=old.candidates.findIndex(c=>c.id===cmd.id);
     if(i<0||!statuses.has(cmd.status))throw Error('请选择存在的局部关系与复核状态');
     const candidate={...old.candidates[i],status:cmd.status};
     if(cmd.status==='candidate')delete candidate.review;
     else candidate.review={source:'local-rest-review',note:String(cmd.note??''),sourceFingerprint:source,revision:model.revision};
-    return [setValue(model,['structure','nativeOrders','candidates',i],candidate)];
+    return [setValue(model,['structure',key,'candidates',i],candidate)];
   }
   const cache=structuredClone(cmd.value);if(!cache)throw Error('缺少原生局部测量');
   if(cache.sourceRevision!==model.revision||cache.sourceFingerprint!==source||JSON.stringify(cache.view)!==JSON.stringify(model.view))
     throw Error('测量依据与当前工程不同，请重新测量局部遮挡');
   checkNativeOrders(cache,index);
-  const previous=new Map((old?.sourceFingerprint===source?old.candidates:[]).map(c=>[c.id,c]));
+  if(identity&&cache.materialFingerprint!==identity)throw Error('测量采用了不同的源部件归属，请重新测量');
+  const previous=new Map((old?.sourceFingerprint===source&&(!identity||identity===old.materialFingerprint)?old.candidates:[]).map(c=>[c.id,c]));
   for(const c of cache.candidates){
     c.status='candidate';delete c.review;
     const keep=previous.get(c.id);
@@ -55,6 +73,6 @@ export function planNativeOrders(model,index,cmd){
       c.status=keep.status;c.review=structuredClone(keep.review);
     }
   }
-  if(model.structure)return [setValue(model,['structure','nativeOrders'],cache)];
-  return [setValue(model,['structure'],{...svgStructure(model),nativeOrders:cache})];
+  if(model.structure)return [setValue(model,['structure',key],cache)];
+  return [setValue(model,['structure'],{...svgStructure(model),[key]:cache})];
 }

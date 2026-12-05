@@ -39,3 +39,15 @@ python -B -X utf8 studio/test_structure_native_orders.py --proof studio/structur
 开发夹具的 12 个方向产生 6 个局部区域，含同色重叠、两个分开的裁剪窗口、交错的前后绘图。贴边而不相叠的两种方向均为零增量；透明袖布的增量为 166/255，保留为弱证据。完全遮住的小形状登记为未观察。实际编辑器验证了前后对象选择、复核、拒绝、撤销重做、重开与依据失效。袖口转动 −18° 至 +18°，17 个姿态经复核前后的播放器逐像素相同，极限与静止相差 2,037 个像素。[夹具结果](structure-evidence/native-orders/fixture-check.json) [编辑器截图](structure-evidence/native-orders/editor.png)
 
 新作者与区域的事前登记、固定判据和原始素材另列。[独立登记](examples/holdout/native-order-2/README.md)
+
+## 按当前材质归属观察
+
+在“原图局部遮挡”选择“按当前材质归属测量”。先对当前原图运行视觉解析或确认可见部件。程序将同材质的可见源绘图临时一起移开，再读取其他材质在邻近边界出现的贡献。比如袖口底布和上面的花纹恰好完全重叠，单独拿掉花纹时仍看见底布；一起移开两层，就能检测后方皮肤。保留未知和其他材质的绘图可以检查两者间是否还有第三件。过滤器、特殊混合、复用源等限制记录在每次测量中。[双层袖口及反例](examples/material-order-evidence/README.md)
+
+项目将此结果单独保存在 `structure.materialOrders`，包括静止源/材质归属指纹、每个来源的推断或确认依据、行区间、可见前件、附近同类后件与复核历史。选中后件定位的是原图附近看得到的绘图；只靠一次成组测量无法唯一指定被盖住的后方路径。原稿或归属改变后要重新测量，原有别处的几何测量仍可检查。静止相机的像素贡献只确定当前姿态。编辑器的确认和撤回沿用工程历史。[原生填色和描边](https://www.w3.org/TR/SVG2/painting.html) · [SVG 分组与透明度合成](https://www.w3.org/TR/compositing-1/)
+
+```powershell
+node studio/cli.mjs material-input studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json
+node studio/cli.mjs native-orders studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json ./材质遮挡.json --materials
+python -B -X utf8 studio/test_material_orders.py
+```

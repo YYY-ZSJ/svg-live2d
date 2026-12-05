@@ -58,14 +58,21 @@
   });
   svg.style.setProperty('background','black','important');
   const byId=new Map(items.map(a=>[a.id,a]));
-  let hidden=null;
+  let hidden=[];
   window.nativePaint={
     plane(shift){for(const a of items)a.update((a.code>>>shift)&7);},
-    contributors(ids){const map=new Map(ids.map((id,i)=>[id,1<<i]));for(const a of items)a.update(map.get(a.id)??0);},
+    contributors(groups){
+      const map=new Map();
+      groups.forEach((group,i)=>{for(const id of (Array.isArray(group)?group:[group]))map.set(id,1<<i);});
+      for(const a of items)a.update(map.get(a.id)??0);
+    },
     hide(id){
-      if(hidden){const [v,p]=hidden.baseDisplay;if(v)hidden.el.style.setProperty('display',v,p);else hidden.el.style.removeProperty('display');}
-      hidden=id?byId.get(id):null;
-      if(hidden)hidden.el.style.setProperty('display','none','important');
+      for(const item of hidden){
+        const [v,p]=item.baseDisplay;
+        if(v)item.el.style.setProperty('display',v,p);else item.el.style.removeProperty('display');
+      }
+      hidden=(Array.isArray(id)?id:id?[id]:[]).map(k=>byId.get(k)).filter(Boolean);
+      for(const item of hidden)item.el.style.setProperty('display','none','important');
     }
   };
   return items.map(({id,code,reason})=>({id,code,reason}));

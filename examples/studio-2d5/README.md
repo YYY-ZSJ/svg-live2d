@@ -19,6 +19,7 @@
 | 双轴鞋面修形 | Allorge 鞋面随骨与惯性运动，在两个参数同时达到峰值时做局部修正。[关键姿态](../../studio/examples/corrective-evidence/poses.png) |
 | 紫发透明分叉 | 原画渐变与描边跨三条可变曲线，在镜像与动作极限检查分叉接缝。[实测与局限](../../studio/examples/hair-fork-evidence/README.md) |
 | 遮挡续线 | 在原画上点选遮挡两侧的可见端点，确认、绑定并回看发丝连接。[原作与失败样例](../../studio/examples/continuation-evidence/README.md) |
+| 手后原笔触 | 移开前手后，整条作者原笔沿已保存的弧段显露，可检查和重绑。[四种遮挡与回放](../../studio/examples/continuation-evidence/native/README.md) |
 | 衣带与膝带 | 分别牵动抓带手和前后腿，观察夹点、缝线及身体锚点。[错误与修正对照](../../studio/examples/contact-evidence/README.md) |
 
 本地角色工程和软件代码各自保留来源记录。视觉分析使用本地 Python、Chrome 和单独准备的模型权重。浏览、编辑、重开和播放包内角色只需浏览器。[功能矩阵](../../studio/功能矩阵.md) · [构建与依赖](../../studio/release.md)

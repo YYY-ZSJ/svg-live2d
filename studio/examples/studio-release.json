@@ -222,6 +222,20 @@
         "contact-evidence/contacts.json",
         "contact-evidence/contact-loop.mp4"
       ]
+    },
+    {
+      "id": "intact-ink",
+      "title": "原生发丝 · 手后显露",
+      "project": "continuation-evidence/native/intact-hand.svgrig.json",
+      "source": "paulliu 原画开放笔触和现有手形组成的已知遮挡。临时移开前件，沿原作者实际留下的子路径建立整笔绑定。",
+      "license": "发丝原作 paulliu，Openclipart，CC0 1.0；手形来自项目既有鼠耳研发示例，其原立绘未附单独再分发许可。",
+      "assets": [
+        "continuation-evidence/native/README.md",
+        "continuation-evidence/native/query.json",
+        "continuation-evidence/native/checks.json",
+        "continuation-evidence/native/motion.mp4",
+        "continuation-evidence/native/reveal.png"
+      ]
     }
   ]
 }

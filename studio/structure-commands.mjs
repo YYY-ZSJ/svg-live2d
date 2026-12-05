@@ -17,7 +17,7 @@ const reviewFingerprint=(review,structure)=>Object.hasOwn(review??{},'sourceFing
 export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
   checkSourceStrokes(model,index);
-  if(s.nativeOrders)checkNativeOrders(s.nativeOrders,s.nativeOrders.sourceFingerprint===sourceFingerprint(model)?index:null);
+  for(const cache of [s.nativeOrders,s.materialOrders])if(cache)checkNativeOrders(cache,cache.sourceFingerprint===sourceFingerprint(model)?index:null);
   if(s.schema!==1||s.space!=='svg-rest-user'||s.sourceHash!==model.source.sha256||!Array.isArray(s.parts))throw Error('结构数据版本、坐标或原图不符');
   const ids=new Set();
   for(const p of s.parts){
@@ -74,8 +74,9 @@ export function planStructure(model,index,cmd) {
     preserveReviewedParts(model.structure,next);
     if(model.structure?.sourceStrokes)next.sourceStrokes=model.structure.sourceStrokes;
     else delete next.sourceStrokes;
-    if(model.structure?.nativeOrders)next.nativeOrders=model.structure.nativeOrders;
-    else delete next.nativeOrders;
+    for(const key of ['nativeOrders','materialOrders']){
+      if(model.structure?.[key])next[key]=model.structure[key];else delete next[key];
+    }
     const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));
     next.connections=(next.connections??[]).map(c=>{
       const prior=reviewed.get(c.id);

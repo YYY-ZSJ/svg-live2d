@@ -61,19 +61,24 @@ def evaluate_ink(work,browser,spec,id_):
     tree.write(full,encoding='utf8',xml_declaration=True);hide_layers(m['source']['svg'],ids)
     file.write_text(json.dumps(m),encoding='utf8')
     ref=premul(native(browser,full,spec['truthSide']));pg,_=runtime_page(browser,work,file,m,spec['displaySide'])
-    sites=anchors(spec,cfg,ref,pg.evaluate('frame(0).maps'))
+    def frame(t):return pg.evaluate('t=>frame(t).maps',t),premul(capture(pg))
+    try:return score_positions(spec,cfg,id_,ref,pg.evaluate('frame(0).maps'),frame)
+    finally:pg.close()
+
+
+def score_positions(spec,cfg,id_,ref,rest,frame):
+    sites=anchors(spec,cfg,ref,rest)
     if not sites:
-        pg.close();return {'id':id_,'uniqueAnchors':0,'attempted':0,'located':0,'restMaxAlpha':float(ref[:,:,3].max()),
+        return {'id':id_,'uniqueAnchors':0,'attempted':0,'located':0,'restMaxAlpha':float(ref[:,:,3].max()),
                            'passedTwoPx':None,'reason':'登记裁切内没有可测的源画材质边'}
     values=[];wrong=[];miss=[];wrong_miss=[];amb=0
     for i in range(spec['frames']):
-        maps=pg.evaluate('t=>frame(t).maps',i/spec['fps']);observed=premul(capture(pg))
+        maps,observed=frame(i/spec['fps'])
         distances,absent,n=displacement(observed,maps,sites,cfg,spec,0)
         values.extend(distances);amb+=n;miss.extend([i,j] for j in absent)
         if i in (0,12,36):
             distances,absent,_=displacement(observed,maps,sites,cfg,spec,5)
             wrong.extend(distances);wrong_miss.extend([i,j] for j in absent)
-    pg.close()
     return {'id':id_,'anchors':[{'branch':s[0],'point':s[2].tolist(),'alpha':s[3],'sign':s[4]} for s in sites],
         'uniqueAnchors':len(sites),'attempted':len(sites)*spec['frames'],'located':len(values),'missing':miss,'nonuniqueCrossings':amb,
         'p95Px':float(np.percentile(values,95)) if values else None,'maxPx':max(values,default=None),

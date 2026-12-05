@@ -8,6 +8,7 @@ import {resourceInfo} from './resource-commands.mjs';
 import {blankProject} from './project-settings.mjs';
 import {reviewModelIdentity} from './review-clock.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {materialInput} from './structure-material-input.mjs';
 import {readSelection} from './workspace-selection.mjs';
 import {boxSelection} from './vector-selection.mjs';
 import {motionEventsBetween} from './motion-events.mjs';
@@ -44,6 +45,7 @@ async function run() {
     return mutateFile(file, command);
   }
   const model=JSON.parse(fs.readFileSync(file==='-'?0:file,'utf8')), savedVersion=model.version,session=documentSession(model);
+  if(op==='material-input')return materialInput(model);
   if(op==='review-identity')return {sha256:reviewModelIdentity(model)};
   if(op==='fingerprint')return {sha256:sourceFingerprint(model)};
   if(op==='inspect')return session.inspect(arg);
