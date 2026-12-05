@@ -11,9 +11,10 @@ function mountFootwear(panel,{model,part,service,dispatch,notify}) {
     button.hidden=document.body.dataset.live!=='true';
     const p=part(),r=p?.footwearReview,s=model().structure?.footwearReview;
     out.textContent=r?([r.decision==='shoe'?'候选鞋面':r.decision==='other'?'其他表面':'待局部确认',
-      reasons[r.reason]??r.reason,r.sideHypothesis?('角色'+(r.sideHypothesis==='left'?'左脚':'右脚')+'候选'):
+      r.reason==='matches-confirmed-skin'?'画色与已确认肌肤 '+r.skinPaintEvidence.id+' 接近':reasons[r.reason]??r.reason,
+      r.sideHypothesis?('角色'+(r.sideHypothesis==='left'?'左脚':'右脚')+'候选'):
         r.sideReason==='both-sides-in-source-paint'?'同一绘片包含双脚证据，需圈选一侧':r.decision==='shoe'?'请局部确认所属脚及转轴':'',
-      '原归属 '+r.original.kind].filter(Boolean).join(' · ')):s?'本次鞋面候选 '+(s.counts.shoe??0)+' 件':'';
+      '原归属 '+r.original.kind,p.status==='confirmed'?'当前已确认 '+p.kind:''].filter(Boolean).join(' · ')):s?'本次鞋面候选 '+(s.counts.shoe??0)+' 件':'';
   };
   button.onclick=async()=>{
     button.disabled=true;

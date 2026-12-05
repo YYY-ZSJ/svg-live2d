@@ -28,6 +28,7 @@ SIDE_MARGIN = .20
 MIN_BILATERAL_SHARE = .15
 MAX_NONSHOE_MEAN = .15
 MIN_CROP_COVERAGE = .90
+MAX_CAPTURE_ATTEMPTS = 4
 SIDES = ('left', 'right')
 
 
@@ -96,6 +97,16 @@ def infer_side(samples, scores, distance, radius):
     return None,'side-or-ankle-ambiguous'
 
 
+def closest_skin(sample, paints, confirmed):
+    if sample is None or not paints:
+        return None
+    distance,_,source = min((float(np.linalg.norm(sample[0]-col)),key not in confirmed,key) for key,col in paints.items())
+    if distance>MAX_COLOR_DISTANCE:
+        return None
+    return {'id':source,'deltaE76':round(distance,3),
+            'basis':'confirmed-visible-skin' if source in confirmed else 'inferred-visible-face'}
+
+
 def evaluate_paint(pixels, shape, views, context, face_match):
     samples = {name:values.reshape(-1,4)[pixels] for name,values in views.items()}
     scores = {name:score_view(values) for name,values in samples.items()}
@@ -131,9 +142,9 @@ def review(model, rgb, codes, table, models):
     pixels = visible_part_pixels(model,codes,table)
     styles = appearance(model,codes,table,rgb,by_part=pixels)
     skin = face_paints(structure['parts'],styles)
-    for p in structure['parts']:
-        if p['id'] in styles and p['kind'] in ('face','skin') and p['status']=='confirmed':
-            skin[p['id']] = styles[p['id']][0]
+    confirmed = {p['id'] for p in structure['parts'] if p['id'] in styles and p['kind'] in ('face','skin')
+                 and p['status']=='confirmed' and p.get('confirmation',{}).get('sourceFingerprint')==structure['sourceFingerprint']}
+    skin.update({key:styles[key][0] for key in confirmed})
     started = perf_counter()
     views, context = observe_views(rgb,models)
     counts = {}
@@ -145,9 +156,13 @@ def review(model, rgb, codes, table, models):
             part.update(previous['original'])
         if 'anchorCandidates' in part:
             part['anchorCandidates'] = [a for a in part['anchorCandidates'] if a.get('basis')!='predicted-foot-ankle']
-        sample = styles.get(part['id'])
-        match = next((key for key,col in skin.items() if sample is not None and np.linalg.norm(sample[0]-col)<=MAX_COLOR_DISTANCE),None)
+        skin_evidence = closest_skin(styles.get(part['id']),skin,confirmed)
+        match = skin_evidence['id'] if skin_evidence else None
         result = evaluate_paint(pixels[part['id']],codes.shape,views,context,match)
+        if skin_evidence:
+            result['skinPaintEvidence'] = skin_evidence
+            if skin_evidence['basis']=='confirmed-visible-skin' and result['reason']=='source-paint-matches-face':
+                result['reason']='matches-confirmed-skin'
         result['original'] = {k:part[k] for k in ('kind','confidence','status')}
         part['footwearReview'] = result
         decision = result['decision']
@@ -171,6 +186,16 @@ def review(model, rgb, codes, table, models):
     return structure
 
 
+def capture_registered(project,view,side,expected_rgb):
+    measured = []
+    for _ in range(MAX_CAPTURE_ATTEMPTS):
+        rgb,codes,table = grab(project,view,side,offline=True)
+        measured.append(hashlib.sha256(rgb.tobytes()).hexdigest())
+        if not expected_rgb or measured[-1]==expected_rgb:
+            return rgb,codes,table,measured
+    raise ValueError('当前源画与上游候选的 RGB 摘要不一致，请重新分析；软阴影等滤镜可能随浏览器栅格化变化')
+
+
 def run(project):
     model = json.loads(project.read_bytes())
     structure = model.get('structure') or {}
@@ -181,10 +206,10 @@ def run(project):
     side = max(ref.get('pixelSize',[640]))
     if not 64<=side<=2048:
         raise ValueError('需要长边 64 至 2048 的可见源画分析')
-    rgb,codes,table = grab(project,model['view'],side,offline=True)
-    if ref.get('rgbSha256') and hashlib.sha256(rgb.tobytes()).hexdigest()!=ref['rgbSha256']:
-        raise ValueError('当前源画与上游候选的 RGB 摘要不一致，请重新分析')
-    return review(model,rgb,codes,table,Models(offline=True))
+    rgb,codes,table,captures = capture_registered(project,model['view'],side,ref.get('rgbSha256'))
+    report = review(model,rgb,codes,table,Models(offline=True))
+    report['footwearReview']['captureSha256'] = captures
+    return report
 
 
 if __name__=='__main__':
