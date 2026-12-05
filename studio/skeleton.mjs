@@ -1,5 +1,6 @@
 import {at,invert,mul,unit} from './geometry.mjs';
 import {pathTargets} from './skeleton-path.mjs';
+import {keyedBoneLocal} from './property-tracks.mjs';
 import {setInfluence} from './skin-weights.mjs';
 import {affineDefaults,aimWorld,axisSigns,axisVectorInverse,bearing,boneChannels,boneWorld,checkTwoBoneAffine,degrees,inheritedAxes,relativeBone,shortest} from './skeleton-transform.mjs';
 
@@ -125,11 +126,14 @@ export function makeSkeleton(rig,resolvePath) {
   const signs=axisSigns(bones),bind=forward(bones,byId,signs),inverseBind=new Map([...bind].map(([id,m])=>[id,invert(m)]));
   const schedule=constraintSchedule(rig.constraints??[],byId);
   for(const {rule:c} of schedule)if(c.type==='ik'&&c.bones.length===2)checkTwoBoneAffine(byId.get(c.bones[0]),byId.get(c.bones[1]),rig.parameters);
-  return pose=>{
+  return (pose,properties)=>{
     const local=new Map();
     for (const b of bones) {
       const p={};
-      for(const name of boneChannels)p[name]=(b[name]??affineDefaults[name])+driverValue(b.drivers?.[name],pose,rig.parameters);
+      for(const name of boneChannels){
+        const base=(b[name]??affineDefaults[name])+driverValue(b.drivers?.[name],pose,rig.parameters);
+        p[name]=keyedBoneLocal(name,base,properties?.[b.id],b);
+      }
       local.set(b.id,p);
     }
     let world=forward(bones,local,signs);

@@ -5,6 +5,7 @@ import {mountTopologyPanel} from './vector-topology-panel.mjs';
 import {mountBooleanPanel} from './vector-boolean-panel.mjs';
 import {mountStencilPanel} from './vector-stencil-panel.mjs';
 import {mountPivotPanel} from './vector-pivot-panel.mjs';
+import {mountGradientPanel} from './vector-gradient-panel.mjs';
 
 const shapeDefaults={
   path:{d:'M0 0 L30 0 L15 25 Z'}, rect:{width:'30',height:'20'}, circle:{r:'12',cx:'15',cy:'15'},
@@ -47,6 +48,7 @@ export function mountVectorPanel(ctx) {
   const refreshBoolean=mountBooleanPanel({...ctx,host:main});
   const refreshStencil=mountStencilPanel({...ctx,host:main});
   const refreshPivot=mountPivotPanel({...ctx,host:main});
+  const refreshGradient=mountGradientPanel({...ctx,host:main});
   const find=input(main,'查找对象 ID 或类型');
   const list=choices(main,'对象',[]);
   const info=node('code','',main);
@@ -132,7 +134,7 @@ export function mountVectorPanel(ctx) {
     lastExternal=selected();search();inspect();
   }
   function refresh() {
-    refreshSelection();refreshTopology();refreshBoolean();refreshStencil();refreshPivot();
+    refreshSelection();refreshTopology();refreshBoolean();refreshStencil();refreshPivot();refreshGradient();
     const external=selected(),rev=model().revision,changed=external!==lastExternal;
     if(changed || !index().has(current))current=index().has(external)?external:(index().keys().next().value??'');
     lastExternal=external;

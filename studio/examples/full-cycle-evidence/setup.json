@@ -1,0 +1,161 @@
+{
+  "op": "batch",
+  "commands": [
+    {
+      "op": "project.set",
+      "view": [
+        159,
+        208,
+        378,
+        324
+      ]
+    },
+    {
+      "op": "motion-clip",
+      "id": "first",
+      "duration": 1.75,
+      "tracks": {
+        "roll": [
+          [
+            0,
+            -2,
+            "linear"
+          ],
+          [
+            0.7,
+            4,
+            "linear"
+          ],
+          [
+            1.75,
+            -3
+          ]
+        ]
+      }
+    },
+    {
+      "op": "motion-layer",
+      "id": "lead",
+      "clip": "first",
+      "start": 0.25,
+      "end": 3,
+      "rate": 1,
+      "loop": true,
+      "weight": 0.65,
+      "fadeIn": 0.4,
+      "fadeOut": 0.65
+    },
+    {
+      "op": "motion-clip",
+      "id": "reply",
+      "duration": 1,
+      "tracks": {
+        "roll": [
+          [
+            0,
+            3,
+            "linear"
+          ],
+          [
+            0.4,
+            -5,
+            "linear"
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "mouthWide": [
+          [
+            0,
+            0.3,
+            "linear"
+          ],
+          [
+            0.7,
+            -0.5,
+            "linear"
+          ],
+          [
+            1,
+            0.2
+          ]
+        ]
+      }
+    },
+    {
+      "op": "motion-layer",
+      "id": "return",
+      "clip": "reply",
+      "start": 0.9,
+      "end": 3.5,
+      "offset": 0.9,
+      "rate": -1.25,
+      "loop": true,
+      "weight": 0.55,
+      "fadeIn": 0.25,
+      "fadeOut": 0.5,
+      "mode": "add"
+    },
+    {
+      "op": "material-set",
+      "id": "front-light",
+      "owner": "clip",
+      "clip": "reply",
+      "value": {
+        "target": "hair_front",
+        "keys": [
+          {
+            "at": 0,
+            "multiply": [
+              0.86,
+              0.92,
+              1.06
+            ],
+            "add": [
+              0.015,
+              0,
+              0.02
+            ]
+          },
+          {
+            "at": 1,
+            "multiply": [
+              1.1,
+              0.81,
+              0.84
+            ],
+            "add": [
+              0.05,
+              0.01,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "physics-set",
+      "id": "ear-roll",
+      "target": "mouse_ear_l",
+      "driver": "roll",
+      "kind": "rotate",
+      "root": [
+        263,
+        260
+      ],
+      "gain": 1.5,
+      "frequency": 2.8,
+      "damping": 0.45,
+      "limit": 15,
+      "initial": "cycle"
+    },
+    {
+      "op": "motion-event",
+      "id": "loop-start",
+      "name": "\u65b0\u4e00\u5708",
+      "time": 0
+    }
+  ]
+}

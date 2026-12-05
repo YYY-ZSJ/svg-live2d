@@ -89,3 +89,7 @@ python -B -X utf8 studio/test_release.py ./Studio.zip ./发行验收.json
 ```
 
 参考基线固定为 Zipzi `07ca2a4c1a3b3de2342e712f9d7cc1b38797c497`，核对了模型契约、网格权重、Draft、SDK 与观察接口。Studio 沿用本项目原生 SVG 后端，以便编辑源曲线、样式和裁剪。Cubism 5 与 Spine 4.2 的功能对照、可执行子集及待验证的范围单列在矩阵。鼠耳首版的接口与像素基线保留供历史复查。[功能与来源](功能矩阵.md) · [鼠耳 v1 记录](mouse-head.md) · [研发断点](研发进度.md)
+
+### 半透明部件交叉
+
+图层树多选原稿中先后绘制的两个相邻兄弟片段，在「局部交叉绘序」使用选区，填写同一父组局部坐标中的矩形、参数与生效区间。每条规则指定一个局部，相同的两片可在多处穿插。命令 `binding.set` 的 `kind` 为 `crossing`，`value` 包含 `id,parent,lower,upper,region,parameter,range`。两个原生画序的互补覆盖按预乘值合成，原有源路径和绑定仍可修改。普通 source-over 透明图层、相邻画序及局部矩形已验证。[同件混合工程](modeling-evidence/mixed-crossing.svgrig.json) · [独立像素与物理测量](modeling-evidence/mixed-crossing.json)

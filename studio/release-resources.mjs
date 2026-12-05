@@ -1,18 +1,19 @@
 // Resolve project-owned bytes only in the rendered DOM. Keep the source SVG's URI and stable IDs.
-const cssUrl=/url\(\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s)'"(]+))\s*\)/gi;
+// A literal URL written in a CSS comment or string does not load a resource.
+const cssUrl=/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|(?<![\w-])url\(\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s)'"(]+))\s*\)/gi;
 
-export function sourceResourceUses(tree) {
+export function sourceResourceUses(tree,located) {
   const uses=new Map();
-  function remember(uri,id){if (!uses.has(uri))uses.set(uri,new Set());uses.get(uri).add(id);}
-  function css(text,id){for (const m of text.matchAll(cssUrl))remember(m[1]??m[2]??m[3],id);}
+  function remember(uri,node){if (!uses.has(uri))uses.set(uri,new Set());uses.get(uri).add(node[1].id??node[0]);located?.(uri,node);}
+  function css(text,node){for (const m of text.matchAll(cssUrl)){const uri=m[1]??m[2]??m[3];if(uri!==undefined)remember(uri,node);}}
   function visit(node) {
     if (!Array.isArray(node)) return;
-    const [name,attrs,...children]=node, tag=name.split(':').at(-1), id=attrs.id??name;
+    const [name,attrs,...children]=node, tag=name.split(':').at(-1);
     for (const [key,value] of Object.entries(attrs)) {
-      if (['image','feImage'].includes(tag) && key.split(':').at(-1)==='href')remember(value,id);
-      else if (typeof value==='string' && value.toLowerCase().includes('url('))css(value,id);
+      if (['image','feImage'].includes(tag) && key.split(':').at(-1)==='href')remember(value,node);
+      else if (typeof value==='string' && value.toLowerCase().includes('url('))css(value,node);
     }
-    if (tag==='style')css(children.filter(c=>typeof c==='string').join(''),id);
+    if (tag==='style')css(children.filter(c=>typeof c==='string').join(''),node);
     children.forEach(visit);
   }
   visit(tree);return uses;
@@ -27,7 +28,9 @@ function cacheUri(value,resources) {
 
 function cssResources(css,resources) {
   return css.replace(cssUrl,(match,double,single,plain)=>{
-    const uri=cacheUri(double??single??plain,resources);return uri ? `url("${uri}")` : match;
+    const value=double??single??plain;
+    if(value===undefined)return match;
+    const uri=cacheUri(value,resources);return uri ? `url("${uri}")` : match;
   });
 }
 

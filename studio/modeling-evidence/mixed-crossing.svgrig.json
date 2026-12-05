@@ -1,0 +1,464 @@
+{
+  "format": "svg-live2d.studio",
+  "version": 1,
+  "title": "半透明发束、袖口与附件",
+  "source": {
+    "name": "source.svg",
+    "sha256": "85a6321aed210e40d2298595eaf9076e86a5c4fc17d71044598d43c669864e64",
+    "svg": [
+      "svg",
+      {
+        "xmlns": "http://www.w3.org/2000/svg",
+        "id": "drawing",
+        "width": "240",
+        "height": "160",
+        "viewBox": "0 0 240 160"
+      },
+      [
+        "defs",
+        {},
+        [
+          "linearGradient",
+          {
+            "id": "ink"
+          },
+          [
+            "stop",
+            {
+              "stop-color": "#304080"
+            }
+          ],
+          [
+            "stop",
+            {
+              "offset": ".58",
+              "stop-color": "#867bd4"
+            }
+          ],
+          [
+            "stop",
+            {
+              "offset": "1",
+              "stop-color": "#51417e"
+            }
+          ]
+        ]
+      ],
+      [
+        "style",
+        {},
+        "#scene > #lock .outline {fill:none;stroke:url(#ink);stroke-width:21;stroke-linecap:round}"
+      ],
+      [
+        "g",
+        {
+          "id": "scene"
+        },
+        [
+          "g",
+          {
+            "id": "lock",
+            "opacity": ".65"
+          },
+          [
+            "path",
+            {
+              "class": "outline",
+              "d": "M20 125 Q115 -62 215 125",
+              "id": "native-path-1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M20 125 Q115 -62 215 125",
+              "fill": "none",
+              "stroke": "#cad4fc",
+              "stroke-width": "2",
+              "id": "native-path-2"
+            }
+          ]
+        ],
+        [
+          "g",
+          {
+            "id": "sleeve",
+            "opacity": ".72"
+          },
+          [
+            "path",
+            {
+              "d": "M13 73Q111 62 227 71L227 90Q115 82 13 94Z",
+              "fill": "#db956e",
+              "id": "native-path-3"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M13 88Q115 75 227 84",
+              "stroke": "#fbe8b8",
+              "stroke-width": "2",
+              "fill": "none",
+              "id": "native-path-4"
+            }
+          ]
+        ],
+        [
+          "path",
+          {
+            "id": "alt",
+            "d": "M22 110h55v8H22z",
+            "fill": "#a77440"
+          }
+        ]
+      ]
+    ]
+  },
+  "view": [
+    0.0,
+    0.0,
+    240.0,
+    160.0
+  ],
+  "rig": {
+    "bone": null,
+    "surfaces": [],
+    "eyes": [],
+    "strands": [],
+    "occlusion": [],
+    "physics": [
+      {
+        "id": "elastic",
+        "target": "lock",
+        "kind": "rotate",
+        "driver": "angle",
+        "root": [
+          20,
+          125
+        ],
+        "gain": 1,
+        "frequency": 1.4,
+        "damping": 0.75,
+        "limit": 7,
+        "initial": "cycle"
+      }
+    ],
+    "parameters": {
+      "turn": {
+        "min": -1,
+        "max": 1
+      },
+      "angle": {
+        "min": -8,
+        "max": 8
+      }
+    },
+    "parameterDrivers": [
+      {
+        "source": "turn",
+        "target": "angle",
+        "keys": [
+          [
+            -1,
+            -8
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      }
+    ],
+    "bones": [
+      {
+        "id": "base",
+        "length": 16,
+        "x": 20,
+        "y": 125,
+        "angle": 0
+      },
+      {
+        "id": "hinge",
+        "parent": "base",
+        "length": 32,
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "drivers": {
+          "angle": [
+            {
+              "parameter": "angle",
+              "gain": 1
+            }
+          ]
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "stop",
+        "type": "limit",
+        "bone": "hinge",
+        "min": -5,
+        "max": 5
+      }
+    ],
+    "skins": [
+      {
+        "id": "hairskin",
+        "target": "lock",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ],
+            [
+              240.0,
+              160.0
+            ],
+            [
+              0.0,
+              160.0
+            ],
+            [
+              120.0,
+              80.0
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              3,
+              0,
+              4
+            ]
+          ]
+        },
+        "vertexWeights": [
+          {
+            "base": 1.0,
+            "hinge": 0.0
+          },
+          {
+            "base": 0.7,
+            "hinge": 0.3
+          },
+          {
+            "base": 0.19999999999999996,
+            "hinge": 0.8
+          },
+          {
+            "base": 0.8,
+            "hinge": 0.2
+          },
+          {
+            "base": 0.30000000000000004,
+            "hinge": 0.7
+          }
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "id": "shape",
+        "target": "lock",
+        "axes": [
+          {
+            "parameter": "turn",
+            "keys": [
+              -1,
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              -1
+            ],
+            "value": {
+              "offsets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  -12,
+                  15
+                ]
+              ]
+            }
+          },
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "offsets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  -15
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "id": "attachment",
+        "choices": {
+          "sleeve": "sleeve",
+          "band": "alt"
+        },
+        "active": "sleeve",
+        "parameter": "turn",
+        "stops": [
+          {
+            "at": -1,
+            "choice": "band"
+          },
+          {
+            "at": -0.6,
+            "choice": "sleeve"
+          }
+        ]
+      }
+    ],
+    "crossings": [
+      {
+        "id": "left",
+        "parent": "scene",
+        "lower": "lock",
+        "upper": "sleeve",
+        "parameter": "turn",
+        "range": [
+          0.25,
+          1
+        ],
+        "region": [
+          0,
+          0,
+          120,
+          160
+        ]
+      },
+      {
+        "id": "right",
+        "parent": "scene",
+        "lower": "lock",
+        "upper": "sleeve",
+        "parameter": "turn",
+        "range": [
+          -1,
+          -0.25
+        ],
+        "region": [
+          120,
+          0,
+          120,
+          160
+        ]
+      }
+    ]
+  },
+  "animation": {
+    "duration": 2,
+    "loop": true,
+    "tracks": {
+      "turn": [
+        [
+          0,
+          0,
+          "linear"
+        ],
+        [
+          0.5,
+          1,
+          "linear"
+        ],
+        [
+          1,
+          0,
+          "linear"
+        ],
+        [
+          1.5,
+          -1,
+          "linear"
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "pose": {
+    "turn": 0,
+    "angle": 0
+  },
+  "revision": 0,
+  "history": {
+    "cursor": 0,
+    "entries": []
+  },
+  "provenance": {
+    "source": "手绘合成回归",
+    "structure": "人工指定发束、袖口、两处交叉、附件与骨轴；全自动结构成绩另列"
+  },
+  "workspace": {
+    "playing": false,
+    "mode": "pose"
+  }
+}

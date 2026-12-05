@@ -7,6 +7,8 @@ import {checkLocks} from './skin-weights.mjs';
 import {checkOutfits} from './modeling-outfits.mjs';
 import {checkAttachments} from './modeling-attachments.mjs';
 import {checkMeshLinks} from './modeling-mesh-links.mjs';
+import {checkRefinements} from './skin-refinement.mjs';
+import {checkDeformers} from './modeling-deformers.mjs';
 
 const finite=Number.isFinite;
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
@@ -16,7 +18,7 @@ function check(ok,message) { if (!ok) throw Error(message); }
 const ids=list=>new Set(list.map(v=>v.id));
 const strictlyIncreasing=list=>list.every((v,i)=>!i||v>list[i-1]);
 const drawable=new Set(['g','path','rect','circle','ellipse','line','polygon','polyline','image','use','text']);
-export const modelingCollections={skeleton:'bones',skin:'skins',meshLink:'meshLinks',curve:'curves',form:'forms',constraint:'constraints',slot:'slots',outfit:'outfits',attachment:'attachments',order:'orders'};
+export const modelingCollections={skeleton:'bones',skin:'skins',meshLink:'meshLinks',curve:'curves',form:'forms',deformer:'deformers',constraint:'constraints',slot:'slots',outfit:'outfits',attachment:'attachments',order:'orders'};
 
 export function checkCage(cage) {
   check(Array.isArray(cage?.vertices)&&cage.vertices.length>=3&&cage.vertices.every(pair),'网格顶点无效');
@@ -65,7 +67,7 @@ function checkConstraint(c,bones,byId,rig,index) {
   check((c.channels??['angle']).every(k=>['x','y','angle'].includes(k))&&Object.values(c.offset??{}).every(finite),'复制约束通道无效');
 }
 
-function checkForm(form,rig,skin) {
+function checkForm(form,rig,vertexCount) {
   const axes=form.axes;
   check(Array.isArray(axes)&&axes.length>0&&axes.length<=4&&unique(axes.map(a=>a.parameter)),'关键形状需要 1 到 4 个不同的参数轴');
   for (const a of axes) {
@@ -80,7 +82,7 @@ function checkForm(form,rig,skin) {
     check(v&&Object.keys(v).every(s=>['move','angle','scale','visible','opacity','offsets'].includes(s)),'未知的关键形状属性');
     check((v.move==null||pair(v.move))&&(v.scale==null||pair(v.scale))&&(v.angle==null||finite(v.angle)),'关键形状的变换无效');
     check((v.opacity==null||finite(v.opacity)&&v.opacity>=0&&v.opacity<=1)&&(v.visible==null||typeof v.visible==='boolean'),'关键形状的可见性无效');
-    if (v.offsets!=null) check(skin?.mesh&&Array.isArray(v.offsets)&&v.offsets.length===skin.mesh.vertices.length&&v.offsets.every(pair),'格点位移必须对应同一目标的网格顶点');
+    if (v.offsets!=null) check(vertexCount>0&&Array.isArray(v.offsets)&&v.offsets.length===vertexCount&&v.offsets.every(pair),'格点位移必须对应同一目标的网格顶点');
   }
 }
 
@@ -110,7 +112,7 @@ export function validateModeling(rig,index) {
     requireDrawing(s.target);
     checkLocks(s,boneIds);
     if (s.mesh) {
-      checkCage(s.mesh);
+      checkCage(s.mesh);checkRefinements(s.mesh);
       if (s.vertexWeights!=null) {
         check(Array.isArray(s.vertexWeights)&&s.vertexWeights.length===s.mesh.vertices.length,'逐顶点权重数不符');
         s.vertexWeights.forEach(w=>checkWeights(w,boneIds));
@@ -120,7 +122,8 @@ export function validateModeling(rig,index) {
     check(s.mesh||s.weights,'蒙皮需要网格或骨骼');
   }
   for (const c of rig.constraints??[]) checkConstraint(c,boneIds,byId,rig,index);
-  for (const f of rig.forms??[]) { requireDrawing(f.target); checkForm(f,rig,skins.find(s=>s.target===f.target)); }
+  for (const f of rig.forms??[]) { requireDrawing(f.target);checkForm(f,rig,skins.find(s=>s.target===f.target)?.mesh?.vertices.length); }
+  checkDeformers(rig,index,requireDrawing,checkForm);
   const ownBones=new Set(skins.filter(s=>s.weights||s.vertexWeights).map(s=>s.target));
   for (const s of skins.filter(s=>s.vertexWeights||(rig.forms??[]).some(f=>f.target===s.target&&f.keys.some(k=>k.value.offsets)))) {
     function checkChildren(node) {
@@ -147,7 +150,7 @@ export function validateModeling(rig,index) {
   for (const o of rig.orders??[]) {
     requireObject(o.parent);check(!orderSets.has(o.parent),'同一绘制父级只能使用一条顺序规则');orderSets.add(o.parent);
     const children=new Set(index.get(o.parent).slice(2).filter(Array.isArray).map(n=>n[1].id));
-    check(rig.parameters[o.parameter]&&pair(o.range)&&o.range[0]<=o.range[1],'绘序范围无效');
+    if(o.parameter!==undefined||o.range!==undefined)check(rig.parameters[o.parameter]&&pair(o.range)&&o.range[0]<=o.range[1],'绘序范围无效');
     check(Array.isArray(o.targets)&&o.targets.length>1&&unique(o.targets)&&o.targets.every(id=>children.has(id)),'局部绘序必须引用同一父级的不同直接子对象');
   }
 }

@@ -1,0 +1,25 @@
+{
+  "size": [
+    240,
+    160
+  ],
+  "frames": 49,
+  "reverseAndLoopSeeks": [
+    1.5,
+    0.5,
+    0,
+    2
+  ],
+  "maxVertexErrorSvg": 4.894244358255631e-06,
+  "maxSpringAngleErrorDegrees": 2.473356630616763e-09,
+  "nativeRest": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "layerComparisonMaxRgba": 0,
+  "maxPixelsOver8": 0,
+  "loopAndReseekMax": 0,
+  "reference": "静止图按原生 SVG；弹簧独立 480Hz RK4 周期解、五点蒙皮解析矩阵；两种完整绘序独立渲染后按区取色"
+}

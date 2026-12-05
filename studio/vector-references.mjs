@@ -28,20 +28,25 @@ function remapSelector(selector,map) {
   // Use original lexical tokens in literal attribute selectors and comments. Re-map ID selector tokens only.
   return selector.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#([-\w\u0080-\uFFFF]+)/g,(all,id)=>map.has(id)?'#'+map.get(id):all);
 }
-function sheetBlocks(css,replaceRule) {
-  let out='',at=0,open=-1,depth=0,quote='',comment=false;
+export function sheetBlocks(css,replaceRule,statement=s=>s) {
+  let out='',at=0,open=-1,depth=0,nested=0,quote='',comment=false;
   for(let i=0;i<css.length;i++){
     const c=css[i],n=css[i+1];
     if(comment){if(c==='*' && n==='/'){comment=false;i++;}continue;}
     if(quote){if(c==='\\')i++;else if(c===quote)quote='';continue;}
     if(c==='/' && n==='*'){comment=true;i++;continue;}
     if(c==='"' || c==="'"){quote=c;continue;}
+    if(!depth){
+      if(c==='('||c==='[')nested++;
+      if(c===')'||c===']')nested--;
+      if(c===';'&&!nested){out+=statement(css.slice(at,i+1));at=i+1;continue;}
+    }
     if(c==='{' && depth++===0)open=i;
     if(c==='}' && --depth===0) {
       out+=replaceRule(css.slice(at,open),css.slice(open+1,i));at=i+1;
     }
   }
-  if(depth || quote || comment)throw Error('样式表分隔符不完整');
+  if(depth || quote || comment || nested)throw Error('样式表分隔符不完整');
   return out+css.slice(at);
 }
 function remapSheet(css,map,external=false) {

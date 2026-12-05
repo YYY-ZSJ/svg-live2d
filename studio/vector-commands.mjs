@@ -7,6 +7,7 @@ import {captureLegacyAnchors} from './rig-commands.mjs';
 import {planBoolean} from './vector-boolean.mjs';
 import {planStencil} from './vector-stencil.mjs';
 import {planPivot} from './vector-pivot.mjs';
+import {planGradient,updateStop} from './vector-gradient.mjs';
 import {listSplice,nodePath,setValue} from './change-data.mjs';
 
 function editStops(model,index,cmd) {
@@ -23,21 +24,12 @@ function editStops(model,index,cmd) {
   }
   if(cmd.action!=='insert' && cmd.action!=='set')throw Error('色标操作无效');
   const node=cmd.action==='insert'?['stop',{}]:structuredClone(g[i]);
-  if(cmd.offset!==undefined) {
-    if(!Number.isFinite(cmd.offset) || cmd.offset<0 || cmd.offset>1)throw Error('色标位置应在 0 至 1 之间');
-    node[1].offset=String(cmd.offset);
-  }
-  // Stops in existing v1 projects often have no ID. Resolve them by gradient and ordinal.
-  for(const [field,name] of [['color','stop-color'],['opacity','stop-opacity']]) if(cmd[field]!==undefined) {
-    const tempId=Symbol('stop'), local=new Map(index);
-    local.set(tempId,node);
-    const changes=planEffectiveStyle(model,local,{id:tempId,name,value:String(cmd[field])});
-    for(const d of changes) {if(d.after===null)delete node[1][d.key];else node[1][d.key]=d.after;}
-  }
+  updateStop(model,index,node,cmd);
   return cmd.action==='insert'?[listSplice(model,path,i,0,[node])]:[setValue(model,[...path,i],node)];
 }
 
 export function planVector(model,index,cmd) {
+  if(cmd.op==='gradient.set')return planGradient(model,index,cmd);
   if(cmd.op==='transform.pivot'||cmd.op==='transform.around')return planPivot(model,index,cmd);
   if(cmd.op==='stencil.set'||cmd.op==='stencil.apply')return planStencil(model,index,cmd);
   if(cmd.op==='path.boolean')return planBoolean(model,index,cmd);

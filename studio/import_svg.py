@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.dom import Node, minidom
 
 EDITABLE = {"svg", "g", "path", "polygon", "polyline", "rect", "circle", "ellipse",
-            "line", "use", "text", "image", "clipPath", "mask", "linearGradient",
+            "line", "use", "text", "tspan", "image", "clipPath", "mask", "linearGradient",
             "radialGradient", "pattern", "stop"}
 
 
@@ -29,7 +29,7 @@ def canvas_view(attrs):
 
 
 def svg_tree(xml):
-    root = minidom.parseString(xml).documentElement
+    root = (xml if isinstance(xml, minidom.Document) else minidom.parseString(xml)).documentElement
     if root.localName != "svg":
         raise ValueError("输入根节点必须为 SVG")
     ids = [n.getAttribute("id") for n in [root, *root.getElementsByTagName("*")] if n.hasAttribute("id")]
@@ -37,13 +37,21 @@ def svg_tree(xml):
         raise ValueError("原 SVG 中存在重复 ID")
     used, counters = set(ids), {}
 
-    def visit(node):
+    def visit(node,path):
         tag = node.localName
         attrs = dict(node.attributes.items())
-        if tag.lower() in {"script", "foreignobject"} or any(
-                k.lower().startswith("on") or (k.endswith("href") and v.lstrip().lower().startswith("javascript:"))
-                for k, v in attrs.items()):
-            raise ValueError("仅支持静态 SVG 图形与资源")
+        reason = ""
+        if tag.lower() in {"script", "foreignobject", "iframe"}:
+            reason = "含主动或嵌入内容 " + tag
+        for k,v in attrs.items():
+            if k.lower().startswith("on"):
+                reason = "含事件属性 " + k
+                break
+            if k.split(":")[-1] == "href" and v.lstrip().lower().startswith("javascript:"):
+                reason = "含主动链接 " + k
+                break
+        if reason:
+            raise ValueError("仅支持静态 SVG 图形与资源："+attrs.get("id",path)+" · "+reason)
         if tag in EDITABLE and tag != "stop" and "id" not in attrs:
             idx = counters.get(tag, 0) + 1
             while f"native-{tag}-{idx}" in used:
@@ -51,23 +59,28 @@ def svg_tree(xml):
             attrs["id"] = f"native-{tag}-{idx}"
             used.add(attrs["id"])
             counters[tag] = idx
-        children = []
+        children,ordinal = [],0
         for child in node.childNodes:
             if child.nodeType == Node.ELEMENT_NODE:
-                children.append(visit(child))
+                ordinal += 1
+                children.append(visit(child,f"{path}/{child.tagName}[{ordinal}]"))
             elif child.nodeType in (Node.TEXT_NODE, Node.CDATA_SECTION_NODE):
                 if child.data.strip() or tag in {"text", "tspan", "style"} or node.getAttribute("xml:space") == "preserve":
                     children.append(child.data)
         return [node.tagName, attrs, *children]
-    return visit(root)
+    return visit(root,"/"+root.tagName)
 
 
 def import_project(source):
     raw = source.read_bytes()
-    tree = svg_tree(raw)
+    document = minidom.parseString(raw)
+    tree = svg_tree(document)
+    instructions = [{"target":n.target,"data":n.data} for n in document.childNodes
+                    if n.nodeType==Node.PROCESSING_INSTRUCTION_NODE and n.target=="xml-stylesheet"]
     view = canvas_view(tree[1])
     return {"format": "svg-live2d.studio", "version": 1, "title": source.stem,
-            "source": {"name": source.name, "sha256": hashlib.sha256(raw).hexdigest(), "svg": tree},
+            "source": {"name": source.name, "sha256": hashlib.sha256(raw).hexdigest(), "svg": tree,
+                       **({"processingInstructions":instructions} if instructions else {})},
             "view": view, "rig": {"bone": None, "surfaces": [], "eyes": [], "strands": [], "occlusion": [],
                                   "physics": [], "parameters": {}},
             "animation": {"duration": 4, "tracks": {}}, "pose": {}, "revision": 0,

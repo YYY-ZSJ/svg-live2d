@@ -1,5 +1,7 @@
 import {mountEventPanel} from './motion-event-panel.mjs';
 import {mountMotionGraph} from './motion-graph.mjs';
+import {mountMaterialPanel} from './material-panel.mjs';
+import {mountPropertyPanel} from './property-panel.mjs';
 
 const num = (id,label,step='any')=>`<label>${label}<input data-m="${id}" type="number" step="${step}"></label>`;
 const txt = (id,label)=>`<label>${label}<input data-m="${id}" type="text"></label>`;
@@ -29,7 +31,7 @@ function seekClipTime(animation,clip,time) {
   throw Error('此片段的这个关键帧尚未排入主时间轴');
 }
 
-export function mountMotionPanel({host,model,selected,dispatch,notify,svg,seek}) {
+export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,seek,exportPose}) {
   const clipFields=selectBox('owner','编辑轨道')+selectBox('track','参数')+'<div data-m="graph"></div><div data-m="keys" aria-label="所选轨道的关键帧"></div>'+
     row(num('time','时间 s'),num('value','参数值'))+selectBox('curve','到下一帧的插值')+txt('bezier','贝塞尔 x₁, y₁, x₂, y₂')+
     row(button('writeKey','写入关键帧'),button('deleteKey','删除帧'))+row(num('to','移至秒数'),button('moveKey','移动帧'));
@@ -44,9 +46,11 @@ export function mountMotionPanel({host,model,selected,dispatch,notify,svg,seek})
     row(num('tx','梢点 X'),num('ty','梢点 Y'))+row(num('frequency','频率 Hz'),num('damping','阻尼比'))+
     row(num('gain','驱动增益'),num('limit','最大摆幅 °'))+selectBox('initial','初始状态')+row(button('writeSpring','保存惯性'),button('deleteSpring','移除惯性'));
   host.innerHTML=section('时间轴与关键帧',row(num('duration','总时长 s'),check('loop','循环播放'))+button('settings','更新时间轴')+clipFields)+
-    section('动作片段',library)+section('片段混合',layers)+'<div data-m="events"></div>'+section('跟随惯性',spring);
+    section('动作片段',library)+section('片段混合',layers)+'<div data-m="events"></div><div data-m="materials"></div><div data-m="properties"></div>'+section('跟随惯性',spring);
   const el=id=>host.querySelector(`[data-m="${id}"]`);
   const refreshEvents=mountEventPanel({host:el('events'),model,dispatch,notify,seek});
+  const refreshMaterials=mountMaterialPanel({host:el('materials'),model,selected,dispatch,notify});
+  const refreshProperties=mountPropertyPanel({host:el('properties'),model,index,selected,dispatch,notify,exportPose});
   const val=id=>el(id).value;
   const n=id=>{const x=el(id).valueAsNumber;if(!Number.isFinite(x))throw Error('请填写 '+el(id).parentElement.textContent);return x;};
   const set=(id,v)=>{el(id).value=v??'';};
@@ -108,7 +112,7 @@ export function mountMotionPanel({host,model,selected,dispatch,notify,svg,seek})
     fillOptions(el('layer'),[['','新建混合层'],...(a.layers??[]).map(l=>[l.id,l.id])]);
     fillOptions(el('spring'),[['','新建绑定'],...(m.rig.physics??[]).map(s=>[s.id,s.id])]);
     if (!val('clipDuration')) set('clipDuration',a.duration);
-    showKeys();showLayer();showSpring();refreshEvents();
+    showKeys();showLayer();showSpring();refreshEvents();refreshMaterials();refreshProperties();
   }
   el('owner').onchange=el('track').onchange=showKeys;el('layer').onchange=showLayer;el('spring').onchange=showSpring;
   via('settings',()=>({op:'motion-settings',duration:n('duration'),loop:el('loop').checked}));

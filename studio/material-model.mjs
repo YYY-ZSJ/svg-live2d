@@ -1,20 +1,23 @@
 import {setValue,listSplice} from './change-data.mjs';
 import {sampleTrack} from './value-curve.mjs';
 import {layerPlacement} from './motion-runtime.mjs';
+import {timelineOwner} from './motion-owner.mjs';
 
 const rgb=(color,min,max)=>Array.isArray(color)&&color.length===3&&color.every(n=>Number.isFinite(n)&&n>=min&&n<=max);
 const finiteBetween=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
 const drawables=new Set('g path rect circle ellipse polygon polyline line use text image'.split(' '));
+const keyFields=new Set(['at','multiply','add','alpha','curve']);
 export const neutralColor=Object.freeze([1,1,1,0,0,0,1]);
 export const materialCoefficients=k=>[...(k.multiply??[1,1,1]),...(k.add??[0,0,0]),k.alpha??1];
 
 function checkRecord(model,index,item,parameter,duration) {
-  if(!item||typeof item.id!=='string'||!item.id.trim()||!drawables.has(index.get(item.target)?.[0]))throw Error('材质曲线需要 ID 和已有绘图对象');
+  if(!item||typeof item.id!=='string'||!item.id.trim()||!drawables.has(index.get(item.target)?.[0].split(':').at(-1)))throw Error('材质曲线需要 ID 和已有绘图对象');
   const space=parameter?model.rig.parameters[item.parameter]:{min:0,max:duration};
   if(!space||parameter&&!Object.hasOwn(model.rig.parameters,item.parameter)||!parameter&&item.parameter!==undefined)throw Error('材质曲线的参数或时间来源无效');
   if(!Array.isArray(item.keys)||!item.keys.length)throw Error('材质曲线至少需要一个键');
   let previous=-Infinity;
   for(const k of item.keys){
+    if(!k||typeof k!=='object'||Array.isArray(k)||Object.keys(k).some(name=>!keyFields.has(name)))throw Error('颜色键包含未知属性');
     if(!finiteBetween(k.at,space.min,space.max)||k.at<=previous)throw Error('颜色键超出范围或没有严格递增');
     if(k.multiply!==undefined&&!rgb(k.multiply,0,4)||k.add!==undefined&&!rgb(k.add,-1,1)||k.alpha!==undefined&&!finiteBetween(k.alpha,0,1))throw Error('RGB 乘数范围 0–4，加色 -1–1，alpha 0–1');
     if(k.curve!==undefined&&!['linear','step','smooth'].includes(k.curve)&&!(Array.isArray(k.curve)&&k.curve.length===4&&k.curve.every(v=>finiteBetween(v,0,1))))throw Error('无效的颜色插值');
@@ -23,12 +26,8 @@ function checkRecord(model,index,item,parameter,duration) {
 }
 function ownerOf(model,cmd){
   if(cmd.owner==='parameter')return {owner:model.rig,path:['rig'],parameter:true};
-  if(cmd.owner==='clip'){
-    const i=model.animation.clips?.findIndex(c=>c.id===cmd.clip)??-1;
-    if(i<0)throw Error('颜色轨道的片段不存在');return {owner:model.animation.clips[i],path:['animation','clips',i],parameter:false};
-  }
-  if(cmd.owner!=='master')throw Error('请选择 parameter、master 或 clip 颜色来源');
-  return {owner:model.animation,path:['animation'],parameter:false};
+  if(cmd.owner==='clip'&&cmd.clip||cmd.owner==='master')return timelineOwner(model,cmd.owner==='clip'?cmd.clip:null);
+  throw Error('请选择参数、主轴或有效片段作为颜色来源');
 }
 export function validateMaterials(model,index) {
   for(const owner of [model.rig,model.animation,...model.animation.clips??[]]){
@@ -47,6 +46,7 @@ export function planMaterial(model,index,cmd) {
   let value;
   if(cmd.op==='material-key'){
     if(!old)throw Error('请先创建颜色轨道');
+    if(cmd.value!==null&&(!cmd.value||typeof cmd.value!=='object'||Array.isArray(cmd.value)))throw Error('颜色键需要系数字段或 null');
     const keys=old.keys.filter(k=>k.at!==cmd.at);
     if(cmd.value!==null)keys.push({...cmd.value,at:cmd.at});
     else if(old.keys.length===keys.length)throw Error('所选位置没有颜色键');

@@ -1,6 +1,6 @@
 # 表情、录音口型与有声导出
 
-打开鼠耳对话工程后，点击播放可以听到“看这里，眨眨眼”。编辑器的「表情与录音口型」负责选择参数、保存表情、配置混合层、导入本地 WAV 和生成口型。展开「时间轴、片段与惯性」，选择录音片段与张口参数，可以拖动生成的关键帧并修改其切线。工程同时保存可编辑 SVG、绑定、参数关键帧、原声字节、生成设置、撤销与重做记录。[可编辑工程](examples/performance-evidence/mouse-speech.svgrig.json) · [正常语音 MP4](examples/performance-evidence/speech.mp4) · [正放与倒放叠加回归](examples/performance-evidence/speech-mix.mp4)
+打开鼠耳对话工程后，点击播放可以听到“看这里，眨眨眼”。编辑器的「表情与录音口型」负责选择参数、保存表情、配置混合层、导入本地 WAV 和生成口型。展开「时间轴与关键帧」，选择录音片段与张口参数，可以拖动生成的关键帧并修改其切线。工程同时保存可编辑 SVG、绑定、参数关键帧、原声字节、生成设置、撤销与重做记录。[可编辑工程](examples/performance-evidence/mouse-speech.svgrig.json) · [正常语音 MP4](examples/performance-evidence/speech.mp4) · [正放与倒放叠加回归](examples/performance-evidence/speech-mix.mp4)
 
 ```powershell
 node studio/cli.mjs pack studio/examples/performance-evidence/mouse-speech.svgrig.json ./对话编辑器.html editor

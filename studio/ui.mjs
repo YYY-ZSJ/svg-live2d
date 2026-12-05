@@ -15,6 +15,7 @@ import {reviewClock} from './review-clock.mjs';
 import {mountReviewClock} from './review-clock-panel.mjs';
 import {mountDriverPanel} from './parameter-driver-panel.mjs';
 import {mountTransferPanel} from './keyform-transfer-panel.mjs';
+import {mountCrossingPanel} from './crossing-panel.mjs';
 import {effectiveStyle} from './vector-style.mjs';
 import {mountVectorPanel} from './vector-panel.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
@@ -290,7 +291,7 @@ if(editor){
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
     select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
     exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountExposurePanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReviewClock]){
+  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountCrossingPanel,mountExposurePanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReviewClock]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
   if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}

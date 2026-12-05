@@ -180,6 +180,43 @@ studio.observe().modeling.slotDetails
 python -X utf8 studio/test_modeling_outfits.py "$env:TEMP/outfit-evidence" --project "$env:TEMP/outfits.svgrig.json"
 ```
 
+## 链接材质与随骨附件
+
+「共享网格材质」把另一个有独立颜色、线条及裁剪的 SVG 对象关联到现有主蒙皮。工程保存主蒙皮 ID，顶点、三角形、权重及关键形持续由主表面求值。默认两个材质使用原图空间对齐。需要平铺、镜像或不同原点时，`materialToSource` 可指定从新材质局部到主材质局部的可逆六元 SVG 矩阵。链接目标应是独立绘制的对象，带独立非线性绑定或嵌套于主网格的对象会收到诊断。
+
+「点、边界与裁剪附件」能为骨骼记录一个局部点和方向，或一个可查询的多边形。省略骨名时，坐标使用 SVG 根空间。裁剪附件引用已有的 `clipPath` 或 `mask` 和目标 SVG 对象，使用目标的材质坐标。可以指定一个插槽选项作为生效条件。激活期间替换对应的裁剪属性，退出后恢复源样式。图形进入蒙皮分片后，裁剪仍跟随其表面。
+
+```js
+studio.dispatch({op:'meshLink.set',value:{id:'silk-link',source:'woven',target:'sleeve-alt'}})
+studio.dispatch({op:'attachment.set',value:{id:'tool-tip',kind:'point',bone:'lower',point:[49,0],angle:23}})
+studio.observe().modeling.attachments['tool-tip']
+```
+
+袖口换材质后，编辑一次主网格权重使链接表面顶点移动 5.3184 个 SVG 单位。两种材质交替可见时，主材质和链接材质的默认网格顶点最大差为 2.01×10⁻¹⁴。镜像材料坐标映射与独立计算相差 0.00000416 个 SVG 单位。实测裁剪、蒙版、随骨边界、编辑器与播放器。[实际裁剪](modeling-evidence/linked-material.png) · [完整量测](modeling-evidence/linked-attachments.json)
+
+```powershell
+python -X utf8 studio/test_modeling_attachments.py "$env:TEMP/link-evidence" --project "$env:TEMP/attachments.svgrig.json"
+```
+
+## 细分网格、重排三角与修复翻折
+
+选择主网格蒙皮，在「编辑网格拓扑与诊断翻折」中选择面或边。在面中心增加顶点，或沿网格边插入共享顶点时，所有相邻三角形会一起更新。新点按源局部重心坐标获得骨权重和关键形位移。参与顶点都对同一根骨上锁时，新点继承该锁。新增点按最终姿态做材质插值，可维持曲线、修正形或多骨驱动下的原表面。在网格画布独立移动、改权、修改这些顶点的校正形时，受影响的插值点自动转为独立点，也可以用「独立编辑此细分点」解除。
+
+翻折诊断按三角面显示静止中心、当前中心及有向面积比。可以手动更换凸四边形对角线、调整面绘制顺序，或让编辑器尝试当前姿态下的局部换边。自动修复每步均需减少翻折数量，并保证原稿姿态的三角形有效。如果整片材料已经反转或严重压缩，作者需要调整控制、权重或关键形。
+
+```js
+studio.dispatch({op:'skin.topology',id:'woven',action:'splitEdge',edge:[1,7],t:0.5})
+const report = studio.preview({fold:1},{inspectGeometry:true}).modeling
+studio.dispatch({op:'skin.topology',id:'woven',action:'repair',posed:report.meshes.sleeve.vertices})
+```
+
+解析试件验证了共享边两侧拓扑、权重、锁和格点位移的迁移。600×360 渐变袖口在四档组合姿态上细分前后逐像素相同。另一个凹四边形试件中，同一极限动作的负面积比为 −0.3313，换边后七个采样姿态未出现翻折，撤销恢复原纹理。[换边前后](modeling-evidence/topology-repair.png) · [实际回放](modeling-evidence/topology-browser.json) · [拓扑迁移](modeling-evidence/mesh-topology.json)
+
+```powershell
+node studio/test_skin_topology.mjs studio/modeling-evidence/mesh-topology.json
+python -X utf8 studio/test_skin_topology_editor.py "$env:TEMP/topology-evidence" --project "$env:TEMP/topology.svgrig.json"
+```
+
 ## 从角色原有中线建立非线性发束绑定
 
 水晶精灵的后发束含两条原始路径。在结构面板选择“沿静止中线弯曲”，或提交 `{"op":"structure.bind","id":"back_hair_R1","parameter":"swing","control":"curve"}`。工具读取现有中线、采样原轮廓和描边范围。若宽束的法向截面会相交，而中线在根梢轴上的投影单调，则用平行截面包住源图；未满足条件的形状需要给出可用的中线或调整表面。角域仍为 ±20°。41 个姿态下根部截面实测误差 0，极限距最佳全局仿射模型 4.16 个 SVG 单位，草案与提交、保存前后静止播放的像素差均为 0。[实测](modeling-evidence/curve-binding.json) · [三个姿态](modeling-evidence/curve-poses.png) · [复现脚本](test_auto_curve.py)

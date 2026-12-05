@@ -1,4 +1,4 @@
-function selectorList(source) {
+export function selectorList(source) {
   const list=[];let start=0,depth=0,quote='';
   for(let i=0;i<source.length;i++) {
     const c=source[i];
@@ -11,7 +11,7 @@ function selectorList(source) {
   }
   list.push(source.slice(start).trim());return list;
 }
-const stateful=/::|:(?:hover|active|focus[\w-]*|target(?:-within)?|visited|link|any-link|checked|enabled|disabled)\b/i;
+export const statefulSelector=/::|:(?:hover|active|focus[\w-]*|target(?:-within)?|visited|link|any-link|checked|enabled|disabled)\b/i;
 const scopeMarkers=new WeakMap();
 
 export function sourceAppearanceRoot(svg,node,enabled=true) {
@@ -56,7 +56,7 @@ export function bindSourceSelectors(source,svg) {
     for(const rule of rules) {
       if(rule.selectorText && rule.style) {
         const selectors=selectorList(rule.selectorText).map(sel=>{
-          if(stateful.test(sel))return sel.includes('::')?sel:sel+':where(['+attr+'])';
+          if(statefulSelector.test(sel))return sel.includes('::')?sel:sel+':where(['+attr+'])';
           const selections=[];
           for(const view of views){
             let matched;

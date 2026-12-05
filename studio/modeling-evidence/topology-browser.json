@@ -1,0 +1,29 @@
+{
+  "maxSplitVertexError": 1.4210854715202004e-14,
+  "splitRasterMaxRGB": 0,
+  "splitPixelsGT2": 0,
+  "splitPoses": 4,
+  "beforeFold": [
+    {
+      "index": 0,
+      "vertices": [
+        0,
+        1,
+        2
+      ],
+      "restCenter": [
+        67.33333333333331,
+        -6
+      ],
+      "posedCenter": [
+        39.666666666666664,
+        0.666666666666667
+      ],
+      "areaRatio": -0.3312564901349948
+    }
+  ],
+  "fixedChangedPixels": 13749,
+  "poseSamplesAfterRepair": 7,
+  "reopenedEditorPlayerAndUndoMaxRGB": 0,
+  "browser": "158.0.8127.91"
+}

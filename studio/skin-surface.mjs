@@ -5,12 +5,14 @@ import {signedArea} from './keyforms.mjs';
 const near=(a,b)=>Math.abs(a-b)<=1e-7;
 export const nearUnit=m=>m.every((n,i)=>near(n,unit[i]));
 const frame=([a,b,c])=>[b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1],...a];
-const areaTolerance=1e-8;
+export const foldAreaTolerance=1e-8;
 const edgeKey=(a,b)=>Math.min(a,b)+','+Math.max(a,b);
 const pickRegions=new WeakMap();
 
 // SVG masks affect paint, but SVG hit testing also returns transparent parts of masked copies.
 export function pickedSource(svg,event,index) {
+  const crossed=event.target.getAttribute?.('data-studio-crossing-source');
+  if(crossed&&index.has(crossed))return crossed;
   if(!pickRegions.has(event.target))return index.has(event.target.id)?event.target.id:null;
   const point=new DOMPoint(event.clientX,event.clientY);
   for(const hit of svg.ownerDocument.elementsFromPoint(point.x,point.y)) {
@@ -47,7 +49,7 @@ function coverageTriangle(points,outer,screen,back) {
 
 export function cageMotion(mesh,posed) {
   const triangles=mesh.triangles.map(inds=>inds.map(i=>posed[i]));
-  const folds=triangles.flatMap((t,i)=>signedArea(t)<=areaTolerance?[i]:[]);
+  const folds=triangles.flatMap((t,i)=>signedArea(t)<=foldAreaTolerance?[i]:[]);
   const matrices=triangles.map((t,i)=>mul(frame(t),invert(frame(mesh.triangles[i].map(j=>mesh.vertices[j])))));
   const m=matrices[0];
   const affine=posed.every((p,i)=>at(m,mesh.vertices[i]).every((v,j)=>near(v,p[j])))?m:null;

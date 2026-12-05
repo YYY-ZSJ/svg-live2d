@@ -1,0 +1,16 @@
+{
+  "maxLinkedVertexError": 2.0097183471152322e-14,
+  "maxPointError": 0,
+  "maxBoundsError": 1.5888218580782548e-14,
+  "maxPointAngleError": 1.4210854715202004e-14,
+  "reflectedMappingError": 4.150232742836735e-06,
+  "weightEditMovedLinkedVertex": 5.318415920505593,
+  "clipAndMaskChangedPixels": {
+    "shortCut": 13609,
+    "shortMask": 12405
+  },
+  "browser": "158.0.8127.91",
+  "sourceAndLinkedVisibilityConditions": 2,
+  "editorPlayerSamples": 6,
+  "maxRgb": 0
+}

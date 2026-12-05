@@ -10,6 +10,10 @@ import {bindPathGuides} from './skeleton-path-dom.mjs';
 import {bindSlots} from './modeling-outfits.mjs';
 import {meshLinkFrame,linkedSurface} from './modeling-mesh-links.mjs';
 import {bindAttachments} from './modeling-attachments.mjs';
+import {propertySampler} from './property-tracks.mjs';
+import {refinePositions} from './skin-refinement.mjs';
+import {foldedFaces} from './skin-topology.mjs';
+import {makeDeformers} from './modeling-deformers.mjs';
 
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
 const baseScreen=r=>mul(six((r.tiles?.holder.parentElement??r.node.parentElement).getScreenCTM()),r.local);
@@ -23,18 +27,19 @@ function bindOrders(rules,get) {
     const parent=get(rule.parent),targets=rule.targets.map(get);
     const direct=el=>{while(el.parentNode!==parent){el=el.parentNode;if(!el)throw Error('绘制对象已离开父级 '+rule.id);}return el;};
     const original=[...parent.children],rest=[...targets].sort((a,b)=>original.indexOf(direct(a))-original.indexOf(direct(b)));
-    let active=false;
-    return pose=>{
-      const value=pose[rule.parameter],enabled=value>=rule.range[0]&&value<=rule.range[1];
-      if (enabled!==active) {
-        const desired=(enabled?targets:rest).map(direct);
+    let current=rest;
+    return (pose,override)=>{
+      const value=pose[rule.parameter],enabled=rule.range!==undefined&&value>=rule.range[0]&&value<=rule.range[1];
+      const requested=override===undefined?(enabled?targets:rest):override===null?rest:override.map(get);
+      if (!current.every((node,i)=>node===requested[i])) {
+        const desired=requested.map(direct);
         if (new Set(desired).size!==desired.length) throw Error('派生绘制组包含多个绘序对象 '+rule.id);
         const positions=[...parent.children].filter(n=>desired.includes(n)).map(n=>{
           const anchor=document.createComment('order');n.before(anchor);return anchor;
         });
-        positions.forEach((anchor,i)=>anchor.replaceWith(desired[i]));active=enabled;
+        positions.forEach((anchor,i)=>anchor.replaceWith(desired[i]));current=requested;
       }
-      return {id:rule.id,active};
+      return {id:rule.id,active:override===undefined?enabled:override!==null};
     };
   });
 }
@@ -48,7 +53,7 @@ function surfaceRecord(id,get,spaces,rig,svg,instances) {
     appearance:skin?.mesh?selectorAppearance(svg,node):null};
 }
 
-function localForms(record,pose,curveVertices) {
+function localForms(record,pose,curveVertices,control) {
   let matrix=unit,opacity=1,visible=true;
   const vertices=curveVertices?.map(p=>at(record.rootInverse,p))??record.skin?.mesh?.vertices.map(p=>[...p]);
   for (const sample of record.forms) {
@@ -57,6 +62,10 @@ function localForms(record,pose,curveVertices) {
       const d=f.offsets[i]??[0,0];vertices[i]=at(f.matrix,[p[0]+d[0],p[1]+d[1]]);
     });
   }
+  if(control){
+    if(control.affine)matrix=mul(mul(record.rootInverse,mul(control.affine,record.root)),matrix);
+    vertices?.forEach((p,i)=>{vertices[i]=at(record.rootInverse,control.project(at(record.root,p)));});
+  }
   if (record.spring) {
     matrix=mul(record.spring,matrix);
     vertices?.forEach((p,i)=>{vertices[i]=at(record.spring,p);});
@@ -64,18 +73,21 @@ function localForms(record,pose,curveVertices) {
   return {matrix,opacity,visible,vertices};
 }
 
-function sampleSurface(r,pose,skeleton,ancestor,inheritedSkin,curveVertices,weldTo) {
-  const {matrix,opacity,visible,vertices}=localForms(r,pose,curveVertices),skin=r.skin;
+function sampleSurface(r,pose,skeleton,ancestor,inheritedSkin,curveVertices,weldTo,controls) {
+  const {matrix,opacity,visible,vertices}=localForms(r,pose,curveVertices,controls.get(r.control)),skin=r.skin;
   const rigid=skin?.weights?weightedMatrix(skin.weights,skeleton.delta):null;
   const absolute=rigid??ancestor;
   const toLocal=delta=>mul(r.rootInverse,mul(inheritedSkin?invert(ancestor):unit,mul(delta,r.root)));
-  let affine=rigid?mul(toLocal(rigid),matrix):matrix,motion=null,posedVertices;
+  // The source SVG ancestor already contributes its own control outside this subtree.
+  const outer=controls.get(r.outerControl),compensate=outer?mul(r.rootInverse,mul(invert(outer.affine),r.root)):unit;
+  let affine=mul(compensate,rigid?mul(toLocal(rigid),matrix):matrix),motion=null,posedVertices;
   if (vertices) {
     let output=vertices.map((p,i)=>{
       const weights=skin.vertexWeights?.[i];
-      if (weights) return at(toLocal(weightedMatrix(weights,skeleton.delta)),p);
-      return rigid?at(toLocal(rigid),p):p;
+      if (weights) return at(compensate,at(toLocal(weightedMatrix(weights,skeleton.delta)),p));
+      return at(compensate,rigid?at(toLocal(rigid),p):p);
     });
+    refinePositions(skin.mesh,output);
     if(weldTo){
       const weld=matchEdge(output.slice(0,2),weldTo);
       output=output.map(p=>at(weld,p));
@@ -96,11 +108,11 @@ function showSurface(r,{affine,motion,opacity,visible,posedVertices},slot,ensure
 }
 
 export function mountModeling(svg,model) {
-  const rig=model.rig,curves=makeCurveRig(rig),get=id=>{
+  const rig=model.rig,curves=makeCurveRig(rig),deformers=makeDeformers(rig),get=id=>{
     const node=svg.getElementById(id);if (!node) throw Error('找不到绑定绘图对象 '+id);return node;
   };
   const slots=rig.slots??[],ids=new Set([...(rig.forms??[]).map(f=>f.target),...(rig.skins??[]).map(s=>s.target),
-    ...(rig.curves??[]).map(c=>c.target),...(rig.meshLinks??[]).map(l=>l.target),...slots.flatMap(s=>Object.values(s.choices))]);
+    ...(rig.curves??[]).map(c=>c.target),...(rig.meshLinks??[]).map(l=>l.target),...deformers.targets.keys(),...slots.flatMap(s=>Object.values(s.choices))]);
   const records=[];
   if (ids.size) {
     const spaces=sourceSpace(svg),instances=authoredInstances(svg);
@@ -121,6 +133,8 @@ export function mountModeling(svg,model) {
     records.sort((a,b)=>depth(a)-depth(b));
     for (const r of records) {
       r.ancestor=records.filter(p=>p!==r&&p.skin?.weights&&p.node.contains(r.node)).at(-1);
+      r.control=deformers.targets.get(r.id);
+      if(r.control)r.outerControl=records.filter(p=>p!==r&&p.control&&p.node.contains(r.node)).at(-1)?.control;
     }
     const sorted=[],done=new Set(),pending=new Set();
     function first(r){
@@ -132,17 +146,20 @@ export function mountModeling(svg,model) {
     records.forEach(first);records.splice(0,records.length,...sorted);
   }
   const guides=bindPathGuides(svg,records,rig.constraints??[]),solve=makeSkeleton(rig,guides.resolve);
-  const orders=bindOrders(rig.orders??[],get),slotPose=bindSlots(rig),attachments=bindAttachments(rig,get);
+  const orderRows=rig.orders??[],orders=bindOrders(orderRows,get),slotPose=bindSlots(rig),attachments=bindAttachments(rig,get);
+  const propertiesAt=propertySampler(model);
   let defs,nextId=0;
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
     return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances);
   }
-  function draw(pose,{inspectGeometry=false}={}) {
+  function draw(pose,{inspectGeometry=false,animation=false,time}={}) {
     guides.reset();
-    const skeleton=solve(pose),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),folded={},meshes={},seams={};
-    const {visible,slots,slotDetails,outfitStack}=slotPose(pose);
+    const properties=propertiesAt(animation?time:undefined);
+    const skeleton=solve(pose,properties.bones),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),folded={},foldDetails={},meshes={},seams={};
+    const controlPose=deformers.solve(pose);
+    const {visible,slots,slotDetails,outfitStack}=slotPose(pose,properties.slots);
     const screen=(inspectGeometry||rig.meshLinks?.length)?six(svg.getScreenCTM()):null,toSvg=screen?invert(screen):null,masterPoints=new Map();
     for (const r of records) {
       const ancestor=absolute.get(r.ancestor)??unit;
@@ -150,7 +167,7 @@ export function mountModeling(svg,model) {
       const edge=r.curveParent?curveEdge(screens.get(r.curveParent),r.curve.station,r.curve.source.parent.span):null;
       const weld=edge?.map(p=>at(invert(base),p));
       const result=r.link?linkedSurface(r,masterPoints.get(r.link.master),mul(invert(base),screen),ancestor):
-        sampleSurface(r,pose,skeleton,ancestor,Boolean(r.ancestor),curvePose.get(r.curve?.id)?.vertices,weld);
+        sampleSurface(r,pose,skeleton,ancestor,Boolean(r.ancestor),curvePose.get(r.curve?.id)?.vertices,weld,controlPose);
       absolute.set(r,result.absolute);
       showSurface(r,result,visible.get(r.id),ensureMesh);
       if(r.hasLinks){
@@ -165,7 +182,9 @@ export function mountModeling(svg,model) {
           meshes[r.id].vertices=result.posedVertices;
           meshes[r.id].surfaceMap={source,triangles,svg:points.map(p=>at(rootSpace,p))};
         }
-        if (result.motion.folds.length) folded[r.id]=result.motion.folds;
+        if(result.motion.folds.length){
+          folded[r.id]=result.motion.folds;foldDetails[r.id]=foldedFaces(r.skin.mesh,result.posedVertices,result.motion.folds);
+        }
       }
       if(r.curve){
         const seen=result.posedVertices.map(p=>at(base,p));screens.set(r,seen);
@@ -173,7 +192,7 @@ export function mountModeling(svg,model) {
       }
     }
     return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots,slotDetails,outfitStack,attachments:attachments(skeleton,slots),
-      orders:orders.map(f=>f(pose)),meshes,folded,seams};
+      orders:orders.map((f,i)=>f(pose,properties.orders[orderRows[i].id])),properties,meshes,folded,foldDetails,seams};
   }
   draw.bindPhysics=id=>{
     const r=records.find(s=>s.id===id);

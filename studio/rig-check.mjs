@@ -1,9 +1,10 @@
 import {closedLidMatrix} from './geometry.mjs';
 import {resolveRest,sourceSpaces} from './binding-anchors.mjs';
+import {checkCrossings} from './crossing-check.mjs';
 export const bindingTypes={
   bone:{field:'bone'},projection:{field:'projection'},surface:{field:'surfaces',key:'id'},
   eye:{field:'eyes',key:'surface'},strand:{field:'strands',key:'target'},occlusion:{field:'occlusion',key:'id'},
-  island:{field:'drawIslands',key:'parent'}
+  island:{field:'drawIslands',key:'parent'},crossing:{field:'crossings',key:'id'}
 };
 export function bindingId(kind,record) {
   if (kind==='occlusion' && !record.id) return record.subject+'/'+record.regionSurface+'/'+record.foregroundSurface;
@@ -12,6 +13,7 @@ export function bindingId(kind,record) {
 const vector=(v,n=2)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
 export function validateBindings(model,index) {
   const r=model.rig, params=r.parameters;
+  checkCrossings(model,index);
   function require(ok,label) {if(!ok) throw Error('绑定无效：'+label);}
   const param=id=>require(Object.hasOwn(params,id),'参数 '+id);
   const object=id=>require(index.has(id),'SVG 对象 '+id);

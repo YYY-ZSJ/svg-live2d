@@ -11,10 +11,13 @@ import {authoredInstances} from './skin-appearance.mjs';
 import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
 
 import {bindOcclusion} from './local-occlusion.mjs';
+import {mountMaterials} from './material-runtime.mjs';
+import {mountCrossings} from './crossing-order.mjs';
 
 export function mountDrawing(host,model) {
-  const rig=model.rig, legacy=Boolean(rig.bone||rig.surfaces.length||rig.strands.length||rig.eyes.length||rig.occlusion.length);
-  const svg=importDrawing(host,model.source.svg,model.view,model.resources,legacy);
+  const rig=model.rig, legacy=Boolean(rig.bone||rig.surfaces.length||rig.strands.length||rig.eyes.length||rig.occlusion.length||rig.crossings?.length);
+  const keyedMaterials=rig.materials?.length||model.animation.materials?.length||model.animation.clips?.some(c=>c.materials?.length);
+  const svg=importDrawing(host,model.source.svg,model.view,model.resources,legacy||Boolean(keyedMaterials));
   const get=id=>{const n=svg.getElementById(id);if(!n) throw Error('绑定缺少 SVG 对象 '+id);return n;};
   const indexed=indexTree(model.source.svg);
   let restSpaces;
@@ -25,7 +28,7 @@ export function mountDrawing(host,model) {
   };
   const toParent=(matrix,basis)=>mul(invert(basis),mul(matrix,basis));
   const defs=element('defs');
-  if(rig.eyes.length||rig.occlusion.length)svg.prepend(defs);
+  if(rig.eyes.length||rig.occlusion.length||rig.crossings?.length)svg.prepend(defs);
   let seq=0;const fresh=()=>{let id;do{id='studio-runtime-'+(++seq);}while(svg.getElementById(id));return id;};
   const uses=authoredInstances(svg),redirected=new Set();
   const wrapBound=node=>{
@@ -54,8 +57,11 @@ export function mountDrawing(host,model) {
   }
   const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh,svg,matteSource);
   const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
+  const materials=mountMaterials(svg,model);
+  const crossings=mountCrossings(svg,model,get,defs,fresh);
   function draw(pose,context={}) {
     const {occlusion=true}=context;
+    materials.restore();
     const p=resolveDrivers(rig,{...model.pose,...checkedPose(rig,pose)});
     const bone=rig.bone?rotate(rig.bone.pivot,p[rig.bone.roll]):unit;
     for(const {el,basis} of boneMembers) transform(el,toParent(bone,basis));
@@ -75,7 +81,7 @@ export function mountDrawing(host,model) {
     }
     for(const eye of eyes) eye.draw(p[eye.parameter]);
     const physics=dynamics(p,context),modeled=modeling(p,context);
-    return {pose:p,landmarks,rootError,tipTravel,modeling:modeled,physics,occlusion:mask(p,occlusion)};
+    return {pose:p,landmarks,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true)};
   }
   draw(model.pose);
   return {svg,draw};

@@ -4,7 +4,7 @@ import {contourEdges} from './eye-fit.mjs';
 
 const resources=new Set(['defs','clipPath','mask','pattern','symbol','marker','style','title','desc','metadata']);
 const containers=new Set(['g','a']);
-const geometryStyle=/(?:^|[;{])\s*(?:transform(?:-origin|-box)?|translate|rotate|scale|d|x|y|width|height|cx|cy|r|rx|ry)\s*:/i;
+export const geometryStyle=/(?:^|[;{])\s*(?:transform(?:-origin|-box)?|translate|rotate|scale|d|x|y|width|height|cx|cy|r|rx|ry)\s*:/i;
 const transformStyle=/(?:^|[;{])\s*(?:transform(?:-origin|-box)?|translate|rotate|scale)\s*:/i;
 const zero=[0,0],length=/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:px)?$/i;
 function measured(a,key,fallback=0){
@@ -58,9 +58,10 @@ function geometry(tag,a,m,tolerance){
 
 // Complex selectors are retained as possible matches. For plain selectors, unrelated
 // geometry rules cannot disable alignment of an ordinary attribute-driven object.
-function couldMatch(selector,tag,a){
+export const simpleSelector=/^(?:[a-z][\w-]*|\*)?(?:[.#][\w-]+)*$/i;
+export function selectorMayMatch(selector,tag,a){
   const tail=selector.trim().split(/[\s>+~]+/).at(-1);
-  if(!/^(?:[a-z][\w-]*|\*)?(?:[.#][\w-]+)*$/i.test(tail))return true;
+  if(!simpleSelector.test(tail))return true;
   const type=tail.match(/^[a-z][\w-]*/i)?.[0];
   if(type&&type!==tag)return false;
   const classes=(a.class??'').split(/\s+/);
@@ -87,7 +88,7 @@ export function layoutGeometry(model,index,{ids,measure=true}={}){
     const item={id:a.id,node:n,parent,ancestor,group:root||containers.has(tag)};
     if(collect&&a.id&&!root)entries.set(a.id,item);
     try{
-      if(a['transform-origin']||affects.test(a.style??'')||rules.some(selector=>couldMatch(selector,tag,a)))throw Error('此对象的几何受 CSS 样式控制');
+      if(a['transform-origin']||affects.test(a.style??'')||rules.some(selector=>selectorMayMatch(selector,tag,a)))throw Error('此对象的几何受 CSS 样式控制');
       const m=mul(parent,parseTransform(a.transform??''));item.matrix=m;
       if(item.group){
         const descendants=whole||Boolean(measure&&requested?.has(a.id));

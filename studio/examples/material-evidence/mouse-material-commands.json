@@ -1,0 +1,75 @@
+{
+  "op": "batch",
+  "commands": [
+    {
+      "op": "material-set",
+      "owner": "parameter",
+      "id": "lit-fringe",
+      "value": {
+        "target": "hair_front",
+        "parameter": "yaw",
+        "keys": [
+          {
+            "at": -16,
+            "multiply": [
+              0.72,
+              0.87,
+              1.15
+            ],
+            "add": [
+              0,
+              0.012,
+              0.033
+            ]
+          },
+          {
+            "at": 0
+          },
+          {
+            "at": 16,
+            "multiply": [
+              1.06,
+              0.82,
+              0.76
+            ],
+            "add": [
+              0.05,
+              0.015,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "material-set",
+      "owner": "master",
+      "id": "lip-tint",
+      "value": {
+        "target": "tongue",
+        "keys": [
+          {
+            "at": 0
+          },
+          {
+            "at": 1.75,
+            "multiply": [
+              1.1,
+              0.72,
+              0.9
+            ],
+            "add": [
+              0.035,
+              0,
+              0
+            ],
+            "alpha": 0.91
+          },
+          {
+            "at": 3
+          }
+        ]
+      }
+    }
+  ]
+}

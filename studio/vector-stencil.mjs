@@ -1,25 +1,10 @@
-import {nodePath,setValue,listSplice} from './change-data.mjs';
+import {lengthValue,units,setDraftStyle,storeResource} from './vector-defs.mjs';
 import {pointsOf} from './path-data.mjs';
 import {planEffectiveStyle} from './vector-style.mjs';
 import {validNewId} from './vector-references.mjs';
 
 export const stencilGeometry={path:['d'],rect:['x','y','width','height','rx','ry'],circle:['cx','cy','r'],ellipse:['cx','cy','rx','ry']};
 const kinds={clipPath:'clip-path',mask:'mask'};
-const sizes=new Set(['width','height','rx','ry','r']);
-const validLength=/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?%?$/i;
-function lengthValue(name,value){
-  const s=String(value);
-  if(!validLength.test(s)||!Number.isFinite(parseFloat(s))||(sizes.has(name)&&parseFloat(s)<0))throw Error('需要有效的 SVG 长度 '+name);
-  return s;
-}
-function units(value){
-  if(value!=='userSpaceOnUse'&&value!=='objectBoundingBox')throw Error('剪裁和蒙版坐标单位无效');
-  return value;
-}
-function setStyle(model,index,node,name,value){
-  const changes=planEffectiveStyle(model,index,{id:node[1].id,name,value});
-  for(const d of changes){if(d.after===null)delete node[1][d.key];else node[1][d.key]=d.after;}
-}
 function reaches(root,wanted,index,seen=new Set()){
   if(!Array.isArray(root)||seen.has(root))return false;
   if(root[1].id===wanted)return true;
@@ -43,17 +28,17 @@ function updateShape(model,index,resource,s){
     if(!stencilGeometry[s.tag].includes(key))throw Error('该形状没有几何属性 '+key);
     if(key==='d'){pointsOf(value);n[1].d=value;}else n[1][key]=lengthValue(key,value);
   }
-  if(s.rule!==undefined)setStyle(model,index,n,resource[0]==='mask'?'fill-rule':'clip-rule',s.rule);
+  if(s.rule!==undefined)setDraftStyle(model,index,n,resource[0]==='mask'?'fill-rule':'clip-rule',s.rule);
   if(resource[0]==='mask'){
-    if(s.fill!==undefined)setStyle(model,index,n,'fill',s.fill);
-    if(s.opacity!==undefined)setStyle(model,index,n,'opacity',String(s.opacity));
+    if(s.fill!==undefined)setDraftStyle(model,index,n,'fill',s.fill);
+    if(s.opacity!==undefined)setDraftStyle(model,index,n,'opacity',String(s.opacity));
   }else if(s.fill!==undefined||s.opacity!==undefined)throw Error('剪裁按形状覆盖，半透明或颜色请使用蒙版');
 }
 function updateResource(model,index,resource,cmd){
   const mask=resource[0]==='mask',a=resource[1];
   if(cmd.units!==undefined)a[mask?'maskContentUnits':'clipPathUnits']=units(cmd.units);
   if(!mask&&(cmd.maskType!==undefined||cmd.region!==undefined))throw Error('只有蒙版使用模式和可见区域');
-  if(cmd.maskType!==undefined)setStyle(model,index,resource,'mask-type',cmd.maskType);
+  if(cmd.maskType!==undefined)setDraftStyle(model,index,resource,'mask-type',cmd.maskType);
   for(const [key,value] of Object.entries(cmd.region??{})){
     if(key==='units')a.maskUnits=units(value);
     else if(['x','y','width','height'].includes(key))a[key]=lengthValue(key,value);
@@ -65,15 +50,9 @@ function updateResource(model,index,resource,cmd){
       if(parent?.[0]!=='clipPath')throw Error('嵌套剪裁需引用已存在的 clipPath');
       if(reaches(parent,cmd.id,index))throw Error('嵌套剪裁会形成循环 '+cmd.id);
     }
-    setStyle(model,index,resource,'clip-path',cmd.clip===null?'none':'url(#'+cmd.clip+')');
+    setDraftStyle(model,index,resource,'clip-path',cmd.clip===null?'none':'url(#'+cmd.clip+')');
   }
   if(cmd.shape!==undefined)updateShape(model,index,resource,cmd.shape);
-}
-function storeResource(model,resource,old){
-  if(old)return setValue(model,nodePath(model,old[1].id),resource);
-  const root=model.source.svg,j=root.findIndex((v,i)=>i>=2&&v?.[0]==='defs');
-  return j<0?listSplice(model,['source','svg'],root.length,0,[['defs',{},resource]]):
-    listSplice(model,['source','svg',j],root[j].length,0,[resource]);
 }
 export function planStencil(model,index,cmd){
   const old=index.get(cmd.id);

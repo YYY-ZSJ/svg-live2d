@@ -2,6 +2,8 @@ import {setValue,removeValue,listSplice} from './change-data.mjs';
 import {checkSpring,springDefaults} from './dynamics-config.mjs';
 import {performanceClip,validatePerformance} from './performance-clips.mjs';
 import {planMaterial,validateMaterials} from './material-model.mjs';
+import {timelineOwner} from './motion-owner.mjs';
+import {planProperty,validateProperties} from './property-tracks.mjs';
 
 const nonnegative = n=>Number.isFinite(n) && n>=0;
 const validId = s=>typeof s==='string' && /^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(s) && !['constructor','prototype','__proto__'].includes(s);
@@ -77,6 +79,7 @@ export function validateMotion(model,index) {
   for (const spring of springs) checkSpring(spring,model,index,springs);
   validatePerformance(model);
   validateMaterials(model,index);
+  validateProperties(model);
 }
 
 function recordAt(model,group,cmd) {
@@ -119,9 +122,7 @@ function editRecord(model,index,cmd,group) {
 }
 
 function editKey(model,cmd) {
-  const anim=model.animation, i=cmd.clip?(anim.clips??[]).findIndex(c=>c.id===cmd.clip):-1;
-  if (cmd.clip && i<0) throw Error('目标片段不存在');
-  const owner=i<0?anim:anim.clips[i], path=i<0?['animation','tracks']:['animation','clips',i,'tracks'];
+  const {owner,path:parent}=timelineOwner(model,cmd.clip),path=[...parent,'tracks'];
   if (!Object.hasOwn(model.rig.parameters,cmd.name) || !within(cmd.time,0,owner.duration)) throw Error('关键帧参数或时间无效');
   const keys=[...(owner.tracks[cmd.name]??[])], existing=keys.findIndex(k=>k[0]===cmd.time);
   if (cmd.op!=='motion-key' && existing<0) throw Error('所选时间没有关键帧');
@@ -140,9 +141,7 @@ function editKey(model,cmd) {
 }
 
 function editEvent(model,cmd) {
-  const a=model.animation,path=['animation'];
-  if(cmd.clip){const i=a.clips?.findIndex(c=>c.id===cmd.clip)??-1;if(i<0)throw Error('事件的目标片段不存在');path.push('clips',i);}
-  const owner=path.length===1?a:a.clips[path[2]],events=[...(owner.events??[])],i=events.findIndex(k=>k.id===cmd.id);
+  const {owner,path}=timelineOwner(model,cmd.clip),events=[...(owner.events??[])],i=events.findIndex(k=>k.id===cmd.id);
   if(cmd.op==='motion-event-remove'){
     if(i<0)throw Error('所选事件不存在');events.splice(i,1);
   }else{
@@ -155,6 +154,7 @@ function editEvent(model,cmd) {
 
 export function planMotion(model,index,cmd) {
   switch (cmd.op) {
+    case 'property-set': case 'property-key': case 'property-remove': return planProperty(model,cmd);
     case 'material-set': case 'material-key': case 'material-remove': return planMaterial(model,index,cmd);
     case 'expression-set': case 'lip-sync': return editRecord(model,index,performanceClip(model,cmd),'clips');
     case 'motion-key': case 'motion-key-move': case 'motion-key-remove': return editKey(model,cmd);

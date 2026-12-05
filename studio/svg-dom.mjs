@@ -1,4 +1,5 @@
 const NS = 'http://www.w3.org/2000/svg';
+import {passiveSvgIssue} from './svg-support.mjs';
 export function element(tag, attrs={}) {
   const el=document.createElementNS(NS,tag);
   for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
@@ -18,7 +19,8 @@ export function importDrawing(host, tree, view, resources, protectHierarchy=fals
   if(parsed.querySelector('parsererror')) throw Error('工程 SVG 无法解析');
   const svg=document.importNode(parsed.documentElement,true);
   for(const el of [svg,...svg.querySelectorAll('*')]) {
-    if(['script','foreignObject','iframe'].includes(el.localName) || [...el.attributes].some(a=>/^on/i.test(a.name) || (a.localName==='href' && /^\s*javascript:/i.test(a.value)))) throw Error('需要静态 SVG 资产');
+    const why=passiveSvgIssue(el.localName,Object.fromEntries([...el.attributes].map(a=>[a.name,a.value])));
+    if(why)throw Error('需要静态 SVG 资产：'+(el.id||el.tagName)+' · '+why);
   }
   materializeResources(svg,resources);
   svg.setAttribute('viewBox',view.join(' '));svg.setAttribute('width','100%');svg.setAttribute('height','100%');

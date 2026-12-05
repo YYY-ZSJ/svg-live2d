@@ -22,12 +22,13 @@ export function bindSlots(rig){
   const byId=new Map((rig.outfits??[]).map(o=>[o.id,o])),stack=rig.outfitStack??[];
   const plan=(rig.slots??[]).map(slot=>({slot,targets:Object.entries(slot.choices),
     substitutions:stack.map(id=>byId.get(id)).filter(o=>has(o.choices,slot.id)).map(o=>[o.id,o.choices[slot.id]])}));
-  return pose=>{
+  return (pose,propertyChoices)=>{
     const active=new Map(),details=new Map(),visible=new Map();
     for(const {slot,targets,substitutions} of plan){
-      const value=pose[slot.parameter],base=slot.stops?.filter(s=>value>=s.at).at(-1)?.choice??slot.active;
+      const value=pose[slot.parameter],base=propertyChoices&&has(propertyChoices,slot.id)?propertyChoices[slot.id]:slot.stops?.filter(s=>value>=s.at).at(-1)?.choice??slot.active;
       let choice=base,last=null;
       for(const [id,rule] of substitutions){
+        if(choice===null)break;
         if(typeof rule==='string'){choice=rule;last=id;}
         else if(has(rule,choice)){choice=rule[choice];last=id;}
       }

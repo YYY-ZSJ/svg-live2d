@@ -34,6 +34,7 @@ export function planRig(model,index,cmd) {
   if(typeof id!=='string'||!id.length) throw Error('绑定需要稳定 ID');
   const i=records.findIndex(s=>bindingId(kind,s)===id);
   if(cmd.op==='binding.rebind') {
+    if(!['eye','strand'].includes(kind))throw Error('重新附着适用于眼睑和发束');
     if(i<0) throw Error('请先建立绑定 '+id);
     const keys=kind==='eye'?['restUpper','closedAnchors']:['root','tip'];
     if(cmd.rest && Object.keys(cmd.rest).some(k=>!keys.includes(k)))throw Error('该绑定不接受指定的静止几何');

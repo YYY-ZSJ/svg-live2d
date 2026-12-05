@@ -108,6 +108,8 @@
 
 在「SVG 对象与资源 → 路径节点与分段」中选择路径。点击预览中的曲线设定分割位置，或点击端点再删除。可以通过段列表选择重叠的线段，滑条表示该段的局部曲线参数。打开和闭合只作用于当前子路径。分割使用贝塞尔细分或椭圆的角度参数，保留相邻平滑段的实际控制点。删除端点时移除它的入边，由前一节点连接余下曲线。若需要完全移除图形，可使用删除对象。
 
+在静止路径画布上，圆点表示端点，方柄控制二次或三次贝塞尔切线。可放大、拖动，并同时查看对象局部和画布坐标。拖动期间显示待写入的曲线，松开后记一次编辑；同时有其他修改时会提示重新选择。点击椭圆段可调整两半径、旋转角、大弧和扫向。运动中的角色仍由主画布按同一绑定回放。执行 `python -m unittest test_vector_handles_ui` 可实际验证非线性弯曲时的改稿、缩放、并发冲突及平滑段隐式柄。在已测嵌套 SVG 的中性原生像素对照和保存后峰值回放中，最大通道误差均为 0。
+
 ```jsonl
 {"op":"path.split","id":"outline","segment":1,"t":0.35}
 {"op":"path.deleteNode","id":"outline","segment":2}
@@ -131,7 +133,13 @@
 
 在仓库根运行 `python studio/test_binding_edits.py --evidence studio/examples/binding-evidence --baseline-rev 43b76c2`。该测试用真实鼠耳工程六个回放相位比对旧锚与新锚，核对保存后的播放器、撤销重做、拓扑错误回滚以及等价的嵌套 SVG 变换。 [像素与锚点记录](examples/binding-evidence/results.json)
 
+原鼠耳中央刘海的底色轮廓也被原生 use 引用为其高光的剪裁。在临时工程中改写轮廓 d，发根保持在 (410, 229)，发梢由 (289, 412) 移到 (310.78, 382.72)。相同绑定、画幅和六个原动作相位下，引用剪裁与独立写入新几何的剪裁逐像素相同。单独把参照剪裁冻结在改稿前，局部会出现 728–914 个通道差大于 8 的像素。运行 `python studio/test_vector_bound_clip.py --evidence studio/examples/binding-evidence` 可重现。 [固定相位记录](examples/binding-evidence/clip-replay.json) · [原画、旧剪裁与联动剪裁局部对照](examples/binding-evidence/clip-replay.png)
+
 ## 原生外观与派生绘制分组
+
+在「工程与画幅」执行「检查当前 SVG 的编辑与回放限制」。命令行 `node studio/cli.mjs diagnostics 角色.json` 与 `studio.diagnostics()` 返回同一报告。报告给出对象 ID、源树路径、处理方式，相关规则还带选择器或资源地址。它能定位原生时钟动画、嵌套视口、混合文字、交互或条件样式、字体、外部样式和悬空引用。静态的简单标签、类和 ID 几何规则能定位到匹配对象；复杂选择器保留于样式表位置供核查。源码中的注释或字符串用到的 URL 字样不作为外部文件计入。
+
+浏览器与 Python 导入都为无 ID 的可编辑 tspan 分配稳定标识。顶层外部样式处理指令保存在 `source.processingInstructions`，离线外观需要将其样式内联到项目。仅用于浏览器的字体和样式功能可以保留；报告目前覆盖上述已识别的限制，缺少告警仍需同姿态回放确认。在 studio 下执行 `python -m unittest test_source_browser test_vector_diagnostics_ui` 检查相同导入报告、拒绝内容位置、真实界面、重开与原稿保全。 [W3C Selectors](https://www.w3.org/TR/selectors-4/) · [W3C CSS 资源地址](https://www.w3.org/TR/css-values-4/#urls)
 
 含旧版头部、表面、发束或眼睑绑定时，运行时会针对源 XML 的静态选择器记录匹配关系和优先级。原始 CSS 仍存放在源树中。直接子节点、相邻兄弟、通用兄弟以及位置选择器都可以参与着色；原生 use 的引用子树按自己的可见祖先计算样式。生成的裁剪和蒙版使用自身的局部空间，已有 SVG 蒙版可以与运动遮罩共同生效。通过 `python -m unittest test_legacy_appearance` 检查静止对原图，以及转头、眨眼中间帧对独立等价绘制的实际像素，同时验证引用实例、CSS 变换与混合网格材质。
 

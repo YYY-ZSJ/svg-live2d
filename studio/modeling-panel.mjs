@@ -7,8 +7,11 @@ import {mountBoneAxes} from './modeling-bone-panel.mjs';
 import {mountAutoWeightOptions} from './modeling-weight-brush.mjs';
 import {mountOutfitPanel} from './modeling-outfit-panel.mjs';
 import {mountSlotEditor} from './modeling-slot-panel.mjs';
+import {mountAttachmentPanel} from './modeling-attachment-panel.mjs';
+import {mountTopologyPanel} from './modeling-topology-panel.mjs';
+import {mountDeformerPanel} from './modeling-deformer-panel.mjs';
 
-const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件插槽',outfit:'套装与组合换装',order:'局部绘序'};
+const labels={skeleton:'骨骼',form:'参数关键形状',deformer:'父子变形器',skin:'表面蒙皮',meshLink:'共享网格材质',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件插槽',outfit:'套装与组合换装',attachment:'点、边界与裁剪附件',order:'局部绘序'};
 const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 const option=(value,text)=>{const e=h('option',text);e.value=value;return e;};
 const matrix=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
@@ -37,6 +40,7 @@ function initialCommand(name,model,index,target,measurement) {
     value={id,parent:null,x,y,length:measurement?Math.max(1,measurement.bounds[2]/2):40,angle:0};
   }
   if (name==='form') value={id,target,axes:[{parameter:param,keys}],pivot:center,keys:[{at:[p.min],value:{angle:0}},{at:[p.max],value:{angle:15}}]};
+  if (name==='deformer') value={id,kind:'rotation',targets:[],frame:measurement?.localToRoot??[1,0,0,1,0,0],pivot:center,axes:[{parameter:param,keys}],keys:[{at:[p.max],value:{angle:15}}]};
   if (name==='skin') value={id,target,weights:{[first]:1}};
   if (name==='curve') {
     const [x,y,w,h]=measurement?.bounds??[0,0,20,80],basis=measurement?.localToRoot??[1,0,0,1,0,0];
@@ -52,10 +56,12 @@ function initialCommand(name,model,index,target,measurement) {
     value=name==='slot'?{id,choices:{a:target,b:sibling},active:'a'}:{id,parent:owner?.[0]??'layer',targets:[sibling,target],parameter:param,range:[p.max,p.max]};
   }
   if(name==='outfit')value={id,choices:Object.fromEntries((rig.slots??[]).map(s=>[s.id,s.active]))};
+  if(name==='meshLink')value={id,target,source:(rig.skins??[]).find(s=>s.mesh)?.id??''};
+  if(name==='attachment')value={id,kind:'point',bone:first,point:[0,0],angle:0};
   return {op:name+'.set',id,value};
 }
 
-export function mountModelingPanel({host,model,index,selected,select,dispatch,notify,observe=()=>null}) {
+export function mountModelingPanel({host,model,index,selected,select,dispatch,notify,observe=()=>null,inspectGeometry}) {
   const section=h('details'),summary=h('summary','参数形状、骨骼与附件');
   const toolbar=h('div'),kind=h('select'),items=h('select'),create=h('button','新建'),locate=h('button','定位对象');
   const body=h('textarea'),apply=h('button','应用配置'),drop=h('button','删除条目'),automatic=h('button','按骨距计算权重'),fit=h('button','重新贴合轮廓');
@@ -78,9 +84,14 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:selectItem});
   const outfits=mountOutfitPanel(section,{model,dispatch,notify,observe,onSave:selectItem});
   const editSlot=mountSlotEditor(section,{index,selected,dispatch,notify,onSave:selectItem});
+  const attach=mountAttachmentPanel(section,{model,index,selected,dispatch,notify,observe,onSave:selectItem});
+  const topology=mountTopologyPanel(section,{dispatch,notify,inspectGeometry,observe});
+  const deformer=mountDeformerPanel(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSave:selectItem});
   function showIk(report){
     paths.observe(report);
     outfits.observe(report);
+    attach.observe(report);
+    topology.observe(report);
     if(!section.open||constraintTools.hidden)return;
     const r=report?.modeling?.ik?.[items.value],point=p=>p.map(n=>+n.toFixed(3)).join(', ');
     const row=(label,s)=>`${label}　目标 (${point(s.target)})　末端 (${point(s.tip)})　误差 ${+s.error.toFixed(4)}`;
@@ -101,6 +112,9 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
     paths.refresh(kind.value,item);
     outfits.refresh(kind.value,item);
     editSlot(kind.value,item);
+    attach.refresh(kind.value,item);
+    topology.refresh(kind.value,item);
+    deformer(kind.value,item);
     if (item) show({op:kind.value+'.set',id:item.id,value:item});else template();
     drop.disabled=!item;locate.disabled=!item?.target;
     automatic.hidden=kind.value!=='skin';

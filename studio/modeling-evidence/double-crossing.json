@@ -1,0 +1,73 @@
+{
+  "source": "b53c8b1c1f6ab5b9074c1d83e6cfdc1c7dc47815313475cecbb160dabb17e33f",
+  "size": [
+    240,
+    160
+  ],
+  "materialOpacity": [
+    0.65,
+    0.72
+  ],
+  "regions": [
+    [
+      0,
+      0,
+      120,
+      160
+    ],
+    [
+      120,
+      0,
+      120,
+      160
+    ]
+  ],
+  "nativeOrderReference": true,
+  "frames": 49,
+  "extraSeeks": [
+    0.5,
+    1.5,
+    0
+  ],
+  "maxPremultipliedChannel": 0,
+  "maxPixelsOver2": 0,
+  "extremes": [
+    {
+      "time": 0.5,
+      "oldMatte": {
+        "max": 46,
+        "over2": 610,
+        "over8": 592,
+        "mean": 0.6328385416666666
+      },
+      "localOrder": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 1.5,
+      "oldMatte": {
+        "max": 53,
+        "over2": 577,
+        "over8": 565,
+        "mean": 0.6010416666666667
+      },
+      "localOrder": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    }
+  ],
+  "fractionalEdge": {
+    "max": 1,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0003385416666666667
+  },
+  "undoRedoReopen": true
+}
