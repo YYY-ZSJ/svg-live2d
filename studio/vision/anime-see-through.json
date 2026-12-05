@@ -1,0 +1,27 @@
+{
+  "sourceRepository": "shitagaki-lab/see-through",
+  "sourceRevision": "fc4440db7c076518e313f378e28b1504e9886a95",
+  "modelRepository": "24yearsold/l2d_sam_iter2",
+  "modelRevision": "0b0608310fb7a89e32ecd7397147a249540cf1e7",
+  "weightFile": "checkpoint-18000.pt",
+  "weightBytes": 1294766917,
+  "weightSha256": "dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f",
+  "license": "Apache-2.0",
+  "sourceSha256": {
+    "common/modules/extend_sam.py": "5bac16ef1de63be27e187cc679bb653d53bf7cc94d3555c33ab7dcccbc5034ae",
+    "common/modules/sam/__init__.py": "53d00f308faf726191cc219ac7b1fb992d95c8230e639275185b91fb02456078",
+    "common/modules/sam/build_sam.py": "eaa09b751a061a69421207580b3ca29131a02480808707d0267aefa67151548e",
+    "common/modules/sam/modeling/__init__.py": "47f6363b86c0bfaa7a6abf723975136d17fae4a5f002d2814a5cce8834d18980",
+    "common/modules/sam/modeling/common.py": "59a53bfa5d0a4d446df7f2bb57d2e95808b130601592b934600fb663d256ce17",
+    "common/modules/sam/modeling/image_encoder.py": "963c667ff8c1dfb85a768c548e5540033dfb51836cb571279a7d5edcc93d8b52",
+    "common/modules/sam/modeling/mask_decoder.py": "7448a5168b93f274ef42d9b8d0c7791a8d705a670c3fe32d54f92b02ce92df6f",
+    "common/modules/sam/modeling/prompt_encoder.py": "16dc685fc87f26372918b0cc0ed800b93a78c649864bfc3e8d3887d147863884",
+    "common/modules/sam/modeling/sam.py": "b7c18c9d932ece40d76bfdff21ec9cebc23dcdbaa3fe7c3b0664ba1a1a837feb",
+    "common/modules/sam/modeling/transformer.py": "996d0a0d27342ac6b84deec34a6dedb38d2ca414879eaab10fdf080aaaf1d91a",
+    "common/modules/sam/utils/transforms.py": "72eaf29da093e839d233c121c7af05edd62e4bac236af011a1e78b35c009b6ea",
+    "common/modules/semanticsam.py": "c8e37fa78fbd51680e8074ceb3f10bdbd623b68bb3ea1659ebe290f9bce6eb31",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "weights-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "weights-NOTICE": "c2e51848bc8f4eaa3a55f433664bc92d9aee8655458fcea69d482219f2e135ed"
+  }
+}

@@ -86,6 +86,13 @@ export function planModeling(model,index,cmd) {
     return edits;
   }
   if(name==='skin'&&['weight','brush','lock'].includes(action)&&!(model.rig.bones??[]).some(b=>b.id===cmd.bone))throw Error('权重引用的骨骼不存在 '+cmd.bone);
+  if(name==='form'&&action==='influence'){
+    const form=old[i],axis=form?.axes.findIndex(a=>a.parameter===cmd.parameter);
+    if(form==null||axis<0||!Object.hasOwn(cmd,'range'))throw Error('请指定已有关键形状、所属参数轴及影响范围；清除时 range 设为 null');
+    const next={...form.axes[axis]};
+    if(cmd.range===null)delete next.influence;else next.influence=structuredClone(cmd.range);
+    return [listSplice(model,[...path,i,'axes'],axis,1,[next])];
+  }
   if(name==='constraint'&&action==='move'){
     if(i<0||!Number.isSafeInteger(cmd.index)||cmd.index<0||cmd.index>=list.length)throw Error('约束排序位置不存在');
     const first=Math.min(i,cmd.index),count=Math.abs(i-cmd.index)+1;

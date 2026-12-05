@@ -115,7 +115,8 @@ export function prepareCurve(model,index,cmd,value) {
     if(!Array.isArray(ids)||!ids.includes(value.target)||new Set(ids).size!==ids.length||ids.some(id=>!index.has(id)))throw Error('截面测量需要包含主片段的有效绘制对象列表');
     const toBasis=cmd.localToRoot?mul(basis,invert(restTarget)):null;
     const surfaces=ids.map(id=>({id,local:id===value.target?basis:toBasis?mul(toBasis,spaces.get(id).local):spaces.get(id).local}));
-    Object.assign(value,fitEnvelope(model,value,surfaces));
+    if(value.fit?.method==='source-path-parallel-sections')delete value.sectionAxis;
+    Object.assign(value,fitEnvelope(model,value,surfaces,value.sectionAxis));
     // Inside a wide bend the normals of neighbouring sections can cross even at rest.
     const isolated={...value,parent:undefined};
     const {mesh}=makeCurveRig({curves:[isolated],parameters:model.rig.parameters}).items.get(value.id);

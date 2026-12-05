@@ -1,5 +1,5 @@
 import {at,invert,mul} from './geometry.mjs';
-import {buildKeyform} from './keyforms.mjs';
+import {buildKeyform,withoutAxisInfluence} from './keyforms.mjs';
 import {mountModeling} from './modeling-runtime.mjs';
 import {releaseChanged} from './skin-refinement.mjs';
 
@@ -7,7 +7,8 @@ import {releaseChanged} from './skin-refinement.mjs';
 // and bones remain available in the main character preview at the same parameter values.
 export function localFormPreview(svg,model,item,skin,position,original,localToRoot){
   const mesh={...skin.mesh},offsets=mesh.vertices.map((_,i)=>[...(original.offsets?.[i]??[0,0])]);
-  const value={...original,offsets},form={...item,keys:[{at:[...position],value}]};
+  // Handles edit the key's full authored shape even when the current pose fades its influence.
+  const value={...original,offsets},form={...withoutAxisInfluence(item),keys:[{at:[...position],value}]};
   const pose=Object.fromEntries(item.axes.map((a,i)=>[a.parameter,position[i]]));
   const rig={parameters:model.rig.parameters,forms:[form],skins:[{id:skin.id,target:skin.target,mesh}]};
   const apply=mountModeling(svg,{rig,animation:model.animation});

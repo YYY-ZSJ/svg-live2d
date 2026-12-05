@@ -1,0 +1,58 @@
+{
+  "inputSvgSha256": "ac857d39dc68c495ced8f6337c2e41739d7f91397b7e7b6caed23050ed3a47ed",
+  "sourceGroup": "hair_back_L2",
+  "handSource": "hand_right",
+  "derivedView": [
+    32,
+    340,
+    256,
+    192
+  ],
+  "size": [
+    1024,
+    768
+  ],
+  "frames": 49,
+  "fps": 24,
+  "extraSeeks": [
+    1.5,
+    0.5,
+    0
+  ],
+  "angleDegrees": [
+    -14,
+    14
+  ],
+  "originalPaintPaths": 16,
+  "groupEnvelopeFit": {
+    "method": "source-path-cross-sections",
+    "paths": 16,
+    "points": 2931,
+    "chordTolerance": 0.5370002918147848,
+    "intervals": 16
+  },
+  "separateEnvelopeFit": {
+    "method": "source-path-cross-sections",
+    "paths": 16,
+    "points": 2931,
+    "chordTolerance": 0.5370002918147848,
+    "targets": [
+      "strand-body",
+      "strand-paint-lines"
+    ],
+    "intervals": 16
+  },
+  "nativeGroupMaxChannelError": 0,
+  "independentLayersMaxChannelError": 0,
+  "separateLayersComparedWithEntireBrushGroup": {
+    "maxPremultipliedChannelDifference": 31,
+    "maxPixelsOver8": 9
+  },
+  "sharedVertexMaxDistanceSvg": 0,
+  "activeOrderChangedPixelsOver8": [
+    42108,
+    47098
+  ],
+  "loopMax": 0,
+  "ownerUndoRedoChangesDrawing": false
+}

@@ -1,0 +1,48 @@
+{
+  "frames": 49,
+  "extraSeeks": [
+    1,
+    0.25,
+    0
+  ],
+  "camera": [
+    -12,
+    849,
+    190,
+    190
+  ],
+  "pixels": [
+    380,
+    380
+  ],
+  "ranges": [
+    [
+      4,
+      13,
+      13
+    ],
+    [
+      -1,
+      6,
+      6
+    ]
+  ],
+  "axes": {
+    "twist-detail": [
+      -5,
+      3,
+      13
+    ],
+    "ankle-lift": [
+      -8,
+      -2,
+      6
+    ]
+  },
+  "peakVisiblePixelsOver8": 34456,
+  "maxOracleChannelError": 0,
+  "maxPixelsOver8": 0,
+  "zeroInfluenceSamples": 24,
+  "zeroInfluenceComparedToNoCorrection": 0,
+  "historyReopen": true
+}

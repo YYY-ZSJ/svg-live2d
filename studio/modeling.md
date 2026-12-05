@@ -271,3 +271,15 @@ python studio/test_modeling_seam_editor.py studio/modeling-evidence --project st
 ```
 
 六段腰缝的 61 个解析姿态共检查 4,026 个边内采样。浏览器在固定原图、相机、动作和 1,024 像素长边下，回放 3 秒、24 fps、包含双侧精确极限的 75 个时刻，6,750 个边内采样最大相差 3.18e−14 SVG 单位。两个极限姿态各 72 个向裙内偏移 2 屏幕像素的取样中，原独立绑定分别有 63 和 11 处露出底色，接缝版均为 0。自由裙角仍移动 13.27 SVG 单位，与原活动裙角最大相差 0.000008 单位。源材料的运动、中性、循环及保存重开的编辑器/播放器均经对照。[同动作关键帧](modeling-evidence/shared-waist.png) · [逐项验收](modeling-evidence/shared-edge-browser.json)
+
+## 限定组合修正的影响范围
+
+在“参数形状、骨骼与附件”选中已有关键形，通过“组合修正影响范围”单独选每条参数轴，设定起点、完全生效值、终点。区间内线性过渡，多轴影响相乘。格点上的平移、旋转、缩放、顶点与可见性都从静止形向已绘制形过渡。清除一轴会恢复整轴的格点插值。编辑与复制格点仍使用作者画下的完整形状。
+
+```json
+{"op":"form.influence","id":"two-axis-toe","parameter":"ankle-lift","range":[-1,6,6]}
+```
+
+[鞋面双轴工程](examples/corrective-evidence/shoe.svgrig.json)和[命令](examples/corrective-evidence/commands.json)使用 Lionel Allorge 的 CC BY-SA 3.0 角色；保留原工程署名并加入两轴局部修正。[原作与许可](examples/creation-evidence/README.md) · [成品三姿态](examples/corrective-evidence/poses.png) · [解析权重对照](examples/corrective-evidence/checks.json)
+
+从仓库根目录运行 `python -B -X utf8 studio/test_form_influence.py ./修正形验收`。

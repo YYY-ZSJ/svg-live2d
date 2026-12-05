@@ -10,14 +10,27 @@ function basis(axis,value) {
   return [[keys[j-1],1-t],[keys[j],t]];
 }
 
+// Each optional axis window scales the authored deviation from the rest shape.
+function influenceAt(value,window){
+  if(!window)return 1;
+  const [low,peak,high]=window;
+  if(value===peak)return 1;
+  if(value<=low||value>=high)return 0;
+  return value<peak?(value-low)/(peak-low):(high-value)/(high-peak);
+}
+
+export function withoutAxisInfluence(form){
+  return {...form,axes:form.axes.map(({influence,...axis})=>axis)};
+}
+
 // Sparse multidimensional lattice. Unauthored corners introduce zero correction.
 export function buildKeyform(form) {
   const keys=new Map(form.keys.map(k=>[k.at.join(','),k.value]));
   return pose=>{
     let corners=[[[],1]];
     for (const axis of form.axes) {
-      const pair=basis(axis,pose[axis.parameter]??axis.keys[0]);
-      corners=corners.flatMap(([at,weight])=>pair.map(([x,w])=>[[...at,x],weight*w]));
+      const x=pose[axis.parameter]??axis.keys[0],support=influenceAt(x,axis.influence),pair=basis(axis,x);
+      corners=corners.flatMap(([at,weight])=>pair.map(([v,w])=>[[...at,v],weight*w*support]));
     }
     const value={move:[0,0],angle:0,scale:[1,1],opacity:1,visibility:1,offsets:[]};
     for (const [at,weight] of corners) {

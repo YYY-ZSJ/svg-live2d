@@ -2,6 +2,7 @@ import {modelingCollections} from './modeling-check.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {importDrawing} from './svg-dom.mjs';
 import {mountModelingCanvas} from './modeling-canvas.mjs';
+import {mountInfluencePanel} from './modeling-influence-panel.mjs';
 import {mountGridCreator} from './modeling-form-grid.mjs';
 import {mountPathPanel} from './modeling-path-panel.mjs';
 import {mountBoneAxes} from './modeling-bone-panel.mjs';
@@ -9,6 +10,7 @@ import {mountAutoWeightOptions} from './modeling-weight-brush.mjs';
 import {mountOutfitPanel} from './modeling-outfit-panel.mjs';
 import {mountSlotEditor} from './modeling-slot-panel.mjs';
 import {mountAttachmentPanel} from './modeling-attachment-panel.mjs';
+import {mountCurveSourcePanel} from './modeling-curve-panel.mjs';
 import {mountTopologyPanel} from './modeling-topology-panel.mjs';
 import {mountDeformerPanel} from './modeling-deformer-panel.mjs';
 import {mountSeamPanel} from './modeling-seam-panel.mjs';
@@ -91,11 +93,13 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   const selectItem=id=>{refresh();items.value=id;pick();};
   const chains=mountChainCreator(section,{model,dispatch,notify,onSaved:selectItem});
   const ik=mountIkEditor(section,{model,svg,pause,dispatch,notify,observe,onSaved:selectItem});
+  const influence=mountInfluencePanel(section,{model,dispatch,notify});
   const gridCreator=mountGridCreator(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSaved:id=>{selectItem(id);redraw.open();}});
   const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:selectItem});
   const outfits=mountOutfitPanel(section,{model,dispatch,notify,observe,onSave:selectItem});
   const editSlot=mountSlotEditor(section,{index,selected,dispatch,notify,onSave:selectItem});
   const attach=mountAttachmentPanel(section,{model,index,selected,dispatch,notify,observe,onSave:selectItem});
+  const curveSource=mountCurveSourcePanel(section,{index,selected,dispatch,notify,draft:()=>JSON.parse(body.value),onSave:selectItem});
   const topology=mountTopologyPanel(section,{dispatch,notify,inspectGeometry,observe});
   const deformer=mountDeformerPanel(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSave:selectItem});
   const shared=mountSeamPanel(section,{model,dispatch,notify,onSave:selectItem});
@@ -124,7 +128,7 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   function pick() {
     const item=current();
     chains(kind.value);ik.refresh(kind.value,item);
-    gridCreator(kind.value);
+    influence(kind.value,item);gridCreator(kind.value);curveSource(kind.value,item);
     paths.refresh(kind.value,item);
     outfits.refresh(kind.value,item);
     editSlot(kind.value,item);

@@ -74,6 +74,11 @@ export function checkForm(form,rig,vertexCount) {
   for (const a of axes) {
     const p=rig.parameters[a.parameter];
     check(p&&Array.isArray(a.keys)&&a.keys.length&&a.keys.every(v=>finite(v)&&v>=p.min&&v<=p.max)&&strictlyIncreasing(a.keys),'形状轴键值无效 '+a.parameter);
+    if(a.influence!=null){
+      const w=a.influence;
+      check(Array.isArray(w)&&w.length===3&&w.every(finite)&&w[0]>=p.min&&w[2]<=p.max&&
+        w[0]<=w[1]&&w[1]<=w[2]&&w[0]<w[2],'修正形影响范围需在参数值域内，满足 起点 ≤ 峰值 ≤ 终点，且起点与终点不同 '+a.parameter);
+    }
   }
   check(!form.pivot||pair(form.pivot),'形状旋转中心无效');
   check(Array.isArray(form.keys)&&unique(form.keys.map(k=>k.at.join(','))),'重复的形状格点');

@@ -61,12 +61,12 @@ def screenshot_surface(page,t):
     return pixels(page.screenshot(omit_background=True))
 
 
-def truth_page(browser,html,size,view=None):
+def truth_page(browser,html,size,view=None,*,geometry=False):
     page=open_page(browser,html,size,False)
-    page.evaluate("""async ([width,height,view])=>{const m=studio.snapshot(),{mountDrawing}=await import('studio/runtime.mjs'),{sampleMotion}=await import('studio/motion-runtime.mjs');
+    page.evaluate("""async ([width,height,view,geometry])=>{const m=studio.snapshot(),{mountDrawing}=await import('studio/runtime.mjs'),{sampleMotion}=await import('studio/motion-runtime.mjs');
       const slot=document.createElement('div');document.body.replaceChildren(slot);document.querySelectorAll('head style').forEach(s=>s.remove());
       document.body.style.cssText='margin:0;background:transparent';slot.style.cssText='width:'+width+'px;height:'+height+'px';
-      const draw=mountDrawing(slot,view?{...m,view}:m);window.renderTruth=t=>draw.draw(sampleMotion(m,t),{animation:true,time:t});}""",[*size,view])
+      const draw=mountDrawing(slot,view?{...m,view}:m);window.renderTruth=t=>draw.draw(sampleMotion(m,t),{animation:true,time:t,inspectGeometry:geometry});}""",[*size,view,geometry])
     return page
 
 

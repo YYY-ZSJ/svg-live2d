@@ -88,7 +88,7 @@ def copy_source(root):
         for path in (HERE/area).rglob('*'):
             if not path.is_file() or '__pycache__' in path.parts:continue
             evidence=path.parent.name in {'exposure-evidence','motion-event-evidence','export-evidence'}
-            if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json'}:continue
+            if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json','anime-see-through.json'}:continue
             dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
 
 
@@ -100,6 +100,8 @@ def dependencies(root):
             'capture':{'runtime':['Python','Playwright','Chrome'],'video':['FFmpeg'],'verification':['FFprobe','Pillow']},
             'optionalVision':{'requirementsFile':requirements,'packages':(root/requirements).read_text(encoding='utf-8').split(),
                               'weightURLsAndHashes':weights,'cacheEnvironment':'PUPPET_MODEL_DIR','weightsBundled':False},
+            'optionalAnimeParsing':{'sourceAndWeights':'source/studio/vision/anime-see-through.json','assetVerifier':'source/studio/vision_anime_assets.py',
+                                    'cacheEnvironment':'PUPPET_ANIME_DIR','pythonEnvironment':'SVG_STUDIO_ANIME_PYTHON','weightsBundled':False},
             'optionalExternalReaders':{'compatibilityDocument':'source/studio/interop.md','redistributedSDK':False}}
 
 

@@ -1,11 +1,11 @@
 import {at,invert,mix,mul,unit} from './geometry.mjs';
-import {buildKeyform} from './keyforms.mjs';
+import {buildKeyform,withoutAxisInfluence} from './keyforms.mjs';
 import {layoutGeometry} from './vector-layout-geometry.mjs';
 
 const linear=(m,[x,y])=>[m[0]*x+m[2]*y,m[1]*x+m[3]*y];
 const pairMix=(a,b,w)=>a.map((v,i)=>mix(v,b[i],w));
 const sameKey=(a,b)=>Array.isArray(b)&&a.length===b.length&&a.every((n,i)=>n===b[i]);
-const sampleAt=(form,key)=>buildKeyform(form)(Object.fromEntries(form.axes.map((a,i)=>[a.parameter,key[i]])));
+const sampleAt=(form,key)=>buildKeyform(withoutAxisInfluence(form))(Object.fromEntries(form.axes.map((a,i)=>[a.parameter,key[i]])));
 
 function transferSpace(model,index,source,dest,mirror){
   if(!mirror){

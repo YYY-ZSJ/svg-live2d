@@ -35,3 +35,11 @@ test('new cage on an existing rigid target preserves its weights; bad grids leav
   s.dispatch(cmd);assert.equal(m.rig.skins.length,before.skins.length);
   s.dispatch({op:'undo'});assert.deepEqual(m.rig,before);
 });
+
+
+test('transfer copies the authored corner even with its playback influence at zero',()=>{
+  const s=documentSession(modelingFixture()),f={id:'corner',target:'sleeve',axes:[{parameter:'turn',keys:[-1,1]}],keys:[{at:[1],value:{move:[9,2]}}]};
+  s.dispatch({op:'form.set',value:f});s.dispatch({op:'form.influence',id:f.id,parameter:'turn',range:[-1,-1,0]});
+  s.dispatch({op:'form.transfer',source:f.id,id:f.id,from:[1],at:[-1]});
+  assert.deepEqual(s.model.rig.forms.find(v=>v.id===f.id).keys.find(k=>k.at[0]===-1).value.move,[9,2]);
+});

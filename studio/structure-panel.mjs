@@ -45,6 +45,15 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     } finally {vision.disabled=false;}
   });
   if(!vision.hidden){
+    vision.insertAdjacentHTML('afterend','<button data-anime>用动漫专用模型分析</button>');
+    action('anime',async()=>{
+      const button=field('anime');button.disabled=true;notify('正在本机测量 19 类动漫部件');
+      try {
+        const value=await service({op:'structure.animeVision'});
+        await dispatch({op:'structure.import',value});
+        notify('动漫模型已生成 '+value.parts.filter(p=>p.status==='candidate').length+' 个有归属依据的源件');
+      }finally{button.disabled=false;}
+    });
     vision.insertAdjacentHTML('afterend','<button data-paint>用已确认部件的颜色建议归属</button>');
     action('paint',async()=>{
       const button=field('paint');button.disabled=true;

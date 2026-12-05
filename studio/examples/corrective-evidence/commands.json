@@ -1,0 +1,194 @@
+{
+  "op": "batch",
+  "commands": [
+    {
+      "op": "param.set",
+      "id": "twist-detail",
+      "value": {
+        "min": -5,
+        "default": 3,
+        "max": 13
+      }
+    },
+    {
+      "op": "track",
+      "name": "twist-detail",
+      "keys": [
+        [
+          0.0,
+          3,
+          "linear"
+        ],
+        [
+          0.25,
+          13,
+          "linear"
+        ],
+        [
+          0.5,
+          3,
+          "linear"
+        ],
+        [
+          0.75,
+          8,
+          "linear"
+        ],
+        [
+          1.0,
+          13,
+          "linear"
+        ],
+        [
+          1.25,
+          10,
+          "linear"
+        ],
+        [
+          1.5,
+          3,
+          "linear"
+        ],
+        [
+          1.75,
+          -5,
+          "linear"
+        ],
+        [
+          2.0,
+          3,
+          "linear"
+        ]
+      ]
+    },
+    {
+      "op": "param.set",
+      "id": "ankle-lift",
+      "value": {
+        "min": -8,
+        "default": -2,
+        "max": 6
+      }
+    },
+    {
+      "op": "track",
+      "name": "ankle-lift",
+      "keys": [
+        [
+          0.0,
+          -2,
+          "linear"
+        ],
+        [
+          0.25,
+          -2,
+          "linear"
+        ],
+        [
+          0.5,
+          6,
+          "linear"
+        ],
+        [
+          0.75,
+          2,
+          "linear"
+        ],
+        [
+          1.0,
+          6,
+          "linear"
+        ],
+        [
+          1.25,
+          4.5,
+          "linear"
+        ],
+        [
+          1.5,
+          -2,
+          "linear"
+        ],
+        [
+          1.75,
+          -8,
+          "linear"
+        ],
+        [
+          2.0,
+          -2,
+          "linear"
+        ]
+      ]
+    },
+    {
+      "op": "form.set",
+      "value": {
+        "id": "two-axis-toe",
+        "target": "left-shoe",
+        "pivot": [
+          220.5876127784083,
+          945.4415077027069
+        ],
+        "axes": [
+          {
+            "parameter": "twist-detail",
+            "keys": [
+              -5,
+              3,
+              13
+            ]
+          },
+          {
+            "parameter": "ankle-lift",
+            "keys": [
+              -8,
+              -2,
+              6
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              13,
+              6
+            ],
+            "value": {
+              "move": [
+                11,
+                -7
+              ],
+              "angle": 9,
+              "scale": [
+                0.96,
+                1.12
+              ],
+              "opacity": 0.83
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "form.influence",
+      "id": "two-axis-toe",
+      "parameter": "twist-detail",
+      "range": [
+        4,
+        13,
+        13
+      ]
+    },
+    {
+      "op": "form.influence",
+      "id": "two-axis-toe",
+      "parameter": "ankle-lift",
+      "range": [
+        -1,
+        6,
+        6
+      ]
+    }
+  ]
+}

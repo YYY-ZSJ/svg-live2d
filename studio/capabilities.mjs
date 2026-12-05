@@ -12,7 +12,7 @@ const groups=[
   ['参数映射','driver.set: target source keys','driver.remove: target'],
   ['绑定','param.set: id value initial?','param.remove: id','binding.fitEye: value','binding.set: kind value','binding.rebind: kind id rest? sourceIds?','binding.remove: kind id'],
   ['建模',...Object.keys(modelingCollections).flatMap(name=>[name+'.set: value',name+'.remove: id']),
-    'deformer.key: id at value','deformer.reparent: id parent keepWorld?','deformer.bind: id target bounds? cols? rows?','skeleton.reparent: id parent keepWorld?','skeleton.chain: ids points parent?','constraint.move: id index','form.key: id at value','form.transfer: id source from at mirror? weight? vertices? vertexMap?','skin.auto: value bounds','skin.weight: id bone weight vertex?',
+    'deformer.key: id at value','deformer.reparent: id parent keepWorld?','deformer.bind: id target bounds? cols? rows?','skeleton.reparent: id parent keepWorld?','skeleton.chain: ids points parent?','constraint.move: id index','form.key: id at value','form.influence: id parameter range','form.transfer: id source from at mirror? weight? vertices? vertexMap?','skin.auto: value bounds','skin.weight: id bone weight vertex?',
     'skin.topology: id action triangle? edge? weights? t? vertex? to? posed?','skin.rebind: id bounds? reweight?','skin.brush: id bone path radius weight mode? strength? falloff?','skin.lock: id bone locked vertices?','curve.fromSpine: value spineSource? fit? fitTargets? localToRoot?','slot.select: id choice','outfit.use: ids'],
   ['时间轴','motion-settings: duration? loop?','motion-key: name time value curve? clip?','motion-key-move: name time to clip?','motion-key-remove: name time clip?','motion-keys-shift: items dt dv? clip?',
     'motion-clip: id duration? label? tracks? events?','motion-clip-remove: id','motion-layer: id clip start? end? offset? rate? weight? mode? fadeIn? fadeOut? loop? enabled? eventMinWeight?','motion-layer-move: id to','motion-layer-remove: id',
@@ -26,7 +26,7 @@ const groups=[
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
-const visionOps={'structure.vision':'','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':''};
+const visionOps={'structure.vision':'','structure.animeVision':'','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':''};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','resources','replay','replayIdentity','auditMotion','reviewStructure','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];
 const fileQueries=['info','inspect','layers','selection','box-selection','points','resources','sample','properties','physics','events','fingerprint',
@@ -38,6 +38,7 @@ const operationDetails={
   'binding.set':{kinds:bindingKinds,requires:'value 使用对应种类的结构；引用的源对象及参数须在该事务中存在'},
   'binding.remove':{kinds:bindingKinds,requires:'解除仍依赖该绑定的部件'},
   'binding.rebind':{kinds:['eye','strand'],requires:'已有绑定 ID 和可定位的源静止几何'},
+  'form.influence':{requires:'已有修正形与参数轴；range 为 [起点,峰值,终点]，用 null 撤去该轴的限制'},
   'view.key':{requires:'已有表面及参数轴；首次写入指定 surface 和 axes'},
   'motion-keys-shift':{requires:'items 引用所选片段或主轨中现有的参数关键帧'},
   'structure.bind':{requires:'已存候选、可用附件轴及源图形'},
@@ -61,7 +62,7 @@ export function capabilities(mode='file',op) {
     commands.push({op:name,group:'工作区',fields:args.split(' '),scope:'workspace',entry,preview:null,history:'none',batchable:false});
   }
   if(live)for(const [name,args] of Object.entries(visionOps))commands.push({op:name,group:'视觉候选',fields:args?args.split(' '):[],scope:'analysis',
-    entry,preview:null,history:'none',batchable:false,requires:name==='structure.nativeMeasure'||name==='structure.reviewPaint'?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
+    entry,preview:null,history:'none',batchable:false,requires:name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.nativeMeasure'||name==='structure.reviewPaint'?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
   if(op!==undefined){
     const match=commands.find(c=>c.op===op);
     if(!match)throw Error('当前模式未提供命令 '+op);
@@ -69,7 +70,7 @@ export function capabilities(mode='file',op) {
   }
   const catalog={apiVersion:1,projectVersions:[1,2],mode,commands,queries:file?fileQueries:live?httpQueries:browserQueries,
     guards:{revision:live?'required':'optional',sourceFingerprint:'expectSourceFingerprint',selectionRevision:'expectSelectionSequence'}};
-  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','review-paint','native-orders','serve','live']};
+  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-paint','native-orders','serve','live']};
   if(live)return {...catalog,post:['/api/command','/api/preview'],browserQueries};
   return {...catalog,actions:['dispatch','previewCommand','discardPreview','preview','select','setSelection','load','seek','play','pause']};
 }

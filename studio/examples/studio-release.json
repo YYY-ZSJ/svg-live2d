@@ -151,6 +151,36 @@
         "creation-evidence/allorge-motion.png",
         "holdout/cohort-5/allorge/Chibi_boy01.svg"
       ]
+    },
+    {
+      "id": "hand-weave",
+      "title": "鼠耳少女 · 发束穿过手前与手后",
+      "project": "hair-hand-evidence/hair-hand.svgrig.json",
+      "source": "鼠耳原画的可见发束和手。研究用重新排姿，两处交叉区及中线由制作人指定。",
+      "license": "本地研发示例，沿用鼠耳原稿说明。",
+      "assets": [
+        "hair-hand-evidence/README.md",
+        "hair-hand-evidence/hair-hand.mp4",
+        "hair-hand-evidence/hair-hand.png",
+        "hair-hand-evidence/separate-layers.svgrig.json",
+        "hair-hand-evidence/separate-commands.json",
+        "hair-hand-evidence/checks.json",
+        "hair-hand-evidence/commands.json",
+        "hair-hand-evidence/source.svg"
+      ]
+    },
+    {
+      "id": "shoe-corrective",
+      "title": "Chibi boy01 · 双轴局部修正",
+      "project": "corrective-evidence/shoe.svgrig.json",
+      "source": "同一 Lionel Allorge 原画的鞋面，在混合骨与惯性上另作两轴校正。",
+      "license": "CC BY-SA 3.0，原作及改动说明见附带 README。https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg",
+      "assets": [
+        "creation-evidence/README.md",
+        "corrective-evidence/poses.png",
+        "corrective-evidence/checks.json",
+        "corrective-evidence/commands.json"
+      ]
     }
   ]
 }

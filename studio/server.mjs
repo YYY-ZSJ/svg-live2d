@@ -12,7 +12,7 @@ import {propertiesAt} from './property-tracks.mjs';
 import {physicsAt} from './dynamics.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
-import {analyzeSnapshot,reconstructRaster} from './vision-service.mjs';
+import {analyzeSnapshot,isSnapshotAnalysis,reconstructRaster} from './vision-service.mjs';
 // A transaction may carry an embedded project asset in base64.
 const maxCommandBytes=32*1024*1024;
 
@@ -86,7 +86,7 @@ export async function serve(file,port) {
       if(cmd.expectSelectionSequence!==undefined&&cmd.expectSelectionSequence!==selectionOf(m).sequence)return json({error:'选区版本冲突',selection:selectionOf(m)},409);
       if(route==='/api/preview')return json(documentSession(m).preview(cmd));
       if(cmd.op==='structure.fromRaster')return json(await reconstructRaster(cmd));
-      if(['structure.vision','structure.reviewPaint','structure.nativeMeasure'].includes(cmd.op)){
+      if(isSnapshotAnalysis(cmd.op)){
         const candidate=await analyzeSnapshot(m,cmd.op);
         if(readModel().revision!==m.revision)return json({error:'视觉分析期间工程已改动，请重试',revision:readModel().revision},409);
         return json(candidate);

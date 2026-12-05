@@ -17,6 +17,8 @@ import {capabilities} from './capabilities.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
 
+const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-paint':'vision_review.py',
+  'native-orders':'vision_native_orders.py','export-media':'export_media.py',replay:'replay_take.py','audit-motion':'audit_motion.py'};
 const [op,file,arg,...rest]=process.argv.slice(2);
 async function run() {
   if(op==='capabilities')return capabilities('file',file);
@@ -30,9 +32,9 @@ async function run() {
     fs.writeFileSync(file,JSON.stringify(model),{flag:'wx'});return {project:file,view:model.view};
   }
   if(op==='serve') { await serve(file,Number(arg??4173));return; }
-  if(['analyze','review-paint','native-orders','export-media','replay','audit-motion'].includes(op)){
-    const script={'analyze':'vision_structure.py','review-paint':'vision_review.py','native-orders':'vision_native_orders.py','export-media':'export_media.py','replay':'replay_take.py','audit-motion':'audit_motion.py'}[op];
-    const result=spawnSync(process.env.PYTHON??'python',['-B','-X','utf8',path.join(home,script),file,arg,...rest],{stdio:'inherit'});
+  if(Object.hasOwn(pythonTools,op)){
+    const python=(op==='analyze-anime'&&process.env.SVG_STUDIO_ANIME_PYTHON)||process.env.PYTHON||'python';
+    const result=spawnSync(python,['-B','-X','utf8',path.join(home,pythonTools[op]),file,arg,...rest],{stdio:'inherit'});
     if(result.error)throw result.error;if(result.status!==0)process.exitCode=result.status??1;return;
   }
   if(op==='live') return postLive(file,JSON.parse(fs.readFileSync(arg==='-'?0:arg,'utf8').replace(/^\uFEFF/,'')));

@@ -1,0 +1,60 @@
+{
+  "protocol": "README.md; freeze before inference, full 2s player replay",
+  "animeWeightSha256": "dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f",
+  "previousWeightsSha256": {
+    "parsing.onnx": "a93a8dac171b5c1fcc53632a8bfc180bfd9759ea69a3e207451bb07f76add54f",
+    "pose.onnx": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "portrait.onnx": "41e67803d308e10c0a9c7adf20af9cf20e71c68b005f04d39a604403916120bd"
+  },
+  "cases": {
+    "kroofon": {
+      "url": "https://openclipart.org/detail/189726/girl1",
+      "license": "CC0-1.0",
+      "points": 62,
+      "sha256": {
+        "source.svg": "14f5ef64a9b80038113fe54305590cb1d2f20ca0d752b796c8b713c086527962",
+        "reference.json": "28b1922c5bbf7d751bd568f397250ce7655fc83a5b7f2b03c8186086bc8b3eab",
+        "registered-points.png": "3e98822a5a5e37322fe78fea12b63c63388b69abe25967a83a323eacd2a2db23"
+      }
+    },
+    "wuhon": {
+      "url": "https://openclipart.org/detail/218284/570711",
+      "license": "CC0-1.0",
+      "points": 67,
+      "sha256": {
+        "source.svg": "adb8948cbbf98eb31887b5b55ca2da5957743648d28b881719c70ca6dba43a98",
+        "reference.json": "545d9ee60dfa045d2f0291879a4cf00b8a55a50fca239c5359bc9e12279365b3",
+        "registered-points.png": "0b99fcef71b2267fb194674ed72080637b98ecfdf0a98cb5bfae5dcec11d2dd0"
+      }
+    }
+  },
+  "programsSha256LF": {
+    "vision_anime_structure.py": "d73bc0b5998f0198331a0f9851ddb3703e38845a5ceae01f6ce889e0c974fef3",
+    "vision_anime_assets.py": "55e9f326d8f453cec0df9a9a21de197c550c895967ed111358e6c9591e9e469a",
+    "vision_anime_worker.py": "996c6b0bdc7c2b5e543d115271a3ace1253b97870184dd11eff4a36d04466f93",
+    "vision_anime_benchmark.py": "dba5f3abc40c5318a638014e23f99478160ac6773bb384660a32a7260f4be1c3",
+    "vision_anime_holdout.py": "a5c3e0ebf10ec84487d5f3240e4409e8a240bda091c40b624fec33edf7d9f350",
+    "vision/anime-see-through.json": "ac84a30a1c49ea78c58d94ffce0d0cb587ce73d6cd770b792f91c8116e5c93ec",
+    "vision_capture.py": "0bd89dca8ee8ecb15b9ea7d88e3058c1dc54db043e942866ad1fe5e821d2e3da",
+    "vision_structure.py": "f6a5a19372f5362aa9e44e27b7c3813e63bba683c942b7136e01b4cac8c33459",
+    "vision_evidence.py": "945635f0f17c62a730ab7dd9bf8259011309b1f72660f016e34a477a801f1a82",
+    "vision_vectorize.py": "4c9d69e19c809015d7b3b420a7debe75da56d6242d5a813d8f6d73fa76fcb4b2",
+    "verify_cohort_motion.py": "9c834701ca22df05d61cc5868bfd08d2a98a55e81eccca319627909af3bbd457",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "import_svg.py": "1c7afc550f9fc3dda34a9c12cc0c7e6345d4f8dc02dce72ac3cc015ffe8d94ec",
+    "observe.py": "b6a11568146496ca2fe3d81ef6d668e3e64247c16b6915df5e2cc96b590fb062",
+    "vision/analyze.py": "219d18e36a353362477e9ad3b44de201d822f099032c14fbc93dc3df627ee8a4",
+    "vision/weights.py": "84641115e5f906b169c19cd00b81de21370fa19e58a0c79d18bf6d5d7c2330b0",
+    "vision/models.py": "e148af0395b937317b97c0352459a110f2ab03614b5d6142bf3825ad10245639",
+    "vision/materials.py": "8de9793a62f6a16af6f5362efb7dce7ba7a2524f2a21e0d79958504ebdc5d559",
+    "vision/hair_links.py": "1e4a94d861889ed9aa8913fc20a7192295aee1199bc71278c36a6e1cb4eaffaf",
+    "vision/hair_traces.py": "da5197dd4c7cead951cacae3a8efd3f864d19a7288a17ed8640c91e470114552",
+    "vision/strand_alignment.py": "82a781db9ba2840091e8c80282ac0c08f61b3a2d543f7dcc9c751a9ac974ad1b",
+    "vision/portrait.py": "7a27b3a6529e5bec5d2e4377a62a09b62cdf5b4ce878fa293f7b481cf337bcae",
+    "vision/image_junctions.py": "2e714a6741d3840dba71cc13506cc8af89afd96f1b8fef81e9a567bef33b4c7a",
+    "vision/occlusion.py": "89fbfdebec6e3b040f51374f015ecffaca7fb13a67c9f7c43ed42a6c24981787",
+    "source-identity.mjs": "107c4a327e6c9f6cd2593168f28954de3dfa9cad4e158f47c5f97cf40f2515fb",
+    "release-resources.mjs": "9f1818970d504503c1e2ae6075c0e18a8aae1244acd906df48464b8ac3901621",
+    "release_assets.py": "ef58af86f712e123883e967509554fb7ec95dd6f6908350af4f6a40e097292c2"
+  }
+}

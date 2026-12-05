@@ -1,0 +1,167 @@
+{
+  "op": "batch",
+  "commands": [
+    {
+      "op": "project.set",
+      "title": "鼠耳少女 · 发束与手的两处交叉"
+    },
+    {
+      "op": "param.set",
+      "id": "swing",
+      "value": {
+        "min": -14,
+        "max": 14,
+        "default": 0
+      }
+    },
+    {
+      "op": "curve.fromSpine",
+      "fit": true,
+      "value": {
+        "id": "rest-strand",
+        "target": "strand-pieces",
+        "tolerance": 0.22,
+        "segments": 8,
+        "controls": [
+          {
+            "u": 0,
+            "drivers": []
+          },
+          {
+            "u": 0.55,
+            "drivers": [
+              {
+                "parameter": "swing",
+                "gain": 0.48
+              }
+            ]
+          },
+          {
+            "u": 1,
+            "drivers": [
+              {
+                "parameter": "swing",
+                "gain": 1
+              }
+            ]
+          }
+        ]
+      },
+      "spineSource": "strand-body"
+    },
+    {
+      "op": "structure.part",
+      "id": "hair",
+      "kind": "hair",
+      "targets": [
+        "strand-pieces"
+      ],
+      "note": "角色后发的原可见源片"
+    },
+    {
+      "op": "structure.part",
+      "id": "costume-study",
+      "kind": "body",
+      "targets": [
+        "scene"
+      ],
+      "note": "本次手势的制作组织"
+    },
+    {
+      "op": "structure.part",
+      "id": "strand",
+      "kind": "strand",
+      "targets": [
+        "strand-body",
+        "strand-paint-lines"
+      ],
+      "owner": "review/hair",
+      "note": "原发束的渐变底色与十五条局部颜料路径"
+    },
+    {
+      "op": "motion-settings",
+      "duration": 2,
+      "loop": true
+    },
+    {
+      "op": "track",
+      "name": "swing",
+      "keys": [
+        [
+          0,
+          0,
+          "linear"
+        ],
+        [
+          0.5,
+          14,
+          "linear"
+        ],
+        [
+          1,
+          0,
+          "linear"
+        ],
+        [
+          1.5,
+          -14,
+          "linear"
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "binding.set",
+      "kind": "crossing",
+      "value": {
+        "id": "outer",
+        "parent": "scene",
+        "lower": "strand-pieces",
+        "upper": "hand-pose",
+        "parameter": "swing",
+        "range": [
+          0,
+          14
+        ],
+        "region": [
+          32,
+          340,
+          128,
+          192
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "crossing",
+      "value": {
+        "id": "inner",
+        "parent": "scene",
+        "lower": "strand-pieces",
+        "upper": "hand-pose",
+        "parameter": "swing",
+        "range": [
+          -14,
+          -0.001
+        ],
+        "region": [
+          160,
+          340,
+          128,
+          192
+        ]
+      }
+    },
+    {
+      "op": "structure.confirm",
+      "id": "review/strand",
+      "value": {
+        "owner": "review/costume-study"
+      },
+      "note": "仅按本次手势重新组织两片"
+    }
+  ]
+}
