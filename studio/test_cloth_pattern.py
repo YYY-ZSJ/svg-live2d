@@ -103,13 +103,13 @@ def rotated_guard(browser,tmp,mode):
     return {'candidate':bool(choice.get('proposal')),'reason':choice.get('withheld'),'local':choice.get('restCheck'),'whole':choice.get('fullRestCheck'),
             'authoredVsMissingNeutralPixelsDifferent':int((delta>0).sum()),'authoredVsMissingNeutralMax':int(delta.max())}
 
-def historical(revision,out):
+def historical(revision,out,script=__file__):
     root=Path(__file__).resolve().parent.parent
     with tempfile.TemporaryDirectory() as scratch:
         folder=Path(scratch);tar=folder/'studio.tar'
         subprocess.run(['git','archive','-o',str(tar),revision,'studio'],cwd=root,check=True)
         with tarfile.open(tar) as files:files.extractall(folder,filter='data')
-        test=folder/'studio'/Path(__file__).name;shutil.copyfile(__file__,test)
+        test=folder/'studio'/Path(script).name;shutil.copyfile(script,test)
         subprocess.run([sys.executable,str(test),str(out),'--baseline'],cwd=test.parent,check=True)
 
 if __name__=='__main__':

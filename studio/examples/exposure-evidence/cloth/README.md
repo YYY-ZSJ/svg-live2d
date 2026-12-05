@@ -46,3 +46,5 @@ node --test studio/test_exposure_bridge.mjs studio/test_exposure_mesh.mjs
 后续使用相同动作、相机与阈值的[原生曲线修复及未采用表示](native-contour/README.md)，以及冻结算法后的[独立作者首测](third-author/README.md)。
 
 第四作者披风的直边和折角有独立首测与局部确认记录。受控的半透明图案另行验证填色路径、平铺与图案内容使用的坐标。[披风与靴边](cape/README.md) · [五种源材质、修前修后回放](paint-frames/README.md)
+
+透明祖先组的试验区分组内能否完全遮挡与成品图像的 alpha，并保留原作发纹本身透光时的拒判。[透明组合、形变与逐帧局部](group-opacity/README.md)

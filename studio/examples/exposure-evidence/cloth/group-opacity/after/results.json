@@ -1,0 +1,1186 @@
+{
+  "back-only": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2247,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.72,
+          "sharedWithFront": false
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 255,
+      "backDrawn": 80,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53830,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true
+  },
+  "shared": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2245,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 2,
+          "id": "sewing",
+          "opacity": 0.58,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 64,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53753,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true
+  },
+  "nested": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2235,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.72,
+          "sharedWithFront": false
+        },
+        {
+          "depth": 2,
+          "id": "sewing",
+          "opacity": 0.58,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 46,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53636,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true
+  },
+  "root": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2250,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 3,
+          "id": "root",
+          "opacity": 0.69,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 176,
+      "backDrawn": 76,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53792,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true
+  },
+  "anonymous": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2235,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.72,
+          "sharedWithFront": false
+        },
+        {
+          "depth": 2,
+          "id": null,
+          "opacity": 0.58,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 46,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53636,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true
+  },
+  "mesh": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2270,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.72,
+          "sharedWithFront": false
+        },
+        {
+          "depth": 2,
+          "id": "sewing",
+          "opacity": 0.58,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 46,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53792,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true,
+    "peakMaterialTriangles": 6
+  },
+  "fade": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2141,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.72,
+          "sharedWithFront": false
+        },
+        {
+          "depth": 2,
+          "id": "sewing",
+          "opacity": 0.58,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 46,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 53123,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": true,
+    "sampledSharedOpacity": [
+      0.58,
+      0.565795,
+      0.528344,
+      0.475396,
+      0.4147,
+      0.354004,
+      0.301056,
+      0.263605,
+      0.2494,
+      0.263605,
+      0.301056,
+      0.354004,
+      0.4147,
+      0.475396,
+      0.528344,
+      0.565795,
+      0.58
+    ]
+  },
+  "sheer-front": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": false,
+    "reason": "指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据",
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 2130,
+      "different": 2176,
+      "max": 23
+    },
+    "damagedPixelsOver8Peak": 2235,
+    "compositing": {
+      "material": "silk",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.72,
+          "sharedWithFront": false
+        },
+        {
+          "depth": 2,
+          "id": "sewing",
+          "opacity": 0.58,
+          "sharedWithFront": true
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 78,
+      "backDrawn": 46,
+      "frontInsideGroup": 135
+    }
+  },
+  "blended-front": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": false,
+    "reason": "前件使用混合模式，需核实它对后件留下的颜色贡献",
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 2128,
+      "different": 2174,
+      "max": 24
+    },
+    "damagedPixelsOver8Peak": 2235,
+    "compositing": null,
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 46
+    }
+  },
+  "unpainted": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": false,
+    "reason": "此姿态的衣料组完全透明，没有可见材质证据",
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 0,
+    "compositing": null,
+    "sourceAlphaAtContact": {
+      "frontDrawn": 255,
+      "backDrawn": 0
+    }
+  },
+  "filtered": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": false,
+    "reason": "带滤镜的衣料需单独核实材质覆盖",
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 2350,
+    "compositing": null,
+    "sourceAlphaAtContact": {
+      "frontDrawn": 148,
+      "backDrawn": 46
+    }
+  },
+  "sleeve-control": {
+    "confirmedBy": "known source and controlled grouping",
+    "candidate": true,
+    "reason": null,
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "damagedPixelsOver8Peak": 1100,
+    "compositing": {
+      "material": "path29612",
+      "groups": [
+        {
+          "depth": 1,
+          "id": "reviewed-garment",
+          "opacity": 0.64,
+          "sharedWithFront": false
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 255,
+      "backDrawn": 96,
+      "frontInsideGroup": 255
+    },
+    "afterPeakPixelsOver8": 0,
+    "frames": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 19,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 19,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "isolatedLayerPeak": {
+      "pixelsOver8": 0,
+      "different": 0,
+      "max": 0
+    },
+    "authoredPartialAlphaPixels": 14538,
+    "intactHasNoCandidate": true,
+    "globalDefault": {
+      "width": 365,
+      "height": 443,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "all17Identical": false
+  },
+  "neko-highlight": {
+    "confirmedBy": "Pre-existing author opacity: g3934 0.62745 and g3938 0.38824. Controlled cut and motion.",
+    "candidate": false,
+    "reason": "指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据",
+    "authoredVsDamagedInDefaultPose": {
+      "pixelsOver8": 0,
+      "different": 1155,
+      "max": 7
+    },
+    "damagedPixelsOver8Peak": 304,
+    "compositing": {
+      "material": "path3926",
+      "groups": [
+        {
+          "depth": 2,
+          "id": "g3934",
+          "opacity": 0.62745,
+          "sharedWithFront": false
+        }
+      ]
+    },
+    "sourceAlphaAtContact": {
+      "frontDrawn": 99,
+      "backDrawn": 160,
+      "frontInsideGroup": 99
+    }
+  }
+}

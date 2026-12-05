@@ -99,6 +99,7 @@ export function planExposure(model,index,cmd) {
   const record={id:r.id,rule:r,objects:[],inferred:true,confirmation:cmd.note,
     sourceRevision:c.sourceRevision,sourceHash:c.sourceHash,inputSha256:c.inputSha256,referencePose:c.referencePose,grid:c.grid,samples:c.samples,missingUnion:c.missingUnion,unsupported:c.unsupported};
   const changes=[];
+  if(c.compositing)record.compositing=c.compositing;
   if(c.proposal.kind==='source-contour'){
     const {beforeD,d,evidence,target,backToMaterial}=c.proposal;
     if(r.coverage!=='material-contour'||target!==r.material||beforeD!==index.get(target)[1].d||

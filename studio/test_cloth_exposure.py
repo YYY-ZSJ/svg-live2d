@@ -49,12 +49,12 @@ def confirm_in_panel(page,spec):
 def material_at_peak(page,view,c):
     result=page.evaluate("""async ([v,c])=>{
       const {openExportFrame}=await import('studio/export-frame.mjs');
-      const {sampleRgba}=await import('studio/exposure-render.mjs');
+      const {sampleRgba,visibleInstance}=await import('studio/exposure-render.mjs');
       const frame=await openExportFrame(studio.snapshot(),v);
       try{
         frame.render(1);const svg=frame.svg,back=svg.getElementById('reviewed-garment');
         const [x,y,w,h]=v.view,grid={x,y,step:w/v.width,w:v.width,h:v.height};
-        const rgba=await sampleRgba(svg,svg,grid,[back]),canvas=document.createElement('canvas');
+        const rgba=await sampleRgba(svg,svg,grid,[visibleInstance(back)]),canvas=document.createElement('canvas');
         canvas.width=v.width;canvas.height=v.height;
         canvas.getContext('2d').putImageData(new ImageData(rgba,v.width,v.height),0,0);
         const m=svg.getScreenCTM().inverse().multiply(back.getScreenCTM());

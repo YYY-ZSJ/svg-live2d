@@ -11,6 +11,7 @@ import {inverseSurfaceMap,materialRegions} from './exposure-mesh.mjs';
 import {bridgeMaterial} from './exposure-bridge.mjs';
 import {nativeContour} from './exposure-contour-dom.mjs';
 import {openExportFrame} from './export-frame.mjs';
+import {groupCoverage} from './exposure-composition.mjs';
 
 function checkRule(model,r) {
   for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
@@ -93,7 +94,7 @@ export async function analyzeExposure(model,rule) {
     const siblings=siblingsOfMaterial(back,material);
     if(bridge&&siblings.some(n=>n!==outline&&!footprint.includes(n.id)))throw Error('请将需延续的衣纹路径单独分组，再指定这个后件');
     const omitOutline=outline&&back.contains(outline)?[outline]:[];
-    if(bridge)for(let n=material;n;n=n.parentElement){
+    if(bridge&&!contour)for(let n=material;n;n=n.parentElement){
       const s=getComputedStyle(n);
       if(s.filter!=='none'||(n!==material&&Number(s.opacity)!==1))throw Error('带滤镜或祖先透明合成的衣料请先单独核实材质覆盖');
       if(n===svg)break;
@@ -105,6 +106,7 @@ export async function analyzeExposure(model,rule) {
     const sourceParent=nodePath(model,rule.material).slice(0,-1).reduce((v,key)=>v[key],model),parentId=sourceParent[1].id;
     if(!parentId)throw Error('材质的源父组需要稳定 ID');
     const parent=get(parentId),patchId=rule.id+'-completion',frame=patchFrame(back,material,parent);
+    const sourceObjects=contour?indexTree(model.source.svg):null;
     if(outline)frame.outlineToMaterial=relativeSpace(material,outline);
     function inputs(observation) {
       if(bridge){
@@ -120,22 +122,27 @@ export async function analyzeExposure(model,rule) {
       const current=patchFrame(back,material,parent);
       if(gap(frame.backToMaterial,current.backToMaterial)>1e-4||gap(frame.materialToParent,current.materialToParent)>1e-4)throw Error('材质相对后件有独立变形，请单独分组后检查');
       if(outline&&gap(frame.outlineToMaterial,relativeSpace(material,outline))>1e-4)throw Error('描边与填色在采样动作中分别运动，请核对其表面绑定');
-      return {f,instance,surface,later:later.filter(s=>s!==f)};
+      return {f,instance,surface,later:later.filter(s=>s!==f),compositing:contour?groupCoverage(svg,material,f,sourceObjects):null};
     }
-    const initial=inputs(neutral), [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[initial.f],[],false,initial.surface),
-      sampleAlpha(svg,back,grid,[initial.instance],bridge?omitOutline:siblings,false,initial.surface,footprint)]);
+    const initial=inputs(neutral), [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[initial.f],[],false,initial.surface,[],initial.compositing),
+      sampleAlpha(svg,back,grid,[initial.instance],bridge?omitOutline:siblings,false,initial.surface,footprint,initial.compositing)]);
     const union=new Uint8Array(grid.w*grid.h),otherVisibility=contour?new Uint8Array(union.length):null,samples=[];
     for(const time of [...new Set(rule.times)].sort((a,b)=>a-b)){
       const state=drawing.draw(sampleMotion(model,time),{animation:true,time,inspectGeometry:true});
-      const {f,later,instance,surface}=inputs(state);
-      const alpha=(nodes,exclude=[],clearClip=false,paintIds=[])=>sampleAlpha(svg,back,grid,nodes,exclude,clearClip,surface,paintIds);
+      const {f,later,instance,surface,compositing}=inputs(state);
+      const alpha=(nodes,exclude=[],clearClip=false,paintIds=[])=>sampleAlpha(svg,back,grid,nodes,exclude,clearClip,surface,paintIds,compositing);
       const arrays=await Promise.all([alpha([f]),alpha([instance],omitOutline,false,footprint),alpha(later,[f]),hasLocalClip(svg,back)?alpha([instance],omitOutline,true,footprint):null]);
-      samples.push({time,...classifyExposure(grid,restFront,...arrays,union,otherVisibility),...(surface?{materialTriangles:surface.regions.length}:{})});
+      samples.push({time,...classifyExposure(grid,restFront,...arrays,union,otherVisibility),...(surface?{materialTriangles:surface.regions.length}:{}),
+        ...(compositing?{groupOpacity:compositing.groups}: {})});
     }
     const needed=union.reduce((a,b)=>a+b,0);
     const report={schema:1,sourceRevision:model.revision,sourceHash:model.source.sha256??null,inputSha256:exposureFingerprint(model),rule,referencePose:rest,
       samples,grid:{width:grid.w,height:grid.h,unitsPerPixel:grid.step},missingUnion:needed,unsupported:0,proposal:null};
-    if(!needed)return report;
+    if(initial.compositing)report.compositing=initial.compositing;
+    if(!needed){
+      if(contour&&restFront.some((v,i)=>grid.inside[i]&&v>4)&&!restFront.some((v,i)=>grid.inside[i]&&v>=254))report.withheld='指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据';
+      return report;
+    }
     drawing.draw(rest);
     if(contour){
       Object.assign(report,nativeContour(material,svg,rule,grid,frame,restFront,union,rule.contourMode!=='unsplit',otherVisibility));

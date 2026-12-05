@@ -66,6 +66,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
         (evidence?' · '+({'enclosed-void':'原路径内孔','two-sided-polynomial':'两侧曲线吻合','confirmed-line-corner':'由两侧直线求得已确认的折角'}[evidence.method])+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
         (paint?.server?` · #${paint.server} 使用${paint.dependsOnBox?'对象包围框':'用户坐标'}`:'')+
         (checked.proposal?.paintBox?'，确认后将固定到修前的材质坐标':'')+
+        (checked.compositing?' · 已在 '+checked.compositing.groups.length+' 个透明组的合成前核对遮挡':'')+
         (checked.proposal?.outline?' · 共边描边两侧控制点已核对':'')+(checked.withheld?' · '+checked.withheld:'');
     }catch(e){el('result').textContent=e.message;throw e;}finally{el('analyze').disabled=false;ready();}
   });

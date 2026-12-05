@@ -1,0 +1,54 @@
+{
+  "back-only": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "shared": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "nested": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "root": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "anonymous": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "mesh": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "fade": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "sheer-front": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "blended-front": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "unpainted": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "filtered": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "sleeve-control": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  },
+  "neko-highlight": {
+    "candidate": false,
+    "reason": "带滤镜或祖先透明合成的衣料请先单独核实材质覆盖"
+  }
+}

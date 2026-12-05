@@ -1,0 +1,1389 @@
+{
+  "format": "svg-live2d.studio",
+  "version": 2,
+  "title": "box-content-False-True",
+  "source": {
+    "name": "box-content-False-True.svg",
+    "sha256": "837e54d498b54fa0bb89340358b5af135bb3e56daf30cb872941c2d98c43ea9a",
+    "svg": [
+      "svg",
+      {
+        "xmlns": "http://www.w3.org/2000/svg",
+        "id": "root",
+        "viewBox": "0 0 150 110"
+      },
+      [
+        "defs",
+        {},
+        [
+          "pattern",
+          {
+            "id": "base",
+            "patternUnits": "userSpaceOnUse",
+            "width": "17",
+            "height": "13",
+            "patternContentUnits": "objectBoundingBox"
+          },
+          [
+            "g",
+            {
+              "transform": "scale(.012 .017)",
+              "id": "native-g-1"
+            },
+            [
+              "rect",
+              {
+                "width": "12",
+                "height": "16",
+                "fill": "#344579",
+                "fill-opacity": ".53",
+                "id": "native-rect-1"
+              }
+            ],
+            [
+              "path",
+              {
+                "d": "M-2 8Q2 4 6 8T14 8",
+                "fill": "none",
+                "stroke": "#f8ce84",
+                "stroke-width": "2.6",
+                "id": "native-path-1"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": "5.8",
+                "cy": "3.1",
+                "r": "1.8",
+                "fill": "#54dfc7",
+                "opacity": ".7",
+                "id": "native-circle-1"
+              }
+            ]
+          ]
+        ],
+        [
+          "pattern",
+          {
+            "id": "cloth-paint",
+            "href": "#base",
+            "patternTransform": "rotate(-11) skewX(4)"
+          }
+        ]
+      ],
+      [
+        "rect",
+        {
+          "id": "paper",
+          "width": "150",
+          "height": "110",
+          "fill": "#edf0e9"
+        }
+      ],
+      [
+        "g",
+        {
+          "id": "sewing",
+          "transform": "translate(3 1)",
+          "opacity": "0.58"
+        },
+        [
+          "g",
+          {
+            "id": "reviewed-garment",
+            "style": "opacity: 0.72 !important"
+          },
+          [
+            "path",
+            {
+              "id": "silk",
+              "d": "M14 32H120V92H14Z ",
+              "fill": "url(#cloth-paint)",
+              "fill-opacity": ".82"
+            }
+          ]
+        ],
+        [
+          "g",
+          {
+            "id": "moving-detail",
+            "opacity": "1"
+          },
+          [
+            "path",
+            {
+              "id": "flap",
+              "d": "M44 42Q59 39 76 42V71Q59 76 44 70Z",
+              "fill": "#78495d"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "view": [
+    0,
+    0,
+    150,
+    110
+  ],
+  "rig": {
+    "bone": null,
+    "surfaces": [],
+    "eyes": [],
+    "strands": [],
+    "occlusion": [],
+    "physics": [],
+    "parameters": {
+      "slide": {
+        "min": 0,
+        "max": 1,
+        "default": 0
+      }
+    },
+    "forms": [
+      {
+        "id": "reviewed-garment-move",
+        "target": "reviewed-garment",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                -1,
+                3
+              ],
+              "offsets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "moving-detail-move",
+        "target": "moving-detail",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                34,
+                -14
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "skins": [
+      {
+        "id": "garment-surface",
+        "target": "reviewed-garment",
+        "mesh": {
+          "vertices": [
+            [
+              7,
+              21
+            ],
+            [
+              62,
+              21
+            ],
+            [
+              130,
+              21
+            ],
+            [
+              7,
+              57
+            ],
+            [
+              62,
+              57
+            ],
+            [
+              130,
+              57
+            ],
+            [
+              7,
+              102
+            ],
+            [
+              62,
+              102
+            ],
+            [
+              130,
+              102
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              1,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7
+            ],
+            [
+              3,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8
+            ],
+            [
+              4,
+              8,
+              7
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "animation": {
+    "duration": 2,
+    "tracks": {
+      "slide": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "pose": {
+    "slide": 0
+  },
+  "revision": 1,
+  "history": {
+    "cursor": 1,
+    "entries": [
+      {
+        "deltas": [
+          {
+            "scope": "value",
+            "path": [
+              "source",
+              "svg",
+              4,
+              2,
+              2,
+              1,
+              "d"
+            ],
+            "before": {
+              "exists": true,
+              "value": "M14 32H120V92H14Z M51 49V64H68V49Z"
+            },
+            "after": {
+              "exists": true,
+              "value": "M14 32H120V92H14Z "
+            }
+          },
+          {
+            "scope": "value",
+            "path": [
+              "exposures"
+            ],
+            "before": {
+              "exists": false
+            },
+            "after": {
+              "exists": true,
+              "value": [
+                {
+                  "id": "textile",
+                  "rule": {
+                    "id": "textile",
+                    "back": "reviewed-garment",
+                    "front": "moving-detail",
+                    "material": "silk",
+                    "coverage": "material-contour",
+                    "roi": [
+                      [
+                        47,
+                        45
+                      ],
+                      [
+                        72,
+                        45
+                      ],
+                      [
+                        72,
+                        68
+                      ],
+                      [
+                        47,
+                        68
+                      ]
+                    ],
+                    "resolution": 150,
+                    "times": [
+                      -0.0,
+                      0.125,
+                      0.25,
+                      0.375,
+                      0.5,
+                      0.625,
+                      0.75,
+                      0.875,
+                      1,
+                      1.125,
+                      1.25,
+                      1.375,
+                      1.5,
+                      1.625,
+                      1.75,
+                      1.875,
+                      2
+                    ],
+                    "evidence": "Code-authored swatch: folded tab covers named cloth. Compare original paint coordinates in motion."
+                  },
+                  "objects": [],
+                  "inferred": true,
+                  "confirmation": "Keep the native group transparency when repairing the covered material",
+                  "sourceRevision": 0,
+                  "sourceHash": "837e54d498b54fa0bb89340358b5af135bb3e56daf30cb872941c2d98c43ea9a",
+                  "inputSha256": "96df4c8a94503da90ee482e00d08fb0b0807f70cf3f3326ab024d4ae9855c276",
+                  "referencePose": {
+                    "slide": 0
+                  },
+                  "grid": {
+                    "width": 150,
+                    "height": 138,
+                    "unitsPerPixel": 0.16666666666666666
+                  },
+                  "samples": [
+                    {
+                      "time": 0,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 2,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.125,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.25,
+                      "complete": 1471,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.375,
+                      "complete": 5376,
+                      "missing": 1324,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.5,
+                      "complete": 7709,
+                      "missing": 5104,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.625,
+                      "complete": 9243,
+                      "missing": 8185,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.75,
+                      "complete": 10926,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 0.875,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.125,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.25,
+                      "complete": 10926,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.375,
+                      "complete": 9243,
+                      "missing": 8185,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.5,
+                      "complete": 7709,
+                      "missing": 5104,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.625,
+                      "complete": 5376,
+                      "missing": 1324,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.75,
+                      "complete": 1471,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1.875,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "materialTriangles": 6,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 4,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    },
+                    {
+                      "time": 2,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0,
+                      "groupOpacity": [
+                        {
+                          "depth": 1,
+                          "id": "reviewed-garment",
+                          "opacity": 0.72,
+                          "sharedWithFront": false
+                        },
+                        {
+                          "depth": 2,
+                          "id": "sewing",
+                          "opacity": 0.58,
+                          "sharedWithFront": true
+                        }
+                      ]
+                    }
+                  ],
+                  "missingUnion": 9180,
+                  "unsupported": 0,
+                  "compositing": {
+                    "material": "silk",
+                    "groups": [
+                      {
+                        "depth": 1,
+                        "id": "reviewed-garment",
+                        "opacity": 0.72,
+                        "sharedWithFront": false
+                      },
+                      {
+                        "depth": 2,
+                        "id": "sewing",
+                        "opacity": 0.58,
+                        "sharedWithFront": true
+                      }
+                    ]
+                  },
+                  "contour": {
+                    "beforeD": "M14 32H120V92H14Z M51 49V64H68V49Z",
+                    "d": "M14 32H120V92H14Z ",
+                    "evidence": {
+                      "method": "enclosed-void",
+                      "ring": 1,
+                      "added": 9180,
+                      "witnessed": 9180
+                    },
+                    "paintBinding": {
+                      "kind": "pattern",
+                      "server": "cloth-paint",
+                      "units": "userSpaceOnUse",
+                      "content": "objectBoundingBox",
+                      "viewBox": false,
+                      "dependsOnBox": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "source": "imported-svg"
+  },
+  "exposures": [
+    {
+      "id": "textile",
+      "rule": {
+        "id": "textile",
+        "back": "reviewed-garment",
+        "front": "moving-detail",
+        "material": "silk",
+        "coverage": "material-contour",
+        "roi": [
+          [
+            47,
+            45
+          ],
+          [
+            72,
+            45
+          ],
+          [
+            72,
+            68
+          ],
+          [
+            47,
+            68
+          ]
+        ],
+        "resolution": 150,
+        "times": [
+          -0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1,
+          1.125,
+          1.25,
+          1.375,
+          1.5,
+          1.625,
+          1.75,
+          1.875,
+          2
+        ],
+        "evidence": "Code-authored swatch: folded tab covers named cloth. Compare original paint coordinates in motion."
+      },
+      "objects": [],
+      "inferred": true,
+      "confirmation": "Keep the native group transparency when repairing the covered material",
+      "sourceRevision": 0,
+      "sourceHash": "837e54d498b54fa0bb89340358b5af135bb3e56daf30cb872941c2d98c43ea9a",
+      "inputSha256": "96df4c8a94503da90ee482e00d08fb0b0807f70cf3f3326ab024d4ae9855c276",
+      "referencePose": {
+        "slide": 0
+      },
+      "grid": {
+        "width": 150,
+        "height": 138,
+        "unitsPerPixel": 0.16666666666666666
+      },
+      "samples": [
+        {
+          "time": 0,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 2,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.125,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.25,
+          "complete": 1471,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.375,
+          "complete": 5376,
+          "missing": 1324,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.5,
+          "complete": 7709,
+          "missing": 5104,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.625,
+          "complete": 9243,
+          "missing": 8185,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.75,
+          "complete": 10926,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 0.875,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.125,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.25,
+          "complete": 10926,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.375,
+          "complete": 9243,
+          "missing": 8185,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.5,
+          "complete": 7709,
+          "missing": 5104,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.625,
+          "complete": 5376,
+          "missing": 1324,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.75,
+          "complete": 1471,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 1.875,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "materialTriangles": 6,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 4,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        },
+        {
+          "time": 2,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0,
+          "groupOpacity": [
+            {
+              "depth": 1,
+              "id": "reviewed-garment",
+              "opacity": 0.72,
+              "sharedWithFront": false
+            },
+            {
+              "depth": 2,
+              "id": "sewing",
+              "opacity": 0.58,
+              "sharedWithFront": true
+            }
+          ]
+        }
+      ],
+      "missingUnion": 9180,
+      "unsupported": 0,
+      "compositing": {
+        "material": "silk",
+        "groups": [
+          {
+            "depth": 1,
+            "id": "reviewed-garment",
+            "opacity": 0.72,
+            "sharedWithFront": false
+          },
+          {
+            "depth": 2,
+            "id": "sewing",
+            "opacity": 0.58,
+            "sharedWithFront": true
+          }
+        ]
+      },
+      "contour": {
+        "beforeD": "M14 32H120V92H14Z M51 49V64H68V49Z",
+        "d": "M14 32H120V92H14Z ",
+        "evidence": {
+          "method": "enclosed-void",
+          "ring": 1,
+          "added": 9180,
+          "witnessed": 9180
+        },
+        "paintBinding": {
+          "kind": "pattern",
+          "server": "cloth-paint",
+          "units": "userSpaceOnUse",
+          "content": "objectBoundingBox",
+          "viewBox": false,
+          "dependsOnBox": true
+        }
+      }
+    }
+  ],
+  "workspace": {
+    "time": 0.005200000002235186,
+    "mode": "animation",
+    "playing": false,
+    "selected": "native-path-1",
+    "selection": [
+      "native-path-1"
+    ],
+    "point": 0
+  }
+}

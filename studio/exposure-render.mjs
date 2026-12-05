@@ -1,5 +1,6 @@
 import {invert,mul} from './geometry.mjs';
 import {element} from './svg-dom.mjs';
+import {beforeGroupOpacity} from './exposure-composition.mjs';
 
 const namespace='http://www.w3.org/2000/svg';
 const resources=new Set(['defs','style','clipPath','mask','filter','linearGradient','radialGradient','pattern','marker','symbol','metadata','desc','title']);
@@ -25,8 +26,9 @@ export function hasLocalClip(svg,target) {
   return nodes.some(n=>{const s=getComputedStyle(n);return s.clipPath!=='none'||(s.maskImage&&s.maskImage!=='none');});
 }
 
-function isolate(svg,include,exclude,clearClip,footprint) {
+function isolate(svg,include,exclude,clearClip,footprint,compositing) {
   const copy=svg.cloneNode(true),above=new Set();
+  beforeGroupOpacity(copy,compositing);
   for(const id of footprint){
     const path=copy.getElementById(id);
     for(const [k,v] of [['fill','white'],['stroke','none'],['fill-opacity','1'],['opacity','1']])path.style.setProperty(k,v,'important');
@@ -85,8 +87,8 @@ async function materialPixels(scene,grid,surface) {
   return new Uint8ClampedArray(result.buffer);
 }
 
-export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[]) {
-  const scene=isolate(svg,include,exclude,clearClip,footprint),v=svg.viewBox.baseVal;
+export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[],compositing=null) {
+  const scene=isolate(svg,include,exclude,clearClip,footprint,compositing),v=svg.viewBox.baseVal;
   for(const [k,n] of Object.entries({x:v.x,y:v.y,width:v.width,height:v.height,preserveAspectRatio:'none'}))scene.setAttribute(k,n);
   if(surface)return materialPixels(scene,grid,surface);
   const outer=element('svg',{preserveAspectRatio:'none',viewBox:[grid.x,grid.y,grid.w*grid.step,grid.h*grid.step].join(' ')});
@@ -94,8 +96,8 @@ export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=fals
   return pixels(outer,grid.w,grid.h);
 }
 
-export async function sampleAlpha(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[]) {
+export async function sampleAlpha(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[],compositing=null) {
   if(!include.length)return new Uint8Array(grid.w*grid.h);
-  const rgba=await sampleRgba(svg,back,grid,include,exclude,clearClip,surface,footprint),alpha=new Uint8Array(grid.w*grid.h);
+  const rgba=await sampleRgba(svg,back,grid,include,exclude,clearClip,surface,footprint,compositing),alpha=new Uint8Array(grid.w*grid.h);
   for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3];return alpha;
 }
