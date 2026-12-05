@@ -15,10 +15,11 @@ export function exposureGrid(rule) {
   return {x,y,w,h,step,inside};
 }
 
-export function classifyExposure(grid,restFront,front,back,others,unclipped,union) {
+export function classifyExposure(grid,restFront,front,back,others,unclipped,union,otherVisibility=null) {
   const counts={complete:0,missing:0,otherForeground:0,maskedGeometry:0,partial:0};
   for(let i=0;i<union.length;i++){
     if(!grid.inside[i]||restFront[i]<254||front[i]>4)continue;
+    if(otherVisibility)otherVisibility[i]|=others[i]>=251?1:2;
     if(others[i]>=251){counts.otherForeground++;continue;}
     if(others[i]>4 || (back[i]>4 && back[i]<251)){counts.partial++;continue;}
     if(back[i]>=251)counts.complete++;

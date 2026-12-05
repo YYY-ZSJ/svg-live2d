@@ -33,10 +33,10 @@ function polygonContainsAll(roi){
   const turns=roi.flatMap(sides),sign=turns.every(x=>x>=-1e-8)?1:turns.every(x=>x<=1e-8)?-1:0;
   return p=>sign!==0&&sides(p).every(v=>sign*v>=-1e-8);
 }
-function controlPoints(s){
-  if(s.type==='C')return [s.from,s.c1,s.c2,s.end];
-  if(s.type==='Q')return [s.from,add(s.from,sub(s.q,s.from),2/3),add(s.end,sub(s.q,s.end),2/3),s.end];
-  if(s.type==='L'){const d=sub(s.end,s.from);return [s.from,add(s.from,d,1/3),add(s.from,d,2/3),s.end];}
+export function controlPoints(s){
+  if(s.c1)return [s.from,s.c1,s.c2,s.end];
+  if(s.q)return [s.from,add(s.from,sub(s.q,s.from),2/3),add(s.end,sub(s.q,s.end),2/3),s.end];
+  if(['L','H','V'].includes(s.type)){const d=sub(s.end,s.from);return [s.from,add(s.from,d,1/3),add(s.from,d,2/3),s.end];}
   return null;
 }
 function outwardPolynomial(ctrl){
@@ -116,14 +116,17 @@ export function contourCandidates(d,roi,backToMaterial,pitch,refine=true){
   }
   return candidates;
 }
-export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial){
-  let added=0,witnessed=0;
+export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial,otherVisibility=null){
+  let added=0,witnessed=0,alwaysOtherForeground=0;
   for(let i=0;i<missing.length;i++){
     const p=at(backToMaterial,[grid.x+(i%grid.w+.5)*grid.step,grid.y+(Math.floor(i/grid.w)+.5)*grid.step]);
     const before=testOriginal(...p),after=testCandidate(...p);if(before===after)continue;
     if(before||!grid.inside[i]||restFront[i]<254)return null;
     added++;if(missing[i])witnessed++;
+    else if(otherVisibility?.[i]===1)alwaysOtherForeground++;
   }
-  // Accept the full editable contour only if the registered motion exposes most of the addition.
-  return added&&witnessed/added>=.8?{added,witnessed}:null;
+  // A cell covered by another opaque surface every time the front moves is unobservable.
+  // Still require an observed majority of the actual proposed geometry.
+  if(!added||witnessed<added/2||witnessed<.8*(added-alwaysOtherForeground))return null;
+  return {added,witnessed,...(otherVisibility?{alwaysOtherForeground}:{})};
 }

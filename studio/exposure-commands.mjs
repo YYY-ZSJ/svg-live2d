@@ -4,6 +4,7 @@ import {pointsOf} from './path-data.mjs';
 import {exposureFingerprint} from './exposure-input.mjs';
 import {contourCandidates} from './exposure-contour.mjs';
 import {topologyRebinds} from './vector-topology-binding.mjs';
+import {sharedOutline} from './exposure-outline.mjs';
 
 const allowedGradient=new Set(['id','href','gradientUnits','gradientTransform','x1','y1','x2','y2','cx','cy','r','fx','fy','fr']);
 function patchNodes(index,proposal) {
@@ -39,6 +40,9 @@ export function validateExposure(model,index) {
     const a=nodePath(model,r.back);
     if(record.contour&&(!['enclosed-void','two-sided-polynomial'].includes(record.contour.evidence?.method)||
         typeof record.contour.beforeD!=='string'||typeof record.contour.d!=='string'||r.coverage!=='material-contour'))throw Error('源材质轮廓记录无效');
+    const outline=record.contour?.outline;
+    if(r.outline&&(outline?.target!==r.outline||r.outline===r.material||index.get(r.outline)?.[0]!=='path'||
+        typeof outline.beforeD!=='string'||typeof outline.d!=='string'))throw Error('共同描边归属已改变，请先移除旧补全');
     for(const id of record.contour?[r.material]:[r.material,r.id+'-completion']){
       const path=nodePath(model,id);
       if(!a.every((entry,i)=>entry===path[i]))throw Error('补片与材质必须属于同一个随动后件 '+r.id);
@@ -46,12 +50,16 @@ export function validateExposure(model,index) {
   }
 }
 
+function changePath(model,index,id,expected,value){
+  if(index.get(id)?.[1].d!==expected)throw Error('源轮廓又被编辑，请先撤销后续轮廓修改 '+id);
+  if(topologyRebinds(model,index,id).length)throw Error('请先解除源路径的点索引绑定 '+id);
+  return setValue(model,[...nodePath(model,id),1,'d'],value);
+}
 function removePatch(model,index,record) {
   if(record.contour){
-    const id=record.rule.material;
-    if(index.get(id)?.[1].d!==record.contour.d)throw Error('材质轮廓在补全后又被编辑，请先撤销后续轮廓修改');
-    if(topologyRebinds(model,index,id).length)throw Error('请先解除材质路径的点索引绑定，再还原原轮廓');
-    return [setValue(model,[...nodePath(model,id),1,'d'],record.contour.beforeD)];
+    const {d,beforeD,outline}=record.contour,changes=[changePath(model,index,record.rule.material,d,beforeD)];
+    if(outline)changes.push(changePath(model,index,outline.target,outline.d,outline.beforeD));
+    return changes;
   }
   const removals=record.objects.map(id=>index.get(id));
   for(let i=0;i<removals.length;i++){
@@ -84,19 +92,26 @@ export function planExposure(model,index,cmd) {
   if(!index.has(r.front)||index.get(r.back)?.[0]!=='g'||index.get(r.material)?.[0]!=='path'||!back.every((v,i)=>v===p[i]))throw Error('接触部件及材质归属已改变');
   const record={id:r.id,rule:r,objects:[],inferred:true,confirmation:cmd.note,
     sourceRevision:c.sourceRevision,sourceHash:c.sourceHash,inputSha256:c.inputSha256,referencePose:c.referencePose,grid:c.grid,samples:c.samples,missingUnion:c.missingUnion,unsupported:c.unsupported};
-  let change;
+  const changes=[];
   if(c.proposal.kind==='source-contour'){
     const {beforeD,d,evidence,target,backToMaterial}=c.proposal;
     if(r.coverage!=='material-contour'||target!==r.material||beforeD!==index.get(target)[1].d||
        !Array.isArray(backToMaterial)||backToMaterial.length!==6||!backToMaterial.every(Number.isFinite)||
        !Number.isFinite(c.grid?.unitsPerPixel)||c.grid.unitsPerPixel<=0)throw Error('源材质轮廓与候选不一致');
-    if(topologyRebinds(model,index,target).length)throw Error('原路径有点索引绑定，请先解除后重新确认轮廓');
     const match=contourCandidates(beforeD,r.roi,backToMaterial,c.grid.unitsPerPixel,evidence?.representation!=='gap-only').find(row=>row.d===d&&row.method===evidence?.method);
     if(!match)throw Error('候选轮廓无法由当前源路径的两侧证据复算');
-    record.contour={beforeD,d,evidence};change=setValue(model,[...p,1,'d'],d);
+    record.contour={beforeD,d,evidence};changes.push(changePath(model,index,target,beforeD,d));
+    const o=c.proposal.outline;
+    if(r.outline||o){
+      if(o?.target!==r.outline||o.target===target||index.get(o.target)?.[0]!=='path'||!Array.isArray(o.toMaterial)||
+         o.toMaterial.length!==6||!o.toMaterial.every(Number.isFinite)||typeof o.beforeD!=='string'||typeof o.d!=='string')throw Error('共同描边无效');
+      const rebuilt=sharedOutline(o.beforeD,d,match,o.toMaterial);
+      if(!rebuilt||rebuilt.d!==o.d)throw Error('描边位置或邻近曲线不吻合');
+      changes.push(changePath(model,index,o.target,o.beforeD,o.d));record.contour.outline=o;
+    }
   }else{
     const nodes=patchNodes(index,c.proposal);record.objects=nodes.map(n=>n[1].id);
-    change=listSplice(model,p.slice(0,-1),p.at(-1),0,nodes);
+    changes.push(listSplice(model,p.slice(0,-1),p.at(-1),0,nodes));
   }
-  return [change,model.exposures?listSplice(model,['exposures'],records.length,0,[record]):setValue(model,['exposures'],[record])];
+  return [...changes,model.exposures?listSplice(model,['exposures'],records.length,0,[record]):setValue(model,['exposures'],[record])];
 }

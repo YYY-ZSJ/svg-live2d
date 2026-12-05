@@ -9,6 +9,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     selectPart('front','前件')+selectPart('back','随动后件组')+selectPart('material','后件填色路径')+
     '<label><input type="checkbox" data-e="bridge">由两侧现存衣纹延续，可检查半透明材质</label>'+
     '<label><input type="checkbox" data-e="contour">修复原生衣纹轮廓，共用原路径的透明度和填色</label>'+
+    selectPart('outline','已确认共用此边的独立描边（可选）')+
     '<label>接触区域 · 后件局部点列<textarea data-e="roi" rows="2"></textarea></label><button data-e="capture">在画布圈选</button>'+
     '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192"></label><button data-e="analyze">检查实际显露</button>'+
     '<p><output data-e="result"></output></p><label>确认说明<input data-e="note"></label><button data-e="preview">预览补片</button> <button data-e="cancel">返回编辑</button> <button data-e="apply">应用补片</button> <button data-e="report">保存报告</button>'+
@@ -25,7 +26,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     el('remove').disabled=!el('applied').length;
     if(!val('times'))el('times').value=Array.from({length:13},(_,i)=>+(i*model().animation.duration/12).toFixed(6)).join(', ');
   }
-  for(const key of ['front','back','material'])action('pick-'+key,()=>{el(key).value=selected()??'';});
+  for(const key of ['front','back','material','outline'])action('pick-'+key,()=>{el(key).value=selected()??'';});
   action('capture',()=>{
     if(stop){stop();return;}
     const root=svg(),back=root.getElementById(val('back'));if(back?.localName!=='g')throw Error('先选定接触区域所属的后件组');
@@ -49,7 +50,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   });
   function rule(){return {id:val('id'),front:val('front'),back:val('back'),material:val('material'),roi:JSON.parse(val('roi')),
     evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN),
-    ...(el('contour').checked?{coverage:'material-contour'}:el('bridge').checked?{coverage:'material-bridge'}:{})};}
+    ...(el('contour').checked?{coverage:'material-contour',...(val('outline')?{outline:val('outline')}:{})}:el('bridge').checked?{coverage:'material-bridge'}:{})};}
   function change(){return {op:'exposure.apply',candidate:result,note:val('note')};}
   action('analyze',async()=>{
     if(stop)stop();el('analyze').disabled=true;result=null;ready();el('result').textContent='正在采样';
@@ -58,7 +59,8 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
       result=checked;const peak=key=>Math.max(...checked.samples.map(s=>s[key]));
       const evidence=checked.proposal?.evidence;
       el('result').textContent=`${checked.samples.length} 个姿态 · 已有后件峰值 ${peak('complete')} px · 其他前件遮挡峰值 ${peak('otherForeground')} px · 已有几何被裁剪峰值 ${peak('maskedGeometry')} px · 缺失并集 ${checked.missingUnion} px · 缺少接触证据 ${checked.unsupported} px`+
-        (evidence?' · '+(evidence.method==='enclosed-void'?'原路径内孔':'两侧曲线吻合')+'，可见运动支持 '+evidence.witnessed+' 像素':'')+(checked.withheld?' · '+checked.withheld:'');
+        (evidence?' · '+(evidence.method==='enclosed-void'?'原路径内孔':'两侧曲线吻合')+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
+        (checked.proposal?.outline?' · 共边描边两侧控制点已核对':'')+(checked.withheld?' · '+checked.withheld:'');
     }catch(e){el('result').textContent=e.message;throw e;}finally{el('analyze').disabled=false;ready();}
   });
   action('preview',()=>preview(change()));action('cancel',()=>restore());action('apply',()=>dispatch(change()));

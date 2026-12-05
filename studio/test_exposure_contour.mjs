@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {cutBezier,segmentPoint} from './path-topology.mjs';
 import {at,invert,unit} from './geometry.mjs';
 import {pathSegments} from './path-data.mjs';
@@ -7,6 +8,8 @@ import {continuePolynomial,contourCandidates,witnessedAdditions} from './exposur
 import {documentSession} from './model.mjs';
 import {blankProject} from './project-settings.mjs';
 import {exposureFingerprint} from './exposure-input.mjs';
+import {classifyExposure} from './exposure-grid.mjs';
+import {sharedOutline} from './exposure-outline.mjs';
 
 const cubic=p=>({type:'C',command:'C',from:p[0],c1:p[1],c2:p[2],end:p[3]});
 const format=p=>p.join(' ');
@@ -61,6 +64,32 @@ test('new paint must stay under the original occluder, inside the reviewed footp
   grid.inside[1]=0;assert.equal(witnessedAdditions(grid,front,missing,old,more,unit),null);
 });
 
+test('only permanent, fully opaque other foreground is discounted, and physically witnessed cells must still be a majority',()=>{
+  const grid={w:4,h:1,x:0,y:0,step:1,inside:Uint8Array.of(1,1,1,1)},rest=[255,255,255,255],vis=new Uint8Array(4),map=new Uint8Array(4);
+  classifyExposure(grid,rest,[0,0,0,220],[0,0,0,0],[255,255,0,255],null,map,vis);
+  classifyExposure(grid,rest,[0,0,0,220],[0,0,0,0],[255,0,0,255],null,map,vis);
+  assert.deepEqual([...vis],[1,3,2,0]);assert.deepEqual([...map],[0,1,1,0]);
+  assert.deepEqual(witnessedAdditions(grid,rest,map,()=>false,x=>x<3,unit,vis),{added:3,witnessed:2,alwaysOtherForeground:1});
+  assert.equal(witnessedAdditions(grid,rest,map,()=>false,()=>true,unit,vis),null);
+  assert.equal(witnessedAdditions(grid,rest,[0,0,0,1],()=>false,()=>true,unit,[1,1,1,2]),null);
+});
+
+test('confirmed stroke ends need both surviving controls; reversed local paths share the interval across transforms',()=>{
+  const {d,roi,first,last}=damagedCurve(),[result]=contourCandidates(d,roi,unit,.05);
+  for(const map of [unit,[0,-2.5,3,0,12,9]])for(const reverse of [false,true]){
+    const local=p=>p.map(v=>at(invert(map),v));
+    const [a,b]=reverse?[local(first.toReversed()),local(last.toReversed())]:[local(last),local(first)];
+    const from=pts=>'M'+format(pts[0])+curveText(pts)+'L'+format(b[0])+curveText(b);
+    const existing=from(a),joint=sharedOutline(existing,result.d,result,map);
+    assert.ok(joint);assert.equal(joint.reversed,reverse);assert.ok(joint.neighborControlMaxError<1e-9);
+    assert.ok(joint.d.startsWith(existing+' '));const parts=pathSegments(joint.d);
+    const start=parts.findLastIndex(s=>s.type==='M');assert.deepEqual(parts[start].end,b.at(-1));assert.deepEqual(parts.at(-1).end,a[0]);
+    const wrong=structuredClone(a);wrong[1][0]+=1;
+    assert.equal(sharedOutline(from(wrong),result.d,result,map),null);
+    assert.equal(sharedOutline(existing+'Z',result.d,result,map),null);
+  }
+});
+
 test('confirmed native geometry can be reopened and removed, with undo and stale-edit protection',()=>{
   const {d,roi}=damagedCurve(),m=blankProject('Cloth',20,20);
   m.source.svg.push(['g',{id:'cloth'},['path',{id:'ink',d,fill:'black'}]],['rect',{id:'front',width:'7',height:'8'}]);
@@ -76,4 +105,15 @@ test('confirmed native geometry can be reopened and removed, with undo and stale
   opened.dispatch({op:'undo'});opened.dispatch({op:'exposure.remove',id:'seam'});assert.equal(opened.index.get('ink')[1].d,d);
   opened.dispatch({op:'undo'});assert.equal(opened.index.get('ink')[1].d,updated);
   opened.dispatch({op:'redo'});assert.equal(opened.index.get('ink')[1].d,d);
+});
+
+test('subsequent edits to the paired authored stroke prevent partial removal of the repaired fill',()=>{
+  const file=new URL('./examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt.svgrig.json',import.meta.url);
+  const s=documentSession(JSON.parse(readFileSync(file,'utf8'))),r=s.model.exposures[0],o=r.contour.outline;
+  s.dispatch({op:'attr',id:o.target,name:'d',value:o.d+' M20 21'});
+  assert.throws(()=>s.dispatch({op:'exposure.remove',id:r.id}),/又被编辑/);
+  assert.equal(s.index.get(r.rule.material)[1].d,r.contour.d);assert.equal(s.model.exposures.length,1);
+  s.dispatch({op:'undo'});s.dispatch({op:'exposure.remove',id:r.id});
+  assert.equal(s.index.get(o.target)[1].d,o.beforeD);assert.equal(s.index.get(r.rule.material)[1].d,r.contour.beforeD);
+  s.dispatch({op:'undo'});assert.equal(s.index.get(o.target)[1].d,o.d);
 });

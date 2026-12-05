@@ -1,12 +1,14 @@
 import {contourCandidates,witnessedAdditions} from './exposure-contour.mjs';
 import {exposurePaint} from './exposure-paint.mjs';
+import {sharedOutline} from './exposure-outline.mjs';
 
-export function nativeContour(material,svg,rule,grid,frame,restFront,missing,refine=true) {
+export function nativeContour(material,svg,rule,grid,frame,restFront,missing,refine=true,otherVisibility=null) {
   const prior=material.getAttribute('d'),css=getComputedStyle(material);
   if(css.stroke!=='none'||css.markerStart!=='none'||css.markerMid!=='none'||css.markerEnd!=='none')
     return {withheld:'原生轮廓延续仅处理独立填色；描边或标记需单独确认'};
   const ancestry=new Set();
-  for(let n=material;n&&n!==svg;n=n.parentElement)if(n.id)ancestry.add('#'+n.id);
+  const outline=rule.outline?svg.getElementById(rule.outline):null;
+  for(const target of [material,outline])for(let n=target;n&&n!==svg;n=n.parentElement)if(n.id)ancestry.add('#'+n.id);
   if([...svg.querySelectorAll('use')].some(n=>ancestry.has(n.getAttribute('href')??n.getAttributeNS('http://www.w3.org/1999/xlink','href'))))
     return {withheld:'同一材质在其他 use 中重复显示，请先拆成独立表面'};
   const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,refine);
@@ -16,7 +18,8 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   const accepts=path=>(x,y)=>ctx.isPointInPath(path,x,y,fill);
   const checked=[];
   for(const choice of choices){
-    const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(new Path2D(choice.d)),frame.backToMaterial);
+    const hidden=choice.method==='two-sided-polynomial'?otherVisibility:null;
+    const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(new Path2D(choice.d)),frame.backToMaterial,hidden);
     if(seen)checked.push({...choice,...seen});
   }
   if(checked.length!==1)return {withheld:checked.length?'存在多处满足的轮廓，请缩小区域分开确认':'候选超出原前件覆盖或缺少实际显露证据'};
@@ -28,6 +31,21 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
     if(paint.gradient&&['x','y','width','height'].some(k=>Math.abs(after[k]-before[k])>1e-6))
       return {withheld:'修正会改变对象包围框渐变的材质坐标，请先确认固定材质参考系'};
   }finally{material.setAttribute('d',prior);}
-  const {d,...evidence}=choice;
-  return {proposal:{id:rule.id+'-completion',kind:'source-contour',target:rule.material,beforeD:prior,d,evidence,backToMaterial:frame.backToMaterial,inferred:true}};
+  const {d,...evidence}=choice,proposal={id:rule.id+'-completion',kind:'source-contour',target:rule.material,beforeD:prior,d,evidence,backToMaterial:frame.backToMaterial,inferred:true};
+  if(outline){
+    const s=getComputedStyle(outline);
+    if(s.fill!=='none'||s.stroke==='none'||s.strokeDasharray!=='none'||s.strokeLinecap!=='butt'||
+        [s.markerStart,s.markerMid,s.markerEnd].some(v=>v!=='none'))return {withheld:'共同描边需为实线、平端和独立无填色的源路径'};
+    if(s.stroke.startsWith('url('))return {withheld:'描边使用材质服务器，请先确认其局部材质坐标'};
+    const beforeD=outline.getAttribute('d'),toMaterial=frame.outlineToMaterial;
+    const extension=sharedOutline(beforeD,d,evidence,toMaterial);
+    if(!extension)return {withheld:'描边两端及相邻控制点未与填色切口吻合，请核对共享归属'};
+    const beforeCss=s.d;
+    try{
+      outline.setAttribute('d',extension.d);
+      if(beforeCss&&beforeCss===getComputedStyle(outline).d)return {withheld:'样式表接管了描边的实际几何'};
+    }finally{outline.setAttribute('d',beforeD);}
+    proposal.outline={target:rule.outline,beforeD,toMaterial,...extension};
+  }
+  return {proposal};
 }

@@ -28,7 +28,8 @@
     "newSpans": 4,
     "maxChordDeviationInBack": 0.0416981717066356,
     "added": 7156,
-    "witnessed": 7048
+    "witnessed": 7048,
+    "alwaysOtherForeground": 0
   },
   "restCheck": {
     "changedPixels": 0,

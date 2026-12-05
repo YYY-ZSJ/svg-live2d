@@ -32,9 +32,10 @@ def proposal(page,spec):
 
 def confirm_in_panel(page,spec):
     page.locator('details').filter(has=page.locator('[data-e="analyze"]')).locator('summary').click()
-    values={**spec,'roi':json.dumps(spec['roi']),'times':','.join(map(str,spec['times'])), 'note':'根据两侧仍存在的围巾色带确认。'}
+    values={**spec,'roi':json.dumps(spec['roi']),'times':','.join(map(str,spec['times'])), 'note':'局部确认，依据已登记的源图层与摆动范围。'+spec['evidence']}
     for k in ['id','front','back','material','evidence','roi','times','resolution','note']:
         page.locator(f'[data-e="{k}"]').fill(str(values[k]))
+    if spec.get('outline'):page.locator('[data-e="outline"]').fill(spec['outline'])
     page.locator('[data-e="contour"]' if spec['coverage']=='material-contour' else '[data-e="bridge"]').check()
     page.locator('[data-e="analyze"]').click();page.locator('[data-e="apply"]:enabled').wait_for()
     page.locator('[data-e="apply"]').click();page.wait_for_function('studio.snapshot().exposures?.length===1')
@@ -111,8 +112,8 @@ def opacity_control(ref,new,c,view,spec):
     return {'fillOpacity':paint['fillOpacity'],'opacity':paint['opacity'],'before':metrics[0],'after':metrics[1]}
 
 
-def saved_patch(browser,new,tmp,out,name,view,spec,before):
-    c=FROZEN['cases'][name];path=out/(name+'.svgrig.json')
+def saved_patch(browser,new,tmp,out,name,view,spec,before,case=None):
+    c=case or FROZEN['cases'][name];path=out/(name+'.svgrig.json')
     path.write_text(json.dumps(new.evaluate('studio.snapshot()'),ensure_ascii=False,separators=(',',':')),encoding='utf8')
     reopened=player(browser,tmp,name+'reopened',json.loads(path.read_text(encoding='utf8')))
     _,corrected=capture(reopened,tmp/(name+'restored.zip'),view,spec['times']);reopened.close()

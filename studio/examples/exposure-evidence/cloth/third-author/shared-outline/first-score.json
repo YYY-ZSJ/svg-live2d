@@ -1,0 +1,131 @@
+{
+  "protocol": "H06 out-of-development-character first test",
+  "solverHashes": {
+    "exposure-contour.mjs": "345d1a6c29127d9418ff80823d0ec3289f7c888792fa1e7f2e5fb1b3257c01e1",
+    "exposure-contour-dom.mjs": "b54caf2a224c3223e6b3324868bddbdd3fa1cb42d066702ba3af82fdd1f17053",
+    "exposure.mjs": "da1cd1db9ab5a6460961d2533a0b356b44e774d4cfc857a455ffee70e9939f94",
+    "exposure-commands.mjs": "0bace6c1661805cc6453d704a33dde9b20a97dd75862fa47fc328fa789064017",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": false,
+  "materialDependencies": {
+    "exposure-grid.mjs": "974494ca176a8d2e1437c460815915b9b505bede6391e48d792ab1e42ba8543b",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967"
+  },
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex visually selected red skirt, belt, source IDs and local range before first scoring",
+  "candidate": {
+    "method": "two-sided-polynomial",
+    "representation": "pitch-bounded",
+    "ring": 0,
+    "start": 1,
+    "removed": 3,
+    "agreement": 2.5701810240810134e-06,
+    "materialTolerance": 0.008,
+    "extensions": [
+      0.402914991043042,
+      0.6106794472053233
+    ],
+    "newSpans": 2,
+    "maxChordDeviationInBack": 0.029659876701483144,
+    "added": 4899,
+    "witnessed": 2759,
+    "alwaysOtherForeground": 2009
+  },
+  "reason": null,
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "missingUnion": 14134,
+  "condition": "confirmed shared outline",
+  "pairedOutline": {
+    "target": "path5717",
+    "toMaterial": [
+      1,
+      0,
+      0,
+      1,
+      -1.4210854715202004e-14,
+      0
+    ],
+    "reversed": true,
+    "neighborControlMaxError": 0.0005176149804463017,
+    "newSpans": 2
+  },
+  "accepted": true,
+  "saveReopenRemoveUndo": true,
+  "sourceVsDamagedNeutral": {
+    "max": 62,
+    "over2": 125,
+    "over8": 68,
+    "mean": 0.03213419283288279
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": {
+    "width": 229,
+    "height": 315,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "isolatedPeak": {
+    "pixelsOver8": 103,
+    "meanPremultipliedRgba": 0.01658997348939576,
+    "alphaMae": 0.0314795918367347,
+    "underdrawn": 37,
+    "overdrawn": 66,
+    "partialAlphaPixelsInReference": 338,
+    "edgePositions": [
+      {
+        "row": 149,
+        "expectedX": 133.5,
+        "observedX": 133.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 144,
+        "expectedX": 142.5,
+        "observedX": 142.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 140,
+        "expectedX": 150.5,
+        "observedX": 150.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 136,
+        "expectedX": 158.5,
+        "observedX": 158.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 131,
+        "expectedX": 168.5,
+        "observedX": 168.5,
+        "absoluteError": 0.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.00859375,
+      "time": 1.0
+    },
+    "largestConnectedHole": {
+      "value": 0,
+      "time": 0.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 0,
+      "time": 0.0
+    },
+    "withinAreaAndBinaryHole": true,
+    "withinAreaAndSoftAlphaDeficit": true
+  }
+}

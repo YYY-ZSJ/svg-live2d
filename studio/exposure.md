@@ -50,3 +50,5 @@ Niabot 的渐透明袖褶和 stilg4r 的围巾色带都保留了作者的完整�
 ## 修复原生衣纹轮廓
 
 在同一面板中选择「修复原生衣纹轮廓」，或使用 `studio.exposure({...rule,coverage:"material-contour"})`。对完整内孔和有两侧曲线证据的切口，界面显示实际显露的材质像素数。预览后通过 `exposure.apply` 和确认说明写入原路径。默认只在新补区依据登记采样间距做精确曲线细分，`contourMode:"unsplit"` 可执行单段对照。确认前会核查接触区以及长边至多 1024 像素的全画幅静止 RGBA。有点索引绑定或后续被编辑的轮廓会给出处理提示。[两例原画及对照](examples/exposure-evidence/cloth/native-contour/README.md) · [第三作者首测和拒判原因](examples/exposure-evidence/cloth/third-author/README.md)
+
+作者将外轮廓单独绘制时，可在「已确认共用此边的独立描边」指定对象，命令字段是 `rule.outline`。两端的位置、邻近控制点、绕向和采样动作中的相对局部坐标均需吻合。当前支持实色、平端、无虚线和标记的一条开描边。确认后填色和描边一起写入，同一条撤销命令可恢复两者。已有控制点绑定和后续有冲突的编辑会得到提示。[缺失裙边的两项实际对照](examples/exposure-evidence/cloth/third-author/README.md)
