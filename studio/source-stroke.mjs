@@ -1,0 +1,176 @@
+import {at} from './geometry.mjs';
+import {pathSegments,serializeSegments} from './path-data.mjs';
+import {openExportFrame} from './export-frame.mjs';
+import {foregroundNeighbors,relativeSpace,sampleAlpha} from './exposure-render.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+import {digestText} from './resource-digest.mjs';
+import {nativeStrokeSampling} from './source-stroke-record.mjs';
+
+const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
+const maxSamples=48000,maxSide=2048,maxTargets=64;
+function sampling(view,pixelSize){
+  if(!Array.isArray(view)||view.length!==4||!view.every(Number.isFinite)||view[2]<=0||view[3]<=0)throw Error('请输入有效的原稿取景框');
+  const max=pixelSize??Math.min(768,Math.max(16,Math.ceil(Math.max(view[2],view[3]))));
+  if(!Number.isInteger(max)||max<16||max>maxSide)throw Error('测量长边必须在 16 到 2048 像素内');
+  const step=Math.max(view[2],view[3])/max;
+  return {x:view[0],y:view[1],w:Math.ceil(view[2]/step),h:Math.ceil(view[3]/step),step};
+}
+
+function subpaths(d){
+  const groups=[];
+  for(const s of pathSegments(d)){
+    if(s.type==='M')groups.push([]);
+    groups.at(-1).push({...s,command:s.type});
+  }
+  return groups;
+}
+
+function flatten(svg,node,segs,grid){
+  const native=svg.ownerDocument.createElementNS(svg.namespaceURI,'path');
+  native.setAttribute('d',serializeSegments(segs));
+  const length=native.getTotalLength(),matrix=relativeSpace(svg,node);
+  // Upper singular value prevents skipping samples on the enlarged axis of a skewed path.
+  const [a,b,c,d]=matrix,f=a*a+b*b+c*c+d*d,det=a*d-b*c;
+  const scale=Math.sqrt((f+Math.sqrt(Math.max(0,f*f-4*det*det)))/2);
+  const steps=Math.max(1,Math.ceil(length*scale/(sampleSpacingPx*grid.step)));
+  if(!Number.isFinite(steps)||steps>maxSamples||scale<=0)throw Error('笔触过长或变换无效，请拆分源路径后检查');
+  return {length,points:Array.from({length:steps+1},(_,i)=>{
+    const p=native.getPointAtLength(length*i/steps);return at(matrix,[p.x,p.y]);
+  })};
+}
+
+function state(point,grid,planes){
+  const x=Math.floor((point[0]-grid.x)/grid.step),y=Math.floor((point[1]-grid.y)/grid.step);
+  if(x<0||x>=grid.w||y<0||y>=grid.h)return 'outside';
+  const i=y*grid.w+x;
+  if(planes.ink[i]<minimumInk)return 'unpainted';
+  if(planes.other[i]>=coveredAlpha)return 'other-front';
+  return planes.front[i]>=coveredAlpha?'covered':'visible';
+}
+
+function spans(trace,grid,planes){
+  const {points,length}=trace,rows=[];let prev;
+  const cumulative=[0];
+  for(let i=0;i<points.length;i++){
+    if(i)cumulative.push(cumulative.at(-1)+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])/grid.step);
+    const key=state(points[i],grid,planes);
+    if(key!==prev){rows.push({key,start:i,end:i});prev=key;}else rows.at(-1).end=i;
+  }
+  const result=[],counts={};
+  rows.forEach(({key,start,end},i)=>{
+    counts[key]=(counts[key]??0)+end-start+1;
+    const left=rows[i-1],right=rows[i+1];
+    if(key!=='covered'||left?.key!=='visible'||right?.key!=='visible')return;
+    if([left,right].some(r=>cumulative[r.end]-cumulative[r.start]<visibleRunPx))return;
+    let opaque=0;
+    for(const [x,y] of points.slice(start,end+1)){
+      const index=Math.floor((y-grid.y)/grid.step)*grid.w+Math.floor((x-grid.x)/grid.step);
+      if(planes.front[index]>=opaqueAlpha)opaque++;
+    }
+    const lo=start-1,hi=end+1,unit=length/(points.length-1);
+    if(!opaque){counts['partial-only']=(counts['partial-only']??0)+1;return;}
+    result.push({range:[lo*unit,hi*unit],boundaryIntervals:[[lo*unit,start*unit],[end*unit,hi*unit]],
+      opaqueSamples:opaque,coveredSamples:end-start+1,points:points.slice(lo,hi+1)});
+  });
+  return {spans:result,states:counts};
+}
+
+function unsupported(node,svg){
+  const c=getComputedStyle(node);
+  if(node.localName!=='path'||!node.getAttribute('d')||c.stroke==='none'||c.fill!=='none')return '请选择带描边、无填色的源 path';
+  for(let n=node;n&&n!==svg.parentElement;n=n.parentElement){const css=getComputedStyle(n);
+    if(css.filter!=='none'||css.mixBlendMode!=='normal'||['markerStart','markerMid','markerEnd'].some(k=>css[k]&&css[k]!=='none'))return '滤镜、混合或附加标记的独立贡献尚未验证';}
+  const old=node.getAttribute('d'),paint=c.d;
+  try{node.setAttribute('d',old==='M0 0'?'M1 0':'M0 0');if(paint&&getComputedStyle(node).d===paint)return 'CSS 接管源几何，请先分离实际 d';}
+  finally{node.setAttribute('d',old);}
+  return null;
+}
+
+function reused(el,svg){
+  const ids=new Set();for(let p=el;p&&p!==svg;p=p.parentElement)if(p.id)ids.add('#'+p.id);
+  return [...svg.querySelectorAll('use')].some(n=>ids.has(n.getAttribute('href')??n.getAttributeNS('http://www.w3.org/1999/xlink','href')));
+}
+
+function boxInSvg(svg,n){
+  const b=n.getBBox(),m=relativeSpace(svg,n);
+  const corner=[[b.x,b.y],[b.x+b.width,b.y],[b.x+b.width,b.y+b.height],[b.x,b.y+b.height]].map(p=>at(m,p));
+  return [Math.min(...corner.map(p=>p[0])),Math.min(...corner.map(p=>p[1])),Math.max(...corner.map(p=>p[0])),Math.max(...corner.map(p=>p[1]))];
+}
+const intersects=(a,b,pad)=>a[0]<=b[2]+pad&&a[2]+pad>=b[0]&&a[1]<=b[3]+pad&&a[3]+pad>=b[1];
+function candidates(svg,foreground,grid){
+  const roi=[grid.x,grid.y,grid.x+grid.w*grid.step,grid.y+grid.h*grid.step];
+  // Rendered front alpha, including its stroke or clipping, bounds the query in the caller.
+  const ids=[];
+  for(const node of svg.querySelectorAll('path[id]')){
+    if(node.closest('defs,mask,clipPath,symbol,pattern,marker')||foreground.contains(node)||
+      !(node.compareDocumentPosition(foreground)&Node.DOCUMENT_POSITION_FOLLOWING))continue;
+    const css=getComputedStyle(node);if(css.fill!=='none'||css.stroke==='none')continue;
+    if(intersects(roi,boxInSvg(svg,node),grid.step))ids.push(node.id);
+    if(ids.length>maxTargets)throw Error('该范围内待查笔触超过 64 条，请缩小取景或指定一批源路径');
+  }
+  return ids;
+}
+
+async function inspectPath(svg,node,foreground,grid,front){
+  const base={target:node.id,subpaths:[]};
+  if(node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))return {...base,withheld:'请选取独立显示的源笔触，定义区或多个 use 实例需按实例检查'};
+  if(node.contains(foreground)||foreground.contains(node)||!(node.compareDocumentPosition(foreground)&Node.DOCUMENT_POSITION_FOLLOWING))
+    return {...base,withheld:'指定对象没有在此源笔触前方独立绘制'};
+  const reason=unsupported(node,svg);if(reason)return {...base,withheld:reason};
+  const d=node.getAttribute('d'),groups=subpaths(d);base.pathHash=digestText(d);base.localToRoot=relativeSpace(svg,node);
+  const other=await sampleAlpha(svg,svg,grid,foregroundNeighbors(svg,node),[foreground]);
+  const all=await sampleAlpha(svg,svg,grid,[node]);
+  for(const [index,g] of groups.entries()){
+    if(g.some(s=>s.type==='Z')){base.subpaths.push({index,withheld:'闭合轮廓的跨首尾笔触尚未验证'});continue;}
+    const trace=flatten(svg,node,g,grid);if(trace.length<=0){base.subpaths.push({index,withheld:'子路径长度为零'});continue;}
+    let ink=all;
+    if(groups.length>1){
+      // Material gradients may use the original compound bounding box. Intersect the
+      // isolated and full paint; overlapping subpaths cannot supply an absent segment.
+      try{node.setAttribute('d',serializeSegments(g));ink=await sampleAlpha(svg,svg,grid,[node]);}
+      finally{node.setAttribute('d',d);}
+      ink=ink.map((v,i)=>Math.min(v,all[i]));
+    }
+    base.subpaths.push({index,length:trace.length,...spans(trace,grid,{ink,front,other})});
+  }
+  return base;
+}
+
+export async function inspectSourceStrokes(model,query){
+  let requested=query?.targets??(query?.target?[query.target]:null),frontId=query?.foreground;
+  const view=query?.view??model.view,fingerprint=sourceFingerprint(model),orderId=query?.localOrder;
+  if(orderId){
+    const cache=model.structure?.nativeOrders,region=cache?.candidates.find(c=>c.id===orderId);
+    if(!region||region.status==='rejected'||cache.sourceFingerprint!==fingerprint)throw Error('请使用当前源稿已测量且未拒绝的局部前后关系');
+    if(frontId||requested)throw Error('使用原生局部关系时请单独传 localOrder');
+    requested=[region.behind];frontId=region.front;
+  }
+  if(!frontId||requested!==null&&(!Array.isArray(requested)||!requested.length||requested.length>maxTargets||
+    requested.some(s=>typeof s!=='string'||!s)||new Set(requested).size!==requested.length))throw Error('请指定前件，可另选至多 64 条不同的源笔触');
+  const grid=sampling(view,query.pixelSize),raw={...model,rig:{surfaces:[],strands:[],eyes:[],occlusion:[],parameters:{}},animation:{duration:1,tracks:{}},pose:{}};
+  const frame=await openExportFrame(raw,{view:model.view,width:grid.w,height:grid.h});
+  try{
+    const {svg}=frame,fore=svg.getElementById(frontId);if(!fore)throw Error('前件不存在 '+frontId);
+    if(fore.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(fore,svg))throw Error('请选取独立显示的前件');
+    const blocked=Array.from(svg.querySelectorAll('*')).some(n=>{
+      if(n.closest('defs,mask,clipPath,pattern,marker,symbol'))return false;
+      const s=getComputedStyle(n);return s.mixBlendMode!=='normal'||s.filter!=='none';
+    });
+    if(blocked)throw Error('此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件');
+    const front=await sampleAlpha(svg,svg,grid,[fore]),strokes=[];
+    let ids=requested;
+    if(!ids){
+      let x=grid.w,y=grid.h,xx=-1,yy=-1;
+      for(let i=0;i<front.length;i++)if(front[i]>=coveredAlpha){
+        const col=i%grid.w,row=Math.floor(i/grid.w);x=Math.min(x,col);y=Math.min(y,row);xx=Math.max(xx,col);yy=Math.max(yy,row);
+      }
+      ids=xx<x?[]:candidates(svg,fore,{x:grid.x+x*grid.step,y:grid.y+y*grid.step,w:xx-x+1,h:yy-y+1,step:grid.step});
+    }
+    for(const id of ids){const node=svg.getElementById(id);if(!node)throw Error('源笔触不存在 '+id);
+      strokes.push(await inspectPath(svg,node,fore,grid,front));}
+    const selection=orderId?'native-paint-removal-pair':requested?'specified-source-paths':'foreground-alpha-and-source-bounds';
+    const id='stroke/'+digestText(JSON.stringify([selection,orderId??null,frontId,ids,view,grid.w,grid.h]));
+    return {schema:1,id,basis:'native-stroked-subpath-alpha',sourceRevision:model.revision,sourceFingerprint:fingerprint,localOrder:orderId??null,
+      selection,foreground:frontId,view:[...view],pixelSize:[grid.w,grid.h],step:grid.step,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha,visibleRunPx,strokes};
+  }finally{frame.close();}
+}

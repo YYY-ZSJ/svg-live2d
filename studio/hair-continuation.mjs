@@ -25,7 +25,7 @@ export function visibleConnectionEnds(structure,connection){
 }
 
 // Reduce noisy contour samples once in the rest frame; preserve each visible endpoint.
-function simplify(points,epsilon){
+export function simplifyTrace(points,epsilon){
   const keep=new Set([0,points.length-1]),spans=[[0,points.length-1]];
   while(spans.length){
     const [a,b]=spans.pop();let split=-1,maximum=epsilon;
@@ -44,7 +44,7 @@ export function continuationSpine(structure,c,root,tolerance){
   const directions=ends.map(([id,end],i)=>{
     const trace=traces.find(f=>String(f.id)===String(id));
     if(!trace||trace.points.length<2||!trace.points.every(validPoint)||![0,1].includes(end))throw Error('连接的可见线段已改变 '+id);
-    const points=simplify(trace.points,tolerance);
+    const points=simplifyTrace(trace.points,tolerance);
     return (i===0?end===1:end===0)?points:points.reverse();
   });
   const [a,b]=directions,cubic=c.cubic;

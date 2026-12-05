@@ -10,6 +10,7 @@ import {transferKey} from './keyform-transfer.mjs';
 import {bindContinuation,detachContinuation} from './hair-continuation.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
 import {planContactBinding} from './contact-binding.mjs';
+import {bindSourceStroke} from './source-stroke-record.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
 import {planViewKey,validateViewShapes} from './view-shape.mjs';
@@ -129,6 +130,7 @@ export function documentSession(model) {
           let expanded=[command];
           if(command.op==='structure.bind')expanded=bindingProposal(model,command);
           if(command.op==='structure.bindConnection')expanded=bindContinuation(model,command);
+          if(command.op==='structure.bindSourceStroke'){syncIndex();expanded=bindSourceStroke(model,index,command);}
           if(command.op==='structure.connection'&&command.status!=='confirmed'){
             const id=command.id??model.structure?.connections?.[command.index]?.id;
             if(id)expanded=[...detachContinuation(model.rig,id),command];

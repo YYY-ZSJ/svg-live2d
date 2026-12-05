@@ -1,0 +1,66 @@
+import {inspectSourceStrokes} from './source-stroke.mjs';
+import {restImage} from './structure-rest-image.mjs';
+import {element} from './svg-dom.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+
+export function mountSourceStrokePanel({host,model,selected,dispatch,preview,restore,notify}){
+  host.innerHTML='<details><summary>检查遮挡下的原生笔触</summary><label>后方描边路径<input data-ss="back" placeholder="留空检索前件下的路径"></label><button data-ss="pickBack">取画布所选路径</button><label>前件或前件组<input data-ss="front"></label><button data-ss="pickFront">取画布所选前件</button><label>测量长边像素<input data-ss="size" type="number" min="16" max="2048" value="768"></label><button data-ss="measure">测量并记录原生弧段</button><label>已存检查<select data-ss="records"></select></label><label>查看笔触<select data-ss="stroke"></select></label><output data-ss="stats"></output><div data-ss="view"></div><label>发根端<select data-ss="root"><option value="start">路径起点</option><option value="end">路径终点</option></select></label><label>角度参数<input data-ss="parameter" value="hairMotion"></label><button data-ss="preview">预览整笔绑定</button> <button data-ss="cancel">退出预览</button> <button data-ss="bind">应用整笔绑定</button></details>';
+  const el=k=>host.querySelector('[data-ss="'+k+'"]'),box=host.firstElementChild;
+  const measured=document.createElement('label');measured.textContent='可复用的原生绘制关系';
+  const order=document.createElement('select');measured.append(order);el('measure').before(measured);
+  let cached=null,active=null,orders=null,ordersRev=-1,source=null,rev=-1,fp='',image=null;
+  const row=()=>model().structure?.sourceStrokes?.find(r=>r.id===el('records').value);
+  function show(){
+    const rec=row(),m=model();el('view').replaceChildren();
+    if(rec&&(rev!==m.revision||source!==m.source.svg)){fp=sourceFingerprint(m);rev=m.revision;source=m.source.svg;image=null;}
+    const same=rec&&rec.sourceFingerprint===fp;
+    if(active!==rec){
+      active=rec;const list=rec?.strokes??[],count=s=>s.subpaths.reduce((n,p)=>n+(p.spans?.length??0),0);
+      el('stroke').replaceChildren(...list.map(s=>new Option(s.target+' · '+count(s)+' 段',s.target)));
+      const preferred=list.find(s=>s.target===el('back').value)??list.find(s=>count(s)>0);
+      if(preferred)el('stroke').value=preferred.target;
+    }
+    const stroke=rec?.strokes.find(s=>s.target===el('stroke').value);
+    for(const k of ['bind','preview'])el(k).disabled=!(same&&stroke?.subpaths.length===1&&stroke.subpaths[0].spans?.length);
+    if(!same){el('stats').textContent=rec?'原图几何或资源已变化，请重新测量':'';return;}
+    if(!stroke){el('stats').textContent='前件在此画幅没有匹配的后方描边路径';return;}
+    const spans=stroke.subpaths.flatMap(s=>s.spans??[]);
+    el('stats').textContent=stroke.withheld??('源件 '+stroke.target+' · 前件 '+rec.foreground+' · '+stroke.subpaths.length+' 条独立子路径 · '+spans.length+' 段有原画依据');
+    if(!spans.length)return;
+    let x=Infinity,y=Infinity,right=-Infinity,lower=-Infinity;
+    for(const s of spans)for(const [px,py] of s.points){x=Math.min(x,px);y=Math.min(y,py);right=Math.max(right,px);lower=Math.max(lower,py);}
+    const w=right-x,h=lower-y,pad=Math.max(12*rec.step,.3*Math.max(w,h));
+    const svg=element('svg',{width:'100%',height:162,viewBox:[x-pad,y-pad,w+2*pad,h+2*pad].join(' '),'aria-label':'原稿和可验证的被遮描边弧段'});
+    image??=restImage(m);const [sx,sy,sw,sh]=m.view;
+    svg.append(element('image',{href:image,x:sx,y:sy,width:sw,height:sh,preserveAspectRatio:'none'}));
+    for(const s of spans)svg.append(element('polyline',{points:s.points.map(p=>p.join(',')).join(' '),stroke:'#e36c29',
+      'stroke-width':1.5*rec.step,'stroke-linecap':'round',fill:'none'}));
+    el('view').append(svg);
+  }
+  function refresh(){
+    const doc=model(),available=doc.structure?.nativeOrders;
+    if(orders!==available||available&&ordersRev!==doc.revision){
+      orders=available;ordersRev=doc.revision;const old=order.value;order.replaceChildren(new Option('使用上方路径和前件',''));
+      for(const r of available?.candidates??[])if(r.status!=='rejected')order.add(new Option(r.front+' / '+r.behind,r.id));
+      if([...order.options].some(o=>o.value===old))order.value=old;
+      measured.hidden=order.options.length===1;
+    }
+    const list=doc.structure?.sourceStrokes??[];
+    if(list!==cached){const old=el('records').value;cached=list;
+      el('records').replaceChildren(...list.map(r=>new Option(r.foreground+' / '+r.strokes.map(s=>s.target).join(', '),r.id)));
+      if(list.some(r=>r.id===old))el('records').value=old;else if(list.length)el('records').value=list.at(-1).id;}
+    if(box.open)show();
+  }
+  function action(k,fn){el(k).onclick=async()=>{try{await fn();show();}catch(e){notify(e.message);}};}
+  action('pickBack',()=>{el('back').value=selected()??'';});action('pickFront',()=>{el('front').value=selected()??'';});
+  action('measure',async()=>{
+    const button=el('measure');button.disabled=true;
+    try{const query=order.value?{localOrder:order.value}:{target:el('back').value,foreground:el('front').value};
+      const v=await inspectSourceStrokes(model(),{...query,pixelSize:el('size').valueAsNumber});
+      await dispatch({op:'structure.strokeImport',value:v});el('records').value=v.id;}
+    finally{button.disabled=false;}
+  });
+  function command(){return {op:'structure.bindSourceStroke',id:row().id,target:el('stroke').value,root:el('root').value,parameter:el('parameter').value};}
+  action('preview',()=>preview(command()));action('cancel',restore);action('bind',()=>dispatch(command()));
+  el('records').onchange=show;el('stroke').onchange=show;box.addEventListener('toggle',refresh);refresh();return refresh;
+}
