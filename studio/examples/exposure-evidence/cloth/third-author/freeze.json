@@ -74,10 +74,13 @@
       0,
       0.35,
       0.75
+    ],
+    "pairedOutlines": [
+      "path5717"
     ]
   },
   "originalMaterialSha256": "f015bb9225bf5e9213bc7d57ea8d2dde696d5b8e6264c5c2a9fd925c8d805d2d",
-  "damagedInputsSha256": "394ef4efd0331539b3d98df102cdd365dc72b000531e5fc685826f216bb39cbf",
+  "damagedInputsSha256": "a224404f5247e19ed430f66c437d48fadeea08598dd6f27290d3ca78579d45cc",
   "motion": {
     "duration": 2,
     "frames": 17,
@@ -111,5 +114,10 @@
     "largestSoftAlphaDeficitOver8Connected": 4,
     "fullNeutralChangeAllowed": 0
   },
-  "failurePolicy": "源位置登记后不调整取景、缺损、动作、算法或阈值。无候选仍按缺损画面计分。首次结果保留。"
+  "failurePolicy": "源位置登记后不调整取景、缺损、动作、算法或阈值。无候选仍按缺损画面计分。首次结果保留。",
+  "preRunAudit": {
+    "duplicate": "原描边 path5717 与 path5713 共用同一串曲线，只在末端增加 z。",
+    "correction": "在所有缺损条件中从描边精确移除同一个圆内的弧段，保留圆外可见原线；两个完整字符串都不进入求解器。图层、动作、相机、ROI 和阈值与初次登记一致。此修正先于首次预测。",
+    "preparation": "cloth_outline_fixture.cut_outline: native Bézier-circle intersections, then de Casteljau restrictions outside the held-out portion."
+  }
 }
