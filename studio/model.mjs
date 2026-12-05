@@ -1,3 +1,12 @@
+import {applyDataChange} from './change-data.mjs';
+import {planVector} from './vector-commands.mjs';
+import {planRig,captureLegacyAnchors} from './rig-commands.mjs';
+import {validateBindings} from './rig-check.mjs';
+import {planMotion,validateMotion} from './motion-commands.mjs';
+import {validateModeling} from './modeling-check.mjs';
+import {planModeling} from './modeling-commands.mjs';
+export {pointsOf} from './path-data.mjs';
+export {sampleMotion as sample} from './motion-runtime.mjs';
 // The SVG tree is authoritative. Runtime matrices, clipping windows and playback clocks are derived.
 export function walk(tree, fn) {
   if (typeof tree === 'string') return;
@@ -24,132 +33,104 @@ export function svgXml(node) {
   }).join('');
   return '<' + tag + fields + '>' + children.map(svgXml).join('') + '</' + tag + '>';
 }
-const pathTokens = /[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g;
-const arities = {M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,A:7,Z:0};
-// Expose explicit coordinate pairs in absolute segments. Keep untouched letters, spacing and coordinates verbatim.
-export function pointsOf(d) {
-  const tokens = [...d.matchAll(pathTokens)], points = [];
-  let i = 0, cmd;
-  while (i < tokens.length) {
-    if (/^[a-z]$/i.test(tokens[i][0])) cmd = tokens[i++][0];
-    if (!cmd || !(cmd.toUpperCase() in arities)) throw Error('无法解析路径命令');
-    const size = arities[cmd.toUpperCase()];
-    if (!size) { cmd = null; continue; }
-    const pack = tokens.slice(i, i + size);
-    if (pack.length !== size || pack.some(t => !Number.isFinite(+t[0]))) throw Error('路径坐标数量不符');
-    if (cmd === cmd.toUpperCase() && !['H','V'].includes(cmd)) {
-      const start = cmd === 'A' ? 5 : 0;
-      for (let j = start; j < size; j += 2) {
-        const [x,y] = pack.slice(j,j+2);
-        points.push({x:+x[0],y:+y[0],cmd,kind:j+2<size?'handle':'point',span:[x.index,x.index+x[0].length,y.index,y.index+y[0].length]});
-      }
-    }
-    i += size;
-  }
-  return points;
-}
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 export function checkedPose(rig, values) {
   const out = {};
   for (const [name, value] of Object.entries(values)) {
     const p = rig.parameters[name];
-    if (!p || !finite(value) || value < p.min || value > p.max) throw Error('参数超出范围 ' + name);
+    if (!Object.hasOwn(rig.parameters,name) || !finite(value) || value < p.min || value > p.max) throw Error('参数超出范围 ' + name);
     out[name] = value;
   }
   return out;
 }
-export function sample(model, seconds) {
-  if (!finite(seconds)) throw Error('时间无效');
-  const t = Math.max(0, Math.min(model.animation.duration, seconds)), out = {...model.pose};
-  for (const [name, keys] of Object.entries(model.animation.tracks)) {
-    const j = keys.findIndex(([time]) => time >= t);
-    if (j <= 0) { out[name] = keys[j===0?0:keys.length-1][1]; continue; }
-    const [a,b] = keys.slice(j-1,j+1), f = (t-a[0])/(b[0]-a[0]), u = f*f*(3-2*f);
-    out[name] = a[1]+u*(b[1]-a[1]);
+
+function plan(model,index,cmd) {
+  if (!cmd || typeof cmd.op!=='string') throw Error('需要结构化命令');
+  if (cmd.op==='pose') {
+    const patch=checkedPose(model.rig,cmd.values);
+    return [{scope:'pose',before:{...model.pose},after:{...model.pose,...patch}}];
   }
-  return out;
+  if (cmd.op==='surface-depth') {
+    const s=model.rig.surfaces.find(s=>s.id===cmd.id);
+    if (!s || !finite(cmd.value)) throw Error('深度无效');
+    return [{scope:'depth',id:s.id,before:s.depth,after:cmd.value}];
+  }
+  if (cmd.op==='track') {
+    if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
+    return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
+  }
+  const deltas=planRig(model,index,cmd)??planMotion(model,index,cmd)??planModeling(model,index,cmd)??planVector(model,index,cmd);
+  if (!deltas) throw Error('未知文档命令 '+cmd.op);
+  return [...captureLegacyAnchors(model,index,cmd),...deltas];
 }
-const styles = new Set(['fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','stop-color']);
-function validStyle(name, value) {
-  if (!styles.has(name) || typeof value !== 'string') throw Error('不支持的样式');
-  if (['stroke-width','opacity','fill-opacity','stroke-opacity'].includes(name)) {
-    if (!/^(?:\d+\.?\d*|\.\d+)$/.test(value) || (name!=='stroke-width' && +value>1)) throw Error('样式数值无效');
-  } else if (!/^(?:#[a-f\d]{3,8}|[a-z]+|url\(#[\w:.-]+\))$/i.test(value)) throw Error('颜色或本地资源引用无效');
-}
-function changeFor(m, index, cmd) {
-  if (cmd.op === 'surface-depth') {
-    const s = m.rig.surfaces.find(s=>s.id===cmd.id);
-    if (!s || !finite(cmd.value) || Math.abs(cmd.value)>=m.rig.projection.focal/2) throw Error('深度无效');
-    return {scope:'depth', id:s.id, before:s.depth, after:cmd.value};
-  }
-  if (cmd.op === 'track') {
-    if (!m.rig.parameters[cmd.name] || !Array.isArray(cmd.keys) || !cmd.keys.length) throw Error('参数轨道无效');
-    let last=-1;
-    for (const pair of cmd.keys) {
-      if (!Array.isArray(pair) || pair.length!==2 || !finite(pair[0]) || pair[0]<0 || pair[0]<=last || pair[0]>m.animation.duration) throw Error('关键帧时间无效');
-      checkedPose(m.rig,{[cmd.name]:pair[1]});last=pair[0];
-    }
-    return {scope:'track',id:cmd.name,before:m.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)};
-  }
-  if (cmd.op === 'pose') {
-    const patch = checkedPose(m.rig,cmd.values);
-    return {scope:'pose', before:{...m.pose}, after:{...m.pose,...patch}};
-  }
-  const node = index.get(cmd.id);
-  if (!node) throw Error('找不到对象 ' + cmd.id);
-  const a = node[1];
-  if (cmd.op === 'style') {
-    validStyle(cmd.name,cmd.value);
-    if (cmd.value.startsWith('url(') && !index.has(cmd.value.slice(5,-1))) throw Error('样式资源不存在');
-    return {scope:'attr', id:cmd.id,key:cmd.name,before:a[cmd.name]??null,after:cmd.value};
-  }
-  if (cmd.op !== 'point' || node[0]!=='path' || !Number.isInteger(cmd.index) || !finite(cmd.x) || !finite(cmd.y)) throw Error('路径编辑命令无效');
-  const p = pointsOf(a.d)[cmd.index];
-  if (!p) throw Error('控制点不存在');
-  const [s,e,u,v] = p.span, d = a.d;
-  // Spaces also delimit adjacent signed SVG numbers when a replacement changes sign.
-  return {scope:'attr',id:cmd.id,key:'d',before:d,after:d.slice(0,s)+' '+cmd.x+' '+d.slice(e,u)+' '+cmd.y+' '+d.slice(v)};
-}
-function applyDelta(model, index, delta, side) {
-  const value = delta[side];
-  if (delta.scope==='pose') { model.pose={...value}; return; }
+function applyDelta(model,index,delta,side) {
+  if (applyDataChange(model,delta,side)) return;
+  const value=delta[side];
+  if (delta.scope==='pose') {model.pose={...value};return;}
   if (delta.scope==='depth') {model.rig.surfaces.find(s=>s.id===delta.id).depth=value;return;}
   if (delta.scope==='track') {
-    if (value===null) delete model.animation.tracks[delta.id]; else model.animation.tracks[delta.id]=value;
+    if (value===null) delete model.animation.tracks[delta.id];else model.animation.tracks[delta.id]=structuredClone(value);
     return;
   }
+  if(delta.scope!=='attr') throw Error('未知历史记录 '+delta.scope);
   const attrs=index.get(delta.id)[1];
-  if (value===null) delete attrs[delta.key]; else attrs[delta.key]=value;
+  if(value===null) delete attrs[delta.key];else attrs[delta.key]=value;
 }
 export function documentSession(model) {
-  if (model.format!=='svg-live2d.studio' || model.version!==1) throw Error('未知工程版本');
+  if(model.format!=='svg-live2d.studio' || ![1,2].includes(model.version)) throw Error('未知工程版本');
   const index=indexTree(model.source.svg), h=model.history;
-  if (!Number.isInteger(h.cursor) || h.cursor<0 || h.cursor>h.entries.length) throw Error('工程历史损坏');
-  checkedPose(model.rig,model.pose);
+  if(!Number.isSafeInteger(model.revision)||model.revision<0||!Array.isArray(h.entries)||!Number.isInteger(h.cursor)||h.cursor<0||h.cursor>h.entries.length) throw Error('工程历史损坏');
+  let dirty=false;
+  function syncIndex() {
+    if(!dirty)return;
+    const updated=indexTree(model.source.svg);
+    index.clear();for(const [id,n] of updated) index.set(id,n);dirty=false;
+  }
+  function validate() {
+    syncIndex();checkedPose(model.rig,model.pose);validateBindings(model,index);
+    validateMotion(model,index);validateModeling(model.rig,index);
+  }
+  validate();
+  // Version 1 references, geometry and history have their original meaning in version 2.
+  model.version=2;
+  function apply(d,side) {
+    if(d.scope==='attr') syncIndex();
+    applyDelta(model,index,d,side);
+    if(d.path?.[0]==='source'||(d.scope==='attr'&&d.key==='id')) dirty=true;
+  }
   function dispatch(command) {
-    if (command.expectRevision!==undefined && command.expectRevision!==model.revision) throw Error('工程版本冲突');
-    if (command.op==='undo' || command.op==='redo') {
-      const undo=command.op==='undo', ix=undo?h.cursor-1:h.cursor;
-      if (ix<0 || ix>=h.entries.length) throw Error(undo?'没有可撤销操作':'没有可重做操作');
-      const deltas=h.entries[ix].deltas;
-      for (const d of undo?[...deltas].reverse():deltas) applyDelta(model,index,d,undo?'before':'after');
-      h.cursor+=undo?-1:1;
-    } else {
-      const commands=command.op==='batch'?command.commands:[command], deltas=[];
-      if (!Array.isArray(commands) || !commands.length) throw Error('空操作');
-      try {
-        for (const c of commands) {
-          const d=changeFor(model,index,c);
-          applyDelta(model,index,d,'after'); deltas.push(d);
+    if(command.expectRevision!==undefined && command.expectRevision!==model.revision) throw Error('工程版本冲突');
+    const undo=command.op==='undo',redo=command.op==='redo', side=undo?'before':'after', applied=[];
+    try {
+      if(undo||redo) {
+        const entry=h.entries[undo?h.cursor-1:h.cursor];
+        if(!entry) throw Error(undo?'没有可撤销操作':'没有可重做操作');
+        for(const d of undo?[...entry.deltas].reverse():entry.deltas) {apply(d,side);applied.push(d);}
+      } else {
+        const commands=command.op==='batch'?command.commands:[command];
+        if(!Array.isArray(commands)||!commands.length) throw Error('需要至少一个编辑命令');
+        for(const cmd of commands) {
+          syncIndex();
+          for(const d of plan(model,index,cmd)) {apply(d,side);applied.push(d);}
         }
-      } catch(e) {
-        for (const d of deltas.reverse()) applyDelta(model,index,d,'before');
-        throw e;
       }
-      h.entries.splice(h.cursor, h.entries.length-h.cursor, {deltas});
-      h.cursor++;
+      validate();
+    } catch(e) {
+      for(const d of applied.reverse()) apply(d,undo?'after':'before');
+      syncIndex();throw e;
     }
+    if(undo||redo) h.cursor+=undo?-1:1;
+    else {h.entries.splice(h.cursor,h.entries.length-h.cursor,{deltas:applied});h.cursor++;}
     return ++model.revision;
   }
-  return {model,index,dispatch};
+  function inspect(id) {
+    const node=index.get(id);
+    if(!node)throw Error('找不到 SVG 对象 '+id);
+    return {id,tag:node[0],attrs:{...node[1]},children:node.slice(2).filter(Array.isArray).map(n=>({id:n[1].id??null,tag:n[0]})),revision:model.revision};
+  }
+  function preview(command) {
+    const draft=documentSession(structuredClone(model));draft.dispatch(command);
+    return {baseRevision:model.revision,revision:draft.model.revision,cursor:draft.model.history.cursor,model:draft.model};
+  }
+  return {model,index,dispatch,inspect,preview};
 }

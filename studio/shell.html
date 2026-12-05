@@ -6,8 +6,8 @@
 <div class="transport"><button id="play" aria-label="播放">▶</button><div class="time"><b id="current">0.00</b><small id="duration"></small></div><input id="time" aria-label="动画时间" type="range" min="0" step=".001"><button id="rest" title="回到工程姿态">归位</button></div></section>
 <aside class="inspector editor-only"><div class="pane-title"><h2>姿态</h2><span>2.5D</span></div><div id="params"></div>
 <div class="section"><div class="pane-title"><h2>矢量编辑</h2><button id="editMode" aria-pressed="false">显示控制点</button></div>
-<label for="object">所选路径</label><code id="object"></code><div class="field"><label for="point">控制点序号</label><input type="number" id="point" min="0" step="1"></div><div class="coord"><label>X<input id="px" type="number" step=".1"></label><label>Y<input id="py" type="number" step=".1"></label></div><button id="applyPoint" class="wide">应用坐标</button>
+<label for="object">所选对象</label><code id="object"></code><div class="field"><label for="point">控制点序号</label><input type="number" id="point" min="0" step="1"></div><div class="coord"><label>X<input id="px" type="number" step=".1"></label><label>Y<input id="py" type="number" step=".1"></label></div><button id="applyPoint" class="wide">应用坐标</button>
 <label for="fill">填充</label><div class="paint"><input id="swatch" type="color" value="#ab708b" aria-label="选择填充颜色"><input id="fill" type="text" aria-label="填充值"><button id="applyStyle">应用</button></div></div>
 <details id="depthPanel"><summary>表面深度</summary><label for="surface">代理表面</label><select id="surface"></select><div class="field"><label for="depth">深度</label><input id="depth" type="number" step="1"></div><button id="applyDepth" class="wide">应用深度</button></details>
-</aside></main><footer><span id="msg" role="status"></span><span id="revision"></span></footer>
+<div id="tools"></div></aside></main><footer><span id="msg" role="status"></span><span id="revision"></span></footer>
 <script type="application/json" id="project">__PROJECT_JSON__</script><script type="importmap">__STUDIO_IMPORTS__</script><script type="module">import 'studio/ui.mjs';</script></body></html>

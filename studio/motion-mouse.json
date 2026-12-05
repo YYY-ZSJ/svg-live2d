@@ -1,0 +1,11 @@
+{
+  "op": "batch",
+  "commands": [
+    {"op":"group","id":"pendant_gem","members":["native-path-353","native-path-354","native-path-355","native-path-356","native-path-357","native-path-358","native-path-359","native-path-360"]},
+    {"op":"physics-set","id":"fringe_inertia","target":"hair_front_B1","kind":"bend","root":[410,229],"tip":[289,412],"driver":"yaw","frequency":1.8,"damping":0.43,"gain":1.25,"limit":20,"initial":"cycle"},
+    {"op":"physics-set","id":"cape_inertia","target":"cape","kind":"bend","root":[386,606.5],"tip":[335,836.5],"driver":"pitch","frequency":1.25,"damping":0.56,"gain":1.8,"limit":18,"initial":"cycle"},
+    {"op":"physics-set","id":"gem_inertia","target":"pendant_gem","kind":"rotate","root":[164,855],"driver":"roll","frequency":1.9,"damping":0.28,"gain":3,"limit":26,"initial":"cycle"},
+    {"op":"motion-clip","id":"head_accent","label":"侧倾重音","duration":1.25,"tracks":{"roll":[[0,0,"linear"],[0.36,2,[0.25,0,0.75,1]],[0.9,-1,"smooth"],[1.25,0]]}},
+    {"op":"motion-layer","id":"gesture","clip":"head_accent","start":0,"end":5,"mode":"add","weight":0.8,"loop":true,"fadeIn":0.25,"fadeOut":0.25}
+  ]
+}

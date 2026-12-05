@@ -1,0 +1,137 @@
+import {setValue,removeValue,listSplice} from './change-data.mjs';
+import {checkSpring,springDefaults} from './dynamics-config.mjs';
+
+const nonnegative = n=>Number.isFinite(n) && n>=0;
+const validId = s=>typeof s==='string' && /^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(s) && !['constructor','prototype','__proto__'].includes(s);
+const within = (n,min,max)=>Number.isFinite(n) && n>=min && n<=max;
+const curveValid = c=>c===undefined || ['smooth','linear','step'].includes(c) || (Array.isArray(c) && c.length===4 && c.every(n=>within(n,0,1)));
+const animationPath=['animation'];
+
+function checkTrack(params,name,keys,duration) {
+  if (!Object.hasOwn(params,name) || !Array.isArray(keys) || !keys.length) throw Error('参数轨道无效 '+name);
+  const {min,max}=params[name];
+  let last=-1;
+  for (const key of keys) {
+    if (!Array.isArray(key) || key.length<2 || key.length>3 || !within(key[0],0,duration) || key[0]<=last) throw Error('关键帧时间或顺序无效');
+    if (!within(key[1],min,max) || !curveValid(key[2])) throw Error('关键帧数值或插值无效');
+    last=key[0];
+  }
+}
+
+function checkTracks(params, tracks, duration) {
+  if (!tracks || typeof tracks!=='object' || Array.isArray(tracks) || !Number.isFinite(duration) || duration<=0) throw Error('片段时长或轨道无效');
+  for (const [name,keys] of Object.entries(tracks)) checkTrack(params,name,keys,duration);
+}
+
+function checkLayer(layer, clips, duration) {
+  const clip=clips.find(c=>c.id===layer.clip);
+  if (!clip) throw Error('请指定已有片段');
+  if (!within(layer.start,0,duration) || !within(layer.end,0,duration) || layer.start>=layer.end) throw Error('片段在时间轴上的起止无效');
+  if (!within(layer.offset,0,clip.duration) || !Number.isFinite(layer.rate) || layer.rate===0) throw Error('片段入口或播放速度无效');
+  if (!within(layer.weight,0,1) || !['override','add'].includes(layer.mode)) throw Error('混合权重或方式无效');
+  if (!nonnegative(layer.fadeIn) || !nonnegative(layer.fadeOut) || layer.fadeIn+layer.fadeOut>layer.end-layer.start) throw Error('淡入淡出超出播放区间');
+  if (typeof layer.loop!=='boolean' || typeof layer.enabled!=='boolean') throw Error('循环和启用状态必须是布尔值');
+}
+
+function checkIds(records) {
+  if (!Array.isArray(records)) throw Error('动作记录必须是数组');
+  const ids=new Set();
+  for (const {id} of records) {
+    if (!validId(id) || ids.has(id)) throw Error('动作记录 ID 无效或重复');
+    ids.add(id);
+  }
+}
+
+export function validateMotion(model,index) {
+  const {duration,tracks,loop=true,clips=[],layers=[]}=model.animation;
+  const params=model.rig.parameters, springs=model.rig.physics??[];
+  checkTracks(params,tracks,duration);
+  if (typeof loop!=='boolean') throw Error('时间轴循环状态无效');
+  for (const list of [clips,layers,springs]) checkIds(list);
+  for (const clip of clips) checkTracks(params,clip.tracks,clip.duration);
+  for (const layer of layers) checkLayer(layer,clips,duration);
+  for (const spring of springs) checkSpring(spring,model,index,springs);
+}
+
+function recordAt(model,group,cmd) {
+  if (!validId(cmd.id)) throw Error('请填写稳定 ID');
+  const parent=group==='physics'?'rig':'animation', path=[parent,group], list=model[parent][group]??[];
+  const i=list.findIndex(r=>r.id===cmd.id);
+  return {path,list,i,old:list[i],save(record){
+    if (i>=0) return setValue(model,[...path,i],record);
+    return model[parent][group] ? listSplice(model,path,list.length,0,[record]) : setValue(model,path,[record]);
+  }};
+}
+
+function fields(cmd,names) {
+  const result={};
+  for (const k of names.split(' ')) if (Object.hasOwn(cmd,k)) result[k]=cmd[k];
+  return result;
+}
+
+function editRecord(model,index,cmd,group) {
+  const r=recordAt(model,group,cmd), anim=model.animation;
+  if (cmd.op.endsWith('-remove')) {
+    if (!r.old) throw Error('找不到记录 '+cmd.id);
+    if (group==='clips' && anim.layers?.some(l=>l.clip===cmd.id)) throw Error('先移除引用该片段的混合层');
+    return [listSplice(model,r.path,r.i,1,[])];
+  }
+  if (group==='clips') {
+    const clip={id:cmd.id,label:cmd.id,duration:anim.duration,tracks:{},...r.old,...fields(cmd,'label duration tracks')};
+    checkTracks(model.rig.parameters,clip.tracks,clip.duration);
+    for (const layer of anim.layers??[]) if (layer.clip===clip.id) checkLayer(layer,[clip],anim.duration);
+    return [r.save(clip)];
+  }
+  if (group==='physics') {
+    const spring={id:cmd.id,...springDefaults,...r.old,...fields(cmd,'target driver root tip kind gain frequency damping limit initial')};
+    checkSpring(spring,model,index,r.list);
+    return [r.save(spring)];
+  }
+  const layer={id:cmd.id,start:0,end:anim.duration,offset:0,rate:1,mode:'override',weight:1,fadeIn:0,fadeOut:0,loop:false,enabled:true,...r.old,...fields(cmd,'clip start end offset rate mode weight fadeIn fadeOut loop enabled')};
+  checkLayer(layer,anim.clips??[],anim.duration);
+  return [r.save(layer)];
+}
+
+function editKey(model,cmd) {
+  const anim=model.animation, i=cmd.clip?(anim.clips??[]).findIndex(c=>c.id===cmd.clip):-1;
+  if (cmd.clip && i<0) throw Error('目标片段不存在');
+  const owner=i<0?anim:anim.clips[i], path=i<0?['animation','tracks']:['animation','clips',i,'tracks'];
+  if (!Object.hasOwn(model.rig.parameters,cmd.name) || !within(cmd.time,0,owner.duration)) throw Error('关键帧参数或时间无效');
+  const keys=[...(owner.tracks[cmd.name]??[])], existing=keys.findIndex(k=>k[0]===cmd.time);
+  if (cmd.op!=='motion-key' && existing<0) throw Error('所选时间没有关键帧');
+  if (cmd.op==='motion-key-remove') keys.splice(existing,1);
+  else if (cmd.op==='motion-key-move') {
+    if (keys.some((k,j)=>j!==existing && k[0]===cmd.to)) throw Error('目标时间已有关键帧');
+    keys[existing]=[cmd.to,...keys[existing].slice(1)];
+  } else {
+    const curve=cmd.curve??keys[existing]?.[2];
+    const key=curve===undefined?[cmd.time,cmd.value]:[cmd.time,cmd.value,curve];
+    if (existing<0) keys.push(key); else keys[existing]=key;
+  }
+  if (!keys.length) return [removeValue(model,[...path,cmd.name])];
+  keys.sort((a,b)=>a[0]-b[0]);checkTrack(model.rig.parameters,cmd.name,keys,owner.duration);
+  return [setValue(model,[...path,cmd.name],keys)];
+}
+
+export function planMotion(model,index,cmd) {
+  switch (cmd.op) {
+    case 'motion-key': case 'motion-key-move': case 'motion-key-remove': return editKey(model,cmd);
+    case 'motion-clip': case 'motion-clip-remove': return editRecord(model,index,cmd,'clips');
+    case 'motion-layer': case 'motion-layer-remove': return editRecord(model,index,cmd,'layers');
+    case 'physics-set': case 'physics-remove': return editRecord(model,index,cmd,'physics');
+    case 'motion-layer-move': {
+      const r=recordAt(model,'layers',cmd);
+      if (r.i<0 || !Number.isInteger(cmd.to) || !within(cmd.to,0,r.list.length-1)) throw Error('混合层位置无效');
+      const layers=[...r.list];layers.splice(r.i,1);layers.splice(cmd.to,0,r.old);
+      return [setValue(model,r.path,layers)];
+    }
+    case 'motion-settings': {
+      const patch=fields(cmd,'duration loop'), anim={...model.animation,...patch};
+      if (!Object.keys(patch).length || ('loop' in patch && typeof patch.loop!=='boolean')) throw Error('请设置时间轴时长或循环');
+      checkTracks(model.rig.parameters,anim.tracks,anim.duration);
+      for (const l of anim.layers??[]) checkLayer(l,anim.clips??[],anim.duration);
+      return Object.entries(patch).map(([k,v])=>setValue(model,[...animationPath,k],v));
+    }
+    default:return null;
+  }
+}

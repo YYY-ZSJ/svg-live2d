@@ -1,0 +1,90 @@
+import {modelingCollections} from './modeling-check.mjs';
+import {at,invert,mul} from './geometry.mjs';
+import {importDrawing} from './svg-dom.mjs';
+
+const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',constraint:'骨骼约束',slot:'附件与换装',order:'局部绘序'};
+const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
+const option=(value,text)=>{const e=h('option',text);e.value=value;return e;};
+const matrix=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
+
+// Measure the authored artwork independently of the playhead and generated runtime wrappers.
+export function measureModelingSource(model,id) {
+  const host=h('div');
+  Object.assign(host.style,{position:'fixed',left:'-100000px',top:'0',width:model.view[2]+'px',height:model.view[3]+'px',visibility:'hidden'});
+  document.body.append(host);
+  try {
+    const root=importDrawing(host.attachShadow({mode:'open'}),model.source.svg,model.view),e=root.getElementById(id);
+    if (!e||typeof e.getBBox!=='function') throw Error('请选中可绘制的 SVG 对象');
+    const box=e.getBBox(),localToRoot=mul(invert(matrix(root.getScreenCTM())),matrix(e.getScreenCTM()));
+    const pad=Math.max(1,Math.max(box.width,box.height)*0.04);
+    return {bounds:[box.x-pad,box.y-pad,box.width+pad*2,box.height+pad*2],localToRoot,center:[box.x+box.width/2,box.y+box.height/2]};
+  } finally {host.remove();}
+}
+
+function initialCommand(name,model,index,target,measurement) {
+  const rig=model.rig,bones=rig.bones??[],first=bones[0]?.id??'root',param=Object.keys(rig.parameters)[0]??'turn';
+  const p=rig.parameters[param]??{min:-1,max:1},center=measurement?.center??[0,0];
+  const keys=[p.min,p.max],nextId=base=>{const used=new Set((rig[modelingCollections[name]]??[]).map(v=>v.id));let i=1;while(used.has(base+'-'+i))i++;return base+'-'+i;};
+  const id=nextId(name);let value;
+  if (name==='skeleton') {
+    const [x,y]=measurement?at(measurement.localToRoot,center):center;
+    value={id,parent:null,x,y,length:measurement?Math.max(1,measurement.bounds[2]/2):40,angle:0};
+  }
+  if (name==='form') value={id,target,axes:[{parameter:param,keys}],pivot:center,keys:[{at:[p.min],value:{angle:0}},{at:[p.max],value:{angle:15}}]};
+  if (name==='skin') value={id,target,weights:{[first]:1}};
+  if (name==='constraint') value={id,type:'ik',bones:[first],target:measurement?at(measurement.localToRoot,center):[40,20],mix:1};
+  if (name==='slot'||name==='order') {
+    const owner=[...index].find(([,node])=>node.slice(2).some(n=>Array.isArray(n)&&n[1].id===target));
+    const sibling=owner?.[1].slice(2).find(n=>Array.isArray(n)&&n[1].id&&n[1].id!==target)?.[1].id??'other';
+    value=name==='slot'?{id,choices:{a:target,b:sibling},active:'a'}:{id,parent:owner?.[0]??'layer',targets:[sibling,target],parameter:param,range:[p.max,p.max]};
+  }
+  return {op:name+'.set',id,value};
+}
+
+export function mountModelingPanel({host,model,index,selected,select,dispatch,notify}) {
+  const section=h('details'),summary=h('summary','参数形状、骨骼与附件');
+  const toolbar=h('div'),kind=h('select'),items=h('select'),create=h('button','新建'),locate=h('button','定位对象');
+  const body=h('textarea'),apply=h('button','应用配置'),drop=h('button','删除条目'),automatic=h('button','按骨距计算权重');
+  kind.setAttribute('aria-label','建模类别');items.setAttribute('aria-label','建模条目');body.setAttribute('aria-label','建模命令');
+  body.rows=8;body.spellcheck=false;body.style.width='100%';body.style.boxSizing='border-box';
+  for (const [id,title] of Object.entries(labels)) kind.append(option(id,title));
+  toolbar.append(kind,items,create,locate);section.append(summary,toolbar,body,apply,drop,automatic);host.append(section);
+  let loaded=null;
+  const getList=()=>model().rig[modelingCollections[kind.value]]??[];
+  const current=()=>getList().find(v=>v.id===items.value);
+  const show=cmd=>{body.value=JSON.stringify(cmd,null,2);loaded=body.value;};
+  function template() {
+    const target=selected()??[...index().keys()][0],m=model();
+    let measurement;
+    if (section.open&&target) {try {measurement=measureModelingSource(m,target);}catch(e){notify(e.message);}}
+    show(initialCommand(kind.value,m,index(),target,measurement));
+  }
+  function pick() {
+    const item=current();
+    if (item) show({op:kind.value+'.set',id:item.id,value:item});else template();
+    drop.disabled=!item;locate.disabled=!item?.target;
+    automatic.hidden=kind.value!=='skin';
+  }
+  function refresh(force=false) {
+    const id=items.value,entries=getList();
+    items.replaceChildren(option('','新条目'),...entries.map(v=>option(v.id,v.id)));items.value=entries.some(v=>v.id===id)?id:'';
+    if (force||body.value===loaded||loaded==null) pick();
+  }
+  const run=fn=>async()=>{try{await fn();}catch(e){notify(e.message);}};
+  kind.onchange=()=>refresh(true);items.onchange=pick;
+  create.onclick=()=>{items.value='';pick();body.focus();};
+  locate.onclick=()=>{if(current()?.target)select(current().target);};
+  apply.onclick=run(async()=>{
+    const cmd=JSON.parse(body.value);if(!String(cmd.op).startsWith(kind.value+'.'))throw Error('请在对应建模类别中应用命令');
+    await dispatch(cmd);refresh();items.value=cmd.id??cmd.value?.id??'';pick();
+  });
+  drop.onclick=run(async()=>{await dispatch({op:kind.value+'.remove',id:items.value});items.value='';refresh(true);});
+  automatic.onclick=run(async()=>{
+    const draft=JSON.parse(body.value),id=draft.value?.id??draft.id,target=draft.value?.target??selected();
+    const {bounds,localToRoot}=measureModelingSource(model(),target);
+    await dispatch({op:'skin.auto',id,value:{id,target},bounds,localToRoot});
+    refresh();items.value=id;pick();
+  });
+  section.addEventListener('toggle',()=>{if(section.open&&!items.value&&body.value===loaded)template();});
+  refresh(true);return ()=>refresh();
+}
