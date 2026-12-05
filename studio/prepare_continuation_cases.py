@@ -105,4 +105,6 @@ def build(r,out):
         pg.close()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('out',type=Path);build(json.loads((DIR/'protocol.json').read_bytes()),p.parse_args().out)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('out',type=Path)
+    p.add_argument('--protocol',type=Path,default=DIR/'protocol.json');args=p.parse_args()
+    build(json.loads(args.protocol.read_bytes()),args.out)

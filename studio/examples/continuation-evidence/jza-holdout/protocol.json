@@ -1,0 +1,83 @@
+{
+  "hand": "examples/hair-hand-evidence/source.svg",
+  "handId": "hand_right",
+  "visibleSamplingPx": 0.5,
+  "maskAlpha": 128,
+  "maxGapPx": 96,
+  "minimumVisibleRunPx": 4,
+  "frameRate": 24,
+  "duration": 2,
+  "rangeDegrees": [
+    -14,
+    14
+  ],
+  "experiment": "conditional-single-occluder-unseen-JZA",
+  "frozenSolver": "6070fbd",
+  "source": "examples/continuation-evidence/jza-holdout/manga-girl.svg",
+  "sourceSha256": "0b61f7c3e3b4983bbab6dd2d3d42e293233109218a3ab7e4791bba812eb7ca6c",
+  "original": "https://openclipart.org/detail/169123/manga-girl",
+  "license": "Openclipart public-domain CC0",
+  "licensePage": "https://openclipart.org/share",
+  "author": "JZA",
+  "selection": "After freezing the solver, select every unfilled open stroke in the turquoise hair with either of the two author line colors #1eb7a8 or #1eb4a5, in original drawing order. All seven share the same translation, so samples and the fixed camera use the original layer-local units. Paint opacity and width are preserved by the edit/replay; color, original path names and concealed samples are withheld from all matchers.",
+  "screening": "JZA unexamined when the solver was frozen, selected by the existence of multiple open painted hair paths. xox, Anime style girl (Openclipart 176252), had 16 closed paths and zero open strokes and was ineligible for this particular truth test. No score obtained or claimed for xox.",
+  "strokes": [
+    "path3021",
+    "path3023",
+    "path3025",
+    "path3027",
+    "path3946",
+    "path3948",
+    "path3950"
+  ],
+  "view": [
+    166,
+    141,
+    250,
+    200
+  ],
+  "pixels": [
+    500,
+    400
+  ],
+  "cases": [
+    {
+      "id": "narrow-band",
+      "rect": [
+        166,
+        222,
+        250,
+        12
+      ]
+    },
+    {
+      "id": "hand-left",
+      "center": [
+        224,
+        224
+      ],
+      "angle": -64,
+      "scale": 0.6
+    },
+    {
+      "id": "hand-right",
+      "center": [
+        281,
+        224
+      ],
+      "angle": -64,
+      "scale": 0.6
+    },
+    {
+      "id": "hand-lower",
+      "center": [
+        265,
+        258
+      ],
+      "angle": -32,
+      "scale": 0.62
+    }
+  ],
+  "success": "Measure all four protocol conditions without changing thresholds or omitting the no-partner endpoints. Independent preference for the new default-range rule only if no fewer of the original-author pairs survive and at least one false acceptance is eliminated; report count, alternatives, and geometry errors even if it fails. Extended range is a separate condition. No hidden-paint or segmentation generalization follows from supplied visible contours.",
+  "bindingCaseSelection": "First inferred hand-right connection at the extended range, else first case in protocol order with an inferred connection. Record false chosen connections in the evidence. All review is scripted; human time is uncollected."
+}
