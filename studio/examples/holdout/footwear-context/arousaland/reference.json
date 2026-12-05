@@ -1,0 +1,471 @@
+{
+  "annotator": "Codex, static source and ID-pass only, before prediction",
+  "rasterSize": [
+    495,
+    640
+  ],
+  "rgbSha256": "917d713b3b820de5a61a8c3dd279cf869927f4ab949c2884777162b1f020148f",
+  "samples": [
+    {
+      "xy": [
+        184,
+        578
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-11",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        195,
+        572
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-11",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        208,
+        555
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-11",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        219,
+        560
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-11",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        214,
+        574
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-11",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        190,
+        584
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-15",
+      "rgb": [
+        234,
+        213,
+        187
+      ]
+    },
+    {
+      "xy": [
+        215,
+        581
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-15",
+      "rgb": [
+        234,
+        213,
+        187
+      ]
+    },
+    {
+      "xy": [
+        254,
+        555
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-10",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        260,
+        567
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-10",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        273,
+        573
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-10",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        285,
+        577
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-10",
+      "rgb": [
+        91,
+        74,
+        49
+      ]
+    },
+    {
+      "xy": [
+        263,
+        578
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-14",
+      "rgb": [
+        166,
+        144,
+        121
+      ]
+    },
+    {
+      "xy": [
+        285,
+        582
+      ],
+      "label": "shoe",
+      "sourceId": "native-path-14",
+      "rgb": [
+        234,
+        213,
+        187
+      ]
+    },
+    {
+      "xy": [
+        212,
+        543
+      ],
+      "label": "sock",
+      "sourceId": "native-path-20",
+      "rgb": [
+        239,
+        161,
+        77
+      ]
+    },
+    {
+      "xy": [
+        213,
+        545
+      ],
+      "label": "sock",
+      "sourceId": "native-path-20",
+      "rgb": [
+        239,
+        161,
+        77
+      ]
+    },
+    {
+      "xy": [
+        215,
+        542
+      ],
+      "label": "sock",
+      "sourceId": "native-path-20",
+      "rgb": [
+        239,
+        161,
+        77
+      ]
+    },
+    {
+      "xy": [
+        257,
+        542
+      ],
+      "label": "sock",
+      "sourceId": "native-path-21",
+      "rgb": [
+        239,
+        161,
+        77
+      ]
+    },
+    {
+      "xy": [
+        259,
+        544
+      ],
+      "label": "sock",
+      "sourceId": "native-path-21",
+      "rgb": [
+        239,
+        161,
+        77
+      ]
+    },
+    {
+      "xy": [
+        260,
+        545
+      ],
+      "label": "sock",
+      "sourceId": "native-path-21",
+      "rgb": [
+        239,
+        161,
+        77
+      ]
+    },
+    {
+      "xy": [
+        213,
+        535
+      ],
+      "label": "ankleSkin",
+      "sourceId": "native-path-24",
+      "rgb": [
+        255,
+        224,
+        220
+      ]
+    },
+    {
+      "xy": [
+        215,
+        536
+      ],
+      "label": "ankleSkin",
+      "sourceId": "native-path-24",
+      "rgb": [
+        255,
+        224,
+        220
+      ]
+    },
+    {
+      "xy": [
+        257,
+        533
+      ],
+      "label": "ankleSkin",
+      "sourceId": "native-path-23",
+      "rgb": [
+        255,
+        224,
+        220
+      ]
+    },
+    {
+      "xy": [
+        259,
+        535
+      ],
+      "label": "ankleSkin",
+      "sourceId": "native-path-23",
+      "rgb": [
+        255,
+        224,
+        220
+      ]
+    },
+    {
+      "xy": [
+        213,
+        519
+      ],
+      "label": "trousers",
+      "sourceId": "native-path-9",
+      "rgb": [
+        103,
+        135,
+        165
+      ]
+    },
+    {
+      "xy": [
+        216,
+        526
+      ],
+      "label": "trousers",
+      "sourceId": "native-path-9",
+      "rgb": [
+        103,
+        135,
+        165
+      ]
+    },
+    {
+      "xy": [
+        258,
+        518
+      ],
+      "label": "trousers",
+      "sourceId": "native-path-9",
+      "rgb": [
+        103,
+        135,
+        165
+      ]
+    },
+    {
+      "xy": [
+        261,
+        525
+      ],
+      "label": "trousers",
+      "sourceId": "native-path-9",
+      "rgb": [
+        103,
+        135,
+        165
+      ]
+    },
+    {
+      "xy": [
+        235,
+        340
+      ],
+      "label": "upperCloth",
+      "sourceId": "native-path-7",
+      "rgb": [
+        244,
+        223,
+        135
+      ]
+    },
+    {
+      "xy": [
+        241,
+        285
+      ],
+      "label": "upperCloth",
+      "sourceId": "native-path-7",
+      "rgb": [
+        244,
+        223,
+        135
+      ]
+    },
+    {
+      "xy": [
+        193,
+        394
+      ],
+      "label": "skin",
+      "sourceId": "native-path-12",
+      "rgb": [
+        255,
+        224,
+        220
+      ]
+    },
+    {
+      "xy": [
+        284,
+        391
+      ],
+      "label": "skin",
+      "sourceId": "native-path-13",
+      "rgb": [
+        255,
+        224,
+        220
+      ]
+    },
+    {
+      "xy": [
+        235,
+        561
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        167,
+        578
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        302,
+        590
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "motion": {
+    "roi": [
+      170,
+      544,
+      229,
+      592
+    ],
+    "root": [
+      213,
+      550
+    ],
+    "tip": [
+      185,
+      579
+    ],
+    "kind": "accessory",
+    "referencePaintId": "native-path-11"
+  },
+  "humanOperationSeconds": null
+}

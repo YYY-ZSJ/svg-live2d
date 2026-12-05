@@ -1,0 +1,441 @@
+{
+  "annotator": "Codex, static source and ID-pass only, before prediction",
+  "rasterSize": [
+    640,
+    466
+  ],
+  "rgbSha256": "8124aa03720a7fb670ee470b4c30c56e20d6d030536e7df5e2786a0523f5e898",
+  "samples": [
+    {
+      "xy": [
+        239,
+        441
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        246,
+        443
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        257,
+        445
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        245,
+        198,
+        168
+      ]
+    },
+    {
+      "xy": [
+        263,
+        448
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        270,
+        450
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        244,
+        425
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        255,
+        421
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4871",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        454,
+        401
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4890",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        465,
+        405
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4890",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        478,
+        406
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4890",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        488,
+        410
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4890",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        496,
+        411
+      ],
+      "label": "bareFoot",
+      "sourceId": "path4890",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        267,
+        397
+      ],
+      "label": "trousers",
+      "sourceId": "path3840",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        262,
+        396
+      ],
+      "label": "trousers",
+      "sourceId": "path3840",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        282,
+        406
+      ],
+      "label": "trousers",
+      "sourceId": "path3840",
+      "rgb": [
+        222,
+        222,
+        222
+      ]
+    },
+    {
+      "xy": [
+        472,
+        382
+      ],
+      "label": "trousers",
+      "sourceId": "path3840",
+      "rgb": [
+        254,
+        254,
+        254
+      ]
+    },
+    {
+      "xy": [
+        491,
+        388
+      ],
+      "label": "trousers",
+      "sourceId": "path3840",
+      "rgb": [
+        213,
+        213,
+        213
+      ]
+    },
+    {
+      "xy": [
+        481,
+        368
+      ],
+      "label": "trousers",
+      "sourceId": "path3840",
+      "rgb": [
+        244,
+        244,
+        244
+      ]
+    },
+    {
+      "xy": [
+        205,
+        79
+      ],
+      "label": "skin",
+      "sourceId": "path4813",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        532,
+        65
+      ],
+      "label": "skin",
+      "sourceId": "path4853",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        375,
+        58
+      ],
+      "label": "skin",
+      "sourceId": "path4802",
+      "rgb": [
+        255,
+        204,
+        170
+      ]
+    },
+    {
+      "xy": [
+        369,
+        210
+      ],
+      "label": "belt",
+      "sourceId": "path4771",
+      "rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "xy": [
+        404,
+        213
+      ],
+      "label": "belt",
+      "sourceId": "path4771",
+      "rgb": [
+        74,
+        74,
+        74
+      ]
+    },
+    {
+      "xy": [
+        400,
+        267
+      ],
+      "label": "belt",
+      "sourceId": "path4773",
+      "rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "xy": [
+        339,
+        169
+      ],
+      "label": "upperCloth",
+      "sourceId": "path3067",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        401,
+        164
+      ],
+      "label": "upperCloth",
+      "sourceId": "path3067",
+      "rgb": [
+        226,
+        226,
+        226
+      ]
+    },
+    {
+      "xy": [
+        351,
+        376
+      ],
+      "label": "groundShadow",
+      "sourceId": null,
+      "rgb": [
+        177,
+        177,
+        177
+      ]
+    },
+    {
+      "xy": [
+        330,
+        383
+      ],
+      "label": "groundShadow",
+      "sourceId": null,
+      "rgb": [
+        169,
+        169,
+        169
+      ]
+    },
+    {
+      "xy": [
+        379,
+        397
+      ],
+      "label": "groundShadow",
+      "sourceId": null,
+      "rgb": [
+        174,
+        174,
+        174
+      ]
+    },
+    {
+      "xy": [
+        456,
+        418
+      ],
+      "label": "groundShadow",
+      "sourceId": null,
+      "rgb": [
+        251,
+        251,
+        251
+      ]
+    },
+    {
+      "xy": [
+        22,
+        454
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        520,
+        436
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        622,
+        435
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "motion": null,
+  "humanOperationSeconds": null
+}

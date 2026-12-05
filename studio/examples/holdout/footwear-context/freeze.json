@@ -1,0 +1,107 @@
+{
+  "protocolVersion": 1,
+  "status": "registered-before-model-inference",
+  "algorithmCommit": "8b9a1fe81323df453f5fa136cfdad6ed36967113",
+  "programsSha256LF": {
+    "vision_footwear.py": "2ca1b6ed731f8192d8dedf77f1316eaa558fd0e5713c800cb5f7318113985649",
+    "vision_footwear_study.py": "8621fb67b630f040f1d30c729d1671cff00c4412285ab4d750b03a25a86f038b",
+    "vision_anime_refine.py": "dc133e8781dfdb2868b9a4acab06cff78aaa7fbe8793e7ac8842e0b9a7c73e01",
+    "vision_anime_structure.py": "e6ea5324b2ba93c6837b81a1b4ce5bef0bed50b04627277e1b9ceb64898def43",
+    "vision_anime_assets.py": "dc0818b44aa45992ec99f687ed70802411aa1c4d4af834c20334e82a111cac39",
+    "vision_anime_worker.py": "996c6b0bdc7c2b5e543d115271a3ace1253b97870184dd11eff4a36d04466f93",
+    "vision_anime_holdout.py": "a5c3e0ebf10ec84487d5f3240e4409e8a240bda091c40b624fec33edf7d9f350",
+    "vision_anime_limb.py": "c0e6585ce08b6b134d803b71e306cbc4d3456d44a22c55ae9c1e9cdae5def0af",
+    "vision_anime_axis.py": "8a1fa7c0f764b447c413414a1878759cab0aa9e811c96eaa6a58f6b39ab4f7b2",
+    "vision_review.py": "747b9a579977429aab6df297b22d60472a76c7b794cc03fb374a8e1d738736a4",
+    "vision_structure.py": "e9844f8a2123da1b014273c3887524d15c227e9342566638759af0ef97e81e69",
+    "vision_capture.py": "0bd89dca8ee8ecb15b9ea7d88e3058c1dc54db043e942866ad1fe5e821d2e3da",
+    "vision_evidence.py": "d00884190d1f3fefd2771019ec336cb8329424b93db1514e1933977d66b70ced",
+    "import_svg.py": "1c7afc550f9fc3dda34a9c12cc0c7e6345d4f8dc02dce72ac3cc015ffe8d94ec",
+    "verify_cohort_motion.py": "eb06ee5960022f9154c06dd469ac250c26cbd922c1c7661aa241c1fbc4385f47",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "verify_head.py": "78977752971c7d695ad13e4bc27c59a2cea6576da3da35ba5a98180a8200f69e",
+    "observe.py": "b6a11568146496ca2fe3d81ef6d668e3e64247c16b6915df5e2cc96b590fb062",
+    "release_assets.py": "ef58af86f712e123883e967509554fb7ec95dd6f6908350af4f6a40e097292c2",
+    "cli.mjs": "22486fb6843a9a6c240433a4fca70205130a706954fab026e84d2e0ccd87375d",
+    "source-identity.mjs": "107c4a327e6c9f6cd2593168f28954de3dfa9cad4e158f47c5f97cf40f2515fb",
+    "vision/weights.py": "84641115e5f906b169c19cd00b81de21370fa19e58a0c79d18bf6d5d7c2330b0",
+    "vision/models.py": "e148af0395b937317b97c0352459a110f2ab03614b5d6142bf3825ad10245639",
+    "vision/analyze.py": "98bd061ca0394110029f3fec6b4b7399b887bb7c1f9456b818ed465f2ea48a07",
+    "vision/materials.py": "8de9793a62f6a16af6f5362efb7dce7ba7a2524f2a21e0d79958504ebdc5d559",
+    "vision/portrait.py": "7a27b3a6529e5bec5d2e4377a62a09b62cdf5b4ce878fa293f7b481cf337bcae",
+    "vision/hair_links.py": "6b72481def41b7b03d0dc59a69b5750944529ffa3f7a2615e9f5e2911e46cca2",
+    "vision/hair_traces.py": "da5197dd4c7cead951cacae3a8efd3f864d19a7288a17ed8640c91e470114552",
+    "vision/image_junctions.py": "2e714a6741d3840dba71cc13506cc8af89afd96f1b8fef81e9a567bef33b4c7a"
+  },
+  "animeWeightSha256": "dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f",
+  "expertWeightsSha256": {
+    "parsing.onnx": "a93a8dac171b5c1fcc53632a8bfc180bfd9759ea69a3e207451bb07f76add54f",
+    "pose.onnx": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "portrait.onnx": "41e67803d308e10c0a9c7adf20af9cf20e71c68b005f04d39a604403916120bd"
+  },
+  "cases": {
+    "rdevries": {
+      "credit": [
+        "rdevries"
+      ],
+      "sha256": {
+        "source.svg": "34b1cb99bceaa7d5dbdffb1db30a1223a1d70a72661c88486577f7d0d90c57ff",
+        "reference.json": "fcdb5005cfdf4a89276bcd73b77332b148f04eb8db80dd281c825abee3755994"
+      },
+      "rgbSha256": "d1897c811534289c22d4793015b34dba370caaf1f8a3e2d2c805504721320edb",
+      "sampleCount": 26,
+      "motion": true
+    },
+    "culturalibre": {
+      "credit": [
+        "culturalibre"
+      ],
+      "sha256": {
+        "source.svg": "381f6adf25d344205c09b24972f51933a394ed5aa8cd838ba67783149fecb755",
+        "reference.json": "7f3dfd2dba196567e211d5bd023811e396577f10b937e6d7231fefc95bc1a937"
+      },
+      "rgbSha256": "f19c3e3585ea8ceb7cc4af606157509f2b0c22ccd6ebe6d010f02f9191a5f306",
+      "sampleCount": 32,
+      "motion": false
+    },
+    "arousaland": {
+      "credit": [
+        "Arousaland"
+      ],
+      "sha256": {
+        "source.svg": "676065b460ed77f4f85d6bdb7f37574f790a4d4f9f54c49a970623dd81b20666",
+        "reference.json": "09288ae20aa995c53dc17a98649a893ae8b4ee467fe7b4ecb01503dd139ec613"
+      },
+      "rgbSha256": "917d713b3b820de5a61a8c3dd279cf869927f4ab949c2884777162b1f020148f",
+      "sampleCount": 34,
+      "motion": true
+    },
+    "liftarn-latinbooker": {
+      "credit": [
+        "liftarn",
+        "latinbooker"
+      ],
+      "sha256": {
+        "source.svg": "5aed6bfec07034b5d1b12b2c0c3bc4aa092d285d22c23432b495e84b11b61ddb",
+        "reference.json": "098c4301cd1d2d9691b92c63fd0a134a3f88df60a5447a8ab7f8d471165823f1"
+      },
+      "rgbSha256": "8124aa03720a7fb670ee470b4c30c56e20d6d030536e7df5e2786a0523f5e898",
+      "sampleCount": 33,
+      "motion": false
+    }
+  },
+  "conditions": [
+    "existing-anime-limb-review",
+    "full-view-ATR-paired-labels",
+    "square-and-mirror-paired-labels-with-visible-ankle"
+  ],
+  "motionFps": 24,
+  "motionRangeDegrees": [
+    -6,
+    6
+  ],
+  "motionFramesIncludingSeam": 49,
+  "registeredPoints": 125,
+  "ambiguousCuffPoints": 4,
+  "humanOperationSeconds": null
+}

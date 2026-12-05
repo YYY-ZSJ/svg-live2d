@@ -1,0 +1,367 @@
+{
+  "annotator": "Codex, static source and ID-pass only, before prediction",
+  "rasterSize": [
+    242,
+    640
+  ],
+  "rgbSha256": "d1897c811534289c22d4793015b34dba370caaf1f8a3e2d2c805504721320edb",
+  "samples": [
+    {
+      "xy": [
+        84,
+        615
+      ],
+      "label": "shoe",
+      "sourceId": "path4034",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        94,
+        621
+      ],
+      "label": "shoe",
+      "sourceId": "path4034",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        99,
+        615
+      ],
+      "label": "shoe",
+      "sourceId": "path4034",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        112,
+        592
+      ],
+      "label": "shoe",
+      "sourceId": "path4034",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        115,
+        583
+      ],
+      "label": "shoe",
+      "sourceId": "path4034",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        123,
+        580
+      ],
+      "label": "shoe",
+      "sourceId": "path4034",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        166,
+        575
+      ],
+      "label": "shoe",
+      "sourceId": "path4044",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        177,
+        583
+      ],
+      "label": "shoe",
+      "sourceId": "path4044",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        186,
+        597
+      ],
+      "label": "shoe",
+      "sourceId": "path4044",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        195,
+        603
+      ],
+      "label": "shoe",
+      "sourceId": "path4044",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        202,
+        589
+      ],
+      "label": "shoe",
+      "sourceId": "path4044",
+      "rgb": [
+        255,
+        204,
+        0
+      ]
+    },
+    {
+      "xy": [
+        94,
+        559
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        111,
+        564
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        108,
+        546
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        171,
+        550
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        175,
+        556
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        169,
+        533
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        149,
+        470
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        79,
+        468
+      ],
+      "label": "trousers",
+      "sourceId": "path3188",
+      "rgb": [
+        255,
+        127,
+        42
+      ]
+    },
+    {
+      "xy": [
+        132,
+        375
+      ],
+      "label": "upperCloth",
+      "sourceId": "path4030",
+      "rgb": [
+        0,
+        119,
+        170
+      ]
+    },
+    {
+      "xy": [
+        72,
+        329
+      ],
+      "label": "upperCloth",
+      "sourceId": "path4030",
+      "rgb": [
+        0,
+        119,
+        170
+      ]
+    },
+    {
+      "xy": [
+        59,
+        407
+      ],
+      "label": "skin",
+      "sourceId": "path4046",
+      "rgb": [
+        233,
+        175,
+        175
+      ]
+    },
+    {
+      "xy": [
+        101,
+        205
+      ],
+      "label": "skin",
+      "sourceId": "path3378",
+      "rgb": [
+        233,
+        175,
+        175
+      ]
+    },
+    {
+      "xy": [
+        144,
+        601
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        151,
+        627
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        72,
+        583
+      ],
+      "label": "empty",
+      "sourceId": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "motion": {
+    "roi": [
+      70,
+      565,
+      141,
+      640
+    ],
+    "root": [
+      114,
+      579
+    ],
+    "tip": [
+      84,
+      624
+    ],
+    "kind": "accessory",
+    "referencePaintId": "path4034"
+  },
+  "humanOperationSeconds": null
+}
