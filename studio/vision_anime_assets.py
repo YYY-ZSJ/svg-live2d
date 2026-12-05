@@ -49,16 +49,20 @@ def inference_source(original):
     """Copy the reviewed model code into an isolated package. Omit automatic masks and training utilities."""
     with tempfile.TemporaryDirectory() as folder:
         root=Path(folder)
+        for license_file in ('LICENSE','weights-LICENSE','weights-NOTICE'):
+            shutil.copyfile(original/license_file,root/license_file)
         for name in SPEC['sourceSha256']:
             if not name.startswith('common/modules/'):continue
             source=(original/name).read_text('utf8');dest=root/name.removeprefix('common/')
             if name.endswith('/sam/__init__.py'):
                 source=source.replace('from .predictor import SamPredictor','').replace('from .automatic_mask_generator import SamAutomaticMaskGenerator','')
+                source='# Modified by svg-live2d: omit unused predictor and automatic mask imports.\n'+source
             if name.endswith('/extend_sam.py'):
                 # The worker passes an already-converted RGB float tensor and never trains or exports tensors.
                 source=source.replace('from utils.torch_utils import fix_params, img2tensor, tensor2img',
                                       'def fix_params(m): return m.requires_grad_(False)\n'
                                       'def img2tensor(x): return torch.as_tensor(np.array(x), dtype=torch.float32).permute(2,0,1).unsqueeze(0)')
+                source='# Modified by svg-live2d: replace training helpers for the temporary tensor-only inference package.\n'+source
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(source,'utf8')
         yield root
 
