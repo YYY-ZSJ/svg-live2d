@@ -1,8 +1,10 @@
 import {at,invert,mul,unit} from './geometry.mjs';
-import {element,transform} from './svg-dom.mjs';
+import {element} from './svg-dom.mjs';
 import {buildKeyform} from './keyforms.mjs';
 import {makeSkeleton,weightedMatrix} from './skeleton.mjs';
 import {cageMotion,makeSkinSurface,nearUnit} from './skin-surface.mjs';
+import {selectorAppearance,authoredInstances,drawVisibility} from './skin-appearance.mjs';
+import {bindSpringTransform} from './dynamics-transform.mjs';
 
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
 function sourceSpace(svg) {
@@ -31,11 +33,13 @@ function bindOrders(rules,get) {
   });
 }
 
-function surfaceRecord(id,get,spaces,rig) {
+function surfaceRecord(id,get,spaces,rig,svg,instances) {
   const node=get(id),root=spaces(node),parent=spaces(node.parentNode),local=mul(invert(parent),root);
   const forms=(rig.forms??[]).filter(f=>f.target===id).map(buildKeyform);
-  const skin=(rig.skins??[]).find(s=>s.target===id),wrapper=element('g',{'data-model-object':id});
-  return {id,node,root,rootInverse:invert(root),local,localInverse:invert(local),forms,skin,wrapper};
+  const skin=(rig.skins??[]).find(s=>s.target===id);
+  return {id,node,root,rootInverse:invert(root),local,forms,skin,spring:null,
+    direct:bindSpringTransform(node),visibility:drawVisibility(node),instances:instances.get(id)??[],
+    appearance:skin?.mesh?selectorAppearance(svg,node):null};
 }
 
 function localForms(record,pose) {
@@ -46,6 +50,10 @@ function localForms(record,pose) {
     vertices?.forEach((p,i)=>{
       const d=f.offsets[i]??[0,0];vertices[i]=at(f.matrix,[p[0]+d[0],p[1]+d[1]]);
     });
+  }
+  if (record.spring) {
+    matrix=mul(record.spring,matrix);
+    vertices?.forEach((p,i)=>{vertices[i]=at(record.spring,p);});
   }
   return {matrix,opacity,visible,vertices};
 }
@@ -67,20 +75,14 @@ function sampleSurface(r,pose,skeleton,ancestor,inheritedSkin) {
   return {absolute,affine,motion,opacity,visible,posedVertices};
 }
 
-function showSurface(r,{affine,motion,opacity,visible},slotVisible,ensureMesh) {
-  if (affine) r.tiles?.clear(); else {
+function showSurface(r,{affine,motion,opacity,visible},slot,ensureMesh) {
+  if (affine) {
+    r.tiles?.clear();r.direct(nearUnit(affine)?null:affine);
+  } else {
+    r.direct(null);
     r.tiles??=ensureMesh(r);r.tiles.apply(motion.matrices);
   }
-  const current=affine?r.node:r.tiles.holder;
-  const m=affine?mul(r.local,mul(affine,r.localInverse)):unit;
-  if (nearUnit(m)&&Math.abs(opacity-1)<1e-8&&visible&&slotVisible) {
-    if (r.wrapper.parentNode) r.wrapper.replaceWith(current);
-    return;
-  }
-  if (!r.wrapper.parentNode) {current.before(r.wrapper);r.wrapper.append(current);}
-  transform(r.wrapper,m);
-  if (opacity===1) r.wrapper.removeAttribute('opacity');else r.wrapper.setAttribute('opacity',opacity);
-  if (visible&&slotVisible) r.wrapper.removeAttribute('display');else r.wrapper.setAttribute('display','none');
+  r.visibility(opacity,visible,slot);
 }
 
 export function mountModeling(svg,model) {
@@ -90,8 +92,8 @@ export function mountModeling(svg,model) {
   const slots=rig.slots??[],ids=new Set([...(rig.forms??[]).map(f=>f.target),...(rig.skins??[]).map(s=>s.target),...slots.flatMap(s=>Object.values(s.choices))]);
   const records=[];
   if (ids.size) {
-    const spaces=sourceSpace(svg);
-    for (const id of ids) records.push(surfaceRecord(id,get,spaces,rig));
+    const spaces=sourceSpace(svg),instances=authoredInstances(svg);
+    for (const id of ids) records.push(surfaceRecord(id,get,spaces,rig,svg,instances));
     const depth=r=>{let n=r.node,d=0;while(n!==svg){d++;n=n.parentNode;}return d;};
     records.sort((a,b)=>depth(a)-depth(b));
     for (const r of records) {
@@ -103,18 +105,18 @@ export function mountModeling(svg,model) {
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
-    return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh);
+    return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances);
   }
-  return (pose,{inspectGeometry=false}={})=>{
-    const skeleton=solve(pose),absolute=new Map(),slotsActive={},hidden=new Set(),folded={},meshes={};
+  function draw(pose,{inspectGeometry=false}={}) {
+    const skeleton=solve(pose),absolute=new Map(),slotsActive={},choices=new Map(),folded={},meshes={};
     for (const slot of slots) {
       const value=pose[slot.parameter],choice=slot.stops?.filter(s=>value>=s.at).at(-1)?.choice??slot.active;
-      slotsActive[slot.id]=choice;for (const [key,id] of Object.entries(slot.choices)) if (key!==choice) hidden.add(id);
+      slotsActive[slot.id]=choice;for (const [key,id] of Object.entries(slot.choices)) choices.set(id,key===choice);
     }
     for (const r of records) {
       const ancestor=absolute.get(r.ancestor)??unit;
       const result=sampleSurface(r,pose,skeleton,ancestor,Boolean(r.ancestor));absolute.set(r,result.absolute);
-      showSurface(r,result,!hidden.has(r.id),ensureMesh);
+      showSurface(r,result,choices.get(r.id),ensureMesh);
       if (result.motion) {
         meshes[r.id]={triangles:result.motion.matrices.length,affine:Boolean(result.affine)};
         if (inspectGeometry) meshes[r.id].vertices=result.posedVertices;
@@ -123,5 +125,10 @@ export function mountModeling(svg,model) {
     }
     return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,slots:slotsActive,
       orders:orders.map(f=>f(pose)),meshes,folded};
+  }
+  draw.bindPhysics=id=>{
+    const r=records.find(s=>s.id===id);
+    return r?matrix=>{r.spring=matrix;}:null;
   };
+  return draw;
 }

@@ -18,8 +18,8 @@ export function cageMotion(mesh,posed) {
 
 // Each triangle samples the entire styled SVG object in its bind-space window.
 // The authoring subtree and its paint servers remain live and unique in the DOM.
-export function makeSkinSurface(node,mesh,local,defs,fresh) {
-  const holder=element('g',{'data-model-surface':node.id}), tiles=element('g',{style:'isolation:isolate'});
+export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances) {
+  const holder=element('g',{id:fresh(),'data-model-surface':node.id}), tiles=element('g',{style:'isolation:isolate'});
   const hiddenSource=element('g',{display:'none'}), pieces=[];
   const localInverse=invert(local);
   for (const t of mesh.triangles) {
@@ -33,10 +33,15 @@ export function makeSkinSurface(node,mesh,local,defs,fresh) {
   holder.append(hiddenSource,tiles);
   return {
     apply(matrices) {
-      if (!holder.parentNode) {node.before(holder);hiddenSource.append(node);}
+      if (!holder.parentNode) {
+        node.before(holder);hiddenSource.append(node);appearance.apply();instances.forEach(set=>set(holder.id));
+      }
       pieces.forEach((el,i)=>transform(el,mul(local,mul(matrices[i],localInverse))));
     },
-    clear() {if (holder.parentNode) holder.replaceWith(node);},
+    clear() {
+      if (!holder.parentNode) return;
+      holder.replaceWith(node);appearance.clear();instances.forEach(set=>set(node.id));
+    },
     holder
   };
 }

@@ -1,0 +1,42 @@
+# 离线发行
+
+用 Python 3.11+ 和 Node.js 22+ 将一个或多个工程打进同一份 ZIP。解压后双击 `index.html` 可以选择不同角色的编辑器或播放器。离线页面使用原生 ES 模块，已在 Chrome 验证。保存的 JSON 工程可再次编辑。
+
+`profile.json` 中的文件路径相对清单所在目录解析，也可写绝对路径。每个工程给出在发行包内部使用的独立 ID、素材来源与已有许可说明。`assets` 可选，列出的文件随包提供。
+
+```json
+{
+  "title": "SVG Live2D Studio",
+  "projects": [
+    {"id":"mouse","project":"studio/examples/mouse-head.svgrig.json","source":"仓库内鼠耳示例；发束及眼睑已有人工标注","license":"按原工程所附说明使用"},
+    {"id":"my-character","project":"角色/我的工程.svgrig.json","source":"填入实际作者与来源","license":"填入素材已有许可说明","assets":["角色/素材许可.txt"]}
+  ]
+}
+```
+
+```powershell
+python -X utf8 studio/release.py ./profile.json ./SVG-Live2D-Studio.zip
+python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip ./发行验收.json
+python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip --hash-only
+```
+
+每个 `projects/<id>` 包含编辑器、播放器和完整可编辑工程。`source/studio` 提供实际用于运行和打包的模块、命令行与运行说明。`manifest.json` 记录原始工程和随包工程的 SHA-256、资源哈希、修订号、素材来源及许可说明，并覆盖除清单自身外的每个文件。相同输入与工具环境可重建相同字节的 ZIP。正式发行前宜运行完整验收；`--hash-only` 只读取清单和 ZIP。
+
+对于 SVG 中引用的相对图片、CSS 图片和字体，打包器读取工程目录中的对应文件并将 MIME、原始字节和 SHA-256 写入工程资源表。位于工程目录以外的资源可通过 `assets` 明确提供。渲染时在派生 DOM 中解析本地资源，源 SVG 内的原 URI、路径和稳定 ID 继续保留。工程资源已随下载的 JSON 一起保存，换目录重开时仍能工作。原始模型中的 `#id` 和已内嵌资源继续由浏览器解析。外置 SVG 片段与 CSS `@import` 需要先合并至源文件；外网资源需显式提供字节。发行器会报出无法解析的依赖。
+
+完整验收会校验哈希，解压到新目录，在完全断网的 Chrome 中打开每个角色的页面，比较 3 个时刻的状态，执行一次可撤销的编辑、保存与关闭重开，还会用包内源码逐字节重建两个页面。资源专项用鼠耳工程和一个图片测试夹具构建两次 ZIP，移走原图后检查页面实际像素。
+
+```powershell
+python -X utf8 studio/test_release_assets.py
+```
+
+## 导入和管理工程内的资源
+
+编辑器中的“工程资源”面板可以选择文件、指定原 URI、导入或替换字节、查看真实摘要与引用对象。选定 `image` 或 `feImage` 可切换其资源，或解除引用。资源仍被样式或对象引用时，移除操作会列出需要先修改的对象。上传、替换、解除和删除均可撤销与重做。浏览器与 CLI 在提交事务时校验相同的内容摘要。[SHA-256 规范](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
+
+```powershell
+node studio/cli.mjs resources ./角色.svgrig.json
+node --test studio/test_resources.mjs
+```
+
+接口范例 `{"op":"resource-set","uri":"art/ink.png","mime":"image/png","data":"…文件字节的 base64…"}` 接受可选的 `sha256`。`{"op":"resource-attach","id":"image1","uri":"art/ink.png"}` 为现有图像切换内容，`uri:null` 可解除。`{"op":"resource-remove","uri":"art/ink.png"}` 删除表项。浏览器内调用 `studio.resources("art/ink.png")` 可读取 MIME、字节数、SHA-256 和源 SVG 引用 ID。随包代码包含 `studio/vision` 的视觉分析模块和依赖清单。历史回归素材可按文件名在源码仓库核对。[示例工程与研究素材](https://github.com/YYY-ZSJ/svg-live2d/tree/main/studio/examples)

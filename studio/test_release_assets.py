@@ -1,0 +1,54 @@
+"""Build a real two-project package and observe a relative image after moving it offline."""
+import hashlib
+import json
+import tempfile
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+from import_svg import import_project
+from observe import browser_for
+from release import HERE,build
+from test_release import opened,validate_zip,verify
+
+
+def run():
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp);src=tmp/'author';src.mkdir();assets=src/'paint';assets.mkdir()
+        Image.new('RGB',(5,7),'#de2978').save(assets/'角色.png')
+        svg=src/'art.svg';svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7"><image id="sheet" width="5" height="7" href="paint/%E8%A7%92%E8%89%B2.png"/></svg>',encoding='utf-8')
+        project=src/'image.json';project.write_text(json.dumps(import_project(svg)),encoding='utf-8')
+        profile=tmp/'profile.json';profile.write_text(json.dumps({'title':'Studio 验收','projects':[
+            {'id':'mouse','project':str(HERE/'examples/mouse-head.svgrig.json'),'source':'已有鼠耳回归工程','license':'本地回归试用'},
+            {'id':'relative-image','project':str(project),'source':'测试创建的单色 PNG','license':'测试夹具'}]}),encoding='utf-8')
+        archive=tmp/'bundle.zip';first=build(profile,archive);second=build(profile,tmp/'repeat.zip')
+        assert first['sha256']==second['sha256'],'相同输入构建出的 ZIP 不一致'
+        # Relocate the original resource; neither testing nor restaging can resolve its old path.
+        (assets/'角色.png').rename(tmp/'原附件.png')
+        report=verify(archive);dest=tmp/'解压后';dest.mkdir();validate_zip(archive,dest)
+        with sync_playwright() as api,browser_for(api) as browser:
+            ctx=browser.new_context(offline=True,viewport={'width':800,'height':550});page=opened(ctx,dest/'projects/relative-image/player.html')
+            sheet=page.locator('#drawing svg #sheet');assert sheet.get_attribute('href').startswith('data:image/png;base64,')
+            assert 'paint/%E8%A7%92%E8%89%B2.png' in page.evaluate('studio.source()')
+            shot=Image.open(BytesIO(sheet.screenshot())).convert('RGB');assert shot.getpixel((shot.width//2,shot.height//2))==(222,41,120)
+            ui=opened(ctx,dest/'projects/relative-image/editor.html')
+            ui.locator('details').filter(has=ui.locator('[data-r="write"]')).locator('summary').click()
+            uri='paint/%E8%A7%92%E8%89%B2.png';ui.locator('[data-r="list"]').select_option(uri)
+            old=ui.evaluate('u=>studio.resources(u).sha256',uri)
+            contents=BytesIO();Image.new('RGB',(5,7),(21,190,77)).save(contents,format='PNG');data=contents.getvalue();new=hashlib.sha256(data).hexdigest()
+            ui.locator('[data-r="file"]').set_input_files({'name':'green.png','mimeType':'image/png','buffer':data});ui.locator('[data-r="write"]').click()
+            ui.wait_for_function('([u,h])=>studio.resources(u).sha256===h',arg=[uri,new]);assert ui.locator('[data-r="info"]').text_content().find(new)>=0
+            changed=Image.open(BytesIO(ui.locator('#drawing svg #sheet').screenshot())).convert('RGB');pixel=changed.getpixel((changed.width//2,changed.height//2));assert pixel==(21,190,77)
+            ui.locator('#undo').click();assert ui.evaluate('u=>studio.resources(u).sha256',uri)==old
+            ui.locator('#redo').click();assert ui.evaluate('u=>studio.resources(u).sha256',uri)==new
+            ui.locator('[data-r="remove"]').click();assert ui.evaluate('studio.resources().length')==1
+            ui.locator('[data-r="detach"]').click();ui.locator('[data-r="remove"]').click();ui.wait_for_function('studio.resources().length===0')
+            ui.locator('#undo').click();ui.locator('#undo').click();assert ui.evaluate('u=>studio.resources(u).references',uri)==['sheet']
+            with ui.expect_download() as d:ui.locator('#save').click()
+            saved=tmp/'资源编辑.svgrig.json';d.value.save_as(saved);ui.close()
+            ui=opened(ctx,dest/'projects/relative-image/editor.html');ui.set_input_files('#file',str(saved));ui.wait_for_function('([u,h])=>studio.resources(u).sha256===h',arg=[uri,new]);ctx.close()
+        return {**report,'zipRepeatable':True,'relativeImagePixel':[222,41,120],'replacedImagePixel':pixel,'resourceUIUndoRemoveReopen':True}
+
+
+if __name__=='__main__':print(json.dumps(run(),ensure_ascii=False,indent=2))

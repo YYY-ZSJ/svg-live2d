@@ -7,6 +7,11 @@ import {mountVectorPanel} from './vector-panel.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
 import {mountMotionPanel} from './motion-panel.mjs';
 import {mountAuthoringPanel} from './authoring-panel.mjs';
+import {mountStructurePanel} from './structure-panel.mjs';
+import {mountInteropPanel} from './interop-panel.mjs';
+import {importSvgFile} from './import-browser.mjs';
+import {mountResourcePanel} from './resource-panel.mjs';
+import {resourceInfo} from './resource-commands.mjs';
 
 const $=id=>document.getElementById(id);
 const editor=document.body.dataset.mode==='editor';
@@ -173,7 +178,7 @@ function setTransport(t,running,kind='animation'){
 $('play').onclick=safe(()=>setTransport(time,!playing));$('time').oninput=safe(()=>setTransport(+$('time').value,false));
 $('rest').onclick=safe(()=>setTransport(0,false,'pose'));
 $('open').onclick=()=>$('file').click();$('file').onchange=async()=>{
-  try{const file=$('file').files[0];if(file)loadProject(JSON.parse(await file.text()));}catch(e){notify(e.message);}
+  try{const file=$('file').files[0];if(file)loadProject(/\.svg$/i.test(file.name)?await importSvgFile(file):JSON.parse(await file.text()));}catch(e){notify(e.message);}
   $('file').value='';
 };
 $('save').onclick=()=>saveAs(session.model.title+'.svgrig.json',JSON.stringify(snapshot()),'application/json');
@@ -209,12 +214,12 @@ window.addEventListener('resize',updateHandle);
 loadProject(JSON.parse($('project').textContent));
 if(editor){
   const ctx={model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,
-    select:selectPath,dispatch,notify,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountVectorPanel,mountModelingPanel,mountMotionPanel]){
+    select:selectPath,dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
+  for(const mount of [mountAuthoringPanel,mountVectorPanel,mountModelingPanel,mountMotionPanel,mountStructurePanel,mountResourcePanel,mountInteropPanel]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
 }
-window.studio={dispatch,inspect:id=>session.inspect(id),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
+window.studio={dispatch,inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
   preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},options);},
   select:selectPath,source:()=>svgXml(session.model.source.svg)};
 if(document.body.dataset.live==='true'){

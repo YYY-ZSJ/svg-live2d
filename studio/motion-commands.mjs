@@ -83,7 +83,7 @@ function editRecord(model,index,cmd,group) {
     return [r.save(clip)];
   }
   if (group==='physics') {
-    const spring={id:cmd.id,...springDefaults,...r.old,...fields(cmd,'target driver root tip kind gain frequency damping limit initial')};
+    const spring={id:cmd.id,...springDefaults,...r.old,...fields(cmd,'target driver root tip kind gain frequency damping limit initial anchor')};
     checkSpring(spring,model,index,r.list);
     return [r.save(spring)];
   }

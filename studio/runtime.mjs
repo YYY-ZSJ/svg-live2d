@@ -1,4 +1,4 @@
-import {unit,mul,invert,at,rotate,surfaceMatrix,strandMatrix,smooth} from './geometry.mjs';
+import {unit,mul,invert,at,rotate,surfaceMatrix,strandMatrix} from './geometry.mjs';
 import {element,wrap,transform,importDrawing} from './svg-dom.mjs';
 import {bindEye} from './eyelids.mjs';
 import {checkedPose,indexTree} from './model.mjs';
@@ -7,35 +7,10 @@ import {mountModeling} from './modeling-runtime.mjs';
 import {mountDynamics} from './dynamics.mjs';
 import {collectDrawIslands} from './draw-islands.mjs';
 
-// Express the animated fringe in the affected orbit's local space. The common head bone cancels.
-function bindOcclusion(rules, surfaces, get, defs, fresh) {
-  const records=rules.map(rule=>{
-    const surface=surfaces.find(s=>s.id===rule.regionSurface);
-    if(!surface || surface.targets.some(id=>!get(rule.subject).contains(get(id)))) throw Error('遮挡区域不属于目标部件');
-    const id=fresh(), bounds={x:'-100%',y:'-100%',width:'300%',height:'300%'};
-    const mask=element('mask',{id,maskUnits:'userSpaceOnUse',...bounds});
-    mask.append(element('rect',{...bounds,fill:'white'}));defs.append(mask);
-    const clipId=fresh(), clip=element('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
-    const [x,y,width,height]=rule.region, box=element('rect',{x,y,width,height});
-    clip.append(box);defs.append(clip);
-    const patch=element('g',{'clip-path':'url(#'+clipId+')'});
-    const use=element('use',{href:'#'+rule.foreground,style:'filter:brightness(0)'});
-    patch.append(use);mask.append(patch);return {rule,id,nodes:surface.elements,use,patch};
-  });
-  return (pose,planes,enabled)=>records.map(({rule,id,nodes,use,patch})=>{
-    const w=enabled?smooth((pose[rule.driver]*rule.direction-rule.start)/(rule.full-rule.start)):0;
-    for(const el of nodes) {
-      if(w) el.setAttribute('mask','url(#'+id+')');else el.removeAttribute('mask');
-    }
-    if(w) {
-      patch.setAttribute('opacity',enabled==='white-matte'?0:w);
-      transform(use,mul(invert(planes.get(rule.regionSurface)),planes.get(rule.foregroundSurface)));
-    }
-    return w;
-  });
-}
+import {bindOcclusion} from './local-occlusion.mjs';
+
 export function mountDrawing(host,model) {
-  const rig=model.rig, svg=importDrawing(host,model.source.svg,model.view);
+  const rig=model.rig, svg=importDrawing(host,model.source.svg,model.view,model.resources);
   const get=id=>{const n=svg.getElementById(id);if(!n) throw Error('绑定缺少 SVG 对象 '+id);return n;};
   const indexed=indexTree(model.source.svg);
   let restSpaces;
@@ -56,8 +31,8 @@ export function mountDrawing(host,model) {
     return {...s,el,basis:mul(invert(localSpace(el)),localSpace(node))};
   });
   const eyes=rig.eyes.map(s=>({parameter:s.parameter,draw:bindEye(rest('eye',s),get,defs,fresh())}));
-  const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh);
-  const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model);
+  const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh,svg);
+  const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
   function draw(pose,context={}) {
     const {occlusion=true}=context;
     const p={...model.pose,...checkedPose(rig,pose)};
@@ -78,8 +53,8 @@ export function mountDrawing(host,model) {
       tipTravel=Math.max(tipTravel,diff(at(local,strand.tip),strand.tip));
     }
     for(const eye of eyes) eye.draw(p[eye.parameter]);
-    const modeled=modeling(p,context),physics=dynamics(p,context);
-    return {pose:p,landmarks,rootError,tipTravel,modeling:modeled,physics,occlusion:mask(p,planes,occlusion)};
+    const physics=dynamics(p,context),modeled=modeling(p,context);
+    return {pose:p,landmarks,rootError,tipTravel,modeling:modeled,physics,occlusion:mask(p,occlusion)};
   }
   draw(model.pose);
   return {svg,draw};

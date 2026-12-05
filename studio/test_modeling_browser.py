@@ -20,6 +20,7 @@ PAGE = """<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box}bo
 <div id="art"></div><section id="panel"></section><script type="module">
 import {modelingFixture} from './test_modeling_fixture.mjs';
 import {mountModeling} from './modeling-runtime.mjs';
+import {mountDrawing} from './runtime.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
 import {planModeling} from './modeling-commands.mjs';
 import {applyDataChange} from './change-data.mjs';
@@ -36,6 +37,16 @@ window.test={raw(){svg=importDrawing(art,model.source.svg,model.view);svg.getEle
  edit(){index.get('textile')[1].fill='#1b447a';remount();},
  undo(){changes[--point].slice().reverse().forEach(d=>applyDataChange(model,d,'before'));remount();refresh();},
  redo(){changes[point++].forEach(d=>applyDataChange(model,d,'after'));remount();refresh();},
+ cascade(){
+ model=modelingFixture();model.source.svg.splice(2,0,['style',{},
+ '#character > #sleeve > #textile{fill:#0389a1!important} #gold{display:none!important} #character > #hand > #ring{stroke:#412dbc}']);
+ model.source.svg.push(['use',{id:'copy',href:'#sleeve',transform:'translate(18 85) scale(.5)'}]);
+ const drawing=mountDrawing(art,model);svg=drawing.svg;draw=drawing.draw;
+ },
+ spring(){
+ model=modelingFixture();model.rig.physics=[{id:'cuff-spring',target:'sleeve',driver:'bend',kind:'bend',root:[0,0],tip:[90,0],gain:.8,frequency:.85,damping:.4,limit:20,initial:'cycle'}];
+ const drawing=mountDrawing(art,model);svg=drawing.svg;draw=drawing.draw;
+ }, animated:(p,t)=>draw({...model.pose,...p},{time:t,animation:true,inspectGeometry:true}),
  point:(id,x,y)=>{const m=svg.getElementById(id).getScreenCTM(),r=svg.getScreenCTM();const p=new DOMPoint(x,y).matrixTransform(m).matrixTransform(r.inverse());return [p.x,p.y];}};
 </script>"""
 
@@ -149,11 +160,40 @@ def exercise(page, output):
     page.evaluate("test.undo();test.edit();test.pose({turn:12,bend:35,smile:1,wardrobe:1})")
     edited = picture(page)
     assert rgb_at(edited, warp(mesh["vertices"], vertices, mesh["triangles"], [28, 7])) == (27, 68, 122)
+    page.evaluate("test.cascade()")
+    pose.pop("turn")
+    report = page.evaluate("p=>test.pose(p)", pose)
+    posed = report["modeling"]["meshes"]["sleeve"]["vertices"]
+    styled = picture(page)
+    q = warp(mesh["vertices"], posed, mesh["triangles"], [25, 7])
+    assert rgb_at(styled, q) == (3, 137, 161)
+    assert rgb_at(styled, [(q[0]-25)*.5+18, (q[1]-50)*.5+85]) == (3, 137, 161), "use 实例没有继承形变和直接子选择器"
+    assert page.locator("#copy").get_attribute("href") != "#sleeve"
+    assert page.locator("#gold").evaluate("e=>getComputedStyle(e).display") != "none"
+    assert page.locator("#ring").evaluate("e=>getComputedStyle(e).stroke") == "rgb(65, 45, 188)"
+    page.evaluate("test.pose({})")
+    assert page.locator("#copy").get_attribute("href") == "#sleeve"
+    assert page.locator("#gold").evaluate("e=>getComputedStyle(e).display") == "none"
+    page.evaluate("test.spring()")
+    static = page.evaluate("p=>test.pose(p)", pose)["modeling"]["meshes"]["sleeve"]["vertices"]
+    dynamic = page.evaluate("p=>test.animated(p,0.75)", pose)
+    with_inertia = dynamic["modeling"]["meshes"]["sleeve"]["vertices"]
+    spring_delta = max(math.dist(a,b) for a,b in zip(static,with_inertia))
+    assert spring_delta > 1 and abs(dynamic["physics"][0]["offset"]) > 1
+    bent = picture(page)
+    for p in [(28,7),(64,7)]:
+        source = rgb_at(rest, [p[0]+25,p[1]+50])
+        color = rgb_at(bent, warp(mesh["vertices"],with_inertia,mesh["triangles"],p))
+        assert max(abs(a-b) for a,b in zip(source,color)) <= 5
+    assert rgb_at(bent, warp(mesh["vertices"],with_inertia,mesh["triangles"],[28,18])) == (244,240,232)
+    page.evaluate("test.animated({},2.7)")
+    page.evaluate("p=>test.animated(p,0.75)", pose)
+    assert ImageChops.difference(bent, picture(page)).getbbox() is None
     if output:
         output.mkdir(parents=True, exist_ok=True)
         for name, im in dict(rest=rest, posed=full, ik=ik, edited=edited).items():
             im.save(output/(name+".png"))
-    return {"frames_checked": 50, "max_gradient_channel_error": max(errors), "max_hand_position_error": math.dist(wrist, hand),
+    return {"frames_checked": 50, "max_gradient_channel_error": max(errors), "max_hand_position_error": math.dist(wrist, hand), "spring_mesh_vertex_shift": spring_delta,
             "mesh_triangles": len(mesh["triangles"]), "rest_reopen_undo_redo_pixels": "identical"}
 
 

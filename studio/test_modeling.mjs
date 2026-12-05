@@ -35,6 +35,11 @@ const changes=apply({op:'skin.auto',value:{id:'woven',target:'sleeve'},bounds:[-
 assert.ok(m.rig.skins[0].vertexWeights.every(w=>Math.abs(Object.values(w).reduce((a,b)=>a+b)-1)<1e-9));
 assert.deepEqual(automaticWeights(m.rig.bones,[[74,50]])[0],{lower:.5,upper:.5});
 changes.forEach(d=>applyDataChange(m,d,'before'));assert.deepEqual(m.rig.skins[0],modelingFixture().rig.skins[0]);
+const fit=apply({op:'skin.rebind',id:'woven',bounds:[-3,-40,107,80],reweight:true,localToRoot:[1,0,0,1,25,50]});
+assert.equal(m.rig.skins[0].mesh.vertices[0][1],-40);
+assert.equal(m.rig.skins[0].vertexWeights.length,cage.vertices.length);
+fit.forEach(d=>applyDataChange(m,d,'before'));
+assert.throws(()=>apply({op:'skin.set',value:{id:'bad-child',target:'textile',weights:{upper:1}}}),/非线性网格/);
 apply({op:'constraint.set',value:{id:'reach',type:'ik',bones:['upper','lower'],target:[90,85],bend:-1}});
 assert.ok(makeSkeleton(m.rig)(m.pose).errors.reach<1e-8);
 apply({op:'constraint.set',value:{id:'reach',type:'ik',bones:['upper','lower'],target:[300,50]}});

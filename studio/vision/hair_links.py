@@ -1,0 +1,108 @@
+"""Selective hair continuation across non-hair occluders, with shared track identities."""
+from collections import defaultdict
+from itertools import product
+import cv2
+import numpy as np
+from strand_alignment import assignments
+
+TANGENT_SPAN = 8.
+MAX_COST = 2.15
+END_CLEARANCE_PX = 6
+MIN_OCCLUDED_FRACTION = .54
+MIN_TANGENT_COSINE = .48
+
+
+def tangent(points, end):
+    seq = points if end == 0 else points[::-1]
+    displacement = seq[0] - seq
+    lengths = np.linalg.norm(displacement, axis=1)
+    indices = np.flatnonzero(lengths >= TANGENT_SPAN)
+    i = int(indices[0]) if len(indices) else int(lengths.argmax())
+    return displacement[i] / max(lengths[i], 1e-6)
+
+
+def sample_cubic(control, t):
+    t = np.asarray(t)[:, None]
+    a, b, c, d = np.asarray(control)
+    return (1-t)**3*a + 3*(1-t)**2*t*b + 3*(1-t)*t**2*c + t**3*d
+
+
+def bridge_candidate(first, second, occluders, max_gap):
+    p, u, color_p = first
+    q, v, color_q = second
+    d = q - p
+    length = np.linalg.norm(d)
+    if not 3 <= length <= max_gap:
+        return None
+    direction = d / length
+    align_p, align_q = float(u @ direction), float(-v @ direction)
+    if min(align_p, align_q) < MIN_TANGENT_COSINE:
+        return None
+    control = np.array([p, p + u * length / 3, q + v * length / 3, q])
+    xy = np.rint(sample_cubic(control, np.linspace(.12, .88, 13))).astype(int)
+    h, w = occluders.shape
+    if np.any(xy < 0) or np.any(xy >= [w, h]):
+        return None
+    cover = np.mean(occluders[xy[:, 1], xy[:, 0]])
+    if cover < MIN_OCCLUDED_FRACTION:
+        return None
+    color = np.linalg.norm(color_p - color_q) / 255
+    # For a circular arc, the chord is parallel to the bisector of its entry and exit tangents.
+    bisector = (u-v) / max(np.linalg.norm(u-v),1e-6)
+    lateral = abs(bisector[0]*d[1]-bisector[1]*d[0])
+    jitter = 1.35 + .055*length
+    fit = (.64*lateral/jitter + .7*(1-(align_p+align_q)/2) + .45*length/max_gap
+           + .24*color + .2*(1-cover))
+    if fit > MAX_COST:
+        return None
+    return float(fit), control
+
+
+def match(fragments, occluders, max_gap):
+    """Compare complete assignments as well as the option of leaving endpoints unmatched."""
+    distance = cv2.distanceTransform(np.uint8(~occluders.astype(bool)), cv2.DIST_L2, 5)
+    ends, cells, options = {}, defaultdict(list), defaultdict(list)
+    for i, fragment in enumerate(fragments):
+        for j in (0, 1):
+            if not fragment.open_ends[j]:
+                continue
+            p = fragment.points[0 if j == 0 else -1]
+            if distance[tuple(p.astype(int)[::-1])] > END_CLEARANCE_PX:
+                continue
+            key = (i, j)
+            cell = tuple(np.floor(p / max_gap).astype(int))
+            ends[key] = (p, tangent(fragment.points, j), fragment.colors[j])
+            for dx, dy in product((-1, 0, 1), repeat=2):
+                for other in cells[cell[0] + dx, cell[1] + dy]:
+                    if other[0] == i:
+                        continue
+                    candidate = bridge_candidate(ends[other], ends[key], occluders, max_gap)
+                    if candidate:
+                        cost, ctrl = candidate
+                        options[other].append((cost, key, ctrl))
+                        options[key].append((cost, other, ctrl[::-1]))
+            cells[cell].append(key)
+    bridges = []
+    for first,second in assignments(options, ends):
+        a,b = sorted((first,second))
+        cost,_,ctrl = next(candidate for candidate in options[a] if candidate[1]==b)
+        bridges.append({"ends": [list(a), list(b)], "cost": round(cost, 5),
+                        "cubic": ctrl.round(3).tolist(), "status": "inferred"})
+    return bridges, len(ends), len(options)
+
+
+def track_ids(n, bridges):
+    parents = list(range(n))
+
+    def root(i):
+        while i != parents[i]:
+            parents[i] = parents[parents[i]]
+            i = parents[i]
+        return i
+
+    for bridge in bridges:
+        (a, _), (b, _) = bridge["ends"]
+        a, b = root(a), root(b)
+        parents[max(a, b)] = min(a, b)
+    return [root(i) for i in range(n)]
+

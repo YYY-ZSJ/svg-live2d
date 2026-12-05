@@ -1,0 +1,130 @@
+"""Build a portable multi-project Studio ZIP from a publication profile (stdlib + Node)."""
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path
+
+from release_assets import collect
+
+HERE=Path(__file__).resolve().parent
+FORMAT='svg-live2d.offline-release'
+
+
+def write_json(path,value):
+    path.write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2),encoding='utf-8',newline='\n')
+
+
+def digest(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+def text_field(data,key):
+    v=data.get(key)
+    if not isinstance(v,str) or not v.strip():raise ValueError(f'发行清单缺少 {key}')
+    return v.strip()
+
+
+def project_id(entry,used):
+    slug=text_field(entry,'id');key=slug.lower()
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*',slug) or key in used or key in {'con','nul','prn','aux',*(f'com{i}' for i in range(1,10)),*(f'lpt{i}' for i in range(1,10))}:
+        raise ValueError(f'工程目录 ID 重复或不能跨平台使用：{slug}')
+    used.add(key);return slug
+
+
+def pack_project(root,base,entry,slug):
+    source_note,license_note=text_field(entry,'source'),text_field(entry,'license')
+    source=(base/text_field(entry,'project')).resolve(strict=True)
+    model=json.loads(source.read_text(encoding='utf-8-sig'))
+    paths=[(base/name).resolve(strict=True) for name in entry.get('assets',[])]
+    folder=root/'projects'/slug;folder.mkdir(parents=True)
+    resources=collect(model,source,paths)
+    project=folder/'project.svgrig.json'
+    # For projects already self-contained this is a byte-for-byte copy, including undo history.
+    if not resources:shutil.copyfile(source,project)
+    else:project.write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n')
+    for mode in ('editor','player'):
+        subprocess.run(['node',str(HERE/'cli.mjs'),'pack',str(project),str(folder/f'{mode}.html'),mode],check=True,stdout=subprocess.DEVNULL)
+    assets=[];names=set()
+    for asset in paths:
+        if not asset.is_file():raise ValueError(f'随附素材不是文件 {asset.name}')
+        name=asset.name;sha=digest(asset)
+        if name.casefold() in names:name=sha[:12]+'-'+name
+        if name.casefold() in names:continue
+        names.add(name.casefold());relative='assets/'+name;dest=folder/relative
+        dest.parent.mkdir(exist_ok=True);shutil.copyfile(asset,dest);assets.append({'file':relative,'sha256':sha})
+    return {'id':slug,'title':entry.get('title') or model['title'],'source':source_note,'license':license_note,'assets':assets,
+            'sourceSvgSha256':model['source'].get('sha256'),'sourceProjectSha256':digest(source),'packagedProjectSha256':digest(project),
+            'resources':resources,'version':model['version'],'revision':model['revision'],'provenance':model.get('provenance',{})}
+
+
+def copy_source(root):
+    target=root/'source'/'studio';target.mkdir(parents=True)
+    for path in sorted(HERE.iterdir()):
+        if not path.is_file():continue
+        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json'}:
+            shutil.copyfile(path,target/path.name)
+    for area in ('vision','examples'):
+        for path in (HERE/area).rglob('*'):
+            if not path.is_file() or '__pycache__' in path.parts:continue
+            if path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json'}:continue
+            dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
+
+
+def landing(root,title,entries):
+    cards=[]
+    for p in entries:
+        folder='projects/'+p['id'];label=html.escape(p['title'])
+        cards.append(f'<section><h2>{label}</h2><nav><a href="{folder}/editor.html">打开编辑器</a> · <a href="{folder}/player.html">播放动画</a> · <a href="{folder}/project.svgrig.json" download>保存工程文件</a></nav></section>')
+    heading=html.escape(title)
+    (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title><style>
+body{{margin:clamp(2rem,8vw,7rem) auto;padding:0 1.5rem;max-width:52rem;color:#292d2c;background:#f7f6f2;font:1rem/1.65 system-ui,sans-serif}}h1{{line-height:1.15;font-size:clamp(2rem,5vw,3.5rem)}}section{{padding:.75rem 0 1.6rem;border-top:1px solid #c4c6c1}}h2{{font-size:1.25rem}}a{{color:#315d55}}a:focus-visible{{outline:2px solid currentColor}}
+</style><h1>{heading}</h1>{''.join(cards)}<p><a href="使用说明.txt">使用说明</a> · <a href="manifest.json">素材来源与校验清单</a></p></html>''',encoding='utf-8',newline='\n')
+    first=entries[0]['id']
+    (root/'使用说明.txt').write_text(f'''{title}
+
+解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
+
+程序化编辑使用 Node.js 22 或更新版本。以下命令可在解压目录运行。
+node source/studio/cli.mjs info projects/{first}/project.svgrig.json
+node source/studio/cli.mjs sample projects/{first}/project.svgrig.json 1
+node source/studio/cli.mjs pack projects/{first}/project.svgrig.json rebuilt.html editor
+
+若需进程间联动，运行 node source/studio/cli.mjs serve projects/{first}/project.svgrig.json 4173。该入口将编辑自动写入工程，建议先复制工程。PNG/MP4 导出另需 Python、Playwright、Chrome 与 FFmpeg，见 source/studio/README.md。
+
+manifest.json 记录每个工程的来源、素材许可说明、修订号和各文件的 SHA-256。源代码、各角色素材的来源与许可分别按其原始说明处理。校验工具见 source/studio/test_release.py。
+
+可选视觉分析的 Python 源码和依赖清单位于 source/studio/vision。外部模型权重需按相关组件说明单独获取。矩阵及研究记录所引用的历史示例和附件可在源码仓库核对。
+https://github.com/YYY-ZSJ/svg-live2d/tree/main/studio/examples
+https://github.com/YYY-ZSJ/svg-live2d/tree/main/examples
+''',encoding='utf-8',newline='\n')
+
+
+def build(profile,destination):
+    profile=Path(profile).resolve(strict=True);destination=Path(destination).resolve();destination.parent.mkdir(parents=True,exist_ok=True)
+    config=json.loads(profile.read_text(encoding='utf-8-sig'));title=text_field(config,'title');entries=config.get('projects')
+    if not isinstance(entries,list) or not entries:raise ValueError('发行清单需包含至少一个工程')
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        root=Path(tmp)/'package';root.mkdir();used=set()
+        packaged=[pack_project(root,profile.parent,item,project_id(item,used)) for item in entries]
+        copy_source(root);landing(root,title,packaged)
+        hashes={p.relative_to(root).as_posix():digest(p) for p in root.rglob('*') if p.is_file()}
+        write_json(root/'manifest.json',{'format':FORMAT,'version':1,'title':title,'projects':packaged,'files':hashes})
+        archive=Path(tmp)/'build.zip'
+        with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+            for file in sorted(p for p in root.rglob('*') if p.is_file()):
+                info=zipfile.ZipInfo(file.relative_to(root).as_posix(),(1980,1,1,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
+                z.writestr(info,file.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=7)
+        os.replace(archive,destination)
+    return {'zip':str(destination),'sha256':digest(destination),'projects':[p['id'] for p in packaged]}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('profile',type=Path);parser.add_argument('output',type=Path)
+    args=parser.parse_args();print(json.dumps(build(args.profile,args.output),ensure_ascii=False,indent=2))

@@ -13,7 +13,7 @@ export function measureModelingSource(model,id) {
   Object.assign(host.style,{position:'fixed',left:'-100000px',top:'0',width:model.view[2]+'px',height:model.view[3]+'px',visibility:'hidden'});
   document.body.append(host);
   try {
-    const root=importDrawing(host.attachShadow({mode:'open'}),model.source.svg,model.view),e=root.getElementById(id);
+    const root=importDrawing(host.attachShadow({mode:'open'}),model.source.svg,model.view,model.resources),e=root.getElementById(id);
     if (!e||typeof e.getBBox!=='function') throw Error('请选中可绘制的 SVG 对象');
     const box=e.getBBox(),localToRoot=mul(invert(matrix(root.getScreenCTM())),matrix(e.getScreenCTM()));
     const pad=Math.max(1,Math.max(box.width,box.height)*0.04);
@@ -44,11 +44,11 @@ function initialCommand(name,model,index,target,measurement) {
 export function mountModelingPanel({host,model,index,selected,select,dispatch,notify}) {
   const section=h('details'),summary=h('summary','参数形状、骨骼与附件');
   const toolbar=h('div'),kind=h('select'),items=h('select'),create=h('button','新建'),locate=h('button','定位对象');
-  const body=h('textarea'),apply=h('button','应用配置'),drop=h('button','删除条目'),automatic=h('button','按骨距计算权重');
+  const body=h('textarea'),apply=h('button','应用配置'),drop=h('button','删除条目'),automatic=h('button','按骨距计算权重'),fit=h('button','重新贴合轮廓');
   kind.setAttribute('aria-label','建模类别');items.setAttribute('aria-label','建模条目');body.setAttribute('aria-label','建模命令');
   body.rows=8;body.spellcheck=false;body.style.width='100%';body.style.boxSizing='border-box';
   for (const [id,title] of Object.entries(labels)) kind.append(option(id,title));
-  toolbar.append(kind,items,create,locate);section.append(summary,toolbar,body,apply,drop,automatic);host.append(section);
+  toolbar.append(kind,items,create,locate);section.append(summary,toolbar,body,apply,drop,automatic,fit);host.append(section);
   let loaded=null;
   const getList=()=>model().rig[modelingCollections[kind.value]]??[];
   const current=()=>getList().find(v=>v.id===items.value);
@@ -64,6 +64,7 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
     if (item) show({op:kind.value+'.set',id:item.id,value:item});else template();
     drop.disabled=!item;locate.disabled=!item?.target;
     automatic.hidden=kind.value!=='skin';
+    fit.hidden=kind.value!=='skin'||!item?.mesh;
   }
   function refresh(force=false) {
     const id=items.value,entries=getList();
@@ -82,8 +83,13 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   automatic.onclick=run(async()=>{
     const draft=JSON.parse(body.value),id=draft.value?.id??draft.id,target=draft.value?.target??selected();
     const {bounds,localToRoot}=measureModelingSource(model(),target);
-    await dispatch({op:'skin.auto',id,value:{id,target},bounds,localToRoot});
+    const existing=getList().find(s=>s.id===id&&s.target===target&&s.mesh);
+    await dispatch(existing?{op:'skin.rebind',id,localToRoot,reweight:true}:{op:'skin.auto',id,value:{id,target},bounds,localToRoot});
     refresh();items.value=id;pick();
+  });
+  fit.onclick=run(async()=>{
+    const s=current();if(!s?.mesh)throw Error('请先选择已绑定的网格');
+    const {bounds}=measureModelingSource(model(),s.target);await dispatch({op:'skin.rebind',id:s.id,bounds});refresh(true);
   });
   section.addEventListener('toggle',()=>{if(section.open&&!items.value&&body.value===loaded)template();});
   refresh(true);return ()=>refresh();

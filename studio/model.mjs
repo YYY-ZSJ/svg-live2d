@@ -5,6 +5,9 @@ import {validateBindings} from './rig-check.mjs';
 import {planMotion,validateMotion} from './motion-commands.mjs';
 import {validateModeling} from './modeling-check.mjs';
 import {planModeling} from './modeling-commands.mjs';
+import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
+import {planInterop} from './interop-data.mjs';
+import {planResources,validateResources} from './resource-commands.mjs';
 export {pointsOf} from './path-data.mjs';
 export {sampleMotion as sample} from './motion-runtime.mjs';
 // The SVG tree is authoritative. Runtime matrices, clipping windows and playback clocks are derived.
@@ -59,7 +62,7 @@ function plan(model,index,cmd) {
     if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
     return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
   }
-  const deltas=planRig(model,index,cmd)??planMotion(model,index,cmd)??planModeling(model,index,cmd)??planVector(model,index,cmd);
+  const deltas=planRig(model,index,cmd)??planMotion(model,index,cmd)??planModeling(model,index,cmd)??planStructure(model,index,cmd)??planResources(model,index,cmd)??planInterop(model,index,cmd)??planVector(model,index,cmd);
   if (!deltas) throw Error('未知文档命令 '+cmd.op);
   return [...captureLegacyAnchors(model,index,cmd),...deltas];
 }
@@ -88,7 +91,7 @@ export function documentSession(model) {
   }
   function validate() {
     syncIndex();checkedPose(model.rig,model.pose);validateBindings(model,index);
-    validateMotion(model,index);validateModeling(model.rig,index);
+    validateMotion(model,index);validateModeling(model.rig,index);checkStructure(model,index);validateResources(model);
   }
   validate();
   // Version 1 references, geometry and history have their original meaning in version 2.
@@ -109,9 +112,12 @@ export function documentSession(model) {
       } else {
         const commands=command.op==='batch'?command.commands:[command];
         if(!Array.isArray(commands)||!commands.length) throw Error('需要至少一个编辑命令');
-        for(const cmd of commands) {
-          syncIndex();
-          for(const d of plan(model,index,cmd)) {apply(d,side);applied.push(d);}
+        for(const command of commands) {
+          const expanded=command.op==='structure.bind'?bindingProposal(model,command):[command];
+          for(const cmd of expanded){
+            syncIndex();
+            for(const d of plan(model,index,cmd)) {apply(d,side);applied.push(d);}
+          }
         }
       }
       validate();

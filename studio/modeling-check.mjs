@@ -8,6 +8,7 @@ const string=s=>typeof s==='string'&&s.length>0;
 function check(ok,message) { if (!ok) throw Error(message); }
 const ids=list=>new Set(list.map(v=>v.id));
 const strictlyIncreasing=list=>list.every((v,i)=>!i||v>list[i-1]);
+const drawable=new Set(['g','path','rect','circle','ellipse','line','polygon','polyline','image','use','text']);
 export const modelingCollections={skeleton:'bones',skin:'skins',form:'forms',constraint:'constraints',slot:'slots',order:'orders'};
 
 export function checkCage(cage) {
@@ -90,9 +91,10 @@ export function validateModeling(rig,index) {
     checkDrivers(b.drivers,rig,['x','y','angle']);
   }
   const requireObject=id=>check(index.has(id),'找不到 SVG 对象 '+id);
+  const requireDrawing=id=>check(drawable.has(index.get(id)?.[0]),'请指定 SVG 可绘制对象 '+id);
   const skins=rig.skins??[];check(unique(skins.map(s=>s.target)),'同一 SVG 对象只能有一个蒙皮');
   for (const s of skins) {
-    requireObject(s.target);
+    requireDrawing(s.target);
     if (s.mesh) {
       checkCage(s.mesh);
       if (s.vertexWeights!=null) {
@@ -104,12 +106,21 @@ export function validateModeling(rig,index) {
     check(s.mesh||s.weights,'蒙皮需要网格或骨骼');
   }
   for (const c of rig.constraints??[]) checkConstraint(c,boneIds,byId,rig);
-  for (const f of rig.forms??[]) { requireObject(f.target); checkForm(f,rig,skins.find(s=>s.target===f.target)); }
+  for (const f of rig.forms??[]) { requireDrawing(f.target); checkForm(f,rig,skins.find(s=>s.target===f.target)); }
+  const ownBones=new Set(skins.filter(s=>s.weights||s.vertexWeights).map(s=>s.target));
+  for (const s of skins.filter(s=>s.vertexWeights||(rig.forms??[]).some(f=>f.target===s.target&&f.keys.some(k=>k.value.offsets)))) {
+    function checkChildren(node) {
+      for (const child of node.slice(2).filter(Array.isArray)) {
+        check(!ownBones.has(child[1].id),'独立骨骼附件请移到非线性网格的同级 '+child[1].id);checkChildren(child);
+      }
+    }
+    checkChildren(index.get(s.target));
+  }
   const attachmentTargets=new Set();
   for (const slot of rig.slots??[]) {
     check(slot.choices&&Object.keys(slot.choices).length&&Object.hasOwn(slot.choices,slot.active),'附件槽缺少有效附件');
     for (const target of Object.values(slot.choices)) {
-      requireObject(target);check(!attachmentTargets.has(target),'附件对象已在另一个选项中 '+target);attachmentTargets.add(target);
+      requireDrawing(target);check(!attachmentTargets.has(target),'附件对象已在另一个选项中 '+target);attachmentTargets.add(target);
     }
     if (slot.parameter!=null) {
       check(rig.parameters[slot.parameter]&&Array.isArray(slot.stops)&&slot.stops.length&&strictlyIncreasing(slot.stops.map(s=>s.at)),'附件切换键值无效');

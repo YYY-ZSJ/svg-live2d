@@ -3,7 +3,7 @@ import {rotate,strandMatrix} from './geometry.mjs';
 import {physicsHz,springPlayhead} from './dynamics-solver.mjs';
 import {bindSpringTransform} from './dynamics-transform.mjs';
 
-export function mountDynamics(svg,model) {
+export function mountDynamics(svg,model,strands=model.rig.strands??[],bindPhysics) {
   const cache=new Map();
   function poseAt(t) {
     if (cache.has(t)) return cache.get(t);
@@ -11,10 +11,16 @@ export function mountDynamics(svg,model) {
     if (cache.size>=physicsHz*30) cache.clear();
     cache.set(t,pose);return pose;
   }
-  const springs=(model.rig.physics??[]).map(s=>{
+  const springs=(model.rig.physics??[]).map(record=>{
+    let s=record;
+    if (s.anchor==='strand') {
+      const strand=strands.find(item=>item.target===s.target);
+      if (!strand) throw Error('物理绑定的发束不存在 '+s.target);
+      s={...s,root:strand.root,tip:strand.tip};
+    }
     const el=svg.getElementById(s.target);
     if (!el) throw Error('惯性目标丢失 '+s.target);
-    return {s,apply:bindSpringTransform(el),clock:springPlayhead(s,model.animation.duration,t=>poseAt(t)[s.driver])};
+    return {s,apply:bindPhysics?.(s.target)??bindSpringTransform(el),clock:springPlayhead(s,model.animation.duration,t=>poseAt(t)[s.driver])};
   });
   let revision=model.revision;
   function reset() {

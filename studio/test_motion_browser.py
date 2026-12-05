@@ -63,7 +63,8 @@ def verify(project, output):
             assert min(v[-1] for v in delta.values())>.8,delta
             a=Image.open(output/'同姿态静态.png').convert('RGB');b=Image.open(output/'惯性.png').convert('RGB')
             diff=ImageChops.difference(a,b);assert diff.getbbox();diff.save(output/'差异.png')
-            changed=sum(p!=(0,0,0) for p in diff.getdata())
+            r,g,b=diff.split();equal_pixels=ImageChops.lighter(ImageChops.lighter(r,g),b).histogram()[0]
+            changed=diff.width*diff.height-equal_pixels
             assert ui.evaluate('t=>studio.seek(t).physics',t)==state['physics']
 
             ui.locator('details').filter(has=ui.locator('[data-m="settings"]')).locator('summary').click()

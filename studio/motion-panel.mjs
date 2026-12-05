@@ -37,7 +37,7 @@ export function mountMotionPanel({host,model,selected,dispatch,notify,svg,seek})
     row(check('repeat','重复片段'),check('enabled','启用'))+row(button('writeLayer','保存混合层'),button('deleteLayer','删除层'))+
     row(button('lower','提前混合'),button('raise','延后混合'));
   const spring=selectBox('spring','惯性绑定')+txt('springId','绑定 ID')+txt('target','SVG 对象 ID')+button('useObject','从所选对象读取固定点')+
-    row(selectBox('driver','驱动参数'),selectBox('kind','运动方式'))+row(num('rx','固定点 X'),num('ry','固定点 Y'))+
+    row(selectBox('driver','驱动参数'),selectBox('kind','运动方式'))+check('linked','随已有发束的固定点和梢点更新')+row(num('rx','固定点 X'),num('ry','固定点 Y'))+
     row(num('tx','梢点 X'),num('ty','梢点 Y'))+row(num('frequency','频率 Hz'),num('damping','阻尼比'))+
     row(num('gain','驱动增益'),num('limit','最大摆幅 °'))+selectBox('initial','初始状态')+row(button('writeSpring','保存惯性'),button('deleteSpring','移除惯性'));
   host.innerHTML=section('时间轴与关键帧',row(num('duration','总时长 s'),check('loop','循环播放'))+button('settings','更新时间轴')+clipFields)+
@@ -80,7 +80,9 @@ export function mountMotionPanel({host,model,selected,dispatch,notify,svg,seek})
     const s=model().rig.physics?.find(item=>item.id===val('spring'));
     set('springId',s?.id);set('target',s?.target);if(s)set('driver',s.driver);
     for (const [id,v] of Object.entries({kind:'bend',frequency:2.2,damping:.48,gain:1,limit:35,initial:'rest'})) set(id,s?.[id]??v);
-    set('rx',s?.root[0]);set('ry',s?.root[1]);set('tx',s?.tip?.[0]);set('ty',s?.tip?.[1]);
+    el('linked').checked=s?.anchor==='strand';
+    const rest=el('linked').checked ? model().rig.strands?.find(item=>item.target===s.target):s;
+    set('rx',rest?.root?.[0]);set('ry',rest?.root?.[1]);set('tx',rest?.tip?.[0]);set('ty',rest?.tip?.[1]);
   }
   function refresh() {
     const m=model(),a=m.animation, params=Object.entries(m.rig.parameters).map(([id,p])=>[id,p.label??id]);
@@ -108,10 +110,11 @@ export function mountMotionPanel({host,model,selected,dispatch,notify,svg,seek})
     const id=selected(), obj=svg()?.getElementById(id);if(!obj?.getBBox)throw Error('请先选择一个绘图对象');
     const strand=model().rig.strands?.find(s=>s.target===id), box=obj.getBBox();
     const root=strand?.root??[box.x+box.width/2,box.y], tip=strand?.tip??[root[0],box.y+box.height];
+    el('linked').checked=Boolean(strand);
     set('target',id);set('rx',root[0]);set('ry',root[1]);set('tx',tip[0]);set('ty',tip[1]);
     notify(strand?'已读入工程中的发束固定点与梢点':'已按局部包围框估算固定点和梢点，可在保存前调整');
   });
-  handle('writeSpring',async()=>{const id=getId('springId');await issue({op:'physics-set',id,target:getId('target'),driver:val('driver'),kind:val('kind'),root:[n('rx'),n('ry')],
+  handle('writeSpring',async()=>{const id=getId('springId');await issue({op:'physics-set',id,target:getId('target'),driver:val('driver'),kind:val('kind'),anchor:el('linked').checked?'strand':'local',root:[n('rx'),n('ry')],
     ...(val('kind')==='bend'?{tip:[n('tx'),n('ty')]}:{}),initial:val('initial'),...Object.fromEntries(['frequency','damping','gain','limit'].map(k=>[k,n(k)]))});set('spring',id);showSpring();});
   via('deleteSpring',()=>({op:'physics-remove',id:getId('springId')}));
   refresh();return refresh;

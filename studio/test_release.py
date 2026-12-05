@@ -1,0 +1,104 @@
+"""Verify contents, rebuild the shipped player and edit/save/reopen each project offline."""
+import argparse
+import hashlib
+import json
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
+
+
+def validate_zip(archive,root):
+    with zipfile.ZipFile(archive) as z:
+        names=z.namelist()
+        if len({n.casefold() for n in names})!=len(names):raise ValueError('ZIP 存在重复文件名')
+        for name in names:
+            path=PurePosixPath(name)
+            if not path.parts or path.is_absolute() or any(k in name for k in ['\\',':']) or '..' in path.parts or str(path)!=name:
+                raise ValueError('无效的 ZIP 相对路径 '+name)
+        manifest=json.loads(z.read('manifest.json'))
+        if manifest.get('format')!='svg-live2d.offline-release' or manifest.get('version')!=1:raise ValueError('未知发行格式')
+        if set(names)!={'manifest.json',*manifest['files']}:raise ValueError('清单与实存文件不一致')
+        for name in names:
+            raw=z.read(name)
+            if name!='manifest.json' and hashlib.sha256(raw).hexdigest()!=manifest['files'][name]:raise ValueError('摘要不符 '+name)
+            if root is not None:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+    return manifest
+
+
+def cli(root,*args):
+    out=subprocess.run(['node',str(root/'source/studio/cli.mjs'),*map(str,args)],capture_output=True,text=True,encoding='utf-8',check=True)
+    return json.loads(out.stdout)
+
+
+def observations(page,times):
+    return page.evaluate('ts=>ts.map(t=>{const r=studio.seek(t);return {pose:r.pose,physics:r.physics,occlusion:r.occlusion};})',times)
+
+
+def opened(ctx,html):
+    page=ctx.new_page();page.goto(html.as_uri());page.wait_for_function('!!window.studio');page.evaluate('studio.pause()')
+    assert page.locator('#drawing > svg').count()==1,'渲染目标中缺少 SVG'
+    return page
+
+
+def browser_project(ctx,root,p,work):
+    folder=root/'projects'/p['id'];project=folder/'project.svgrig.json'
+    raw=project.read_bytes();assert hashlib.sha256(raw).hexdigest()==p['packagedProjectSha256']
+    model=json.loads(raw);times=[0,model['animation']['duration']*.371,model['animation']['duration']]
+    for mode in ('player','editor'):
+        rebuilt=work/(mode+'.html');cli(root,'pack',project,rebuilt,mode)
+        assert rebuilt.read_bytes()==(folder/(mode+'.html')).read_bytes(),f'随包源码无法逐字节重建 {mode}'
+    ui=opened(ctx,folder/'editor.html');player=opened(ctx,folder/'player.html')
+    source=work/'source.svg';cli(root,'svg',project,source)
+    svg_digest=ui.evaluate("""async()=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(studio.source()))),n=>n.toString(16).padStart(2,'0')).join('')""")
+    assert svg_digest==hashlib.sha256(source.read_bytes()).hexdigest()
+    expected=observations(ui,times);assert expected==observations(player,times)
+    # An authoring edit must traverse the same dispatcher and survive a real download.
+    loop=model['animation'].get('loop',True);before=ui.evaluate('studio.snapshot().history.cursor')
+    ui.evaluate("value=>studio.dispatch({op:'motion-settings',loop:value})",not loop)
+    assert ui.evaluate('studio.snapshot().animation.loop')== (not loop)
+    ui.locator('#undo').click();assert ui.evaluate('studio.snapshot().history.cursor')==before
+    ui.locator('#redo').click();assert ui.evaluate('studio.snapshot().history.cursor')==before+1
+    after=ui.evaluate('t=>studio.seek(t)',times[1]);saved=work/'重新保存.svgrig.json'
+    with ui.expect_download() as downloading:ui.locator('#save').click()
+    downloading.value.save_as(saved);ui.close();player.close()
+    saved_model=json.loads(saved.read_text(encoding='utf-8'));assert saved_model['animation']['loop']==(not loop)
+    assert saved_model.get('resources',{})==model.get('resources',{})
+    repacked=work/'保存后关闭再打开.html';cli(root,'pack',saved,repacked,'editor');reopened=opened(ctx,repacked)
+    restored=reopened.evaluate('studio.observe()');assert after['pose']==restored['pose'] and after['physics']==restored['physics']
+    reopened.close()
+    return {'id':p['id'],'sourceSvg':svg_digest,'repackedEditorPlayer':'byte-identical','poseSamplesSeconds':times,
+            'resources':len(p['resources']),'editedRevision':saved_model['revision'],'undoRedo':True,'downloadReopen':True}
+
+
+def verify(archive,hash_only=False):
+    if hash_only:
+        manifest=validate_zip(archive,None)
+        return {'files':len(manifest['files']),'hashes':'passed','browser':'not-run'}
+    from playwright.sync_api import sync_playwright
+    from observe import browser_for
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp).resolve();root=tmp/'断网测试 空目录';root.mkdir();work=tmp/'隔离重开';work.mkdir();manifest=validate_zip(archive,root)
+        with sync_playwright() as api, browser_for(api) as browser:
+            ctx=browser.new_context(accept_downloads=True,viewport={'width':1250,'height':800},offline=True);external=[]
+            def request(req):
+                u=urlsplit(req.url)
+                if u.scheme in {'http','https','ws','wss'}:external.append(req.url)
+                if u.scheme=='file' and not Path(url2pathname(u.path)).resolve().is_relative_to(tmp):external.append(req.url)
+            ctx.on('request',request)
+            menu=ctx.new_page();menu.goto((root/'index.html').as_uri())
+            assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects']);menu.close()
+            reports=[browser_project(ctx,root,p,work) for p in manifest['projects']]
+            if external:raise ValueError('离线页面尝试加载外部依赖 '+str(external[:3]))
+    return {'files':len(manifest['files']),'hashes':'passed','networkRequests':len(external),'projects':reports}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('archive',type=Path);parser.add_argument('output',type=Path,nargs='?')
+    parser.add_argument('--hash-only',action='store_true');args=parser.parse_args();result=verify(args.archive,args.hash_only)
+    report=json.dumps(result,indent=2,ensure_ascii=False)
+    if args.output:args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(report,encoding='utf-8')
+    print(report)

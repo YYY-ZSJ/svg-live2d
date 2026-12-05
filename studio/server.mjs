@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import {pack,mutateFile} from './storage.mjs';
+import {documentSession} from './model.mjs';
+import {analyzeSnapshot} from './vision-service.mjs';
 
 export async function postLive(base, command) {
   const url=new URL(base);
@@ -34,7 +36,7 @@ export async function serve(file,port) {
     try {
       const local='127.0.0.1:'+server.address().port;
       if(![local,'localhost:'+server.address().port].includes(req.headers.host))return json({error:'需要本机会话'},403);
-      const route=new URL(req.url,'http://'+local).pathname;
+      const url=new URL(req.url,'http://'+local),route=url.pathname;
       if(route==='/api/events' && req.method==='GET'){
         res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});
         clients.add(res);res.write('data: '+JSON.stringify(state())+'\n\n');req.on('close',()=>clients.delete(res));return;
@@ -42,18 +44,25 @@ export async function serve(file,port) {
       if(req.method==='GET'){
         if(route==='/api/state')return json(state());
         if(route==='/api/project')return json(readModel());
+        if(route==='/api/object')return json(documentSession(readModel()).inspect(url.searchParams.get('id')));
         if(route==='/'||route==='/player'){
           res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
           res.end(pack(readModel(),route==='/'?'editor':'player',true));return;
         }
       }
-      if(route!=='/api/command'||req.method!=='POST')return json({error:'未知接口'},404);
+      if(!['/api/command','/api/preview'].includes(route)||req.method!=='POST')return json({error:'未知接口'},404);
       if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return json({error:'需要本机会话'},403);
       const chunks=[];let bytes=0;
       for await(const part of req){bytes+=part.length;if(bytes>2e6)throw Error('命令过大');chunks.push(part);}
       const cmd=JSON.parse(Buffer.concat(chunks).toString('utf8')), m=readModel();
       if(m.revision!==revision){adopt(m);broadcast();}
       if(cmd.expectRevision!==revision)return json({error:'工程版本冲突',revision},409);
+      if(route==='/api/preview')return json(documentSession(m).preview(cmd));
+      if(cmd.op==='structure.vision'){
+        const candidate=await analyzeSnapshot(m);
+        if(readModel().revision!==m.revision)return json({error:'视觉分析期间工程已改动，请重试',revision:readModel().revision},409);
+        return json(candidate);
+      }
       if(cmd.op==='transport')transport(cmd,m.animation.duration);
       else {
         mutateFile(file,cmd);

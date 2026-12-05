@@ -17,14 +17,15 @@ export function mountVectorPanel({host,model,index,selected,select,dispatch,noti
   }
   function input(parent,title,value='',type='text') {
     const label=node('label',title,parent),el=node('input','',label);
-    Object.assign(el,{type,value});if(type==='number')el.step='any';return el;
+    Object.assign(el,{type,value});el.setAttribute('aria-label',title);if(type==='number')el.step='any';return el;
   }
   function area(parent,title,initial='') {
     const label=node('label',title,parent),el=node('textarea','',label);
-    el.value=initial;el.rows=3;el.style.width='100%';return el;
+    el.value=initial;el.rows=3;el.style.width='100%';el.setAttribute('aria-label',title);return el;
   }
   function choices(parent,label,items) {
     const field=node('label',label,parent),el=node('select','',field);
+    el.setAttribute('aria-label',label);
     for(const v of items){const opt=node('option',v,el);opt.value=v;}
     return el;
   }
