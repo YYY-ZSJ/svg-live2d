@@ -1,0 +1,28 @@
+{
+  "file":"handball.svg",
+  "source":"https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20playing%20handball/Default/Flat/person_playing_handball_flat_default.svg",
+  "author":"Microsoft Corporation，Fluent Emoji",
+  "license":"MIT，随附上游 LICENSE.txt",
+  "sha256":"4771a38d80d6445b33cd10fd308daae08cb1257d089ab9e0af66497f920573da",
+  "algorithm":"78e0b29",
+  "selection":"在运行任何视觉推理前固定第四个团队 Microsoft 的单人手球原稿。选择原因是作者用同一源路径画了手和腿，另有独立的持球和鞋，可检查同一源 ID 与真正可见连通域的区别。参考仅取静止原画和按真实可见绘片着色的同分辨率视图。已见过并用于开发的 Google Noto、Twemoji 与 OpenMoji 不计为此次独立样本。",
+  "motionScope":"局部前臂或小腿约 ±8°，绘片可以局部随动。球的接触和脱手应由单独的道具关系描述。",
+  "axes":{
+    "ball-upper-arm":[[17.7,10.1],[22.05,9.55]],"ball-forearm":[[22.05,9.55],[23.25,6.1]],
+    "reach-upper-arm":[[14.6,11.2],[10.6,14]],"reach-forearm":[[10.6,14],[7.55,12.7]],
+    "front-thigh":[[15.6,18.3],[9.7,21.35]],"front-shin":[[9.7,21.35],[9.95,27.25]],
+    "rear-thigh":[[16.9,18.75],[18.6,23.55]],"rear-shin":[[18.6,23.55],[24.8,23.6]]
+  },
+  "points":[
+    [[5.5,12],"reach-forearm"],[[7.5,12.8],"reach-forearm"],[[9.5,13.6],"reach-forearm"],[[12.2,13.3],"reach-upper-arm"],
+    [[22.8,7.5],"ball-forearm"],[[23.3,6.4],"ball-forearm"],[[20.5,9.6],"ball-upper-arm"],[[19.2,9.8],"ball-upper-arm"],
+    [[9.85,24.2],"front-shin"],[[9.8,26.6],"front-shin"],[[9.8,27.7],"front-shin"],[[12,20.2],"front-thigh"],
+    [[11.3,20.6],"front-thigh"],[[22.4,23.7],"rear-shin"],[[24.8,23.9],"rear-shin"],[[26.2,25.8],"rear-shin"],
+    [[18.2,20.3],"rear-thigh"],[[17.5,19.2],"front-thigh"]
+  ],
+  "whole":{"native-path-8":"rear-shin","native-path-9":"front-shin"},
+  "unsafe":{"native-path-2":"同一肤色源 path 的多个子路径分处手臂和双腿","native-path-5":"同一亮橙源 path 含躯干、护腕和护膝",
+    "native-path-7":"手球。即使选择跟手持握，也不应作为前臂的皮肤或衣物","native-path-16":"头发在投球动作中不属于手或腿"},
+  "excluded":"袖山和短裤腰处的整件附着不清，不计入整件正负分母；(17.5,19.2) 位于前景浅灰短裤，按其可见前侧大腿计。",
+  "evaluation":"两法锁定 78e0b29，均用相同 512px 全幅静止 RGB、原生 ID 和相同 ONNX 张量，不输入作者部件名、骨或关节点。最近模型骨段和解析器属侧独列。原画为侧视，使用八条可见空间实例对预测骨段同类一一匹配；任一端点偏差超过画幅宽 10% 时计定位错误。源 SVG 仅用于可见材料分组。登记由 Codex 完成，未经创作者独立复核。"
+}
