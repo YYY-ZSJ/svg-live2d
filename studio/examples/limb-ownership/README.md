@@ -32,6 +32,12 @@ Studio 可对单人原画中的上臂、前臂、大腿和小腿分别提出人�
 
 盘腿图中一只手掌的默认整件候选为空。实跑实时编辑器时，显式选“人物右前臂”、核对皮肤并勾选局部确认后才写入绑定。工程同时保存模型原选项为空、作者所选肢体、参考轴来源与源指纹。一般结构重分析保留记录。源几何或样式修改后须重新测量。[舞者模型观测](followup/dance/inference.json) · [盘腿模型观测](followup/lotus/inference.json)
 
+## 新画风侧翻与原黑发角色
+
+固定提交 `031e6ce` 的算法，随后在 `91924fe` 先登记 Twemoji 倒立角色的 13 个局部点、7 个源绘片和 3 个负件。Twemoji 属于不同于 Noto 的创作团队。原画缺少判定面朝镜头或背向镜头的足够细节，因此用画面里的四条肢体实例独立评分，并保留解剖属侧的不确定性。匹配时原画参考关节只用于评分。17 个预测关节都有坐标；8 条轴配对后，端点最大误差 1.568 个原画单位，画幅为 36 × 36。按定位到的真实实例，独立输出局部 8/13、整件 2/7，剩余全部弃判；三个跨关节或跨躯干负件都弃判。最近骨段在这幅图取得局部 13/13、整件 7/7；解析器属侧加骨距分别取得 3/13、3/7。此图的主要瓶颈是可见材料判断和保守的末端覆盖。[首次登记](transfer/protocol.json) · [完整分项](transfer/cartwheel-scores.json) · [Twemoji 原作及版权归属](https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f938.svg) · [CC BY 4.0](transfer/LICENSE-GRAPHICS)
+
+既有黑发开发角色从登记的 17 MB 全幅原作重新推理。现有手和两腿的控制骨、源层名称、修正蒙皮均未作为推理输入。原 8 个位置中，7 个在 512px 分析画幅下实际落在所指源绘片上。按“手臂或腿”粗分类，距离基线 4 对 3 错，算法 2 对 5 弃。6 个可见膝带点只有 1 个得到腿部属侧，另一条腿的对照点得到相反属侧，整条膝带的连续属腿仍不能自动确认。该试验保留原有已确认的可编辑绑定；这里只公开来源摘要和匿名计数。[逐点匿名结果](transfer/private-anonymous.json) · [原接触与回放登记](../contact-evidence/README.md)
+
 从仓库根运行。完整权重路径与环境见项目视觉模块说明。局部观察文件可以是原稿用户坐标的二维数组，例如 `[[38,22],[55,71]]`。[本地模型准备](../../vision/README.md)
 
 ```powershell
@@ -42,6 +48,7 @@ node studio/cli.mjs serve dancer.json 4173
 node studio/cli.mjs pack studio/examples/limb-ownership/playback/cuff-and-shoe.svgrig.json cuff-player.html player
 python -B -X utf8 studio/test_limb_ownership.py .\肢体归属测量
 python -B -X utf8 studio/test_limb_binding.py .\肢体归属测量\dance\inference.json .\肢体归属回放
+python -B -X utf8 studio/test_limb_transfer.py .\肢体归属迁移
 ```
 
 HTTP 查询 `structure.limbMeasure` 传当前 `expectRevision`。将结果作为 `structure.limbImport.value` 后，可用以下事务预览或应用。首次绑定空源件的 `replace` 值均为空。将其他绘片接到已存在的参考骨时，可显式传入 `bone`。每次应用均走正式的 `structure.bindContact`，保留旧蒙皮与曲线检查、历史和源身份。
