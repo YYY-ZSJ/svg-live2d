@@ -1,0 +1,191 @@
+{
+  "study": "H06 fourth author, one new character and two separately scored contacts on the same cape",
+  "solverCommit": "f959461a39668bb4e4ec1ad36c30c098697ecfbe",
+  "solverLfSha256": {
+    "exposure-contour.mjs": "345d1a6c29127d9418ff80823d0ec3289f7c888792fa1e7f2e5fb1b3257c01e1",
+    "exposure-contour-dom.mjs": "b54caf2a224c3223e6b3324868bddbdd3fa1cb42d066702ba3af82fdd1f17053",
+    "exposure.mjs": "da1cd1db9ab5a6460961d2533a0b356b44e774d4cfc857a455ffee70e9939f94",
+    "exposure-commands.mjs": "0bace6c1661805cc6453d704a33dde9b20a97dd75862fa47fc328fa789064017",
+    "exposure-grid.mjs": "974494ca176a8d2e1437c460815915b9b505bede6391e48d792ab1e42ba8543b",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "motion": {
+    "duration": 2,
+    "frames": 17,
+    "fps": 8,
+    "keys": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "backParameter": "same"
+  },
+  "cases": {
+    "right-hem": {
+      "file": "Superheroine-Cosplay.svg",
+      "title": "Superheroine Cosplay – Anime Character",
+      "author": "DG-RA",
+      "license": "Openclipart public domain",
+      "url": "https://openclipart.org/detail/344311/superheroine-anime-character",
+      "download": "https://openclipart.org/download/344311",
+      "licenseRecord": "https://openclipart.org/share",
+      "sha256": "7cbbc9dab84cca8c711c36353dd13b4b7a53fa3c6e10fe30ef67ec5f9faa8a71",
+      "material": "path349",
+      "foreground": [
+        "g9959",
+        "g549",
+        "g553",
+        "path555",
+        "g561",
+        "path563",
+        "path565",
+        "g29380"
+      ],
+      "resolution": 168,
+      "pixels": 252,
+      "frontMove": [
+        48,
+        -5
+      ],
+      "backMove": [
+        -12,
+        4
+      ],
+      "edgeOffsetsLocalY": [
+        -4,
+        -2,
+        0,
+        2,
+        4
+      ],
+      "cut": {
+        "cx": 590,
+        "cy": 1493.1904220389627,
+        "radius": 8
+      },
+      "roi": [
+        [
+          578,
+          1481.1904220389627
+        ],
+        [
+          602,
+          1481.1904220389627
+        ],
+        [
+          602,
+          1505.1904220389627
+        ],
+        [
+          578,
+          1505.1904220389627
+        ]
+      ],
+      "view": [
+        555,
+        1458.1904220389627,
+        70,
+        70
+      ],
+      "basis": "右靴掠过披风连续斜下摆。整个人体前层保持原作者内部画序，相对后方披风平移。"
+    },
+    "left-fold": {
+      "file": "Superheroine-Cosplay.svg",
+      "title": "Superheroine Cosplay – Anime Character",
+      "author": "DG-RA",
+      "license": "Openclipart public domain",
+      "url": "https://openclipart.org/detail/344311/superheroine-anime-character",
+      "download": "https://openclipart.org/download/344311",
+      "licenseRecord": "https://openclipart.org/share",
+      "sha256": "7cbbc9dab84cca8c711c36353dd13b4b7a53fa3c6e10fe30ef67ec5f9faa8a71",
+      "material": "path349",
+      "foreground": [
+        "g9959",
+        "g549",
+        "g553",
+        "path555",
+        "g561",
+        "path563",
+        "path565",
+        "g29380"
+      ],
+      "resolution": 168,
+      "pixels": 252,
+      "frontMove": [
+        48,
+        -5
+      ],
+      "backMove": [
+        -12,
+        4
+      ],
+      "edgeOffsetsLocalY": [
+        -4,
+        -2,
+        0,
+        2,
+        4
+      ],
+      "cut": {
+        "cx": 340.50026,
+        "cy": 1479.1921,
+        "radius": 8
+      },
+      "roi": [
+        [
+          328.50026,
+          1467.1921
+        ],
+        [
+          352.50026,
+          1467.1921
+        ],
+        [
+          352.50026,
+          1491.1921
+        ],
+        [
+          328.50026,
+          1491.1921
+        ]
+      ],
+      "view": [
+        305.50026,
+        1444.1921,
+        70,
+        70
+      ],
+      "basis": "左靴遮住披风两段下摆交接处的原画折角。整个人体前层保持原作者内部画序，相对后方披风平移。"
+    }
+  },
+  "damagedInputsSha256": "5ea4e3652302ea22537c641db705fa329abeffed31a2bf2be6499853098a8c50",
+  "originalMaterialSha256": "fcbd8afa1e56808df12607f1f1231954e693a208b9710a2cdef0560809928caf",
+  "eligibility": {
+    "screenedFirst": {
+      "source": "Princess-One.svg",
+      "sha256": "bf9290946ef203b6c36701733188114bbe6663fc7efe2f38711f1b2b4e1cf07f",
+      "author": "chanellelloyd1",
+      "url": "https://openclipart.org/detail/293782/princess-one",
+      "download": "https://openclipart.org/download/293782",
+      "decision": "原图绿色裙子在这里与其他颜色沿边拼合。对画幅 x215..335, y248..408 以 0.5 单位采样，后画层与绿色裙片（原稿下标13）重叠的最大内切半径为0.5，未找到能容纳受控缺损的完整后层。只用于材料资格审查，没有运行求解器。"
+    },
+    "cape": "原始红披风有完整独立路径。原生 SVG 可见填色判读下，两处切口中心在被选前层内的覆盖半径至少 13 个画幅单位。8 单位裁孔沿用原有画序，不把阈值、折角类型或圆心传给求解器。"
+  },
+  "thresholds": {
+    "displayPremulAnyChannelOver8FractionMax": 0.01,
+    "largestBinaryHole8Connected": 4,
+    "largestSoftAlphaDeficitOver8Connected": 4,
+    "fullNeutralChangeAllowed": 0
+  },
+  "firstRun": "同一套冻结代码、17 个时刻、背景、视口及原画参照。右侧连续边和左侧折角的成品分别打分，未得到候选仍保存失误与工程。来源、归属、前后件和动作由 Codex 局部确认，两处属于同一个新角色。"
+}
