@@ -1,6 +1,6 @@
 {
-  "archiveSha256": "0c518fafda74724da25e0ec54aca3780a5a173de3f0bb2e827f088610372abe6",
-  "files": 634,
+  "archiveSha256": "50605250d678510e7f47901643f39e1bd5d709ca9e390f9c36877ecc3f4261b4",
+  "files": 741,
   "hashes": "passed",
   "browser": "158.0.8127.108",
   "networkRequests": 0,
@@ -412,6 +412,78 @@
         "333dff586c67742bd4918eec22ce4f086466cc02ba941f5157f93381ab1ac4c6"
       ],
       "reopenedRgbSha256": "7f2d07da3154e91571c8fe677b8f19c07a3e8cc9c56aee1205ebe9d087b63998"
+    },
+    {
+      "id": "cuff-and-shoes",
+      "sourceSvg": "e485d36ac47e82abdc4dda5c998d11280fdecd6e5648e265534e0ad40c3ed284",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 11,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "5c4ef4080bb9fa71a8a4e439ee41c481210343418f5ff2fe1833869c47daa52a",
+        "4800c45b42c6ddc56716e67cd8e100b86ebffc5e270d914f749da32f7abbf057",
+        "5c4ef4080bb9fa71a8a4e439ee41c481210343418f5ff2fe1833869c47daa52a"
+      ],
+      "reopenedRgbSha256": "4800c45b42c6ddc56716e67cd8e100b86ebffc5e270d914f749da32f7abbf057"
+    },
+    {
+      "id": "editable-hair-ink",
+      "sourceSvg": "8f9a638ceee5f809d3208afb0467276f7f10e4c9916f6a0aa16ea43e6ae328c6",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 15,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 288
+      },
+      "editorPlayerRgbSha256": [
+        "9f1bfd775a43e1452f6ed34d5f1039612f755b9496880d59b4acbf5377b1161f",
+        "a0e8faf03eae1410727af45a4da44a267140983656dae31f9411fefa9dfc63d8",
+        "9f1bfd775a43e1452f6ed34d5f1039612f755b9496880d59b4acbf5377b1161f"
+      ],
+      "reopenedRgbSha256": "a0e8faf03eae1410727af45a4da44a267140983656dae31f9411fefa9dfc63d8"
+    },
+    {
+      "id": "curved-collar",
+      "sourceSvg": "bc782c864ddb63fda4f30315170da257f324ef043a5af0eee046bf71009081e2",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 14,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 317,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "76e376adf9c15538093d2759ffbfc923f2e3db3f9a36190d4c97492b12efd0a7",
+        "247455f44820eb548e0f37c3b8734d12a51376607de6e3e6952c7b5754748a65",
+        "76e376adf9c15538093d2759ffbfc923f2e3db3f9a36190d4c97492b12efd0a7"
+      ],
+      "reopenedRgbSha256": "247455f44820eb548e0f37c3b8734d12a51376607de6e3e6952c7b5754748a65"
     }
   ]
 }
