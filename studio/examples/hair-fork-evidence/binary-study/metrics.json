@@ -1,0 +1,52 @@
+{
+  "rootSectionMaxSvg": 5.684341886080802e-14,
+  "forkSamples": 6370,
+  "forkSectionMaxSvg": 1.797546735911271e-13,
+  "firstSectionAngleDifferenceDegrees": 2.9515547443981437e-12,
+  "peakTipTravelSvg": 23.49734761468508,
+  "materialSamples": 735,
+  "materialP95": 0.3692865606194598,
+  "materialMax": 0.5889215103352967,
+  "opaqueSeamSamples": 4753,
+  "opaqueSeamMinAlpha": 6.423273195672908,
+  "opaqueSeamBelowFloor": 24,
+  "silhouetteSamples": 1078,
+  "silhouetteP95Px": 0.1973710230695627,
+  "silhouetteMaxPx": 0.26775424630643885,
+  "silhouetteMisses": [],
+  "assembly": "binary",
+  "framesChecked": 49,
+  "fps": 24,
+  "renderSide": 1024,
+  "neutralMaxPremultiplied": 0.0,
+  "neutralPixelsOver4": 0,
+  "loopMax": 0.0,
+  "playerExportMax": [
+    47.0,
+    255.0,
+    255.0
+  ],
+  "playerDisplayMax": [
+    0.4666748046875,
+    0.9882354736328125,
+    0.4666748046875
+  ],
+  "foldFrames": [],
+  "renderReadbackMedianMs": 795.0405000010505,
+  "renderReadbackP95Ms": 1512.7165799989598,
+  "browser": "158.0.8127.108",
+  "sourceSha256": "a3d8e94291d1b8abdb4719110a0ea1a68ccbaa716fa38d7c5a58f7da5597b45f",
+  "checks": {
+    "neutralOriginal": true,
+    "rootSection": true,
+    "fullFork": true,
+    "materialLandmarks": true,
+    "opaqueJoint": false,
+    "silhouette": true,
+    "freeTips": true,
+    "wrap": true,
+    "ordinaryPlayer": true,
+    "pngExport": false,
+    "folds": true
+  }
+}
