@@ -1,0 +1,18 @@
+{
+  "basis": "已看过 Noto、Twemoji 和 OpenMoji；以下是开发回归。Noto 盘腿附加条件只改动两踝，位置取自首测前提交 de9c4b6，不提供绘片属侧。原始双模型和强距离基线保持。",
+  "hypothesis": "可见前臂或小腿的两个关节落在同一真实源绘片的同一四连通域，且整域像狭长肢段并有其独立材料和原有局部属侧票时，可为域内被询问的位置提供证据。整件归属单独判断。",
+  "method": {
+    "eligibleAxes": ["forearm","shin"],
+    "bothEndpoints": "同一可见源对象及同一四连通分量",
+    "centerlineMinShare": 0.75,
+    "longitudinalQuantiles": [0.01,0.99],
+    "longitudinalRange": [-0.30,1.35],
+    "transverseP98MaxInBoneLengths": 0.30,
+    "validMaterialMinShare": 0.30,
+    "existingSameAxisMinShare": 0.20,
+    "existingOtherAxisMaxShare": 0.10,
+    "sharedSupport": "同一连通域同时支持两条合格轴时拒绝；原有高分竞争像素不改，不把头发、脸和道具扩为腿或臂"
+  },
+  "cases": ["Noto 舞者","Noto 盘腿原始输入","同一盘腿显式给两个踝位置","Twemoji 侧翻","OpenMoji 双手举重"],
+  "report": ["同一组登记的局部、整件、拒绑负件","纯模型与两踝条件分报","直接命中两个踝点的可见源绘片另计，扣除后汇报","贯通编辑器、CLI、回放后才能标为可用"]
+}
