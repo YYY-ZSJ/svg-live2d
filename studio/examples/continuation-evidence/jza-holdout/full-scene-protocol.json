@@ -1,0 +1,19 @@
+{
+  "experiment": "jza-full-scene-hair-endpoints-v1",
+  "preregisteredBeforeFullAnalysis": true,
+  "matcher": "6070fbd",
+  "source": "protocol.json",
+  "scope": "This author has already been scored for pairing given anonymous visible strokes and a known mask. These full-scene experiments diagnose the conditional-to-end-to-end gap; they are not a second independent author or a second blind test.",
+  "fixtures": "Use all four sealed occluders and all seven original paths. In the original stacking slots replace each selected path by its anonymous visible fragments, retaining source geometry and paint for all other artwork. Put the original alpha occluder at the front of the common layer1. Use the whole original viewBox and the actual nonhair material/color of the source and foreground. Source outside mask must match the original within 8/255; separately report antialiased edge observations and any within-mask mismatch.",
+  "size": "Set original native viewBox, analyze at long side 864 with the same aspect ratio, no extra recrop. Analyze white-matted RGB. The exact browser output dimensions and source fingerprints are recorded per input.",
+  "blinding": "Visual analysis receives the flattened RGB. The existing ID pass may associate a detected fragment with a source painted object; it never receives the author's occluded path, reference pair, true local mask, or scoring endpoints. Layer organization, previous rig and path names are excluded as semantic hints. Record the subset for which paint is actually visible.",
+  "controls": [
+    "Supplied anonymous fragments and observed occluder in the registered close-up (previous first pass).",
+    "Supplied anonymous fragments with the parser's predicted occluder in the same fixture coordinate frame (all four rules at 96/192).",
+    "Same original full-scene RGB and visible luminance extractor with parser-predicted materials; score actual saved source connections and report number of strokes/alternatives before and after source association."
+  ],
+  "methods": "Use the existing 19-class See-through model for full-scene tests. Its material-level occluder is visible non-hair/non-unknown foreground. Compare the existing sampled-fraction, single-interval and single-interval-wide settings exposed to the editor. For the controlled mask swap, change only the mask, never the truth.",
+  "scoring": "Score unordered distinct source fragment IDs for the 13 registered pairs, counting a true pair once; report proposals involving at least one registered target that do not match the reference, misses, and proposals involving neither. Missing classifications and endpoints count against recall, including zero accepted pairs. Report actual owned candidate count per case. Report raw candidates prior to SVG-owner filtering, alpha-mask cover/IoU on the known hand and candidate endpoints, actual long-side and effective search limit. Held-out correctness for a pair's endpoints does not establish the exact hidden centerline or new paint.",
+  "output": "Produce editable full scenes, a representative candidate project with the linked original SVG source, input hashes, numerical results/overlays and executable reproduction. If full-scene analysis cannot generate a link, keep that failure and keep the locally confirmed candidate/replay separate.",
+  "criterion": "Claim end-to-end support on this test only if at least 80 percent of the 13 reference pair identities are proposed and at most 8 percent of counted candidate pairs are wrong. Record abstentions and sampling bounds regardless of outcome; broader product thresholds continue to apply."
+}
