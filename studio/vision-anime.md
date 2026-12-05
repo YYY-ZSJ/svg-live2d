@@ -69,3 +69,22 @@ node studio/cli.mjs review-anime wuhon.svgrig.json paint-only.json --without-exp
 ```
 
 如果已保存同一源指纹、同一 RGB 的自然人 `material-consensus` 候选，CLI 的 `--expert-file prior-candidates.json` 可以复用它。每个判断的原始投票、复核条件、先前分类和可见画色来源保存在 `parts[].materialReview`。视窗截面只是可见动作中的转轴假设。[可重开的确认示例](structure-evidence/anime-see-through/review-editor/README.md)
+
+## 将独立原画笔触接到同一块表面
+
+已绑定填色后，在「结构分析与局部确认」展开「让原画线稿随填色运动」，输入填色路径 ID 或从画布选取。点击「测量邻近笔触」会在本机按源绘制件测量边缘贡献。界面会区别整条可选的细线、还需要局部复核的笔触、共同覆盖同一区域的同色填料，以及证据不足的宽面。选中绘片、填写依据，即可预览或应用。需要避开耳朵、袖缝或选择超出填色的梢端时，在原画上依次点击圈选，并启用「采用圈内整段笔触」。离线 HTML 可读入 CLI 生成的测量 JSON。[两个真实角色的四条件回放](structure-evidence/anime-see-through/ink-companions/README.md)
+
+```powershell
+node studio/cli.mjs ink-companions actor.svgrig.json ink.json --owner hair
+node studio/cli.mjs ink-companions actor.svgrig.json ink-local.json --owner hair --target outline --polygon '[[40,14],[83,14],[83,140],[40,140]]' --use-drawn-region
+```
+
+读取测量 JSON 后调用 `structure.bindInk`。主体来自测量的 `owner`，`selections` 提供已核对的 `target` 和 `whole` 或 `local`。实时服务同样提供 `structure.inkMeasure`。通过 `structure.unbindInk` 传入 `rig.inkBindings` 中的连接 ID 可以解除连接。源画、编辑坐标或资源改变后需要重新测量。测量默认长边 768 px，候选限制为一个区域内 72 个绘片，复杂场景可用 `--target` 指定候选。
+
+```powershell
+$measure = Get-Content -Raw -Encoding utf8 ink-local.json | ConvertFrom-Json
+$op = @{op='structure.bindInk';evidence=$measure;selections=@(@{target='outline';mode='local'});note='该段为发束外缘，袖缝在选区之外'}
+$op | ConvertTo-Json -Depth 32 -Compress | node studio/cli.mjs apply actor.svgrig.json -
+```
+
+局部连接在 SVG 内保留原路径和可编辑的选区路径，运行时按实际位移切换完整原件和两块互补裁剪。刚性连接引用主体的当前权重，曲线与加权网格使用同一材质映射。浏览器按 SVG 的 `use` 和 `clipPath` 执行原画实例及其剪裁。滤镜、混合模式、既有外部实例引用和分辨率不足的细线会限制归属判断。局部选区的单位是静止 SVG 坐标，条件变化后可重新测量并连接。[SVG 2 实例与样式](https://www.w3.org/TR/SVG2/struct.html#UseElement) · [CSS Masking 的裁剪定义](https://www.w3.org/TR/css-masking-1/#the-clip-path)

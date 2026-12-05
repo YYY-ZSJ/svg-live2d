@@ -1,9 +1,9 @@
 {
-  "fileOperations": 133,
+  "fileOperations": 137,
   "offline": {
     "editor": {
-      "operations": 133,
-      "queries": 23,
+      "operations": 137,
+      "queries": 24,
       "previewAndRestore": [
         "blue",
         "red",
@@ -11,8 +11,8 @@
       ]
     },
     "player": {
-      "operations": 133,
-      "queries": 23,
+      "operations": 137,
+      "queries": 24,
       "previewAndRestore": [
         "blue",
         "red",
@@ -20,11 +20,12 @@
       ]
     }
   },
-  "httpOperations": 140,
+  "httpOperations": 145,
   "httpOnly": [
     "structure.animeRefine",
     "structure.animeVision",
     "structure.fromRaster",
+    "structure.inkMeasure",
     "structure.nativeMeasure",
     "structure.reviewPaint",
     "structure.vision",

@@ -16,6 +16,7 @@ import {refinePositions} from './skin-refinement.mjs';
 import {foldedFaces} from './skin-topology.mjs';
 import {makeDeformers} from './modeling-deformers.mjs';
 import {bindSharedEdges,placeSharedEdges} from './skin-shared-edge.mjs';
+import {mountInkPartitions} from './ink-partition-dom.mjs';
 
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
 const baseScreen=r=>mul(six((r.tiles?.holder.parentElement??r.node.parentElement).getScreenCTM()),r.local);
@@ -120,12 +121,17 @@ export function mountModeling(svg,model) {
     const node=svg.getElementById(id);if (!node) throw Error('找不到绑定绘图对象 '+id);return node;
   };
   const slots=rig.slots??[],ids=new Set([...(rig.forms??[]).map(f=>f.target),...(rig.skins??[]).map(s=>s.target),
-    ...(rig.curves??[]).map(c=>c.target),...(rig.meshLinks??[]).map(l=>l.target),...deformers.targets.keys(),...slots.flatMap(s=>Object.values(s.choices))]);
-  const records=[];
+    ...(rig.curves??[]).map(c=>c.target),...(rig.meshLinks??[]).map(l=>l.target),...(rig.inkBindings??[]).map(r=>r.piece??r.target),
+    ...deformers.targets.keys(),...slots.flatMap(s=>Object.values(s.choices))]);
+  const records=[],inkPieces=mountInkPartitions(svg,rig);
   if (ids.size) {
     const spaces=sourceSpace(svg),instances=authoredInstances(svg);
     for (const id of ids) records.push(surfaceRecord(id,get,spaces,rig,svg,instances));
     const byId=new Map(records.map(r=>[r.id,r]));
+    for(const ink of rig.inkBindings??[]){
+      const moving=byId.get(ink.piece??ink.target),owner=byId.get(ink.owner);
+      if(ink.binding==='shared-weights')moving.skin={weights:owner.skin.weights};
+    }
     for(const [id,sheet] of makeCurveSheets(curves.items)){
       const r=byId.get(id);r.curveSheet=sheet;
       r.skin={...r.skin,mesh:curveMesh(r,sheet.mesh)};
@@ -187,6 +193,7 @@ export function mountModeling(svg,model) {
       const result=r.link?linkedSurface(r,masterPoints.get(r.link.master),mul(invert(base),screen),ancestor):
         sampleSurface(r,pose,skeleton,ancestor,{curveVertices:r.curveSheet?.posed(curvePose)??curvePose.get(r.curve?.id)?.vertices,weldTo:weld,controls:controlPose,fitEdges});
       absolute.set(r,result.absolute);
+      inkPieces.get(r.id)?.(result);
       showSurface(r,result,visible.get(r.id),ensureMesh);
       if(r.hasLinks){
         const localToSvg=mul(toSvg,base);masterPoints.set(r,result.posedVertices.map(p=>at(localToSvg,p)));

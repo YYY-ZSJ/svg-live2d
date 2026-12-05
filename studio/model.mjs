@@ -9,6 +9,7 @@ import {planModeling} from './modeling-commands.mjs';
 import {transferKey} from './keyform-transfer.mjs';
 import {bindContinuation,detachContinuation} from './hair-continuation.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
+import {checkInkBindings,planInkBindings} from './ink-companions.mjs';
 import {planContactBinding} from './contact-binding.mjs';
 import {bindSourceStroke} from './source-stroke-record.mjs';
 import {planInterop} from './interop-data.mjs';
@@ -73,7 +74,7 @@ function plan(model,index,cmd) {
     if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
     return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
   }
-  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planStructure,planContactBinding,planExposure,planViewCorrection,planViewKey,planResources,planInterop,planVector];
+  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planInkBindings,planStructure,planContactBinding,planExposure,planViewCorrection,planViewKey,planResources,planInterop,planVector];
   let deltas;
   for(const handler of handlers){deltas=handler(model,index,cmd);if(deltas)break;}
   if (!deltas) throw Error('未知文档命令 '+cmd.op);
@@ -103,7 +104,7 @@ export function documentSession(model) {
     index.clear();for(const [id,n] of updated) index.set(id,n);dirty=false;
   }
   function validate(auditSources=false) {
-    syncIndex();validateView(model.view);checkedPose(model.rig,model.pose);validateBindings(model,index);
+    syncIndex();validateView(model.view);checkedPose(model.rig,model.pose);validateBindings(model,index);checkInkBindings(model,index);
     validateMotion(model,index);validateDrivers(model);validateModeling(model.rig,index,model.source.svg);checkStructure(model,index);validateResources(model);validateExposure(model,index);validateViewCorrections(model,index,auditSources);validateViewShapes(model.rig);
   }
   validate(true);

@@ -2,6 +2,7 @@ import {mountEndpointPicker} from './hair-endpoint-panel.mjs';
 import {readBase64File} from './import-browser.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
 import {mountAnimeReview} from './vision-anime-panel.mjs';
+import {addInkPanel} from './ink-companion-panel.mjs';
 import {addStructureComparison} from './structure-compare-panel.mjs';
 import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
@@ -103,6 +104,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,notify});
+  addInkPanel(panel,{model,selected,service,preview,dispatch,notify});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
   continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
   picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});

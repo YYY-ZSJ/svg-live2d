@@ -9,6 +9,7 @@ const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
   'structure.animeRefine':fileURLToPath(new URL('./vision_anime_refine.py',import.meta.url)),
+  'structure.inkMeasure':fileURLToPath(new URL('./vision_ink_companions.py',import.meta.url)),
   'structure.reviewPaint':fileURLToPath(new URL('./vision_review.py',import.meta.url)),
   'structure.nativeMeasure':fileURLToPath(new URL('./vision_native_orders.py',import.meta.url))
 };
@@ -39,6 +40,20 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.inkMeasure'){
+      if(typeof options.owner!=='string'||!options.owner)throw Error('需要主体源 path 的 ID');
+      args.push('--owner='+options.owner);
+      if(options.polygon!==undefined)args.push('--polygon',JSON.stringify(options.polygon));
+      if(options.useDrawnRegion!==undefined){
+        if(typeof options.useDrawnRegion!=='boolean')throw Error('useDrawnRegion 应为布尔值');
+        if(options.useDrawnRegion)args.push('--use-drawn-region');
+      }
+      if(options.side!==undefined)args.push('--side',String(options.side));
+      if(options.targets!==undefined){
+        if(!Array.isArray(options.targets)||options.targets.some(id=>typeof id!=='string'||!id))throw Error('候选线稿应为源 ID 列表');
+        args.push(...options.targets.map(id=>'--target='+id));
+      }
+    }
     if(operation==='structure.nativeMeasure'&&options.materials!==undefined){
       if(typeof options.materials!=='boolean')throw Error('materials 应为布尔值');
       if(options.materials)args.push('--materials');
