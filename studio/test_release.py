@@ -1,6 +1,7 @@
 """Verify contents, rebuild the shipped player and edit/save/reopen each project offline."""
 import argparse
 import hashlib
+import io
 import json
 import subprocess
 import tempfile
@@ -44,6 +45,22 @@ def observations(page,times):
     return page.evaluate('ts=>ts.map(t=>{const r=studio.seek(t);return {pose:r.pose,physics:r.physics,occlusion:r.occlusion};})',times)
 
 
+def drawing_digests(page,size,times):
+    from PIL import Image
+    from observe import CAPTURE_CSS,screenshot
+    original=page.viewport_size;style=page.add_style_tag(content=CAPTURE_CSS)
+    try:
+        page.set_viewport_size(size);page.evaluate("document.body.classList.add('capture')")
+        hashes=[]
+        for moment in times:
+            if moment is not None:page.evaluate("t=>studio.seek(t)",moment)
+            image=Image.open(io.BytesIO(screenshot(page))).convert('RGB')
+            hashes.append(hashlib.sha256(image.tobytes()).hexdigest())
+        return hashes
+    finally:
+        page.evaluate("document.body.classList.remove('capture')");style.evaluate("el=>el.remove()");page.set_viewport_size(original)
+
+
 def opened(ctx,html):
     page=ctx.new_page();page.goto(html.as_uri());page.wait_for_function('!!window.studio');page.evaluate('studio.pause()')
     assert page.locator('#drawing > svg').count()==1,'渲染目标中缺少 SVG'
@@ -63,6 +80,9 @@ def browser_project(ctx,root,p,work):
     svg_digest=ui.evaluate("""async()=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(studio.source()))),n=>n.toString(16).padStart(2,'0')).join('')""")
     assert svg_digest==hashlib.sha256(source.read_bytes()).hexdigest()
     expected=observations(ui,times);assert expected==observations(player,times)
+    w,h=model['view'][2:];size={'width':max(1,round(384*w/max(w,h))),'height':max(1,round(384*h/max(w,h)))}
+    pixels=drawing_digests(ui,size,times)
+    assert pixels==drawing_digests(player,size,times),f"两种入口的同姿态 RGB 不同 {p['id']}"
     # An authoring edit must traverse the same dispatcher and survive a real download.
     loop=model['animation'].get('loop',True);before=ui.evaluate('studio.snapshot().history.cursor')
     ui.evaluate("value=>studio.dispatch({op:'motion-settings',loop:value})",not loop)
@@ -70,26 +90,32 @@ def browser_project(ctx,root,p,work):
     ui.locator('#undo').click();assert ui.evaluate('studio.snapshot().history.cursor')==before
     ui.locator('#redo').click();assert ui.evaluate('studio.snapshot().history.cursor')==before+1
     after=ui.evaluate('t=>studio.seek(t)',times[1]);saved=work/'重新保存.svgrig.json'
+    saved_pixels=drawing_digests(ui,size,[None])
     with ui.expect_download() as downloading:ui.locator('#save').click()
     downloading.value.save_as(saved);ui.close();player.close()
     saved_model=json.loads(saved.read_text(encoding='utf-8'));assert saved_model['animation']['loop']==(not loop)
     assert saved_model.get('resources',{})==model.get('resources',{})
     repacked=work/'保存后关闭再打开.html';cli(root,'pack',saved,repacked,'editor');reopened=opened(ctx,repacked)
     restored=reopened.evaluate('studio.observe()');assert after['pose']==restored['pose'] and after['physics']==restored['physics']
+    assert saved_pixels==drawing_digests(reopened,size,[None]),f"重开后的首个静止画面不同 {p['id']}"
     reopened.close()
     return {'id':p['id'],'sourceSvg':svg_digest,'repackedEditorPlayer':'byte-identical','poseSamplesSeconds':times,
-            'resources':len(p['resources']),'editedRevision':saved_model['revision'],'undoRedo':True,'downloadReopen':True}
+            'resources':len(p['resources']),'editedRevision':saved_model['revision'],'undoRedo':True,'downloadReopen':True,
+            'captureSize':size,'editorPlayerRgbSha256':pixels,'reopenedRgbSha256':saved_pixels[0]}
 
 
 def verify(archive,hash_only=False):
+    with Path(archive).open('rb') as payload:
+        archive_hash=hashlib.file_digest(payload,'sha256').hexdigest()
     if hash_only:
         manifest=validate_zip(archive,None)
-        return {'files':len(manifest['files']),'hashes':'passed','browser':'not-run'}
+        return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':'not-run'}
     from playwright.sync_api import sync_playwright
     from observe import browser_for
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp).resolve();root=tmp/'断网测试 空目录';root.mkdir();work=tmp/'隔离重开';work.mkdir();manifest=validate_zip(archive,root)
         with sync_playwright() as api, browser_for(api) as browser:
+            browser_version=browser.version
             ctx=browser.new_context(accept_downloads=True,viewport={'width':1250,'height':800},offline=True);external=[]
             def request(req):
                 u=urlsplit(req.url)
@@ -100,7 +126,7 @@ def verify(archive,hash_only=False):
             assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects']);menu.close()
             reports=[browser_project(ctx,root,p,work) for p in manifest['projects']]
             if external:raise ValueError('离线页面尝试加载外部依赖 '+str(external[:3]))
-    return {'files':len(manifest['files']),'hashes':'passed','networkRequests':len(external),'projects':reports}
+    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'projects':reports}
 
 
 if __name__=='__main__':

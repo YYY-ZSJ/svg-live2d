@@ -171,7 +171,7 @@ function loadProject(m) {
   const w=m.workspace??{};selected=w.selected??m.inspection?.selected??[...session.index].find(([,n])=>n[0]==='path')?.[0];
   pointIndex=w.point??m.inspection?.point??0;time=w.time??0;mode=w.mode??'pose';
   $('docTitle').textContent=m.title;$('workTitle').textContent=m.title;document.title=m.title+' · SVG Live2D Studio';
-  $('viewLabel').textContent=editor?'头部工作区':'动画回放';if(!m.rig.bone)$('viewLabel').textContent='SVG 工作区';
+  $('viewLabel').textContent=editor?'SVG 角色工作区':'动画回放';
   timelineSettings();refreshPanels();
   controls();if(mode==='animation')seek(time);else display(m.pose);
   inspector();layers();historyState();notify(m.source.name+'  ·  SVG');

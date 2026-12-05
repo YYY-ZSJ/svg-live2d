@@ -42,3 +42,5 @@ node --test studio/test_resources.mjs
 ```
 
 接口范例 `{"op":"resource-set","uri":"art/ink.png","mime":"image/png","data":"…文件字节的 base64…"}` 接受可选的 `sha256`。`{"op":"resource-attach","id":"image1","uri":"art/ink.png"}` 为现有图像切换内容，`uri:null` 可解除。`{"op":"resource-remove","uri":"art/ink.png"}` 删除表项。浏览器内调用 `studio.resources("art/ink.png")` 可读取 MIME、字节数、SHA-256 和源 SVG 引用 ID。随包代码包含 `studio/vision` 的视觉分析模块和依赖清单。历史回归素材可按文件名在源码仓库核对。[示例工程与研究素材](https://github.com/YYY-ZSJ/svg-live2d/tree/main/studio/examples)
+
+在正式发行的五个工程上，验收固定每个画幅的长边为 384 px，短边按原比例计算。程序记录开始、中途和结束时的 RGB 摘要，并比较编辑器与播放器。保存后在新页面直接读取停帧，验证已保存的视图和求值状态。ZIP 和原生源工程另有独立 SHA-256，断网请求数与实际浏览器版本写入验收记录。[发行包及验收记录](../examples/studio-2d5/README.md)
