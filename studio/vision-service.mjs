@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
+  'structure.footwearReview':fileURLToPath(new URL('./vision_footwear.py',import.meta.url)),
   'structure.limbMeasure':fileURLToPath(new URL('./limb_ownership.py',import.meta.url)),
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
   'structure.animeRefine':fileURLToPath(new URL('./vision_anime_refine.py',import.meta.url)),

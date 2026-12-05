@@ -1,0 +1,199 @@
+"""Review visible footwear on editable SVG paints with a local, optional ATR parsing expert."""
+import argparse
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from time import perf_counter
+
+import cv2
+import numpy as np
+
+from vision_anime_limb import face_paints
+from vision_capture import grab
+from vision_review import HERE, MAX_COLOR_DISTANCE, appearance, visible_part_pixels
+from vision_structure import Models
+from models import JOINTS, PARTS, SCORE_FLOOR, foreground_box
+from weights import FILES
+
+NETWORK_SIDE = 512
+CROP_MARGIN = .15
+MIN_VISIBLE = 6
+MIN_SHOE_MEAN = .45
+MIN_VIEW_CONSENSUS = .55
+MIN_DOMINANT_SHARE = .65
+DISTAL_RADIUS = .15
+SIDE_MARGIN = .20
+MIN_BILATERAL_SHARE = .15
+MAX_NONSHOE_MEAN = .15
+MIN_CROP_COVERAGE = .90
+SIDES = ('left', 'right')
+
+
+def shoe_channels(probabilities):
+    shoes = probabilities[..., [PARTS.index(side+'_shoe') for side in SIDES]]
+    other = probabilities.copy()
+    other[..., [PARTS.index(side+'_shoe') for side in SIDES]] = 0
+    # Both sides are the same material. Compare against symmetric bare limbs and all other individual classes.
+    competing = other.max(axis=2)
+    for pair in (('left_leg', 'right_leg'), ('left_arm', 'right_arm')):
+        competing = np.maximum(competing, other[..., [PARTS.index(label) for label in pair]].sum(axis=2))
+    return np.dstack((shoes, competing, np.ones_like(competing)))
+
+
+def observe_views(rgb, models):
+    h, w = rgb.shape[:2]
+    full = models.probabilities(rgb)
+    ph, pw = full.shape[:2]
+    box = foreground_box(1-full[..., 0]) * np.array([(w-1)/max(1,pw-1), (h-1)/max(1,ph-1)]*2)
+    center = (box[:2]+box[2:])/2
+    extent = (1+CROP_MARGIN)*max(box[2:]-box[:2]+1)
+    scale = NETWORK_SIDE/max(1,extent)
+    matrix = np.float32([[scale,0,NETWORK_SIDE/2-scale*center[0]], [0,scale,NETWORK_SIDE/2-scale*center[1]]])
+    border = tuple(float(i) for i in np.median(np.vstack((rgb[0],rgb[-1],rgb[:,0],rgb[:,-1])),axis=0))
+    square = cv2.warpAffine(rgb,matrix,(NETWORK_SIDE,NETWORK_SIDE),borderValue=border)
+    views = {'original': cv2.resize(shoe_channels(full),(w,h))}
+    for name, image in [('square',square),('mirror',square[:,::-1])]:
+        values = shoe_channels(models.probabilities(image))
+        if name == 'mirror':
+            values = values[:,::-1,[1,0,2,3]]
+        views[name] = cv2.warpAffine(values,matrix,(w,h),flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    poses, _, turn = models.orientations(rgb,box)
+    points, scores = poses[turn]
+    ankles = {}
+    for side in SIDES:
+        i = JOINTS.index(side+'_ankle')
+        if scores[i] >= SCORE_FLOOR:
+            ankles[side] = {'xy':points[i].tolist(),'response':round(float(scores[i]),4)}
+    settings = {'subjectBox':box.tolist(),'cropSourceToNetwork':matrix.tolist(),'poseQuarterTurns':int(turn),
+                'ankles':ankles,'ankleRadius':DISTAL_RADIUS*float(np.linalg.norm(box[2:]-box[:2]))}
+    return views, settings
+
+
+def score_view(values):
+    valid = values[:,3]>=.99
+    coverage = float(valid.mean())
+    if not valid.any():
+        return {'shoe':0.,'dominantShare':0.,'left':0.,'right':0.,'cropCoverage':0.}
+    values = values[valid]
+    shoe = values[:,0]+values[:,1]
+    return {'shoe':round(float(shoe.mean()),4),'dominantShare':round(float((shoe>values[:,2]).mean()),4),
+            'left':round(float(values[:,0].mean()),4),'right':round(float(values[:,1].mean()),4),'cropCoverage':round(coverage,4)}
+
+
+def infer_side(samples, scores, distance, radius):
+    deltas = [samples[v][:,0]-samples[v][:,1] for v in ('square','mirror')]
+    reliable = [(deltas[0]*sign>=SIDE_MARGIN) & (deltas[1]*sign>=SIDE_MARGIN) for sign in (1,-1)]
+    if all(mask.mean()>=MIN_BILATERAL_SHARE for mask in reliable):
+        return None,'both-sides-in-source-paint'
+    for current, opposite in [('left','right'),('right','left')]:
+        if current not in distance or np.mean(distance[current]<=radius)<MIN_DOMINANT_SHARE:
+            continue
+        both = all(scores[v][current]-scores[v][opposite]>=SIDE_MARGIN for v in ('square','mirror'))
+        if both and (opposite not in distance or np.median(distance[current])<np.median(distance[opposite])):
+            return current,'mirror-side-and-nearest-ankle'
+    return None,'side-or-ankle-ambiguous'
+
+
+def evaluate_paint(pixels, shape, views, context, face_match):
+    samples = {name:values.reshape(-1,4)[pixels] for name,values in views.items()}
+    scores = {name:score_view(values) for name,values in samples.items()}
+    a,b = scores['square'],scores['mirror']
+    y,x = np.unravel_index(pixels,shape)
+    xy = np.column_stack((x,y))
+    distance = {s:np.linalg.norm(xy-p['xy'],axis=1) for s,p in context['ankles'].items()}
+    radius = context['ankleRadius']
+    coverage = float((np.min(list(distance.values()),axis=0)<=radius).mean()) if distance else 0.
+    decision, reason, side, side_reason = 'unknown','score-disagreement',None,None
+    if len(pixels)<MIN_VISIBLE:
+        reason = 'insufficient-visible-paint'
+    elif min(a['cropCoverage'],b['cropCoverage'])<MIN_CROP_COVERAGE:
+        reason = 'outside-parser-view'
+    elif max(a['shoe'],b['shoe'])<=MAX_NONSHOE_MEAN:
+        decision, reason = 'other','both-context-views-low'
+    elif min(a['shoe'],b['shoe'])>=MIN_SHOE_MEAN and (a['shoe']+b['shoe'])/2>=MIN_VIEW_CONSENSUS:
+        if min(a['dominantShare'],b['dominantShare'])<MIN_DOMINANT_SHARE:
+            reason = 'mixed-source-paint'
+        elif coverage<MIN_DOMINANT_SHARE:
+            reason = 'insufficient-ankle-support'
+        elif face_match:
+            reason = 'source-paint-matches-face'
+        else:
+            decision, reason = 'shoe','paired-context-and-visible-ankle'
+            side,side_reason = infer_side(samples,scores,distance,radius)
+    return {'decision':decision,'reason':reason,'sideHypothesis':side,'sideReason':side_reason,'facePaintMatch':face_match,
+            'visiblePixels':len(pixels),'ankleCoverage':round(coverage,4),'views':scores}
+
+
+def review(model, rgb, codes, table, models):
+    structure = copy.deepcopy(model['structure'])
+    pixels = visible_part_pixels(model,codes,table)
+    styles = appearance(model,codes,table,rgb,by_part=pixels)
+    skin = face_paints(structure['parts'],styles)
+    for p in structure['parts']:
+        if p['id'] in styles and p['kind'] in ('face','skin') and p['status']=='confirmed':
+            skin[p['id']] = styles[p['id']][0]
+    started = perf_counter()
+    views, context = observe_views(rgb,models)
+    counts = {}
+    for part in structure['parts']:
+        if part['status'] in ('confirmed','rejected') or part['id'] not in pixels:
+            continue
+        previous = part.pop('footwearReview',None)
+        if previous:
+            part.update(previous['original'])
+        if 'anchorCandidates' in part:
+            part['anchorCandidates'] = [a for a in part['anchorCandidates'] if a.get('basis')!='predicted-foot-ankle']
+        sample = styles.get(part['id'])
+        match = next((key for key,col in skin.items() if sample is not None and np.linalg.norm(sample[0]-col)<=MAX_COLOR_DISTANCE),None)
+        result = evaluate_paint(pixels[part['id']],codes.shape,views,context,match)
+        result['original'] = {k:part[k] for k in ('kind','confidence','status')}
+        part['footwearReview'] = result
+        decision = result['decision']
+        counts[decision] = counts.get(decision,0)+1
+        if decision=='shoe':
+            part.update(kind='accessory',status='candidate',confidence=min(result['views'][v]['shoe'] for v in ('square','mirror')))
+            side = result['sideHypothesis']
+            if side:
+                root = np.asarray(context['ankles'][side]['xy'])
+                yy,xx = np.unravel_index(pixels[part['id']],codes.shape)
+                tip = np.array([np.mean(xx),np.mean(yy)])
+                origin, scale = np.array(model['view'][:2]), np.array(model['view'][2:])/np.array(codes.shape[::-1])
+                if np.linalg.norm(tip-root)>1:
+                    axis = {'root':(origin+root*scale).tolist(),'tip':(origin+tip*scale).tolist(),'basis':'predicted-foot-ankle'}
+                    part.setdefault('anchorCandidates',[]).append(axis)
+    structure['sourceRevision'] = model['revision']
+    structure['footwearReview'] = {'method':'atr-paired-shoes-context-v1','coordinates':'source-raster-pixels',
+                                  'context':context,'counts':counts,'seconds':round(perf_counter()-started,4),
+                                  'weightsSha256':{k:FILES[k][1] for k in ('parsing.onnx','pose.onnx')},
+                                  'scope':'visible shoe candidates; socks and concealed surfaces have no independent label'}
+    return structure
+
+
+def run(project):
+    model = json.loads(project.read_bytes())
+    structure = model.get('structure') or {}
+    fp = json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint',str(project)]))['sha256']
+    if structure.get('sourceFingerprint')!=fp:
+        raise ValueError('请先对当前 SVG 生成并导入结构候选')
+    ref = structure.get('reference',{})
+    side = max(ref.get('pixelSize',[640]))
+    if not 64<=side<=2048:
+        raise ValueError('需要长边 64 至 2048 的可见源画分析')
+    rgb,codes,table = grab(project,model['view'],side,offline=True)
+    if ref.get('rgbSha256') and hashlib.sha256(rgb.tobytes()).hexdigest()!=ref['rgbSha256']:
+        raise ValueError('当前源画与上游候选的 RGB 摘要不一致，请重新分析')
+    return review(model,rgb,codes,table,Models(offline=True))
+
+
+if __name__=='__main__':
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('input',type=Path)
+    ap.add_argument('output',type=Path)
+    args = ap.parse_args()
+    if args.input.resolve()==args.output.resolve():
+        ap.error('请将候选保存到独立文件')
+    result = run(args.input)
+    args.output.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),'utf8')
+    print(json.dumps(result['footwearReview'],ensure_ascii=False))
