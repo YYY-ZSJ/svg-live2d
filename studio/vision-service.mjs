@@ -48,13 +48,10 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
         throw Error('需要已有曲线规则和 1–8192 的输出宽高');
       args.push('--rule='+options.rule,'--width',String(options.width),'--height',String(options.height));
     }
-    if(operation==='structure.limbMeasure'&&options.terminals!==undefined){
-      if(typeof options.terminals!=='boolean')throw Error('terminals 应为布尔值');
-      if(options.terminals)args.push('--terminals');
-    }
-    if(operation==='structure.limbMeasure'&&options.localSpan!==undefined){
-      if(typeof options.localSpan!=='boolean')throw Error('localSpan 应为布尔值');
-      if(options.localSpan)args.push('--local-span');
+    if(operation==='structure.limbMeasure')for(const [key,flag] of Object.entries({
+      terminals:'--terminals',localSpan:'--local-span',visibleOverlap:'--visible-overlap'})){
+      if(options[key]!==undefined&&typeof options[key]!=='boolean')throw Error(key+' 应为布尔值');
+      if(options[key])args.push(flag);
     }
     if(operation==='structure.limbMeasure'&&options.points!==undefined){
       const points=options.points;

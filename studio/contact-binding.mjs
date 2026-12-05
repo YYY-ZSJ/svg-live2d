@@ -3,7 +3,7 @@ import {planModeling} from './modeling-commands.mjs';
 import {checkCage} from './modeling-check.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {normalizedWeights} from './skin-weights.mjs';
-import {spanPoint,matchesSpanVertex} from './limb-local-pin.mjs';
+import {spanPoint,matchesSpanVertex,pinEvidence} from './limb-local-pin.mjs';
 
 export function contactWeights(mesh,anchors,bones){
   checkCage(mesh);
@@ -103,8 +103,10 @@ export function planContactBinding(model,index,cmd){
     if(reviewedJoints.length)review.limb.reviewedJoints=[...reviewedJoints];
     if(cmd.limbChoice.point){
       const row=spanPoint(report,cmd.target,cmd.limbChoice.point),vertex=cmd.limbChoice.vertex;
-      if(row.selected!==segment||!matchesSpanVertex(row.spanEvidence.materialFrame,next?.mesh?.vertices[vertex]))throw Error('局部接触顶点与观测不符');
-      review.limb.local={xy:[...row.xy],material:[...row.spanEvidence.materialFrame.point],method:report.localMethod,vertex};
+      const frame=pinEvidence(row).materialFrame;
+      if(row.selected!==segment||!matchesSpanVertex(frame,next?.mesh?.vertices[vertex]))throw Error('局部接触顶点与观测不符');
+      review.limb.local={xy:[...row.xy],material:[...frame.point],method:row.overlapEvidence?report.overlapMethod:report.localMethod,vertex};
+      if(row.overlapEvidence)review.limb.local.behind=row.overlapEvidence.behind;
     }
   }
   if(cmd.binding.mode==='anchors')review.anchors=structuredClone(cmd.binding.anchors);

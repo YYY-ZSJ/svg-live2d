@@ -69,12 +69,17 @@ def neighbor_band(codes,front,back):
     return (codes==front)&(near!=0)
 
 
-def inspect_batch(page,codes,table,front,backs,view):
-    names=[table[k]['id'] for k in backs];name=table[front]['id']
-    page.evaluate('ids=>nativePaint.contributors(ids)',names);base=pixels(page).astype(np.int16)
-    page.evaluate('id=>nativePaint.hide(id)',name)
+def uncover_contributors(page,front,backs):
+    page.evaluate('ids=>nativePaint.contributors(ids)',backs);base=pixels(page).astype(np.int16)
+    page.evaluate('id=>nativePaint.hide(id)',front)
     try:opened=pixels(page).astype(np.int16)
     finally:page.evaluate('()=>nativePaint.hide(null)')
+    return base,opened
+
+
+def inspect_batch(page,codes,table,front,backs,view):
+    names=[table[k]['id'] for k in backs];name=table[front]['id']
+    base,opened=uncover_contributors(page,name,names)
     h,w=codes.shape
     for ch,back in enumerate(backs):
         band=neighbor_band(codes,front,back);signal=opened[:,:,ch];gain=signal-base[:,:,ch]

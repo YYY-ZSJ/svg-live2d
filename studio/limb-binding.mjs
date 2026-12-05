@@ -2,7 +2,7 @@ import {setValue} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {svgStructure} from './structure-svg.mjs';
 import {sameJointInputs,limbJoints} from './limb-joint-review.mjs';
-import {localSpanMethod,checkSpanEvidence,spanPoint,localLimbContact} from './limb-local-pin.mjs';
+import {localSpanMethod,overlapMethod,checkSpanEvidence,checkOverlapEvidence,spanPoint,localLimbContact} from './limb-local-pin.mjs';
 
 const segmentName=/^(left|right)-(upper-arm|forearm|thigh|shin)$/;
 const methods=new Set(['visible-limb-rgb-pose/1','visible-limb-rgb-pose/2','visible-limb-rgb-pose/3']);
@@ -11,6 +11,7 @@ const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 
 function validateReport(value,index){
   if(!methods.has(value?.method)||value.space!=='svg-rest-user'||(value.localMethod!=null&&value.localMethod!==localSpanMethod)||
+     (value.overlapMethod!=null&&value.overlapMethod!==overlapMethod)||
      !['rgb-rtmpose','rgb-rtmpose-with-local-review','reviewed-reference'].includes(value.jointSource)||!sha(value.sourceFingerprint)||!sha(value.rgbSha256)||
      !xy(value.pixelSize)||value.pixelSize.some(v=>!Number.isSafeInteger(v)||v<1)||!value.axes||Array.isArray(value.axes)||
      !Array.isArray(value.parts)||!Array.isArray(value.joints)||!Array.isArray(value.local))throw Error('缺少肢体观测的原图、关节来源或材料数据');
@@ -51,6 +52,7 @@ function validateReport(value,index){
   for(const p of value.local){
     if(!xy(p?.xy)||(p.target!==null&&!targets.has(p.target))||(p.selected!=null&&!Object.hasOwn(value.axes,p.selected)))throw Error('指定位置与局部绘片不符');
     checkSpanEvidence(p,value);
+    checkOverlapEvidence(p,value,targets);
   }
 }
 

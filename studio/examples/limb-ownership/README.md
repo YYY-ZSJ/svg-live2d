@@ -82,6 +82,14 @@ CLI 使用 `limb-ownership ... --terminals --local-span --points points.json`，
 
 同一静止图中，模型给出了 17/17 个关节，8 条骨段都在登记的端点偏差范围内。原本的末端算法及加入可见连通支撑后都得到 15 对、1 错、2 弃；最近骨段为 17 对、1 错。两只鞋都接到正确的小腿，4 件负例均未被整件接到肢体。新增方法在这位独立作者上没有增加正确局部。错误位于 (17.5, 19.2)，这里可见的是前景浅灰短裤，局部 81 个像素却有 80 票投给位于其后的大腿。伸手一侧前臂和持球一侧护腕还各有一个弃判。此例保留了单张画无法从相邻骨的投影距离直接推断可见表面归属的问题。[逐点评分与竞争基线](handball/scores.json) · [原始可导入观测](handball/inference.json)
 
+### 用原有后件复核一次真实错绑
+
+实时面板可勾选“去掉争议前件，复核显露绘片和前景材料的属侧”。对应 CLI 参数为 `--visible-overlap`，实时查询传 `visibleOverlap:true`。当局部属侧与前件主体票冲突，程序暂时去掉前件，直接测量后件的颜色贡献。只有后件已经有可用的对应肢段、前件同一可见连通区的其他材料通过原有投票门槛，并且局部确有足够的去层增量时，才记录替代候选。混合模式、源滤镜、marker 等无法可靠观测的场景会弃判。[开发回归条件](handball/overlap-protocol.json)
+
+手球错点去层后，81 个可见像素全部露出原有深灰裤片。浅灰前件的同一连通区内，另外 4,691 个对该后件没有显著响应的像素有 3,530 票投给前侧大腿，支持率 75.25%。通过这个局部复核，手球从 15 对、1 错、2 弃变为 16 对、0 错、2 弃。其余四幅已测原稿以及盘腿给两踝条件的逐点结果均未改变。修订发生在检查过本张首测错误之后，计入开发成绩。[六个条件的对照](handball/overlap/scores.json) · [原始局部票与去层依据](handball/overlap/inference.json)
+
+同一裤面点在 UI 确认一次后，使用同样的原 SVG、网格、画幅和前后两骨各 ±8° 的动作测了 97 个姿态。按旧候选绑定时，点只随后腿移动 0.078879 原画单位；按新候选绑定时，只随前腿移动 0.163620，均与相应骨的解析旋转位移一致。深灰后件、躯干和四个网格角最大漂移小于 0.000001。图中蓝十字为静止位置，红环为该帧实测材料点。[旧候选工程](handball/overlap/before.svgrig.json) · [已确认工程](handball/overlap/front-shorts.svgrig.json) · [同帧放大比较](handball/overlap/front-and-rear.png) · [运动核验](handball/overlap/motion.json)
+
 ## 复现
 
 从仓库根运行。完整权重路径与环境见项目视觉模块说明。局部观察文件可以是原稿用户坐标的二维数组，例如 `[[38,22],[55,71]]`。[本地模型准备](../../vision/README.md)
@@ -102,6 +110,8 @@ python -B -X utf8 studio/test_limb_joint_review.py .\盘腿纠正
 python -B -X utf8 studio/test_limb_span.py .\连通局部
 python -B -X utf8 studio/test_limb_span_motion.py .\连通局部回放
 python -B -X utf8 studio/test_limb_handball.py .\手球首测
+python -B -X utf8 studio/test_limb_overlap.py .\裤面去层
+python -B -X utf8 studio/test_limb_overlap_motion.py .\裤面归属回放
 ```
 
 HTTP 查询 `structure.limbMeasure` 传当前 `expectRevision`。将结果作为 `structure.limbImport.value` 后，可用以下事务预览或应用。首次绑定空源件的 `replace` 值均为空。将其他绘片接到已存在的参考骨时，可显式传入 `bone`。每次应用均走正式的 `structure.bindContact`，保留旧蒙皮与曲线检查、历史和源身份。

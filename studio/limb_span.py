@@ -77,7 +77,7 @@ def span_votes(codes,paint_ids,names,axes,accepted,material_ok,semantic_material
 
 def attach_material_frames(path,project,side,rows):
     from vision_capture import source_page
-    accepted=[r for r in rows if "spanEvidence" in r]
+    accepted=[r for r in rows if "spanEvidence" in r or "overlapEvidence" in r]
     if not accepted:return
     with source_page(path,project["view"],side,offline=True) as (page,_,__):
         frames=page.evaluate("""rows=>rows.map(({xy,target})=>{
@@ -90,4 +90,4 @@ def attach_material_frames(path,project,side,rows):
           return {point:[p.x,p.y],box:[box.x,box.y,box.width,box.height]};
         })""",[{"xy":r["xy"],"target":r["target"]} for r in accepted])
     for row,frame in zip(accepted,frames):
-        if frame:row["spanEvidence"]["materialFrame"]=frame
+        if frame:(row.get("overlapEvidence") or row["spanEvidence"])["materialFrame"]=frame

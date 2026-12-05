@@ -24,6 +24,15 @@ from vision_anime_editor_check import live_server
 TARGET="native-path-11"
 POINT=[71,111]
 
+def pin_from_panel(page,target,point,kind,note):
+    field=lambda k:page.locator('[data-limb="'+k+'"]')
+    field("target").select_option(target);field("point").select_option(json.dumps(point,separators=(",",":")))
+    field("kind").select_option(kind);field("note").fill(note)
+    count=page.evaluate("(studio.snapshot().rig.skins??[]).length")
+    field("pinPreview").click();page.wait_for_function("document.querySelector('#msg').textContent.includes('草案预览')")
+    field("cancel").click();assert page.evaluate("(studio.snapshot().rig.skins??[]).length")==count
+    field("pinApply").click();page.wait_for_function("target=>studio.snapshot().rig.skins?.some(s=>s.target===target)",arg=target)
+
 
 def edit(browser,source):
     with live_server(source,os.environ.copy()) as url:
@@ -36,11 +45,7 @@ def edit(browser,source):
         report=before["structure"]["limbOwnership"];row=next(x for x in report["local"] if x["xy"]==POINT)
         assert row["selected"]=="left-shin" and row["target"]==TARGET
         assert next(x for x in report["parts"] if x["target"]==TARGET)["selected"] is None
-        field("target").select_option(TARGET);field("point").select_option(json.dumps(POINT,separators=(",",":")))
-        field("kind").select_option("skin");field("note").fill("核对前侧小腿区域，仅此材料位置跟随左小腿")
-        field("pinPreview").click();page.wait_for_function("document.querySelector('#msg').textContent.includes('草案预览')")
-        field("cancel").click();assert len(page.evaluate("studio.snapshot().rig.skins"))==len(before["rig"]["skins"])
-        field("pinApply").click();page.wait_for_function("studio.snapshot().rig.skins.some(s=>s.target==='native-path-11')")
+        pin_from_panel(page,TARGET,POINT,"skin","核对前侧小腿区域，仅此材料位置跟随左小腿")
         after=page.evaluate("studio.snapshot()");skin=next(s for s in after["rig"]["skins"] if s["target"]==TARGET)
         pin=next(p for p in after["structure"]["parts"] if p["id"]=="review/limb/"+TARGET)["contactBindings"][0]["limb"]
         assert pin["modelChoice"] is None and pin["local"]["xy"]==POINT

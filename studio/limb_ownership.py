@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,7 @@ import numpy as np
 from limb_votes import fields, plurality, summarize
 from limb_terminal import terminal_support
 from limb_span import METHOD as SPAN_METHOD,attach_material_frames,span_votes
+from limb_overlap import METHOD as OVERLAP_METHOD,check_overlap
 from vision_structure import HERE, Models, PARTS, analyze, grab, project_point
 
 METHOD = "visible-limb-rgb-pose/2"
@@ -18,7 +20,7 @@ def fingerprint(path):
     return json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(path)]))["sha256"]
 
 
-def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False,reviews=(),local_span=False):
+def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False,reviews=(),local_span=False,underpaint=None):
     height, width = codes.shape
     size, view = [width,height], project["view"]
     capture_to_svg = lambda point: project_point(point, view, size)
@@ -63,7 +65,7 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
     if local_span and queries:
         extra,proofs=span_votes(codes,table,names,axes,best,material_ok,semantic_material)
         local_votes=np.where(extra>=0,extra,best)
-    local=[]
+    local=[];sample_ids=[]
     for xy in queries:
         px,py=svg_to_capture(xy)
         if not (0<=px<=width and 0<=py<=height):
@@ -81,23 +83,28 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
             added=int((extra.ravel()[ids]==seg).sum())
             if added:row["spanEvidence"]={**proofs[(code,seg)],"segment":names[seg],"localAdded":added}
         local.append(row)
+        if underpaint is not None:sample_ids.append(ids)
+    if underpaint is not None:
+        underpaint(parts,local,sample_ids,codes,table,names,best,local_votes)
     source="reviewed-reference" if joint_override is not None else "rgb-rtmpose-with-local-review" if reviews else "rgb-rtmpose"
     return {"method":"visible-limb-rgb-pose/3" if terminals else METHOD, "space":"svg-rest-user", "jointSource":source,
             **({"jointReviews":list(reviews)} if reviews else {}),
             **({"localMethod":SPAN_METHOD} if local_span else {}),
+            **({"overlapMethod":OVERLAP_METHOD} if underpaint is not None else {}),
             "pixelSize":size,"rgbSha256":hashlib.sha256(rgb.tobytes()).hexdigest(),
             "joints":[{**j,"xy":capture_to_svg(j["xy"]) if j["xy"] is not None else None} for j in joints],
             "axes":axis_svg,"parts":list(parts.values()),"local":local}
 
 
-def measure(path, long_side=512, queries=(), *, offline=True, terminals=False,local_span=False):
+def measure(path, long_side=512, queries=(), *, offline=True, terminals=False,local_span=False,visible_overlap=False):
     project=json.loads(path.read_bytes())
     rgb,codes,table=grab(path,project["view"],long_side,offline=True)
     scene,arrays=analyze(rgb,Models(portrait=False,depth=False,offline=offline))
     source=fingerprint(path)
     reviews=[r for r in (project.get("structure") or {}).get("limbJointReview",[]) if r["sourceFingerprint"]==source]
-    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals,reviews=reviews,local_span=local_span)
-    if local_span:attach_material_frames(path,project,long_side,out["local"])
+    underpaint=partial(check_overlap,path,project,long_side) if visible_overlap else None
+    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals,reviews=reviews,local_span=local_span,underpaint=underpaint)
+    if local_span or visible_overlap:attach_material_frames(path,project,long_side,out["local"])
     out["sourceFingerprint"]=source
     return out
 
@@ -109,12 +116,14 @@ def main():
     parser.add_argument("--max-side",type=int,default=512)
     parser.add_argument("--terminals",action="store_true",help="以整片可见材料和唯一远端关节复核袖口、手或鞋")
     parser.add_argument("--local-span",action="store_true",help="复核所测局部的两关节间可见连通绘片")
+    parser.add_argument("--visible-overlap",action="store_true",help="去掉相争的前景绘片，核对真实可显露后件的属侧")
     parser.add_argument("--allow-model-download",action="store_true",help="按既有权重清单下载并核验")
     args=parser.parse_args()
     if not 64<=args.max_side<=2048:parser.error("长边范围 64–2048")
     if args.project.resolve()==args.output.resolve():parser.error("观测应与工程分开保存")
     queries=json.loads(args.points.read_bytes()) if args.points else []
-    value=measure(args.project,args.max_side,queries,offline=not args.allow_model_download,terminals=args.terminals,local_span=args.local_span)
+    value=measure(args.project,args.max_side,queries,offline=not args.allow_model_download,terminals=args.terminals,
+                  local_span=args.local_span,visible_overlap=args.visible_overlap)
     args.output.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(f"可见绘片 {len(value['parts'])}，可局部确认的整件候选 {sum(p['selected'] is not None for p in value['parts'])}")
 

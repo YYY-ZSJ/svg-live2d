@@ -1,4 +1,5 @@
 import {mountLimbJointPanel} from './limb-joint-panel.mjs';
+import {pinEvidence} from './limb-local-pin.mjs';
 const segments={"upper-arm":"上臂",forearm:"前臂",thigh:"大腿",shin:"小腿"};
 function label(name){
   const [side,...rest]=name.split('-');
@@ -11,6 +12,7 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
   host.innerHTML=`<details><summary>肢体归属与随骨绑定</summary>
   <label data-limb="termLabel"><input type="checkbox" data-limb="terminals">按整件可见轮廓复核袖口、手和鞋</label>
   <label data-limb="spanLabel"><input type="checkbox" data-limb="spans">检查局部观察点是否位于连接两端关节的同一可见绘片</label>
+  <label data-limb="overlapLabel"><input type="checkbox" data-limb="overlap">去掉争议前件，复核显露绘片和前景材料的属侧</label>
   <button data-limb="measure">测量当前原画的肢体归属</button>
   <label>离线姿态与可见材料观测<input type="file" accept=".json" data-limb="file"></label>
   <div data-limb="joints"></div>
@@ -32,8 +34,10 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
     const r=report(),row=r?.parts.find(p=>p.target===get('target').value);
     get('status').textContent=row?[status[row.status],...row.candidates.slice(0,3).map(s=>label(s.segment)+' '+Math.round(100*s.share)+'%')].join(' · '):'请导入 limb_ownership.py 对本工程生成的观测';
     if(row?.terminalEvidence)get('status').textContent+=' · 整件末端复核新增 '+row.terminalEvidence.addedPixels+' 像素';
-    get('local').textContent=(r?.local??[]).filter(p=>p.target===row?.target).map(p=>p.xy.join(', ')+' · '+(p.selected?label(p.selected):status[p.status])).join('　');
-    const pins=(r?.local??[]).filter(p=>p.target===row?.target&&p.spanEvidence?.materialFrame),oldPin=get('point').value;
+    const observations=(r?.local??[]).filter(p=>p.target===row?.target);
+    get('local').textContent=observations.map(p=>p.xy.join(', ')+' · '+(p.selected?label(p.selected):status[p.status])+
+      (p.overlapEvidence?' · 去层显露 '+p.overlapEvidence.behind:'')).join('　');
+    const pins=observations.filter(p=>pinEvidence(p)?.materialFrame),oldPin=get('point').value;
     get('pinControls').hidden=!pins.length;
     get('point').replaceChildren(...pins.map(p=>new Option(p.xy.join(', ')+' · '+label(p.selected),JSON.stringify(p.xy))));
     if(pins.some(p=>JSON.stringify(p.xy)===oldPin))get('point').value=oldPin;
@@ -60,9 +64,10 @@ export function mountLimbPanel({host,model,selected,dispatch,preview,restore,not
       ...(get('bone').value?{bone:get('bone').value}:{}),replace:{...replace},reviewAlternative:get('override').checked,note:get('note').value};
   }
   const run=fn=>async()=>{try{await fn();}catch(e){notify(e.message);}};
-  get('measure').hidden=get('termLabel').hidden=get('spanLabel').hidden=document.body.dataset.live!=='true';
+  get('measure').hidden=get('termLabel').hidden=get('spanLabel').hidden=get('overlapLabel').hidden=document.body.dataset.live!=='true';
   get('measure').onclick=run(async()=>{get('measure').disabled=true;
-    try{await dispatch({op:'structure.limbImport',value:await service({op:'structure.limbMeasure',terminals:get('terminals').checked,localSpan:get('spans').checked,points:local.queries()})});}
+    try{await dispatch({op:'structure.limbImport',value:await service({op:'structure.limbMeasure',terminals:get('terminals').checked,
+      localSpan:get('spans').checked,visibleOverlap:get('overlap').checked,points:local.queries()})});}
     finally{get('measure').disabled=false;}});
   get('file').onchange=run(async()=>{const f=get('file').files[0];if(f)await dispatch({op:'structure.limbImport',value:JSON.parse(await f.text())});get('file').value='';});
   get('pick').onclick=run(()=>{const id=selected();if(!report()?.parts.some(p=>p.target===id))throw Error('画布所选绘片没有可见材料记录');
