@@ -1,0 +1,129 @@
+{
+  "archiveSha256": "9e347cb5b2f3ccdc02014744881f37d1813b0a7c3ca2cda679cfe9bd888f7c68",
+  "files": 203,
+  "hashes": "passed",
+  "browser": "158.0.8127.91",
+  "networkRequests": 0,
+  "projects": [
+    {
+      "id": "mouse",
+      "sourceSvg": "38529cb38f12ca9161477f4b714d134002c70bdfcc9ae2f067a1b34f99589136",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.855,
+        5
+      ],
+      "resources": 0,
+      "editedRevision": 4,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 345
+      },
+      "editorPlayerRgbSha256": [
+        "5bf25866003f3600274fc349a16e48fa30f627ef497995aee64eac855824d3bc",
+        "de2e05aa569d7bec7d2e0b21b7326d744798073e707b23a8487be4749af215b2",
+        "5bf25866003f3600274fc349a16e48fa30f627ef497995aee64eac855824d3bc"
+      ],
+      "reopenedRgbSha256": "de2e05aa569d7bec7d2e0b21b7326d744798073e707b23a8487be4749af215b2"
+    },
+    {
+      "id": "pink",
+      "sourceSvg": "9dbe286ca80181da18d804ff27a885202eae616faa8a8929a81cc6f5b169a917",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.484,
+        4
+      ],
+      "resources": 0,
+      "editedRevision": 4,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 307,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "16859e32b8cfd43da60a7b2b78773264240634965a079cfac250f03adaaa61ba",
+        "dbf0fc63f3c5353f5844cdc441a506cfe7556fc9af0a96b69204b01e92237d0d",
+        "16859e32b8cfd43da60a7b2b78773264240634965a079cfac250f03adaaa61ba"
+      ],
+      "reopenedRgbSha256": "dbf0fc63f3c5353f5844cdc441a506cfe7556fc9af0a96b69204b01e92237d0d"
+    },
+    {
+      "id": "crystal",
+      "sourceSvg": "386bf41884532af601baf816f3f6924af78bf58baa46888cf3cd8e86a0cf28fc",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.484,
+        4
+      ],
+      "resources": 0,
+      "editedRevision": 4,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "aa235fa63be193cb8654576ab227329a75c6c6364e2fc6c1c14d2b6df15ed3e9",
+        "c95f03e3ccc2f8612db00c6cfa5cc3143bd28ec09c5cd2b0192ad11df622225a",
+        "aa235fa63be193cb8654576ab227329a75c6c6364e2fc6c1c14d2b6df15ed3e9"
+      ],
+      "reopenedRgbSha256": "c95f03e3ccc2f8612db00c6cfa5cc3143bd28ec09c5cd2b0192ad11df622225a"
+    },
+    {
+      "id": "animegirl",
+      "sourceSvg": "9edf76c4c167ce8131494176ba3670866d6ccf870e153545a0fa0701d3160c0b",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.484,
+        4
+      ],
+      "resources": 0,
+      "editedRevision": 4,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 129,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "11507714b7c254722cdcb8475fd8b8784878f3afa2ced72abe31fde45c5c8662",
+        "d3a76851ffeef4a0689fb7ad8ec0d6e0ab9155dadd69c425de315de295d192fa",
+        "11507714b7c254722cdcb8475fd8b8784878f3afa2ced72abe31fde45c5c8662"
+      ],
+      "reopenedRgbSha256": "d3a76851ffeef4a0689fb7ad8ec0d6e0ab9155dadd69c425de315de295d192fa"
+    },
+    {
+      "id": "fork",
+      "sourceSvg": "f7cf84183a54bf0a443fc13129b3d7dd94086e95b56418cf02cfe8a88ef8cb54",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.484,
+        4
+      ],
+      "resources": 0,
+      "editedRevision": 3,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 346
+      },
+      "editorPlayerRgbSha256": [
+        "d5059ed5d88849f96e6dfeba7ebc144e4eeb9d4b6695846433a6d83b473c4247",
+        "cda4873197c97f3108216117b564e4d1ae74b061ad051a3a4a3fb0a9df1291d3",
+        "d5059ed5d88849f96e6dfeba7ebc144e4eeb9d4b6695846433a6d83b473c4247"
+      ],
+      "reopenedRgbSha256": "cda4873197c97f3108216117b564e4d1ae74b061ad051a3a4a3fb0a9df1291d3"
+    }
+  ]
+}
