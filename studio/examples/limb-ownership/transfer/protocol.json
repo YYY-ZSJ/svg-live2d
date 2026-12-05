@@ -1,0 +1,25 @@
+{
+  "fixedAlgorithm":"031e6ce",
+  "action":"静止原稿 512px 长边，原相机与默认可见关系；不采纳模型输出反改基准或改阈值。",
+  "public":{
+    "work":"U+1F938 Person Cartwheeling，Twemoji Graphics，由 Twitter 和后续 Twemoji 贡献者绘制维护。原 SVG 文件字节不变。点标、实例名称和观测图均由本项目另加。",
+    "source":"https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f938.svg",
+    "license":"CC-BY-4.0","sha256":"aaf13711ccbee81d63ceeb14fdda0bc65a3ba2da09b90d878e89e9605458a552",
+    "referenceBasis":"第一次模型推理前，在原作者画的可见图形上登记。人物倒立、脸部朝向缺乏确定细节。只评价画面左侧或右侧独立肢体实例、上肢或下肢、及其近端或远端。不宣称核实了人物自身解剖左、右。预测属侧在评分时按同类最近参考轴端点配对，有另一实例时比较完整的一对一匹配。两端任一超出 3.6 个 SVG 单位的模型段不能记为恢复了该实例。",
+    "axes":{
+      "vertical-upper-arm":[[18.1,25.3],[15.8,29.4]],"vertical-forearm":[[15.8,29.4],[14.6,34.4]],
+      "lateral-upper-arm":[[21.7,22.3],[26.8,22.1]],"lateral-forearm":[[26.8,22.1],[31.8,23.9]],
+      "west-thigh":[[13.8,16.2],[8.9,10.2]],"west-shin":[[8.9,10.2],[5.8,6.7]],
+      "east-thigh":[[18.1,15.6],[21.6,10.5]],"east-shin":[[21.6,10.5],[23.7,4.9]]
+    },
+    "points":[[[14.7,34.7],"vertical-forearm"],[[15,32],"vertical-forearm"],[[29,23],"lateral-forearm"],[[32,24],"lateral-forearm"],
+              [[25.3,22.2],"lateral-upper-arm"],[[4.5,3.5],"west-shin"],[[5.5,6],"west-shin"],[[7.3,8.5],"west-shin"],
+              [[9.8,11.3],"west-thigh"],[[24,3.5],"east-shin"],[[26,3.2],"east-shin"],[[22.8,7.8],"east-shin"],[[19.8,11.9],"east-thigh"]],
+    "whole":{"native-path-4":"lateral-forearm","native-path-17":"vertical-forearm","native-path-7":"east-shin","native-path-10":"east-shin","native-path-12":"west-shin","native-path-13":"west-shin","native-path-14":"west-shin"},
+    "unsafe":{"native-path-6":"同一色块从右上腿经过膝盖到踝","native-path-11":"同一色块从左上腿经过膝盖到踝","native-path-18":"上衣与肩袖跨多个动作域"}
+  },
+  "private":{
+    "source":"沿用 ../.. /contact-evidence/protocol.json 的 privateSource 原图哈希与 wraps、heldOutChecks.private 坐标。使用含头部与双腿的全幅 17 MB 原稿。现有四骨与人工修正后的模型属性不输入推理。属于开发回归，源绘片名称只用于事后判断查询点是否确实位于已知可见图层。",
+    "scope":"只对画面上确实由指定绘片着色的位置判断手臂或腿的附着类别；膝带是否同一条腿和是否错误共用另一条腿的属侧另计。用户命名与人物自身解剖侧不强行换算。私有图像及工程不复制进公开仓库。"
+  }
+}
