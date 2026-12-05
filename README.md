@@ -1,6 +1,10 @@
 # svg-live2d
 
-把角色立绘做成循环木偶动画的工具集，提供 Windows x64 离线便携包和 Codex 技能。便携版可独立制作拆分图、审核 SVG、校色并导出 MP4 或 GIF。使用 Codex 时，先审六张拆分图，再选择补画方式、审核 SVG 和确定动作。
+svg-live2d 正在开发 SVG 原生的 2.5D 角色创作与动画软件。当前源码提供可编辑、可回放的头部实例，以及从角色立绘制作循环木偶动画的工具集。
+
+**SVG 头部编辑器**支持改路径控制点和填色、调整局部深度、组合转头俯仰与眨眼，以及保存、重开和撤销。下载离线包，解压后用浏览器打开 `编辑器.html` 即可试用。要让 Codex 和界面操作同一份工程，可启动本地会话。[下载 Studio 离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [动作回放与验收](examples/mouse-head-studio/README.md) · [运行与命令说明](studio/README.md)
+
+既有 Windows x64 便携包可独立制作拆分图、审核 SVG、校色并导出 MP4 或 GIF。使用 Codex 技能时，先审六张拆分图，再选择是否辅助补画、审核 SVG 和确定动作。
 
 **Windows 用户**可下载便携包，完整解压后双击 `svg-live2d.cmd`。Node.js、Chromium、FFmpeg、Python、Playwright 和绘图依赖均已内置。[下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/latest/download/svg-live2d-toolkit-windows-x64.zip) · [工具集使用说明](工具集使用说明.md)
 

@@ -1,0 +1,91 @@
+{
+  "sample_pitch": 4,
+  "originally_under_hair": 1996,
+  "contour_samples": 512,
+  "views": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "contour_width": 229.45755004882812,
+      "contour_height": 316.86390686035156,
+      "nose_delta_in_face": [
+        0,
+        0
+      ],
+      "hair_to_visible_face_samples": 0
+    },
+    {
+      "yaw": -16,
+      "pitch": -10,
+      "contour_width": 209.5746612548828,
+      "contour_height": 306.3050537109375,
+      "nose_delta_in_face": [
+        -13.929589945822954,
+        8.471510920673609
+      ],
+      "hair_to_visible_face_samples": 192
+    },
+    {
+      "yaw": 16,
+      "pitch": 10,
+      "contour_width": 231.09434509277344,
+      "contour_height": 312.6370086669922,
+      "nose_delta_in_face": [
+        13.67789520137012,
+        -8.363899286836329
+      ],
+      "hair_to_visible_face_samples": 123
+    }
+  ],
+  "corner_poses": {
+    "count": 24,
+    "min_orbit_box_gap_px": 38.055694580078125,
+    "max_solver_root_error": 8.038873388460929e-14
+  },
+  "matte_benchmark": {
+    "per_path": {
+      "active_mattes": 25,
+      "samples": 61,
+      "elapsed_ms": 5016.4,
+      "median_ms": 83.29999999999973,
+      "p95_ms": 116.69999999999982
+    },
+    "per_orbit": {
+      "active_mattes": 1,
+      "samples": 201,
+      "elapsed_ms": 5033.200000000001,
+      "median_ms": 33.19999999999891,
+      "p95_ms": 33.400000000000546
+    }
+  },
+  "composite_differences": {
+    "0": {
+      "max_rgb": 0,
+      "pixels_gt2": 0
+    },
+    "1.02": {
+      "max_rgb": 2,
+      "pixels_gt2": 0
+    },
+    "1.2": {
+      "max_rgb": 3,
+      "pixels_gt2": 3
+    },
+    "2.55": {
+      "max_rgb": 2,
+      "pixels_gt2": 0
+    },
+    "3.41": {
+      "max_rgb": 2,
+      "pixels_gt2": 0
+    },
+    "3.55": {
+      "max_rgb": 4,
+      "pixels_gt2": 9
+    },
+    "5": {
+      "max_rgb": 0,
+      "pixels_gt2": 0
+    }
+  }
+}

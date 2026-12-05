@@ -1,0 +1,24 @@
+{
+  "motion": {
+    "loops": 3,
+    "display_callbacks": 358,
+    "duration": 5,
+    "width": 712,
+    "height": 640,
+    "sha256": "b74b4d5fa893011d557975443f9fa91a142a4523f3c7c4427050f4826d565e4c",
+    "frames_encoded": 120,
+    "rate": "24/1",
+    "codec": "h264"
+  },
+  "edited-motion": {
+    "loops": 3,
+    "display_callbacks": 358,
+    "duration": 5,
+    "width": 712,
+    "height": 640,
+    "sha256": "57c6ec59b1842db50c1533957dddb393f18c284e86d593a6480f6a8a6b5448b2",
+    "frames_encoded": 120,
+    "rate": "24/1",
+    "codec": "h264"
+  }
+}

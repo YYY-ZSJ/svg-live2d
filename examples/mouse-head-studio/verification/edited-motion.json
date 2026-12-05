@@ -1,0 +1,19 @@
+{
+  "frames": 120,
+  "fps": 24,
+  "duration": 5.0,
+  "root_error_max": 8.038873388460929e-14,
+  "tip_local_travel_max": 35.797643450332245,
+  "loop_png_identical": true,
+  "view": [
+    34,
+    45,
+    712,
+    640
+  ],
+  "source": "ac857d39dc68c495ced8f6337c2e41739d7f91397b7e7b6caed23050ed3a47ed",
+  "revision": 1,
+  "project_sha256": "e2ce38809a5fbc863f7f1680706d49828a6ecb48e28250259762ccbfef9679da",
+  "player_sha256": "fa052114ca028e9227214f5ba218e23dbfd219a728db297cebdb035aca5c1b13",
+  "video_sha256": "57c6ec59b1842db50c1533957dddb393f18c284e86d593a6480f6a8a6b5448b2"
+}

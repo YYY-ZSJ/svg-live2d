@@ -1,0 +1,7 @@
+{
+  "op": "batch",
+  "commands": [
+    {"op":"point","id":"native-path-626","index":4,"x":222,"y":121},
+    {"op":"style","id":"native-path-626","name":"fill","value":"#a677b4"}
+  ]
+}
