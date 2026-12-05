@@ -1,0 +1,23 @@
+{
+  "file":"1F3CB.svg",
+  "sha256":"3b7b14b1aa4619b8b450ab5f22c457d523d4cf6a58633a65385bc93b7b9fa976",
+  "source":"https://github.com/hfg-gmuend/openmoji/blob/d638d9896acc2c850af92ad85ffeaab9d3f8c398/color/svg/1F3CB.svg",
+  "author":"OpenMoji，HfG Schwäbisch Gmünd 及项目贡献者。原文件逐字节保留。标注和分析衍生材料按 CC BY-SA 4.0 提供。",
+  "license":"CC-BY-SA-4.0",
+  "selection":"在只查看原图的 OpenMoji 跑步、舞者、举重及手球姿态后，选唯一有两只手共同支承同一物体的举重作品。本项目此前的关节和材料阈值未由 OpenMoji 调整。两种方法在同一次像素/姿态输入上运行。中性造型不据此判定解剖左右，两端点的空间评分门槛与前一登记相同，取画幅宽度10%。",
+  "whole":{},
+  "axes":{
+    "west-upper-arm":[[29.5,25.6],[23.5,31.0]],"west-forearm":[[23.5,31.0],[19.5,23.4]],
+    "east-upper-arm":[[42.5,25.6],[48.5,31.0]],"east-forearm":[[48.5,31.0],[52.5,23.4]],
+    "west-thigh":[[32.0,40.0],[27.6,43.4]],"west-shin":[[27.6,43.4],[29.8,56.4]],
+    "east-thigh":[[40.0,40.0],[44.4,43.4]],"east-shin":[[44.4,43.4],[42.2,56.4]]
+  },
+  "points":[[[20,24],"west-forearm"],[[21,27],"west-forearm"],[[26,27.5],"west-upper-arm"],
+            [[52,24],"east-forearm"],[[51,27],"east-forearm"],[[46,27.5],"east-upper-arm"],
+            [[28.7,50],"west-shin"],[[30,55],"west-shin"],[[31,41],"west-thigh"],
+            [[43,50],"east-shin"],[[42,55],"east-shin"],[[40,41],"east-thigh"]],
+  "unsafe":{"native-path-3":"同一原画肤色包含双臂、躯干和双腿","native-path-4":"一道作者描边横跨双臂",
+            "native-path-5":"同一轮廓连过双腿","native-path-1":"同一杠铃的左端铁片填色","native-path-2":"同一杠铃的右端铁片填色",
+            "native-path-8":"左端铁片描边","native-path-9":"右端铁片描边","native-path-10":"杠杆右半段","native-path-11":"杠杆左半段"},
+  "scoring":"原画无可安全整件刚绑到单独前臂或小腿的正件。另记九个登记的不可直接刚绑绘片是否误选。杠铃由两手共同支承，悬空一段的轮廓不能仅凭靠近手腕就生成单侧运动归属。"
+}

@@ -47,7 +47,7 @@ def missing_distal_reach(by_name, xx, yy, frame_radius):
     return reach
 
 
-def fields(joints, material, fine, uncertain, part_names):
+def fields(joints, material, fine, uncertain, part_names, *, terminals=False):
     h, w = material.shape
     yy, xx = np.indices((h, w), dtype=np.float32)
     by_name = {j["name"]: j for j in joints}
@@ -95,7 +95,7 @@ def fields(joints, material, fine, uncertain, part_names):
     names = list(axes)
     if not names:
         empty = np.full((h,w), -1, np.int8)
-        return names, axes, empty, empty, empty, valid_material
+        return names, axes, empty, empty, empty, valid_material, None
     scores = np.stack(scores)
     order = np.argsort(scores, axis=0)
     best = order[-1]
@@ -118,7 +118,11 @@ def fields(joints, material, fine, uncertain, part_names):
             which = np.argmin(np.stack([distance[i] for i in indices]), axis=0)
             affected = (fine == code) & ~uncertain
             exact[affected] = np.take(indices, which[affected])
-    return names, axes, np.where(accepted, best, -1).astype(np.int8), nearest, exact, valid_material
+    terminal=None
+    if terminals:
+        from limb_terminal import terminal_pixels
+        terminal=terminal_pixels(names,axes,distance,xx,yy,unresolved,frame_radius)
+    return names, axes, np.where(accepted, best, -1).astype(np.int8), nearest, exact, valid_material, terminal
 
 
 def summarize(samples, names):

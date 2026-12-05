@@ -7,7 +7,7 @@ const xy=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
 const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 
 function validateReport(value,index){
-  if(!['visible-limb-rgb-pose/1','visible-limb-rgb-pose/2'].includes(value?.method)||value.space!=='svg-rest-user'||
+  if(!['visible-limb-rgb-pose/1','visible-limb-rgb-pose/2','visible-limb-rgb-pose/3'].includes(value?.method)||value.space!=='svg-rest-user'||
      !['rgb-rtmpose','reviewed-reference'].includes(value.jointSource)||!sha(value.sourceFingerprint)||!sha(value.rgbSha256)||
      !xy(value.pixelSize)||value.pixelSize.some(v=>!Number.isSafeInteger(v)||v<1)||!value.axes||Array.isArray(value.axes)||
      !Array.isArray(value.parts)||!Array.isArray(value.joints)||!Array.isArray(value.local))throw Error('缺少肢体观测的原图、关节来源或材料数据');

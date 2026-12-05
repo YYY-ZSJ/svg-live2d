@@ -43,7 +43,7 @@ def score(expected, measured, reviewed, choices, labels):
             "reviewedFour":choices.get(target,measured["selected"]),"directReview":target in choices}
 
 
-def evaluate(out):
+def evaluate(out,terminals=False):
     registry=json.loads((BASE/"reference.json").read_bytes())
     models=Models(portrait=False,depth=False,offline=True)
     combined={"local":[],"whole":[]}; summary={}
@@ -55,9 +55,9 @@ def evaluate(out):
         rgb,codes,table=grab(f,m["view"],512,offline=True)
         scene,arrays=analyze(rgb,models)
         queries=[xy for xy,_ in ref["points"]]+ref.get("ambiguousPoints",[])
-        obs=observations(m,rgb,codes,table,scene,arrays,queries)
+        obs=observations(m,rgb,codes,table,scene,arrays,queries,terminals=terminals)
         obs["sourceFingerprint"]=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(f)]))["sha256"]
-        oracle=observations(m,rgb,codes,table,scene,arrays,queries,ref["joints"])
+        oracle=observations(m,rgb,codes,table,scene,arrays,queries,ref["joints"],terminals=terminals)
         write(root/"inference.json",obs)
         by={r["target"]:r for r in obs["parts"]}; known={r["target"]:r for r in oracle["parts"]}
         labels={}; observed_labels(m["source"]["svg"],labels)
@@ -88,5 +88,5 @@ def evaluate(out):
 
 
 if __name__=="__main__":
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("output",type=Path)
-    evaluate(ap.parse_args().output)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("output",type=Path);ap.add_argument("--terminals",action="store_true")
+    args=ap.parse_args();evaluate(args.output,args.terminals)

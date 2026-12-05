@@ -8,12 +8,13 @@ from pathlib import Path
 import numpy as np
 
 from limb_votes import fields, plurality, summarize
+from limb_terminal import terminal_support
 from vision_structure import HERE, Models, PARTS, analyze, grab, project_point
 
 METHOD = "visible-limb-rgb-pose/2"
 
 
-def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None):
+def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_override=None, *, terminals=False):
     height, width = codes.shape
     size, view = [width,height], project["view"]
     capture_to_svg = lambda point: project_point(point, view, size)
@@ -23,7 +24,9 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
         joints = [{"name":key,"xy":svg_to_capture(xy),"support":"reviewed-reference","response":1.}
                   for key,xy in joint_override.items()]
     _,material,fine,uncertain,*_ = arrays
-    names, axes, best, nearest, parser, material_ok = fields(joints,material,fine,uncertain,PARTS)
+    names, axes, best, nearest, parser, material_ok, terminal = fields(joints,material,fine,uncertain,PARTS,terminals=terminals)
+    semantic_material=(np.isin(material,(1,2)) & ~np.isin(fine,[PARTS.index(k) for k in
+                       ("face","hair","background","bag","hat","sunglasses")])) if terminal is not None else None
     axis_svg = {key:{**axis,"root":capture_to_svg(axis["root"]),"tip":capture_to_svg(axis["tip"])}
                 for key,axis in axes.items()}
     parts = {}
@@ -40,7 +43,12 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
     sort=np.argsort(flat,kind="stable"); values=flat[sort]
     for ids in np.split(sort,np.flatnonzero(np.diff(values))+1):
         if len(ids) and int(flat[ids[0]]) in table:
-            target=table[int(flat[ids[0]])]; parts[target]=record(target,ids)
+            target=table[int(flat[ids[0]])]
+            extra=terminal_support(ids,terminal,best,material_ok,semantic_material) if terminal is not None else None
+            if extra:
+                new_pixels,segment,support=extra;best.ravel()[new_pixels]=segment
+            parts[target]=record(target,ids)
+            if extra:parts[target]["terminalEvidence"]={**support,"segment":names[segment]}
     local=[]
     for xy in queries:
         x,y=map(round,svg_to_capture(xy))
@@ -53,17 +61,17 @@ def observations(project, rgb, codes, table, scene, arrays, queries=(), joint_ov
         yy,xx=np.where(region==code); in_disc=(xx+left-x)**2+(yy+top-y)**2<=radius**2
         ids=(yy[in_disc]+top)*width + xx[in_disc]+left if code in table else np.array([],int)
         local.append({"xy":xy,**record(table.get(code),ids)})
-    return {"method":METHOD, "space":"svg-rest-user", "jointSource":"reviewed-reference" if joint_override is not None else "rgb-rtmpose",
+    return {"method":"visible-limb-rgb-pose/3" if terminals else METHOD, "space":"svg-rest-user", "jointSource":"reviewed-reference" if joint_override is not None else "rgb-rtmpose",
             "pixelSize":size,"rgbSha256":hashlib.sha256(rgb.tobytes()).hexdigest(),
             "joints":[{**j,"xy":capture_to_svg(j["xy"]) if j["xy"] is not None else None} for j in joints],
             "axes":axis_svg,"parts":list(parts.values()),"local":local}
 
 
-def measure(path, long_side=512, queries=(), *, offline=True):
+def measure(path, long_side=512, queries=(), *, offline=True, terminals=False):
     project=json.loads(path.read_bytes())
     rgb,codes,table=grab(path,project["view"],long_side,offline=True)
     scene,arrays=analyze(rgb,Models(portrait=False,depth=False,offline=offline))
-    out=observations(project,rgb,codes,table,scene,arrays,queries)
+    out=observations(project,rgb,codes,table,scene,arrays,queries,terminals=terminals)
     out["sourceFingerprint"]=json.loads(subprocess.check_output(
         ["node",str(HERE/"cli.mjs"),"fingerprint",str(path)]))["sha256"]
     return out
@@ -74,12 +82,13 @@ def main():
     parser.add_argument("project",type=Path); parser.add_argument("output",type=Path)
     parser.add_argument("--points",type=Path,help="原画 SVG 用户坐标 [[x,y],…]，单独保留局部观察")
     parser.add_argument("--max-side",type=int,default=512)
+    parser.add_argument("--terminals",action="store_true",help="以整片可见材料和唯一远端关节复核袖口、手或鞋")
     parser.add_argument("--allow-model-download",action="store_true",help="按既有权重清单下载并核验")
     args=parser.parse_args()
     if not 64<=args.max_side<=2048:parser.error("长边范围 64–2048")
     if args.project.resolve()==args.output.resolve():parser.error("观测应与工程分开保存")
     queries=json.loads(args.points.read_bytes()) if args.points else []
-    value=measure(args.project,args.max_side,queries,offline=not args.allow_model_download)
+    value=measure(args.project,args.max_side,queries,offline=not args.allow_model_download,terminals=args.terminals)
     args.output.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(f"可见绘片 {len(value['parts'])}，可局部确认的整件候选 {sum(p['selected'] is not None for p in value['parts'])}")
 
