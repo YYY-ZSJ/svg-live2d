@@ -18,3 +18,5 @@
 python -B -X utf8 studio/release.py studio/examples/studio-release.json ./Studio.zip
 python -B -X utf8 studio/test_release.py ./Studio.zip ./断网验收.json
 ```
+
+原画刘海移开后的额头遮挡另有固定几何回归，使用同一份源 SVG 独立核验全部 49 个姿态。[原图局部与数值](authored-overlap/README.md)

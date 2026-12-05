@@ -75,3 +75,17 @@ test('create, reorder, group, transform and stylesheet use one reversible batch'
   assert.deepEqual(s.index.get('set').slice(2).map(n=>n[1].id),['q','c']);
   s.dispatch({op:'undo'});assert.equal(svgXml(m.source.svg),initial);
 });
+
+test('grouping formatted SVG preserves inter-element whitespace without crossing other content',()=>{
+  const m=fixture(),parent=m.source.svg.at(-1);
+  parent.push(['rect',{id:'a'}],'\r\n  ',['circle',{id:'b'}],['ellipse',{id:'c'}],'\u00a0',['path',{id:'d',d:'M0 0'}]);
+  const s=documentSession(m),source=svgXml(m.source.svg);
+  assert.throws(()=>s.dispatch({op:'group',id:'outer',members:['a','c']}),/连续/);
+  assert.throws(()=>s.dispatch({op:'group',id:'outer',members:['c','d']}),/连续/);
+  s.dispatch({op:'group',id:'pair',members:['b','a']});
+  assert.equal(s.index.get('pair')[3],'\r\n  ');
+  const saved=documentSession(JSON.parse(JSON.stringify(m)));
+  saved.dispatch({op:'undo'});assert.equal(svgXml(saved.model.source.svg),source);
+  saved.dispatch({op:'redo'});saved.dispatch({op:'ungroup',id:'pair'});
+  assert.equal(svgXml(saved.model.source.svg),source);
+});

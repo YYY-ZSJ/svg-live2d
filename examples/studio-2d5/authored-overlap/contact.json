@@ -1,0 +1,12 @@
+{
+  "source": "../../../studio/examples/holdout/third/Magicgirl.svg",
+  "sourceSha256": "6b927eff834ddd0eb24e93e68e23a15942658bf1daac725b91774dbc47ab5000",
+  "front": ["native-path-66", "native-path-67", "native-polygon-7", "native-polygon-8", "native-polygon-9", "native-path-68"],
+  "back": ["native-path-49", "native-path-50"],
+  "roi": [[151,72],[176,63],[209,78],[213,111],[186,113],[165,96],[147,101]],
+  "screen": [640,560],
+  "travel": [10,3],
+  "keys": [[0,0],[0.5,1],[1,0],[1.5,-1],[2,0]],
+  "samplesPerSecond": 24,
+  "evidence": "按现有 SVG 的源路径和绘制顺序指定刘海与脸部底色、原阴影。接触区位于原画额头，路径中确有被刘海覆盖的几何。仅对受测动作和这一局部核验。"
+}

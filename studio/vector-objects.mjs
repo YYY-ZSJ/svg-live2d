@@ -92,9 +92,10 @@ function groupObjects(model,index,cmd) {
     return loc.i;
   }).sort((a,b)=>a-b);
   parentAllows(first.parent,'g');
-  if(positions.at(-1)-positions[0]+1!==positions.length)throw Error('请选择绘制顺序连续的对象，或先调整顺序');
-  const group=['g',{id:validNewId(index,cmd.id)},...positions.map(i=>first.parent[i])];
-  return [listSplice(model,first.parentPath,positions[0],positions.length,[group])];
+  const members=new Set(ids),span=first.parent.slice(positions[0],positions.at(-1)+1);
+  if(span.some(node=>Array.isArray(node)?!members.has(node[1].id):!/^[\t\n\r ]*$/.test(node)))throw Error('请选择绘制顺序连续的对象，或先调整顺序');
+  const group=['g',{id:validNewId(index,cmd.id)},...span];
+  return [listSplice(model,first.parentPath,positions[0],span.length,[group])];
 }
 
 function ungroup(model,index,id) {
