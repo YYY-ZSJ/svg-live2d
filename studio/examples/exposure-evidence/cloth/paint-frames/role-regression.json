@@ -1,0 +1,103 @@
+{
+  "sleeve": {
+    "inputMaterialSha256": "2cdf94e7b91decc296ed4a2b68e1ecc1eaa5e84ffec5cafce8bc215aaad1e2f6",
+    "thresholds": {
+      "displayMismatchFraction": {
+        "value": 0.0,
+        "time": 0.0
+      },
+      "largestConnectedHole": {
+        "value": 0,
+        "time": 0.0
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 0,
+        "time": 0.0
+      },
+      "withinAreaAndBinaryHole": true,
+      "withinAreaAndSoftAlphaDeficit": true
+    },
+    "fullRestCheck": {
+      "width": 365,
+      "height": 443,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "isolatedPeak": {
+      "pixelsOver8": 0,
+      "meanPremultipliedRgba": 0.0,
+      "alphaMae": 0.0,
+      "underdrawn": 0,
+      "overdrawn": 0,
+      "partialAlphaPixelsInReference": 15123,
+      "edgePositions": []
+    },
+    "saveReopenUndoRemove": true
+  },
+  "scarf": {
+    "inputMaterialSha256": "12d364963b4ae0bb1970fbd58cfc50c5e6fe144ac4d49316ac1dfc3334c346d1",
+    "thresholds": {
+      "displayMismatchFraction": {
+        "value": 0.0,
+        "time": 0.0
+      },
+      "largestConnectedHole": {
+        "value": 0,
+        "time": 0.0
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 0,
+        "time": 0.0
+      },
+      "withinAreaAndBinaryHole": true,
+      "withinAreaAndSoftAlphaDeficit": true
+    },
+    "fullRestCheck": {
+      "width": 399,
+      "height": 443,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "isolatedPeak": {
+      "pixelsOver8": 94,
+      "meanPremultipliedRgba": 0.023069919577808448,
+      "alphaMae": 0.02460780230459531,
+      "underdrawn": 0,
+      "overdrawn": 89,
+      "partialAlphaPixelsInReference": 770,
+      "edgePositions": [
+        {
+          "row": 125,
+          "expectedX": 155.5,
+          "observedX": 155.5,
+          "absoluteError": 0.0
+        },
+        {
+          "row": 143,
+          "expectedX": 154.5,
+          "observedX": 154.5,
+          "absoluteError": 0.0
+        },
+        {
+          "row": 161,
+          "expectedX": 152.5,
+          "observedX": 152.5,
+          "absoluteError": 0.0
+        },
+        {
+          "row": 179,
+          "expectedX": 150.5,
+          "observedX": 150.5,
+          "absoluteError": 0.0
+        },
+        {
+          "row": 197,
+          "expectedX": 147.5,
+          "observedX": 147.5,
+          "absoluteError": 0.0
+        }
+      ]
+    },
+    "saveReopenUndoRemove": true
+  }
+}

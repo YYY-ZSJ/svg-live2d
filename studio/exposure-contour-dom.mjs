@@ -1,5 +1,5 @@
 import {contourCandidates,witnessedAdditions} from './exposure-contour.mjs';
-import {exposurePaint} from './exposure-paint.mjs';
+import {nativePaintFrame} from './exposure-paint.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 
 export function nativeContour(material,svg,rule,grid,frame,restFront,missing,refine=true,otherVisibility=null) {
@@ -23,15 +23,16 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
     if(seen)checked.push({...choice,...seen});
   }
   if(checked.length!==1)return {withheld:checked.length?'存在多处满足的轮廓，请缩小区域分开确认':'候选超出原前件覆盖或缺少实际显露证据'};
-  const choice=checked[0],paint=exposurePaint(svg,material,rule.id+'-completion',true);
+  const choice=checked[0];let paintBinding;
+  try{paintBinding=nativePaintFrame(svg,material);}catch(error){return {withheld:error.message};}
   const before=material.getBBox(),oldCss=css.d;
   try{
     material.setAttribute('d',choice.d);const after=material.getBBox();
     if(oldCss&&oldCss===getComputedStyle(material).d)return {withheld:'样式表接管了实际路径，请先编辑其几何来源'};
-    if(paint.gradient&&['x','y','width','height'].some(k=>Math.abs(after[k]-before[k])>1e-6))
-      return {withheld:'修正会改变对象包围框渐变的材质坐标，请先确认固定材质参考系'};
+    if(paintBinding.dependsOnBox&&['x','y','width','height'].some(k=>Math.abs(after[k]-before[k])>1e-6))
+      return {withheld:'修正会改变源包围框与材质坐标，请先将该渐变或图案固定在后件的用户坐标'};
   }finally{material.setAttribute('d',prior);}
-  const {d,...evidence}=choice,proposal={id:rule.id+'-completion',kind:'source-contour',target:rule.material,beforeD:prior,d,evidence,backToMaterial:frame.backToMaterial,inferred:true};
+  const {d,...evidence}=choice,proposal={id:rule.id+'-completion',kind:'source-contour',target:rule.material,beforeD:prior,d,evidence,paintBinding,backToMaterial:frame.backToMaterial,inferred:true};
   if(outline){
     const s=getComputedStyle(outline);
     if(s.fill!=='none'||s.stroke==='none'||s.strokeDasharray!=='none'||s.strokeLinecap!=='butt'||

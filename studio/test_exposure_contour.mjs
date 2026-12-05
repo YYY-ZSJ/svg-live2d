@@ -68,6 +68,15 @@ test('a locally confirmed corner uses forward intersections of stable straight s
   assert.deepEqual(contourCandidates(source.replace('L-2 -1','Q-5 -8 -2 -1'),roi,unit,.05,'corner'),[]);
 });
 
+test('removing one enclosed ring preserves intact SVG commands and the actual location of a following relative moveto',()=>{
+  const outer='M-20,-20h50v50h-50z ',hole='m25,25v3h3v-3z ',adjacent='m12 0 5 0 0 3 -5 0z ',tail='M42,50h3v2z';
+  const input=outer+hole+adjacent+tail,[c]=contourCandidates(input,[[4,4],[9,4],[9,9],[4,9]],unit,.1);
+  assert.equal(c.method,'enclosed-void');assert.ok(c.d.startsWith(outer));assert.ok(c.d.endsWith(tail));
+  const starts=d=>pathSegments(d).filter(s=>s.type==='M').map(s=>s.end);
+  assert.deepEqual(starts(c.d),[[-20,-20],[17,5],[42,50]]);
+  assert.equal(contourCandidates(outer+hole,[[4,4],[9,4],[9,9],[4,9]],unit,.1)[0].d,outer);
+});
+
 test('new paint must stay under the original occluder, inside the reviewed footprint, without removing existing material',()=>{
   const grid={w:4,h:1,x:0,y:0,step:1,inside:Uint8Array.from([1,1,1,1])};
   const old=x=>x<1,more=x=>x<3,front=Uint8Array.of(0,255,255,0),missing=Uint8Array.of(0,1,1,0);

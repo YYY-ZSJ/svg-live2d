@@ -1,0 +1,721 @@
+{
+  "format": "svg-live2d.studio",
+  "version": 2,
+  "title": "box-tile-False-True",
+  "source": {
+    "name": "box-tile-False-True.svg",
+    "sha256": "59340dcb065e6c1e92ad9985574f69b105c10eea7ed3913006789cfffe189bd6",
+    "svg": [
+      "svg",
+      {
+        "xmlns": "http://www.w3.org/2000/svg",
+        "id": "root",
+        "viewBox": "0 0 150 110"
+      },
+      [
+        "defs",
+        {},
+        [
+          "pattern",
+          {
+            "id": "base",
+            "patternUnits": "objectBoundingBox",
+            "width": ".16",
+            "height": ".23",
+            "viewBox": "0 0 12 16",
+            "preserveAspectRatio": "none"
+          },
+          [
+            "g",
+            {
+              "transform": "scale(1)",
+              "id": "native-g-1"
+            },
+            [
+              "rect",
+              {
+                "width": "12",
+                "height": "16",
+                "fill": "#344579",
+                "fill-opacity": ".53",
+                "id": "native-rect-1"
+              }
+            ],
+            [
+              "path",
+              {
+                "d": "M-2 8Q2 4 6 8T14 8",
+                "fill": "none",
+                "stroke": "#f8ce84",
+                "stroke-width": "2.6",
+                "id": "native-path-1"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": "5.8",
+                "cy": "3.1",
+                "r": "1.8",
+                "fill": "#54dfc7",
+                "opacity": ".7",
+                "id": "native-circle-1"
+              }
+            ]
+          ]
+        ],
+        [
+          "pattern",
+          {
+            "id": "cloth-paint",
+            "href": "#base",
+            "patternTransform": "rotate(-11) skewX(4)"
+          }
+        ]
+      ],
+      [
+        "rect",
+        {
+          "id": "paper",
+          "width": "150",
+          "height": "110",
+          "fill": "#edf0e9"
+        }
+      ],
+      [
+        "g",
+        {
+          "id": "sewing",
+          "transform": "translate(3 1)"
+        },
+        [
+          "g",
+          {
+            "id": "reviewed-garment"
+          },
+          [
+            "path",
+            {
+              "id": "silk",
+              "d": "M14 32H120V92H14Z ",
+              "fill": "url(#cloth-paint)",
+              "fill-opacity": ".82"
+            }
+          ]
+        ],
+        [
+          "g",
+          {
+            "id": "moving-detail"
+          },
+          [
+            "path",
+            {
+              "id": "flap",
+              "d": "M44 42Q59 39 76 42V71Q59 76 44 70Z",
+              "fill": "#78495d"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "view": [
+    0,
+    0,
+    150,
+    110
+  ],
+  "rig": {
+    "bone": null,
+    "surfaces": [],
+    "eyes": [],
+    "strands": [],
+    "occlusion": [],
+    "physics": [],
+    "parameters": {
+      "slide": {
+        "min": 0,
+        "max": 1,
+        "default": 0
+      }
+    },
+    "forms": [
+      {
+        "id": "reviewed-garment-move",
+        "target": "reviewed-garment",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                -1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "moving-detail-move",
+        "target": "moving-detail",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                34,
+                -14
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "animation": {
+    "duration": 2,
+    "tracks": {
+      "slide": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "pose": {
+    "slide": 0
+  },
+  "revision": 1,
+  "history": {
+    "cursor": 1,
+    "entries": [
+      {
+        "deltas": [
+          {
+            "scope": "value",
+            "path": [
+              "source",
+              "svg",
+              4,
+              2,
+              2,
+              1,
+              "d"
+            ],
+            "before": {
+              "exists": true,
+              "value": "M14 32H120V92H14Z M51 49V64H68V49Z"
+            },
+            "after": {
+              "exists": true,
+              "value": "M14 32H120V92H14Z "
+            }
+          },
+          {
+            "scope": "value",
+            "path": [
+              "exposures"
+            ],
+            "before": {
+              "exists": false
+            },
+            "after": {
+              "exists": true,
+              "value": [
+                {
+                  "id": "textile",
+                  "rule": {
+                    "id": "textile",
+                    "back": "reviewed-garment",
+                    "front": "moving-detail",
+                    "material": "silk",
+                    "coverage": "material-contour",
+                    "roi": [
+                      [
+                        47,
+                        45
+                      ],
+                      [
+                        72,
+                        45
+                      ],
+                      [
+                        72,
+                        68
+                      ],
+                      [
+                        47,
+                        68
+                      ]
+                    ],
+                    "resolution": 150,
+                    "times": [
+                      -0.0,
+                      0.125,
+                      0.25,
+                      0.375,
+                      0.5,
+                      0.625,
+                      0.75,
+                      0.875,
+                      1,
+                      1.125,
+                      1.25,
+                      1.375,
+                      1.5,
+                      1.625,
+                      1.75,
+                      1.875,
+                      2
+                    ],
+                    "evidence": "Code-authored swatch: folded tab covers named cloth. Compare original paint coordinates in motion."
+                  },
+                  "objects": [],
+                  "inferred": true,
+                  "confirmation": "Retain the original referenced paint and repair the occluded geometry",
+                  "sourceRevision": 0,
+                  "sourceHash": "59340dcb065e6c1e92ad9985574f69b105c10eea7ed3913006789cfffe189bd6",
+                  "inputSha256": "5449918aa70997dd6262867b83b486ade443b126ef0b7a48f6a7f8df77a62cf2",
+                  "referencePose": {
+                    "slide": 0
+                  },
+                  "grid": {
+                    "width": 150,
+                    "height": 138,
+                    "unitsPerPixel": 0.16666666666666666
+                  },
+                  "samples": [
+                    {
+                      "time": 0,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.125,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.25,
+                      "complete": 1950,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.375,
+                      "complete": 5142,
+                      "missing": 2160,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.5,
+                      "complete": 7841,
+                      "missing": 5975,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.625,
+                      "complete": 9448,
+                      "missing": 9123,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.75,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 0.875,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.125,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.25,
+                      "complete": 11520,
+                      "missing": 9180,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.375,
+                      "complete": 9448,
+                      "missing": 9123,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.5,
+                      "complete": 7841,
+                      "missing": 5975,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.625,
+                      "complete": 5142,
+                      "missing": 2160,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.75,
+                      "complete": 1950,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 1.875,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    },
+                    {
+                      "time": 2,
+                      "complete": 0,
+                      "missing": 0,
+                      "otherForeground": 0,
+                      "maskedGeometry": 0,
+                      "partial": 0
+                    }
+                  ],
+                  "missingUnion": 9180,
+                  "unsupported": 0,
+                  "contour": {
+                    "beforeD": "M14 32H120V92H14Z M51 49V64H68V49Z",
+                    "d": "M14 32H120V92H14Z ",
+                    "evidence": {
+                      "method": "enclosed-void",
+                      "ring": 1,
+                      "added": 9180,
+                      "witnessed": 9180
+                    },
+                    "paintBinding": {
+                      "kind": "pattern",
+                      "server": "cloth-paint",
+                      "units": "objectBoundingBox",
+                      "content": "userSpaceOnUse",
+                      "viewBox": true,
+                      "dependsOnBox": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "source": "imported-svg"
+  },
+  "exposures": [
+    {
+      "id": "textile",
+      "rule": {
+        "id": "textile",
+        "back": "reviewed-garment",
+        "front": "moving-detail",
+        "material": "silk",
+        "coverage": "material-contour",
+        "roi": [
+          [
+            47,
+            45
+          ],
+          [
+            72,
+            45
+          ],
+          [
+            72,
+            68
+          ],
+          [
+            47,
+            68
+          ]
+        ],
+        "resolution": 150,
+        "times": [
+          -0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1,
+          1.125,
+          1.25,
+          1.375,
+          1.5,
+          1.625,
+          1.75,
+          1.875,
+          2
+        ],
+        "evidence": "Code-authored swatch: folded tab covers named cloth. Compare original paint coordinates in motion."
+      },
+      "objects": [],
+      "inferred": true,
+      "confirmation": "Retain the original referenced paint and repair the occluded geometry",
+      "sourceRevision": 0,
+      "sourceHash": "59340dcb065e6c1e92ad9985574f69b105c10eea7ed3913006789cfffe189bd6",
+      "inputSha256": "5449918aa70997dd6262867b83b486ade443b126ef0b7a48f6a7f8df77a62cf2",
+      "referencePose": {
+        "slide": 0
+      },
+      "grid": {
+        "width": 150,
+        "height": 138,
+        "unitsPerPixel": 0.16666666666666666
+      },
+      "samples": [
+        {
+          "time": 0,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.125,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.25,
+          "complete": 1950,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.375,
+          "complete": 5142,
+          "missing": 2160,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.5,
+          "complete": 7841,
+          "missing": 5975,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.625,
+          "complete": 9448,
+          "missing": 9123,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.75,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 0.875,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.125,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.25,
+          "complete": 11520,
+          "missing": 9180,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.375,
+          "complete": 9448,
+          "missing": 9123,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.5,
+          "complete": 7841,
+          "missing": 5975,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.625,
+          "complete": 5142,
+          "missing": 2160,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.75,
+          "complete": 1950,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 1.875,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        },
+        {
+          "time": 2,
+          "complete": 0,
+          "missing": 0,
+          "otherForeground": 0,
+          "maskedGeometry": 0,
+          "partial": 0
+        }
+      ],
+      "missingUnion": 9180,
+      "unsupported": 0,
+      "contour": {
+        "beforeD": "M14 32H120V92H14Z M51 49V64H68V49Z",
+        "d": "M14 32H120V92H14Z ",
+        "evidence": {
+          "method": "enclosed-void",
+          "ring": 1,
+          "added": 9180,
+          "witnessed": 9180
+        },
+        "paintBinding": {
+          "kind": "pattern",
+          "server": "cloth-paint",
+          "units": "objectBoundingBox",
+          "content": "userSpaceOnUse",
+          "viewBox": true,
+          "dependsOnBox": true
+        }
+      }
+    }
+  ],
+  "workspace": {
+    "time": 0.015300000001490104,
+    "mode": "animation",
+    "playing": false,
+    "selected": "native-path-1",
+    "selection": [
+      "native-path-1"
+    ],
+    "point": 0
+  }
+}

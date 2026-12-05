@@ -59,9 +59,10 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     try{
       const checked=await analyzeExposure(model(),rule());if(checked.sourceRevision!==model().revision)throw Error('采样期间工程发生变化，请重新检查');
       result=checked;const peak=key=>Math.max(...checked.samples.map(s=>s[key]));
-      const evidence=checked.proposal?.evidence;
+      const evidence=checked.proposal?.evidence,paint=checked.proposal?.paintBinding;
       el('result').textContent=`${checked.samples.length} 个姿态 · 已有后件峰值 ${peak('complete')} px · 其他前件遮挡峰值 ${peak('otherForeground')} px · 已有几何被裁剪峰值 ${peak('maskedGeometry')} px · 缺失并集 ${checked.missingUnion} px · 缺少接触证据 ${checked.unsupported} px`+
         (evidence?' · '+({'enclosed-void':'原路径内孔','two-sided-polynomial':'两侧曲线吻合','confirmed-line-corner':'由两侧直线求得已确认的折角'}[evidence.method])+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
+        (paint?.server?` · #${paint.server} 使用${paint.dependsOnBox?'对象包围框':'用户坐标'}`:'')+
         (checked.proposal?.outline?' · 共边描边两侧控制点已核对':'')+(checked.withheld?' · '+checked.withheld:'');
     }catch(e){el('result').textContent=e.message;throw e;}finally{el('analyze').disabled=false;ready();}
   });

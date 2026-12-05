@@ -102,7 +102,8 @@ export function planExposure(model,index,cmd) {
     const mode=r.contourMode==='corner'?'corner':evidence?.representation==='gap-only'?'unsplit':'adaptive';
     const match=contourCandidates(beforeD,r.roi,backToMaterial,c.grid.unitsPerPixel,mode).find(row=>row.d===d&&row.method===evidence?.method);
     if(!match)throw Error('候选轮廓无法由当前源路径的两侧证据复算');
-    record.contour={beforeD,d,evidence};changes.push(changePath(model,index,target,beforeD,d));
+    record.contour={beforeD,d,evidence,...(c.proposal.paintBinding?{paintBinding:c.proposal.paintBinding}:{})};
+    changes.push(changePath(model,index,target,beforeD,d));
     const o=c.proposal.outline;
     if(r.outline||o){
       if(o?.target!==r.outline||o.target===target||index.get(o.target)?.[0]!=='path'||!Array.isArray(o.toMaterial)||

@@ -26,6 +26,13 @@ function pathOf(rings){
     return serializeSegments([{command:'M',type:'M',from:[0,0],end:point},...edges,{command:'Z',type:'Z',from:edges.at(-1).end,end:point}]);
   }).join(' ');
 }
+function dropRing(d,rings,index){
+  const starts=[...d.matchAll(/[mM]/g)].map(match=>match.index);
+  const chunks=starts.map((start,i)=>d.slice(start,starts[i+1]));
+  // A relative moveto after the deleted closed ring was relative to that ring's first point.
+  if(chunks[index+1]?.startsWith('m'))chunks[index+1]=pathOf([rings[index+1]]);
+  chunks.splice(index,1);return chunks.join('');
+}
 function hull(s){return [s.from,s.c1,s.c2,s.q,s.end].filter(Boolean);}
 function polygonContainsAll(roi){
   const edges=roi.map((a,i)=>[a,sub(roi[(i+1)%roi.length],a)]);
@@ -113,7 +120,7 @@ export function contourCandidates(d,roi,backToMaterial,pitch,mode='adaptive'){
   for(const [ri,ring] of rings.entries()){
     const within=ring.map(s=>s.type!=='A'&&hull(s).every(inside));
     if(within.every(Boolean)){
-      if(!corner&&rings.length>1)candidates.push({method:'enclosed-void',d:pathOf(rings.filter((_,i)=>i!==ri)),ring:ri});
+      if(!corner&&rings.length>1)candidates.push({method:'enclosed-void',d:dropRing(d,rings,ri),ring:ri});
       continue;
     }
     for(let i=0;i<ring.length;i++){

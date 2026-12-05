@@ -1,0 +1,220 @@
+{
+  "box-tile": {
+    "stableBounds": {
+      "beforePeakPixelsOver8": 2295,
+      "afterAll17RawRgbaEqual": true,
+      "isolatedPeakRawRgbaEqual": true,
+      "partialAlphaPixels": 57240,
+      "sourcePaint": {
+        "kind": "pattern",
+        "server": "cloth-paint",
+        "units": "objectBoundingBox",
+        "content": "userSpaceOnUse",
+        "viewBox": true,
+        "dependsOnBox": true
+      },
+      "appliedThrough": "command",
+      "savedReopenedRemovedUndone": true,
+      "neutral": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 0,
+        "maxError": 0
+      }
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "候选改变了静止画面，请细化接触轮廓",
+      "local": {
+        "changedPixels": 0,
+        "maxError": 0
+      },
+      "whole": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 136,
+        "maxError": 3
+      },
+      "authoredVsMissingNeutralPixelsDifferent": 136,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "修正会改变源包围框与材质坐标，请先将该渐变或图案固定在后件的用户坐标"
+    }
+  },
+  "box-content": {
+    "stableBounds": {
+      "beforePeakPixelsOver8": 2166,
+      "afterAll17RawRgbaEqual": true,
+      "isolatedPeakRawRgbaEqual": true,
+      "partialAlphaPixels": 53891,
+      "sourcePaint": {
+        "kind": "pattern",
+        "server": "cloth-paint",
+        "units": "userSpaceOnUse",
+        "content": "objectBoundingBox",
+        "viewBox": false,
+        "dependsOnBox": true
+      },
+      "appliedThrough": "editor",
+      "savedReopenedRemovedUndone": true,
+      "neutral": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 0,
+        "maxError": 0
+      }
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "候选改变了静止画面，请细化接触轮廓",
+      "local": {
+        "changedPixels": 0,
+        "maxError": 0
+      },
+      "whole": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 116,
+        "maxError": 3
+      },
+      "authoredVsMissingNeutralPixelsDifferent": 116,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "修正会改变源包围框与材质坐标，请先将该渐变或图案固定在后件的用户坐标"
+    }
+  },
+  "viewbox-content": {
+    "stableBounds": {
+      "beforePeakPixelsOver8": 2295,
+      "afterAll17RawRgbaEqual": true,
+      "isolatedPeakRawRgbaEqual": true,
+      "partialAlphaPixels": 57240,
+      "sourcePaint": {
+        "kind": "pattern",
+        "server": "cloth-paint",
+        "units": "userSpaceOnUse",
+        "content": "objectBoundingBox",
+        "viewBox": true,
+        "dependsOnBox": false
+      },
+      "appliedThrough": "command",
+      "savedReopenedRemovedUndone": true,
+      "neutral": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 0,
+        "maxError": 0
+      }
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "候选改变了静止画面，请细化接触轮廓",
+      "local": {
+        "changedPixels": 0,
+        "maxError": 0
+      },
+      "whole": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 130,
+        "maxError": 3
+      },
+      "authoredVsMissingNeutralPixelsDifferent": 130,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": true,
+      "withheld": null
+    }
+  },
+  "local": {
+    "stableBounds": {
+      "beforePeakPixelsOver8": 2295,
+      "afterAll17RawRgbaEqual": true,
+      "isolatedPeakRawRgbaEqual": true,
+      "partialAlphaPixels": 57240,
+      "sourcePaint": {
+        "kind": "pattern",
+        "server": "cloth-paint",
+        "units": "userSpaceOnUse",
+        "content": "userSpaceOnUse",
+        "viewBox": false,
+        "dependsOnBox": false
+      },
+      "appliedThrough": "command",
+      "savedReopenedRemovedUndone": true,
+      "neutral": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 0,
+        "maxError": 0
+      }
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "候选改变了静止画面，请细化接触轮廓",
+      "local": {
+        "changedPixels": 0,
+        "maxError": 0
+      },
+      "whole": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 130,
+        "maxError": 3
+      },
+      "authoredVsMissingNeutralPixelsDifferent": 130,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": true,
+      "withheld": null
+    }
+  },
+  "gradient": {
+    "stableBounds": {
+      "beforePeakPixelsOver8": 2295,
+      "afterAll17RawRgbaEqual": true,
+      "isolatedPeakRawRgbaEqual": true,
+      "partialAlphaPixels": 57240,
+      "sourcePaint": {
+        "kind": "linearGradient",
+        "server": "cloth-paint",
+        "units": "objectBoundingBox",
+        "dependsOnBox": true
+      },
+      "appliedThrough": "command",
+      "savedReopenedRemovedUndone": true,
+      "neutral": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 0,
+        "maxError": 0
+      }
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "候选改变了静止画面，请细化接触轮廓",
+      "local": {
+        "changedPixels": 0,
+        "maxError": 0
+      },
+      "whole": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 108,
+        "maxError": 2
+      },
+      "authoredVsMissingNeutralPixelsDifferent": 108,
+      "authoredVsMissingNeutralMax": 2
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "修正会改变源包围框与材质坐标，请先将该渐变或图案固定在后件的用户坐标"
+    }
+  }
+}

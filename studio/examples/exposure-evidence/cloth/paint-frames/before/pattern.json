@@ -1,0 +1,100 @@
+{
+  "box-tile": {
+    "stableBounds": {
+      "candidate": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "此图案需要先建立用户坐标材质",
+      "local": null,
+      "whole": null,
+      "authoredVsMissingNeutralPixelsDifferent": 136,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    }
+  },
+  "box-content": {
+    "stableBounds": {
+      "candidate": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "此图案需要先建立用户坐标材质",
+      "local": null,
+      "whole": null,
+      "authoredVsMissingNeutralPixelsDifferent": 116,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    }
+  },
+  "viewbox-content": {
+    "stableBounds": {
+      "candidate": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "此图案需要先建立用户坐标材质",
+      "local": null,
+      "whole": null,
+      "authoredVsMissingNeutralPixelsDifferent": 130,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    }
+  },
+  "local": {
+    "stableBounds": {
+      "candidate": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "此图案需要先建立用户坐标材质",
+      "local": null,
+      "whole": null,
+      "authoredVsMissingNeutralPixelsDifferent": 130,
+      "authoredVsMissingNeutralMax": 3
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "此图案需要先建立用户坐标材质"
+    }
+  },
+  "gradient": {
+    "stableBounds": {
+      "candidate": true,
+      "withheld": null
+    },
+    "rotatedSilhouette": {
+      "candidate": false,
+      "reason": "候选改变了静止画面，请细化接触轮廓",
+      "local": {
+        "changedPixels": 0,
+        "maxError": 0
+      },
+      "whole": {
+        "width": 150,
+        "height": 110,
+        "changedPixels": 108,
+        "maxError": 2
+      },
+      "authoredVsMissingNeutralPixelsDifferent": 108,
+      "authoredVsMissingNeutralMax": 2
+    },
+    "changingBounds": {
+      "accepted": false,
+      "withheld": "修正会改变对象包围框渐变的材质坐标，请先确认固定材质参考系"
+    }
+  }
+}

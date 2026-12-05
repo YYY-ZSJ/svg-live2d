@@ -39,8 +39,10 @@ def confirm_in_panel(page,spec):
     page.locator('[data-e="contour"]' if spec['coverage']=='material-contour' else '[data-e="bridge"]').check()
     if spec.get('contourMode')=='corner':page.locator('[data-e="corner"]').check()
     page.locator('[data-e="analyze"]').click();page.locator('[data-e="apply"]:enabled').wait_for()
+    preview=page.locator('[data-e="result"]').inner_text()
     page.locator('[data-e="apply"]').click();page.wait_for_function('studio.snapshot().exposures?.length===1')
     assert page.evaluate('studio.snapshot().exposures[0].rule.coverage')==spec['coverage']
+    return preview
 
 
 def material_at_peak(page,view,c):
@@ -80,7 +82,7 @@ def layer_metrics(image,truth,rows):
 def evidence_movie(path,streams,fps):
     h,w=streams[0][0].shape[:2]
     args=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{len(streams)*w}x{h}',
-          '-framerate',str(fps),'-i','-','-an','-c:v','libx264','-crf','15','-pix_fmt','yuv420p',str(path)]
+          '-framerate',str(fps),'-i','-','-an','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-c:v','libx264','-crf','15','-pix_fmt','yuv420p',str(path)]
     with subprocess.Popen(args,stdin=subprocess.PIPE) as proc:
         for frames in zip(*(s[:-1] for s in streams)):
             proc.stdin.write(np.concatenate(frames,axis=1)[:,:,:3].astype('uint8').tobytes())
