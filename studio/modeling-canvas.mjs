@@ -2,6 +2,7 @@ import {at,invert,unit} from './geometry.mjs';
 import {makeSkeleton} from './skeleton.mjs';
 import {axisVectorInverse,bearing,inheritedAxes,shortest} from './skeleton-transform.mjs';
 import {element,importDrawing} from './svg-dom.mjs';
+import {mountWeightBrush} from './modeling-weight-brush.mjs';
 
 const html=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 const opt=(id,label=id)=>{const n=html('option',String(label));n.value=id;return n;};
@@ -27,6 +28,8 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
   controls.append(vertexLabel,bone,weight,paint);panel.append(summary,axes,view,controls,help);host.append(panel);
   let previous='',chosen=0,positions=[],root,overlay,unitSize=1,currentId='';
   const state=()=>selection();
+  const redraw=()=>{previous='';refresh();};
+  const brush=mountWeightBrush(controls,{current:()=>state().item,bone:()=>bone.value,chosen:()=>chosen,dispatch,notify,redraw});
   const safe=fn=>async(...args)=>{try{await fn(...args);}catch(e){notify(e.message);previous='';refresh();}};
   function weights() {
     const {kind,item}=state();controls.hidden=kind!=='skin'||!item?.mesh;
@@ -35,8 +38,9 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
     const list=item.vertexWeights?.[chosen]??item.weights??{};
     const total=Object.values(list).reduce((a,b)=>a+b,0);
     weight.value=rounded(total?(list[bone.value]??0)/total:0);
+    brush.refresh(item);
   }
-  bone.onchange=weights;
+  bone.onchange=redraw;
   paint.onclick=safe(async()=>{await dispatch({op:'skin.weight',id:state().item.id,vertex:chosen,bone:bone.value,weight:weight.valueAsNumber});refresh();});
   function drag(circle,start,index,build) {
     circle.style.cursor='grab';circle.setAttribute('data-handle',index);
@@ -114,6 +118,7 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
       const offsets=local.map((a,j)=>j===i?point.map((c,k)=>rounded(c-a[k])):(value.offsets?.[j]??[0,0]));
       return {op:'form.key',id:item.id,at:[...positions],value:{...value,offsets}};
     }));
+    if(kind==='skin')brush.mount(root,overlay,localToRoot,item);
   }
   function refresh() {
     const {kind,item}=state();

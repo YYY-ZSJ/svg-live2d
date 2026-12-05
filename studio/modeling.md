@@ -139,8 +139,45 @@ studio.observe().modeling.bones.upper
 三层镜像骨架在 840 个动作点上与逐点的独立几何计算比较，最大差为 2.14×10⁻¹⁴ 个 SVG 单位。浏览器中，裁剪渐变袖口的多骨网格和刚性手掌与原生 DOMMatrix 的最大位差为 0.00000343 个 SVG 单位。四个动作的 24 处材质样点，最大通道差为 1。七个时间点的编辑器与播放器成像相同。[袖口动作](modeling-evidence/affine-sleeve.png) · [浏览器实测](modeling-evidence/affine-browser.json)
 
 ```powershell
-node studio/test_skeleton_affine.mjs
+node studio/test_skeleton_affine.mjs studio/modeling-evidence/affine-analytic.json
 python -X utf8 studio/test_skeleton_affine_editor.py "$env:TEMP/bone-evidence" --project "$env:TEMP/affine.svgrig.json"
+```
+
+## 沿网格绘制和锁定骨权重
+
+在「表面蒙皮」中选中网格，打开「图上编辑骨点与网格」，选择要调整的骨。蓝到黄色的顶点显示这根骨的影响大小，深色虚线圈表示该顶点已锁。设置目标值、增加或减少模式、半径和力度，再沿网格绘制。一笔对应一个可撤销操作。选择「圈选并锁定」可以保护笔迹下的局部。数值按钮也能锁定当前顶点或整张网格。[画布实例](modeling-evidence/weight-brush-view.png)
+
+半径和笔迹均使用源网格的局部坐标。每个顶点依到整条折线的最短距离取一次衰减。锁定的份额以归一权重计，剩余份额在其他可调骨之间按原比例分配。「自动权重的候选骨与范围」可以限定候选骨、每点最大影响数和骨距衰减指数。自动重算先保留已锁份额，在剩余份额中使用候选骨。已有锁可能使最终影响数超过自动候选数。[Spine 权重工具](https://en.esotericsoftware.com/spine-weights)
+
+```js
+studio.dispatch({op:'skin.lock',id:'woven',bone:'lower',locked:true,vertices:[7]})
+studio.dispatch({op:'skin.brush',id:'woven',bone:'upper',mode:'set',weight:.65,
+  radius:7,strength:1,falloff:'constant',path:[[-3,0],[104,0]]})
+```
+
+浏览器验收中，一笔横扫袖口中排五个顶点，其中四点获得 0.65 权重，中央锁点的最大位移为 1.43×10⁻¹⁴ 个 SVG 单位。五档姿态与解析位移的最大差为 2.93×10⁻¹⁴。单候选骨重算保留局部锁，保存重开后可继续改权，六个时间点的编辑器与播放器成像相同。[动作对照](modeling-evidence/weight-brush-motion.png) · [操作与量测](modeling-evidence/weight-brush-browser.json) · [归一和锁检查](modeling-evidence/weight-locks.json)
+
+```powershell
+node studio/test_skin_weights.mjs studio/modeling-evidence/weight-locks.json
+python -X utf8 studio/test_skin_weights_editor.py "$env:TEMP/weight-evidence" --project "$env:TEMP/weights.svgrig.json"
+```
+
+## 用多插槽套装换衣和叠穿
+
+在「附件插槽」中指定插槽 ID，用选项名关联已有 SVG 对象，可以直接采用画布选中的对象。保存后能切换基础附件。「套装与组合换装」可针对多个插槽指定任意选项的固定替换，也可以仅替换特定基础选项。播放时先求原有插槽动画，再按穿戴顺序从上到下应用各套装的替换。编辑挂在原 SVG 上的骨骼、权重和局部绘序后，换装会继续使用它们。[Spine 皮肤与附件占位](https://esotericsoftware.com/spine-skins)
+
+```js
+studio.dispatch({op:'outfit.set',value:{id:'festival',choices:{
+  wardrobe:{navy:'ochre',ochre:'navy'},badge:'jade'
+}}})
+studio.dispatch({op:'outfit.use',ids:['festival']})
+studio.observe().modeling.slotDetails
+```
+
+实测用袖口和徽章两个插槽，在两个动画阈值比较基础装束、套装、叠加和调序。删除正在穿戴的套装会同步更新穿戴顺序，撤销可恢复。保存重开后，七个时间点的编辑器和播放器成像相同。[实际换装](modeling-evidence/outfit-poses.png) · [姿态与绘序记录](modeling-evidence/outfit-browser.json)
+
+```powershell
+python -X utf8 studio/test_modeling_outfits.py "$env:TEMP/outfit-evidence" --project "$env:TEMP/outfits.svgrig.json"
 ```
 
 ## 从角色原有中线建立非线性发束绑定

@@ -1,9 +1,10 @@
-import {setValue} from './change-data.mjs';
+import {listSplice,setValue} from './change-data.mjs';
 import {svgStructure} from './structure-svg.mjs';
 import {makeSkeleton} from './skeleton.mjs';
 import {curveProposal,curveIdFor} from './modeling-structure-bind.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
 
 const supported=new Set(['skin','body','face','hair','strand','clothing','accessory','unknown','background']);
 const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]<=a[2]&&a[1]<=a[3];
@@ -32,6 +33,12 @@ export function checkStructure(model,index) {
   for(const c of s.connections??[]) if(!ids.has(c.part)||(c.owner!=null&&!ids.has(c.owner)))throw Error('连接缺少部件');
 }
 export function planStructure(model,index,cmd) {
+  if(cmd.op==='structure.part'){
+    const part=reviewedPart(model,index,cmd),current=model.structure??svgStructure(model);
+    if(!model.structure)return [setValue(model,['structure'],{...current,parts:[...current.parts,part]})];
+    const i=current.parts.findIndex(p=>p.id===part.id);
+    return [listSplice(model,['structure','parts'],i<0?current.parts.length:i,i<0?0:1,[part])];
+  }
   if(cmd.op==='structure.analyze'||cmd.op==='structure.import') {
     const next=cmd.op==='structure.analyze'?svgStructure(model):structuredClone(cmd.value);
     if(next.sourceHash!==model.source.sha256 || next.sourceRevision!==model.revision)throw Error('结构候选的输入工程已变更，请重新分析');
@@ -46,6 +53,7 @@ export function planStructure(model,index,cmd) {
       return {...p,...old,confirmation:{...old.confirmation,sourceFingerprint:reviewFingerprint(old.confirmation,model.structure)},
         latestInference:{kind:p.kind,confidence:p.confidence,evidence:p.evidence}};
     });
+    preserveReviewedParts(model.structure,next);
     const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));
     next.connections=(next.connections??[]).map(c=>{
       const prior=reviewed.get(c.id);
@@ -65,7 +73,7 @@ export function planStructure(model,index,cmd) {
   if(i<0)throw Error('找不到候选部件 '+cmd.id);
   const old=parts[i], value=cmd.value??{}, allowed=['kind','owner','targets','axis','completion','bounds','visible'];
   if(Object.keys(value).some(k=>!allowed.includes(k)))throw Error('未识别的局部确认字段');
-  const inference=old.inference??{kind:old.kind,confidence:old.confidence,evidence:old.evidence};
+  const inference=old.origin==='local-selection'?null:old.inference??{kind:old.kind,confidence:old.confidence,evidence:old.evidence};
   const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:{source:'local-review',note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
   return [setValue(model,['structure','parts',i],record)];
 }
@@ -76,6 +84,9 @@ export function bindingProposal(model,cmd) {
   if(reviewFingerprint(part.confirmation,model.structure)!==sourceFingerprint(model))throw Error('部件的几何、画幅或资源依据已变更或缺失，请重新分析或局部确认此部件');
   const control=cmd.control??'rigid',id='auto/'+part.id,param=cmd.parameter??'motion',commands=[];
   if(!['rigid','curve'].includes(control))throw Error('绑定方式应为 rigid 或 curve');
+  const targets=new Set(part.targets);
+  for(const curve of model.rig.curves??[])if(!targets.has(curve.target)&&curve.id===curveIdFor(part,curve.target))commands.push({op:'curve.remove',id:curve.id});
+  for(const skin of model.rig.skins??[])if(!targets.has(skin.target)&&skin.id===id+'/'+skin.target)commands.push({op:'skin.remove',id:skin.id});
   if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,label:param,unit:'°'},initial:0});
   if(control==='curve')return commands.concat(curveProposal(model,part,cmd,id,param));
   for(const target of part.targets){const cid=curveIdFor(part,target);if((model.rig.curves??[]).some(c=>c.id===cid))commands.push({op:'curve.remove',id:cid});}
@@ -84,7 +95,8 @@ export function bindingProposal(model,cmd) {
   let root=axis.root,tip=axis.tip;
   const parent=cmd.parentBone??null;
   if(parent){
-    const {world,delta}=makeSkeleton(model.rig)(model.pose);
+    // The parent bind transform is independent of constraints, including SVG path guides.
+    const {world,delta}=makeSkeleton({...model.rig,constraints:[]})(model.pose);
     if(!world.has(parent))throw Error('运动父骨不存在 '+parent);
     const toLocal=mul(invert(world.get(parent)),delta.get(parent));
     root=at(toLocal,root);tip=at(toLocal,tip);

@@ -1,0 +1,19 @@
+{
+  "controlledVertexIds": [
+    5,
+    6,
+    8,
+    9
+  ],
+  "lockedVertex": 7,
+  "maxIndependentPositionError": 2.929642751054232e-14,
+  "maxLockedDisplacement": 1.4210854715202004e-14,
+  "changedPixelsAtFullPose": 9951,
+  "sweepPoses": 5,
+  "editorPlayerFrames": 6,
+  "loopAndPlayerMaxRgb": 0,
+  "oneStrokeOneHistoryEntry": true,
+  "candidateAutoPreservedLock": true,
+  "lockAndWeightsReopened": true,
+  "browser": "158.0.8127.91"
+}

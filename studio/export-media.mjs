@@ -1,6 +1,7 @@
 import {openExportFrame,pngBlob} from './export-frame.mjs';
 import {animatedGif} from './export-gif.mjs';
 import {sequenceZip} from './export-zip.mjs';
+import {exportWave} from './export-wave.mjs';
 
 export function exportSamples(duration,{start=0,end=duration,fps=24,includeEnd=false}={}) {
   if(![start,end,fps].every(Number.isFinite)||start<0||end>duration||end<=start||fps<=0||typeof includeEnd!=='boolean')throw Error('时间区间或帧率无效');
@@ -12,6 +13,10 @@ export function exportSamples(duration,{start=0,end=duration,fps=24,includeEnd=f
 export async function exportMedia(model,options={},progress=()=>{}) {
   const {signal,...settings}=options;options={...structuredClone(settings),signal};
   const format=options.format??'png',sequence=format==='png-sequence'||format==='gif';
+  if(format==='wav'){
+    if(options.time!=null||options.pose!=null)throw Error('WAV 混音使用主轴起止时间');
+    return new Blob([exportWave(model,options)],{type:'audio/wav'});
+  }
   if(!sequence&&!['png','svg'].includes(format))throw Error('未知导出格式 '+format);
   if(options.time!=null&&options.pose!=null)throw Error('请指定时间或手动参数姿态其中之一');
   if(sequence&&(options.time!=null||options.pose!=null))throw Error('动画导出使用时间区间');

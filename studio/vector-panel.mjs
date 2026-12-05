@@ -3,10 +3,12 @@ import {shapeTags} from './vector-objects.mjs';
 import {mountSelectionPanel} from './vector-selection-panel.mjs';
 import {mountTopologyPanel} from './vector-topology-panel.mjs';
 import {mountBooleanPanel} from './vector-boolean-panel.mjs';
+import {mountStencilPanel} from './vector-stencil-panel.mjs';
+import {mountPivotPanel} from './vector-pivot-panel.mjs';
 
 const shapeDefaults={
   path:{d:'M0 0 L30 0 L15 25 Z'}, rect:{width:'30',height:'20'}, circle:{r:'12',cx:'15',cy:'15'},
-  image:{width:'64',height:'64'},
+  image:{width:'64',height:'64'},text:{x:'0',y:'16','font-size':'16'},
   ellipse:{rx:'16',ry:'9',cx:'16',cy:'10'}, line:{x2:'30',y2:'20',stroke:'#333'},
   polygon:{points:'0,20 15,0 30,20'}, polyline:{points:'0,20 15,0 30,20',fill:'none',stroke:'#333'},
   pattern:{width:'12',height:'12',patternUnits:'userSpaceOnUse'},mask:{maskUnits:'userSpaceOnUse'}
@@ -43,6 +45,8 @@ export function mountVectorPanel(ctx) {
   const refreshSelection=mountSelectionPanel({...ctx,host:main});
   const refreshTopology=mountTopologyPanel({...ctx,host:main});
   const refreshBoolean=mountBooleanPanel({...ctx,host:main});
+  const refreshStencil=mountStencilPanel({...ctx,host:main});
+  const refreshPivot=mountPivotPanel({...ctx,host:main});
   const find=input(main,'查找对象 ID 或类型');
   const list=choices(main,'对象',[]);
   const info=node('code','',main);
@@ -65,14 +69,19 @@ export function mountVectorPanel(ctx) {
   button(appearance,'移除属性',()=>dispatch({op:'attr',id:current,name:attr.value.trim(),value:null}));
   const transform=input(appearance,'局部变换');
   button(appearance,'应用变换',()=>dispatch({op:'transform',id:current,value:transform.value.trim()||null}));
+  const content=area(appearance,'所选文字内容','');
+  const changeText=button(appearance,'写入文字内容',()=>dispatch({op:'text',id:current,value:content.value}));
 
   const layers=details('创建与组织',main),tag=choices(layers,'元素类型',shapeTags),newId=input(layers,'新对象 ID');
   const parent=input(layers,'目标父 ID（留空为根）'),before=input(layers,'插在同级 ID 前（留空为末尾）');
   const attrs=area(layers,'初始属性（JSON）',JSON.stringify(shapeDefaults.path));
-  tag.onchange=()=>{attrs.value=JSON.stringify(shapeDefaults[tag.value]??{});};
+  const initialText=area(layers,'初始文字内容','');
+  const textTag=()=>['text','tspan'].includes(tag.value);
+  initialText.parentElement.hidden=true;
+  tag.onchange=()=>{attrs.value=JSON.stringify(shapeDefaults[tag.value]??{});initialText.parentElement.hidden=!textTag();};
   button(layers,'创建',async()=>{
     const id=newId.value.trim();
-    await dispatch({op:'create',tag:tag.value,id,parent:parent.value.trim()||null,before:before.value.trim()||null,attrs:JSON.parse(attrs.value||'{}')});
+    await dispatch({op:'create',tag:tag.value,id,parent:parent.value.trim()||null,before:before.value.trim()||null,attrs:JSON.parse(attrs.value||'{}'),...(textTag()?{text:initialText.value}:{})});
     return choose(id);
   });
   button(layers,'复制选中对象',async()=>{
@@ -112,6 +121,10 @@ export function mountVectorPanel(ctx) {
     info.textContent=n?n[0]+' · '+current:'';
     value.value=n?effectiveStyle(svg(),current,property.value):'';
     literal.value=n?.[1][attr.value]??'';transform.value=n?.[1].transform??'';
+    const text=!!n&&['text','tspan'].includes(n[0]),runs=text&&n.slice(2).some(Array.isArray);
+    content.parentElement.hidden=changeText.hidden=!text;content.disabled=changeText.disabled=runs;
+    content.value=text?n.slice(2).filter(s=>typeof s==='string').join(''):'';
+    content.title=runs?'选择具体的 tspan 以保留它的独立位置和样式':'';
   }
   async function choose(id) {
     if(!index().has(id))return;current=id;
@@ -119,7 +132,7 @@ export function mountVectorPanel(ctx) {
     lastExternal=selected();search();inspect();
   }
   function refresh() {
-    refreshSelection();refreshTopology();refreshBoolean();
+    refreshSelection();refreshTopology();refreshBoolean();refreshStencil();refreshPivot();
     const external=selected(),rev=model().revision,changed=external!==lastExternal;
     if(changed || !index().has(current))current=index().has(external)?external:(index().keys().next().value??'');
     lastExternal=external;

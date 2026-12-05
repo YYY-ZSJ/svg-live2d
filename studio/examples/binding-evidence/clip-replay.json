@@ -1,0 +1,99 @@
+{
+  "sourceProjectSha256": "e23d7584509b49a9add6a58503d2ba2d4b4cc4504b7872b4b4af5cf4d328c3d3",
+  "view": [
+    34,
+    45,
+    712,
+    640
+  ],
+  "crop": [
+    190,
+    160,
+    460,
+    407
+  ],
+  "strand": "hair_front_B1",
+  "surface": "v2_hair_front_B1_surface",
+  "clip": "v2_hair_front_B1_paint",
+  "edit": {
+    "op": "attr",
+    "name": "d",
+    "scaleFromOriginalRoot": [
+      0.82,
+      0.84
+    ]
+  },
+  "comparison": "identical edited silhouette, independent explicit native clip d vs native use; deliberately stale clip uses the old d",
+  "samples": [
+    {
+      "time": 0,
+      "fullMaxVsExplicit": 0,
+      "fullAbove2VsExplicit": 0,
+      "savedPlayerMax": 0,
+      "cropEditedPixelsAbove8": 1188,
+      "cropStaleClipPixelsAbove8": 855
+    },
+    {
+      "time": 0.85,
+      "fullMaxVsExplicit": 0,
+      "fullAbove2VsExplicit": 0,
+      "savedPlayerMax": 0,
+      "cropEditedPixelsAbove8": 1219,
+      "cropStaleClipPixelsAbove8": 754
+    },
+    {
+      "time": 1.02,
+      "fullMaxVsExplicit": 0,
+      "fullAbove2VsExplicit": 0,
+      "savedPlayerMax": 0,
+      "cropEditedPixelsAbove8": 1216,
+      "cropStaleClipPixelsAbove8": 733
+    },
+    {
+      "time": 1.2,
+      "fullMaxVsExplicit": 0,
+      "fullAbove2VsExplicit": 0,
+      "savedPlayerMax": 0,
+      "cropEditedPixelsAbove8": 1239,
+      "cropStaleClipPixelsAbove8": 728
+    },
+    {
+      "time": 3.55,
+      "fullMaxVsExplicit": 0,
+      "fullAbove2VsExplicit": 0,
+      "savedPlayerMax": 0,
+      "cropEditedPixelsAbove8": 1520,
+      "cropStaleClipPixelsAbove8": 914
+    },
+    {
+      "time": 5,
+      "fullMaxVsExplicit": 0,
+      "fullAbove2VsExplicit": 0,
+      "savedPlayerMax": 0,
+      "cropEditedPixelsAbove8": 1188,
+      "cropStaleClipPixelsAbove8": 855
+    }
+  ],
+  "rest": {
+    "before": {
+      "root": [
+        410,
+        229
+      ],
+      "tip": [
+        289,
+        412
+      ]
+    },
+    "after": {
+      "root": [
+        410,
+        229
+      ],
+      "tip": [
+        310.78,
+        382.72
+      ]
+    }
+  }
+}

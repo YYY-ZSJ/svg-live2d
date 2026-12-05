@@ -1,5 +1,6 @@
 import {at,invert,mul,unit} from './geometry.mjs';
 import {pathTargets} from './skeleton-path.mjs';
+import {setInfluence} from './skin-weights.mjs';
 import {affineDefaults,aimWorld,axisSigns,axisVectorInverse,bearing,boneChannels,boneWorld,checkTwoBoneAffine,degrees,inheritedAxes,relativeBone,shortest} from './skeleton-transform.mjs';
 
 const clamp = (n,lo,hi) => Math.min(hi,Math.max(lo,n));
@@ -176,11 +177,7 @@ export function weightedMatrix(weights,deltas) {
 
 // Set an absolute influence while preserving the ratios of the other bones.
 export function paintWeight(prior,id,weight) {
-  if (!(Number.isFinite(weight)&&weight>=0&&weight<=1)) throw Error('权重必须位于 0 到 1');
-  const rest=Object.entries(prior??{}).filter(([bone,w])=>bone!==id&&w>0);
-  if (!rest.length && weight!==1) throw Error('请先增加另一根骨的非零权重');
-  const sum=rest.reduce((n,[,w])=>n+w,0);
-  return Object.fromEntries([...rest.map(([bone,w])=>[bone,w*(1-weight)/sum]),[id,weight]].filter(([,w])=>w>0));
+  return setInfluence(prior,id,weight);
 }
 
 // Inverse squared distance to finite bone segments. Only the requested bones participate.

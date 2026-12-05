@@ -1,0 +1,28 @@
+{
+  "fkSamples": 840,
+  "maxFK": 2.1316282072803006e-14,
+  "singleIK": 0,
+  "doubleIK": 2.4868995751603507e-14,
+  "reparentModes": 5,
+  "reparentMax": 2.842170943040401e-14,
+  "baseline": {
+    "ignoredParentMatrix": [
+      1,
+      0,
+      0,
+      1,
+      5,
+      8
+    ],
+    "beforeChildOrigin": [
+      12,
+      11
+    ],
+    "correctedChildOrigin": [
+      -8.51262045565064,
+      9.5
+    ]
+  },
+  "pathAndWorldCopySamples": 10,
+  "rejectedInvalidCases": 6
+}

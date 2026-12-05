@@ -1,5 +1,7 @@
 import {setValue,listSplice} from './change-data.mjs';
-import {automaticWeights,paintWeight,reparentBone} from './skeleton.mjs';
+import {automaticWeights,reparentBone} from './skeleton.mjs';
+import {applyAutoWeights,brushWeights,lockWeights,protectLocks,weightAt} from './skin-weights.mjs';
+import {checkOutfits} from './modeling-outfits.mjs';
 import {at,unit} from './geometry.mjs';
 import {regularCage} from './keyforms.mjs';
 import {modelingCollections,validateModeling} from './modeling-check.mjs';
@@ -32,15 +34,7 @@ function rebindSkin(model,skin,cmd) {
     mesh={...mesh,vertices:mesh.vertices.map(([a,b])=>[x+(a-left)*width/w,y+(b-top)*height/h])};
   }
   if (!cmd.bounds&&!cmd.reweight) throw Error('请指定新边界或重新计算权重');
-  return cmd.reweight?{...skin,mesh,vertexWeights:weightsFor(model,mesh.vertices,cmd)}:{...skin,mesh};
-}
-function changeWeight(skin,cmd) {
-  if (cmd.vertex==null) return {...skin,weights:paintWeight(skin.weights,cmd.bone,cmd.weight)};
-  if (!Number.isSafeInteger(cmd.vertex)||!skin.mesh?.vertices[cmd.vertex]) throw Error('找不到蒙皮顶点');
-  const weights=skin.vertexWeights??(skin.weights&&skin.mesh.vertices.map(()=>skin.weights));
-  if (!weights) throw Error('请先指定整个表面的骨骼或按骨距计算权重');
-  const vertexWeights=[...weights];vertexWeights[cmd.vertex]=paintWeight(weights[cmd.vertex],cmd.bone,cmd.weight);
-  return {...skin,vertexWeights};
+  return cmd.reweight?{...skin,mesh,vertexWeights:applyAutoWeights(skin,weightsFor(model,mesh.vertices,cmd))}:{...skin,mesh};
 }
 
 export function planModeling(model,index,cmd) {
@@ -48,9 +42,15 @@ export function planModeling(model,index,cmd) {
   if (!Object.hasOwn(modelingCollections,name)) return null;
   if (extra.length) throw Error('建模命令名无效');
   const path=['rig',collection],old=model.rig[collection]??[],list=[...old];
+  if(name==='outfit'&&action==='use'){
+    checkOutfits({...model.rig,outfitStack:cmd.ids});
+    if(!Array.isArray(cmd.ids))throw Error('套装穿戴顺序需要数组');
+    return [setValue(model,['rig','outfitStack'],cmd.ids)];
+  }
   const id=cmd.id??cmd.value?.id;
   if (typeof id!=='string'||!id.length) throw Error('建模操作需要稳定 ID');
   const i=list.findIndex(e=>e.id===id);
+  if(name==='skin'&&['weight','brush','lock'].includes(action)&&!(model.rig.bones??[]).some(b=>b.id===cmd.bone))throw Error('权重引用的骨骼不存在 '+cmd.bone);
   if(name==='constraint'&&action==='move'){
     if(i<0||!Number.isSafeInteger(cmd.index)||cmd.index<0||cmd.index>=list.length)throw Error('约束排序位置不存在');
     const first=Math.min(i,cmd.index),count=Math.abs(i-cmd.index)+1;
@@ -68,7 +68,9 @@ export function planModeling(model,index,cmd) {
     if (action==='remove') value=null;
     else if(name==='skeleton'&&action==='reparent')value=reparentBone(old,id,cmd.parent,cmd.keepWorld??true);
     else if (name==='skin'&&action==='rebind') value=rebindSkin(model,old[i],cmd);
-    else if (name==='skin'&&action==='weight') value=changeWeight(old[i],cmd);
+    else if (name==='skin'&&action==='weight') value=weightAt(old[i],cmd);
+    else if (name==='skin'&&action==='brush') value=brushWeights(old[i],cmd);
+    else if (name==='skin'&&action==='lock') value=lockWeights(old[i],cmd);
     else if (name==='slot'&&action==='select') value={...old[i],active:cmd.choice};
     else if (name==='form'&&action==='key') {
       if (!Array.isArray(cmd.at)) throw Error('需要指定关键形状格点');
@@ -76,8 +78,13 @@ export function planModeling(model,index,cmd) {
       if (cmd.value!=null) keys.push({at:cmd.at,value:cmd.value}); value={...old[i],keys};
     } else throw Error('未知建模命令 '+cmd.op);
   }
+  if(name==='skin'&&i>=0&&value&&action!=='lock')protectLocks(old[i],value);
   list.splice(i<0?list.length:i,i<0?0:1,...(value==null?[]:[value]));
-  validateModeling({...model.rig,[collection]:list},index);
+  const rig={...model.rig,[collection]:list},changes=[];
+  if(name==='outfit'&&action==='remove'&&rig.outfitStack?.includes(id)){
+    rig.outfitStack=rig.outfitStack.filter(item=>item!==id);changes.push(setValue(model,['rig','outfitStack'],rig.outfitStack));
+  }
+  validateModeling(rig,index);
   if (!Object.hasOwn(model.rig,collection)) return [setValue(model,path,list)];
-  return [listSplice(model,path,i<0?old.length:i,i<0?0:1,value==null?[]:[value])];
+  return [...changes,listSplice(model,path,i<0?old.length:i,i<0?0:1,value==null?[]:[value])];
 }

@@ -4,8 +4,11 @@ import {importDrawing} from './svg-dom.mjs';
 import {mountModelingCanvas} from './modeling-canvas.mjs';
 import {mountPathPanel} from './modeling-path-panel.mjs';
 import {mountBoneAxes} from './modeling-bone-panel.mjs';
+import {mountAutoWeightOptions} from './modeling-weight-brush.mjs';
+import {mountOutfitPanel} from './modeling-outfit-panel.mjs';
+import {mountSlotEditor} from './modeling-slot-panel.mjs';
 
-const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件与换装',order:'局部绘序'};
+const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件插槽',outfit:'套装与组合换装',order:'局部绘序'};
 const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 const option=(value,text)=>{const e=h('option',text);e.value=value;return e;};
 const matrix=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
@@ -48,6 +51,7 @@ function initialCommand(name,model,index,target,measurement) {
     const sibling=owner?.[1].slice(2).find(n=>Array.isArray(n)&&n[1].id&&n[1].id!==target)?.[1].id??'other';
     value=name==='slot'?{id,choices:{a:target,b:sibling},active:'a'}:{id,parent:owner?.[0]??'layer',targets:[sibling,target],parameter:param,range:[p.max,p.max]};
   }
+  if(name==='outfit')value={id,choices:Object.fromEntries((rig.slots??[]).map(s=>[s.id,s.active]))};
   return {op:name+'.set',id,value};
 }
 
@@ -69,9 +73,14 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   const getList=()=>model().rig[modelingCollections[kind.value]]??[];
   const current=()=>getList().find(v=>v.id===items.value);
   const showBoneAxes=mountBoneAxes(section,{current,dispatch,notify});
-  const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:id=>{refresh();items.value=id;pick();}});
+  const autoWeights=mountAutoWeightOptions(section);
+  const selectItem=id=>{refresh();items.value=id;pick();};
+  const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:selectItem});
+  const outfits=mountOutfitPanel(section,{model,dispatch,notify,observe,onSave:selectItem});
+  const editSlot=mountSlotEditor(section,{index,selected,dispatch,notify,onSave:selectItem});
   function showIk(report){
     paths.observe(report);
+    outfits.observe(report);
     if(!section.open||constraintTools.hidden)return;
     const r=report?.modeling?.ik?.[items.value],point=p=>p.map(n=>+n.toFixed(3)).join(', ');
     const row=(label,s)=>`${label}　目标 (${point(s.target)})　末端 (${point(s.tip)})　误差 ${+s.error.toFixed(4)}`;
@@ -90,9 +99,12 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   function pick() {
     const item=current();
     paths.refresh(kind.value,item);
+    outfits.refresh(kind.value,item);
+    editSlot(kind.value,item);
     if (item) show({op:kind.value+'.set',id:item.id,value:item});else template();
     drop.disabled=!item;locate.disabled=!item?.target;
     automatic.hidden=kind.value!=='skin';
+    autoWeights.refresh(!automatic.hidden,model().rig.bones??[]);
     fit.hidden=kind.value!=='skin'||!item?.mesh;
     constraintTools.hidden=kind.value!=='constraint'||!item;
     if(!constraintTools.hidden){const row=getList().indexOf(item);up.disabled=row===0;down.disabled=row===getList().length-1;showIk(observe());}
@@ -127,7 +139,8 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
     const draft=JSON.parse(body.value),id=draft.value?.id??draft.id,target=draft.value?.target??selected();
     const {bounds,localToRoot}=measureModelingSource(model(),target);
     const existing=getList().find(s=>s.id===id&&s.target===target&&s.mesh);
-    await dispatch(existing?{op:'skin.rebind',id,localToRoot,reweight:true}:{op:'skin.auto',id,value:{id,target},bounds,localToRoot});
+    const options=autoWeights.read();
+    await dispatch(existing?{op:'skin.rebind',id,localToRoot,reweight:true,...options}:{op:'skin.auto',id,value:{id,target},bounds,localToRoot,...options});
     refresh();items.value=id;pick();
   });
   fit.onclick=run(async()=>{

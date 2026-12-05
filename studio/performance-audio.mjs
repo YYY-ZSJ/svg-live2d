@@ -1,18 +1,21 @@
 import {layerPlacement,playbackTime} from './motion-runtime.mjs';
 import {resourceWav} from './performance-wav.mjs';
 
+export function voicePosition(layer,clip,time,duration) {
+    const placed=layerPlacement(layer,clip,time,duration);
+    if(!placed)return null;
+    const phase=layer.offset+(time-layer.start)*layer.rate;
+    if(!layer.loop&&(phase<0||phase>clip.duration||(phase===clip.duration&&layer.rate>0)||(phase===0&&layer.rate<0)))return null;
+    const position=layer.rate<0?clip.duration-placed.local:placed.local;
+    return {id:layer.id,uri:clip.performance.uri,sha256:clip.performance.sha256,position:layer.loop?position%clip.duration:position,
+      clipTime:placed.local,rate:layer.rate,weight:placed.weight,loop:layer.loop,duration:clip.duration};
+}
 export function voicePositions(model,time) {
   const {animation}=model,positions=[];
   for(const layer of animation.layers??[]){
     const clip=animation.clips?.find(c=>c.id===layer.clip);
     if(clip?.performance?.kind!=='wav-envelope')continue;
-    const placed=layerPlacement(layer,clip,time,animation.duration);
-    if(!placed)continue;
-    const phase=layer.offset+(time-layer.start)*layer.rate;
-    if(!layer.loop&&(phase<0||phase>clip.duration||(phase===clip.duration&&layer.rate>0)||(phase===0&&layer.rate<0)))continue;
-    const position=layer.rate<0?clip.duration-placed.local:placed.local;
-    positions.push({id:layer.id,uri:clip.performance.uri,sha256:clip.performance.sha256,position:layer.loop?position%clip.duration:position,
-      clipTime:placed.local,rate:layer.rate,weight:placed.weight,loop:layer.loop,duration:clip.duration});
+    const v=voicePosition(layer,clip,time,animation.duration);if(v)positions.push(v);
   }
   return positions;
 }

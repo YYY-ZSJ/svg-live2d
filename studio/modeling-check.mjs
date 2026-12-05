@@ -3,6 +3,10 @@ import {signedArea} from './keyforms.mjs';
 import {checkCurveDefinitions} from './skin-curve-check.mjs';
 import {checkPathRule} from './skeleton-path.mjs';
 import {boneChannels,checkAffineChannels,checkTwoBoneAffine} from './skeleton-transform.mjs';
+import {checkLocks} from './skin-weights.mjs';
+import {checkOutfits} from './modeling-outfits.mjs';
+import {checkAttachments} from './modeling-attachments.mjs';
+import {checkMeshLinks} from './modeling-mesh-links.mjs';
 
 const finite=Number.isFinite;
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
@@ -12,7 +16,7 @@ function check(ok,message) { if (!ok) throw Error(message); }
 const ids=list=>new Set(list.map(v=>v.id));
 const strictlyIncreasing=list=>list.every((v,i)=>!i||v>list[i-1]);
 const drawable=new Set(['g','path','rect','circle','ellipse','line','polygon','polyline','image','use','text']);
-export const modelingCollections={skeleton:'bones',skin:'skins',curve:'curves',form:'forms',constraint:'constraints',slot:'slots',order:'orders'};
+export const modelingCollections={skeleton:'bones',skin:'skins',meshLink:'meshLinks',curve:'curves',form:'forms',constraint:'constraints',slot:'slots',outfit:'outfits',attachment:'attachments',order:'orders'};
 
 export function checkCage(cage) {
   check(Array.isArray(cage?.vertices)&&cage.vertices.length>=3&&cage.vertices.every(pair),'网格顶点无效');
@@ -104,6 +108,7 @@ export function validateModeling(rig,index) {
   const skins=rig.skins??[];check(unique(skins.map(s=>s.target)),'同一 SVG 对象只能有一个蒙皮');
   for (const s of skins) {
     requireDrawing(s.target);
+    checkLocks(s,boneIds);
     if (s.mesh) {
       checkCage(s.mesh);
       if (s.vertexWeights!=null) {
@@ -136,6 +141,8 @@ export function validateModeling(rig,index) {
       check(slot.stops.every(s=>finite(s.at)&&s.at>=rig.parameters[slot.parameter].min&&s.at<=rig.parameters[slot.parameter].max&&Object.hasOwn(slot.choices,s.choice)),'附件切换选择无效');
     }
   }
+  checkOutfits(rig);
+  checkMeshLinks(rig,index,requireDrawing);checkAttachments(rig,index,requireDrawing);
   const orderSets=new Set();
   for (const o of rig.orders??[]) {
     requireObject(o.parent);check(!orderSets.has(o.parent),'同一绘制父级只能使用一条顺序规则');orderSets.add(o.parent);

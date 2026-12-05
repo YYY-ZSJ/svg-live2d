@@ -5,6 +5,8 @@ import {planSelection} from './vector-selection.mjs';
 import {editTopology} from './path-topology.mjs';
 import {captureLegacyAnchors} from './rig-commands.mjs';
 import {planBoolean} from './vector-boolean.mjs';
+import {planStencil} from './vector-stencil.mjs';
+import {planPivot} from './vector-pivot.mjs';
 import {listSplice,nodePath,setValue} from './change-data.mjs';
 
 function editStops(model,index,cmd) {
@@ -36,6 +38,8 @@ function editStops(model,index,cmd) {
 }
 
 export function planVector(model,index,cmd) {
+  if(cmd.op==='transform.pivot'||cmd.op==='transform.around')return planPivot(model,index,cmd);
+  if(cmd.op==='stencil.set'||cmd.op==='stencil.apply')return planStencil(model,index,cmd);
   if(cmd.op==='path.boolean')return planBoolean(model,index,cmd);
   if(cmd.op.startsWith('selection.'))return planSelection(model,index,cmd);
   if(['path.split','path.deleteNode','path.open','path.close','path.break','path.join'].includes(cmd.op)){

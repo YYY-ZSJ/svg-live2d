@@ -6,6 +6,7 @@ import {validateBindings} from './rig-check.mjs';
 import {planMotion,validateMotion} from './motion-commands.mjs';
 import {validateModeling} from './modeling-check.mjs';
 import {planModeling} from './modeling-commands.mjs';
+import {transferKey} from './keyform-transfer.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
@@ -53,6 +54,7 @@ export function checkedPose(rig, values) {
 
 function plan(model,index,cmd) {
   if (!cmd || typeof cmd.op!=='string') throw Error('需要结构化命令');
+  if(cmd.op==='form.transfer')cmd=transferKey(model,index,cmd);
   if (cmd.op==='pose') {
     const patch=checkedPose(model.rig,cmd.values);
     return [{scope:'pose',before:{...model.pose},after:{...model.pose,...patch}}];

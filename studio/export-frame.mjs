@@ -1,5 +1,5 @@
 import {mountDrawing} from './runtime.mjs';
-import {sampleMotion} from './motion-runtime.mjs';
+import {sampleAuthoredMotion} from './motion-runtime.mjs';
 import {validateView} from './project-settings.mjs';
 import {sourceResourceUses} from './release-resources.mjs';
 
@@ -42,7 +42,7 @@ export async function openExportFrame(model,options) {
     const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
     const ctx=canvas.getContext('2d',{willReadFrequently:options.format==='gif'});
     function xml(time,pose){
-      if(time!=null){if(!Number.isFinite(time)||time<0||time>model.animation.duration)throw Error('停帧时间超出工程时间轴');drawing.draw(sampleMotion(model,time),{animation:true,time});}
+      if(time!=null){if(!Number.isFinite(time)||time<0||time>model.animation.duration)throw Error('停帧时间超出工程时间轴');drawing.draw(sampleAuthoredMotion(model,time),{animation:true,time});}
       else drawing.draw(pose??model.pose);
       return staticXml(svg,width,height);
     }

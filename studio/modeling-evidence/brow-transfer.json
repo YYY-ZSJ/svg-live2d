@@ -1,0 +1,22 @@
+{
+  "source": "ac857d39dc68c495ced8f6337c2e41739d7f91397b7e7b6caed23050ed3a47ed",
+  "objects": [
+    "native-path-1157",
+    "native-path-1158"
+  ],
+  "sourcePivot": [
+    263,
+    346
+  ],
+  "mirrorX": 324,
+  "intermediateAndExtremeFrames": 25,
+  "browROI": [
+    185,
+    274,
+    408,
+    346
+  ],
+  "independentNativeMaxChannel": 20,
+  "maxPixelsGt2": 8,
+  "previewUndoRedoReopen": true
+}

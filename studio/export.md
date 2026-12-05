@@ -26,6 +26,8 @@ GIF 使用逐帧调色板与二值透明度，alpha 达到 128/255 时写入颜�
 
 ## 验收
 
+编辑器还可以输出项目主轴的 48 kHz 立体声混音 WAV。文件命令支持原声与同一画面运行时合成的 H.264/AAC 视频，测试覆盖含部分末帧的指定区间、反向声音层与多层叠加。[有声输出与复现命令](performance.md)
+
 ```powershell
 python -X utf8 studio/test_export_media.py ./导出验收
 python -X utf8 studio/test_export_codec.py

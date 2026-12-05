@@ -3,7 +3,7 @@ import {copyId,copiedTree,externalCopyStyles,validNewId,assertCanRemove} from '.
 import {parseTransform,changedParentTransform} from './vector-transform.mjs';
 import {pointsOf} from './path-data.mjs';
 
-export const shapeTags=['path','rect','circle','ellipse','line','polygon','polyline','use','image','text','g','defs','linearGradient','radialGradient','pattern','clipPath','mask','stop','style'];
+export const shapeTags=['path','rect','circle','ellipse','line','polygon','polyline','use','image','text','tspan','g','defs','linearGradient','radialGradient','pattern','clipPath','mask','stop','style'];
 const containers=new Set(['svg','g','defs','pattern','clipPath','mask','symbol','a','switch','marker']);
 const gradients=new Set(['linearGradient','radialGradient']);
 const samePath=(a,b)=>a.length===b.length && a.every((k,i)=>k===b[i]);
@@ -13,7 +13,8 @@ function element(index,id) {
   const n=index.get(id);if(!n)throw Error('找不到 SVG 对象 '+id);return n;
 }
 function parentAllows(parent,tag) {
-  if(!(gradients.has(parent[0])?tag==='stop':containers.has(parent[0]) && tag!=='stop'))throw Error('此节点不能包含 '+tag);
+  if(tag==='tspan'&&['text','tspan'].includes(parent[0]))return;
+  if(!(gradients.has(parent[0])?tag==='stop':containers.has(parent[0]) && tag!=='stop' && tag!=='tspan'))throw Error('此节点不能包含 '+tag);
 }
 function position(parent,before,except) {
   if(before===undefined || before===null)return parent.length;
@@ -48,7 +49,7 @@ function makeNode(index,cmd) {
   }
   const node=[tag,attrs];
   if(cmd.text!==undefined) {
-    if(!['text','style'].includes(tag) || typeof cmd.text!=='string')throw Error('节点不能接收文本');
+    if(!['text','tspan','style'].includes(tag) || typeof cmd.text!=='string')throw Error('节点不能接收文本');
     if(tag==='style')checkSheet(cmd.text);
     node.push(cmd.text);
   }
@@ -143,7 +144,7 @@ export function planObjects(model,index,cmd) {
       if(cmd.op==='stylesheet')checkSheet(cmd.value);
       const path=cmd.sheetIndex===undefined?nodePath(model,cmd.id):sheetPath(model,cmd.sheetIndex);
       const n=at(model,path);
-      if(n[0]!== (cmd.op==='stylesheet'?'style':'text') || typeof cmd.value!=='string')throw Error('文本类型不匹配');
+      if(!(cmd.op==='stylesheet'?n[0]==='style':['text','tspan'].includes(n[0])) || typeof cmd.value!=='string')throw Error('文本类型不匹配');
       if(n.slice(2).some(Array.isArray))throw Error('含有文本子元素，请先选择具体文本元素');
       return [listSplice(model,path,2,n.length-2,[cmd.value])];
     }

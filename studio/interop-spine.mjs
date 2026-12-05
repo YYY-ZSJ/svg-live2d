@@ -104,6 +104,8 @@ export function writeSpine(model,options) {
   const animations=new Map();
   for(const clip of model.animation.clips??[]) {
     const label=meta?.clips?.find(c=>c.id===clip.id)?.name??clip.id;
+    if(clip.performance?.kind==='expression')losses.push(label+' 的原生表情预设身份和强度编辑语义未映射');
+    if(clip.performance?.kind==='wav-envelope')losses.push(label+' 的录音字节、音量生成设置及原声播放未映射到 Spine');
     animations.set(label,convert(label,clip));
   }
   if(Object.keys(model.animation.tracks).length||model.animation.events?.length){

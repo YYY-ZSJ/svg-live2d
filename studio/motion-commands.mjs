@@ -1,6 +1,7 @@
 import {setValue,removeValue,listSplice} from './change-data.mjs';
 import {checkSpring,springDefaults} from './dynamics-config.mjs';
 import {performanceClip,validatePerformance} from './performance-clips.mjs';
+import {planMaterial,validateMaterials} from './material-model.mjs';
 
 const nonnegative = n=>Number.isFinite(n) && n>=0;
 const validId = s=>typeof s==='string' && /^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(s) && !['constructor','prototype','__proto__'].includes(s);
@@ -75,6 +76,7 @@ export function validateMotion(model,index) {
   for (const layer of layers) checkLayer(layer,clips,duration);
   for (const spring of springs) checkSpring(spring,model,index,springs);
   validatePerformance(model);
+  validateMaterials(model,index);
 }
 
 function recordAt(model,group,cmd) {
@@ -153,6 +155,7 @@ function editEvent(model,cmd) {
 
 export function planMotion(model,index,cmd) {
   switch (cmd.op) {
+    case 'material-set': case 'material-key': case 'material-remove': return planMaterial(model,index,cmd);
     case 'expression-set': case 'lip-sync': return editRecord(model,index,performanceClip(model,cmd),'clips');
     case 'motion-key': case 'motion-key-move': case 'motion-key-remove': return editKey(model,cmd);
     case 'motion-event': case 'motion-event-remove': return editEvent(model,cmd);

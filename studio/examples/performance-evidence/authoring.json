@@ -1,0 +1,184 @@
+{
+  "defaultRgbaDifferencePixels": 0,
+  "frames": 65,
+  "revisionBeforeVoice": 3,
+  "sourcePeakTime": 1.2916666666666667,
+  "sourcePeakValue": 0.9995493839393381,
+  "editedPeak": 0.27,
+  "samples": [
+    {
+      "time": 0,
+      "pose": {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0,
+        "blink": 0,
+        "mouthOpen": 0,
+        "mouthWide": 0,
+        "brow": 0
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": 0.00237094502195005,
+        "velocity": -0.5729066697494808,
+        "input": 0,
+        "offset": 0.00237094502195005
+      }
+    },
+    {
+      "time": 1.5416666666666667,
+      "pose": {
+        "yaw": -1.9953703703703738,
+        "pitch": -1.2471064814814845,
+        "roll": -1.9763750118102794,
+        "blink": 0,
+        "mouthOpen": 0.3116860248119415,
+        "mouthWide": 0.5599999999999999,
+        "brow": 0.48999999999999994
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": 0.6783084786984276,
+        "velocity": -29.18733254598177,
+        "input": -1.1972222222222242,
+        "offset": 1.8755307009206517
+      }
+    },
+    {
+      "time": 1.0,
+      "pose": {
+        "yaw": 16,
+        "pitch": 10,
+        "roll": -2.314814814814815,
+        "blink": 1,
+        "mouthOpen": 0.008444724226183215,
+        "mouthWide": 0.5599999999999999,
+        "brow": 0.48999999999999994
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": 9.570074415588518,
+        "velocity": 3.6660869838309837,
+        "input": 9.6,
+        "offset": -0.02992558441148141
+      }
+    },
+    {
+      "time": 2.0,
+      "pose": {
+        "yaw": -16,
+        "pitch": -10,
+        "roll": -0.3775510204081636,
+        "blink": 0,
+        "mouthOpen": 0.17237681230408647,
+        "mouthWide": 0.5599999999999999,
+        "brow": 0.48999999999999994
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": -9.540096743811285,
+        "velocity": -7.332009921793497,
+        "input": -9.6,
+        "offset": 0.05990325618871495
+      }
+    },
+    {
+      "time": 2.75,
+      "pose": {
+        "yaw": 5.9375,
+        "pitch": -8.4375,
+        "roll": 1.1204548768041989,
+        "blink": 0,
+        "mouthOpen": 0.02688189973662425,
+        "mouthWide": 0.5599999999999999,
+        "brow": 0.48999999999999994
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": 2.396593671939891,
+        "velocity": 20.533252852930307,
+        "input": 3.5625,
+        "offset": -1.165906328060109
+      }
+    },
+    {
+      "time": 5.0,
+      "pose": {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0,
+        "blink": 0,
+        "mouthOpen": 0,
+        "mouthWide": 0,
+        "brow": 0
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": 0.0023709450219500496,
+        "velocity": -0.5729066697494808,
+        "input": 0,
+        "offset": 0.0023709450219500496
+      }
+    },
+    {
+      "time": 1.0,
+      "pose": {
+        "yaw": 16,
+        "pitch": 10,
+        "roll": -2.314814814814815,
+        "blink": 1,
+        "mouthOpen": 0.008444724226183215,
+        "mouthWide": 0.5599999999999999,
+        "brow": 0.48999999999999994
+      },
+      "spring": {
+        "id": "hair-follow",
+        "target": "hair_back_L1",
+        "position": 9.570074415588518,
+        "velocity": 3.6660869838309837,
+        "input": 9.6,
+        "offset": -0.02992558441148141
+      }
+    }
+  ],
+  "webAudio": {
+    "state": {
+      "enabled": true,
+      "context": "running",
+      "elapsed": 0.7664000000007449,
+      "voices": [
+        {
+          "id": "dialogue-take",
+          "sha256": "7ec165d539e9d8f20f292396a4a773d29e340c4559f41900cbe467e03f73880f",
+          "rate": 1,
+          "clipTime": 0.5164000000007449,
+          "audioTime": 0.47716666666741175,
+          "gain": 1
+        },
+        {
+          "id": "echo",
+          "sha256": "7ec165d539e9d8f20f292396a4a773d29e340c4559f41900cbe467e03f73880f",
+          "rate": -1,
+          "clipTime": 2.1623981859402983,
+          "audioTime": 2.201631519273631,
+          "gain": 0.30000001192092896
+        }
+      ]
+    },
+    "energy": 0.0035516979729189753
+  },
+  "restored": true,
+  "sheetTimes": [
+    0,
+    1.75,
+    1.0,
+    2.0
+  ],
+  "publishedReverseLayer": "present, muted"
+}

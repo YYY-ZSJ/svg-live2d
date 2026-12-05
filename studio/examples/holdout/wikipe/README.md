@@ -30,3 +30,11 @@
 python -B -X utf8 studio/verify_holdout.py "$env:TEMP/wikipe-first" --case studio/examples/holdout/wikipe
 python -B -X utf8 studio/examples/holdout/wikipe/check_workflow.py "$env:TEMP/wikipe-replay"
 ```
+
+## 漏识别后的局部确认
+
+从同一原稿重新执行识别后，饰品候选仍为 0。通过图层树选择原有饰品组，在界面指定归属和两个轴端点，预览、应用、撤销、重做，并在改色后保存重开。固定 24 fps 的 4 秒全程含接点共 97 帧，局部确认组与完全手工绑定组的逐帧 RGB 最大差为 0。一次局部确认直接覆盖该发饰。操作者为 Codex；真人工时为空。[归属与逐帧结果](replay/review.json) · [四个关键时刻](replay/review-poses.png)
+
+```powershell
+python -B -X utf8 studio/examples/holdout/wikipe/review_omission.py "$env:TEMP/wikipe-reviewed"
+```

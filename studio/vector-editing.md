@@ -47,6 +47,47 @@
 
 `node --test studio/test_vector_selection.mjs` 检查不同父组、关键对象、曲线、局部引用、平均间隙、历史回滚和真实鼠耳旧绑定。`cd studio; python -m unittest test_vector_selection_ui` 实际拖动多选框、增减选、对齐并移动对象，检查重新打开的编辑器和播放器。
 
+## 从空画幅创建形状和文字
+
+在「工程与画幅」填写宽高并下载空白工程，使用「打开」进入新画幅。命令行也可执行 `node studio/cli.mjs new 角色.json 角色 150 90`。在「SVG 对象与资源 → 创建与组织」选择类型、ID 和初始几何；创建 text 或 tspan 时可同时填写文字内容。用「外观与属性」修改位置或选中段落的文本。一个 text 内有不同样式、位置或字重的 tspan 时，选中具体的 tspan 即可保留其他字的外观。
+
+```jsonl
+{"op":"create","id":"caption","tag":"text","attrs":{"x":"10","y":"63","font-size":"16"},"text":"A & B"}
+{"op":"create","id":"suffix","parent":"caption","tag":"tspan","attrs":{"dx":"4","fill":"#904d65"},"text":"SVG"}
+{"op":"text","id":"suffix","value":"角色"}
+```
+
+运行 `node --test studio/test_vector_text.mjs` 检查文字归属与 XML 转义。在 studio 下执行 `python -m unittest test_vector_create_ui`，从空白画幅实际建立 path、rect、circle、text 和 tspan，改位置和文字，保存、重开并撤销与重做八项编辑。300 × 180 的播放器与透明 PNG 对手写原生 SVG 的最大通道差为 0。富文本混合内容可通过有 ID 的 tspan 逐段编辑；暂未提供跨段文字范围排版。
+
+## 设置枢轴并旋转或缩放
+
+选中对象，打开「SVG 对象与资源 → 枢轴与对象变换」，在静止原画上点击枢轴。也可输入对象局部坐标、画布坐标，或取根坐标几何框中心。枢轴保存在源对象的 `data-svg-live2d-pivot` 属性中，坐标始终以本对象静止几何为准。设置时画面和既有 SVG 变换都保留。
+
+```jsonl
+{"op":"transform.pivot","id":"sleeve","space":"root","x":45,"y":27}
+{"op":"transform.around","id":"sleeve","space":"local","scaleX":1.2,"scaleY":0.9,"angle":16,"dx":3,"dy":-2}
+{"op":"transform.pivot","id":"sleeve","clear":true}
+```
+
+在所选轴系内先围绕枢轴缩放，再旋转，最后施加平移。负缩放可翻转图形。画布轴系会计入对象所有已支持的父变换。设置局部枢轴后跨父移动，参考点随原几何一同保持。动态 CSS 变换、独立嵌套视口及不可逆的根坐标换算会给出反馈。 `node --test studio/test_vector_pivot.mjs` 检查反射、错切、非均匀缩放与跨父移动。在 studio 下执行 `python -m unittest test_vector_pivot_ui`，通过实际点击、原生 SVG 变换列表和导出像素复核。在测试的两种轴系中，设置枢轴前后画面差异为 0，变换后与独立参照的最大通道误差同为 0。
+
+## 剪裁与半透明蒙版
+
+打开「SVG 对象与资源 → 制作剪裁或蒙版」。填写资源 ID、形状 ID 和应用对象，可以在资源局部画布拖动两角来绘制矩形、圆或椭圆，也可直接写路径。选择已有资源和子形状即可改稿。改变形状 ID 可为同一资源添加另一笔。预览后可返回原画或保存。资源内形状持有稳定 SVG ID，也能用常规路径工具编辑。
+
+剪裁支持孔洞与嵌套剪裁。蒙版的内容坐标与有效区域单位可独立设置。透明度模式取形状 alpha，亮度模式同时使用着色和透明度。目标的原有填充、描边等仍由原 SVG 管理。形状几何与蒙版区域接受用户单位数值或百分数，路径按标准 d 命令编辑。 [W3C CSS Masking](https://www.w3.org/TR/css-masking-1/)
+
+```jsonl
+{"op":"stencil.set","id":"outer-cut","kind":"clipPath","units":"userSpaceOnUse","shape":{"id":"outer-window","tag":"rect","attrs":{"x":12,"y":6,"width":88,"height":55}}}
+{"op":"stencil.set","id":"inner-cut","kind":"clipPath","clip":"outer-cut","shape":{"id":"curved-window","tag":"ellipse","attrs":{"cx":62,"cy":35,"rx":49,"ry":31}},"target":"coat"}
+{"op":"stencil.set","id":"wash","kind":"mask","units":"objectBoundingBox","maskType":"alpha","region":{"units":"objectBoundingBox","x":"-10%","y":"-10%","width":"120%","height":"120%"},"shape":{"id":"wash-rectangle","tag":"rect","attrs":{"x":0,"y":0,"width":1,"height":1},"fill":"white","opacity":0.6},"target":"coat"}
+{"op":"stencil.apply","id":"wash","target":"sleeve"}
+```
+
+用 `style` 将目标的 `clip-path` 或 `mask` 设为 `none` 可单独解除应用；资源可留给其他对象。当前直接制作面板支持 rect、circle、ellipse、path。已有 SVG 的其他资源子树会随工程保存。测试命令为 `node --test studio/test_vector_stencil.mjs` 和在 studio 下执行 `python -m unittest test_vector_stencil_ui`。
+
+在 240 × 160 的测试图中，手写原生 SVG 和实际经界面制作的组合分别渲染。两级剪裁和半透明双形状蒙版同时随骨骼旋转，分别使用 alpha、亮度，在 0°、7°、14°、−14° 与循环终点对照。播放器、透明 PNG 和峰值姿态 SVG 的预乘颜色及透明度通道最大相差 2/255。
+
 ## 闭合路径的并、交、差
 
 在画布上多选闭合路径，打开「SVG 对象与资源 → 路径布尔运算」。主体决定差集的方向，也决定结果的 ID、图层、变换和外观。可以切换运算和主体后预览，返回原画，再应用。原始路径、父层位置、变换矩阵、填充规则和计算精度可从工程 `provenance.pathBooleans` 查阅。结果是可继续编辑的 SVG 路径。完全相离的交集会生成空路径，撤销可恢复全部操作数。

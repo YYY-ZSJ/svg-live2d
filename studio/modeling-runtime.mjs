@@ -7,8 +7,12 @@ import {selectorAppearance,authoredInstances,drawVisibility} from './skin-appear
 import {bindSpringTransform} from './dynamics-transform.mjs';
 import {makeCurveRig,curveEdge,matchEdge} from './skin-curve.mjs';
 import {bindPathGuides} from './skeleton-path-dom.mjs';
+import {bindSlots} from './modeling-outfits.mjs';
+import {meshLinkFrame,linkedSurface} from './modeling-mesh-links.mjs';
+import {bindAttachments} from './modeling-attachments.mjs';
 
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
+const baseScreen=r=>mul(six((r.tiles?.holder.parentElement??r.node.parentElement).getScreenCTM()),r.local);
 function sourceSpace(svg) {
   const rootInverse=invert(six(svg.getScreenCTM()));
   return el=>mul(rootInverse,six(el.getScreenCTM()));
@@ -96,7 +100,7 @@ export function mountModeling(svg,model) {
     const node=svg.getElementById(id);if (!node) throw Error('找不到绑定绘图对象 '+id);return node;
   };
   const slots=rig.slots??[],ids=new Set([...(rig.forms??[]).map(f=>f.target),...(rig.skins??[]).map(s=>s.target),
-    ...(rig.curves??[]).map(c=>c.target),...slots.flatMap(s=>Object.values(s.choices))]);
+    ...(rig.curves??[]).map(c=>c.target),...(rig.meshLinks??[]).map(l=>l.target),...slots.flatMap(s=>Object.values(s.choices))]);
   const records=[];
   if (ids.size) {
     const spaces=sourceSpace(svg),instances=authoredInstances(svg);
@@ -109,6 +113,10 @@ export function mountModeling(svg,model) {
       r.appearance??=selectorAppearance(svg,r.node);
       if(c.source.parent)r.curveParent=byId.get(curves.items.get(c.source.parent.id).source.target);
     }
+    for(const link of rig.meshLinks??[]){
+      const r=byId.get(link.target),master=byId.get(rig.skins.find(s=>s.id===link.source).target);
+      r.link=meshLinkFrame(link,r,master);r.skin={mesh:r.link.mesh};r.appearance=selectorAppearance(svg,r.node);master.hasLinks=true;
+    }
     const depth=r=>{let n=r.node,d=0;while(n!==svg){d++;n=n.parentNode;}return d;};
     records.sort((a,b)=>depth(a)-depth(b));
     for (const r of records) {
@@ -118,13 +126,13 @@ export function mountModeling(svg,model) {
     function first(r){
       if(!r||done.has(r))return;if(pending.has(r))throw Error('发束和绘制祖先形成循环');
       pending.add(r);
-      first(r.ancestor);first(r.curveParent);
+      first(r.ancestor);first(r.curveParent);first(r.link?.master);
       pending.delete(r);done.add(r);sorted.push(r);
     }
     records.forEach(first);records.splice(0,records.length,...sorted);
   }
   const guides=bindPathGuides(svg,records,rig.constraints??[]),solve=makeSkeleton(rig,guides.resolve);
-  const orders=bindOrders(rig.orders??[],get);
+  const orders=bindOrders(rig.orders??[],get),slotPose=bindSlots(rig),attachments=bindAttachments(rig,get);
   let defs,nextId=0;
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
@@ -133,20 +141,21 @@ export function mountModeling(svg,model) {
   }
   function draw(pose,{inspectGeometry=false}={}) {
     guides.reset();
-    const skeleton=solve(pose),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),slotsActive={},choices=new Map(),folded={},meshes={},seams={};
-    const toSvg=inspectGeometry?invert(six(svg.getScreenCTM())):null;
-    for (const slot of slots) {
-      const value=pose[slot.parameter],choice=slot.stops?.filter(s=>value>=s.at).at(-1)?.choice??slot.active;
-      slotsActive[slot.id]=choice;for (const [key,id] of Object.entries(slot.choices)) choices.set(id,key===choice);
-    }
+    const skeleton=solve(pose),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),folded={},meshes={},seams={};
+    const {visible,slots,slotDetails,outfitStack}=slotPose(pose);
+    const screen=(inspectGeometry||rig.meshLinks?.length)?six(svg.getScreenCTM()):null,toSvg=screen?invert(screen):null,masterPoints=new Map();
     for (const r of records) {
       const ancestor=absolute.get(r.ancestor)??unit;
-      const base=r.curve?mul(six((r.tiles?.holder.parentElement??r.node.parentElement).getScreenCTM()),r.local):null;
+      const base=(r.curve||r.hasLinks||r.link)?baseScreen(r):null;
       const edge=r.curveParent?curveEdge(screens.get(r.curveParent),r.curve.station,r.curve.source.parent.span):null;
       const weld=edge?.map(p=>at(invert(base),p));
-      const result=sampleSurface(r,pose,skeleton,ancestor,Boolean(r.ancestor),curvePose.get(r.curve?.id)?.vertices,weld);
+      const result=r.link?linkedSurface(r,masterPoints.get(r.link.master),mul(invert(base),screen),ancestor):
+        sampleSurface(r,pose,skeleton,ancestor,Boolean(r.ancestor),curvePose.get(r.curve?.id)?.vertices,weld);
       absolute.set(r,result.absolute);
-      showSurface(r,result,choices.get(r.id),ensureMesh);
+      showSurface(r,result,visible.get(r.id),ensureMesh);
+      if(r.hasLinks){
+        const localToSvg=mul(toSvg,base);masterPoints.set(r,result.posedVertices.map(p=>at(localToSvg,p)));
+      }
       if (result.motion) {
         meshes[r.id]={triangles:result.motion.matrices.length,affine:Boolean(result.affine)};
         if (inspectGeometry) {
@@ -163,7 +172,7 @@ export function mountModeling(svg,model) {
         if(edge)seams[r.curve.id]=Math.max(...edge.map((p,i)=>Math.hypot(seen[i][0]-p[0],seen[i][1]-p[1])));
       }
     }
-    return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots:slotsActive,
+    return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots,slotDetails,outfitStack,attachments:attachments(skeleton,slots),
       orders:orders.map(f=>f(pose)),meshes,folded,seams};
   }
   draw.bindPhysics=id=>{

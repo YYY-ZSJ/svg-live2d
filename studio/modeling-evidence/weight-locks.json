@@ -1,0 +1,19 @@
+{
+  "brushVertexIds": [
+    0,
+    1,
+    2
+  ],
+  "lockedVertexIds": [
+    1,
+    4
+  ],
+  "requestedShare": 0.8,
+  "availableAtLockedVertex": 0.7,
+  "preservedLockedShare": 0.3,
+  "linearHalfRadiusAtHalfStrength": 0.1,
+  "strokeSubdivisionIdentical": true,
+  "rebindRetainsLocalLocks": true,
+  "rejectedChangesAddedRevisions": 0,
+  "lockNormalizationBasis": "positive normalized weights"
+}

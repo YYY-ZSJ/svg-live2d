@@ -14,6 +14,20 @@
       ]
     },
     {
+      "id": "mouse-dialogue",
+      "title": "鼠耳少女 · 有声表情与可编辑口型",
+      "project": "performance-evidence/mouse-speech.svgrig.json",
+      "source": "同一鼠耳开发角色。口、眉、轴由原画人工指定。测试短句由本地 Microsoft Huihui Desktop 合成，导入 WAV 后生成可修改的音量包络轨道。",
+      "license": "本地研发示例。原始立绘的再分发许可未单独提供。",
+      "assets": [
+        "performance-evidence/line.wav",
+        "performance-evidence/speech.mp4",
+        "performance-evidence/authoring.json",
+        "performance-evidence/movie.json",
+        "performance-evidence/poses.png"
+      ]
+    },
+    {
       "id": "pink",
       "title": "粉发少女 · 全身与裙摆",
       "project": "pink-costume.svgrig.json",
@@ -56,7 +70,14 @@
       "project": "holdout/wikipe/replay/wikipe.svgrig.json",
       "source": "Kasuga 原画、Editor at Large 矢量重绘，Wikimedia Commons 的 Wikipe-tan full length.svg。发饰组和转轴由 Codex 核对原画，示例改了发饰填色并添加了骨与参数映射。",
       "license": "原图及本例图像和派生角色工程 CC BY-SA 3.0。https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Wikipe-tan_full_length.svg",
-      "assets": ["holdout/wikipe/Wikipe-tan_full_length.svg", "holdout/wikipe/README.md", "holdout/wikipe/replay/workflow.json", "holdout/wikipe/replay/extremes.png"]
+      "assets": [
+        "holdout/wikipe/Wikipe-tan_full_length.svg",
+        "holdout/wikipe/README.md",
+        "holdout/wikipe/replay/workflow.json",
+        "holdout/wikipe/replay/extremes.png",
+        "holdout/wikipe/replay/review.json",
+        "holdout/wikipe/replay/review-poses.png"
+      ]
     },
     {
       "id": "fork",

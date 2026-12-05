@@ -1,6 +1,7 @@
 const paintNames=new Set(['fill','stroke','color','stop-color','flood-color']);
 const opacityNames=new Set(['opacity','fill-opacity','stroke-opacity','stop-opacity','flood-opacity']);
 const choiceStyles={
+  'mask-type':['alpha','luminance'],
   'fill-rule':['nonzero','evenodd'], 'clip-rule':['nonzero','evenodd'],
   'stroke-linecap':['butt','round','square'], 'stroke-linejoin':['miter','miter-clip','round','bevel','arcs'],
   'vector-effect':['none','non-scaling-stroke'], 'visibility':['visible','hidden','collapse'],

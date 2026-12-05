@@ -1,6 +1,7 @@
 import {readBase64File} from './import-browser.mjs';
+import {addReviewForm} from './structure-review-panel.mjs';
 
-export function mountStructurePanel({host,model,selected,select,dispatch,notify,preview,restore,saveAs}) {
+export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs}) {
   const panel=document.createElement('details');
   panel.innerHTML='<summary>结构分析与局部确认</summary><button data-scan>从 SVG 提取候选</button><button data-load>导入视觉候选</button><button data-vision>分析本图可见部件</button><input type="file" accept=".json" hidden><label>部件<select data-part></select></label><output data-evidence></output><label>归属<select data-kind></select></label><label>逻辑父部件<input data-owner placeholder="独立部件可留空"></label><label>转轴<select data-axis></select></label><label>确认依据<input data-note></label><button data-confirm>确认归属</button><button data-reject>拒绝候选</button><label>驱动参数<input data-driver value="motion"></label><button data-preview>预览绑定</button><button data-bind>应用绑定</button><button data-return>返回文档</button><label>连接候选<select data-link></select></label><button data-acceptlink>确认连接</button><button data-rejectlink>拒绝连接</button>';
   host.append(panel);
@@ -74,5 +75,6 @@ export function mountStructurePanel({host,model,selected,select,dispatch,notify,
   const proposal=()=>({op:'structure.bind',id:parts.value,parameter:field('driver').value,control:control.value});
   action('preview',()=>preview(proposal()));action('bind',()=>dispatch(proposal()));action('return',restore);
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
+  addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   refresh();return refresh;
 }

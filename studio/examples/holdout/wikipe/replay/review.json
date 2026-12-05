@@ -1,0 +1,65 @@
+{
+  "preRegistration": "4fecbec51a5fb7db69154e1f57a3bac73bf28f3237742500ea3df609a47dddf4",
+  "automaticAccessoryCount": 0,
+  "localDecision": {
+    "id": "review/ornament",
+    "origin": "local-selection",
+    "kind": "accessory",
+    "owner": null,
+    "targets": [
+      "g19838"
+    ],
+    "visible": {
+      "source": "svg",
+      "targets": [
+        "g19838"
+      ]
+    },
+    "completion": {
+      "targets": [],
+      "basis": "unknown"
+    },
+    "status": "confirmed",
+    "confidence": 0,
+    "evidence": [
+      "user-selected-source-objects"
+    ],
+    "confirmation": {
+      "source": "local-review",
+      "note": "从原画局部确认可见发饰和转轴",
+      "revision": 1,
+      "sourceFingerprint": "9bb4efe7199d93f2cdc8e52c56ffc855df274e6ec7e1f35337f95c6919457610"
+    },
+    "inference": null,
+    "bounds": [
+      247.18869140625017,
+      5.121939868164018,
+      327.8836352539066,
+      114.47674072265616
+    ],
+    "axis": {
+      "root": [
+        278,
+        100
+      ],
+      "tip": [
+        300,
+        14
+      ],
+      "basis": "local-review"
+    }
+  },
+  "interaction": {
+    "operator": "Codex controlled UI",
+    "localPartRecords": 1,
+    "sharedSourceGroup": "g19838",
+    "axisEndpointsSupplied": 2,
+    "realPersonTimeSeconds": null
+  },
+  "frames": 97,
+  "fps": 24,
+  "maxRgbDifferenceFromManual": 0,
+  "maxPixelsGreaterThanTwo": 0,
+  "bindingUndoRedo": true,
+  "downloadReopen": true
+}
