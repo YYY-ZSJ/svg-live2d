@@ -12,6 +12,8 @@ node studio/cli.mjs svg studio/examples/export-evidence/sleeve.svgrig.json ./edi
 
 本地命令依赖 Node、Python、Playwright 与 Chrome，输出写入临时目录后一次发布。目标文件名已存在时会报错。离线 HTML 执行四种导出均使用浏览器内置能力和包内代码。原有的 `node studio/cli.mjs render 工程 影片.mp4 --fps 24` 使用 FFmpeg 编码 H.264。静态画面使用 RGBA；只有源图或显示部件绘制的背景才携带颜色。
 
+单帧 PNG 默认通过 Canvas 编码，与网页下载、帧序列的栅格化一致。需要和舞台的透明显示逐像素核对时，命令可加 `--rasterizer display`。它在指定画幅下重新打开同一姿态的独立 SVG，然后读取浏览器合成结果。1024×1024 的原生渐变发束以及 517×409 的局部裁切各检查了三个姿态。显式 display 的六张 PNG 与舞台逐像素相同，默认 Canvas 在完整发束极限姿态的最大通道差为 73/255。[同条件实测](examples/hair-fork-evidence/README.md)
+
 ```javascript
 const png = await studio.exportMedia({format:'png', width:480, time:1.02});
 const svg = await studio.exportMedia({format:'svg', width:480, pose:{yaw:8,pitch:2,blink:.5}});

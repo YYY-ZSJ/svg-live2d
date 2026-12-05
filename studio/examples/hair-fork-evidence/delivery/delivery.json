@@ -1,0 +1,260 @@
+{
+  "editing": {
+    "originalGain": -19,
+    "savedGain": -8,
+    "undoGain": -19,
+    "redoGain": -8,
+    "sourceIdentical": true,
+    "times": [
+      0,
+      0.25,
+      0.5,
+      1,
+      1.5,
+      1.75,
+      2
+    ],
+    "movingPixelsOver2ComparedWithOriginal": [
+      0,
+      735,
+      1002,
+      0,
+      974,
+      719,
+      0
+    ]
+  },
+  "mirroredLocal": {
+    "size": [
+      546,
+      481
+    ],
+    "targetAndInverseChildTransform": "matrix(-1 0 0 1 853 0)",
+    "comparisons": [
+      {
+        "time": 0,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0,
+        "folds": 0
+      },
+      {
+        "time": 0.5,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0,
+        "folds": 0
+      },
+      {
+        "time": 1.5,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0,
+        "folds": 0
+      }
+    ]
+  },
+  "density": {
+    "displayPixels": [
+      1024,
+      1024
+    ],
+    "cssWidths": [
+      1024,
+      512
+    ],
+    "devicePixelRatios": [
+      1,
+      2
+    ],
+    "comparisons": [
+      {
+        "time": 0,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "time": 0.25,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "time": 0.5,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "time": 1.5,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "time": 2,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "independentOverlap": {
+    "twoIndependentObjects": [
+      "red",
+      "blue"
+    ],
+    "expectedPremultiplied": [
+      72.0,
+      56.0,
+      132.0,
+      191.25
+    ],
+    "times": [
+      0,
+      0.5,
+      1.5,
+      2
+    ],
+    "observed": [
+      [
+        72.28235626220703,
+        55.717647552490234,
+        131.76470947265625,
+        192.0
+      ],
+      [
+        72.28235626220703,
+        55.717647552490234,
+        131.76470947265625,
+        192.0
+      ],
+      [
+        72.28235626220703,
+        55.717647552490234,
+        131.76470947265625,
+        192.0
+      ],
+      [
+        72.28235626220703,
+        55.717647552490234,
+        131.76470947265625,
+        192.0
+      ]
+    ]
+  },
+  "compositorPng": [
+    {
+      "view": [
+        393,
+        128,
+        80,
+        80
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "time": 0,
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "view": [
+        393,
+        128,
+        80,
+        80
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "time": 0.5,
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "view": [
+        393,
+        128,
+        80,
+        80
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "time": 1.5,
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "view": [
+        411.5,
+        148,
+        27,
+        25
+      ],
+      "size": [
+        517,
+        409
+      ],
+      "time": 0,
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "view": [
+        411.5,
+        148,
+        27,
+        25
+      ],
+      "size": [
+        517,
+        409
+      ],
+      "time": 0.5,
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "view": [
+        411.5,
+        148,
+        27,
+        25
+      ],
+      "size": [
+        517,
+        409
+      ],
+      "time": 1.5,
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  ],
+  "browser": "158.0.8127.108"
+}
