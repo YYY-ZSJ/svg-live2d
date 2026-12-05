@@ -1,0 +1,72 @@
+{
+  "one-veil": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "moving-veils": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "gradient": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "pattern": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "selector": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "mesh": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "alpha-only": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "same-paint": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "near-opaque": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "small-window": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "opaque": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "translucent-front": {
+    "candidate": false,
+    "reason": "指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据",
+    "directUnion": 0
+  },
+  "clip-hole": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  },
+  "sleeve-control": {
+    "candidate": false,
+    "reason": null,
+    "directUnion": 0
+  }
+}

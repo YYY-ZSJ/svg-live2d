@@ -15,17 +15,24 @@ export function exposureGrid(rule) {
   return {x,y,w,h,step,inside};
 }
 
-export function classifyExposure(grid,restFront,front,back,others,unclipped,union,otherVisibility=null) {
+export function classifyExposure(grid,restFront,front,back,others,unclipped,union,otherVisibility=null,possibleThrough=null) {
   const counts={complete:0,missing:0,otherForeground:0,maskedGeometry:0,partial:0};
-  for(let i=0;i<union.length;i++){
+  let translucentGaps=0;
+  for(let i=0;i<grid.inside.length;i++){
     if(!grid.inside[i]||restFront[i]<254||front[i]>4)continue;
     if(otherVisibility)otherVisibility[i]|=others[i]>=251?1:2;
     if(others[i]>=251){counts.otherForeground++;continue;}
-    if(others[i]>4 || (back[i]>4 && back[i]<251)){counts.partial++;continue;}
+    if(others[i]>4 || (back[i]>4 && back[i]<251)){
+      if(back[i]<=4&&unclipped?.[i]>4){counts.maskedGeometry++;continue;}
+      counts.partial++;
+      if(possibleThrough&&others[i]>4&&back[i]<=4){possibleThrough[i]=1;translucentGaps++;}
+      continue;
+    }
     if(back[i]>=251)counts.complete++;
     else if(unclipped && unclipped[i]>4)counts.maskedGeometry++;
-    else{counts.missing++;union[i]=1;}
+    else{counts.missing++;if(union)union[i]=1;}
   }
+  if(translucentGaps)counts.translucentGaps=translucentGaps;
   return counts;
 }
 

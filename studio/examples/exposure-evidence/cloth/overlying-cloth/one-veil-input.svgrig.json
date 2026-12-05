@@ -1,0 +1,236 @@
+{
+  "format": "svg-live2d.studio",
+  "version": 1,
+  "title": "box-content-False-True",
+  "source": {
+    "name": "box-content-False-True.svg",
+    "sha256": "837e54d498b54fa0bb89340358b5af135bb3e56daf30cb872941c2d98c43ea9a",
+    "svg": [
+      "svg",
+      {
+        "xmlns": "http://www.w3.org/2000/svg",
+        "id": "root",
+        "viewBox": "0 0 150 110"
+      },
+      [
+        "defs",
+        {},
+        [
+          "pattern",
+          {
+            "id": "base",
+            "patternUnits": "userSpaceOnUse",
+            "width": "17",
+            "height": "13",
+            "patternContentUnits": "objectBoundingBox"
+          },
+          [
+            "g",
+            {
+              "transform": "scale(.012 .017)",
+              "id": "native-g-1"
+            },
+            [
+              "rect",
+              {
+                "width": "12",
+                "height": "16",
+                "fill": "#344579",
+                "fill-opacity": ".53",
+                "id": "native-rect-1"
+              }
+            ],
+            [
+              "path",
+              {
+                "d": "M-2 8Q2 4 6 8T14 8",
+                "fill": "none",
+                "stroke": "#f8ce84",
+                "stroke-width": "2.6",
+                "id": "native-path-1"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": "5.8",
+                "cy": "3.1",
+                "r": "1.8",
+                "fill": "#54dfc7",
+                "opacity": ".7",
+                "id": "native-circle-1"
+              }
+            ]
+          ]
+        ],
+        [
+          "pattern",
+          {
+            "id": "cloth-paint",
+            "href": "#base",
+            "patternTransform": "rotate(-11) skewX(4)"
+          }
+        ]
+      ],
+      [
+        "rect",
+        {
+          "id": "paper",
+          "width": "150",
+          "height": "110",
+          "fill": "#edf0e9"
+        }
+      ],
+      [
+        "g",
+        {
+          "id": "sewing",
+          "transform": "translate(3 1)"
+        },
+        [
+          "g",
+          {
+            "id": "reviewed-garment"
+          },
+          [
+            "path",
+            {
+              "id": "silk",
+              "d": "M14 32H120V92H14Z M51 49V64H68V49Z",
+              "fill": "#903f6a",
+              "fill-opacity": ".82"
+            }
+          ]
+        ],
+        [
+          "g",
+          {
+            "id": "moving-detail"
+          },
+          [
+            "path",
+            {
+              "id": "flap",
+              "d": "M44 42Q59 39 76 42V71Q59 76 44 70Z",
+              "fill": "#78495d"
+            }
+          ]
+        ],
+        [
+          "path",
+          {
+            "id": "overlay-veil",
+            "d": "M36 29Q75 26 89 38V89H36Z",
+            "fill": "#68869e",
+            "opacity": ".42"
+          }
+        ]
+      ]
+    ]
+  },
+  "view": [
+    0.0,
+    0.0,
+    150.0,
+    110.0
+  ],
+  "rig": {
+    "bone": null,
+    "surfaces": [],
+    "eyes": [],
+    "strands": [],
+    "occlusion": [],
+    "physics": [],
+    "parameters": {
+      "slide": {
+        "min": 0,
+        "max": 1,
+        "default": 0
+      }
+    },
+    "forms": [
+      {
+        "id": "reviewed-garment-move",
+        "target": "reviewed-garment",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                -1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "moving-detail-move",
+        "target": "moving-detail",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                34,
+                -14
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "animation": {
+    "duration": 2,
+    "tracks": {
+      "slide": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "pose": {
+    "slide": 0
+  },
+  "revision": 0,
+  "history": {
+    "cursor": 0,
+    "entries": []
+  },
+  "provenance": {
+    "source": "imported-svg"
+  }
+}

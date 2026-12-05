@@ -1,17 +1,16 @@
 import {mountDrawing} from './runtime.mjs';
-import {sampleMotion} from './motion-runtime.mjs';
+import {sampleAuthoredMotion} from './motion-runtime.mjs';
 import {exposureGrid,classifyExposure,supportedPixels,traceExposure} from './exposure-grid.mjs';
-import {foregroundNeighbors,visibleInstance,sampleAlpha,sampleRgba,hasLocalClip,relativeSpace} from './exposure-render.mjs';
+import {foregroundNeighbors,visibleInstance,viewOfBack,sampleAlpha,sampleRgba,hasLocalClip,relativeSpace} from './exposure-render.mjs';
 import {exposurePaint,patchFrame} from './exposure-paint.mjs';
 import {exposureInput,exposureFingerprint} from './exposure-input.mjs';
 import {indexTree} from './model.mjs';
-import {applyDataChange,nodePath} from './change-data.mjs';
-import {planExposure} from './exposure-commands.mjs';
-import {inverseSurfaceMap,materialRegions} from './exposure-mesh.mjs';
+import {nodePath} from './change-data.mjs';
 import {bridgeMaterial} from './exposure-bridge.mjs';
 import {nativeContour} from './exposure-contour-dom.mjs';
-import {openExportFrame} from './export-frame.mjs';
+import {wholeNeutral,exposureDraft,verifyRest} from './exposure-verification.mjs';
 import {groupCoverage} from './exposure-composition.mjs';
+import {transmittedMaterial} from './exposure-transmission.mjs';
 
 function checkRule(model,r) {
   for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
@@ -29,52 +28,12 @@ const materialStyle=path=>{
   return {fill:s.fill,opacity:s.opacity,fillOpacity:s.fillOpacity};
 };
 
-function viewOfBack(back,observation,grid) {
-  const instance=visibleInstance(back),{meshes,folded}=observation.modeling,mesh=meshes[back.id];
-  if(folded[back.id]?.length)throw Error('后件网格折叠，拒绝逆向推定补片');
-  if(instance===back)return {instance,surface:null};
-  if(!mesh?.surfaceMap)throw Error('找不到后件在此姿态的材料网格');
-  const cells=inverseSurfaceMap(mesh.surfaceMap);
-  return {instance,surface:{cells,regions:materialRegions(cells,grid)}};
-}
-
 function siblingsOfMaterial(back,material) {
   const exclude=[];
   for(let n=material;n!==back;n=n.parentElement)for(const other of n.parentElement.children){
     if(other!==n&&!['defs','style','metadata'].includes(other.localName))exclude.push(other);
   }
   return exclude;
-}
-
-function pixelDelta(a,b) {
-  let changedPixels=0,maxError=0;
-  for(let i=0;i<a.length;i+=4){
-    const error=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]),Math.abs(a[i+3]-b[i+3]));
-    if(error)changedPixels++;maxError=Math.max(maxError,error);
-  }
-  return {changedPixels,maxError};
-}
-async function wholeNeutral(model,pose) {
-  const [, ,w,h]=model.view,scale=Math.min(1,1024/Math.max(w,h));
-  const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
-  const view=await openExportFrame(model,{width,height,readPixels:true});
-  try{
-    const canvas=await view.pixels(null,pose);
-    return {width,height,rgba:canvas.getContext('2d').getImageData(0,0,width,height).data};
-  }finally{view.close();}
-}
-async function verifyRest(host,baseline,model,report,grid,whole) {
-  const draft=structuredClone(model),changes=planExposure(draft,indexTree(draft.source.svg),{op:'exposure.apply',candidate:report,note:'派生渲染比对'});
-  for(const d of changes)applyDataChange(draft,d,'after');
-  const check=mountDrawing(host,draft),back=check.svg.getElementById(report.rule.back);
-  const {surface}=viewOfBack(back,check.draw(report.referencePose,{inspectGeometry:true}),grid);
-  const rgba=await sampleRgba(check.svg,back,grid,[check.svg],[],false,surface);
-  const result={restCheck:pixelDelta(rgba,baseline)};
-  if(whole){
-    const next=await wholeNeutral(draft,report.referencePose);
-    result.fullRestCheck={width:next.width,height:next.height,...pixelDelta(next.rgba,whole.rgba)};
-  }
-  return result;
 }
 
 export async function analyzeExposure(model,rule) {
@@ -127,27 +86,43 @@ export async function analyzeExposure(model,rule) {
     const initial=inputs(neutral), [restFront,restMaterial]=await Promise.all([sampleAlpha(svg,back,grid,[initial.f],[],false,initial.surface,[],initial.compositing),
       sampleAlpha(svg,back,grid,[initial.instance],bridge?omitOutline:siblings,false,initial.surface,footprint,initial.compositing)]);
     const union=new Uint8Array(grid.w*grid.h),otherVisibility=contour?new Uint8Array(union.length):null,samples=[];
-    for(const time of [...new Set(rule.times)].sort((a,b)=>a-b)){
-      const state=drawing.draw(sampleMotion(model,time),{animation:true,time,inspectGeometry:true});
+    const possible=contour?new Uint8Array(union.length):null;
+    async function masksAt(time){
+      const state=drawing.draw(sampleAuthoredMotion(model,time),{animation:true,time,inspectGeometry:true});
       const {f,later,instance,surface,compositing}=inputs(state);
       const alpha=(nodes,exclude=[],clearClip=false,paintIds=[])=>sampleAlpha(svg,back,grid,nodes,exclude,clearClip,surface,paintIds,compositing);
       const arrays=await Promise.all([alpha([f]),alpha([instance],omitOutline,false,footprint),alpha(later,[f]),hasLocalClip(svg,back)?alpha([instance],omitOutline,true,footprint):null]);
-      samples.push({time,...classifyExposure(grid,restFront,...arrays,union,otherVisibility),...(surface?{materialTriangles:surface.regions.length}:{}),
+      return {arrays,surface,compositing};
+    }
+    for(const time of [...new Set(rule.times)].sort((a,b)=>a-b)){
+      const {arrays,surface,compositing}=await masksAt(time);
+      samples.push({time,...classifyExposure(grid,restFront,...arrays,union,otherVisibility,possible),...(surface?{materialTriangles:surface.regions.length}:{}),
         ...(compositing?{groupOpacity:compositing.groups}: {})});
     }
     const needed=union.reduce((a,b)=>a+b,0);
     const report={schema:1,sourceRevision:model.revision,sourceHash:model.source.sha256??null,inputSha256:exposureFingerprint(model),rule,referencePose:rest,
       samples,grid:{width:grid.w,height:grid.h,unitsPerPixel:grid.step},missingUnion:needed,unsupported:0,proposal:null};
     if(initial.compositing)report.compositing=initial.compositing;
-    if(!needed){
+    const possibleCells=possible?.reduce((n,v,i)=>n+(v&&!union[i]?1:0),0)??0;
+    if(!needed&&!possibleCells){
       if(contour&&restFront.some((v,i)=>grid.inside[i]&&v>4)&&!restFront.some((v,i)=>grid.inside[i]&&v>=254))report.withheld='指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据';
+      else if(samples.some(s=>s.maskedGeometry))report.withheld='已有后件几何受裁剪或蒙版限制，请检查对应的裁剪对象';
+      else if(samples.some(s=>s.otherForeground))report.withheld='指定前件移开后，其他不透明图形仍盖着相应位置';
       return report;
     }
     drawing.draw(rest);
+    const continuation=(cells,refine)=>nativeContour(material,svg,rule,grid,frame,restFront,cells,refine,otherVisibility);
+    let searchMask=union;
     if(contour){
-      Object.assign(report,nativeContour(material,svg,rule,grid,frame,restFront,union,rule.contourMode!=='unsplit',otherVisibility));
+      const refine=rule.contourMode!=='unsplit';
+      if(needed)Object.assign(report,continuation(union,refine));
+      if(!report.proposal&&possibleCells){
+        searchMask=union.map((v,i)=>v|possible[i]);
+        Object.assign(report,continuation(searchMask,refine));
+        report.transmission={directCells:needed,possibleCells};
+        if(report.proposal)delete report.withheld;
+      }
       if(report.proposal?.paintBox&&!stablePaintBox){report.proposal=null;report.withheld='源材质框在动作中独立改变，应绑定到同一局部表面';}
-      report.unsupported=needed-(report.proposal?.evidence.witnessed??0);
     }else{
       const solid=sourcePaint.opacity==='1'&&sourcePaint.fillOpacity==='1'&&/^rgb\([\d.]+,\s*[\d.]+,\s*[\d.]+\)$/.test(sourcePaint.fill);
       const {mask,unsupported}=bridge?bridgeMaterial(grid,union,restMaterial,restFront,solid):supportedPixels(grid,union,restMaterial,restFront);
@@ -160,16 +135,29 @@ export async function analyzeExposure(model,rule) {
     }
     if(report.proposal){
       const baseline=await sampleRgba(svg,back,grid,[svg],[],false,initial.surface),whole=contour?await wholeNeutral(model,rest):null;
-      Object.assign(report,await verifyRest(doc.body,baseline,model,report,grid,whole));
+      Object.assign(report,await verifyRest(baseline,model,report,grid,whole));
       const altered=()=>report.restCheck.changedPixels||report.fullRestCheck?.changedPixels;
       if(altered()&&report.proposal.evidence?.representation==='pitch-bounded'){
         report.rejectedRepresentation={name:'pitch-bounded',local:report.restCheck,whole:report.fullRestCheck};
-        const original=mountDrawing(doc.body,model);original.draw(rest);
-        const retry=nativeContour(original.svg.getElementById(rule.material),original.svg,rule,grid,frame,restFront,union,false,otherVisibility);
-        if(retry.proposal){report.proposal=retry.proposal;Object.assign(report,await verifyRest(doc.body,baseline,model,report,grid,whole));}
+        const retry=continuation(searchMask,false);
+        if(retry.proposal){report.proposal=retry.proposal;Object.assign(report,await verifyRest(baseline,model,report,grid,whole));}
       }
       if(altered()){report.proposal=null;report.withheld='候选改变了静止画面，请细化接触轮廓';}
     }
+    if(report.proposal&&report.transmission){
+      const readSource=async(time,eligible)=>{
+        const {arrays,surface}=await masksAt(time);
+        classifyExposure(grid,restFront,...arrays,null,null,eligible);
+        return sampleRgba(svg,back,grid,[svg],[],false,surface);
+      };
+      const {witnessed,evidence}=await transmittedMaterial(exposureDraft(model,report),grid,report,union,readSource);
+      Object.assign(report.transmission,evidence);report.missingUnion=needed+evidence.additionalCells;
+      drawing.draw(rest);
+      const verified=continuation(witnessed,report.proposal.evidence.representation!=='gap-only');
+      if(verified.proposal?.d===report.proposal.d){report.proposal=verified.proposal;}
+      else{report.proposal=null;report.withheld='其他衣料透出的真实材质色差未覆盖足够的候选轮廓';}
+    }
+    if(contour)report.unsupported=report.missingUnion-(report.proposal?.evidence.witnessed??0);
     return report;
   }finally{iframe.remove();}
 }

@@ -1,6 +1,8 @@
 import {invert,mul} from './geometry.mjs';
 import {element} from './svg-dom.mjs';
 import {beforeGroupOpacity} from './exposure-composition.mjs';
+import {copyRenderedStyles} from './vector-runtime-css.mjs';
+import {inverseSurfaceMap,materialRegions} from './exposure-mesh.mjs';
 
 const namespace='http://www.w3.org/2000/svg';
 const resources=new Set(['defs','style','clipPath','mask','filter','linearGradient','radialGradient','pattern','marker','symbol','metadata','desc','title']);
@@ -12,6 +14,15 @@ export function visibleInstance(node) {
   if(holder && holder.getAttribute('data-model-surface')!==node.id)throw Error('需选中完整的非线性表面以检查前件 alpha');
   return holder??node;
 }
+export function viewOfBack(back,observation,grid) {
+  const instance=visibleInstance(back),{meshes,folded}=observation.modeling,mesh=meshes[back.id];
+  if(folded[back.id]?.length)throw Error('后件网格折叠，拒绝逆向推定补片');
+  if(instance===back)return {instance,surface:null};
+  if(!mesh?.surfaceMap)throw Error('找不到后件在此姿态的材料网格');
+  const cells=inverseSurfaceMap(mesh.surfaceMap);
+  return {instance,surface:{cells,regions:materialRegions(cells,grid)}};
+}
+
 export function foregroundNeighbors(svg,back) {
   const result=[];
   for(let n=back;n&&n!==svg;n=n.parentElement){
@@ -28,6 +39,7 @@ export function hasLocalClip(svg,target) {
 
 function isolate(svg,include,exclude,clearClip,footprint,compositing) {
   const copy=svg.cloneNode(true),above=new Set();
+  copyRenderedStyles(svg,copy);
   beforeGroupOpacity(copy,compositing);
   for(const id of footprint){
     const path=copy.getElementById(id);

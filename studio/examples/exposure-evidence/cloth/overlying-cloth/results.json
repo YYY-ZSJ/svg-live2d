@@ -1,0 +1,2822 @@
+{
+  "one-veil": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 84,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 84
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1099,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2704,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2704,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1099,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 9180
+    },
+    "correctlySkippedIntactInput": true
+  },
+  "moving-veils": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 49,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 49
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 49
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 49
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 49
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 49
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 49
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 49
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 49
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 49
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 49
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 49
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1099,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 1572,
+        "different": 1578,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2704,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2571,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2571,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2704,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 1572,
+        "different": 1578,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1099,
+        "max": 49
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 9180
+    },
+    "correctlySkippedIntactInput": true
+  },
+  "gradient": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 87,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 62
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 77
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 87
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 87
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 87
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 87
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 87
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 87
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 87
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 77
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 62
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 824,
+        "max": 61
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 76
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2552,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2441,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2437,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2437,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2441,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2552,
+        "max": 87
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 76
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 824,
+        "max": 61
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 42,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 79,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 9180
+    },
+    "correctlySkippedIntactInput": true
+  },
+  "pattern": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 65,
+      "additionalCells": 8583,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2075,
+          "peakDelta": 48
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5890,
+          "peakDelta": 65
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 8534,
+          "peakDelta": 65
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 8583,
+          "peakDelta": 65
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 8583,
+          "peakDelta": 65
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 8583,
+          "peakDelta": 65
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 8583,
+          "peakDelta": 65
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 8583,
+          "peakDelta": 65
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 8534,
+          "peakDelta": 65
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5890,
+          "peakDelta": 65
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2075,
+          "peakDelta": 48
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 113,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 109,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 578,
+        "different": 830,
+        "max": 48
+      },
+      {
+        "pixelsOver8": 1545,
+        "different": 1557,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2209,
+        "different": 2420,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2242,
+        "different": 2382,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2208,
+        "different": 2392,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2158,
+        "different": 2175,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2208,
+        "different": 2392,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2242,
+        "different": 2382,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 2209,
+        "different": 2420,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 1545,
+        "different": 1557,
+        "max": 65
+      },
+      {
+        "pixelsOver8": 578,
+        "different": 830,
+        "max": 48
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 109,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 113,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 8583
+    },
+    "correctlySkippedIntactInput": true
+  },
+  "selector": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 84,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 84
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1099,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2705,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2705,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1099,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 9180
+    },
+    "correctlySkippedIntactInput": true
+  },
+  "mesh": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 36,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 1324,
+          "peakDelta": 36
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5104,
+          "peakDelta": 36
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 8185,
+          "peakDelta": 36
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 36
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 36
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 36
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 36
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 36
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 8185,
+          "peakDelta": 36
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5104,
+          "peakDelta": 36
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 1324,
+          "peakDelta": 36
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 189,
+        "max": 2
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 198,
+        "max": 2
+      },
+      {
+        "pixelsOver8": 415,
+        "different": 936,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 1379,
+        "different": 1831,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2147,
+        "different": 2500,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2441,
+        "different": 2746,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2426,
+        "different": 2767,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2444,
+        "different": 2794,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2426,
+        "different": 2767,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2441,
+        "different": 2746,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 2147,
+        "different": 2500,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 1379,
+        "different": 1831,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 415,
+        "different": 936,
+        "max": 36
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 198,
+        "max": 2
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 189,
+        "max": 2
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 9180
+    },
+    "correctlySkippedIntactInput": true
+  },
+  "alpha-only": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 121,
+      "additionalCells": 9180,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 121
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 121
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 121
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 121
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 121
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 121
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 121
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 9180,
+          "peakDelta": 121
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 9123,
+          "peakDelta": 121
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 5975,
+          "peakDelta": 121
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 2160,
+          "peakDelta": 121
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1098,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 1575,
+        "different": 1578,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2795,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2392,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2394,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2394,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2392,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2795,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 1575,
+        "different": 1578,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 1098,
+        "max": 121
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 150,
+      "height": 110,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 9180,
+      "witnessed": 9180
+    },
+    "correctlySkippedIntactInput": true,
+    "peakRgbaAtInterior": [
+      [
+        0,
+        0,
+        0,
+        107
+      ],
+      [
+        0,
+        0,
+        0,
+        228
+      ]
+    ]
+  },
+  "same-paint": {
+    "candidate": false,
+    "reason": "其他衣料透出的真实材质色差未覆盖足够的候选轮廓",
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 1,
+      "additionalCells": 0,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 1
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 177,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1053,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1564,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2795,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2525,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2569,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2295,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2569,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2525,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2795,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1564,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1053,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 177,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only"
+  },
+  "near-opaque": {
+    "candidate": false,
+    "reason": "其他衣料透出的真实材质色差未覆盖足够的候选轮廓",
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 3,
+      "additionalCells": 0,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 3
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1099,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1575,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2658,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2571,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2569,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2295,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2569,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2571,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 2658,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1575,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1099,
+        "max": 3
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only"
+  },
+  "small-window": {
+    "candidate": false,
+    "reason": "其他衣料透出的真实材质色差未覆盖足够的候选轮廓",
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9180,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 84,
+      "additionalCells": 1526,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 0,
+          "peakDelta": 4
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 1368,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 1350,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 1274,
+          "peakDelta": 84
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 1225,
+          "peakDelta": 84
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 1152,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 1225,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 1274,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 1350,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 1368,
+          "peakDelta": 84
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 0,
+          "peakDelta": 4
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1099,
+        "max": 4
+      },
+      {
+        "pixelsOver8": 348,
+        "different": 1574,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 324,
+        "different": 2652,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 312,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 300,
+        "different": 2525,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 288,
+        "different": 2295,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 300,
+        "different": 2525,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 312,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 324,
+        "different": 2652,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 348,
+        "different": 1574,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 1099,
+        "max": 4
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only"
+  },
+  "opaque": {
+    "candidate": false,
+    "reason": "指定前件移开后，其他不透明图形仍盖着相应位置",
+    "transmission": null,
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 501,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 312,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 312,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 501,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 179,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only"
+  },
+  "translucent-front": {
+    "candidate": false,
+    "reason": "指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据",
+    "transmission": null,
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 29
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2571,
+        "max": 29
+      },
+      {
+        "pixelsOver8": 2388,
+        "different": 2571,
+        "max": 29
+      },
+      {
+        "pixelsOver8": 2308,
+        "different": 2892,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2391,
+        "different": 2392,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2798,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2571,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2798,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2391,
+        "different": 2392,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2308,
+        "different": 2892,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2388,
+        "different": 2571,
+        "max": 29
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2571,
+        "max": 29
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 29
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only"
+  },
+  "clip-hole": {
+    "candidate": false,
+    "reason": "已有后件几何受裁剪或蒙版限制，请检查对应的裁剪对象",
+    "transmission": null,
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 598,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2391,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2392,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2392,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2295,
+        "different": 2295,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2390,
+        "different": 2392,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2392,
+        "different": 2392,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 2346,
+        "different": 2391,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 1573,
+        "different": 1578,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 597,
+        "different": 598,
+        "max": 84
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only"
+  },
+  "sleeve-control": {
+    "candidate": true,
+    "reason": null,
+    "transmission": {
+      "directCells": 0,
+      "possibleCells": 9041,
+      "threshold": 8,
+      "metric": "premultiplied-rgba-max",
+      "peakDelta": 20,
+      "additionalCells": 6541,
+      "poses": [
+        {
+          "time": 0.375,
+          "cellsOverThreshold": 1126,
+          "peakDelta": 15
+        },
+        {
+          "time": 0.5,
+          "cellsOverThreshold": 3784,
+          "peakDelta": 18
+        },
+        {
+          "time": 0.625,
+          "cellsOverThreshold": 6194,
+          "peakDelta": 20
+        },
+        {
+          "time": 0.75,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 20
+        },
+        {
+          "time": 0.875,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 20
+        },
+        {
+          "time": 1,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 20
+        },
+        {
+          "time": 1.125,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 20
+        },
+        {
+          "time": 1.25,
+          "cellsOverThreshold": 6541,
+          "peakDelta": 20
+        },
+        {
+          "time": 1.375,
+          "cellsOverThreshold": 6194,
+          "peakDelta": 20
+        },
+        {
+          "time": 1.5,
+          "cellsOverThreshold": 3784,
+          "peakDelta": 18
+        },
+        {
+          "time": 1.625,
+          "cellsOverThreshold": 1126,
+          "peakDelta": 15
+        }
+      ]
+    },
+    "damagedToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 188,
+        "different": 229,
+        "max": 15
+      },
+      {
+        "pixelsOver8": 632,
+        "different": 691,
+        "max": 17
+      },
+      {
+        "pixelsOver8": 1036,
+        "different": 1098,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1097,
+        "different": 1165,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1096,
+        "different": 1175,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1096,
+        "different": 1162,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1096,
+        "different": 1175,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1097,
+        "different": 1165,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 1036,
+        "different": 1098,
+        "max": 20
+      },
+      {
+        "pixelsOver8": 632,
+        "different": 691,
+        "max": 17
+      },
+      {
+        "pixelsOver8": 188,
+        "different": 229,
+        "max": 15
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "inputReference": "Complete layer used for scoring only",
+    "repairToAuthored": [
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 11,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 11,
+        "max": 1
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      },
+      {
+        "pixelsOver8": 0,
+        "different": 0,
+        "max": 0
+      }
+    ],
+    "fullNeutral": {
+      "width": 365,
+      "height": 443,
+      "changedPixels": 0,
+      "maxError": 0
+    },
+    "addedCells": {
+      "method": "enclosed-void",
+      "ring": 1,
+      "added": 6704,
+      "witnessed": 6541
+    },
+    "correctlySkippedIntactInput": true
+  }
+}
