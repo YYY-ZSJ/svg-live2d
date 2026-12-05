@@ -2,7 +2,7 @@ import {setValue,listSplice} from './change-data.mjs';
 import {sampleTrack} from './value-curve.mjs';
 import {timelineOwner} from './motion-owner.mjs';
 import {layerPlacement} from './motion-runtime.mjs';
-import {boneChannels,affineDefaults} from './skeleton-transform.mjs';
+import {boneChannels,affineDefaults,checkAffineChannels} from './skeleton-transform.mjs';
 
 export const propertyChannels={bone:[...boneChannels,'scale'],slot:['attachment'],order:['sequence']};
 const collections={bone:'bones',slot:'slots',order:'orders'};
@@ -26,9 +26,18 @@ function validateRecord(m,r,duration) {
     if(r.kind==='bone'){
       if(!Number.isFinite(v)||!curve(ease))throw Error('骨骼数值帧或插值无效');
       if(scale(r.channel)&&v*rest(target,r.channel)<=0||r.channel==='shear'&&Math.abs(v)>=90)throw Error('骨骼属性键越过奇异坐标系');
+      if(scale(r.channel)){
+        const probe={...target,drivers:{...target.drivers}},names=r.channel==='scale'?['scaleX','scaleY']:[r.channel];
+        for(const name of names){
+          const ratio=r.channel==='scale'?v:v/rest(target,name);
+          probe[name]=rest(target,name)*ratio;
+          if(probe.drivers[name])probe.drivers[name]=probe.drivers[name].map(d=>({...d,gain:d.gain*ratio}));
+        }
+        checkAffineChannels(probe,m.rig.parameters);
+      }
     }else{
       if(ease!==undefined&&ease!=='step')throw Error('附件与绘序使用保持插值');
-      if(r.kind==='slot'&&v!==null&&!Object.hasOwn(target.choices,v))throw Error('附件键引用不存在的插槽选项');
+      if(r.kind==='slot'&&v!==null&&(typeof v!=='string'||!Object.hasOwn(target.choices,v)))throw Error('附件键引用不存在的插槽选项');
       if(r.kind==='order'&&v!==null&&(!Array.isArray(v)||v.length!==target.targets.length||new Set(v).size!==v.length||!v.every(id=>target.targets.includes(id))))throw Error('绘序键应为该规则所有对象的排列，或 null 恢复源顺序');
     }
   }
@@ -88,6 +97,11 @@ export function propertySampler(model){
     }
     return result;
   };
+}
+
+export function propertiesAt(model,seconds){
+  if(!Number.isFinite(seconds)||seconds<0||seconds>model.animation.duration)throw Error('请指定主轴范围内的秒数');
+  return propertySampler(model)(seconds);
 }
 
 export function keyedBoneLocal(channel,base,keyed,bone){

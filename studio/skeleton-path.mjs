@@ -54,6 +54,7 @@ export function checkPathRule(c,bones,index,checkDrivers,rig){
   if(c.tolerance!=null&&(!Number.isFinite(c.tolerance)||c.tolerance<=0))throw Error('弧长采样误差需大于零');
   checkDrivers(c.drivers,rig,['position','spacing','translateMix','rotateMix']);
   const guide=index.get(c.path),contains=n=>n===guide||n.slice(2).some(v=>Array.isArray(v)&&contains(v));
+  if((rig.deformers??[]).some(d=>d.targets.some(id=>index.has(id)&&contains(index.get(id)))))throw Error('导向处于参数变形器内，请使用在骨骼求解前可确定的导向路径 '+c.path);
   for(const record of [...(rig.forms??[]),...(rig.curves??[]),...(rig.physics??[]),...(rig.meshLinks??[])]){
     const n=index.get(record.target);if(n&&contains(n))throw Error('导向路径位于受蒙皮、关键形、曲线或动力驱动的目标内，请将独立可编辑导向移到同级');
   }

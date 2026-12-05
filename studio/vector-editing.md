@@ -32,6 +32,10 @@
 
 ## 多选、移动与对齐
 
+画布上方显示编辑姿态、动画播放或暂停、草案预览，以及当前选区和源控制点序号。点击画布或用 Tab 聚焦后，F 会在图层树展开并定位当前对象。对路径，F 也会在静止几何面板圈出端点或切线柄，显示局部坐标及可求得的画布坐标。方括号或画布上的左右方向键切换控制点。空格播放/暂停，Esc 先退出本地草案，再清除共享选区。Ctrl/Cmd + Z 撤销，Ctrl/Cmd + Shift + Z 或 Ctrl/Cmd + Y 重做。编辑输入框和可编辑文本时保留文本自身的快捷键。
+
+在 studio 下运行 `python -m unittest test_workspace_keys`。两个实时编辑器和之后打开的第三个窗口会看到同一选区。检验包含位于嵌套层第二页的路径、端点与控制柄定位、跨窗播放暂停时间、普通输入框及 Shadow DOM 内的原生文本撤销。选区和控制点定位保留文档历史。
+
 在「SVG 对象与资源 → 多选与对齐」中开启「在画布上框选」。画布显示同一工程的静止原稿。点击或拖框建立选区，Shift 增选或切换单个对象，Alt 减选。「完整包含」和「与框相交」均按几何边界框选择。可以沿任意方向拖框。选区与编辑器对象检查及 Codex 会话共用，保存在工程工作区。退出框选即可查看原姿态或动画。
 
 左、右、上、下、水平居中和垂直居中可参照所选整体、工程画幅或指定对象。等间距分布保持首末两项固定，按各项实际宽度或高度计算间隙。移动量使用根 SVG 用户单位，在不同父组下通过父矩阵逆变换写回。若同时选中组和后代，移动只施加到组上一次。可将以下命令交给 `studio.dispatch` 或 `node studio/cli.mjs apply 角色.json 命令.json`。
@@ -70,6 +74,17 @@
 ```
 
 在所选轴系内先围绕枢轴缩放，再旋转，最后施加平移。负缩放可翻转图形。画布轴系会计入对象所有已支持的父变换。设置局部枢轴后跨父移动，参考点随原几何一同保持。动态 CSS 变换、独立嵌套视口及不可逆的根坐标换算会给出反馈。 `node --test studio/test_vector_pivot.mjs` 检查反射、错切、非均匀缩放与跨父移动。在 studio 下执行 `python -m unittest test_vector_pivot_ui`，通过实际点击、原生 SVG 变换列表和导出像素复核。在测试的两种轴系中，设置枢轴前后画面差异为 0，变换后与独立参照的最大通道误差同为 0。
+
+## 绘制线性与径向渐变
+
+在「SVG 对象与资源」中选中目标，展开「绘制线性或径向渐变」。在渐变画布拖动起点、终点，或径向渐变的圆心、焦点和半径。用「选择渐变并编辑色标」修改共享色标，引用该渐变的填充与描边随之更新。对象边界坐标使用归一化单位，userSpaceOnUse 使用对象原始用户坐标。渐变变换、扩展方式、继承引用均保存在源 defs，可先预览再保存。
+
+```jsonl
+{"op":"gradient.set","id":"clothInk","type":"linearGradient","units":"objectBoundingBox","coords":{"x1":0,"y1":0,"x2":1,"y2":0.8},"stops":[{"offset":0,"color":"#865c8b","opacity":0.58},{"offset":1,"color":"#e8a850"}],"target":"cloth","paint":"fill"}
+{"op":"gradient.set","id":"clothRim","type":"radialGradient","href":"#clothInk","units":"userSpaceOnUse","coords":{"cx":54,"cy":35,"r":30,"fx":46,"fy":24},"target":"cloth","paint":"stroke"}
+```
+
+运行 `node --test studio/test_vector_gradient.mjs`，在 studio 目录运行 `python -m unittest test_vector_gradient_ui`。浏览器专项拖动控制点、改色标、撤销三次并重开，随后把播放器和透明 PNG 与独立书写的原生 SVG 比较。240 × 160 画幅的四个同相位骨骼姿态最大通道差为 1/255。图形坐标接受数字和百分数，SVG 中依赖字体或物理单位的已有坐标可在源属性中编辑。
 
 ## 剪裁与半透明蒙版
 

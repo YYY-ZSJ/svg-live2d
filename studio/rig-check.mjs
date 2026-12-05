@@ -3,7 +3,7 @@ import {resolveRest,sourceSpaces} from './binding-anchors.mjs';
 import {checkCrossings} from './crossing-check.mjs';
 export const bindingTypes={
   bone:{field:'bone'},projection:{field:'projection'},surface:{field:'surfaces',key:'id'},
-  eye:{field:'eyes',key:'surface'},strand:{field:'strands',key:'target'},occlusion:{field:'occlusion',key:'id'},
+  eye:{field:'eyes',key:'surface'},gaze:{field:'gazes',key:'surface'},strand:{field:'strands',key:'target'},occlusion:{field:'occlusion',key:'id'},
   island:{field:'drawIslands',key:'parent'},crossing:{field:'crossings',key:'id'}
 };
 export function bindingId(kind,record) {
@@ -63,6 +63,13 @@ export function validateBindings(model,index) {
     const s=resolved('eye',def);
     require(s.restUpper?.length>=2 && s.restUpper.every((p,i)=>vector(p)&&(i===0||p[0]>s.restUpper[i-1][0])),'睫毛采样须按横坐标递增；可重新绑定');
     require(s.closedAnchors?.length===3&&s.closedAnchors.every(p=>vector(p,3)),'闭眼锚点');closedLidMatrix(s.closedAnchors);
+  }
+  const gazeSurfaces=new Set();
+  for(const g of r.gazes??[]){
+    const eye=r.eyes.find(e=>e.surface===g.surface);
+    require(eye?.members.iris.length&&!gazeSurfaces.has(g.surface),'眼球视线须关联一只已绑定瞳孔的眼');
+    param(g.x);param(g.y);require(g.x!==g.y&&vector(g.travel)&&g.travel.every(v=>v>=0)&&g.travel.some(v=>v>0),'眼球移动轴与最大局部行程');
+    gazeSurfaces.add(g.surface);
   }
   for(const def of r.strands) {
     object(def.target);if(def.owner) {object(def.owner);require(ancestor(def.owner,def.target),'发根归属 '+def.target);}

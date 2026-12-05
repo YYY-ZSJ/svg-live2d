@@ -70,7 +70,9 @@ python -X utf8 studio/test_motion_events_browser.py ./动作事件验收
 
 ## 物理与重开
 
-每条 `rig.physics` 记录关联一个稳定 SVG 对象与一个已建模的驱动参数。`gain` 将驱动参数的单位转成角度。`frequency` 以 Hz 表示弹性振荡频率，`damping` 是阻尼比，`limit` 为相对摆角上限。在目标的 SVG 局部空间中，`rotate` 固定 `root`，`bend` 固定经过 `root` 且垂直于 `tip-root` 的整条截线。后一种方式可保持同一直线上的两个布料固定点。子路径、描边、原有渐变与裁剪共用同一个局部变换。父骨骼、既有发束和表面变形在外层作用一次。
+独立的 [表情与录音口型](performance.md)、[材质颜色帧](material.md) 和 [骨、附件与绘序属性帧](property-tracks.md) 都沿用片段的速度、混合和保存机制。用 `python -B -X utf8 studio/test_playback_cycle.py ./完整回放` 可复核 5 秒鼠耳组合循环的 60 帧编辑器、重开播放器与导出对照。[完整回放及音画检查](examples/full-cycle-evidence/cycle.json)
+
+每条 `rig.physics` 记录关联一个稳定 SVG 对象，接受单个驱动参数、物理组的多路输入，或同时接受两者。`gain` 将混合输入转成目标角度。`frequency` 以 Hz 表示弹性振荡频率，`damping` 是阻尼比，`limit` 为相对摆角上限。在目标的 SVG 局部空间中，`rotate` 固定 `root`，`bend` 固定经过 `root` 且垂直于 `tip-root` 的整条截线。后一种方式可保持同一直线上的两个布料固定点。子路径、描边、原有渐变与裁剪共用同一个局部变换。父骨骼、既有发束和表面变形在外层作用一次。
 
 驱动值为 `q`，角位置为 `x`，求解 `x″ + 2ζω x′ + ω²(x − q) = 0`，其中 `ω = 2π × frequency`。局部输出取 `x − q`。以 120 Hz 对驱动做分段线性采样，每段使用阻尼振子的解析解，查询两采样点之间的时刻时沿同一线段求值。欠阻尼、临界阻尼和过阻尼都有对应解。单条惯性可绑定发束、衣片或饰物，现有求解不包括布料碰撞和任意曲面模拟。
 
@@ -83,6 +85,21 @@ python -X utf8 studio/test_motion_events_browser.py ./动作事件验收
 ```
 
 ## 验收证据
+
+「物理组与输入混合」保存具名输入。每路输入取当前参数值减中心值，再乘有符号增益；选中归一化时，分别用中心到参数最小值、最大值的距离换算到 −1 至 1。中心默认采用参数默认值或范围内最接近零的位置。「跟随惯性」可将多个输出对象接入同一组，分别设置频率、阻尼和权重；单独驱动字段留空则只取组输入。应用角度等于限幅后的惯性偏差乘上输出权重、组强度和可选强度参数。禁用一组会关闭该组的局部形变，求解仍可观察。每个对象可有一个物理输出，演算为每对象独立的角弹簧。Cubism 手册中的输入归一化、多个输入的影响与组输出启发了这一操作流程，原生工程中的公式和 120 Hz 时间采样见上文。[Cubism 物理设置](https://docs.live2d.com/en/cubism-editor-manual/physics-operation/)
+
+```powershell
+Copy-Item studio/examples/mouse-head.svgrig.json ./grouped-mouse.svgrig.json
+node studio/cli.mjs apply ./grouped-mouse.svgrig.json studio/motion-mouse.json
+node studio/cli.mjs apply ./grouped-mouse.svgrig.json studio/examples/physics-group-evidence/mouse-group-commands.json
+node studio/cli.mjs physics ./grouped-mouse.svgrig.json 1.375
+node --test studio/test_dynamics_groups.mjs studio/test_motion.mjs
+python -B -X utf8 studio/test_dynamics_groups_browser.py ./物理组验收
+```
+
+`physics-group` 保存组的 `inputs, enabled, strength, strengthParameter`；`physics-set` 的 `group, weight` 保存输出归属和权重，用 `group:null` 解除并指定有效驱动。移除组用 `physics-group-remove`，会检查仍在使用该组的输出。只读 `studio.physicsAt(t)`、`GET /api/physics?time=1.375` 和 CLI 返回实际输入、角位置、角速度与施加的偏差；带权输出还有 `weight, unmixedOffset`，用于区分动力学状态和呈现强度。旧工程的独立驱动按原有输入单位求解。
+
+真实鼠耳工程中，转头与俯仰同时驱动发束和披肩，用关键帧调节组强度。固定视窗内比较同一时刻的启用与禁用，1.667 秒时发梢移动 3.078 像素、披肩尖端移动 4.946 像素，三个固定点的最大差异为 0.000019 像素，独立吊坠对照点相同。121 个姿态、8 个反序跳时、1.375 秒保存重开和组强度撤销重做已验，循环角位置/速度/偏差误差最大 1.25×10⁻¹⁴。Node 与 Chrome 的查询差最大 2.14×10⁻¹⁴。[两组画面对照](examples/physics-group-evidence/mouse-groups.png) · [完整数值](examples/physics-group-evidence/checks.json)
 
 ```powershell
 node --test studio/test_motion.mjs

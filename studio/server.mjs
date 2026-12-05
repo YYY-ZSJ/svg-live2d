@@ -4,7 +4,10 @@ import http from 'node:http';
 import {pack,mutateFile,recoveryCopy} from './storage.mjs';
 import {documentSession,indexTree} from './model.mjs';
 import {readSelection} from './workspace-selection.mjs';
+import {inspectStructure} from './structure-inspection.mjs';
 import {capabilities} from './capabilities.mjs';
+import {propertiesAt} from './property-tracks.mjs';
+import {physicsAt} from './dynamics.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
 import {analyzeSnapshot,reconstructRaster} from './vision-service.mjs';
@@ -51,8 +54,11 @@ export async function serve(file,port) {
       }
       if(req.method==='GET'){
         if(route==='/api/state')return json(state());
+        if(route==='/api/properties')return json(propertiesAt(readModel(),Number(url.searchParams.get('time')??NaN)));
+        if(route==='/api/physics')return json(physicsAt(readModel(),Number(url.searchParams.get('time')??NaN)));
         if(route==='/api/capabilities')return json(capabilities('live',url.searchParams.get('op')??undefined));
         if(route==='/api/selection')return json(selection);
+        if(route==='/api/review-structure')return json(inspectStructure(readModel(),url.searchParams.get('id')));
         if(route==='/api/diagnostics')return json(svgSupport(readModel()));
         if(route==='/api/layers')return json(queryLayers(indexLayers(readModel().source.svg),JSON.parse(url.searchParams.get('q')??'{}')));
         if(route==='/api/recovery'){

@@ -1,0 +1,19 @@
+{
+  "op": "property-set",
+  "id": "mouth-authored",
+  "value": {
+    "kind": "slot",
+    "target": "mouth-contact",
+    "channel": "attachment",
+    "keys": [
+      [
+        0.3,
+        "shut"
+      ],
+      [
+        2.5,
+        "open"
+      ]
+    ]
+  }
+}

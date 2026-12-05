@@ -3,6 +3,8 @@ import {makeSkeleton} from './skeleton.mjs';
 import {axisVectorInverse,bearing,inheritedAxes,shortest} from './skeleton-transform.mjs';
 import {element,importDrawing} from './svg-dom.mjs';
 import {mountWeightBrush} from './modeling-weight-brush.mjs';
+import {appendFormGrid} from './modeling-form-grid.mjs';
+import {localFormPreview} from './modeling-form-preview.mjs';
 
 const html=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 const opt=(id,label=id)=>{const n=html('option',String(label));n.value=id;return n;};
@@ -42,26 +44,27 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
   }
   bone.onchange=redraw;
   paint.onclick=safe(async()=>{await dispatch({op:'skin.weight',id:state().item.id,vertex:chosen,bone:bone.value,weight:weight.valueAsNumber});refresh();});
-  function drag(circle,start,index,build) {
+  function drag(circle,start,index,build,preview) {
     circle.style.cursor='grab';circle.setAttribute('data-handle',index);
     circle.addEventListener('pointerdown',event=>{
       if (event.button!==0) return;
       event.preventDefault();circle.setPointerCapture(event.pointerId);
       if (Number.isInteger(index)){chosen=index;weights();}
       const local=p=>{const q=new DOMPoint(p.clientX,p.clientY).matrixTransform(root.getScreenCTM().inverse());return [q.x,q.y];};
-      const initial=local(event);let last=start;
-      const move=e=>{const p=local(e);last=[start[0]+p[0]-initial[0],start[1]+p[1]-initial[1]];circle.setAttribute('cx',last[0]);circle.setAttribute('cy',last[1]);};
+      const initial=local(event),revision=model().revision;let last=start;
+      const move=e=>{const p=local(e);last=[start[0]+p[0]-initial[0],start[1]+p[1]-initial[1]];
+        circle.setAttribute('cx',last[0]);circle.setAttribute('cy',last[1]);preview?.(last);};
       const finish=safe(async e=>{
         circle.removeEventListener('pointermove',move);circle.removeEventListener('pointerup',finish);circle.removeEventListener('pointercancel',finish);
-        if (e.type==='pointerup'&&Math.hypot(last[0]-start[0],last[1]-start[1])>1e-5) await dispatch(build(last));
+        if (e.type==='pointerup'&&Math.hypot(last[0]-start[0],last[1]-start[1])>1e-5) await dispatch({...build(last),expectRevision:revision});
         previous='';refresh();
       });
       circle.addEventListener('pointermove',move);circle.addEventListener('pointerup',finish);circle.addEventListener('pointercancel',finish);
     });
   }
-  function dot(p,index,cmd) {
+  function dot(p,index,cmd,preview) {
     const circle=element('circle',{cx:p[0],cy:p[1],r:unitSize*4.5,fill:index===chosen?'#d7652b':'#007d89',stroke:'#fff','stroke-width':unitSize*1.2});
-    overlay.append(circle);drag(circle,p,index,cmd);
+    overlay.append(circle);if(cmd)drag(circle,p,index,cmd,preview);return circle;
   }
   function projectView(points) {
     const box=camera(points);root.setAttribute('viewBox',box.join(' '));
@@ -94,14 +97,33 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
       positions[i]=Number(input.value);input.onchange=()=>{positions[i]=Number(input.value);previous='';refresh();};
       field.append(input);axes.append(field);
     });
+    positions.length=item.axes.length;
+    appendFormGrid(axes,item,positions,{
+      choose:at=>{positions=at;redraw();},
+      apply:safe(()=>dispatch({op:'pose',values:Object.fromEntries(item.axes.map((a,i)=>[a.parameter,positions[i]]))})),
+      clear:safe(async()=>{await dispatch({op:'form.key',id:item.id,at:[...positions],value:null});redraw();})
+    });
     return item.keys.find(k=>k.at.every((v,i)=>positions[i]===v))?.value??{};
+  }
+  function drawFormCage(item,m,skin,value,toRoot){
+    const f=localFormPreview(root,m,item,skin,positions,value,toRoot);
+    projectView(f.points);
+    const lines=element('path',{fill:'none',stroke:'#067780','stroke-width':unitSize*1.25,'pointer-events':'none'});overlay.append(lines);
+    const handles=f.points.map((p,i)=>dot(p,i,f.drawable?q=>f.command(i,q):null,q=>paint(f.move(i,q))));
+    function paint(points){
+      lines.setAttribute('d',skin.mesh.triangles.map(t=>'M'+t.map(i=>points[i].join(',')).join('L')+'Z').join(''));
+      handles.forEach((h,i)=>{h.setAttribute('cx',points[i][0]);h.setAttribute('cy',points[i][1]);});
+    }
+    paint(f.points);
+    if(!f.drawable)axes.append(html('small','此格点的缩放为零，请先恢复非零缩放再拖动控制点。'));
   }
   function drawSurface(kind,item,m) {
     const skin=(m.rig.skins??[]).find(s=>s.target===item.target),n=root.getElementById(item.target);
     const localToRoot=matrix(root.getScreenCTM().inverse().multiply(n.getScreenCTM())),rootToLocal=invert(localToRoot);
     const value=kind==='form'?selectAxes(item):{};
+    if(kind==='form'&&skin?.mesh){drawFormCage(item,m,skin,value,localToRoot);return;}
     const local=skin?.mesh?.vertices??[item.pivot??[0,0]];
-    const vertices=local.map((p,i)=>{const d=value.offsets?.[i]??[0,0];return at(localToRoot,[p[0]+d[0],p[1]+d[1]]);});
+    const vertices=local.map(p=>at(localToRoot,p));
     if (skin?.mesh) projectView(vertices);else {
       const box=n.getBBox();projectView([[box.x,box.y],[box.x+box.width,box.y+box.height]].map(p=>at(localToRoot,p)).concat(vertices));
     }
@@ -114,9 +136,7 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
       if (kind==='skin') {
         const vs=local.map((a,j)=>i===j?point:a);return {op:'skin.set',value:{...item,mesh:{...skin.mesh,vertices:vs}}};
       }
-      if (!skin?.mesh)return {op:'form.set',value:{...item,pivot:point}};
-      const offsets=local.map((a,j)=>j===i?point.map((c,k)=>rounded(c-a[k])):(value.offsets?.[j]??[0,0]));
-      return {op:'form.key',id:item.id,at:[...positions],value:{...value,offsets}};
+      return {op:'form.set',value:{...item,pivot:point}};
     }));
     if(kind==='skin')brush.mount(root,overlay,localToRoot,item);
   }
@@ -126,11 +146,12 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
     if(panel.hidden||!panel.open){previous='';return;}
     const m=model(),stamp=[m.revision,kind,item.id].join('/');if(stamp===previous)return;previous=stamp;
     const prior=bone.value;bone.replaceChildren(...(m.rig.bones??[]).map(b=>opt(b.id)));if ([...bone.options].some(o=>o.value===prior))bone.value=prior;
-    root=importDrawing(shadow,m.source.svg,m.view,m.resources);
+    root=importDrawing(shadow,m.source.svg,m.view,m.resources,kind==='form');
     overlay=element('g',{'data-model-handles':'true'});root.append(overlay);axes.replaceChildren();
     chosen=Math.min(chosen,Math.max(0,(item.mesh?.vertices.length??1)-1));
     if(kind==='skeleton')drawBone(item,m);else if(kind==='curve')drawCurve(item);else drawSurface(kind,item,m);
     weights();
   }
+  refresh.open=()=>{panel.open=true;redraw();};
   panel.addEventListener('toggle',refresh);return refresh;
 }

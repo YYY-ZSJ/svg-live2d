@@ -1,0 +1,46 @@
+[
+  {
+    "character": "水晶精灵",
+    "source": "4ad75faada26ed6c0934ddd98e1680c8d803c76636b2b31c43478b5913d448de",
+    "size": [
+      256,
+      256
+    ],
+    "eyes": [
+      "leftEye",
+      "rightEye"
+    ],
+    "travel": [
+      4,
+      3
+    ],
+    "poses": 7,
+    "nativeMaxPremultiplied": 0,
+    "maxLocalError": 4.7683715642676816e-08,
+    "visibleChangeOver8": 205,
+    "closedVsNoGaze": 0,
+    "savedBothEyeChannels": true
+  },
+  {
+    "character": "鼠耳少女",
+    "source": "ac857d39dc68c495ced8f6337c2e41739d7f91397b7e7b6caed23050ed3a47ed",
+    "size": [
+      356,
+      320
+    ],
+    "eyes": [
+      "eyeL",
+      "eyeR"
+    ],
+    "travel": [
+      8,
+      5
+    ],
+    "poses": 7,
+    "nativeMaxPremultiplied": 0,
+    "maxLocalError": 9.536754497219135e-08,
+    "visibleChangeOver8": 709,
+    "closedVsNoGaze": 0,
+    "savedBothEyeChannels": true
+  }
+]

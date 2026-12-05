@@ -22,7 +22,7 @@ export function mountPropertyPanel({host,model,index,selected,dispatch,notify,ex
     const kind=val('kind'),o=target(),t=el('key').value,record=track(),k=record?.keys.find(point=>String(point[0])===t);
     for(const [name,visible] of [['number',kind==='bone'],['curve',kind==='bone'],['choice',kind==='slot'],['order',kind==='order']])el(name).parentElement.hidden=!visible;
     el('clock').disabled=Boolean(val('clip'));el('time').value=k?.[0]??0;
-    const channel=val('channel');el('number').value=k?.[1]??o?.[channel]??(channel.startsWith('scale')?1:0);
+    const channel=val('channel');if(kind==='bone')el('number').value=k?.[1]??o?.[channel]??(channel.startsWith('scale')?1:0);
     choose(el('choice'),[['','隐藏'],...Object.keys(o?.choices??{}).map(c=>[c,c])]);if(kind==='slot')el('choice').value=k?k[1]??'':o?.active??'';
     el('order').value=kind==='order'?(k?k[1]?.join(', ')??'':o?.targets?.join(', ')??''):'';
     el('curve').value=Array.isArray(k?.[2])?'bezier':k?.[2]??'linear';if(Array.isArray(k?.[2]))el('bezier').value=k[2].join(', ');

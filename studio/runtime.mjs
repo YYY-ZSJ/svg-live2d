@@ -1,5 +1,6 @@
 import {unit,mul,invert,at,rotate,surfaceMatrix,strandMatrix} from './geometry.mjs';
 import {element,wrap,transform,importDrawing} from './svg-dom.mjs';
+import {mountGaze} from './gaze.mjs';
 import {bindEye} from './eyelids.mjs';
 import {checkedPose,indexTree} from './model.mjs';
 import {sourceSpaces,resolveRest} from './binding-anchors.mjs';
@@ -47,6 +48,7 @@ export function mountDrawing(host,model) {
     return {...s,el,basis:mul(invert(localSpace(el)),localSpace(node))};
   });
   const eyes=rig.eyes.map(s=>({parameter:s.parameter,draw:bindEye(rest('eye',s),get,defs,fresh(),wrapBound)}));
+  const gaze=mountGaze(rig,get,defs,fresh);
   const projections=new Map();
   function matteSource(id) {
     if(projections.has(id))return projections.get(id);
@@ -80,8 +82,9 @@ export function mountDrawing(host,model) {
       tipTravel=Math.max(tipTravel,diff(at(local,strand.tip),strand.tip));
     }
     for(const eye of eyes) eye.draw(p[eye.parameter]);
+    const gazePositions=gaze(p);
     const physics=dynamics(p,context),modeled=modeling(p,context);
-    return {pose:p,landmarks,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true)};
+    return {pose:p,landmarks,gaze:gazePositions,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true)};
   }
   draw(model.pose);
   return {svg,draw};

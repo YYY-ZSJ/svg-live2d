@@ -8,3 +8,4 @@ examples/mouse-head-source/character.svg text eol=lf
 examples/holdout/third/Magicgirl.svg -text -whitespace
 examples/holdout/wikipe/Wikipe-tan_full_length.svg -text -whitespace
 examples/holdout/wikipe/*.json text eol=lf
+examples/profile-view/*.svg text eol=lf

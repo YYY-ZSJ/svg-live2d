@@ -54,7 +54,7 @@ function bindDeformer(model,index,path,items,i,cmd) {
     edits.push(model.rig.skins?listSplice(model,['rig','skins'],si<0?skins.length-1:si,si<0?0:1,[value]):setValue(model,['rig','skins'],skins));
   }
   items[i]={...d,targets:[...d.targets,cmd.target]};
-  validateModeling({...model.rig,skins,deformers:items},index);
+  validateModeling({...model.rig,skins,deformers:items},index,model.source.svg);
   return [...edits,listSplice(model,path,i,1,[items[i]])];
 }
 
@@ -74,7 +74,7 @@ export function planModeling(model,index,cmd) {
   if(name==='deformer'&&action==='bind')return bindDeformer(model,index,path,list,i,cmd);
   if(name==='skin'&&action==='topology'){
     const oldForms=model.rig.forms??[],next=editTopology(old[i],cmd,oldForms);
-    list[i]=next.skin;validateModeling({...model.rig,skins:list,forms:next.forms},index);
+    list[i]=next.skin;validateModeling({...model.rig,skins:list,forms:next.forms},index,model.source.svg);
     const edits=[listSplice(model,path,i,1,[next.skin])];
     next.forms.forEach((f,j)=>{if(f!==oldForms[j])edits.push(listSplice(model,['rig','forms'],j,1,[f]));});
     return edits;
@@ -122,7 +122,7 @@ export function planModeling(model,index,cmd) {
   if(name==='outfit'&&action==='remove'&&rig.outfitStack?.includes(id)){
     rig.outfitStack=rig.outfitStack.filter(item=>item!==id);changes.push(setValue(model,['rig','outfitStack'],rig.outfitStack));
   }
-  validateModeling(rig,index);
+  validateModeling(rig,index,model.source.svg);
   if (!Object.hasOwn(model.rig,collection)) return [...changes,setValue(model,path,list)];
   return [...changes,listSplice(model,path,i<0?old.length:i,i<0?0:1,value==null?[]:[value])];
 }

@@ -145,5 +145,6 @@ export function mountVectorPanel(ctx) {
   find.oninput=search;list.onchange=()=>choose(list.value).catch(e=>notify(e.message));
   property.onchange=inspect;attr.oninput=()=>{literal.value=index().get(current)?.[1][attr.value]??'';};
   main.ontoggle=()=>{if(main.open){refresh();inspect();}};
+  refresh.locatePoint=p=>{main.open=true;refreshTopology.locate(p);};
   return refresh;
 }

@@ -4,7 +4,9 @@ const pair = value => Array.isArray(value) && value.length===2 && value.every(Nu
 export function checkSpring(spring, model, index, springs) {
   if (!drawable.has(index.get(spring.target)?.[0])) throw Error('惯性目标必须是已有 SVG 绘图对象');
   if (springs.some(s=>s.id!==spring.id && s.target===spring.target)) throw Error('该对象已有惯性绑定');
-  if (!Object.hasOwn(model.rig.parameters,spring.driver)) throw Error('惯性驱动参数不存在');
+  if (spring.group!=null && !(model.rig.physicsGroups??[]).some(g=>g.id===spring.group)) throw Error('惯性所选物理组不存在');
+  if (spring.driver==null && spring.group==null || spring.driver!=null && !Object.hasOwn(model.rig.parameters,spring.driver)) throw Error('请设置已有驱动参数或物理组');
+  if(spring.weight!==undefined&&(!Number.isFinite(spring.weight)||spring.weight<0||spring.weight>1))throw Error('惯性输出权重应在 0 至 1 之间');
   const linked=spring.anchor==='strand', strand=linked?model.rig.strands?.find(s=>s.target===spring.target):null;
   if (spring.anchor!==undefined && !['local','strand'].includes(spring.anchor)) throw Error('惯性固定点来源无效');
   if (linked && !strand) throw Error('找不到所引用的发束固定点');

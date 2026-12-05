@@ -3,8 +3,12 @@ import {mountDrawing} from './runtime.mjs';
 import {connectLive} from './live-client.mjs';
 import {playbackTime,sampleAuthoredMotion} from './motion-runtime.mjs';
 import {motionEventCursor,motionEventsBetween} from './motion-events.mjs';
+import {propertiesAt} from './property-tracks.mjs';
+import {physicsAt} from './dynamics.mjs';
 import {readSelection,writeSelection} from './workspace-selection.mjs';
+import {installWorkspaceKeys,workspaceIndicator} from './workspace-input.mjs';
 import {boxSelection} from './vector-selection.mjs';
+import {inspectStructure} from './structure-inspection.mjs';
 import {capabilities} from './capabilities.mjs';
 import {measureFrames} from './frame-performance.mjs';
 import {svgSupport} from './svg-support.mjs';
@@ -29,6 +33,8 @@ import {mountInteropPanel} from './interop-panel.mjs';
 import {importSvgFile} from './import-browser.mjs';
 import {mountResourcePanel} from './resource-panel.mjs';
 import {resourceInfo} from './resource-commands.mjs';
+import {mountViewPanel} from './view-panel.mjs';
+import {forecastView} from './view-forecast.mjs';
 import {mountExposurePanel} from './exposure-panel.mjs';
 import {analyzeExposure} from './exposure.mjs';
 import {mountProjectPanel} from './project-panel.mjs';
@@ -43,6 +49,7 @@ let sendLive,draftModel,displayOptions;
 const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
 const notify=text=>{$('msg').textContent=text;};
+const indicator=workspaceIndicator($('viewLabel'));
 const voice=performanceAudio(notify);
 const review=reviewClock();
 const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:review.change,read:review.read};
@@ -52,10 +59,16 @@ function saveAs(name,data,type) {
   const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function pause() {playing=false;cancelAnimationFrame(frame);voice.stop();$('play').textContent='▶';$('play').setAttribute('aria-label','播放');}
+function showMode(){
+  if(draftModel)return indicator.mode(playing?'草案播放':'草案预览');
+  if(playing)return indicator.mode('动画播放');
+  if(displayOptions?.previewPose)return indicator.mode('姿态预览');
+  indicator.mode(mode==='animation'?'动画暂停':editor?'姿态编辑':'角色姿态');
+}
+function pause() {playing=false;cancelAnimationFrame(frame);voice.stop();$('play').textContent='▶';$('play').setAttribute('aria-label','播放');showMode();}
 function display(p, options) {
   report=drawing.draw(p,options);
-  displayOptions=options;
+  displayOptions=options;showMode();
   $('time').value=time;$('current').textContent=time.toFixed(2);
   for(const [name,value] of Object.entries(report.pose)) {
     const field=$('param-'+name);
@@ -91,6 +104,7 @@ function play(liveClock) {
   const start=liveClock?.elapsed??time;
   const cursor=motionEventCursor(draftModel??session.model,liveClock?.from??time,{includeStart:liveClock?.includeStart??time===0});
   playing=true;clockStart=performance.now()-1000*start;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','暂停');
+  showMode();
   voice.start(draftModel??session.model,start);
   function tick(now){
     if(!playing)return;
@@ -171,6 +185,7 @@ function inspector(){
   pointIndex=Math.max(0,Math.min(pointIndex,pts.length-1));
   $('object').textContent=session.index.has(selected)?selected:'—';$('point').max=Math.max(0,pts.length-1);$('point').value=pointIndex;
   const pt=pts[pointIndex];$('px').value=pt?.x??'';$('py').value=pt?.y??'';
+  if(editor)indicator.selection(getSelection(),pointIndex,pt);
   $('applyPoint').disabled=!pt;$('applyStyle').disabled=!session.index.has(selected);
   const val=effectiveStyle(drawing.svg,selected,'fill'),rgb=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(val);
   $('fill').value=rgb?'#'+rgb.slice(1).map(v=>(+v).toString(16).padStart(2,'0')).join(''):val;
@@ -191,7 +206,7 @@ function controls(){
     Object.assign(range,{id:'param-'+id,type:'range',min:p.min,max:p.max,step:id==='blink'?.01:.1});
     const driver=session.model.rig.parameterDrivers?.find(d=>d.target===id);
     if(driver){range.disabled=true;label.textContent+=' ← '+driver.source;}
-    range.oninput=()=>{pause();display({...report.pose,[id]:Number(range.value)});};
+    range.oninput=()=>{pause();display({...report.pose,[id]:Number(range.value)},{previewPose:true});};
     range.onchange=safe(()=>dispatch({op:'pose',values:{[id]:Number(range.value)}}));
     row.append(head,range);box.append(row);
   }
@@ -229,7 +244,6 @@ function loadProject(m,via='open') {
   const w=m.workspace??{},selection=readSelection(m,session.index);selected=selection.ids.at(-1);
   pointIndex=selection.point;time=w.time??0;mode=w.mode??'pose';
   $('docTitle').textContent=m.title;$('workTitle').textContent=m.title;document.title=m.title+' · SVG Live2D Studio';
-  $('viewLabel').textContent=editor?'SVG 角色工作区':'动画回放';
   timelineSettings();refreshPanels();
   controls();if(mode==='animation')seek(time);else display(m.pose);
   inspector();layers();historyState();
@@ -276,10 +290,27 @@ $('handle').onpointerdown=e=>{
   };
   handle.onpointermove=move;handle.onpointerup=end;handle.onpointercancel=end;
 };
-document.addEventListener('keydown',e=>{
-  if(!editor||!(e.ctrlKey||e.metaKey)||!['z','y'].includes(e.key.toLowerCase())||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
-  e.preventDefault();safe(()=>dispatch({op:e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo'}))();
+function locateSelection(){
+  if(!selected)return false;
+  layerView.reveal(selected);
+  const path=activePath(),p=path&&pointsOf(path[1].d)[pointIndex];
+  if(p)panels.find(panel=>panel.locatePoint)?.locatePoint(p);
+  return true;
+}
+function stepPoint(step){
+  const path=activePath();if(!path||playing)return false;
+  const count=pointsOf(path[1].d).length;if(!count)return false;
+  const next=Math.max(0,Math.min(count-1,pointIndex+step)),state=readSelection(session.model,session.index);
+  return Promise.resolve(setSelection(state.ids,next,{expectRevision:session.model.revision,expectSelectionSequence:state.sequence})).then(locateSelection);
+}
+const workspaceActions={play:()=>setTransport(time,!playing)};
+if(editor)Object.assign(workspaceActions,{
+  undo:()=>$('undo').disabled?false:dispatch({op:'undo'}),
+  redo:()=>$('redo').disabled?false:dispatch({op:'redo'}),
+  escape:()=>draftModel?restoreDocument():getSelection().length?setSelection([]):false,
+  locate:locateSelection,previous:()=>stepPoint(-1),next:()=>stepPoint(1)
 });
+installWorkspaceKeys({board:$('board'),layers:$('layerList'),actions:workspaceActions,onError:notify});
 // The antialiasing apron of a deformed SVG surface uses device pixels.
 // A paused pose also needs its screen-space clips refreshed after a layout change.
 new ResizeObserver(([entry])=>{
@@ -291,7 +322,7 @@ if(editor){
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
     select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
     exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountCrossingPanel,mountExposurePanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReviewClock]){
+  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReviewClock]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
   if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}
@@ -301,12 +332,14 @@ if(editor){
     $('tools').append(button);
   }
 }
-window.studio={dispatch,inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
+window.studio={dispatch,reviewStructure:id=>inspectStructure(session.model,id),inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),forecastView:(cmd,size)=>forecastView(session.model,cmd,size),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
   capabilities:currentCapabilities,assessment,benchmark,audioState:()=>voice.state(),diagnostics:()=>svgSupport(session.model),layers:options=>layerView.query(options),
   exportMedia:opts=>exportMedia(draftModel??session.model,opts),
   recovery:recovery?{list:recovery.list,flush:recovery.flush,restore:async id=>loadProject(await recovery.open(id)),remove:recovery.remove}:document.body.dataset.live==='true'?{previous:previousLiveProject}:null,
-  preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},options);},
+  preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},{...options,previewPose:true});},
   select:selectPath,getSelection,setSelection,boxSelection:(rect,options)=>boxSelection(session.model,session.index,rect,options),
+  propertiesAt:seconds=>propertiesAt(draftModel??session.model,seconds),
+  physicsAt:seconds=>physicsAt(draftModel??session.model,seconds),
   eventsBetween:(a,b,options)=>motionEventsBetween(draftModel??session.model,a,b,options),source:()=>svgXml(session.model.source.svg)};
 if(document.body.dataset.live==='true'){
   $('open').hidden=true;

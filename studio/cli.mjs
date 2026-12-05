@@ -10,6 +10,9 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {readSelection} from './workspace-selection.mjs';
 import {boxSelection} from './vector-selection.mjs';
 import {motionEventsBetween} from './motion-events.mjs';
+import {propertiesAt} from './property-tracks.mjs';
+import {physicsAt} from './dynamics.mjs';
+import {inspectStructure} from './structure-inspection.mjs';
 import {capabilities} from './capabilities.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
@@ -37,11 +40,14 @@ async function run() {
   const model=JSON.parse(fs.readFileSync(file==='-'?0:file,'utf8')), savedVersion=model.version,session=documentSession(model);
   if(op==='fingerprint')return {sha256:sourceFingerprint(model)};
   if(op==='inspect')return session.inspect(arg);
+  if(op==='review-structure')return inspectStructure(model,arg);
   if(op==='diagnostics')return svgSupport(model);
   if(op==='layers')return queryLayers(indexLayers(model.source.svg),arg?JSON.parse(arg):{});
   if(op==='selection')return readSelection(model,session.index);
   if(op==='box-selection')return boxSelection(model,session.index,JSON.parse(arg),{mode:rest[0]??'contains'});
   if(op==='events')return motionEventsBetween(model,Number(arg),Number(rest[0]),{includeStart:rest.includes('--include-start')});
+  if(op==='properties')return propertiesAt(model,Number(arg));
+  if(op==='physics')return physicsAt(model,Number(arg));
   if(op==='resources')return resourceInfo(model,arg);
   if(op==='preview'){
     const command=JSON.parse(fs.readFileSync(arg==='-'?0:arg,'utf8').replace(/^\uFEFF/,''));

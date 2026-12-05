@@ -14,6 +14,7 @@ import {propertySampler} from './property-tracks.mjs';
 import {refinePositions} from './skin-refinement.mjs';
 import {foldedFaces} from './skin-topology.mjs';
 import {makeDeformers} from './modeling-deformers.mjs';
+import {bindSharedEdges,placeSharedEdges} from './skin-shared-edge.mjs';
 
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
 const baseScreen=r=>mul(six((r.tiles?.holder.parentElement??r.node.parentElement).getScreenCTM()),r.local);
@@ -73,13 +74,13 @@ function localForms(record,pose,curveVertices,control) {
   return {matrix,opacity,visible,vertices};
 }
 
-function sampleSurface(r,pose,skeleton,ancestor,inheritedSkin,curveVertices,weldTo,controls) {
+function sampleSurface(r,pose,skeleton,ancestor,{curveVertices,weldTo,controls,fitEdges}) {
   const {matrix,opacity,visible,vertices}=localForms(r,pose,curveVertices,controls.get(r.control)),skin=r.skin;
   const rigid=skin?.weights?weightedMatrix(skin.weights,skeleton.delta):null;
   const absolute=rigid??ancestor;
-  const toLocal=delta=>mul(r.rootInverse,mul(inheritedSkin?invert(ancestor):unit,mul(delta,r.root)));
+  const toLocal=delta=>mul(r.rootInverse,mul(r.ancestor?invert(ancestor):unit,mul(delta,r.root)));
   // The source SVG ancestor already contributes its own control outside this subtree.
-  const outer=controls.get(r.outerControl),compensate=outer?mul(r.rootInverse,mul(invert(outer.affine),r.root)):unit;
+  const outer=controls.get(r.outerRecord?.control),compensate=outer?mul(r.rootInverse,mul(invert(outer.affine),r.root)):unit;
   let affine=mul(compensate,rigid?mul(toLocal(rigid),matrix):matrix),motion=null,posedVertices;
   if (vertices) {
     let output=vertices.map((p,i)=>{
@@ -92,6 +93,7 @@ function sampleSurface(r,pose,skeleton,ancestor,inheritedSkin,curveVertices,weld
       const weld=matchEdge(output.slice(0,2),weldTo);
       output=output.map(p=>at(weld,p));
     }
+    if(fitEdges)output=fitEdges(output);
     posedVertices=output;motion=cageMotion(skin.mesh,output);affine=motion.affine;
   }
   return {absolute,affine,motion,opacity,visible,posedVertices};
@@ -129,18 +131,20 @@ export function mountModeling(svg,model) {
       const r=byId.get(link.target),master=byId.get(rig.skins.find(s=>s.id===link.source).target);
       r.link=meshLinkFrame(link,r,master);r.skin={mesh:r.link.mesh};r.appearance=selectorAppearance(svg,r.node);master.hasLinks=true;
     }
+    bindSharedEdges(rig,byId);
     const depth=r=>{let n=r.node,d=0;while(n!==svg){d++;n=n.parentNode;}return d;};
     records.sort((a,b)=>depth(a)-depth(b));
     for (const r of records) {
       r.ancestor=records.filter(p=>p!==r&&p.skin?.weights&&p.node.contains(r.node)).at(-1);
       r.control=deformers.targets.get(r.id);
-      if(r.control)r.outerControl=records.filter(p=>p!==r&&p.control&&p.node.contains(r.node)).at(-1)?.control;
+      if(r.control)r.outerRecord=records.filter(p=>p!==r&&p.control&&p.node.contains(r.node)).at(-1);
     }
     const sorted=[],done=new Set(),pending=new Set();
     function first(r){
-      if(!r||done.has(r))return;if(pending.has(r))throw Error('发束和绘制祖先形成循环');
+      if(!r||done.has(r))return;if(pending.has(r))throw Error('表面依赖、接缝或绘制祖先形成循环');
       pending.add(r);
-      first(r.ancestor);first(r.curveParent);first(r.link?.master);
+      first(r.ancestor);first(r.outerRecord);first(r.curveParent);first(r.link?.master);
+      for(const e of r.sharedEdges??[])first(e.source);
       pending.delete(r);done.add(r);sorted.push(r);
     }
     records.forEach(first);records.splice(0,records.length,...sorted);
@@ -159,15 +163,17 @@ export function mountModeling(svg,model) {
     const properties=propertiesAt(animation?time:undefined);
     const skeleton=solve(pose,properties.bones),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),folded={},foldDetails={},meshes={},seams={};
     const controlPose=deformers.solve(pose);
+    const sharedEdges={};
     const {visible,slots,slotDetails,outfitStack}=slotPose(pose,properties.slots);
     const screen=(inspectGeometry||rig.meshLinks?.length)?six(svg.getScreenCTM()):null,toSvg=screen?invert(screen):null,masterPoints=new Map();
     for (const r of records) {
       const ancestor=absolute.get(r.ancestor)??unit;
-      const base=(r.curve||r.hasLinks||r.link)?baseScreen(r):null;
+      const base=(r.curve||r.hasLinks||r.link||r.donatesEdge||r.sharedEdges)?baseScreen(r):null;
       const edge=r.curveParent?curveEdge(screens.get(r.curveParent),r.curve.station,r.curve.source.parent.span):null;
       const weld=edge?.map(p=>at(invert(base),p));
+      const fitEdges=r.sharedEdges?pts=>placeSharedEdges(pts,r.sharedEdges,screens,base,sharedEdges):null;
       const result=r.link?linkedSurface(r,masterPoints.get(r.link.master),mul(invert(base),screen),ancestor):
-        sampleSurface(r,pose,skeleton,ancestor,Boolean(r.ancestor),curvePose.get(r.curve?.id)?.vertices,weld,controlPose);
+        sampleSurface(r,pose,skeleton,ancestor,{curveVertices:curvePose.get(r.curve?.id)?.vertices,weldTo:weld,controls:controlPose,fitEdges});
       absolute.set(r,result.absolute);
       showSurface(r,result,visible.get(r.id),ensureMesh);
       if(r.hasLinks){
@@ -186,13 +192,13 @@ export function mountModeling(svg,model) {
           folded[r.id]=result.motion.folds;foldDetails[r.id]=foldedFaces(r.skin.mesh,result.posedVertices,result.motion.folds);
         }
       }
-      if(r.curve){
+      if(r.curve||r.donatesEdge){
         const seen=result.posedVertices.map(p=>at(base,p));screens.set(r,seen);
         if(edge)seams[r.curve.id]=Math.max(...edge.map((p,i)=>Math.hypot(seen[i][0]-p[0],seen[i][1]-p[1])));
       }
     }
     return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots,slotDetails,outfitStack,attachments:attachments(skeleton,slots),
-      orders:orders.map((f,i)=>f(pose,properties.orders[orderRows[i].id])),properties,meshes,folded,foldDetails,seams};
+      orders:orders.map((f,i)=>f(pose,properties.orders[orderRows[i].id])),properties,meshes,folded,foldDetails,seams,sharedEdges};
   }
   draw.bindPhysics=id=>{
     const r=records.find(s=>s.id===id);

@@ -2,6 +2,7 @@ import {modelingCollections} from './modeling-check.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {importDrawing} from './svg-dom.mjs';
 import {mountModelingCanvas} from './modeling-canvas.mjs';
+import {mountGridCreator} from './modeling-form-grid.mjs';
 import {mountPathPanel} from './modeling-path-panel.mjs';
 import {mountBoneAxes} from './modeling-bone-panel.mjs';
 import {mountAutoWeightOptions} from './modeling-weight-brush.mjs';
@@ -10,8 +11,9 @@ import {mountSlotEditor} from './modeling-slot-panel.mjs';
 import {mountAttachmentPanel} from './modeling-attachment-panel.mjs';
 import {mountTopologyPanel} from './modeling-topology-panel.mjs';
 import {mountDeformerPanel} from './modeling-deformer-panel.mjs';
+import {mountSeamPanel} from './modeling-seam-panel.mjs';
 
-const labels={skeleton:'骨骼',form:'参数关键形状',deformer:'父子变形器',skin:'表面蒙皮',meshLink:'共享网格材质',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件插槽',outfit:'套装与组合换装',attachment:'点、边界与裁剪附件',order:'局部绘序'};
+const labels={skeleton:'骨骼',form:'参数关键形状',deformer:'父子变形器',seam:'两片共享边',skin:'表面蒙皮',meshLink:'共享网格材质',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件插槽',outfit:'套装与组合换装',attachment:'点、边界与裁剪附件',order:'局部绘序'};
 const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 const option=(value,text)=>{const e=h('option',text);e.value=value;return e;};
 const matrix=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
@@ -57,6 +59,7 @@ function initialCommand(name,model,index,target,measurement) {
   }
   if(name==='outfit')value={id,choices:Object.fromEntries((rig.slots??[]).map(s=>[s.id,s.active]))};
   if(name==='meshLink')value={id,target,source:(rig.skins??[]).find(s=>s.mesh)?.id??''};
+  if(name==='seam'){const skins=(rig.skins??[]).filter(s=>s.mesh);value={id,source:skins[0]?.id,target:skins[1]?.id,sourceEdge:[],targetEdge:[],radius:0};}
   if(name==='attachment')value={id,kind:'point',bone:first,point:[0,0],angle:0};
   return {op:name+'.set',id,value};
 }
@@ -81,17 +84,20 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   const showBoneAxes=mountBoneAxes(section,{current,dispatch,notify});
   const autoWeights=mountAutoWeightOptions(section);
   const selectItem=id=>{refresh();items.value=id;pick();};
+  const gridCreator=mountGridCreator(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSaved:id=>{selectItem(id);redraw.open();}});
   const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:selectItem});
   const outfits=mountOutfitPanel(section,{model,dispatch,notify,observe,onSave:selectItem});
   const editSlot=mountSlotEditor(section,{index,selected,dispatch,notify,onSave:selectItem});
   const attach=mountAttachmentPanel(section,{model,index,selected,dispatch,notify,observe,onSave:selectItem});
   const topology=mountTopologyPanel(section,{dispatch,notify,inspectGeometry,observe});
   const deformer=mountDeformerPanel(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSave:selectItem});
+  const shared=mountSeamPanel(section,{model,dispatch,notify,onSave:selectItem});
   function showIk(report){
     paths.observe(report);
     outfits.observe(report);
     attach.observe(report);
     topology.observe(report);
+    shared.observe(report);
     if(!section.open||constraintTools.hidden)return;
     const r=report?.modeling?.ik?.[items.value],point=p=>p.map(n=>+n.toFixed(3)).join(', ');
     const row=(label,s)=>`${label}　目标 (${point(s.target)})　末端 (${point(s.tip)})　误差 ${+s.error.toFixed(4)}`;
@@ -109,12 +115,14 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   }
   function pick() {
     const item=current();
+    gridCreator(kind.value);
     paths.refresh(kind.value,item);
     outfits.refresh(kind.value,item);
     editSlot(kind.value,item);
     attach.refresh(kind.value,item);
     topology.refresh(kind.value,item);
     deformer(kind.value,item);
+    shared.refresh(kind.value,item);
     if (item) show({op:kind.value+'.set',id:item.id,value:item});else template();
     drop.disabled=!item;locate.disabled=!item?.target;
     automatic.hidden=kind.value!=='skin';

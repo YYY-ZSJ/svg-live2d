@@ -1,6 +1,8 @@
+import {mountGazePanel} from './gaze-panel.mjs';
 import {bindingTypes,bindingId} from './rig-check.mjs';
 
-export function mountAuthoringPanel({host,model,selected,dispatch,notify,preview,restore}) {
+export function mountAuthoringPanel(ctx) {
+  const {host,model,selected,dispatch,notify,preview,restore}=ctx;
   const section=document.createElement('details');
   section.innerHTML='<summary>参数、附着与遮挡</summary><label>绑定类型<select data-kind></select></label><label>已有配置<select data-entry></select></label><label>可编辑命令<textarea rows="8" spellcheck="false"></textarea></label><div class="commands"><button data-new>新建</button><button data-preview>预览草案</button><button data-restore>返回文档</button><button data-apply>提交</button><button data-remove>删除配置</button><button data-fit>从眼白拟合门限</button><button data-rebind>按现有轮廓重绑</button></div>';
   host.append(section);
@@ -49,5 +51,5 @@ export function mountAuthoringPanel({host,model,selected,dispatch,notify,preview
   find('[data-fit]').onclick=run(()=>dispatch({op:'binding.fitEye',value:JSON.parse(input.value).value}));
   find('[data-rebind]').onclick=run(()=>dispatch({op:'binding.rebind',kind:kind.value,id:entry.value}));
   find('[data-remove]').onclick=run(()=>dispatch(kind.value==='parameter'?{op:'param.remove',id:entry.value}:{op:'binding.remove',kind:kind.value,id:entry.value}));
-  refresh();pick();return refresh;
+  refresh();pick();const gaze=mountGazePanel(ctx);return ()=>{refresh();gaze();};
 }

@@ -50,6 +50,7 @@ export function layerBrowser({list,count,search,model,selection,pick,onError}) {
     for(const r of result.rows){
       const line=document.createElement('div');line.className='layer-row';
       const label=button(r.label,e=>r.id?pick(r.id,e.shiftKey||e.ctrlKey||e.metaKey):navigate(r.path),r.id??r.tag);
+      if(r.id)label.dataset.sourceId=r.id;
       if(chosen.includes(r.id)){label.classList.add('active');label.setAttribute('aria-pressed','true');}
       if(!r.id&&!r.childCount)label.disabled=true;
       line.append(label);
@@ -63,5 +64,13 @@ export function layerBrowser({list,count,search,model,selection,pick,onError}) {
     list.replaceChildren(fragment);
   }
   search.oninput=()=>{offset=0;refresh();};
-  return {refresh,query:options=>queryLayers(catalog(),options)};
+  function reveal(id){
+    const ix=catalog(),row=ix.byId.get(id);if(!row||row.parent===null)return false;
+    search.value='';parent=row.parent;
+    const place=ix.byPath.get(parent).children.indexOf(row);
+    offset=Math.floor(place/pageSize)*pageSize;refresh();
+    [...list.querySelectorAll('button')].find(b=>b.dataset.sourceId===id)?.scrollIntoView({block:'nearest'});
+    return true;
+  }
+  return {refresh,reveal,query:options=>queryLayers(catalog(),options)};
 }

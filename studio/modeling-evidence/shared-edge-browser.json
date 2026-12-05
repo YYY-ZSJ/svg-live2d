@@ -1,0 +1,21 @@
+{
+  "times": 75,
+  "rasterWidth": 1024,
+  "fps": 24,
+  "edgeSegmentSamples": 6750,
+  "maximumGapSvg": 3.1776437161565096e-14,
+  "sourceChangeSvg": 0,
+  "freeHemDifferenceSvg": 7.244489698822319e-06,
+  "freeHemTravelSvg": 13.271779304375709,
+  "extremeBackgroundSamplesAlongSeamBefore": [
+    63,
+    11
+  ],
+  "extremeBackgroundSamplesAlongSeamAfter": [
+    0,
+    0
+  ],
+  "restLoopAndReopenedPlayerMaxRGB": 0,
+  "undoRedoAndPanelPointPicking": true,
+  "browser": "158.0.8127.91"
+}

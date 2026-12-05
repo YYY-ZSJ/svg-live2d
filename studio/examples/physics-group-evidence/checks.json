@@ -1,0 +1,62 @@
+{
+  "samples": 121,
+  "t": 1.6666666666666667,
+  "cyclicError": 1.2434497875801753e-14,
+  "maxRootShiftPx": 1.8025955200804546e-05,
+  "displacementsPx": {
+    "hair_front_B1": [
+      1.770958921542375e-05,
+      3.077810230396371
+    ],
+    "cape": [
+      1.0971791550652974e-05,
+      1.8025955200804546e-05,
+      4.945956989430624
+    ],
+    "pendant_gem": [
+      0.0,
+      0.0
+    ]
+  },
+  "sameTimeDifference": {
+    "max": 183,
+    "over2": 14700,
+    "over8": 10542,
+    "mean": 2.3549278552213253
+  },
+  "physics": [
+    {
+      "id": "fringe_inertia",
+      "target": "hair_front_B1",
+      "position": 15.32604860323833,
+      "velocity": -19.287553218979916,
+      "input": 13.687297777777776,
+      "offset": 1.2163172793418342,
+      "group": "upper",
+      "weight": 0.7422222222222222,
+      "unmixedOffset": 1.638750825460555
+    },
+    {
+      "id": "cape_inertia",
+      "target": "cape",
+      "position": 24.112717482912974,
+      "velocity": -25.030991809020605,
+      "input": 19.709708799999998,
+      "offset": 1.797405989002475,
+      "group": "upper",
+      "weight": 0.40822222222222226,
+      "unmixedOffset": 4.403008682912976
+    },
+    {
+      "id": "gem_inertia",
+      "target": "pendant_gem",
+      "position": -0.4355610017034649,
+      "velocity": 21.922059043496002,
+      "input": -0.28946185173622285,
+      "offset": -0.14609914996724205
+    }
+  ],
+  "reverseSeekCount": 8,
+  "restoredAt": 1.375,
+  "nodeChromeMaxError": 2.1316282072803006e-14
+}

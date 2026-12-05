@@ -15,3 +15,5 @@ main{display:grid;grid-template-columns:204px minmax(0,1fr) 258px;min-height:0}.
 
 .layer-row{display:flex;min-width:0}.layer-row button:first-child{flex:1;min-width:0}.layer-row button+button{flex:none}
 .driver-key{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}.driver-key input[aria-label="贝塞尔控制坐标"]{grid-column:1/-1}
+#viewLabel,.stage-bar h1{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#viewLabel{display:block;flex:1}.stage-bar h1{max-width:41%}#board:focus-visible{outline:2px solid #317981;outline-offset:3px}

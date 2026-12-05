@@ -64,7 +64,14 @@ export function checkDeformers(rig,index,requireDrawing,checkForm) {
       children(c,outer);
     }
   }
-  for(const [target,id] of owner)if(hasWarp(id))children(index.get(target),target);
+  const tiled=new Set([...(rig.skins??[]).filter(s=>s.vertexWeights).map(s=>s.target),...(rig.curves??[]).map(c=>c.target),
+    ...(rig.forms??[]).filter(f=>f.keys.some(k=>k.value.offsets)).map(f=>f.target)]);
+  for(const [target,id] of owner)if(hasWarp(id)||tiled.has(target))children(index.get(target),target);
+  for(const target of tiled){
+    if(owner.has(target))continue;
+    const contains=n=>n.slice(2).some(child=>Array.isArray(child)&&(owner.has(child[1].id)||contains(child)));
+    if(contains(index.get(target)))throw Error('变形器目标位于独立非线性父表面内，请在绘制叶子绑定 '+target);
+  }
 }
 
 // Clamp displacement at the lattice boundary; the underlying point retains its own coordinate.

@@ -57,5 +57,5 @@ export function mountPathHandles({view,nodes,panel,source,choose,commit,select,n
     }catch(err){reset();notify(err.message);}
   });
   view.addEventListener('pointercancel',reset);view.addEventListener('lostpointercapture',reset);
-  return {render,reset};
+  return {render,reset,coords};
 }

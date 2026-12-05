@@ -63,7 +63,7 @@ export function readSpine(model,index,data,options) {
   }
   commands.push(...[...byBone.values()].map(value=>({op:'skeleton.set',value})),...slots.commands,
     ...slots.native.map(s=>({op:'slot.set',value:s.record})),...clips.map(c=>({op:'motion-clip',...c})));
-  const masterInUse=Object.keys(model.animation.tracks).length||model.animation.layers?.length||model.animation.events?.length;
+  const masterInUse=Object.keys(model.animation.tracks).length||model.animation.layers?.length||model.animation.events?.length||model.animation.propertyTracks?.length||model.animation.materials?.length;
   const active=options.animation===false?null:options.animation===undefined?(masterInUse?null:clips[0]):clips.find(c=>c.label===options.animation);
   if(typeof options.animation==='string' && !active)throw Error('选定动画没有可导入的轨道 '+options.animation);
   if(active) {
@@ -104,6 +104,7 @@ export function writeSpine(model,options) {
   const animations=new Map();
   for(const clip of model.animation.clips??[]) {
     const label=meta?.clips?.find(c=>c.id===clip.id)?.name??clip.id;
+    for(const r of clip.propertyTracks??[])losses.push(label+'/'+r.target+'/'+r.channel+' 的直接属性帧未映射到 Spine');
     for(const material of clip.materials??[])losses.push(label+' 的材质颜色键 '+material.id+' 未映射到槽位颜色');
     if(clip.performance?.kind==='expression')losses.push(label+' 的原生表情预设身份和强度编辑语义未映射');
     if(clip.performance?.kind==='wav-envelope')losses.push(label+' 的录音字节、音量生成设置及原声播放未映射到 Spine');
@@ -116,11 +117,12 @@ export function writeSpine(model,options) {
     if(animations.has(name)&&JSON.stringify(animations.get(name).events??[])!==JSON.stringify(current.events??[]))losses.push(name+' 的同名片段事件被当前主时间轴替代');
     animations.set(name,current);
   }
-  for(const field of ['surfaces','eyes','strands','occlusion','crossings','forms','orders','constraints','physics'])if(rig[field]?.length)losses.push('原生 '+field+' 未映射到 Spine');
-  for(const [field,label] of [['outfits','套装'],['outfitStack','穿戴顺序'],['meshLinks','网格材质链接'],['attachments','点、边界及裁剪附件']]){
+  for(const field of ['surfaces','eyes','gazes','strands','occlusion','crossings','forms','orders','constraints','physics','physicsGroups'])if(rig[field]?.length)losses.push('原生 '+field+' 未映射到 Spine');
+  for(const [field,label] of [['outfits','套装'],['outfitStack','穿戴顺序'],['meshLinks','网格材质链接'],['attachments','点、边界及裁剪附件'],['deformers','变形控制链与控制格'],['sharedEdges','表面共享边界']]){
     if(rig[field]?.length)losses.push('原生 '+field+'（'+label+'）未映射到 Spine');
   }
   if(rig.bone)losses.push('旧版头部投影控制未导出');
+  for(const r of model.animation.propertyTracks??[])losses.push('主轴 '+r.target+'/'+r.channel+' 的直接属性帧未映射到 Spine');
   for(const m of [...rig.materials??[],...model.animation.materials??[]])losses.push(m.id+' 的原生材质乘色、加色和 alpha 通道未映射');
   for(const driver of rig.parameterDrivers??[])losses.push('参数映射 '+driver.source+' → '+driver.target+' 需要先烘焙');
   if(rig.skins?.some(s=>!slots.some(slot=>Object.values(rig.slots?.find(v=>v.id===slot.name)?.choices??{}).includes(s.target))))losses.push('槽位外或非刚性蒙皮未导出');

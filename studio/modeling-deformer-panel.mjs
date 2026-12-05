@@ -6,7 +6,7 @@ export function mountDeformerPanel(host,{model,selected,dispatch,notify,measure,
   const field=(text,tag='input',options=[])=>{
     const label=document.createElement('label'),node=document.createElement(tag);
     if(tag==='select')for(const [v,s] of options)node.add(new Option(s,v));
-    label.append(text,node);section.append(label);return node;
+    node.setAttribute('aria-label',text);label.append(text,node);section.append(label);return node;
   };
   const number=(text,initial)=>{const el=field(text);el.type='number';el.step='any';el.value=initial;return el;};
   const button=(text,fn)=>{const el=document.createElement('button');el.textContent=text;section.append(el);

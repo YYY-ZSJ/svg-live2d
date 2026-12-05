@@ -102,7 +102,7 @@ test('Spine export reports the affected bone, affine inheritance and each unmapp
 
 test('Spine export names each unsupported outfit, material linkage and attachment feature',()=>{
   const s=fresh();imported(s);
-  const fields=['outfits','outfitStack','meshLinks','attachments'];
+  const fields=['outfits','outfitStack','meshLinks','attachments','deformers','sharedEdges'];
   for(const field of fields)s.model.rig[field]=['fixture'];
   const {losses}=exportFormat(s.model,'spine-4.2').report;
   for(const field of fields)assert.ok(losses.some(line=>line.startsWith('原生 '+field+'（')));

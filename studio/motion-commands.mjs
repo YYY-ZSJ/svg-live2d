@@ -1,5 +1,6 @@
 import {setValue,removeValue,listSplice} from './change-data.mjs';
 import {checkSpring,springDefaults} from './dynamics-config.mjs';
+import {checkPhysicsGroup} from './dynamics-groups.mjs';
 import {performanceClip,validatePerformance} from './performance-clips.mjs';
 import {planMaterial,validateMaterials} from './material-model.mjs';
 import {timelineOwner} from './motion-owner.mjs';
@@ -72,7 +73,9 @@ export function validateMotion(model,index) {
   const params=model.rig.parameters, springs=model.rig.physics??[];
   checkTracks(params,tracks,duration);
   if (typeof loop!=='boolean') throw Error('时间轴循环状态无效');
-  for (const list of [clips,layers,springs]) checkIds(list);
+  const groups=model.rig.physicsGroups??[];
+  for (const list of [clips,layers,springs,groups]) checkIds(list);
+  for(const g of groups)checkPhysicsGroup(g,params);
   checkEvents(model.animation);
   for (const clip of clips){checkTracks(params,clip.tracks,clip.duration);checkEvents(clip);}
   for (const layer of layers) checkLayer(layer,clips,duration);
@@ -84,7 +87,7 @@ export function validateMotion(model,index) {
 
 function recordAt(model,group,cmd) {
   if (!validId(cmd.id)) throw Error('请填写稳定 ID');
-  const parent=group==='physics'?'rig':'animation', path=[parent,group], list=model[parent][group]??[];
+  const parent=group==='physics'||group==='physicsGroups'?'rig':'animation', path=[parent,group], list=model[parent][group]??[];
   const i=list.findIndex(r=>r.id===cmd.id);
   return {path,list,i,old:list[i],save(record){
     if (i>=0) return setValue(model,[...path,i],record);
@@ -103,6 +106,7 @@ function editRecord(model,index,cmd,group) {
   if (cmd.op.endsWith('-remove')) {
     if (!r.old) throw Error('找不到记录 '+cmd.id);
     if (group==='clips' && anim.layers?.some(l=>l.clip===cmd.id)) throw Error('先移除引用该片段的混合层');
+    if (group==='physicsGroups' && model.rig.physics?.some(s=>s.group===cmd.id)) throw Error('先解除该物理组的输出绑定');
     return [listSplice(model,r.path,r.i,1,[])];
   }
   if (group==='clips') {
@@ -112,9 +116,13 @@ function editRecord(model,index,cmd,group) {
     return [r.save(clip)];
   }
   if (group==='physics') {
-    const spring={id:cmd.id,...springDefaults,...r.old,...fields(cmd,'target driver root tip kind gain frequency damping limit initial anchor')};
+    const spring={id:cmd.id,...springDefaults,...r.old,...fields(cmd,'target driver group weight root tip kind gain frequency damping limit initial anchor')};
     checkSpring(spring,model,index,r.list);
     return [r.save(spring)];
+  }
+  if (group==='physicsGroups') {
+    const g={id:cmd.id,label:cmd.id,enabled:true,strength:1,...r.old,...fields(cmd,'label inputs strength strengthParameter enabled')};
+    checkPhysicsGroup(g,model.rig.parameters);return [r.save(g)];
   }
   const layer={id:cmd.id,start:0,end:anim.duration,offset:0,rate:1,mode:'override',weight:1,fadeIn:0,fadeOut:0,loop:false,enabled:true,...r.old,...fields(cmd,'clip start end offset rate mode weight fadeIn fadeOut loop enabled eventMinWeight')};
   checkLayer(layer,anim.clips??[],anim.duration);
@@ -162,6 +170,7 @@ export function planMotion(model,index,cmd) {
     case 'motion-clip': case 'motion-clip-remove': return editRecord(model,index,cmd,'clips');
     case 'motion-layer': case 'motion-layer-remove': return editRecord(model,index,cmd,'layers');
     case 'physics-set': case 'physics-remove': return editRecord(model,index,cmd,'physics');
+    case 'physics-group': case 'physics-group-remove': return editRecord(model,index,cmd,'physicsGroups');
     case 'motion-layer-move': {
       const r=recordAt(model,'layers',cmd);
       if (r.i<0 || !Number.isInteger(cmd.to) || !within(cmd.to,0,r.list.length-1)) throw Error('混合层位置无效');

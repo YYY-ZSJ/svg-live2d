@@ -29,10 +29,12 @@ export function mountTopologyPanel({host,model,index,selected,select,dispatch,no
   panel.querySelector('[data-view]').insertAdjacentHTML('beforebegin','<label>静止路径缩放<input aria-label="静止路径缩放" type="range" min="1" max="5" step=".25" value="1" data-zoom></label>');
   panel.insertAdjacentHTML('beforeend','<div data-arc><label>椭圆水平半径<input data-rx type="number" min="0" step="any"></label><label>椭圆垂直半径<input data-ry type="number" min="0" step="any"></label><label>椭圆轴角度<input data-rotation type="number" step="any"></label><label><input data-large type="checkbox">选择大弧</label><label><input data-sweep type="checkbox">顺向弧</label><button data-applyarc>应用椭圆参数</button></div>');
   const q=k=>panel.querySelector('[data-'+k+']'),picker=q('segment'),slider=q('t'),other=q('other');
+  picker.setAttribute('aria-label','所选路径段');
   const view=element('svg',{'aria-label':'路径分段画布'});
   view.style.cssText='width:100%;height:185px;background:#f6f7f7;touch-action:none;display:block';
   const curves=element('g'),nodes=element('g'),marker=element('circle',{fill:'#da642d',stroke:'white','stroke-width':1.5,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
-  view.append(curves,nodes,marker);q('view').append(view);
+  const located=element('circle',{fill:'none',stroke:'#a24728','stroke-width':2,'vector-effect':'non-scaling-stroke','pointer-events':'none','data-current-source-point':'',display:'none'});
+  view.append(curves,nodes,marker,located);q('view').append(view);
   let lastId,lastD,segments=[],ends=[],current=0,box,focus,size=1,rootMatrix,revision=-1;
   function frame(){
     if(!box)return;
@@ -48,6 +50,7 @@ export function mountTopologyPanel({host,model,index,selected,select,dispatch,no
   const handles=mountPathHandles({view,nodes,panel,choose:i=>{current=i;update();},commit,select,notify,
     source:()=>({id:selected(),d:index().get(selected())?.[1].d,revision:model().revision,matrix:rootMatrix})});
   function update(){
+    located.setAttribute('display','none');
     picker.value=String(current);q('pos').value=Number(slider.value).toFixed(3);
     const seg=segments[current];
     for(const line of curves.children)line.firstChild.setAttribute('stroke',+line.dataset.index===current?'#075c99':'#707477');
@@ -118,6 +121,13 @@ export function mountTopologyPanel({host,model,index,selected,select,dispatch,no
       if(b.dataset.act==='join')edit.otherSegment=Number(other.value);
       await commit(edit);
     }catch(e){notify(e.message);}
+  };
+  refresh.locate=p=>{
+    panel.open=true;refresh();if(!segments[p.segment])return;
+    current=p.segment;focus=[p.x,p.y];frame();update();
+    located.setAttribute('cx',p.x);located.setAttribute('cy',p.y);located.setAttribute('r',size*.035/q('zoom').valueAsNumber);
+    located.removeAttribute('display');handles.coords(focus,p.role);
+    panel.scrollIntoView({block:'nearest'});
   };
   panel.ontoggle=refresh;return refresh;
 }

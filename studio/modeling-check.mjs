@@ -9,6 +9,7 @@ import {checkAttachments} from './modeling-attachments.mjs';
 import {checkMeshLinks} from './modeling-mesh-links.mjs';
 import {checkRefinements} from './skin-refinement.mjs';
 import {checkDeformers} from './modeling-deformers.mjs';
+import {checkSharedEdges} from './skin-shared-edge.mjs';
 
 const finite=Number.isFinite;
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
@@ -18,7 +19,7 @@ function check(ok,message) { if (!ok) throw Error(message); }
 const ids=list=>new Set(list.map(v=>v.id));
 const strictlyIncreasing=list=>list.every((v,i)=>!i||v>list[i-1]);
 const drawable=new Set(['g','path','rect','circle','ellipse','line','polygon','polyline','image','use','text']);
-export const modelingCollections={skeleton:'bones',skin:'skins',meshLink:'meshLinks',curve:'curves',form:'forms',deformer:'deformers',constraint:'constraints',slot:'slots',outfit:'outfits',attachment:'attachments',order:'orders'};
+export const modelingCollections={skeleton:'bones',skin:'skins',meshLink:'meshLinks',curve:'curves',form:'forms',deformer:'deformers',seam:'sharedEdges',constraint:'constraints',slot:'slots',outfit:'outfits',attachment:'attachments',order:'orders'};
 
 export function checkCage(cage) {
   check(Array.isArray(cage?.vertices)&&cage.vertices.length>=3&&cage.vertices.every(pair),'网格顶点无效');
@@ -92,7 +93,7 @@ function checkWeights(weights,bones) {
   check(entries.every(([id,w])=>bones.has(id)&&finite(w)&&w>=0)&&entries.some(([,w])=>w>0),'权重必须非负且引用存在的骨骼');
 }
 
-export function validateModeling(rig,index) {
+export function validateModeling(rig,index,tree) {
   for (const key of Object.values(modelingCollections)) {
     const list=rig[key]??[];
     check(Array.isArray(list)&&list.every(v=>v&&string(v.id))&&unique(list.map(v=>v.id)),'建模条目的 ID 为空或重复 '+key);
@@ -124,6 +125,7 @@ export function validateModeling(rig,index) {
   for (const c of rig.constraints??[]) checkConstraint(c,boneIds,byId,rig,index);
   for (const f of rig.forms??[]) { requireDrawing(f.target);checkForm(f,rig,skins.find(s=>s.target===f.target)?.mesh?.vertices.length); }
   checkDeformers(rig,index,requireDrawing,checkForm);
+  checkSharedEdges(rig,index,tree);
   const ownBones=new Set(skins.filter(s=>s.weights||s.vertexWeights).map(s=>s.target));
   for (const s of skins.filter(s=>s.vertexWeights||(rig.forms??[]).some(f=>f.target===s.target&&f.keys.some(k=>k.value.offsets)))) {
     function checkChildren(node) {

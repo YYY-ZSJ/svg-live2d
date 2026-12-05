@@ -4,8 +4,8 @@ import {interpolate,splitData,splitForm} from './skin-refinement.mjs';
 
 const centroid=[1/3,1/3,1/3];
 const area=(vertices,t)=>signedArea(t.map(i=>vertices[i]));
-const edgeKey=(a,b)=>a<b?a+','+b:b+','+a;
-function facesFor(triangles){
+export const edgeKey=(a,b)=>a<b?a+','+b:b+','+a;
+export function facesFor(triangles){
   const owners=new Map();
   triangles.forEach((tri,index)=>tri.forEach((a,i)=>{
     const b=tri[(i+1)%3],key=edgeKey(a,b),list=owners.get(key)??[];list.push({index,a,b,c:tri[(i+2)%3]});owners.set(key,list);

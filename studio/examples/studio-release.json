@@ -88,7 +88,24 @@
       "assets": [
         "../modeling-evidence/fork.mp4",
         "../modeling-evidence/curve-quality.json",
-        "../modeling-evidence/picking.json"
+        "../modeling-evidence/picking.json",
+        "../modeling-evidence/mixed-crossing.svgrig.json",
+        "../modeling-evidence/mixed-crossing.json",
+        "../modeling-evidence/double-crossing.json"
+      ]
+    },
+    {
+      "id": "profile",
+      "title": "银铃信使 · 双视图扩角",
+      "project": "profile-view/messenger.svgrig.json",
+      "source": "项目自绘正面与独立透明侧耳；手动登记地标，算法解相似配准、保留补片的原生视口和绘序。",
+      "license": "项目内自制矢量开发素材。",
+      "assets": [
+        "profile-view/messenger-front.svg",
+        "profile-view/ear-side.svg",
+        "profile-view/README.md",
+        "profile-view/replay.json",
+        "profile-view/poses.png"
       ]
     }
   ]

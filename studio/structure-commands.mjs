@@ -77,6 +77,11 @@ export function planStructure(model,index,cmd) {
   const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:{source:'local-review',note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
   return [setValue(model,['structure','parts',i],record)];
 }
+export function boundsAxis(bounds){
+  if(!bounds)return null;
+  const [left,top,right,bottom]=bounds,x=(left+right)/2;
+  return {root:[x,top],tip:[x,bottom],basis:'extent-hypothesis'};
+}
 // Generated proposals are ordinary document commands. Preview, batch commit and undo use the same path.
 export function bindingProposal(model,cmd) {
   const part=model.structure?.parts.find(p=>p.id===cmd.id);
@@ -90,7 +95,7 @@ export function bindingProposal(model,cmd) {
   if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,label:param,unit:'°'},initial:0});
   if(control==='curve')return commands.concat(curveProposal(model,part,cmd,id,param));
   for(const target of part.targets){const cid=curveIdFor(part,target);if((model.rig.curves??[]).some(c=>c.id===cid))commands.push({op:'curve.remove',id:cid});}
-  const axis=part.axis??(part.bounds&&{root:[(part.bounds[0]+part.bounds[2])/2,part.bounds[1]],tip:[(part.bounds[0]+part.bounds[2])/2,part.bounds[3]],basis:'extent-hypothesis'});
+  const axis=part.axis??boundsAxis(part.bounds);
   if(!axis)throw Error('缺少几何依据，局部确认中可指定 axis.root 和 axis.tip');
   let root=axis.root,tip=axis.tip;
   const parent=cmd.parentBone??null;

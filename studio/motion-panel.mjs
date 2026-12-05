@@ -2,6 +2,7 @@ import {mountEventPanel} from './motion-event-panel.mjs';
 import {mountMotionGraph} from './motion-graph.mjs';
 import {mountMaterialPanel} from './material-panel.mjs';
 import {mountPropertyPanel} from './property-panel.mjs';
+import {mountDynamicsPanel} from './dynamics-panel.mjs';
 
 const num = (id,label,step='any')=>`<label>${label}<input data-m="${id}" type="number" step="${step}"></label>`;
 const txt = (id,label)=>`<label>${label}<input data-m="${id}" type="text"></label>`;
@@ -42,15 +43,17 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     row(check('repeat','重复片段'),check('enabled','启用'))+row(button('writeLayer','保存混合层'),button('deleteLayer','删除层'))+
     row(button('lower','提前混合'),button('raise','延后混合'));
   const spring=selectBox('spring','惯性绑定')+txt('springId','绑定 ID')+txt('target','SVG 对象 ID')+button('useObject','从所选对象读取固定点')+
-    row(selectBox('driver','驱动参数'),selectBox('kind','运动方式'))+check('linked','随已有发束的固定点和梢点更新')+row(num('rx','固定点 X'),num('ry','固定点 Y'))+
+    row(selectBox('driver','单独驱动参数'),selectBox('kind','运动方式'))+row(selectBox('physicsGroup','物理组'),num('outputWeight','输出权重'))+
+    check('linked','随已有发束的固定点和梢点更新')+row(num('rx','固定点 X'),num('ry','固定点 Y'))+
     row(num('tx','梢点 X'),num('ty','梢点 Y'))+row(num('frequency','频率 Hz'),num('damping','阻尼比'))+
     row(num('gain','驱动增益'),num('limit','最大摆幅 °'))+selectBox('initial','初始状态')+row(button('writeSpring','保存惯性'),button('deleteSpring','移除惯性'));
   host.innerHTML=section('时间轴与关键帧',row(num('duration','总时长 s'),check('loop','循环播放'))+button('settings','更新时间轴')+clipFields)+
-    section('动作片段',library)+section('片段混合',layers)+'<div data-m="events"></div><div data-m="materials"></div><div data-m="properties"></div>'+section('跟随惯性',spring);
+    section('动作片段',library)+section('片段混合',layers)+'<div data-m="events"></div><div data-m="materials"></div><div data-m="properties"></div><div data-m="physicsGroups"></div>'+section('跟随惯性',spring);
   const el=id=>host.querySelector(`[data-m="${id}"]`);
   const refreshEvents=mountEventPanel({host:el('events'),model,dispatch,notify,seek});
   const refreshMaterials=mountMaterialPanel({host:el('materials'),model,selected,dispatch,notify});
   const refreshProperties=mountPropertyPanel({host:el('properties'),model,index,selected,dispatch,notify,exportPose});
+  const refreshGroups=mountDynamicsPanel({host:el('physicsGroups'),model,dispatch,notify});
   const val=id=>el(id).value;
   const n=id=>{const x=el(id).valueAsNumber;if(!Number.isFinite(x))throw Error('请填写 '+el(id).parentElement.textContent);return x;};
   const set=(id,v)=>{el(id).value=v??'';};
@@ -98,6 +101,7 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
   function showSpring() {
     const s=model().rig.physics?.find(item=>item.id===val('spring'));
     set('springId',s?.id);set('target',s?.target);if(s)set('driver',s.driver);
+    set('physicsGroup',s?.group);set('outputWeight',s?.weight??1);
     for (const [id,v] of Object.entries({kind:'bend',frequency:2.2,damping:.48,gain:1,limit:35,initial:'rest'})) set(id,s?.[id]??v);
     el('linked').checked=s?.anchor==='strand';
     const rest=el('linked').checked ? model().rig.strands?.find(item=>item.target===s.target):s;
@@ -108,11 +112,12 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     set('duration',a.duration);el('loop').checked=a.loop??true;
     const clips=(a.clips??[]).map(c=>[c.id,c.label||c.id]);
     fillOptions(el('owner'),[['','主时间轴'],...clips]);fillOptions(el('source'),clips);
-    fillOptions(el('track'),params);fillOptions(el('driver'),params);
+    fillOptions(el('track'),params);fillOptions(el('driver'),[...params,['','仅用组选定的输入']]);
+    fillOptions(el('physicsGroup'),[['','独立输出'],...(m.rig.physicsGroups??[]).map(g=>[g.id,g.label])]);
     fillOptions(el('layer'),[['','新建混合层'],...(a.layers??[]).map(l=>[l.id,l.id])]);
     fillOptions(el('spring'),[['','新建绑定'],...(m.rig.physics??[]).map(s=>[s.id,s.id])]);
     if (!val('clipDuration')) set('clipDuration',a.duration);
-    showKeys();showLayer();showSpring();refreshEvents();refreshMaterials();refreshProperties();
+    showKeys();showLayer();showSpring();refreshEvents();refreshMaterials();refreshProperties();refreshGroups();
   }
   el('owner').onchange=el('track').onchange=showKeys;el('layer').onchange=showLayer;el('spring').onchange=showSpring;
   via('settings',()=>({op:'motion-settings',duration:n('duration'),loop:el('loop').checked}));
@@ -133,7 +138,8 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     set('target',id);set('rx',root[0]);set('ry',root[1]);set('tx',tip[0]);set('ty',tip[1]);
     notify(strand?'已读入工程中的发束固定点与梢点':'已按局部包围框估算固定点和梢点，可在保存前调整');
   });
-  handle('writeSpring',async()=>{const id=getId('springId');await issue({op:'physics-set',id,target:getId('target'),driver:val('driver'),kind:val('kind'),anchor:el('linked').checked?'strand':'local',root:[n('rx'),n('ry')],
+  handle('writeSpring',async()=>{const id=getId('springId');await issue({op:'physics-set',id,target:getId('target'),driver:val('driver')||null,group:val('physicsGroup')||null,
+    weight:n('outputWeight'),kind:val('kind'),anchor:el('linked').checked?'strand':'local',root:[n('rx'),n('ry')],
     ...(val('kind')==='bend'?{tip:[n('tx'),n('ty')]}:{}),initial:val('initial'),...Object.fromEntries(['frequency','damping','gain','limit'].map(k=>[k,n(k)]))});set('spring',id);showSpring();});
   via('deleteSpring',()=>({op:'physics-remove',id:getId('springId')}));
   refresh();return refresh;

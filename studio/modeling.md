@@ -4,6 +4,14 @@
 
 [粉发少女的完整工程](examples/pink-costume.svgrig.json) · [主束分叉的可编辑夹具](modeling-fork.svgrig.json)
 
+## 在图上制作两个参数的组合修形
+
+在画布选中要变形的 SVG 对象，选择「参数关键形状」，展开「创建二维关键形状与控制笼」。填入两个不同参数的 ID，各自的格点值按递增顺序填写。创建时会复用已有参数、材质网格和权重。新对象通过静止局部边界生成控制笼。参数、网格和形状作为一个可撤销的 batch 提交，使用 param.set、skin.set、form.set。
+
+在二维格点表中选择一组横、纵参数值，拖动局部画布上的控制点。拖动时原 SVG 的色块和内部线条会一起预览，松开提交一次 form.key。空心格点使用中性修正，实心表示该位置已有关键形状。「清除当前格点修形」可撤销。「在角色上应用格点姿态」会同时设置所选参数，把该格点放入角色全部骨骼与变形器的组合中查看。三轴和四轴形状沿另外的参数值显示二维切片。密集格点按当前位置显示附近九行、九列，可以用轴列表跳转。
+
+在仓库根运行 `node --test studio/test_modeling_form_grid.mjs` 与 `python studio/test_modeling_grid_ui.py`。浏览器从空工程创建两级局部变换与 3 × 3 格点，拖点前后的材料预览相差 1950 个像素，差值阈值为 8/255。六个双轴组合的顶点与独立双线性结果吻合，280 × 200 的峰值回放与保存重开的播放器像素一致。此项验证使用人工选定的对象和新建规则网格。成熟编辑器的参数联动操作可参见 [Cubism 参数面板](https://docs.live2d.com/en/cubism-editor-manual/palametorpalatte/)。
+
 ## 工程字段
 
 |命令|工程位置|编辑与执行|
@@ -220,3 +228,30 @@ python -X utf8 studio/test_skin_topology_editor.py "$env:TEMP/topology-evidence"
 ## 从角色原有中线建立非线性发束绑定
 
 水晶精灵的后发束含两条原始路径。在结构面板选择“沿静止中线弯曲”，或提交 `{"op":"structure.bind","id":"back_hair_R1","parameter":"swing","control":"curve"}`。工具读取现有中线、采样原轮廓和描边范围。若宽束的法向截面会相交，而中线在根梢轴上的投影单调，则用平行截面包住源图；未满足条件的形状需要给出可用的中线或调整表面。角域仍为 ±20°。41 个姿态下根部截面实测误差 0，极限距最佳全局仿射模型 4.16 个 SVG 单位，草案与提交、保存前后静止播放的像素差均为 0。[实测](modeling-evidence/curve-binding.json) · [三个姿态](modeling-evidence/curve-poses.png) · [复现脚本](test_auto_curve.py)
+## 父子变形器
+
+建模类别“父子变形器”允许在现有绘图上建立局部旋转轴、双线性控制格和控制层级。先选择一个绘图确定局部参考系，建立控制器，再点“绑定当前 SVG 对象”。每个控制器可驱动多个绘图，也可作为空的逻辑父级。弯曲绑定复用既有网格或曲线面；缺网格时，面板使用源绘图的局部包围盒，在同一条可撤销命令内建立材料面。创建/删除、修改父级、设置多参数格点、绑定对象对应 `deformer.set/remove/reparent/key/bind`。格点按从上到下、从左到右编号。所有操作均保存到 `rig.deformers` 与 `rig.skins`。
+
+静止 `frame` 把控制器局部坐标送入父控制器静止坐标，根控制器使用原 SVG 单位。目标关键形状、子控制格、逻辑父控制、局部惯性和骨骼蒙皮依序求值。物理 SVG 祖组已执行的控制矩阵会从显式绑定的子件消去。末端格点以固定材料坐标做双线性采样，格外保持最近边界的位移。绘制精度取决于材料网格密度；显示的网格翻折需要调整控制格或材料网格。一个已分片的祖绘图没有统一可逆仿射，单独驱动其后代时应把绑定落到绘制叶子。改父的“保留静止坐标”保存参考系，运动中的新姿态按新父级求值。
+
+验收命令在仓库根运行。
+
+```sh
+node studio/test_modeling_deformers.mjs studio/modeling-evidence/deformer-analytic.json
+python studio/test_modeling_deformers_editor.py studio/modeling-evidence --project studio/modeling-evidence/nested-deformers.svgrig.json
+```
+
+1,008 个解析材料点的最大位置误差为 3.18e−14。裁剪渐变袖口在独立骨骼、父旋转和子弯曲同时生效时，60 个实际浏览器材料点与独立计算最大相差 3.27e−6 SVG 单位。编辑器建立绑定、改格点、保静止改父、撤销重做、保存重开通过，八个时间点的播放器/编辑器图像一致。鼠耳工程在四个转头、俯仰和眨眼组合上运行，额发四姿态均为非仿射，完全闭眼时两个眼窗归零；中性与原工程像素相同。本组控制层级、材料边界及参数幅度由作者指定。
+
+## 独立材料面的共享边
+
+打开[六段裙腰工程](modeling-evidence/shared-waist.svgrig.json)，选择建模类别“两片共享边”。在来源和跟随表面的静止网格上，依同一方向依次点选成对的边点，或直接编辑序号。两侧都是正常的可编辑 SVG 绘图，保存的 `rig.sharedEdges` 引用两个主蒙皮 ID 和材料顶点序列。命令为 `seam.set` 和 `seam.remove`。编辑器显示当前约束前、后最大屏幕间隙。邻近影响半径使用跟随面的静止局部单位，零表示只固定边上的顶点。
+
+每侧必须沿真实的相邻网格外边，静止时在根 SVG 中对应点最大相差 0.001 单位。需增加匹配点时先解除该接缝、细分两侧并用新点序重绑。来源经历骨架、形状与物理后，跟随面将整条配对折线带入自己的当前坐标；边内的显示和材质沿同一仿射三角片求值。影响半径外的网格保持自身运动。该连接约束位置连续；转角两侧可以有独立切线和材质。自动曲线面的主子发束继续使用其材料截面规则。
+
+```sh
+node studio/test_modeling_seam.mjs studio/modeling-evidence/shared-edge-analytic.json
+python studio/test_modeling_seam_editor.py studio/modeling-evidence --project studio/modeling-evidence/shared-waist.svgrig.json
+```
+
+六段腰缝的 61 个解析姿态共检查 4,026 个边内采样。浏览器在固定原图、相机、动作和 1,024 像素长边下，回放 3 秒、24 fps、包含双侧精确极限的 75 个时刻，6,750 个边内采样最大相差 3.18e−14 SVG 单位。两个极限姿态各 72 个向裙内偏移 2 屏幕像素的取样中，原独立绑定分别有 63 和 11 处露出底色，接缝版均为 0。自由裙角仍移动 13.27 SVG 单位，与原活动裙角最大相差 0.000008 单位。源材料的运动、中性、循环及保存重开的编辑器/播放器均经对照。[同动作关键帧](modeling-evidence/shared-waist.png) · [逐项验收](modeling-evidence/shared-edge-browser.json)
