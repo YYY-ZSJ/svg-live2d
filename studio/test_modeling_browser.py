@@ -13,12 +13,14 @@ from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 from observe import browser_for
+from verify_head import sheet
 
 HERE = Path(__file__).resolve().parent
 PAGE = """<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0}
 #art{width:400px;height:240px}#art svg{display:block}#panel{max-width:480px}</style>
 <div id="art"></div><section id="panel"></section><script type="module">
 import {modelingFixture} from './test_modeling_fixture.mjs';
+import {curveFixture} from './test_modeling_curve_fixture.mjs';
 import {mountModeling} from './modeling-runtime.mjs';
 import {mountDrawing} from './runtime.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
@@ -46,7 +48,10 @@ window.test={raw(){svg=importDrawing(art,model.source.svg,model.view);svg.getEle
  spring(){
  model=modelingFixture();model.rig.physics=[{id:'cuff-spring',target:'sleeve',driver:'bend',kind:'bend',root:[0,0],tip:[90,0],gain:.8,frequency:.85,damping:.4,limit:20,initial:'cycle'}];
  const drawing=mountDrawing(art,model);svg=drawing.svg;draw=drawing.draw;
- }, animated:(p,t)=>draw({...model.pose,...p},{time:t,animation:true,inspectGeometry:true}),
+ }, curves(){model=curveFixture();index=indexTree(model.source.svg);remount();refresh();},
+ rootScreen:(q)=>{const p=new DOMPoint(...q).matrixTransform(svg.getScreenCTM()),b=art.getBoundingClientRect();return [p.x-b.x,p.y-b.y];},
+ textile(){model=modelingFixture();index=indexTree(model.source.svg);remount();refresh();},
+ animated:(p,t)=>draw({...model.pose,...p},{time:t,animation:true,inspectGeometry:true}),
  point:(id,x,y)=>{const m=svg.getElementById(id).getScreenCTM(),r=svg.getScreenCTM();const p=new DOMPoint(x,y).matrixTransform(m).matrixTransform(r.inverse());return [p.x,p.y];}};
 </script>"""
 
@@ -142,7 +147,7 @@ def exercise(page, output):
     page.evaluate("test.pose({})")
     assert ImageChops.difference(rest, picture(page)).getbbox() is None
     panel = page.locator("#panel")
-    panel.locator("summary").click()
+    panel.get_by_text("参数形状、骨骼与附件").click()
     panel.get_by_label("建模类别").select_option("constraint")
     panel.get_by_role("button", name="新建", exact=True).click()
     cmd = {"op": "constraint.set", "value": {"id": "reach", "type": "ik", "bones": ["upper", "lower"], "target": [102, 70]}}
@@ -166,7 +171,7 @@ def exercise(page, output):
     posed = report["modeling"]["meshes"]["sleeve"]["vertices"]
     styled = picture(page)
     q = warp(mesh["vertices"], posed, mesh["triangles"], [25, 7])
-    assert rgb_at(styled, q) == (3, 137, 161)
+    assert rgb_at(styled, q) == (3, 137, 161), (q,rgb_at(styled,q),page.locator("#textile").evaluate("e=>[e.outerHTML,getComputedStyle(e).fill]"))
     assert rgb_at(styled, [(q[0]-25)*.5+18, (q[1]-50)*.5+85]) == (3, 137, 161), "use 实例没有继承形变和直接子选择器"
     assert page.locator("#copy").get_attribute("href") != "#sleeve"
     assert page.locator("#gold").evaluate("e=>getComputedStyle(e).display") != "none"
@@ -189,12 +194,81 @@ def exercise(page, output):
     page.evaluate("test.animated({},2.7)")
     page.evaluate("p=>test.animated(p,0.75)", pose)
     assert ImageChops.difference(bent, picture(page)).getbbox() is None
+    page.evaluate("test.curves()")
+    fork = picture(page)
+    branch_error = 0
+    curve_reports = []
+    fork_poses=[]
+    for wind in [0, .3, 1, .4, -.5, -1, 0]:
+        observed = page.evaluate("w=>test.pose({wind:w})",wind)
+        assert not observed["folded"], observed["folded"]
+        branch_error=max(branch_error,*observed["seams"].values())
+        curve_reports.append(observed)
+        if abs(wind)==1: fork_poses.append(picture(page))
+    assert branch_error < 1e-6 and ImageChops.difference(fork,picture(page)).getbbox() is None
+    def fork_color(im,point):
+        return im.getpixel(tuple(round(v) for v in page.evaluate("p=>test.rootScreen(p)",point)))
+    interior_error=0;worst=None
+    trunk_at_rest=curve_reports[0]["meshes"]["hair-base"]["vertices"]
+    def interior(row,i):
+        return [row[i][k]*.27+row[i+1][k]*.73 for k in (0,1)]
+    for im,obs in zip(fork_poses,[curve_reports[2],curve_reports[5]]):
+        va = obs["meshes"]["hair-fine"]["vertices"]
+        # Inspect the painted interior just before and after the joined root, including the shared edge.
+        vb = obs["meshes"]["hair-base"]["vertices"]
+        seam = [(va[0][i]+va[1][i])/2 for i in (0,1)]
+        for pos in [seam,[(seam[j]*.95+.05*vb[-3][j]) for j in (0,1)],[(seam[j]*.9+.1*va[4][j]) for j in (0,1)]]:
+            assert fork_color(im,pos)[2] < 207, ("分叉截面露白",pos,fork_color(im,pos))
+        for i in range(2,len(vb)-2,2):
+            expected=fork_color(fork,interior(trunk_at_rest,i));actual=fork_color(im,interior(vb,i))
+            error=max(abs(a-b) for a,b in zip(expected,actual))
+            if error>interior_error:interior_error,worst=error,(i,expected,actual,interior(vb,i))
+    assert interior_error<12, ("共享三角内部出现栅格缝",interior_error,worst)
+    panel.get_by_label("建模类别").select_option("curve")
+    panel.get_by_label("建模条目").select_option("upper")
+    panel.get_by_text("图上编辑骨点与网格").click()
+    handle = panel.locator('[data-model-handles] [data-handle="2"]').bounding_box()
+    x,y = handle["x"]+handle["width"]/2,handle["y"]+handle["height"]/2
+    prior = json.loads(page.evaluate("test.save()"))["rig"]["curves"][1]["spine"][2]
+    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+4,y-4);page.mouse.up()
+    moved=json.loads(page.evaluate("test.save()"))["rig"]["curves"][1]["spine"][2]
+    assert math.dist(prior,moved) > .5, (prior,moved,page.evaluate("window.message"))
+    page.evaluate("test.undo()")
+    assert json.loads(page.evaluate("test.save()"))["rig"]["curves"][1]["spine"][2] == prior
+    page.evaluate("test.textile()")
+    panel.get_by_label("建模类别").select_option("skeleton")
+    panel.get_by_label("建模条目").select_option("lower")
+    tip = panel.locator('[data-model-handles] [data-handle="tip"]')
+    tip.scroll_into_view_if_needed()
+    box = tip.bounding_box(); x,y=box["x"]+box["width"]/2,box["y"]+box["height"]/2
+    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x-7,y+9);page.mouse.up()
+    changed_bone=json.loads(page.evaluate("test.save()"))["rig"]["bones"][1]
+    assert 0 < changed_bone["angle"] < 40 and changed_bone["length"] < 49
+    panel.get_by_label("建模类别").select_option("skin")
+    panel.get_by_label("建模条目").select_option("woven")
+    vertex_handle=panel.locator('[data-model-handles] [data-handle="3"]')
+    vertex_handle.click()
+    panel.get_by_label("权重骨骼").select_option("upper")
+    panel.get_by_label("顶点骨权重").fill(".25")
+    panel.get_by_role("button",name="设置顶点权重").click()
+    weighted=json.loads(page.evaluate("test.save()"))["rig"]["skins"][0]["vertexWeights"][3]
+    assert weighted=={"upper":.25,"lower":.75}
+    panel.get_by_label("建模类别").select_option("form")
+    panel.get_by_label("建模条目").select_option("bulge")
+    panel.get_by_label("smile",exact=True).select_option("1")
+    panel.get_by_label("bend",exact=True).select_option("35")
+    dot=panel.locator('[data-model-handles] [data-handle="6"]')
+    dot.scroll_into_view_if_needed()
+    box=dot.bounding_box();x,y=box["x"]+box["width"]/2,box["y"]+box["height"]/2
+    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+6,y-5);page.mouse.up()
+    assert abs(json.loads(page.evaluate("test.save()"))["rig"]["forms"][0]["keys"][0]["value"]["offsets"][6][0])>1
     if output:
         output.mkdir(parents=True, exist_ok=True)
-        for name, im in dict(rest=rest, posed=full, ik=ik, edited=edited).items():
-            im.save(output/(name+".png"))
+        sheet(output/"fork.png",[("静止分叉",fork),("正向弯曲",fork_poses[0]),("反向弯曲",fork_poses[1])],width=260)
+        sheet(output/"costume.png",[("静止袖面",rest),("骨骼与修形",full),("同目标惯性",bent),("双骨 IK",ik)],width=230)
     return {"frames_checked": 50, "max_gradient_channel_error": max(errors), "max_hand_position_error": math.dist(wrist, hand), "spring_mesh_vertex_shift": spring_delta,
-            "mesh_triangles": len(mesh["triangles"]), "rest_reopen_undo_redo_pixels": "identical"}
+            "mesh_triangles": len(mesh["triangles"]), "fork_shared_edge_max_px":branch_error,"fork_interior_max_channel_error":interior_error,"curve_drag_user_units":math.dist(prior,moved),
+            "rest_reopen_undo_redo_pixels": "identical"}
 
 
 def main():
@@ -205,7 +279,10 @@ def main():
         page = browser.new_page(viewport={"width": 640, "height": 720})
         page.on("pageerror", lambda msg: print("Browser:", msg))
         page.goto(url)
-        print(json.dumps(exercise(page, args.output), ensure_ascii=False))
+        result=exercise(page, args.output);result["browser"]=browser.version
+        if args.output:
+            (args.output/"browser.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+        print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -34,6 +34,7 @@ export function validateBindings(model,index) {
   }
   for(const [id,p] of Object.entries(params)) {
     require(Number.isFinite(p.min)&&Number.isFinite(p.max)&&p.min<p.max,'参数范围 '+id);
+    if(p.default!==undefined) require(Number.isFinite(p.default)&&p.default>=p.min&&p.default<=p.max,'参数静止值 '+id);
     require(Number.isFinite(model.pose[id])&&model.pose[id]>=p.min&&model.pose[id]<=p.max,'工程姿态 '+id);
   }
   if(r.bone) {members(r.bone.members);disjoint(r.bone.members);require(vector(r.bone.pivot),'旋转中心');param(r.bone.roll);}

@@ -88,12 +88,13 @@ def replay(paths,out,reference):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("output",type=Path);p.add_argument("--analysis",type=Path)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("output",type=Path);p.add_argument("--analysis",type=Path);p.add_argument("--method",choices=["fine-only","material-consensus"],default="fine-only")
+    p.add_argument("--save-auto",type=Path,help="另存与 C 回放完全相同的可编辑工程")
     args=p.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True)
     asset=HERE/'examples/holdout';m=import_project(asset/'Animegirl.svg');src=out/'source.svgrig.json';write(src,m)
     ref=json.loads((asset/'reference.json').read_text('utf8'))
     candidate=args.analysis or out/'candidate.json'
-    if not args.analysis:subprocess.run(["node",str(HERE/"cli.mjs"),"analyze",str(src),str(candidate)],check=True)
+    if not args.analysis:subprocess.run(["node",str(HERE/"cli.mjs"),"analyze",str(src),str(candidate),"--method",args.method],check=True)
     s=json.loads(candidate.read_text('utf8'))
     rgb,codes,table=grab(src,m['view'],max(ref['rasterSize']))
     import hashlib
@@ -102,6 +103,7 @@ def main():
     paths,chosen=setups(m,s,ref,out);score=visible_scores(s,codes,table,ref)
     report={"source":s['sourceHash'],"referenceType":ref["class"],"visible":score,"parts":dict(collections.Counter(p["kind"] for p in s["parts"])),
             "motionCandidate":chosen["id"],"motionReference":ref["motion"]["target"],"replay":replay(paths,out,ref),"trueHiddenGeometry":"unavailable","humanCorrectionSeconds":None}
+    if args.save_auto:args.save_auto.write_bytes(paths[-1].read_bytes())
     write(out/'results.json',report)
     print(json.dumps({**report,"visible":{k:v for k,v in score.items() if k!="points"}},ensure_ascii=False))
 

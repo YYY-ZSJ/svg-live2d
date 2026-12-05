@@ -1,0 +1,12 @@
+{
+  "frames_checked": 50,
+  "max_gradient_channel_error": 1,
+  "max_hand_position_error": 1.7763140655963916e-06,
+  "spring_mesh_vertex_shift": 9.370224637971761,
+  "mesh_triangles": 16,
+  "fork_shared_edge_max_px": 3.1776437161565096e-14,
+  "fork_interior_max_channel_error": 1,
+  "curve_drag_user_units": 1.1907678195181544,
+  "rest_reopen_undo_redo_pixels": "identical",
+  "browser": "158.0.8127.91"
+}

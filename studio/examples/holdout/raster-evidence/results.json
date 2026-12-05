@@ -1,0 +1,31 @@
+{
+  "inputSha256": "0f9855d1a48e90a24bc2f5a2c7378e0ba3dea6a813bedbcb5214d5888d9e2627",
+  "view": [
+    0,
+    0,
+    134,
+    400
+  ],
+  "paths": 708,
+  "images": 0,
+  "regions": 108,
+  "unknownRegions": 83,
+  "sourceToSvg": {
+    "maxChannel": 85,
+    "meanAbsoluteChannel": 1.419,
+    "pixelsGt2": 8683,
+    "psnrDb": 33.403
+  },
+  "quantizedToSvg": {
+    "maxChannel": 0,
+    "meanAbsoluteChannel": 0.0,
+    "pixelsGt2": 0,
+    "psnrDb": null
+  },
+  "editedPath": "native-path-254",
+  "boundCandidate": "region-25",
+  "editChangedPixels": 252,
+  "motionChangedPixels": 8559,
+  "savedPlayerMaxRGB": 0,
+  "sourceOfHiddenGeometry": "unknown"
+}

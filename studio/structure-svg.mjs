@@ -1,6 +1,7 @@
 import {pointsOf} from './path-data.mjs';
 import {sourceSpaces} from './binding-anchors.mjs';
 import {at} from './geometry.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
 
 const resources=new Set(['defs','mask','clipPath','symbol','pattern','metadata','style','title','desc']);
 const drawable=new Set(['path','circle','ellipse','rect','polygon','polyline','line','image','use','text']);
@@ -37,13 +38,13 @@ export function svgStructure(model) {
       const kind=cue?.[0]??(spine.length>=4?'strand':'unknown');
       part={id:a.id,kind,owner:owner?.id??null,targets:[a.id],visible:{source:'svg',targets:[a.id]},
         completion:{targets:[],basis:'unknown'},status:kind==='unknown'?'unknown':'candidate',
-        confidence:cue?.[0]&&spine.length>=4?.94:cue?.[0]? .78:spine.length>=4?.65:0,
+        confidence:cue?(spine.length>=4?.94:.78):(spine.length>=4?.65:0),
         evidence:cue?['source-label: '+label]:[spine.length>=4?'source-centerline':'source-geometry-only']};
       parts.push(part);
       if(spine.length>=4){
         const matrix=spaces.get(a.id).local,localRoot=spine.slice(0,2),localTip=spine.slice(-2);
         part.axis={root:at(matrix,localRoot),tip:at(matrix,localTip),basis:'source-centerline'};
-        connections.push({type:'root',part:a.id,owner:owner?.id??null,position:part.axis.root,evidence:'source-centerline',status:'candidate'});
+        connections.push({id:'root/'+a.id,type:'root',part:a.id,owner:owner?.id??null,position:part.axis.root,evidence:'source-centerline',status:'candidate'});
       }
     }
     if(a.id&&drawable.has(tag)){
@@ -55,6 +56,6 @@ export function svgStructure(model) {
     return bounds;
   }
   scan(model.source.svg,null);
-  return {schema:1,sourceHash:model.source.sha256,sourceRevision:model.revision,space:'svg-rest-user',method:'svg-labels-and-geometry',parts,connections,occlusion:[],joints:[],
+  return {schema:1,sourceHash:model.source.sha256,sourceFingerprint:sourceFingerprint(model),sourceRevision:model.revision,space:'svg-rest-user',method:'svg-labels-and-geometry',parts,connections,occlusion:[],joints:[],
     assumptions:['源分组和名称提供候选语义；静止绘序只对原姿态有效','控制点包围范围仅用于初始化，隐藏轮廓未经确认']};
 }

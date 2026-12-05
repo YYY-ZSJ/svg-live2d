@@ -6,11 +6,14 @@ import {sourceSpaces,resolveRest} from './binding-anchors.mjs';
 import {mountModeling} from './modeling-runtime.mjs';
 import {mountDynamics} from './dynamics.mjs';
 import {collectDrawIslands} from './draw-islands.mjs';
+import {authoredInstances} from './skin-appearance.mjs';
+import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
 
 import {bindOcclusion} from './local-occlusion.mjs';
 
 export function mountDrawing(host,model) {
-  const rig=model.rig, svg=importDrawing(host,model.source.svg,model.view,model.resources);
+  const rig=model.rig, legacy=Boolean(rig.bone||rig.surfaces.length||rig.strands.length||rig.eyes.length||rig.occlusion.length);
+  const svg=importDrawing(host,model.source.svg,model.view,model.resources,legacy);
   const get=id=>{const n=svg.getElementById(id);if(!n) throw Error('绑定缺少 SVG 对象 '+id);return n;};
   const indexed=indexTree(model.source.svg);
   let restSpaces;
@@ -20,18 +23,35 @@ export function mountDrawing(host,model) {
     return [m.a,m.b,m.c,m.d,m.e,m.f];
   };
   const toParent=(matrix,basis)=>mul(invert(basis),mul(matrix,basis));
-  const defs=element('defs');svg.prepend(defs);
+  const defs=element('defs');
+  if(rig.eyes.length||rig.occlusion.length)svg.prepend(defs);
   let seq=0;const fresh=()=>{let id;do{id='studio-runtime-'+(++seq);}while(svg.getElementById(id));return id;};
-  const boneMembers=(rig.bone?.members??[]).map(id=>{const el=wrap(get(id));return {el,basis:localSpace(el)};});
-  const islands=collectDrawIslands(svg,rig,get);
-  const surfaces=rig.surfaces.map(s=>({...s,elements:islands.has(s.id)?[islands.get(s.id)]:s.targets.map(id=>wrap(get(id)))}));
+  const uses=authoredInstances(svg),redirected=new Set();
+  const wrapBound=node=>{
+    const outer=wrap(node),instances=uses.get(node.id);
+    if(instances && !redirected.has(node.id)) {
+      outer.id=fresh();instances.forEach(redirect=>redirect(outer.id));redirected.add(node.id);
+    }
+    return outer;
+  };
+  const boneMembers=(rig.bone?.members??[]).map(id=>{const el=wrapBound(get(id));return {el,basis:localSpace(el)};});
+  const islands=collectDrawIslands(svg,rig,get,uses);
+  const surfaces=rig.surfaces.map(s=>({...s,elements:islands.has(s.id)?[islands.get(s.id)]:s.targets.map(id=>wrapBound(get(id)))}));
   for(const s of surfaces) s.bases=s.elements.map(localSpace);
   const hair=rig.strands.map(def=>{
-    const s=rest('strand',def),node=get(s.target),el=wrap(node);
+    const s=rest('strand',def),node=get(s.target),el=wrapBound(node);
     return {...s,el,basis:mul(invert(localSpace(el)),localSpace(node))};
   });
-  const eyes=rig.eyes.map(s=>({parameter:s.parameter,draw:bindEye(rest('eye',s),get,defs,fresh())}));
-  const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh,svg);
+  const eyes=rig.eyes.map(s=>({parameter:s.parameter,draw:bindEye(rest('eye',s),get,defs,fresh(),wrapBound)}));
+  const projections=new Map();
+  function matteSource(id) {
+    if(projections.has(id))return projections.get(id);
+    const holder=element('g');
+    if(!sourceAppearanceRoot(svg,holder))return id;
+    const source=get(id);source.before(holder);holder.append(source);holder.id=fresh();
+    projections.set(id,holder.id);return holder.id;
+  }
+  const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh,svg,matteSource);
   const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
   function draw(pose,context={}) {
     const {occlusion=true}=context;

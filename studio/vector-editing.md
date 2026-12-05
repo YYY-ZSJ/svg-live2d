@@ -29,3 +29,19 @@
 - 已有工程里的无 ID 色标用渐变 ID 和色标序号编辑。无 ID 样式表按文档顺序从零计数。原生 SVG 路径、渐变、蒙版和绘制层次持续保存在工程源树中。
 
 在仓库根运行 `node --test studio/test_vector.mjs`。在 studio 目录运行 `python -m unittest test_vector_render`。后者由 Chrome 检查源 SVG 中直接填充、内联填充、CSS 类、优先声明和继承的实际像素，并检查副本的渐变、裁剪、蒙版、跨父层位置、离线播放器保存重开，以及专门界面的矩形编辑。
+
+## 改稿与重绑
+
+旧工程第一次修改控制点、整段路径或绑定相关的局部变换前，Studio 会在原始静止图上登记来源点。眼白、上睫毛与发束的参考位置随后按同一来源解析。改动路径拓扑后，可把几何编辑与 `binding.rebind` 放入同一批命令。可用 `sourceIds` 指定所属发束或上睫毛内的路径，用 `rest` 给出新静止位置。发束坐标位于该发束的局部空间，眼睑坐标位于眼白的局部空间。
+
+```json
+{"op":"binding.rebind","kind":"strand","id":"hair_back_L1","sourceIds":["native-path-366"],"rest":{"root":[284,328],"tip":[86,387]}}
+```
+
+在仓库根运行 `python studio/test_binding_edits.py --evidence studio/examples/binding-evidence --baseline-rev 43b76c2`。该测试用真实鼠耳工程六个回放相位比对旧锚与新锚，核对保存后的播放器、撤销重做、拓扑错误回滚以及等价的嵌套 SVG 变换。 [像素与锚点记录](examples/binding-evidence/results.json)
+
+## 原生外观与派生绘制分组
+
+含旧版头部、表面、发束或眼睑绑定时，运行时会针对源 XML 的静态选择器记录匹配关系和优先级。原始 CSS 仍存放在源树中。直接子节点、相邻兄弟、通用兄弟以及位置选择器都可以参与着色；原生 use 的引用子树按自己的可见祖先计算样式。生成的裁剪和蒙版使用自身的局部空间，已有 SVG 蒙版可以与运动遮罩共同生效。通过 `python -m unittest test_legacy_appearance` 检查静止对原图，以及转头、眨眼中间帧对独立等价绘制的实际像素，同时验证引用实例、CSS 变换与混合网格材质。
+
+交互伪类仍由浏览器在当前绘制树上求值。依赖悬停时父子层级的规则、伪元素、跨文件样式表和任意 CSS 动画未做兼容验收。

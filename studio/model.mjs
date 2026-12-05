@@ -1,4 +1,5 @@
 import {applyDataChange} from './change-data.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
 import {planVector} from './vector-commands.mjs';
 import {planRig,captureLegacyAnchors} from './rig-commands.mjs';
 import {validateBindings} from './rig-check.mjs';
@@ -8,6 +9,8 @@ import {planModeling} from './modeling-commands.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
+import {planExposure,validateExposure} from './exposure-commands.mjs';
+import {planSettings,validateView} from './project-settings.mjs';
 export {pointsOf} from './path-data.mjs';
 export {sampleMotion as sample} from './motion-runtime.mjs';
 // The SVG tree is authoritative. Runtime matrices, clipping windows and playback clocks are derived.
@@ -62,7 +65,9 @@ function plan(model,index,cmd) {
     if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
     return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
   }
-  const deltas=planRig(model,index,cmd)??planMotion(model,index,cmd)??planModeling(model,index,cmd)??planStructure(model,index,cmd)??planResources(model,index,cmd)??planInterop(model,index,cmd)??planVector(model,index,cmd);
+  const handlers=[planSettings,planRig,planMotion,planModeling,planStructure,planExposure,planResources,planInterop,planVector];
+  let deltas;
+  for(const handler of handlers){deltas=handler(model,index,cmd);if(deltas)break;}
   if (!deltas) throw Error('未知文档命令 '+cmd.op);
   return [...captureLegacyAnchors(model,index,cmd),...deltas];
 }
@@ -90,8 +95,8 @@ export function documentSession(model) {
     index.clear();for(const [id,n] of updated) index.set(id,n);dirty=false;
   }
   function validate() {
-    syncIndex();checkedPose(model.rig,model.pose);validateBindings(model,index);
-    validateMotion(model,index);validateModeling(model.rig,index);checkStructure(model,index);validateResources(model);
+    syncIndex();validateView(model.view);checkedPose(model.rig,model.pose);validateBindings(model,index);
+    validateMotion(model,index);validateModeling(model.rig,index);checkStructure(model,index);validateResources(model);validateExposure(model,index);
   }
   validate();
   // Version 1 references, geometry and history have their original meaning in version 2.
@@ -103,6 +108,7 @@ export function documentSession(model) {
   }
   function dispatch(command) {
     if(command.expectRevision!==undefined && command.expectRevision!==model.revision) throw Error('工程版本冲突');
+    if(command.expectSourceFingerprint!==undefined && command.expectSourceFingerprint!==sourceFingerprint(model)) throw Error('工程源指纹冲突，请重新检查当前图形、画幅和资源');
     const undo=command.op==='undo',redo=command.op==='redo', side=undo?'before':'after', applied=[];
     try {
       if(undo||redo) {

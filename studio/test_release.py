@@ -21,6 +21,12 @@ def validate_zip(archive,root):
         manifest=json.loads(z.read('manifest.json'))
         if manifest.get('format')!='svg-live2d.offline-release' or manifest.get('version')!=1:raise ValueError('未知发行格式')
         if set(names)!={'manifest.json',*manifest['files']}:raise ValueError('清单与实存文件不一致')
+        for project in manifest.get('projects',[]):
+            if not all(f"projects/{project['id']}/{name}" in manifest['files'] for name in ['project.svgrig.json','editor.html','player.html']):raise ValueError('工程清单引用了缺失内容')
+        if 'dependencies' in manifest:
+            deps=manifest['dependencies'];vision=deps['optionalVision']
+            for ref in [vision['requirementsFile'],vision['weightURLsAndHashes'],deps['optionalExternalReaders']['compatibilityDocument']]:
+                if ref not in manifest['files']:raise ValueError('运行依赖说明没有随包提供 '+ref)
         for name in names:
             raw=z.read(name)
             if name!='manifest.json' and hashlib.sha256(raw).hexdigest()!=manifest['files'][name]:raise ValueError('摘要不符 '+name)
@@ -48,6 +54,7 @@ def browser_project(ctx,root,p,work):
     folder=root/'projects'/p['id'];project=folder/'project.svgrig.json'
     raw=project.read_bytes();assert hashlib.sha256(raw).hexdigest()==p['packagedProjectSha256']
     model=json.loads(raw);times=[0,model['animation']['duration']*.371,model['animation']['duration']]
+    assert {u:{k:r[k] for k in ('mime','sha256')} for u,r in model.get('resources',{}).items()}==p['resources'],'资源清单没有反映最终工程字节'
     for mode in ('player','editor'):
         rebuilt=work/(mode+'.html');cli(root,'pack',project,rebuilt,mode)
         assert rebuilt.read_bytes()==(folder/(mode+'.html')).read_bytes(),f'随包源码无法逐字节重建 {mode}'

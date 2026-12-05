@@ -1,32 +1,40 @@
+import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
+
 // Only woven surfaces temporarily move the source into a non-rendering prototype.
 // Pin declarations whose cascade actually changes when a selector loses its ancestor.
 export function selectorAppearance(svg,node) {
-  const names=new Set();
+  const names=new Set(),styleRules=[];
   function collect(rules) {
     for (const rule of rules??[]) {
-      if (rule.style) for (const name of rule.style) names.add(name);
+      if (rule.selectorText&&rule.style) {
+        const properties=[...rule.style];properties.forEach(name=>names.add(name));styleRules.push([rule.selectorText,properties]);
+      }
       if (rule.cssRules) collect(rule.cssRules);
     }
   }
   for (const style of svg.querySelectorAll('style')) collect(style.sheet?.cssRules);
   if (!names.size) return {apply(){},clear(){}};
   const before=[node,...node.querySelectorAll('*')].filter(n=>n.style).map(el=>{
-    const css=getComputedStyle(el);
-    return [el,[...names].map(name=>[name,css.getPropertyValue(name)])];
+    const css=getComputedStyle(el),matched=new Set();
+    for (const [selector,properties] of styleRules) if (el.matches(selector)) properties.forEach(name=>matched.add(name));
+    return [el,[...names].map(name=>[name,css.getPropertyValue(name),matched.has(name)])];
   });
   let changes=[];
   return {
     apply() {
+      sourceAppearanceRoot(svg,node);
       for (const [el,properties] of before) {
         const css=getComputedStyle(el);
-        for (const [name,rest] of properties) {
-          if (css.getPropertyValue(name)===rest) continue;
+        for (const [name,rest,explicit] of properties) {
+          // A native use shadow cannot match selectors outside its own instance subtree.
+          if (!explicit&&css.getPropertyValue(name)===rest) continue;
           changes.push([el,name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)]);
           el.style.setProperty(name,rest,'important');
         }
       }
     },
     clear() {
+      sourceAppearanceRoot(svg,node,false);
       for (const [el,name,prior,priority] of changes.reverse()) {
         if (prior) el.style.setProperty(name,prior,priority);else el.style.removeProperty(name);
       }

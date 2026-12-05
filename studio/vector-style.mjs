@@ -12,6 +12,23 @@ const localUrl=/^url\(\s*(?:(["'])#([^"']+)\1|#([^\s)'"]+))\s*\)$/i;
 const length=/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|em|rem|ex|in|cm|mm|q)?$/i;
 const colorNames=new Set(('aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen transparent currentcolor').split(' '));
 
+function functionalColor(value) {
+  const match=/^(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(([^()]*)\)$/.exec(value);
+  if(!match)return false;
+  const number='[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?';
+  const channel=new RegExp('^(?:none|'+number+'%?)$'),angle=new RegExp('^(?:none|'+number+'(?:deg|grad|rad|turn)?)$');
+  const fn=match[1],args=match[2].trim(),comma=args.includes(',');
+  if(comma && (!['rgb','rgba','hsl','hsla'].includes(fn) || args.includes('/')))return false;
+  const sides=args.split('/');
+  if(sides.length>2)return false;
+  const parts=comma?args.split(',').map(s=>s.trim()):sides[0].trim().split(/\s+/);
+  if(fn==='color' && !['srgb','srgb-linear','display-p3','a98-rgb','prophoto-rgb','rec2020','xyz','xyz-d50','xyz-d65'].includes(parts.shift()))return false;
+  const alpha=comma && parts.length===4?parts.pop():sides[1]?.trim();
+  if(alpha!==undefined && !channel.test(alpha))return false;
+  const hue=['hsl','hsla','hwb'].includes(fn)?0:['lch','oklch'].includes(fn)?2:-1;
+  return parts.length===3 && parts.every((v,i)=>(i===hue?angle:channel).test(v)) &&
+    (!comma || !['hsl','hsla'].includes(fn) || parts.slice(1).every(v=>v.endsWith('%')));
+}
 function checkStyle(index,name,value) {
   if (!editableStyles.includes(name)) throw Error('不支持的外观属性 '+name);
   if (value===null) return;
@@ -27,7 +44,7 @@ function checkStyle(index,name,value) {
   if (paintNames.has(name)) {
     ok=colorNames.has(v) || (['fill','stroke'].includes(name) && ['none','context-fill','context-stroke'].includes(v)) ||
        /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/.test(v) ||
-       /^(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch)\(\s*[-+.\d][\d.,%+\s/a-z-]*\)$/.test(v);
+       functionalColor(v);
   } else if (opacityNames.has(name)) {
     const n=v.endsWith('%')?Number(v.slice(0,-1))/100:Number(v);
     ok=length.test(v) && Number.isFinite(n) && n>=0 && n<=1;

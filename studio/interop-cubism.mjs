@@ -13,7 +13,8 @@ export function readDisplay(model,data,options) {
   const meta={Parameters:records(data,'Parameters'),ParameterGroups:records(data,'ParameterGroups'),Parts:records(data,'Parts')};
   const commands=[],pending=[];
   for(const row of meta.Parameters) {
-    const p=model.rig.parameters[row.Id]??options.parameters?.[row.Id];
+    if(Object.hasOwn(model.rig.parameters,row.Id))continue;
+    const p=options.parameters?.[row.Id];
     if(!p){pending.push(row.Id);continue;}
     commands.push({op:'param.set',id:row.Id,value:{...p,label:row.Name},initial:model.pose[row.Id]??p.default??Math.max(p.min,Math.min(0,p.max))});
   }

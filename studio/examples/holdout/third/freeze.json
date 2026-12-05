@@ -1,0 +1,18 @@
+{
+  "original": "Magicgirl.svg",
+  "author": "snoopingasusual",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magicgirl.svg",
+  "originalSha256": "6b927eff834ddd0eb24e93e68e23a15942658bf1daac725b91774dbc47ab5000",
+  "referenceSha256": "09636201ea3b3cdb8bc7226b306993da4ca1133b3e27fb322587b430ac3b93c6",
+  "algorithmSha256": {
+    "vision_capture.py": "7e38ec6199df63afea6b07986a60fe562cc385d29fe3a9b491d0d97424e357f9",
+    "vision_structure.py": "523c7f83f50881afb368d7862c821fc5d2d53408dd005d1b23a306098fa0dd61",
+    "vision_evidence.py": "945635f0f17c62a730ab7dd9bf8259011309b1f72660f016e34a477a801f1a82",
+    "verify_vision_general.py": "52e6f1509689fc3965ce3c5aba762354fa5973ea20386e23e6231e70046d83a7",
+    "vision/analyze.py": "bc85d129f30fa2633bd7a47be5128a945e776f058beab0f95beb10898d8519fd",
+    "vision/models.py": "36b241e0bd78071d1ebf6dec3693416ace075c464a26c1def52fd0b1621a1506"
+  },
+  "scoredPoints": 41,
+  "phase": "registered before the first inference on this artwork"
+}

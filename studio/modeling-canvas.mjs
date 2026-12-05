@@ -1,0 +1,128 @@
+import {at,invert,unit} from './geometry.mjs';
+import {makeSkeleton} from './skeleton.mjs';
+import {element,importDrawing} from './svg-dom.mjs';
+
+const html=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+const opt=(id,label=id)=>{const n=html('option',String(label));n.value=id;return n;};
+const matrix=s=>[s.a,s.b,s.c,s.d,s.e,s.f];
+const rounded=n=>Math.round(n*1000)/1000;
+
+function camera(points) {
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+  const pad=Math.max(w,h,10)*.18;
+  return [x-pad,y-pad,Math.max(w,1)+2*pad,Math.max(h,1)+2*pad];
+}
+
+// Isolated rest view keeps duplicate artwork IDs outside the playback document.
+// A drag ends in one ordinary document command. Pointer cancellation restores the handle.
+export function mountModelingCanvas({host,model,dispatch,notify},selection) {
+  const panel=html('details'),summary=html('summary','图上编辑骨点与网格'),controls=html('div');
+  const view=html('div'),axes=html('div'),vertexLabel=html('output'),bone=html('select'),weight=html('input'),paint=html('button','设置顶点权重');
+  view.style.cssText='width:100%;height:210px;touch-action:none;background:#fff;border:1px solid #d4d3cb;overflow:hidden';
+  const shadow=view.attachShadow({mode:'open'}),help=html('small','拖动端点调整骨骼，或拖动选中形状的网格顶点。');
+  bone.setAttribute('aria-label','权重骨骼');weight.setAttribute('aria-label','顶点骨权重');
+  weight.type='number';weight.min='0';weight.max='1';weight.step='.05';
+  controls.append(vertexLabel,bone,weight,paint);panel.append(summary,axes,view,controls,help);host.append(panel);
+  let previous='',chosen=0,positions=[],root,overlay,unitSize=1,currentId='';
+  const state=()=>selection();
+  const safe=fn=>async(...args)=>{try{await fn(...args);}catch(e){notify(e.message);previous='';refresh();}};
+  function weights() {
+    const {kind,item}=state();controls.hidden=kind!=='skin'||!item?.mesh;
+    if (controls.hidden) return;
+    vertexLabel.textContent='顶点 '+chosen;
+    const list=item.vertexWeights?.[chosen]??item.weights??{};
+    const total=Object.values(list).reduce((a,b)=>a+b,0);
+    weight.value=rounded(total?(list[bone.value]??0)/total:0);
+  }
+  bone.onchange=weights;
+  paint.onclick=safe(async()=>{await dispatch({op:'skin.weight',id:state().item.id,vertex:chosen,bone:bone.value,weight:weight.valueAsNumber});refresh();});
+  function drag(circle,start,index,build) {
+    circle.style.cursor='grab';circle.setAttribute('data-handle',index);
+    circle.addEventListener('pointerdown',event=>{
+      if (event.button!==0) return;
+      event.preventDefault();circle.setPointerCapture(event.pointerId);
+      if (Number.isInteger(index)){chosen=index;weights();}
+      const local=p=>{const q=new DOMPoint(p.clientX,p.clientY).matrixTransform(root.getScreenCTM().inverse());return [q.x,q.y];};
+      const initial=local(event);let last=start;
+      const move=e=>{const p=local(e);last=[start[0]+p[0]-initial[0],start[1]+p[1]-initial[1]];circle.setAttribute('cx',last[0]);circle.setAttribute('cy',last[1]);};
+      const finish=safe(async e=>{
+        circle.removeEventListener('pointermove',move);circle.removeEventListener('pointerup',finish);circle.removeEventListener('pointercancel',finish);
+        if (e.type==='pointerup'&&Math.hypot(last[0]-start[0],last[1]-start[1])>1e-5) await dispatch(build(last));
+        previous='';refresh();
+      });
+      circle.addEventListener('pointermove',move);circle.addEventListener('pointerup',finish);circle.addEventListener('pointercancel',finish);
+    });
+  }
+  function dot(p,index,cmd) {
+    const circle=element('circle',{cx:p[0],cy:p[1],r:unitSize*4.5,fill:index===chosen?'#d7652b':'#007d89',stroke:'#fff','stroke-width':unitSize*1.2});
+    overlay.append(circle);drag(circle,p,index,cmd);
+  }
+  function projectView(points) {
+    const box=camera(points);root.setAttribute('viewBox',box.join(' '));
+    unitSize=Math.max(box[2]/Math.max(view.clientWidth,64),box[3]/210);
+  }
+  function drawBone(item,m) {
+    // Constraints and parameter drivers belong to the posed skeleton, not to the bind editor.
+    const rest=makeSkeleton({...m.rig,constraints:[],bones:m.rig.bones.map(b=>({...b,drivers:{}}))})({}).world;
+    const tip=at(rest.get(item.id),[item.length,0]),base=at(rest.get(item.id),[0,0]),parent=rest.get(item.parent)??unit;
+    projectView([base,tip]);overlay.append(element('line',{x1:base[0],y1:base[1],x2:tip[0],y2:tip[1],stroke:'#067780','stroke-width':unitSize*3}));
+    dot(base,'root',p=>{const [x,y]=at(invert(parent),p).map(rounded);return {op:'skeleton.set',value:{...item,x,y}};});
+    dot(tip,'tip',p=>{const [x,y]=at(invert(parent),p),dx=x-item.x,dy=y-item.y;
+      return {op:'skeleton.set',value:{...item,length:rounded(Math.hypot(dx,dy)),angle:rounded(Math.atan2(dy,dx)*180/Math.PI)}};});
+  }
+  function drawCurve(item){
+    projectView(item.spine);
+    overlay.append(element('polyline',{points:item.spine.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#067780','stroke-width':unitSize*1.7}));
+    item.spine.forEach((p,i)=>dot(p,i,q=>({op:'curve.set',value:{...item,spine:item.spine.map((v,j)=>j===i?q.map(rounded):v)}})));
+  }
+  function selectAxes(item) {
+    axes.replaceChildren();
+    if (currentId!==item.id) positions=[];
+    currentId=item.id;
+    item.axes.forEach((axis,i)=>{
+      const field=html('label',axis.parameter),input=html('select');
+      input.setAttribute('aria-label',axis.parameter);
+      axis.keys.forEach(v=>input.append(opt(v)));input.value=axis.keys.includes(positions[i])?positions[i]:axis.keys[0];
+      positions[i]=Number(input.value);input.onchange=()=>{positions[i]=Number(input.value);previous='';refresh();};
+      field.append(input);axes.append(field);
+    });
+    return item.keys.find(k=>k.at.every((v,i)=>positions[i]===v))?.value??{};
+  }
+  function drawSurface(kind,item,m) {
+    const skin=(m.rig.skins??[]).find(s=>s.target===item.target),n=root.getElementById(item.target);
+    const localToRoot=matrix(root.getScreenCTM().inverse().multiply(n.getScreenCTM())),rootToLocal=invert(localToRoot);
+    const value=kind==='form'?selectAxes(item):{};
+    const local=skin?.mesh?.vertices??[item.pivot??[0,0]];
+    const vertices=local.map((p,i)=>{const d=value.offsets?.[i]??[0,0];return at(localToRoot,[p[0]+d[0],p[1]+d[1]]);});
+    if (skin?.mesh) projectView(vertices);else {
+      const box=n.getBBox();projectView([[box.x,box.y],[box.x+box.width,box.y+box.height]].map(p=>at(localToRoot,p)).concat(vertices));
+    }
+    if (skin?.mesh) {
+      const d=skin.mesh.triangles.map(t=>'M'+t.map(i=>vertices[i].join(',')).join('L')+'Z').join('');
+      overlay.append(element('path',{d,fill:'none',stroke:'#067780','stroke-width':unitSize*1.25,'pointer-events':'none'}));
+    }
+    vertices.forEach((p,i)=>dot(p,i,q=>{
+      const point=at(rootToLocal,q).map(rounded);
+      if (kind==='skin') {
+        const vs=local.map((a,j)=>i===j?point:a);return {op:'skin.set',value:{...item,mesh:{...skin.mesh,vertices:vs}}};
+      }
+      if (!skin?.mesh)return {op:'form.set',value:{...item,pivot:point}};
+      const offsets=local.map((a,j)=>j===i?point.map((c,k)=>rounded(c-a[k])):(value.offsets?.[j]??[0,0]));
+      return {op:'form.key',id:item.id,at:[...positions],value:{...value,offsets}};
+    }));
+  }
+  function refresh() {
+    const {kind,item}=state();
+    panel.hidden=!item||!['skeleton','skin','form','curve'].includes(kind)||(kind==='skin'&&!item.mesh);
+    if(panel.hidden||!panel.open){previous='';return;}
+    const m=model(),stamp=[m.revision,kind,item.id].join('/');if(stamp===previous)return;previous=stamp;
+    const prior=bone.value;bone.replaceChildren(...(m.rig.bones??[]).map(b=>opt(b.id)));if ([...bone.options].some(o=>o.value===prior))bone.value=prior;
+    root=importDrawing(shadow,m.source.svg,m.view,m.resources);
+    overlay=element('g',{'data-model-handles':'true'});root.append(overlay);axes.replaceChildren();
+    chosen=Math.min(chosen,Math.max(0,(item.mesh?.vertices.length??1)-1));
+    if(kind==='skeleton')drawBone(item,m);else if(kind==='curve')drawCurve(item);else drawSurface(kind,item,m);
+    weights();
+  }
+  panel.addEventListener('toggle',refresh);return refresh;
+}

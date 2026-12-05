@@ -7,7 +7,7 @@ function matteFor(node,defs,fresh){
   mask.append(element('rect',{...bounds,fill:'white'}));defs.append(mask);
   return {node,mask,patches:[]};
 }
-export function bindOcclusion(rules,surfaces,get,defs,fresh,svg) {
+export function bindOcclusion(rules,surfaces,get,defs,fresh,svg,reference=id=>id) {
   const mattes=new Map(), root=svg.getScreenCTM();
   rules.forEach((rule,i)=>{
     const surface=surfaces.find(s=>s.id===rule.regionSurface);
@@ -18,7 +18,7 @@ export function bindOcclusion(rules,surfaces,get,defs,fresh,svg) {
       const rect=element('rect',{x,y,width,height});
       transform(rect,six(node.getScreenCTM().inverse().multiply(root)));clip.append(rect);defs.append(clip);
       const group=element('g',{'clip-path':'url(#'+clip.id+')'});
-      const use=element('use',{href:'#'+rule.foreground,style:'filter:brightness(0)'});
+      const use=element('use',{href:'#'+reference(rule.foreground),style:'filter:brightness(0)'});
       group.append(use);record.mask.append(group);record.patches.push({i,group,use});
     }
   });

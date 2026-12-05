@@ -1,0 +1,32 @@
+import {makeCurveRig} from './skin-curve.mjs';
+
+export function checkCurveDefinitions(rig,index,checkCage) {
+  const curves=rig.curves??[];
+  if (!curves.length)return;
+  const require=(ok,msg)=>{if(!ok)throw Error('中线绑定无效 '+msg);};
+  const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+  function stations(uu){return uu.length>=2&&uu[0]===0&&uu.at(-1)===1&&uu.every((s,i)=>Number.isFinite(s)&&(!i||s>uu[i-1]));}
+  const targets=new Set(curves.map(c=>c.target));
+  require(targets.size===curves.length,'每个目标只可指定一束中线');
+  for (const c of curves){
+    require(['g','path','use','polygon','polyline','rect','ellipse','circle'].includes(index.get(c.target)?.[0]),'绘制对象 '+c.target);
+    require(Array.isArray(c.spine)&&c.spine.length>=3&&c.spine.every((p,i)=>pair(p)&&(!i||Math.hypot(p[0]-c.spine[i-1][0],p[1]-c.spine[i-1][1])>1e-8)),c.id+' 需要至少三个不同的连续节点');
+    require(c.space==null||c.space==='svg-rest','坐标系');
+    require(Array.isArray(c.widths)&&c.widths.every(p=>pair(p)&&p[1]>0)&&stations(c.widths.map(p=>p[0])),'截面半宽');
+    require(c.caps==null||pair(c.caps)&&c.caps.every(v=>v>=0),'根梢端盖长度');
+    require(Array.isArray(c.controls)&&stations(c.controls.map(k=>k.u)),'沿静止弧长递增的控制站');
+    require((c.controls[0].drivers??[]).length===0,'发根截面需要固定');
+    for(const k of c.controls)for(const d of k.drivers??[]){
+      require(Object.hasOwn(rig.parameters,d.parameter)&&Number.isFinite(d.gain)&&(d.rest==null||Number.isFinite(d.rest)),'角度参数');
+    }
+    require(c.tolerance==null||Number.isFinite(c.tolerance)&&c.tolerance>0,'曲线误差');
+    require(c.segments==null||Number.isInteger(c.segments)&&c.segments>=2&&c.segments<=96,'均匀截面数');
+    if(c.parent)require(typeof c.parent.id==='string'&&Number.isFinite(c.parent.at)&&c.parent.at>=0&&c.parent.at<=1&&
+      pair(c.parent.span)&&c.parent.span[0]>=-1&&c.parent.span[1]<=1&&c.parent.span[0]<c.parent.span[1],'连接区间');
+    require(!(rig.skins??[]).find(s=>s.target===c.target)?.mesh,'同一目标的曲线和手绘网格只能选一个');
+    function separate(n){for(const child of n.slice(2).filter(Array.isArray)){require(!targets.has(child[1].id),'互相穿插的发束需要独立绘制片段');separate(child);}}
+    separate(index.get(c.target));
+  }
+  const graph=makeCurveRig(rig);
+  for(const r of graph.items.values())checkCage(r.mesh);
+}

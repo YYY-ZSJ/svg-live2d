@@ -1,6 +1,7 @@
 import {prepareImport,exportFormat} from './interop.mjs';
 
 export function mountInteropPanel({host,model,dispatch,notify,saveAs}) {
+  let pending=null;
   const details=document.createElement('details');host.append(details);
   function add(tag,label) {const el=document.createElement(tag);el.textContent=label;details.append(el);return el;}
   add('summary','外部格式交换');
@@ -21,8 +22,10 @@ export function mountInteropPanel({host,model,dispatch,notify,saveAs}) {
     const b=add('button',title);b.type='button';
     b.onclick=async()=>{try{const result=await run();report.textContent=JSON.stringify(result.report,null,2);}catch(e){notify(e.message);}};
   }
-  button('检查可转换内容',prepare);
-  button('导入到工程',async()=>{const r=await prepare();await dispatch(r.command);return r;});
+  const invalidate=()=>{pending=null;report.textContent='';};
+  type.onchange=invalidate;input.onchange=invalidate;config.oninput=invalidate;
+  button('检查可转换内容',async()=>{pending=null;pending=await prepare();return pending;});
+  button('导入到工程',async()=>{const r=pending??await prepare();await dispatch(r.command);pending=null;return r;});
   button('导出外部 JSON',()=>{
     const r=exportFormat(model(),type.value,opts());
     saveAs(model().title+(type.value==='cubism-cdi3'?'.cdi3.json':'.spine.json'),JSON.stringify(r.data,null,2),'application/json');

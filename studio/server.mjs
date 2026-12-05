@@ -3,7 +3,9 @@ import path from 'node:path';
 import http from 'node:http';
 import {pack,mutateFile} from './storage.mjs';
 import {documentSession} from './model.mjs';
-import {analyzeSnapshot} from './vision-service.mjs';
+import {analyzeSnapshot,reconstructRaster} from './vision-service.mjs';
+// A transaction may carry an embedded project asset in base64.
+const maxCommandBytes=32*1024*1024;
 
 export async function postLive(base, command) {
   const url=new URL(base);
@@ -53,11 +55,12 @@ export async function serve(file,port) {
       if(!['/api/command','/api/preview'].includes(route)||req.method!=='POST')return json({error:'未知接口'},404);
       if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return json({error:'需要本机会话'},403);
       const chunks=[];let bytes=0;
-      for await(const part of req){bytes+=part.length;if(bytes>2e6)throw Error('命令过大');chunks.push(part);}
+      for await(const part of req){bytes+=part.length;if(bytes>maxCommandBytes)return json({error:'单次事务超过 32 MiB'},413);chunks.push(part);}
       const cmd=JSON.parse(Buffer.concat(chunks).toString('utf8')), m=readModel();
       if(m.revision!==revision){adopt(m);broadcast();}
       if(cmd.expectRevision!==revision)return json({error:'工程版本冲突',revision},409);
       if(route==='/api/preview')return json(documentSession(m).preview(cmd));
+      if(cmd.op==='structure.fromRaster')return json(await reconstructRaster(cmd));
       if(cmd.op==='structure.vision'){
         const candidate=await analyzeSnapshot(m);
         if(readModel().revision!==m.revision)return json({error:'视觉分析期间工程已改动，请重试',revision:readModel().revision},409);

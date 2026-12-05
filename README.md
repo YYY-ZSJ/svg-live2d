@@ -1,8 +1,10 @@
 # svg-live2d
 
-svg-live2d 正在开发 SVG 原生的 2.5D 角色创作与动画软件。当前源码提供可编辑、可回放的头部实例，以及从角色立绘制作循环木偶动画的工具集。
+svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画工具集。Studio 可以修改原生路径、渐变与裁剪，组合参数形状、骨骼、曲线、局部投影、惯性和遮挡，并保存为可继续编辑的工程。[启动 Studio](studio/README.md) · [功能与验收范围](studio/功能矩阵.md)
 
-**SVG 头部编辑器**支持改路径控制点和填色、调整局部深度、组合转头俯仰与眨眼，以及保存、重开和撤销。下载离线包，解压后用浏览器打开 `编辑器.html` 即可试用。要让 Codex 和界面操作同一份工程，可启动本地会话。[下载 Studio 离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [动作回放与验收](examples/mouse-head-studio/README.md) · [运行与命令说明](studio/README.md)
+**多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
+
+历史鼠耳头部演示保留了首次改稿、转头和眨眼的对照。[鼠耳首版离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [首版验收](examples/mouse-head-studio/README.md)
 
 既有 Windows x64 便携包可独立制作拆分图、审核 SVG、校色并导出 MP4 或 GIF。使用 Codex 技能时，先审六张拆分图，再选择是否辅助补画、审核 SVG 和确定动作。
 

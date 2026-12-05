@@ -13,7 +13,7 @@ export function transform(el,m) {
   if(m.every((v,i)=>Math.abs(v-[1,0,0,1,0,0][i])<1e-10)) el.removeAttribute('transform');
   else el.setAttribute('transform','matrix('+m.map(n=>+n.toFixed(8)).join(' ')+')');
 }
-export function importDrawing(host, tree, view, resources) {
+export function importDrawing(host, tree, view, resources, protectHierarchy=false) {
   const xml=svgXml(tree), parsed=new DOMParser().parseFromString(xml,'image/svg+xml');
   if(parsed.querySelector('parsererror')) throw Error('工程 SVG 无法解析');
   const svg=document.importNode(parsed.documentElement,true);
@@ -22,7 +22,10 @@ export function importDrawing(host, tree, view, resources) {
   }
   materializeResources(svg,resources);
   svg.setAttribute('viewBox',view.join(' '));svg.setAttribute('width','100%');svg.setAttribute('height','100%');
-  host.replaceChildren(svg);return svg;
+  host.replaceChildren(svg);
+  if(protectHierarchy)bindSourceSelectors(parsed.documentElement,svg);
+  return svg;
 }
 import {svgXml} from './model.mjs';
 import {materializeResources} from './release-resources.mjs';
+import {bindSourceSelectors} from './vector-runtime-css.mjs';

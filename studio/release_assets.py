@@ -11,6 +11,7 @@ MIMES = {'.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf'
 
 
 def css_uris(text):
+    text=re.sub(r'/\*.*?\*/','',text,flags=re.S)
     if re.search(r'@import\b',text,re.I):
         raise ValueError('离线样式需直接包含原 CSS，请先将 @import 引用的内容纳入 SVG')
     for match in URL.finditer(text):
@@ -18,7 +19,7 @@ def css_uris(text):
 
 
 def dependencies(node):
-    if isinstance(node,str):return
+    if not isinstance(node,list) or len(node)<2 or not isinstance(node[0],str) or not isinstance(node[1],dict):return
     tag,attrs,*children=node;tag=tag.split(':')[-1]
     for key,value in attrs.items():
         if key.split(':')[-1]=='href' and tag!='a' and value and not value.startswith(('#','data:')):

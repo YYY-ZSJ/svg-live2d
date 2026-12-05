@@ -62,7 +62,7 @@ def run(work, local):
     assert json.loads(exported.read_text(encoding="utf-8")) == d
     report = cli("import", "spine-4.2", project, write("coin.json", spine), converted, write("options.json", {"attachments": mappings}))
     cli("export", "spine-4.2", converted, exported)
-    compared = subprocess.check_output(["node", HERE / "test_interop_reader.mjs", work / "package/dist/iife/spine-core.js", converted, exported], encoding="utf-8")
+    compared = subprocess.check_output(["node", HERE / "interop-reader-check.mjs", work / "package/dist/iife/spine-core.js", converted, exported], encoding="utf-8")
     return {"hiyori": {"parameters": cdi["parameters"], "pendingRanges": len(cdi["requiresRanges"]),
                        "groups": len(d["ParameterGroups"]), "parts": len(d["Parts"]), "metadataEqual": True},
             "coin": report, "reader": json.loads(compared)}

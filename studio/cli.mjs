@@ -5,10 +5,16 @@ import {serve,postLive} from './server.mjs';
 import {spawnSync} from 'node:child_process';
 import {documentSession,pointsOf,svgXml,sample} from './model.mjs';
 import {resourceInfo} from './resource-commands.mjs';
+import {blankProject} from './project-settings.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
 
 const [op,file,arg,...rest]=process.argv.slice(2);
 async function run() {
-  if(!op || !file) throw Error('用法：node studio/cli.mjs info|points|apply|undo|redo|sample|svg|pack|observe|render 工程 [参数]');
+  if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|points|preview|apply|undo|redo|sample|svg|pack|observe|render|serve|live|resources|analyze 工程 [参数]');
+  if(op==='new'){
+    const model=blankProject(arg??'新角色',Number(rest[0]??512),Number(rest[1]??768));
+    fs.writeFileSync(file,JSON.stringify(model),{flag:'wx'});return {project:file,view:model.view};
+  }
   if(op==='serve') { await serve(file,Number(arg??4173));return; }
   if(op==='analyze'){
     const result=spawnSync(process.env.PYTHON??'python',['-B','-X','utf8',path.join(home,'vision_structure.py'),file,arg,...rest],{stdio:'inherit'});
@@ -19,7 +25,8 @@ async function run() {
     const command=op==='apply'?JSON.parse(fs.readFileSync(arg==='-'?0:arg,'utf8').replace(/^\uFEFF/,'')):{op};
     return mutateFile(file, command);
   }
-  const model=JSON.parse(fs.readFileSync(file,'utf8')), session=documentSession(model);
+  const model=JSON.parse(fs.readFileSync(file==='-'?0:file,'utf8')), savedVersion=model.version,session=documentSession(model);
+  if(op==='fingerprint')return {sha256:sourceFingerprint(model)};
   if(op==='inspect')return session.inspect(arg);
   if(op==='resources')return resourceInfo(model,arg);
   if(op==='preview'){
@@ -31,7 +38,7 @@ async function run() {
     }
     return {baseRevision:draft.baseRevision,revision:draft.revision,cursor:draft.cursor,draft:rest[0]??null};
   }
-  if(op==='info') return {title:model.title,format:model.format,version:model.version,revision:model.revision,historyCursor:model.history.cursor,
+  if(op==='info') return {title:model.title,format:model.format,savedVersion,version:model.version,revision:model.revision,historyCursor:model.history.cursor,
     paths:[...session.index.values()].filter(n=>n[0]==='path').length,parameters:model.rig.parameters,
     surfaces:model.rig.surfaces.map(s=>s.id),strands:model.rig.strands.length,selection:model.inspection,view:model.view};
   if(op==='points') {const n=session.index.get(arg);if(n?.[0]!=='path')throw Error('需要 path ID');return pointsOf(n[1].d).map(({span,...p},i)=>({index:i,...p}));}

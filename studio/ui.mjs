@@ -5,6 +5,7 @@ import {playbackTime} from './motion-runtime.mjs';
 import {effectiveStyle} from './vector-style.mjs';
 import {mountVectorPanel} from './vector-panel.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
+import {pickedSource} from './skin-surface.mjs';
 import {mountMotionPanel} from './motion-panel.mjs';
 import {mountAuthoringPanel} from './authoring-panel.mjs';
 import {mountStructurePanel} from './structure-panel.mjs';
@@ -12,6 +13,9 @@ import {mountInteropPanel} from './interop-panel.mjs';
 import {importSvgFile} from './import-browser.mjs';
 import {mountResourcePanel} from './resource-panel.mjs';
 import {resourceInfo} from './resource-commands.mjs';
+import {mountExposurePanel} from './exposure-panel.mjs';
+import {analyzeExposure} from './exposure.mjs';
+import {mountProjectPanel} from './project-panel.mjs';
 
 const $=id=>document.getElementById(id);
 const editor=document.body.dataset.mode==='editor';
@@ -56,6 +60,7 @@ function play() {
 function rebuild() {
   draftModel=null;
   drawing=mountDrawing($('drawing'),session.model);
+  $('docTitle').textContent=session.model.title;$('workTitle').textContent=session.model.title;document.title=session.model.title+' · SVG Live2D Studio';
   $('board').style.setProperty('--ratio',session.model.view[2]/session.model.view[3]);
   $('handles').setAttribute('viewBox',session.model.view.join(' '));
 }
@@ -191,7 +196,9 @@ $('point').onchange=()=>{pointIndex=parseInt($('point').value)||0;inspector();};
 $('applyPoint').onclick=safe(()=>dispatch({op:'point',id:selected,index:pointIndex,x:$('px').valueAsNumber,y:$('py').valueAsNumber}));
 $('applyStyle').onclick=safe(()=>dispatch({op:'style',id:selected,name:'fill',value:$('fill').value.trim()}));
 $('swatch').oninput=()=>{$('fill').value=$('swatch').value;};
-$('drawing').onclick=e=>{if(editor && !playing && e.target.id)selectPath(e.target.id);};
+$('drawing').onclick=e=>{
+  if(editor&&!playing){const id=pickedSource(drawing.svg,e,session.index);if(id)selectPath(id);}
+};
 $('handle').onpointerdown=e=>{
   e.preventDefault();const handle=$('handle');handle.setPointerCapture(e.pointerId);
   let last;
@@ -214,12 +221,13 @@ window.addEventListener('resize',updateHandle);
 loadProject(JSON.parse($('project').textContent));
 if(editor){
   const ctx={model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,
+    inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
     select:selectPath,dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountVectorPanel,mountModelingPanel,mountMotionPanel,mountStructurePanel,mountResourcePanel,mountInteropPanel]){
+  for(const mount of [mountAuthoringPanel,mountVectorPanel,mountModelingPanel,mountMotionPanel,mountStructurePanel,mountExposurePanel,mountResourcePanel,mountInteropPanel,mountProjectPanel]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
 }
-window.studio={dispatch,inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
+window.studio={dispatch,inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
   preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},options);},
   select:selectPath,source:()=>svgXml(session.model.source.svg)};
 if(document.body.dataset.live==='true'){

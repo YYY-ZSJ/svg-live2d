@@ -1,0 +1,23 @@
+{
+  "alphaOwnership": [
+    "art",
+    "back",
+    "instance",
+    "back",
+    "gradient",
+    "back",
+    "back",
+    null
+  ],
+  "live": {
+    "source": "9ccb9d81f9fbefa31922b3f26895793f9007f0b42ffe2f9e26aaea89cdd491d6",
+    "fingerprint": "c077b32e8849fed792f7303b1aec6031ad185ae1c7f0c6793590f5a7e89ce3f8",
+    "parts": 131,
+    "httpEqualsCli": true,
+    "analysisLeftFileUnchanged": true,
+    "savedRevision": 1,
+    "staleStatus": 409,
+    "rasterEditorDownload": true,
+    "rasterVisibleParts": 40
+  }
+}

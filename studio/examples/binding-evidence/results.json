@@ -1,0 +1,291 @@
+{
+  "sourceProjectSHA256": "e23d7584509b49a9add6a58503d2ba2d4b4cc4504b7872b4b4af5cf4d328c3d3",
+  "view": [
+    34,
+    45,
+    712,
+    640
+  ],
+  "commands": [
+    {
+      "op": "point",
+      "id": "native-path-1105",
+      "index": 19,
+      "x": 247.1,
+      "y": 426.2
+    },
+    {
+      "op": "point",
+      "id": "native-path-1149",
+      "index": 9,
+      "x": 261.3,
+      "y": 386.1
+    },
+    {
+      "op": "point",
+      "id": "native-path-366",
+      "index": 0,
+      "x": 284,
+      "y": 328
+    },
+    {
+      "op": "point",
+      "id": "native-path-366",
+      "index": 141,
+      "x": 86,
+      "y": 387
+    }
+  ],
+  "legacyFirstEdit": {
+    "wholePathAttribute": true,
+    "localTransform": true
+  },
+  "anchors": {
+    "before": {
+      "upper": [
+        261.5,
+        392
+      ],
+      "closed": [
+        261.5,
+        392,
+        418
+      ],
+      "root": [
+        281,
+        330
+      ],
+      "tip": [
+        86,
+        377
+      ]
+    },
+    "after": {
+      "upper": [
+        261.5,
+        386
+      ],
+      "closed": [
+        261.5,
+        386,
+        425
+      ],
+      "root": [
+        284,
+        328
+      ],
+      "tip": [
+        86,
+        387
+      ]
+    }
+  },
+  "keyframes": {
+    "0": {
+      "eyelid": {
+        "roi": [
+          199,
+          331,
+          266,
+          422
+        ],
+        "sourceEdit": {
+          "max_rgb": 40,
+          "pixels_gt2": 87
+        },
+        "staleVsRebound": 0
+      },
+      "strand": {
+        "roi": [
+          27,
+          304,
+          142,
+          382
+        ],
+        "sourceEdit": {
+          "max_rgb": 80,
+          "pixels_gt2": 23
+        },
+        "staleVsRebound": 0
+      }
+    },
+    "0.85": {
+      "eyelid": {
+        "roi": [
+          199,
+          325,
+          272,
+          420
+        ],
+        "sourceEdit": {
+          "max_rgb": 167,
+          "pixels_gt2": 478
+        },
+        "staleVsRebound": 455
+      },
+      "strand": {
+        "roi": [
+          21,
+          293,
+          136,
+          371
+        ],
+        "sourceEdit": {
+          "max_rgb": 92,
+          "pixels_gt2": 645
+        },
+        "staleVsRebound": 654
+      }
+    },
+    "1.02": {
+      "eyelid": {
+        "roi": [
+          200,
+          324,
+          273,
+          418
+        ],
+        "sourceEdit": {
+          "max_rgb": 208,
+          "pixels_gt2": 491
+        },
+        "staleVsRebound": 491
+      },
+      "strand": {
+        "roi": [
+          21,
+          289,
+          136,
+          367
+        ],
+        "sourceEdit": {
+          "max_rgb": 119,
+          "pixels_gt2": 686
+        },
+        "staleVsRebound": 694
+      }
+    },
+    "1.2": {
+      "eyelid": {
+        "roi": [
+          200,
+          323,
+          274,
+          418
+        ],
+        "sourceEdit": {
+          "max_rgb": 218,
+          "pixels_gt2": 884
+        },
+        "staleVsRebound": 885
+      },
+      "strand": {
+        "roi": [
+          22,
+          287,
+          137,
+          365
+        ],
+        "sourceEdit": {
+          "max_rgb": 126,
+          "pixels_gt2": 701
+        },
+        "staleVsRebound": 709
+      }
+    },
+    "3.55": {
+      "eyelid": {
+        "roi": [
+          204,
+          326,
+          265,
+          421
+        ],
+        "sourceEdit": {
+          "max_rgb": 210,
+          "pixels_gt2": 639
+        },
+        "staleVsRebound": 639
+      },
+      "strand": {
+        "roi": [
+          52,
+          296,
+          167,
+          374
+        ],
+        "sourceEdit": {
+          "max_rgb": 133,
+          "pixels_gt2": 664
+        },
+        "staleVsRebound": 670
+      }
+    },
+    "5": {
+      "eyelid": {
+        "roi": [
+          199,
+          331,
+          266,
+          422
+        ],
+        "sourceEdit": {
+          "max_rgb": 40,
+          "pixels_gt2": 87
+        },
+        "staleVsRebound": 0
+      },
+      "strand": {
+        "roi": [
+          27,
+          304,
+          142,
+          382
+        ],
+        "sourceEdit": {
+          "max_rgb": 80,
+          "pixels_gt2": 23
+        },
+        "staleVsRebound": 0
+      }
+    }
+  },
+  "topology": {
+    "topologyRejected": "附着路径拓扑改变，请把几何编辑与 binding.rebind 放入同一 batch native-path-366",
+    "wrongOwnerRejected": "请使用当前眼睑或发束所属的源路径执行 binding.rebind",
+    "deleteRejected": "对象仍有关联绑定，请先解绑 native-path-366",
+    "transactionRebound": true
+  },
+  "reopenedEditorPlayerExact": true,
+  "equivalentSvgTransform": {
+    "0": {
+      "max_rgb": 27,
+      "pixels_gt2": 29
+    },
+    "0.6": {
+      "max_rgb": 3,
+      "pixels_gt2": 1
+    },
+    "1": {
+      "max_rgb": 2,
+      "pixels_gt2": 0
+    }
+  },
+  "baseline": {
+    "commit": "43b76c2",
+    "equivalentSvgTransform": {
+      "0": {
+        "max_rgb": 117,
+        "pixels_gt2": 160
+      },
+      "0.6": {
+        "max_rgb": 237,
+        "pixels_gt2": 1768
+      },
+      "1": {
+        "max_rgb": 210,
+        "pixels_gt2": 782
+      }
+    }
+  }
+}

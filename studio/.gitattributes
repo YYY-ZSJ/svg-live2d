@@ -3,3 +3,5 @@
 *.css text eol=lf
 *.html text eol=lf
 examples/mouse-head-source/character.svg text eol=lf
+# The evaluation uses the original downloaded bytes, including its original line endings.
+examples/holdout/third/Magicgirl.svg -text -whitespace

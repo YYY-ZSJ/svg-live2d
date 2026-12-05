@@ -34,3 +34,11 @@ export async function importSvgFile(file) {
     rig:{bone:null,surfaces:[],eyes:[],strands:[],occlusion:[],physics:[],parameters:{}},animation:{duration:4,tracks:{}},
     pose:{},revision:0,history:{cursor:0,entries:[]},provenance:{source:'imported-svg'}};
 }
+export function readBase64File(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result.slice(reader.result.indexOf(',')+1));
+    reader.onerror=()=>reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}

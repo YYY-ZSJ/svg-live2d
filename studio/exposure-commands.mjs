@@ -1,0 +1,72 @@
+import {nodePath,setValue,listSplice} from './change-data.mjs';
+import {validNewId,assertCanRemove} from './vector-references.mjs';
+import {pointsOf} from './path-data.mjs';
+import {exposureFingerprint} from './exposure-input.mjs';
+
+const allowedGradient=new Set(['id','href','gradientUnits','gradientTransform','x1','y1','x2','y2','cx','cy','r','fx','fy','fr']);
+function patchNodes(index,proposal) {
+  const {id,d,transform,paint}=proposal;validNewId(index,id);
+  if(typeof d!=='string'||!/^M[-+\d.]/.test(d)||/[^MLZ\d. eE+\-]/.test(d)||!pointsOf(d).length)throw Error('补片需是已检查的闭合路径');
+  if(!Array.isArray(transform)||transform.length!==6||!transform.every(Number.isFinite))throw Error('材质空间无效');
+  const nodes=[];
+  if(paint.gradient){
+    const [tag,attrs]=paint.gradient;
+    if(!['linearGradient','radialGradient'].includes(tag)||!attrs||Object.keys(attrs).some(k=>!allowedGradient.has(k))||attrs.id!==id+'-paint'||!attrs.href?.startsWith('#')||!index.has(attrs.href.slice(1)))throw Error('补片渐变来源无效');
+    validNewId(index,attrs.id);validNewId(index,id+'-defs');nodes.push(['defs',{id:id+'-defs'},[tag,{...attrs}]]);
+  }
+  const fill=paint.fill,match=/^url\(#([^()'"\s]+)\)$/.exec(fill);
+  if(typeof fill!=='string'||(!match&&!/^(?:#[0-9a-f]+|[a-z]+|(?:rgba?|hsla?|color)\([\w\d., %/+()-]+\))$/i.test(fill)))throw Error('补片填色无效');
+  if(match&&!index.has(match[1])&&!(paint.gradient&&match[1]===id+'-paint'))throw Error('补片引用的材质不存在');
+  nodes.push(['path',{id,d,fill,'fill-rule':'evenodd',stroke:'none',transform:'matrix('+transform.join(' ')+')',style:`fill:${fill}!important;stroke:none!important;fill-rule:evenodd!important`}]);
+  return nodes;
+}
+
+export function validateExposure(model,index) {
+  const ids=new Set();
+  for(const record of model.exposures??[]){
+    const r=record.rule;
+    if(!r||r.id!==record.id||ids.has(r.id)||record.inferred!==true||!record.confirmation?.trim())throw Error('推定补片的归属记录无效');
+    ids.add(r.id);
+    if(!index.has(r.front)||index.get(r.back)?.[0]!=='g'||!index.has(r.material)||!record.objects?.every(id=>index.has(id)))throw Error('补片仍引用已移除的对象，请先解除该补片 '+r.id);
+    const a=nodePath(model,r.back);
+    for(const id of [r.material,r.id+'-completion']){
+      const path=nodePath(model,id);
+      if(!a.every((entry,i)=>entry===path[i]))throw Error('补片与材质必须属于同一个随动后件 '+r.id);
+    }
+  }
+}
+
+function removePatch(model,index,record) {
+  const removals=record.objects.map(id=>index.get(id));
+  for(let i=0;i<removals.length;i++){
+    const n=removals[i];
+    if(n?.[0]==='defs'&&n.slice(2).filter(Array.isArray).length>1)removals[i]=index.get(record.id+'-completion-paint');
+  }
+  const emptyScene=n=>{
+    if(!Array.isArray(n))return n;
+    return [n[0],n[1],...n.slice(2).filter(c=>!removals.includes(c)).map(emptyScene)];
+  };
+  const remaining={...model,source:{...model.source,svg:emptyScene(model.source.svg)}};
+  for(const n of removals)assertCanRemove(remaining,n);
+  const paths=removals.map(n=>nodePath(model,n[1].id));
+  paths.sort((a,b)=>{for(let i=2;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return b[i]-a[i];return b.length-a.length;});
+  return paths.map(path=>listSplice(model,path.slice(0,-1),path.at(-1),1));
+}
+
+export function planExposure(model,index,cmd) {
+  if(cmd.op!=='exposure.apply'&&cmd.op!=='exposure.remove')return null;
+  const records=model.exposures??[];
+  if(cmd.op==='exposure.remove'){
+    const n=records.findIndex(r=>r.id===cmd.id);if(n<0)throw Error('此补片不存在');
+    return [...removePatch(model,index,records[n]),listSplice(model,['exposures'],n,1)];
+  }
+  const c=cmd.candidate,r=c?.rule;
+  if(c?.schema!==1||!r||!c.proposal?.inferred||c.sourceRevision!==model.revision||c.sourceHash!==(model.source.sha256??null)||c.inputSha256!==exposureFingerprint(model))throw Error('补片候选过期或没有得到需补全的区域，请重新检查');
+  if(typeof cmd.note!=='string'||!cmd.note.trim()||!r.evidence?.trim())throw Error('请记录接触依据和本次确认');
+  if(records.some(p=>p.id===r.id)||c.proposal.id!==r.id+'-completion')throw Error('接触记录重复或 ID 不一致');
+  const p=nodePath(model,r.material),back=nodePath(model,r.back);
+  if(!index.has(r.front)||index.get(r.back)?.[0]!=='g'||index.get(r.material)?.[0]!=='path'||!back.every((v,i)=>v===p[i]))throw Error('接触部件及材质归属已改变');
+  const nodes=patchNodes(index,c.proposal),record={id:r.id,rule:r,objects:nodes.map(n=>n[1].id),inferred:true,confirmation:cmd.note,
+    sourceRevision:c.sourceRevision,sourceHash:c.sourceHash,inputSha256:c.inputSha256,referencePose:c.referencePose,grid:c.grid,samples:c.samples,missingUnion:c.missingUnion,unsupported:c.unsupported};
+  return [listSplice(model,p.slice(0,-1),p.at(-1),0,nodes),model.exposures?listSplice(model,['exposures'],records.length,0,[record]):setValue(model,['exposures'],[record])];
+}

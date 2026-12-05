@@ -8,6 +8,8 @@ import {validateModeling} from './modeling-check.mjs';
 import {planModeling} from './modeling-commands.mjs';
 import {modelingFixture} from './test_modeling_fixture.mjs';
 import {cageMotion} from './skin-surface.mjs';
+import {arcTable,makeCurveRig,curveEdge} from './skin-curve.mjs';
+import {curveFixture} from './test_modeling_curve_fixture.mjs';
 
 const m=modelingFixture(),index=indexTree(m.source.svg),apply=cmd=>{
   const ds=planModeling(m,index,cmd);ds.forEach(d=>applyDataChange(m,d,'after'));return ds;
@@ -48,4 +50,23 @@ apply({op:'constraint.remove',id:'reach'});
 apply({op:'constraint.set',value:{id:'mirror',type:'copy',bone:'lower',from:'upper',channels:['angle'],offset:{angle:5}}});
 equal(at(makeSkeleton(m.rig)({...m.pose,turn:10}).world.get('lower'),[0,0]),[25+49*Math.cos(Math.PI/18),50+49*Math.sin(Math.PI/18)]);
 apply({op:'slot.select',id:'wardrobe',choice:'ochre'});assert.equal(m.rig.slots[0].active,'ochre');
+const puppet=curveFixture(),curveIndex=indexTree(puppet.source.svg),graph=makeCurveRig(puppet.rig);
+validateModeling(puppet.rig,curveIndex);
+const line=ps=>Math.atan2(ps[1][1]-ps[0][1],ps[1][0]-ps[0][0]);
+for (const wind of [0,1,-1,.31,.62,0]){
+  const posed=graph.solve({wind});
+  for (const id of ['upper','lower']){
+    const c=graph.items.get(id),parent=posed.get('trunk'),own=posed.get(id);
+    const expected=curveEdge(parent.vertices,c.station,c.source.parent.span);
+    own.vertices.slice(0,2).forEach((p,i)=>equal(p,expected[i]));
+    const parentAngle=line(parent.centers.slice(-2)),restAngle=line(graph.items.get('trunk').rest.slice(-2));
+    assert.ok(Math.abs((line(own.centers)-parentAngle)-(line(c.rest)-restAngle))<1e-7);
+    if(!wind)own.vertices.forEach((p,i)=>equal(p,c.mesh.vertices[i]));
+  }
+}
+const samples=arcTable([[0,0],[18,37],[42,-15],[66,4]],.13);
+assert.ok(samples.points.length>10&&samples.error<=.13);
+const restore=apply({op:'skin.weight',id:'woven',vertex:3,bone:'upper',weight:.25});
+assert.ok(Math.abs(m.rig.skins[0].vertexWeights[3].upper-.25)<1e-9);
+restore.forEach(d=>applyDataChange(m,d,'before'));
 console.log('已通过骨骼、双骨 IK、局部约束、权重、二参数修正、折叠诊断和建模命令回归');

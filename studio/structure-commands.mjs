@@ -1,8 +1,14 @@
 import {setValue} from './change-data.mjs';
 import {svgStructure} from './structure-svg.mjs';
+import {makeSkeleton} from './skeleton.mjs';
+import {curveProposal,curveIdFor} from './modeling-structure-bind.mjs';
+import {at,invert,mul} from './geometry.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
 
 const supported=new Set(['skin','body','face','hair','strand','clothing','accessory','unknown','background']);
 const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]<=a[2]&&a[1]<=a[3];
+// A null fingerprint records an older decision whose source cannot be established.
+const reviewFingerprint=(review,structure)=>Object.hasOwn(review??{},'sourceFingerprint')?review.sourceFingerprint:structure?.sourceFingerprint??null;
 export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
   if(s.schema!==1||s.space!=='svg-rest-user'||s.sourceHash!==model.source.sha256||!Array.isArray(s.parts))throw Error('结构数据版本、坐标或原图不符');
@@ -13,6 +19,9 @@ export function checkStructure(model,index) {
     if(!Array.isArray(p.targets)||!p.targets.length||!Array.isArray(p.visible?.targets)||!Array.isArray(p.completion?.targets)||
       ![...p.targets,...p.visible.targets,...p.completion.targets].every(id=>index.has(id)))throw Error('部件引用的 SVG 对象丢失 '+p.id);
     if(p.bounds&&!interval(p.bounds))throw Error('部件范围无效 '+p.id);
+    for(const axis of [...(p.axis?[p.axis]:[]),...(p.anchorCandidates??[])]) {
+      if(![axis.root,axis.tip].every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)))throw Error('附着轴无效 '+p.id);
+    }
     if(!Array.isArray(p.evidence)||!Number.isFinite(p.confidence)||p.confidence<0||p.confidence>1)throw Error('缺少部件归属依据 '+p.id);
   }
   const byId=new Map(s.parts.map(p=>[p.id,p]));
@@ -26,13 +35,30 @@ export function planStructure(model,index,cmd) {
   if(cmd.op==='structure.analyze'||cmd.op==='structure.import') {
     const next=cmd.op==='structure.analyze'?svgStructure(model):structuredClone(cmd.value);
     if(next.sourceHash!==model.source.sha256 || next.sourceRevision!==model.revision)throw Error('结构候选的输入工程已变更，请重新分析');
+    if(cmd.op==='structure.import'){
+      if(!next.sourceFingerprint)throw Error('旧候选缺少源指纹，请对当前工程重新分析');
+      if(next.sourceFingerprint!==sourceFingerprint(model))throw Error('候选与当前 SVG、画幅或资源内容不同，请重新分析');
+    }
     const confirmed=new Map((model.structure?.parts??[]).filter(p=>['confirmed','rejected'].includes(p.status)).map(p=>[p.id,p]));
     next.parts=next.parts.map(p=>{
       const old=confirmed.get(p.id);
       if(!old||old.targets.join('\n')!==p.targets.join('\n'))return p;
-      return {...p,...old,latestInference:{kind:p.kind,confidence:p.confidence,evidence:p.evidence}};
+      return {...p,...old,confirmation:{...old.confirmation,sourceFingerprint:reviewFingerprint(old.confirmation,model.structure)},
+        latestInference:{kind:p.kind,confidence:p.confidence,evidence:p.evidence}};
+    });
+    const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));
+    next.connections=(next.connections??[]).map(c=>{
+      const prior=reviewed.get(c.id);
+      return prior&&prior.part===c.part&&prior.owner===c.owner?{...c,status:prior.status,
+        review:{...prior.review,sourceFingerprint:reviewFingerprint(prior.review,model.structure)}}:c;
     });
     return [setValue(model,['structure'],next)];
+  }
+  if(cmd.op==='structure.connection'){
+    const s=model.structure,i=cmd.id?(s?.connections??[]).findIndex(c=>c.id===cmd.id):cmd.index;
+    if(!s || !Number.isInteger(i)||i<0||i>=(s.connections??[]).length||!['confirmed','rejected','candidate'].includes(cmd.status))throw Error('连接复核目标或状态无效');
+    const next={...s.connections[i],status:cmd.status,review:{note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
+    return [setValue(model,['structure','connections',i],next)];
   }
   if(cmd.op!=='structure.confirm'&&cmd.op!=='structure.reject')return null;
   const parts=model.structure?.parts??[],i=parts.findIndex(p=>p.id===cmd.id);
@@ -40,20 +66,32 @@ export function planStructure(model,index,cmd) {
   const old=parts[i], value=cmd.value??{}, allowed=['kind','owner','targets','axis','completion','bounds','visible'];
   if(Object.keys(value).some(k=>!allowed.includes(k)))throw Error('未识别的局部确认字段');
   const inference=old.inference??{kind:old.kind,confidence:old.confidence,evidence:old.evidence};
-  const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:{source:'local-review',note:String(cmd.note??''),revision:model.revision}};
+  const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:{source:'local-review',note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
   return [setValue(model,['structure','parts',i],record)];
 }
 // Generated proposals are ordinary document commands. Preview, batch commit and undo use the same path.
 export function bindingProposal(model,cmd) {
   const part=model.structure?.parts.find(p=>p.id===cmd.id);
   if(!part||part.status==='rejected'||part.kind==='unknown'||part.kind==='background')throw Error('请先确认该部件的可动归属');
+  if(reviewFingerprint(part.confirmation,model.structure)!==sourceFingerprint(model))throw Error('部件的几何、画幅或资源依据已变更或缺失，请重新分析或局部确认此部件');
+  const control=cmd.control??'rigid',id='auto/'+part.id,param=cmd.parameter??'motion',commands=[];
+  if(!['rigid','curve'].includes(control))throw Error('绑定方式应为 rigid 或 curve');
+  if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,label:param,unit:'°'},initial:0});
+  if(control==='curve')return commands.concat(curveProposal(model,part,cmd,id,param));
+  for(const target of part.targets){const cid=curveIdFor(part,target);if((model.rig.curves??[]).some(c=>c.id===cid))commands.push({op:'curve.remove',id:cid});}
   const axis=part.axis??(part.bounds&&{root:[(part.bounds[0]+part.bounds[2])/2,part.bounds[1]],tip:[(part.bounds[0]+part.bounds[2])/2,part.bounds[3]],basis:'extent-hypothesis'});
   if(!axis)throw Error('缺少几何依据，局部确认中可指定 axis.root 和 axis.tip');
-  const [x,y]=axis.root, length=Math.hypot(axis.tip[0]-x,axis.tip[1]-y);
+  let root=axis.root,tip=axis.tip;
+  const parent=cmd.parentBone??null;
+  if(parent){
+    const {world,delta}=makeSkeleton(model.rig)(model.pose);
+    if(!world.has(parent))throw Error('运动父骨不存在 '+parent);
+    const toLocal=mul(invert(world.get(parent)),delta.get(parent));
+    root=at(toLocal,root);tip=at(toLocal,tip);
+  }
+  const [x,y]=root, length=Math.hypot(tip[0]-x,tip[1]-y);
   if(!Number.isFinite(length)||length<=0)throw Error('轴线长度无效');
-  const id='auto/'+part.id, param=cmd.parameter??'motion', commands=[];
-  if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,label:param,unit:'°'},initial:0});
-  commands.push({op:'skeleton.set',value:{id,parent:null,x,y,angle:Math.atan2(axis.tip[1]-y,axis.tip[0]-x)*180/Math.PI,length,drivers:{angle:[{parameter:param,gain:cmd.gain??1}]},evidence:axis.basis}});
+  commands.push({op:'skeleton.set',value:{id,parent,x,y,angle:Math.atan2(tip[1]-y,tip[0]-x)*180/Math.PI,length,drivers:{angle:[{parameter:param,gain:cmd.gain??1}]},evidence:axis.basis}});
   for(const target of part.targets)commands.push({op:'skin.set',value:{id:id+'/'+target,target,weights:{[id]:1},evidence:part.status}});
   return commands;
 }

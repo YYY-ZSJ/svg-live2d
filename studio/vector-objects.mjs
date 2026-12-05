@@ -3,7 +3,7 @@ import {copyId,copiedTree,externalCopyStyles,validNewId,assertCanRemove} from '.
 import {parseTransform,changedParentTransform} from './vector-transform.mjs';
 import {pointsOf} from './path-data.mjs';
 
-export const shapeTags=['path','rect','circle','ellipse','line','polygon','polyline','use','text','g','defs','linearGradient','radialGradient','pattern','clipPath','mask','stop','style'];
+export const shapeTags=['path','rect','circle','ellipse','line','polygon','polyline','use','image','text','g','defs','linearGradient','radialGradient','pattern','clipPath','mask','stop','style'];
 const containers=new Set(['svg','g','defs','pattern','clipPath','mask','symbol','a','switch','marker']);
 const gradients=new Set(['linearGradient','radialGradient']);
 const samePath=(a,b)=>a.length===b.length && a.every((k,i)=>k===b[i]);

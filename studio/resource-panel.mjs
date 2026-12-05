@@ -1,11 +1,5 @@
 import {resourceInfo} from './resource-commands.mjs';
-
-function readBytes(file) {
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();reader.onload=()=>resolve(reader.result.slice(reader.result.indexOf(',')+1));
-    reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file);
-  });
-}
+import {readBase64File} from './import-browser.mjs';
 
 export function mountResourcePanel({host,model,index,selected,dispatch,notify}) {
   host.innerHTML='<details><summary>工程资源</summary><label>已有资源<select data-r="list"></select></label><label>原 SVG 中的资源 URI<input data-r="uri"></label><label>本地文件<input type="file" data-r="file"></label><label>MIME 类型<input data-r="mime"></label><button data-r="write">导入或替换资源</button> <button data-r="remove">移除资源</button><p><output data-r="info" style="overflow-wrap:anywhere"></output></p><label>图像对象<select data-r="target"></select></label><button data-r="attach">引用当前资源</button> <button data-r="detach">解除对象引用</button></details>';
@@ -36,7 +30,7 @@ export function mountResourcePanel({host,model,index,selected,dispatch,notify}) 
   function action(id,fn){el(id).onclick=async()=>{try{await fn();}catch(e){notify(e.message);}};}
   action('write',async()=>{
     const uri=el('uri').value.trim(),file=el('file').files[0];if(!file)throw Error('请先选择本地文件');
-    await dispatch({op:'resource-set',uri,mime:el('mime').value.trim(),data:await readBytes(file)});
+    await dispatch({op:'resource-set',uri,mime:el('mime').value.trim(),data:await readBase64File(file)});
     refresh();el('list').value=uri;el('file').value='';show();
   });
   action('remove',async()=>{await dispatch({op:'resource-remove',uri:el('list').value});refresh();});

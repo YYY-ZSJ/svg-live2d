@@ -1,3 +1,4 @@
+// Independent verifier invoked with an unpacked third-party SDK and two explicit files.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';

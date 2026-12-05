@@ -6,6 +6,44 @@ const near=(a,b)=>Math.abs(a-b)<=1e-7;
 export const nearUnit=m=>m.every((n,i)=>near(n,unit[i]));
 const frame=([a,b,c])=>[b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1],...a];
 const areaTolerance=1e-8;
+const edgeKey=(a,b)=>Math.min(a,b)+','+Math.max(a,b);
+const pickRegions=new WeakMap();
+
+// SVG masks affect paint, but SVG hit testing also returns transparent parts of masked copies.
+export function pickedSource(svg,event,index) {
+  if(!pickRegions.has(event.target))return index.has(event.target.id)?event.target.id:null;
+  const point=new DOMPoint(event.clientX,event.clientY);
+  for(const hit of svg.ownerDocument.elementsFromPoint(point.x,point.y)) {
+    if(!svg.contains(hit))continue;
+    const region=pickRegions.get(hit);
+    if(!region){if(index.has(hit.id))return hit.id;continue;}
+    const screen=region.piece.getScreenCTM();
+    if(screen&&region.polygon.isPointInFill(point.matrixTransform(screen.inverse())))return region.source;
+  }
+  return null;
+}
+
+function meshPerimeter(triangles) {
+  const counts=new Map();
+  for(const t of triangles)for(let i=0;i<3;i++){const k=edgeKey(t[i],t[(i+1)%3]);counts.set(k,(counts.get(k)??0)+1);}
+  return new Set([...counts].filter(([,n])=>n===1).map(([key])=>key));
+}
+// A one-device-pixel apron on outer edges lets the authored silhouette provide its own antialias.
+// Internal edges retain exactly one owner, including at vertices shared by three or more triangles.
+function coverageTriangle(points,outer,screen,back) {
+  if(!outer.some(Boolean))return points;
+  const p=points.map(q=>at(screen,q)),orientation=Math.sign(signedArea(p))||1;
+  const edges=p.map((a,j)=>{
+    const b=p[(j+1)%3],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);
+    if(l<1e-7)return [0,0,0];
+    const nx=y/l*orientation,ny=-x/l*orientation;
+    return [nx,ny,nx*a[0]+ny*a[1]+(outer[j]?1/(globalThis.devicePixelRatio||1):0)];
+  });
+  return p.map((q,i)=>{
+    const [x,y,d]=edges[(i+2)%3],[u,v,e]=edges[i],det=x*v-y*u;
+    return Math.abs(det)<1e-7?points[i]:at(back,[(d*v-y*e)/det,(x*e-d*u)/det]);
+  });
+}
 
 export function cageMotion(mesh,posed) {
   const triangles=mesh.triangles.map(inds=>inds.map(i=>posed[i]));
@@ -21,22 +59,29 @@ export function cageMotion(mesh,posed) {
 export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances) {
   const holder=element('g',{id:fresh(),'data-model-surface':node.id}), tiles=element('g',{style:'isolation:isolate'});
   const hiddenSource=element('g',{display:'none'}), pieces=[];
-  const localInverse=invert(local);
+  const localInverse=invert(local),perimeter=meshPerimeter(mesh.triangles);
   for (const t of mesh.triangles) {
-    const clipId=fresh(),clip=element('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
-    const points=t.map(i=>at(local,mesh.vertices[i]).join(',')).join(' ');
-    clip.append(element('polygon',{points,'shape-rendering':'crispEdges'}));defs.append(clip);
-    const piece=element('g',{style:'mix-blend-mode:plus-lighter'}),window=element('g',{'clip-path':'url(#'+clipId+')'});
-    window.append(element('use',{href:'#'+node.id,'data-model-object':node.id}));
-    piece.append(window);tiles.append(piece);pieces.push(piece);
+    const clipId=fresh(),clip=element('mask',{id:clipId,'mask-type':'alpha',maskContentUnits:'userSpaceOnUse'});
+    const polygon=element('polygon',{fill:'white','shape-rendering':'crispEdges'});clip.append(polygon);defs.append(clip);
+    const piece=element('g',{mask:'url(#'+clipId+')'}),mapping=element('g');
+    const instance=element('use',{href:'#'+node.id,'data-model-object':node.id});
+    mapping.append(instance);pickRegions.set(instance,{source:node.id,piece,polygon});
+    const outer=t.map((v,i)=>perimeter.has(edgeKey(v,t[(i+1)%3])));
+    piece.append(mapping);tiles.append(piece);pieces.push({mapping,polygon,t,outer});
   }
   holder.append(hiddenSource,tiles);
   return {
-    apply(matrices) {
+    apply(matrices,vertices) {
       if (!holder.parentNode) {
         node.before(holder);hiddenSource.append(node);appearance.apply();instances.forEach(set=>set(holder.id));
       }
-      pieces.forEach((el,i)=>transform(el,mul(local,mul(matrices[i],localInverse))));
+      // All neighbouring clips use the identical destination vertex, in one parent space.
+      // Computing separate transformed rest clips can leave subpixel cracks between them.
+      const coords=vertices.map(p=>at(local,p)),view=holder.parentElement.getScreenCTM(),screen=[view.a,view.b,view.c,view.d,view.e,view.f],back=invert(screen);
+      pieces.forEach(({mapping,polygon,t,outer},i)=>{
+        polygon.setAttribute('points',coverageTriangle(t.map(j=>coords[j]),outer,screen,back).map(p=>p.join(',')).join(' '));
+        transform(mapping,mul(local,mul(matrices[i],localInverse)));
+      });
     },
     clear() {
       if (!holder.parentNode) return;

@@ -1,5 +1,6 @@
 import {orderedBones} from './skeleton.mjs';
 import {signedArea} from './keyforms.mjs';
+import {checkCurveDefinitions} from './skin-curve-check.mjs';
 
 const finite=Number.isFinite;
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
@@ -9,7 +10,7 @@ function check(ok,message) { if (!ok) throw Error(message); }
 const ids=list=>new Set(list.map(v=>v.id));
 const strictlyIncreasing=list=>list.every((v,i)=>!i||v>list[i-1]);
 const drawable=new Set(['g','path','rect','circle','ellipse','line','polygon','polyline','image','use','text']);
-export const modelingCollections={skeleton:'bones',skin:'skins',form:'forms',constraint:'constraints',slot:'slots',order:'orders'};
+export const modelingCollections={skeleton:'bones',skin:'skins',curve:'curves',form:'forms',constraint:'constraints',slot:'slots',order:'orders'};
 
 export function checkCage(cage) {
   check(Array.isArray(cage?.vertices)&&cage.vertices.length>=3&&cage.vertices.every(pair),'网格顶点无效');
@@ -86,6 +87,7 @@ export function validateModeling(rig,index) {
   }
   const bones=rig.bones??[],boneIds=ids(bones),byId=new Map(bones.map(b=>[b.id,b]));
   orderedBones(bones);
+  checkCurveDefinitions(rig,index,checkCage);
   for (const b of bones) {
     check([b.x,b.y,b.angle,b.length].every(finite)&&b.length>0,'骨骼坐标、角度或长度无效 '+b.id);
     checkDrivers(b.drivers,rig,['x','y','angle']);

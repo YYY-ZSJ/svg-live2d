@@ -1,4 +1,4 @@
-import {at,closedLidMatrix,mix,smooth,unit} from './geometry.mjs';
+import {at,closedLidMatrix,invert,mix,mul,smooth,unit} from './geometry.mjs';
 import {element,transform,wrap} from './svg-dom.mjs';
 
 // Read the true lower boundary from the author's editable sclera. Rebuilt when the drawing changes.
@@ -22,12 +22,27 @@ function heightAt(pts,x) {
   const [a,b]=pts.slice(i-1,i+1);
   return mix(a[1],b[1],Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0]))));
 }
-export function bindEye(def, get, defs, id) {
-  const m=def.members, lower=lowerBoundary(get(def.aperture)), closed=closedLidMatrix(def.closedAnchors);
-  const clip=element('clipPath',{id,clipPathUnits:'userSpaceOnUse'}), windowPath=element('path');
-  clip.append(windowPath);defs.append(clip);
-  const bind=ids=>ids.map(name=>wrap(get(name)));
+export function bindEye(def, get, defs, id, wrapBound=wrap) {
+  const aperture=get(def.aperture), m=def.members, lower=lowerBoundary(aperture), closed=closedLidMatrix(def.closedAnchors);
+  const reference=aperture.getScreenCTM(),windows=new Map();
+  const bind=ids=>ids.map(name=>{
+    const el=wrapBound(get(name)),m=el.getScreenCTM().inverse().multiply(reference);
+    const fromEye=[m.a,m.b,m.c,m.d,m.e,m.f];
+    return {el,fromEye,toEye:invert(fromEye)};
+  });
   const eyeball=bind([...m.white,...m.iris,...m.light]), upper=bind(m.upper), lowerLash=bind(m.lower), brow=bind(m.brow);
+  // A clip is evaluated in its recipient's user space. Reuse one window per distinct coordinate basis.
+  for(const recipient of eyeball) {
+    const key=recipient.fromEye.map(n=>+n.toFixed(9)).join(',');
+    if(!windows.has(key)) {
+      let clipId=id;
+      for(let i=1;defs.ownerSVGElement.getElementById(clipId);i++)clipId=id+'-'+i;
+      const clip=element('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'}),path=element('path');
+      transform(path,recipient.fromEye);clip.append(path);defs.append(clip);windows.set(key,{path,clipId});
+    }
+    recipient.clipId=windows.get(key).clipId;
+  }
+  const inParent=(target,matrix)=>transform(target.el,mul(target.fromEye,mul(matrix,target.toEye)));
   const xMin=Math.min(lower[0][0],def.restUpper[0][0])-2,xMax=Math.max(lower.at(-1)[0],def.restUpper.at(-1)[0])+2;
   const columns=Array.from({length:Math.ceil(xMax-xMin)+1},(_,i)=>{
     const x=xMin+i, top=heightAt(def.restUpper,x);
@@ -37,22 +52,25 @@ export function bindEye(def, get, defs, id) {
   return function draw(k) {
     if(k===previous) return; previous=k;
     const upperProgress=1-Math.pow(1-k,1.28), lowerProgress=k**2.05;
-    for(const el of upper) transform(el,unit.map((v,i)=>mix(v,closed[i],upperProgress)));
-    for(const el of lowerLash) {
-      transform(el,[1,0,0,1,0,-(lower[Math.floor(lower.length/2)][1]-columns[Math.floor(columns.length/2)][3])*lowerProgress]);
+    const upperMatrix=unit.map((v,i)=>mix(v,closed[i],upperProgress));
+    for(const target of upper) inParent(target,upperMatrix);
+    for(const target of lowerLash) {
+      const el=target.el;
+      inParent(target,[1,0,0,1,0,-(lower[Math.floor(lower.length/2)][1]-columns[Math.floor(columns.length/2)][3])*lowerProgress]);
       if(k) el.setAttribute('opacity',1-smooth((k-.35)/.61)); else el.removeAttribute('opacity');
     }
-    for(const el of brow) transform(el,[1,0,0,1,0,1.3*k]);
-    for(const el of eyeball) {
-      if(k) el.setAttribute('clip-path','url(#'+id+')');else el.removeAttribute('clip-path');
+    for(const target of brow) inParent(target,[1,0,0,1,0,1.3*k]);
+    for(const {el,clipId} of eyeball) {
+      if(k) el.setAttribute('clip-path','url(#'+clipId+')');else el.removeAttribute('clip-path');
     }
     if(!k) return;
-    if(k>=1) {windowPath.setAttribute('d','M0 0Z');return;}
+    if(k>=1) {for(const {path} of windows.values())path.setAttribute('d','M0 0Z');return;}
     const hi=[],lo=[],pad=2.5*(1-k);
     for(const [x,t,b,end] of columns) {
       const bottom=mix(b,end,lowerProgress)+pad;
       hi.push([x,Math.min(bottom,mix(t,end,upperProgress)-pad)]);lo.push([x,bottom]);
     }
-    windowPath.setAttribute('d','M'+hi.concat(lo.reverse()).map(p=>p[0]+','+p[1].toFixed(3)).join('L')+'Z');
+    const d='M'+hi.concat(lo.reverse()).map(p=>p[0]+','+p[1].toFixed(3)).join('L')+'Z';
+    for(const {path} of windows.values())path.setAttribute('d',d);
   };
 }

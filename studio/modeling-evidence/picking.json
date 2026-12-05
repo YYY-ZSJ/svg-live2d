@@ -1,0 +1,50 @@
+{
+  "posedClicks": [
+    {
+      "wind": 1,
+      "source": "hair-base",
+      "eventTarget": "use"
+    },
+    {
+      "wind": 1,
+      "source": "hair-fine",
+      "eventTarget": "use"
+    },
+    {
+      "wind": 1,
+      "source": "hair-long",
+      "eventTarget": "use"
+    },
+    {
+      "wind": 1,
+      "source": "paper",
+      "eventTarget": "use"
+    },
+    {
+      "wind": -1,
+      "source": "hair-base",
+      "eventTarget": "use"
+    },
+    {
+      "wind": -1,
+      "source": "hair-fine",
+      "eventTarget": "use"
+    },
+    {
+      "wind": -1,
+      "source": "hair-long",
+      "eventTarget": "use"
+    },
+    {
+      "wind": -1,
+      "source": "paper",
+      "eventTarget": "rect"
+    }
+  ],
+  "sourceEditPixelChange": {
+    "max_rgb": 138,
+    "pixels_gt2": 4868
+  },
+  "undoMaxRgb": 0,
+  "browser": "158.0.8127.91"
+}

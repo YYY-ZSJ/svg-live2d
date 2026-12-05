@@ -3,6 +3,7 @@ import {shapeTags} from './vector-objects.mjs';
 
 const shapeDefaults={
   path:{d:'M0 0 L30 0 L15 25 Z'}, rect:{width:'30',height:'20'}, circle:{r:'12',cx:'15',cy:'15'},
+  image:{width:'64',height:'64'},
   ellipse:{rx:'16',ry:'9',cx:'16',cy:'10'}, line:{x2:'30',y2:'20',stroke:'#333'},
   polygon:{points:'0,20 15,0 30,20'}, polyline:{points:'0,20 15,0 30,20',fill:'none',stroke:'#333'},
   pattern:{width:'12',height:'12',patternUnits:'userSpaceOnUse'},mask:{maskUnits:'userSpaceOnUse'}

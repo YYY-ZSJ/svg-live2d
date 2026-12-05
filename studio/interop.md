@@ -1,6 +1,6 @@
 # 外部格式交换
 
-在 Studio 的「外部格式交换」中选择外部 JSON，通过「检查可转换内容」查看缺失范围与逐项损失。导入是一项可撤销的文档事务。导出会下载第三方格式的 JSON。命令行和界面调用同一适配器。
+在 Studio 的「外部格式交换」中选择外部 JSON，通过「检查可转换内容」查看缺失范围与逐项损失。导入是一项可撤销的文档事务。导出会下载第三方格式的 JSON。命令行和界面调用同一适配器。检查时生成的命令保存工程版本 `expectRevision` 和 SVG、观察画幅、资源的 `expectSourceFingerprint`。若提交时出现冲突，可重新检查当前工程后导入。
 
 ```powershell
 node studio/interop-cli.mjs import cubism-cdi3 source.json artist.cdi3.json linked.json ranges.json
@@ -32,5 +32,7 @@ node studio/interop-cli.mjs export spine-4.2 animation.json portable.json
 ## 复核
 
 - `node --test studio/test_interop.mjs` 检查元数据往返、坐标换算、两骨世界姿态、曲线、附件切换和保存后的撤销。
+- `node --test studio/test_project.mjs` 通过独立 CLI 进程检查同一版本的几何、画幅、资源字节及解码类型分支，核对草案与实际提交、另存重开、撤销重做，以及非零中立值在骨骼和叠加片段中的结果。源指纹包含资源 URI、SHA-256 和 MIME。使用旧指纹的候选文件需要重新提取。旧工程中的人工决定可保留，在「结构分析与局部确认」复核相应部件即可继续绑定。
+- 在 studio 目录运行 `python -m unittest test_interop_ui` 可经离线编辑器实际选择 cdi3 文件、检查候选、导入、下载导出文件并撤销。
 - `python studio/test_interop_official.py --online` 下载并校验固定 SHA-256 的官方样例，以及固定 SHA-512 的官方 npm 读取器。第三方材料保存在临时目录。也可用 `--assets DIR` 提供同内容文件。Hiyori 的 70 项参数、12 个组和 26 个部件的显示数据逐字段相等。没有另给范围，70 项均列为待提供。 [固定 Hiyori 数据](https://github.com/Live2D/CubismWebSamples/blob/b1de66b0b1f1cb881d95fb6158622aeb6a2827bd/Samples/Resources/Hiyori/Hiyori.cdi3.json)
 - 官方 coin 案例转换了 7 根骨、5 个槽、7 个 region 和 1 个片段。官方 Spine Core 4.2.22 独立读回导出，在 17 个时间点与原生求值的世界矩阵分量最大误差为 0.000031。这个检查用矩形登记区域 ID，覆盖引用和尺寸。槽位染色、clipping、scale、rgba 与 drawOrder 等 11 项列在转换报告。完整原始纹理画面和 Spine 商业编辑器打开的结果未验收。 [固定 coin 数据](https://github.com/EsotericSoftware/spine-runtimes/blob/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples/coin/export/coin-pro.json)

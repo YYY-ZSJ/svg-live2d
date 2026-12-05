@@ -6,12 +6,28 @@ import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
-export async function analyzeSnapshot(model) {
+async function inWorkspace(run) {
   const scratch=await fs.mkdtemp(path.join(os.tmpdir(),'svg-studio-vision-'));
-  try{
+  try{return await run(scratch);}
+  finally {await fs.rm(scratch,{recursive:true,force:true});}
+}
+const runVision=args=>execute(process.env.PYTHON??'python',['-B','-X','utf8',program,...args],{windowsHide:true,maxBuffer:1024*1024});
+export function analyzeSnapshot(model) {
+  return inWorkspace(async scratch=>{
     const project=path.join(scratch,'source.json'),candidate=path.join(scratch,'candidate.json');
     await fs.writeFile(project,JSON.stringify(model),'utf8');
-    await execute(process.env.PYTHON??'python',['-B','-X','utf8',program,project,candidate],{windowsHide:true,maxBuffer:1024*1024});
+    await runVision([project,candidate]);
     return JSON.parse(await fs.readFile(candidate,'utf8'));
-  } finally {await fs.rm(scratch,{recursive:true,force:true});}
+  });
+}
+export function reconstructRaster({data,title,maxSide=640}) {
+  if(typeof data!=='string'||!data.length||typeof title!=='string'||!title.trim()||!Number.isSafeInteger(maxSide)||maxSide<64||maxSide>4096)throw Error('图片、工程名称或采样边长无效');
+  return inWorkspace(async scratch=>{
+    const input=path.join(scratch,'input.png'),project=path.join(scratch,'project.json'),candidate=path.join(scratch,'candidate.json');
+    await fs.writeFile(input,Buffer.from(data,'base64'));
+    await runVision([input,candidate,'--raster','--max-side',String(maxSide),'--project',project]);
+    const model=JSON.parse(await fs.readFile(project,'utf8'));
+    model.title=title.trim();
+    return model;
+  });
 }

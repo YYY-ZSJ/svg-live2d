@@ -16,10 +16,15 @@ export function digestBase64(data) {
   if (typeof data!=='string' || data.length%4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(data)) throw Error('资源字节必须为 base64');
   let bytes;
   try {bytes=atob(data);}catch{throw Error('资源 base64 数据无效');}
-  const h=[...initial],words=new Uint32Array(64),block=new Uint8Array(64),view=new DataView(block.buffer);
-  const length=bytes.length, padded=Math.ceil((length+9)/64)*64;
+  return hashBytes(bytes.length,i=>bytes.charCodeAt(i));
+}
+export function digestText(text) {
+  const bytes=new TextEncoder().encode(text);return hashBytes(bytes.length,i=>bytes[i]);
+}
+function hashBytes(length,read) {
+  const h=[...initial],words=new Uint32Array(64),block=new Uint8Array(64),view=new DataView(block.buffer),padded=Math.ceil((length+9)/64)*64;
   for (let start=0;start<padded;start+=64) {
-    for(let i=0;i<64;i++){const offset=start+i;block[i]=offset<length?bytes.charCodeAt(offset):offset===length?128:0;}
+    for(let i=0;i<64;i++){const offset=start+i;block[i]=offset<length?read(offset):offset===length?128:0;}
     if (start+64===padded){view.setUint32(56,Math.floor(length/0x20000000));view.setUint32(60,length*8);}
     for(let i=0;i<16;i++)words[i]=view.getUint32(4*i);
     for(let i=16;i<64;i++){

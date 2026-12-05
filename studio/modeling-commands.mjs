@@ -3,6 +3,7 @@ import {automaticWeights,paintWeight} from './skeleton.mjs';
 import {at,unit} from './geometry.mjs';
 import {regularCage} from './keyforms.mjs';
 import {modelingCollections,validateModeling} from './modeling-check.mjs';
+import {prepareCurve} from './modeling-curve-fit.mjs';
 
 function checkBounds(bounds) {
   if (!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||bounds[2]<=0||bounds[3]<=0) throw Error('自动权重需要源局部边界 [x,y,w,h]');
@@ -51,10 +52,11 @@ export function planModeling(model,index,cmd) {
   if (typeof id!=='string'||!id.length) throw Error('建模操作需要稳定 ID');
   const i=list.findIndex(e=>e.id===id);
   let value;
-  if (action==='set'||(name==='skin'&&action==='auto')) {
+  if (action==='set'||(name==='skin'&&action==='auto')||(name==='curve'&&action==='fromSpine')) {
     if (!cmd.value||typeof cmd.value!=='object'||Array.isArray(cmd.value)||(cmd.value.id!=null&&cmd.value.id!==id)) throw Error('建模条目需要一致的 ID 和配置');
     value={...structuredClone(cmd.value),id};
     if (action==='auto') value=makeAutoSkin(model,value,cmd);
+    if (name==='curve'&&(action==='fromSpine'||cmd.fit)) value=prepareCurve(model,index,cmd,value);
   } else {
     if (i<0) throw Error('找不到建模条目 '+id);
     if (action==='remove') value=null;

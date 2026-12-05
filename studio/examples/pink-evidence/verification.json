@@ -1,0 +1,57 @@
+{
+  "frames": 96,
+  "fps": 24,
+  "loop": {
+    "max_rgb": 0,
+    "pixels_gt2": 0
+  },
+  "heart": {
+    "material_probes": 576,
+    "covered_by_authored_skirt": 0,
+    "max_visible_rgb_error": 7,
+    "interior_grid_visible": 12044,
+    "interior_grid_occluded_by_real_skirt": 52
+  },
+  "hair_root_max_local_units": 1.2710574864626038e-13,
+  "ribbon_peak_inertial_degrees": 1.524073163152408,
+  "ribbon_peak_speed_deg_s": 12.380296824129957,
+  "seek_plus_readback_median_ms": 185.3,
+  "fringe_and_wrist": {
+    "active_extremes": 4,
+    "inactive_extremes": 4,
+    "max_mask_strand_error_screen_px": 3.322975425382951e-05,
+    "max_wrist_attachment_error_screen_px": 1.2860242816008146e-05
+  },
+  "temporary_hand_bound_foreground": {
+    "active_extremes": 4,
+    "inactive_extremes": 4,
+    "max_mask_strand_error_screen_px": 3.268912398261046e-05,
+    "max_wrist_attachment_error_screen_px": 1.2860242816008146e-05
+  },
+  "rest": {
+    "max_rgb": 0,
+    "pixels_gt2": 0
+  },
+  "rest_reference": "project editable source SVG",
+  "eye_roi": {
+    "max_rgb": 223,
+    "pixels_gt2": 973
+  },
+  "edit": {
+    "same_pose_edited_pixels": 332,
+    "undo_redo_pixels": "identical",
+    "reopened_player": {
+      "max_rgb": 0,
+      "pixels_gt2": 0
+    }
+  },
+  "file_sha256": "21580dec9a7bd5cc9b3587eeaf5258a9c37c26c12be6627fe16a4afb63478482",
+  "source_sha256": "cfb0d52db47e6cbd559803890011eafdae0393466045fb1990b82df6c9ef4988",
+  "video_sha256": "d7dae466371a47f93abdf7dc2a8cb50f1b496c84309f03627553cebde0d4ba6c",
+  "browser": "158.0.8127.91",
+  "viewport": [
+    561,
+    701
+  ],
+  "page_errors": []
+}

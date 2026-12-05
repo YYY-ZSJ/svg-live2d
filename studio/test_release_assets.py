@@ -1,6 +1,9 @@
 """Build a real two-project package and observe a relative image after moving it offline."""
 import hashlib
+import base64
 import json
+import subprocess
+import sys
 import tempfile
 from io import BytesIO
 from pathlib import Path
@@ -9,20 +12,26 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from import_svg import import_project
 from observe import browser_for
-from release import HERE,build
+from release import HERE,copy_source
 from test_release import opened,validate_zip,verify
 
 
 def run():
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp);src=tmp/'author';src.mkdir();assets=src/'paint';assets.mkdir()
-        Image.new('RGB',(5,7),'#de2978').save(assets/'角色.png')
+        Image.new('RGB',(5,7),'#cbc198').save(assets/'角色.png')
         svg=src/'art.svg';svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7"><image id="sheet" width="5" height="7" href="paint/%E8%A7%92%E8%89%B2.png"/></svg>',encoding='utf-8')
         project=src/'image.json';project.write_text(json.dumps(import_project(svg)),encoding='utf-8')
+        original=BytesIO();Image.new('RGB',(5,7),'#de2978').save(original,format='PNG');uri='paint/%E8%A7%92%E8%89%B2.png'
+        recipe=src/'recolor.json';recipe.write_text(json.dumps({'op':'resource-set','uri':uri,'mime':'image/png','data':base64.b64encode(original.getvalue()).decode()}),encoding='utf-8')
         profile=tmp/'profile.json';profile.write_text(json.dumps({'title':'Studio 验收','projects':[
-            {'id':'mouse','project':str(HERE/'examples/mouse-head.svgrig.json'),'source':'已有鼠耳回归工程','license':'本地回归试用'},
-            {'id':'relative-image','project':str(project),'source':'测试创建的单色 PNG','license':'测试夹具'}]}),encoding='utf-8')
-        archive=tmp/'bundle.zip';first=build(profile,archive);second=build(profile,tmp/'repeat.zip')
+            {'id':'mouse','project':str(HERE/'examples/mouse-head.svgrig.json'),'commands':str(HERE/'motion-mouse.json'),'source':'已有鼠耳回归工程','license':'本地回归试用'},
+            {'id':'relative-image','project':str(project),'commands':str(recipe),'source':'测试创建的单色 PNG','license':'测试夹具'}]}),encoding='utf-8')
+        fixed=tmp/'固定源码输入';copy_source(fixed)
+        def build_from_snapshot(dest):
+            result=subprocess.run([sys.executable,'-X','utf8',str(fixed/'source/studio/release.py'),str(profile),str(dest)],capture_output=True,text=True,encoding='utf-8',check=True)
+            return json.loads(result.stdout)
+        archive=tmp/'bundle.zip';first=build_from_snapshot(archive);second=build_from_snapshot(tmp/'repeat.zip')
         assert first['sha256']==second['sha256'],'相同输入构建出的 ZIP 不一致'
         # Relocate the original resource; neither testing nor restaging can resolve its old path.
         (assets/'角色.png').rename(tmp/'原附件.png')
@@ -34,7 +43,7 @@ def run():
             shot=Image.open(BytesIO(sheet.screenshot())).convert('RGB');assert shot.getpixel((shot.width//2,shot.height//2))==(222,41,120)
             ui=opened(ctx,dest/'projects/relative-image/editor.html')
             ui.locator('details').filter(has=ui.locator('[data-r="write"]')).locator('summary').click()
-            uri='paint/%E8%A7%92%E8%89%B2.png';ui.locator('[data-r="list"]').select_option(uri)
+            ui.locator('[data-r="list"]').select_option(uri)
             old=ui.evaluate('u=>studio.resources(u).sha256',uri)
             contents=BytesIO();Image.new('RGB',(5,7),(21,190,77)).save(contents,format='PNG');data=contents.getvalue();new=hashlib.sha256(data).hexdigest()
             ui.locator('[data-r="file"]').set_input_files({'name':'green.png','mimeType':'image/png','buffer':data});ui.locator('[data-r="write"]').click()

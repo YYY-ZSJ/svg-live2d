@@ -1,112 +1,73 @@
 # SVG Live2D Studio
 
-本地 SVG 头部创作实例。示例“鼠耳少女”包含完整的可编辑矢量源和头部绑定。编辑器、播放器和命令行读取同一种版本为 1 的 .svgrig.json 工程。离线 HTML 可直接用浏览器打开。多人或多程序同时操作同一文件时，使用本机会话。
+Studio 用原生 SVG 编辑角色，在同一份工程中组合参数形状、骨骼、曲线、浅层投影、局部遮挡和弹性动画。打开离线包中的 `index.html`，选择角色后即可编辑或播放。各工程包含 SVG 源树、控制结构、动作及可撤销的历史。鼠耳、粉发、水晶精灵、自动绑定的 Animegirl 和主子发束教学工程使用同一运行时。[发行包与验收](../examples/studio-2d5/README.md) · [功能矩阵](功能矩阵.md)
 
-直接试用可下载离线包，解压后打开 `编辑器.html`。包内附原始工程和保留了两步修改历史的内耳改稿。[下载离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [回放与验证记录](../examples/mouse-head-studio/README.md)
+## 启动和保存
 
-## 打开和编辑
+从仓库根目录执行。编辑器和播放器使用 Node.js 22+ 或已打包的离线页面。PNG、MP4 和视觉分析有单独依赖。[安装、离线资源与校验](release.md)
 
-从仓库根目录执行，使用 Node.js 22 或更新版本。编辑和播放无需安装 npm 包。联动模式默认将每次已提交操作写回指定工程，建议对示例的副本操作。
-
-~~~powershell
-Copy-Item studio/examples/mouse-head.svgrig.json ./我的角色.svgrig.json
+```powershell
+Copy-Item studio/examples/pink-costume.svgrig.json ./我的角色.svgrig.json
 node studio/cli.mjs serve ./我的角色.svgrig.json 4173
-~~~
+```
 
-浏览器打开 [编辑器](http://127.0.0.1:4173/) 或 [播放器](http://127.0.0.1:4173/player)。服务同时开放两个视图。停止服务后，工程保留在磁盘。也可生成两个可随身携带的独立页面。
+在浏览器打开 [编辑器](http://127.0.0.1:4173/) 或 [播放器](http://127.0.0.1:4173/player)。实时会话把已提交修改写回指定文件并同步两个视图。离线页面点“保存工程”下载 JSON，点“打开工程”读回 JSON 或静态 SVG。可用以下命令从空工程开始、导入 SVG 或发布离线副本。
 
-~~~powershell
-node studio/cli.mjs pack ./我的角色.svgrig.json 编辑器.html editor
-node studio/cli.mjs pack ./我的角色.svgrig.json 播放器.html player
-~~~
+```powershell
+node studio/cli.mjs new ./新角色.svgrig.json 新角色 512 768
+python -X utf8 studio/import_svg.py ./角色.svg ./导入.svgrig.json
+node studio/cli.mjs pack ./我的角色.svgrig.json ./编辑器.html editor
+node studio/cli.mjs pack ./我的角色.svgrig.json ./播放器.html player
+```
 
-在编辑器中点选可见路径，或搜索路径 ID。“显示控制点”可在当前姿态下拖动选定点，也可输入源局部坐标后点击“应用坐标”。填充值接受颜色或已有的本地渐变引用。时间滑杆观察动画，姿态滑杆调整工程姿态，表面深度面板调整投影。离线页的“保存工程”下载包含历史和当前查看位置的工程，“打开工程”可重开。导出 SVG 保存完整可编辑静态源。打包的 HTML 内含生成时的文档快照。
+## 创作操作
 
-## Codex 命令
-
-~~~powershell
-node studio/cli.mjs info ./我的角色.svgrig.json
-node studio/cli.mjs points ./我的角色.svgrig.json native-path-626
-node studio/cli.mjs live http://127.0.0.1:4173 studio/examples/ear-edit.json
-'{"op":"undo"}' | node studio/cli.mjs live http://127.0.0.1:4173 -
-'{"op":"redo"}' | node studio/cli.mjs live http://127.0.0.1:4173 -
-'{"op":"pose","values":{"yaw":12,"pitch":-4,"blink":0.6}}' | node studio/cli.mjs live http://127.0.0.1:4173 -
-'{"op":"transport","mode":"animation","time":1.02,"playing":false}' | node studio/cli.mjs live http://127.0.0.1:4173 -
-~~~
-
-也可以直接在文件上使用 apply、undo、redo。命令处理器与界面共用。批量命令失败时回滚整批，撤销后新建修改会截断重做分支。实时接口接受期望版本号，过期提交返回 HTTP 409。GET /api/project 读取可编辑工程，GET /api/state 读取版本和播放时钟，GET /api/events 通知已经连接的视图。编辑历史记录文档操作，播放和定位使用会话时钟。
-
-~~~powershell
-node studio/cli.mjs apply ./我的角色.svgrig.json studio/examples/ear-edit.json
-'{"op":"surface-depth","id":"nose","value":60}' | node studio/cli.mjs apply ./我的角色.svgrig.json -
-'{"op":"track","name":"roll","keys":[[0,0],[2,2],[5,0]]}' | node studio/cli.mjs apply ./我的角色.svgrig.json -
-node studio/cli.mjs sample ./我的角色.svgrig.json 1.02
-node studio/cli.mjs svg ./我的角色.svgrig.json 改稿.svg
-node studio/cli.mjs observe ./我的角色.svgrig.json 局部.png --time 1.02
-node studio/cli.mjs render ./我的角色.svgrig.json 动画.mp4 --fps 24
-~~~
-
-observe 与 render 会从此刻的源码和工程重新打包独立播放器。它们需要 Python、Playwright、Chrome，视频导出还使用 FFmpeg。CHROME 可指定 Chromium 路径，PYTHON 可指定 Python 路径。PNG 使用固定项目视口，H.264 在奇数边长处补齐一个像素。导出视频同时记录帧数、模型和播放器指纹及首尾比较。
-
-## 导入、工程字段与求值
-
-~~~powershell
-python -X utf8 studio/import_svg.py 角色.svg 新角色.svgrig.json
-node studio/cli.mjs pack 新角色.svgrig.json 新角色.html editor
-~~~
-
-通用导入读取被动 SVG，保留元素、属性、样式资源和子节点顺序，为匿名可编辑图形分配文档 ID。原有路径数据、内联图像、填充、描边、渐变、图案、裁剪与蒙版按 SVG 表达。建议使用所有资源均内联的文件。外链资源打包、依赖外部布局的尺寸和活动脚本超出当前导入范围。新角色初次导入处于静态可编辑状态。鼠耳实例另用已核对的配置绑定。
-
-| 工程字段 | 保存内容与运行用途 |
+| 要做的事 | 编辑入口及示例 |
 | --- | --- |
-| source.svg、source.sha256、view | 可编辑 XML 元素树、输入文件指纹和观察窗口。形状、属性与原始图层树由此恢复。修改后指纹仍指向导入母版。 |
-| rig.bone、rig.surfaces | 独立于绘制顺序的头部刚性控制和局部平面。一个挂接部件的头部影响为 1。表面的 parent 用于消掉已经施加的父变换。 |
-| rig.parameters、rig.eyes | 参数名、单位和上下限。眼眶中记录原上眼睑曲线、闭合关键点、眼白与睫毛等对象 ID。 |
-| rig.strands | 原发束 ID、所属绘制层、静止根梢和角度响应。完整原中线仍在 SVG 的 data-spine。 |
-| rig.occlusion、rig.drawIslands | 给定角度范围内远眼、前景刘海及局部裁区。已确认分离的眼区可各自整体合成；有独立样式的源容器保留原绘制方式。 |
-| animation、pose、rig.physics | 秒为单位的参数关键帧、工程姿态及物理设置。本例物理列表为空，随动由姿态解析计算。 |
-| provenance、revision、history、workspace | 结构来源、文档版本、可逆增量、可选的查看位置。保存不依赖浏览器缓存。 |
+| 选中路径、拖控制点、改填充和描边，编辑渐变、图案、蒙版及组层序 | “SVG 对象与资源”。改源图后会重建派生绘图。[矢量编辑](vector-editing.md) |
+| 创建参数、指定表面和父级，绑定眼皮、发根与局部遮挡 | “参数、附着与遮挡”。闭眼曲线可从指定眼白拟合。原绑定随同拓扑改稿更新；拓扑变化可显式重绑。[水晶精灵工程生成过程](examples/crystal.py) · [鼠耳改稿对照](examples/binding-evidence/results.json) |
+| 编辑骨架、绘制权重、IK、换装、合成关键形状及发束分叉 | “参数形状、骨骼与附件”。骨点、曲线控制站和网格顶点可在画布上编辑。[建模与数值验证](modeling.md) |
+| 调时间轴、叠加或倒放片段，调整头发、衣料和饰物的惯性 | “时间轴与关键帧”“动作片段”“片段混合”“跟随惯性”。[动画与重置规则](motion.md) |
+| 查看归属候选，区分已有图形、遮罩错误和运动露底 | “结构分析与局部确认”“显露检查”。确认带来源记录，补片保留为可编辑路径。[识别与自动绑定](structure.md) · [显露检查与补片](exposure.md) |
+| 替换图像、添加字体资源，交换第三方模型元数据或骨架 | “工程资源”“外部格式交换”。[资源保存](release.md) · [Cubism 与 Spine 适配范围](interop.md) |
 
-SVG 静止坐标以左上为原点，x 向右，y 向下。代理深度正向朝观察者。时间采样先在参数空间插值，闭眼形态和发束剪切在各自局部计算。每片的深度平面经过弱透视投影，再施加绕颈部支点的刚性头部变换。鼻部嵌在脸层时只写入相对脸的变换。遮挡器把动态刘海映射到远眼局部，最末交给浏览器按原 SVG 呈现。直接跳到某一时刻和连续播放使用同一无状态函数。物理求解、跨肢体约束和多骨权重留待扩展。
+## 工程和求值
 
-本例的平面仿射映射精确作用于整个 SVG 子树，包括渐变和裁剪。眼睛的非线性开口由眼白边缘和关键形状生成多边形裁窗，睫毛外观随局部仿射变换。发束采用原中线端点定义的根部附着方向，在头转的有限范围内对整束做剪切。已有模板继续提供弧长中线和 MLS 路径，适用于需要发身弯曲的案例。[既有木偶执行器](../svg-live2d/template/puppet.js)
+自有格式 `svg-live2d.studio` 版本 2 可打开 v1 工程并延用历史，保存时写入 v2。静止原画的权威数据在 `source.svg`，其中保存 XML 元素、属性、文本、样式及对象的稳定 ID。`source.sha256` 记录输入母版，`fingerprint` 计算当前 SVG、画幅和嵌入资源的内容摘要。位图重建另记原始像素文件摘要、分析分辨率和色表大小。
 
-## 参考源码与集成范围
+| 数据 | 坐标、关系与时序 |
+| --- | --- |
+| `structure` | 在原画根 SVG 用户坐标中保存可见目标、补全依据、逻辑归属、连接和局部遮挡观察。候选、已确认、拒绝和未知各自保留。 |
+| `rig` | 运动父级、蒙皮、曲线、参数、表面投影及遮挡分别保存。骨根用父骨局部坐标，深度朝观察者为正。曲线控制站用静止弧长与横截面，眼睑先在眼部局部求值。 |
+| `animation`、`pose` | 秒为时间单位。先采主轨、片段和混合层，再确定参数、形状与骨架约束。弹簧从驱动历史求出相对偏移，组合到同一局部表面。最后按已变形前景与后件的相对坐标处理局部遮挡，按 SVG 样式和绘序渲染。 |
+| `history`、`revision`、`resources`、`workspace` | 可逆文档事务、修订号、工程内资源字节及摘要、保存时的选择和播放位置。离线播放器、CLI 和编辑器共享求值代码。 |
 
-本轮检视 Zipzi 提交 07ca2a4c1a3b3de2342e712f9d7cc1b38797c497。其编辑器协调层有选择、属性、时间轴及预览。Mesh 同时记录纹理资源、组织部件、变形父级、绘制优先级和遮罩。本轮选择在 svg-live2d 上建立 SVG 编辑后端。直接把该实例交给现成 Mesh 存储会丢失控制点、渐变和剪裁对象的编辑语义。Zipzi 的编辑器组件和 SDK 具有各自的许可证，本轮仅参考接口设计。[编辑器协调层](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/crates/zipzi-editor-core/src/lib.rs) · [绘制对象](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/crates/zipzi-contract/src/model/scene_keyforms_meshes.rs) · [分组件许可证](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/LICENSING.md)
+## Codex 操作
 
-| 能力 | 本工程状态 | 对应参考与差距 |
-| --- | --- | --- |
-| SVG 导入、路径控制点和填充编辑、重开 | 已接入并验证 | 浏览器原生 SVG 与本项目文档模型；本例验证输入母版形状与样式。 |
-| 版本、历史、实时命令、姿态观察 | 已实现并验证 | 借鉴 Zipzi 的版本与提交边界，本轮运行自有实现。Zipzi 另有独立 Draft、预览、发布与撤销接口。[Session](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/crates/zipzi-sdk/src/authoring/session.rs) · [SDK 采样与观察接口](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/crates/zipzi-python/README.md) |
-| 局部代理、眼睑关键形状、发束随动、姿态遮挡 | 已实现并验证 | 当前头部使用一根刚性控制、十个投影表面和两组眼睑关键形状。 |
-| 多骨蒙皮、IK、附件、完整时间轴、物理 | 待接入或扩展 | Zipzi 可把指定网格绑定到已有骨骼。其确定性网格生成读取已有 alpha。待评估 SVG 派生网格与编辑映射。[绑定实现](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/crates/zipzi-sdk/src/authoring/commands/mesh_weights.rs) · [alpha 网格生成](https://github.com/getzipzi/zipzi-2d/blob/07ca2a4c1a3b3de2342e712f9d7cc1b38797c497/crates/zipzi-sdk/src/adaptive_mesh/mod.rs) |
-| 渐变色标与裁剪编辑器、宽视角增补面、跨面非线性材质、多参数关键形状网格 | 需要新增 | 当前保留源对象，UI 可编辑路径坐标与填充、调整各表面深度，命令也能修改参数轨道。 |
-| 从单张原画生成可靠的完整头部绑定 | 待接入既有识别研究，仍需改进 | 本例人工指定关联和代理。由已知中线与眼白派生出的控制不构成跨角色识别测评。 |
-| Cubism / Spine 文件互换 | 待适配 | 当前只读写自有可编辑工程和静态 SVG。后续转换需要逐项映射关键形状、骨重、裁剪与材质。[Cubism 参数语义](https://docs.live2d.com/en/cubism-editor-manual/parameter/) · [Spine 权重语义](https://esotericsoftware.com/spine-weights) |
+下面的命令适用于随包水晶精灵或源码示例。每个新文件名应指向自己的工作副本。
 
-## 验证
+```powershell
+Copy-Item studio/examples/crystal.svgrig.json ./水晶改稿.json
+node studio/cli.mjs inspect ./水晶改稿.json back_hair_R1
+'{"op":"pose","values":{"yaw":14,"pitch":8,"blink":0.83}}' | node studio/cli.mjs preview ./水晶改稿.json - ./预览.json
+node studio/cli.mjs observe ./预览.json ./预览.png --pose '{}'
+'{"op":"pose","values":{"yaw":14,"pitch":8,"blink":0.83}}' | node studio/cli.mjs apply ./水晶改稿.json -
+node studio/cli.mjs undo ./水晶改稿.json
+node studio/cli.mjs redo ./水晶改稿.json
+node studio/cli.mjs render ./水晶改稿.json ./组合动作.mp4 --fps 24
+```
 
-独立执行模型测试和实时会话测试。验收目录可以选一个新目录。
+实时模式支持 `GET /api/state`、`/api/project`、`/api/object?id=…`、`/api/events`，以及 `POST /api/preview` 和 `/api/command`。请求体带 `op` 与 `expectRevision`。过期版本返回 409，失败批次回滚，草案可在提交前渲染。离线页提供 `studio.dispatch(command)`、`studio.previewCommand(command)`、`studio.discardPreview()`、`studio.inspect(id)`、`studio.seek(t)`、`studio.observe()` 和 `studio.snapshot()`。单次实时 JSON 请求上限为 32 MiB。
 
-~~~powershell
-node --test studio/test-model.mjs
-python -X utf8 studio/test_import.py
-python -X utf8 studio/test_live.py studio/examples/mouse-head.svgrig.json 实时联动验证.json
-python -X utf8 studio/verify_projection.py studio/examples/mouse-head.svgrig.json 投影与显露.json
-~~~
+## 复核
 
-以下命令使用仓库内随附的原始母版与立绘。verify_head 会构建编辑器、播放器、同姿态局部对照，实际操作表单、下载工程、关闭浏览器、重开并测试撤销和重做。像素比较和合成图另外使用 NumPy、Pillow。
+```powershell
+node --test studio/test-model.mjs studio/test_vector.mjs studio/test_modeling.mjs studio/test_motion.mjs studio/test_resources.mjs studio/test_interop.mjs
+python -B -X utf8 studio/test_studio_chain.py ./水晶验收
+python -B -X utf8 studio/verify_pink.py ./粉发验收
+python -B -X utf8 studio/verify_vision_general.py ./可见归属对照
+python -B -X utf8 studio/release.py studio/examples/studio-release.json ./Studio.zip
+python -B -X utf8 studio/test_release.py ./Studio.zip ./发行验收.json
+```
 
-~~~powershell
-$sample = 'studio/examples/mouse-head.svgrig.json'
-$source = 'studio/examples/mouse-head-source/character.svg'
-$raster = 'studio/examples/mouse-head-source/original.png'
-$out = './头部复现'
-python -X utf8 studio/examples/mouse_head.py $source './重新导入.svgrig.json'
-python -X utf8 studio/verify_head.py $sample $source $raster $out
-node studio/cli.mjs render $sample "$out/转头俯仰眨眼.mp4"
-node studio/cli.mjs render "$out/改稿.svgrig.json" "$out/改稿后回放.mp4"
-~~~
-
-本例支持相对母版的水平转头 ±16°、俯仰 ±10°、侧倾 ±5° 和闭眼 0–1。它处在开发样本集。控制点面板可编辑绝对路径段中显式成对的坐标，H/V、隐式光滑控制点、相对段和弧半径目前仅保留渲染。在普通图片输入上，识别、补绘与矢量重建仍是单独环节。工程文件保留了身体全部原始图形，本例绑定的活动范围位于头部。
+参考基线固定为 Zipzi `07ca2a4c1a3b3de2342e712f9d7cc1b38797c497`，核对了模型契约、网格权重、Draft、SDK 与观察接口。Studio 沿用本项目原生 SVG 后端，以便编辑源曲线、样式和裁剪。Cubism 5 与 Spine 4.2 的功能对照、可执行子集及待验证的范围单列在矩阵。鼠耳首版的接口与像素基线保留供历史复查。[功能与来源](功能矩阵.md) · [鼠耳 v1 记录](mouse-head.md) · [研发断点](研发进度.md)

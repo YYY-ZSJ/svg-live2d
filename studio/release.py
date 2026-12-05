@@ -44,13 +44,23 @@ def pack_project(root,base,entry,slug):
     model=json.loads(source.read_text(encoding='utf-8-sig'))
     paths=[(base/name).resolve(strict=True) for name in entry.get('assets',[])]
     folder=root/'projects'/slug;folder.mkdir(parents=True)
+    cli=root/'source/studio/cli.mjs'
     resources=collect(model,source,paths)
     project=folder/'project.svgrig.json'
     # For projects already self-contained this is a byte-for-byte copy, including undo history.
     if not resources:shutil.copyfile(source,project)
     else:project.write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n')
+    recipe=entry.get('commands')
+    if recipe:
+        operation=(base/recipe).resolve(strict=True)
+        subprocess.run(['node',str(cli),'apply',str(project),str(operation)],check=True,stdout=subprocess.DEVNULL)
+        model=json.loads(project.read_text(encoding='utf-8'))
+        previous=set(model.get('resources',{}));resources=collect(model,source,paths)
+        if previous!=set(model.get('resources',{})):
+            project.write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n')
+        paths.append(operation)
     for mode in ('editor','player'):
-        subprocess.run(['node',str(HERE/'cli.mjs'),'pack',str(project),str(folder/f'{mode}.html'),mode],check=True,stdout=subprocess.DEVNULL)
+        subprocess.run(['node',str(cli),'pack',str(project),str(folder/f'{mode}.html'),mode],check=True,stdout=subprocess.DEVNULL)
     assets=[];names=set()
     for asset in paths:
         if not asset.is_file():raise ValueError(f'随附素材不是文件 {asset.name}')
@@ -68,13 +78,25 @@ def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
     for path in sorted(HERE.iterdir()):
         if not path.is_file():continue
-        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json'}:
+        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json'}:
             shutil.copyfile(path,target/path.name)
     for area in ('vision','examples'):
         for path in (HERE/area).rglob('*'):
             if not path.is_file() or '__pycache__' in path.parts:continue
-            if path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json'}:continue
+            exposure_evidence=path.parent.name=='exposure-evidence' and path.suffix in {'.json','.png','.mp4'}
+            if not exposure_evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json'}:continue
             dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
+
+
+def dependencies(root):
+    requirements='source/studio/vision/requirements.txt';weights='source/studio/vision/weights.py'
+    return {'offlineEditorPlayer':{'runtime':'支持离线 ES 模块 import map 的 Chromium 浏览器','externalNetwork':False},
+            'commandLine':{'runtime':'Node.js 22+','npmPackages':[]},
+            'releaseBuilder':{'runtime':'Python 3.11+ 与 Node.js 22+'},
+            'capture':{'runtime':['Python','Playwright','Chrome'],'video':['FFmpeg'],'verification':['FFprobe','Pillow']},
+            'optionalVision':{'requirementsFile':requirements,'packages':(root/requirements).read_text(encoding='utf-8').split(),
+                              'weightURLsAndHashes':weights,'cacheEnvironment':'PUPPET_MODEL_DIR','weightsBundled':False},
+            'optionalExternalReaders':{'compatibilityDocument':'source/studio/interop.md','redistributedSDK':False}}
 
 
 def landing(root,title,entries):
@@ -111,11 +133,11 @@ def build(profile,destination):
     config=json.loads(profile.read_text(encoding='utf-8-sig'));title=text_field(config,'title');entries=config.get('projects')
     if not isinstance(entries,list) or not entries:raise ValueError('发行清单需包含至少一个工程')
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
-        root=Path(tmp)/'package';root.mkdir();used=set()
+        root=Path(tmp)/'package';root.mkdir();used=set();copy_source(root)
         packaged=[pack_project(root,profile.parent,item,project_id(item,used)) for item in entries]
-        copy_source(root);landing(root,title,packaged)
+        landing(root,title,packaged)
         hashes={p.relative_to(root).as_posix():digest(p) for p in root.rglob('*') if p.is_file()}
-        write_json(root/'manifest.json',{'format':FORMAT,'version':1,'title':title,'projects':packaged,'files':hashes})
+        write_json(root/'manifest.json',{'format':FORMAT,'version':1,'title':title,'projects':packaged,'dependencies':dependencies(root),'files':hashes})
         archive=Path(tmp)/'build.zip'
         with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
             for file in sorted(p for p in root.rglob('*') if p.is_file()):

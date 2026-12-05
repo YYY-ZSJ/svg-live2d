@@ -2,7 +2,7 @@ import {element} from './svg-dom.mjs';
 
 // Confirmed disjoint artwork may share one composite/matte per surface.
 // Fall back to the source stack when a container carries appearance or an external reference.
-export function collectDrawIslands(svg,rig,get) {
+export function collectDrawIslands(svg,rig,get,authoredUses=new Map()) {
   const out=new Map();
   if(svg.querySelector('style'))return out;
   const referenced=new Set([...svg.querySelectorAll('use')].map(el=>(el.getAttribute('href')??el.getAttributeNS('http://www.w3.org/1999/xlink','href')??'').slice(1)));
@@ -19,7 +19,7 @@ export function collectDrawIslands(svg,rig,get) {
         owners.set(id,sid);
       }
     }
-    if(owners.size!==paths.length || paths.some(p=>!owners.has(p.id)))continue;
+    if(owners.size!==paths.length || paths.some(p=>!owners.has(p.id)||authoredUses.has(p.id)))continue;
     for(const path of paths)containers.get(owners.get(path.id)).append(path);
     for(const [sid,container] of containers){parent.append(container);out.set(sid,container);}
   }

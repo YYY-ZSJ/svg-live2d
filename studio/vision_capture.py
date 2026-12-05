@@ -1,5 +1,7 @@
 """Render the authoritative rest SVG and an ID pass with identical viewport and clipping."""
 import io
+import base64
+import json
 import subprocess
 import tempfile
 from pathlib import Path
@@ -9,17 +11,45 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from observe import HERE, browser_for
 
+# Exclude votes within 1/16 of equal coverage on either side of 50%.
+BIT_MIDPOINT=127.5
+MIN_BIT_MARGIN=16
+
 ID_PASS = """() => {
  const svg=document.documentElement, table={};
  const visible=Array.from(svg.querySelectorAll('path,rect,circle,ellipse,polygon,polyline,line,use,text,image'))
    .filter(el=>el.id&&!el.closest('defs,mask,clipPath,pattern,marker,symbol'));
- const paint=visible.map(el=>{const s=getComputedStyle(el);return {fill:s.fill!=='none',stroke:s.stroke!=='none'};});
- visible.forEach((el,i)=>{
-   const code=((i+1)*2654435761)>>>0, rgb=code&0xffffff;
-   const color='#'+rgb.toString(16).padStart(6,'0');table[rgb]=el.id;
-   if(paint[i].fill) el.style.setProperty('fill',color,'important');
-   if(paint[i].stroke) el.style.setProperty('stroke',color,'important');
+ const ns=svg.namespaceURI,defs=document.createElementNS(ns,'defs');
+ const paint=visible.map(el=>{const s=getComputedStyle(el);return {fill:s.fill,stroke:s.stroke,filter:s.filter};});
+ function tint(el,color,i,originalFilter){
+   // Tint the composited alpha. A symbol or bitmap can contain its own colors and holes.
+   const filter=document.createElementNS(ns,'filter'),flood=document.createElementNS(ns,'feFlood'),alpha=document.createElementNS(ns,'feComposite');
+   let name='studio-visible-id-'+i;while(document.getElementById(name))name+='-';
+   filter.id=name;filter.setAttribute('color-interpolation-filters','sRGB');
+   flood.setAttribute('flood-color',color);alpha.setAttribute('in2','SourceGraphic');alpha.setAttribute('operator','in');
+   filter.append(flood,alpha);defs.append(filter);
+   el.style.setProperty('filter',(originalFilter==='none'?'':originalFilter+' ')+'url(#'+name+')','important');
+   return value=>flood.setAttribute('flood-color',value);
+ }
+ svg.append(defs);
+ const channels=visible.map((el,i)=>{
+   const code=(((i+1)*2654435761)>>>0)&0xffffff;table[code]=el.id;
+   const {fill,stroke,filter}=paint[i];
+   const update=['image','use','text'].includes(el.localName)||fill.includes('url(')||stroke.includes('url(')||filter!=='none'
+     ? tint(el,'black',i,filter)
+     : color=>{
+       if(fill!=='none')el.style.setProperty('fill',color,'important');
+       if(stroke!=='none')el.style.setProperty('stroke',color,'important');
+     };
+   return {code,update};
  });
+ svg.style.backgroundColor='black';
+ window.studioIdPass=shift=>{
+   for(const {code,update} of channels){
+     const bits=code>>>shift;
+     update('rgb('+[(bits&1)*255,((bits>>>1)&1)*255,((bits>>>2)&1)*255].join(',')+')');
+   }
+ };
  return table;
 }"""
 
@@ -35,10 +65,27 @@ def grab(project, view, max_side):
           svg.setAttribute('viewBox',view.join(' '));svg.setAttribute('width',w);svg.setAttribute('height',h);
           svg.setAttribute('preserveAspectRatio','none');svg.style.backgroundColor='white';
         }""",[view,width,height])
+        resources=json.loads(Path(project).read_text(encoding="utf8")).get("resources")
+        if resources:
+            code=base64.b64encode((HERE/"release-resources.mjs").read_bytes()).decode("ascii")
+            page.evaluate('''async ([code,resources])=>{
+              const {materializeResources}=await import('data:text/javascript;base64,'+code);
+              materializeResources(document.documentElement,resources);
+              await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+            }''',[code,resources])
         def capture():
             return np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB"))
         rgb=capture()
         table=page.evaluate(ID_PASS)
-        channels=capture().astype(np.uint32)
-        codes=(channels[:,:,0]<<16)|(channels[:,:,1]<<8)|channels[:,:,2]
+        # A translucent highlight often mixes two IDs. Binary channels recover the dominant
+        # contributor, while ambiguous bit votes and impossible 24-bit object codes abstain.
+        codes=np.zeros((height,width),dtype=np.uint32)
+        certain=np.ones((height,width),dtype=bool)
+        for shift in range(0,24,3):
+            page.evaluate("shift=>window.studioIdPass(shift)",shift)
+            channels=capture()
+            certain&=np.all(np.abs(channels.astype(np.float32)-BIT_MIDPOINT)>=MIN_BIT_MARGIN,axis=2)
+            for channel in range(3):
+                codes|=(channels[:,:,channel]>BIT_MIDPOINT).astype(np.uint32)<<(shift+channel)
+        codes[~certain]=0
         return rgb,codes,{int(k):v for k,v in table.items()}

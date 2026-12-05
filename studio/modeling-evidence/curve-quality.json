@@ -1,0 +1,24 @@
+{
+  "source_curve_samples": 903,
+  "source_curve_max_distance": 0.09030235595956748,
+  "analytic_bend": [
+    {
+      "tolerance": 0.8,
+      "stations": 11,
+      "peak_analytic_error": 0.5234392977236103
+    },
+    {
+      "tolerance": 0.12,
+      "stations": 23,
+      "peak_analytic_error": 0.10817475670220082
+    },
+    {
+      "tolerance": 0.018,
+      "stations": 57,
+      "peak_analytic_error": 0.01669622734716058
+    }
+  ],
+  "junction_poses": 41,
+  "independent_mls_edge_error": 1.275381025608831,
+  "shared_edge_error": 0
+}

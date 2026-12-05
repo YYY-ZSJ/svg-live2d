@@ -39,8 +39,10 @@ export function playbackTime(model, seconds) {
 function clipPhase(layer, clip, t) {
   const phase=layer.offset+(t-layer.start)*layer.rate;
   if (!layer.loop) return clampTime(phase,clip.duration);
+  if (t===layer.start) return layer.offset;
   const wrapped=((phase%clip.duration)+clip.duration)%clip.duration;
-  return wrapped===0 && t===layer.end && layer.rate>0 ? clip.duration : wrapped;
+  if (wrapped!==0) return wrapped;
+  return (t===layer.end ? layer.rate>0 : layer.rate<0) ? clip.duration : 0;
 }
 
 export function sampleMotion(model, seconds) {

@@ -1,8 +1,9 @@
 import {modelingCollections} from './modeling-check.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {importDrawing} from './svg-dom.mjs';
+import {mountModelingCanvas} from './modeling-canvas.mjs';
 
-const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',constraint:'骨骼约束',slot:'附件与换装',order:'局部绘序'};
+const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件与换装',order:'局部绘序'};
 const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 const option=(value,text)=>{const e=h('option',text);e.value=value;return e;};
 const matrix=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
@@ -32,6 +33,13 @@ function initialCommand(name,model,index,target,measurement) {
   }
   if (name==='form') value={id,target,axes:[{parameter:param,keys}],pivot:center,keys:[{at:[p.min],value:{angle:0}},{at:[p.max],value:{angle:15}}]};
   if (name==='skin') value={id,target,weights:{[first]:1}};
+  if (name==='curve') {
+    const [x,y,w,h]=measurement?.bounds??[0,0,20,80],basis=measurement?.localToRoot??[1,0,0,1,0,0];
+    const raw=index.get(target)?.[1]['data-spine'],points=raw?raw.trim().split(/\s+/).map(p=>p.split(',').map(Number)):[[x+w/2,y],[x+w/2,y+h/2],[x+w/2,y+h]];
+    const width=Math.max(.5,Math.min(w,h)*.12)*Math.hypot(basis[0],basis[1]);
+    value={id,target,space:'svg-rest',spine:points.map(p=>at(basis,p)),widths:[[0,width],[1,width]],controls:[
+      {u:0,drivers:[]},{u:.5,drivers:[{parameter:param,gain:.35}]},{u:1,drivers:[{parameter:param,gain:1}]}],tolerance:.3,segments:12};
+  }
   if (name==='constraint') value={id,type:'ik',bones:[first],target:measurement?at(measurement.localToRoot,center):[40,20],mix:1};
   if (name==='slot'||name==='order') {
     const owner=[...index].find(([,node])=>node.slice(2).some(n=>Array.isArray(n)&&n[1].id===target));
@@ -52,6 +60,7 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   let loaded=null;
   const getList=()=>model().rig[modelingCollections[kind.value]]??[];
   const current=()=>getList().find(v=>v.id===items.value);
+  const redraw=mountModelingCanvas({host:section,model,dispatch,notify},()=>({kind:kind.value,item:current()}));
   const show=cmd=>{body.value=JSON.stringify(cmd,null,2);loaded=body.value;};
   function template() {
     const target=selected()??[...index().keys()][0],m=model();
@@ -65,6 +74,7 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
     drop.disabled=!item;locate.disabled=!item?.target;
     automatic.hidden=kind.value!=='skin';
     fit.hidden=kind.value!=='skin'||!item?.mesh;
+    redraw();
   }
   function refresh(force=false) {
     const id=items.value,entries=getList();

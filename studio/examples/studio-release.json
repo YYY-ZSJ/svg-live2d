@@ -1,0 +1,66 @@
+{
+  "title": "SVG Live2D Studio · 原生角色创作",
+  "projects": [
+    {
+      "id": "mouse",
+      "title": "鼠耳少女 · 头部与惯性",
+      "project": "mouse-head.svgrig.json",
+      "commands": "../motion-mouse.json",
+      "source": "项目已有鼠耳矢量母版，原有头部关联来自角色配置。发束、披肩、吊坠使用可重现的弹簧求值。",
+      "license": "本地研发示例。原始立绘的再分发许可未单独提供。",
+      "assets": [
+        "mouse-head-source/character.svg",
+        "binding-evidence/results.json"
+      ]
+    },
+    {
+      "id": "pink",
+      "title": "粉发少女 · 全身与裙摆",
+      "project": "pink-costume.svgrig.json",
+      "source": "工作区粉色立绘 V2 真实矢量母版。头身投影、衣料归属和动作范围由示例作者配置。",
+      "license": "本地研发示例。原始立绘的再分发许可未单独提供。",
+      "assets": [
+        "pink-evidence/combined.mp4",
+        "pink-evidence/hem-heart.jpg",
+        "pink-evidence/verification.json"
+      ]
+    },
+    {
+      "id": "crystal",
+      "title": "水晶精灵 · 眼睑拟合",
+      "project": "crystal.svgrig.json",
+      "source": "仓库 toolkit/example/character.svg 的水晶精灵。眼组和动作范围已指定，闭合形状由眼白几何估计。",
+      "license": "沿用随项目提供的示例素材说明。",
+      "assets": [
+        "../../toolkit/example/character.svg",
+        "crystal-evidence/results.json"
+      ]
+    },
+    {
+      "id": "animegirl",
+      "title": "Animegirl · 自动裙摆候选",
+      "project": "animegirl.svgrig.json",
+      "source": "j4p4n，Open Clip Art Library，经 Wikimedia Commons 获取。全图 RGB 与原生 SVG 可见 ID 通道生成候选。",
+      "license": "CC0 1.0。素材来源和独立测试记录随附。",
+      "assets": [
+        "holdout/Animegirl.svg",
+        "holdout/README.md",
+        "holdout/material-evidence/final-A-B-C.mp4",
+        "holdout/material-evidence/material-comparison.json",
+        "holdout/raster-evidence/reference-rebuilt-edited.png"
+      ]
+    },
+    {
+      "id": "fork",
+      "title": "分叉发束 · 共享截面",
+      "project": "../modeling-fork.svgrig.json",
+      "source": "本项目用于主子束分叉、材料空间和共享截面验证的可编辑教学图。",
+      "license": "项目内自制测试素材。",
+      "assets": [
+        "../modeling-evidence/fork.mp4",
+        "../modeling-evidence/curve-quality.json",
+        "../modeling-evidence/picking.json"
+      ]
+    }
+  ]
+}

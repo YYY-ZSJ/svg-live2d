@@ -29,6 +29,12 @@ test('Cubism display metadata matches independently specified shape; ranges need
   assert.equal(exportFormat(s.model,'cubism-cdi3').data.Parameters[0].Name,'已编辑');
   s.dispatch({op:'undo'});s.dispatch({op:'undo'});
   assert.equal(s.model.interop,undefined);
+  const existing=fresh();
+  existing.model.rig.parameters.ParamTest={min:1,max:20,default:7,label:'原名称',unit:'°'};
+  existing.model.pose.ParamTest=12;
+  existing.dispatch(prepareImport(existing.model,'cubism-cdi3',cdi).command);
+  assert.deepEqual(existing.model.rig.parameters.ParamTest,{min:1,max:20,default:7,label:'测试量',unit:'°'});
+  assert.equal(existing.model.pose.ParamTest,12);
 });
 test('Spine setup world pose, one-axis keys, discrete attachments, reopened sources and export',()=>{
   const s=fresh(),r=imported(s);

@@ -1,0 +1,42 @@
+# 结构分析与自动绑定
+
+在离线编辑器的“结构分析与局部确认”中可从原 SVG 的标签、中线和源几何提取候选。它记录使用了哪些标签。通过 `serve` 启动本地编辑器后，还能运行可见图像分析，或选择 PNG、JPEG、WebP 生成单独的可编辑工程。实际使用图像模型需要 Python、Playwright、Chrome 和已准备好的模型权重。工程内的离线编辑与播放可以独立运行。[依赖、许可与权重位置](release.md) · [识别模型](vision/weights.py)
+
+```powershell
+python -m pip install -r studio/vision/requirements.txt
+python -m pip install playwright
+python -X utf8 studio/import_svg.py studio/examples/holdout/Animegirl.svg ./分析源.json
+node studio/cli.mjs analyze ./分析源.json ./候选.json --project ./角色与候选.json
+node studio/cli.mjs analyze ./立绘.png ./图像候选.json --raster --max-side 640 --project ./重建工程.json
+node studio/cli.mjs serve ./角色与候选.json 4173
+```
+
+可用 `PUPPET_MODEL_DIR` 指定权重目录。全身解析和姿态权重按源码列出的 URL 获取并校验 SHA-256。人脸专家存在时自动启用，`--general` 可强制只用全身模型。复现时应核对候选的 `reference.portraitExpert`。采样分辨率、外部权重和源文件都会影响结果。
+
+## 可见结构、推断与确认
+
+| 字段 | 来源与使用 |
+| --- | --- |
+| `parts[].targets / visible` | 原生对象稳定 ID；RGB、独立可见颜色通道与原 SVG 用同一画幅。位图输入先在分析分辨率按材质、64 色色表和像素格点边界生成实际路径。 |
+| `parts[].kind / owner` | 可见材质或部位和逻辑归属。身体、皮肤、脸、衣物、头发、饰物、背景和未知分别保存。模型票数不足时拒判。 |
+| `parts[].completion`、`hairTracks` | 原有局部、不可见轮廓的假设、所依据的连接证据各自保存。头发穿过遮挡的曲线可能有多个解。 |
+| `connections`、`occlusion` | 发根、主子束或跨段候选、静止 T 结点及其局部方向；运动遮挡由经配置的渲染规则执行。 |
+| `axis / anchorCandidates` | 原始中线、推断人体关节轴、材质接触轴候选或初始化用的范围轴。应用时可指定独立运动父骨。 |
+| `status / evidence / confidence / confirmation` | 来源、模型投票或拒判、局部复核记录和源指纹。修订号或源图不符的外部候选会被拒绝；旧工程可以在局部重新确认后继续绑定。 |
+
+从彩色 SVG 读取部件时，以 24 位对象编码分八次绘制三组独立二值通道，保留透明渐变、图片、实例与遮罩的实际 alpha。在混色区域读取占主导的绘图对象，接近各半的覆盖或无效编码标为无依据。数值阈值与单元测试由读取器维护。几何控制、逻辑归属和局部前后关系可独立调整。[像素读取](vision_capture.py) · [真实 HTTP / CLI 与透明度验收](test_vision_service.py)
+
+## 拟定并提交绑定
+
+下例使用水晶精灵原 SVG 的稳定 ID。执行批次前可使用同一份 JSON 调用 `preview` 保存候选工程，或在界面点“预览绑定”。
+
+```powershell
+python -X utf8 studio/import_svg.py toolkit/example/character.svg ./绑定练习.json
+'{"op":"structure.analyze"}' | node studio/cli.mjs apply ./绑定练习.json -
+'{"op":"batch","commands":[{"op":"structure.confirm","id":"back_hair_R1","value":{"kind":"hair"},"note":"核对源图中的右侧后发束"},{"op":"structure.bind","id":"back_hair_R1","parameter":"swing"},{"op":"pose","values":{"swing":12}}]}' | node studio/cli.mjs apply ./绑定练习.json -
+node studio/cli.mjs observe ./绑定练习.json ./绑定极限.png --pose '{}'
+```
+
+实时 `POST /api/command` 支持 `structure.vision`，返回基于当前文件的候选并保持磁盘工程原样；用 `structure.import` 提交。`structure.fromRaster` 接受 `title`、图像 `data` 的 base64、可选 `maxSide` 以及当前 `expectRevision`，返回一份新的可编辑工程。低置信部件可局部确认或拒绝，选择好的发束连接可用 `structure.connection` 登记。确认数据能随工程保存、撤销和重开。
+
+真实实验固定了画幅、输入和动作，分别记录“准确、错误、拒判”。现有角色的动作、划分、独立点位、失败转轴与原图许可见随附记录。可见点评分不能衡量未提供的隐藏轮廓；真实画师修正时间尚待测量。[可见归属及转轴实验](examples/holdout/README.md) · [位图回放与改色证据](examples/holdout/raster-evidence/results.json)

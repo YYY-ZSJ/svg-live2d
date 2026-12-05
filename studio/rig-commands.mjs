@@ -1,6 +1,7 @@
 import {listSplice,setValue,removeValue,nodePath} from './change-data.mjs';
 import {attachRest,sourceSpaces} from './binding-anchors.mjs';
 import {bindingTypes,bindingId} from './rig-check.mjs';
+import {fitEye} from './eye-fit.mjs';
 
 const safeId=id=>typeof id==='string' && /^[\p{L}_][\p{L}\d_.:-]*$/u.test(id) && !['constructor','prototype','__proto__'].includes(id);
 function parameter(model,cmd) {
@@ -12,11 +13,13 @@ function parameter(model,cmd) {
     return [removeValue(model,p),removeValue(model,pose)];
   }
   const {min,max,label=id,unit=''}=cmd.value??{};
-  const initial=cmd.initial??model.pose[id]??Math.max(min,Math.min(0,max));
-  if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max||!Number.isFinite(initial)||initial<min||initial>max||typeof label!=='string'||typeof unit!=='string') throw Error('参数范围、默认值或名称无效');
-  return [setValue(model,p,{min,max,label,unit}),setValue(model,pose,initial)];
+  const neutral=cmd.value.default??model.rig.parameters[id]?.default??Math.max(min,Math.min(0,max));
+  const initial=cmd.initial??model.pose[id]??neutral;
+  if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max||![initial,neutral].every(v=>Number.isFinite(v)&&v>=min&&v<=max)||typeof label!=='string'||typeof unit!=='string') throw Error('参数范围、默认值或名称无效');
+  return [setValue(model,p,{min,max,label,unit,default:neutral}),setValue(model,pose,initial)];
 }
 export function planRig(model,index,cmd) {
+  if(cmd.op==='binding.fitEye')return planRig(model,index,{op:'binding.set',kind:'eye',value:fitEye(index,cmd.value)});
   if(cmd.op==='param.set'||cmd.op==='param.remove') return parameter(model,cmd);
   if(!['binding.set','binding.remove','binding.rebind'].includes(cmd.op)) return null;
   const {kind}=cmd;
@@ -32,9 +35,11 @@ export function planRig(model,index,cmd) {
   const i=records.findIndex(s=>bindingId(kind,s)===id);
   if(cmd.op==='binding.rebind') {
     if(i<0) throw Error('请先建立绑定 '+id);
-    // Source coordinates in the existing definition form the desired rest pose when manually rebinding.
-    const anchors=attachRest(kind,records[i],index,sourceSpaces(model.source.svg),cmd.sourceIds);
-    return [setValue(model,[...path,i,'anchors'],anchors)];
+    const keys=kind==='eye'?['restUpper','closedAnchors']:['root','tip'];
+    if(cmd.rest && Object.keys(cmd.rest).some(k=>!keys.includes(k)))throw Error('该绑定不接受指定的静止几何');
+    const record={...records[i],...cmd.rest};
+    const anchors=attachRest(kind,record,index,sourceSpaces(model.source.svg),cmd.sourceIds);
+    return [...Object.entries(cmd.rest??{}).map(([k,v])=>setValue(model,[...path,i,k],v)),setValue(model,[...path,i,'anchors'],anchors)];
   }
   if(cmd.op==='binding.remove') {
     if(i<0) throw Error('绑定不存在 '+id);
@@ -44,16 +49,20 @@ export function planRig(model,index,cmd) {
   if(r[field]===undefined) return [setValue(model,path,[value])];
   return [listSplice(model,path,i<0?records.length:i,i<0?0:1,[value])];
 }
-// v1 profiles store measured anchors as coordinates. Capture their relationship to the original paths before the first point edit.
+// Capture v1 measured anchors while their original paths and rest coordinate spaces are still available.
 export function captureLegacyAnchors(model,index,cmd) {
-  if(!['point','arc'].includes(cmd.op)||!index.has(cmd.id)) return [];
+  const geometry=['point','arc','transform','reparent','delete'].includes(cmd.op) || (cmd.op==='attr' && ['d','transform'].includes(cmd.name));
+  if(!geometry || !index.has(cmd.id))return [];
   const path=nodePath(model,cmd.id), lineage=new Set();
   let n=model.source.svg;lineage.add(n[1].id);
   for(const i of path.slice(2)){n=n[i];lineage.add(n[1].id);}
+  const affected=new Set();
+  function collect(node){if(!Array.isArray(node))return;if(node[1].id)affected.add(node[1].id);for(const child of node.slice(2))collect(child);}
+  collect(n);
   const deltas=[];let spaces;
   for(const [kind,field] of [['eye','eyes'],['strand','strands']]) {
     model.rig[field].forEach((r,i)=>{
-      if(r.anchors || !(kind==='eye'?r.aperture===cmd.id||r.members.upper.includes(cmd.id):lineage.has(r.target))) return;
+      if(r.anchors || !(kind==='eye'?affected.has(r.aperture)||r.members.upper.some(id=>affected.has(id)||lineage.has(id)):lineage.has(r.target)||affected.has(r.target)))return;
       const anchors=attachRest(kind,r,index,spaces??=sourceSpaces(model.source.svg));
       deltas.push(setValue(model,['rig',field,i,'anchors'],anchors));
     });

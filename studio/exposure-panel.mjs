@@ -1,0 +1,53 @@
+import {analyzeExposure} from './exposure.mjs';
+import {element} from './svg-dom.mjs';
+import {relativeSpace,svgMatrix} from './exposure-render.mjs';
+
+export function mountExposurePanel({host,model,svg,selected,dispatch,preview,restore,notify,saveAs}) {
+  const selectPart=(id,label)=>`<label>${label}<input data-e="${id}"></label><button data-e="pick-${id}">使用所选对象</button>`;
+  host.innerHTML='<details><summary>局部显露与补全</summary><label>接触 ID<input data-e="id"></label>'+
+    selectPart('front','前件')+selectPart('back','随动后件组')+selectPart('material','后件填色路径')+
+    '<label>接触区域 · 后件局部点列<textarea data-e="roi" rows="2"></textarea></label><button data-e="capture">在画布圈选</button>'+
+    '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192"></label><button data-e="analyze">检查实际显露</button>'+
+    '<p><output data-e="result"></output></p><label>确认说明<input data-e="note"></label><button data-e="preview">预览补片</button> <button data-e="cancel">返回编辑</button> <button data-e="apply">应用补片</button> <button data-e="report">保存报告</button>'+
+    '<label>已确认的局部补片<select data-e="applied"></select></label><button data-e="remove">移除补片</button></details>';
+  const el=k=>host.querySelector(`[data-e="${k}"]`), val=k=>el(k).value.trim();let result,stop=null;
+  function action(id,fn){el(id).onclick=async()=>{try{await fn();}catch(e){notify(e.message);}};}
+  function ready(){for(const id of ['preview','apply'])el(id).disabled=!result?.proposal;el('report').disabled=!result;}
+  function refresh(){
+    if(stop)stop();
+    if(result && result.sourceRevision!==model().revision){result=null;el('result').textContent='工程已修改，可重新采样';}
+    ready();el('applied').replaceChildren(...(model().exposures??[]).map(r=>new Option(r.id,r.id)));
+    el('remove').disabled=!el('applied').length;
+    if(!val('times'))el('times').value=Array.from({length:13},(_,i)=>+(i*model().animation.duration/12).toFixed(6)).join(', ');
+  }
+  for(const key of ['front','back','material'])action('pick-'+key,()=>{el(key).value=selected()??'';});
+  action('capture',()=>{
+    if(stop){stop();return;}
+    const root=svg(),back=root.getElementById(val('back'));if(back?.localName!=='g')throw Error('先选定接触区域所属的后件组');
+    const points=[],line=element('polygon',{fill:'#dc7744','fill-opacity':'.15',stroke:'#ec7943','stroke-width':1.5,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
+    root.append(line);
+    function point(event){
+      event.preventDefault();event.stopImmediatePropagation();const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(back.getScreenCTM().inverse());
+      points.push([+p.x.toFixed(4),+p.y.toFixed(4)]);el('roi').value=JSON.stringify(points);
+      line.setAttribute('transform',svgMatrix(relativeSpace(root,back)));line.setAttribute('points',points.map(v=>v.join(',')).join(' '));
+    }
+    root.addEventListener('click',point,true);el('capture').textContent='完成圈选';
+    stop=()=>{root.removeEventListener('click',point,true);line.remove();el('capture').textContent='在画布圈选';stop=null;};
+  });
+  function rule(){return {id:val('id'),front:val('front'),back:val('back'),material:val('material'),roi:JSON.parse(val('roi')),
+    evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN)};}
+  function change(){return {op:'exposure.apply',candidate:result,note:val('note')};}
+  action('analyze',async()=>{
+    if(stop)stop();el('analyze').disabled=true;result=null;ready();el('result').textContent='正在采样';
+    try{
+      const checked=await analyzeExposure(model(),rule());if(checked.sourceRevision!==model().revision)throw Error('采样期间工程发生变化，请重新检查');
+      result=checked;const peak=key=>Math.max(...checked.samples.map(s=>s[key]));
+      el('result').textContent=`${checked.samples.length} 个姿态 · 已有后件峰值 ${peak('complete')} px · 其他前件遮挡峰值 ${peak('otherForeground')} px · 已有几何被裁剪峰值 ${peak('maskedGeometry')} px · 缺失并集 ${checked.missingUnion} px · 缺少接触证据 ${checked.unsupported} px`+(checked.withheld?' · '+checked.withheld:'');
+    }catch(e){el('result').textContent=e.message;throw e;}finally{el('analyze').disabled=false;ready();}
+  });
+  action('preview',()=>preview(change()));action('cancel',()=>restore());action('apply',()=>dispatch(change()));
+  action('remove',()=>dispatch({op:'exposure.remove',id:val('applied')}));
+  action('report',()=>saveAs('显露-'+result.rule.id+'.json',JSON.stringify(result,null,2),'application/json'));
+  host.firstElementChild.ontoggle=()=>{if(!host.firstElementChild.open&&stop)stop();};
+  refresh();return refresh;
+}

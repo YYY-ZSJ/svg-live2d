@@ -3,8 +3,9 @@ const numberPattern = /[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?/y;
 const separator = /[\t\n\r ,]/;
 const reflected = (origin, control) => control.map((n,i) => 2*origin[i]-n);
 
-function pathSegments(d) {
+export function pathSegments(d) {
   if (typeof d !== 'string') throw Error('路径数据必须是字符串');
+  if(/(?:^|[mlhvcsqtaz])\s*,|,\s*(?:,|$|[mlhvcsqtaz])/i.test(d))throw Error('路径逗号位置无效');
   const segments = [];
   let i=0, command='', pen=[0,0], start=pen;
   function skip() {while (i<d.length && separator.test(d[i])) i++;}

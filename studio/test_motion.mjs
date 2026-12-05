@@ -37,6 +37,12 @@ test('outgoing interpolation includes exact step boundaries and cubic timing use
   close(sampleTrack([[0,0,[.42,0,1,1]],[1,1]],.5),.3153568125,1e-9);
 });
 
+test('looping reverse clips start at their authored entrance and sample the correct side at a repeat',()=>{
+  const {m,issue}=fixture();issue({op:'motion-clip',id:'flip',duration:1,tracks:{p:[[0,0,'linear'],[1,9]]}});
+  issue({op:'motion-layer',id:'back',clip:'flip',offset:1,rate:-1,loop:true});
+  assert.equal(sampleMotion(m,0).p,9);assert.equal(sampleMotion(m,1).p,9);assert.equal(sampleMotion(m,4).p,0);
+});
+
 test('author clips, move keys, reverse, repeat and mix two layers in order without editing the SVG',()=>{
   const {m,index,issue}=fixture();
   issue({op:'motion-clip',id:'swing',duration:1,tracks:{p:[[0,0,'linear'],[1,10]]}});

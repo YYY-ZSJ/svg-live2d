@@ -20,11 +20,13 @@ python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip ./发行验收.jso
 python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip --hash-only
 ```
 
-每个 `projects/<id>` 包含编辑器、播放器和完整可编辑工程。`source/studio` 提供实际用于运行和打包的模块、命令行与运行说明。`manifest.json` 记录原始工程和随包工程的 SHA-256、资源哈希、修订号、素材来源及许可说明，并覆盖除清单自身外的每个文件。相同输入与工具环境可重建相同字节的 ZIP。正式发行前宜运行完整验收；`--hash-only` 只读取清单和 ZIP。
+每个 `projects/<id>` 包含编辑器、播放器和完整可编辑工程。发行器首先复制 `source/studio`，然后使用这份源码快照执行各工程的可选 `commands` 配方并打包。`manifest.json` 记录原始工程和随包工程的 SHA-256、配方执行后的实际资源哈希、修订号、素材来源及许可说明，并覆盖除清单自身外的每个文件。相同输入与工具环境可重建相同字节的 ZIP。正式发行前宜运行完整验收。`--hash-only` 只读取清单和 ZIP。
 
 对于 SVG 中引用的相对图片、CSS 图片和字体，打包器读取工程目录中的对应文件并将 MIME、原始字节和 SHA-256 写入工程资源表。位于工程目录以外的资源可通过 `assets` 明确提供。渲染时在派生 DOM 中解析本地资源，源 SVG 内的原 URI、路径和稳定 ID 继续保留。工程资源已随下载的 JSON 一起保存，换目录重开时仍能工作。原始模型中的 `#id` 和已内嵌资源继续由浏览器解析。外置 SVG 片段与 CSS `@import` 需要先合并至源文件；外网资源需显式提供字节。发行器会报出无法解析的依赖。
 
 完整验收会校验哈希，解压到新目录，在完全断网的 Chrome 中打开每个角色的页面，比较 3 个时刻的状态，执行一次可撤销的编辑、保存与关闭重开，还会用包内源码逐字节重建两个页面。资源专项用鼠耳工程和一个图片测试夹具构建两次 ZIP，移走原图后检查页面实际像素。
+
+`manifest.json` 的 `dependencies` 分项列出离线浏览器、命令行、截图、视频、视觉模型及外部兼容读取器所需条件。视觉分析所用 Python 包直接读取本次发行附带的 `vision/requirements.txt`，下载位置与字节校验值指向同包的 `vision/weights.py`。默认发行包含分析源码和回归工具，权重依赖通过 `PUPPET_MODEL_DIR` 管理。进入 Studio、修改原生 SVG 和播放已有角色时不需要这些权重。使用系统字体的文本外观受系统字体安装情况影响；需要固定字形时可将字体登记为工程资源。
 
 ```powershell
 python -X utf8 studio/test_release_assets.py
