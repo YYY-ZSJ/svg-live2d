@@ -1,0 +1,1171 @@
+{
+  "sourceSha256": "4fecbec51a5fb7db69154e1f57a3bac73bf28f3237742500ea3df609a47dddf4",
+  "reference": "reference.json",
+  "methods": {
+    "baseline": {
+      "pointCount": 62,
+      "correct": 27,
+      "abstained": 22,
+      "points": [
+        {
+          "xy": [
+            120,
+            38
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            178,
+            35
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            105,
+            58
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            151,
+            55
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            196,
+            68
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            79,
+            93
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            154,
+            71
+          ],
+          "target": "path6028",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            212,
+            93
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            51,
+            143
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            53,
+            173
+          ],
+          "target": "path6001",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            83,
+            181
+          ],
+          "target": "path6019",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            246,
+            156
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            278,
+            152
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            247,
+            183
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            128,
+            116
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            145,
+            133
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            156,
+            141
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            99,
+            144
+          ],
+          "target": "path5806",
+          "reference": "face",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            112,
+            157
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            182,
+            146
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            202,
+            139
+          ],
+          "target": "path5806",
+          "reference": "face",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            161,
+            167
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            23,
+            331
+          ],
+          "target": "path6085",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            45,
+            331
+          ],
+          "target": "path6088",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            54,
+            339
+          ],
+          "target": "path6085",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            271,
+            344
+          ],
+          "target": "path6082",
+          "reference": "skin",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            289,
+            344
+          ],
+          "target": "path6082",
+          "reference": "skin",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            312,
+            346
+          ],
+          "target": "path6079",
+          "reference": "skin",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            307,
+            360
+          ],
+          "target": "path6079",
+          "reference": "skin",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            100,
+            212
+          ],
+          "target": "path6853",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            119,
+            202
+          ],
+          "target": "path5929",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            183,
+            213
+          ],
+          "target": "path5929",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            231,
+            235
+          ],
+          "target": "path5908",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            103,
+            245
+          ],
+          "target": "path5974",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            123,
+            269
+          ],
+          "target": "path5929",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            174,
+            288
+          ],
+          "target": "path5914",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            216,
+            259
+          ],
+          "target": "path5908",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            118,
+            311
+          ],
+          "target": "path6091",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            161,
+            338
+          ],
+          "target": "path6112",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            140,
+            376
+          ],
+          "target": "path6091",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            206,
+            396
+          ],
+          "target": "path6094",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            73,
+            401
+          ],
+          "target": "path6091",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            226,
+            415
+          ],
+          "target": "path5926",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            146,
+            486
+          ],
+          "target": "path5746",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            196,
+            501
+          ],
+          "target": "path5755",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            146,
+            549
+          ],
+          "target": "path5746",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            212,
+            558
+          ],
+          "target": "path5755",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            60,
+            38
+          ],
+          "target": "path5866",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            56,
+            65
+          ],
+          "target": "path6354",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            55,
+            78
+          ],
+          "target": "path5866",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            223,
+            23
+          ],
+          "target": "path6070",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            254,
+            44
+          ],
+          "target": "path18234",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            248,
+            72
+          ],
+          "target": "path6070",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            231,
+            79
+          ],
+          "target": "path6070",
+          "reference": "accessory",
+          "prediction": "background"
+        },
+        {
+          "xy": [
+            132,
+            228
+          ],
+          "target": "path5989",
+          "reference": "accessory",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            144,
+            242
+          ],
+          "target": "path5989",
+          "reference": "accessory",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            15,
+            35
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            309,
+            42
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            9,
+            256
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            281,
+            293
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            23,
+            528
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            290,
+            588
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        }
+      ],
+      "wrong": 13,
+      "countsByObject": {
+        "face": 11,
+        "unknown": 385,
+        "clothing": 82,
+        "background": 38,
+        "hair": 14
+      },
+      "drawnObjects": 530,
+      "junctions": {
+        "unresolved": 119,
+        "supported": 2,
+        "direction_only": 2
+      },
+      "hairBridges": 0,
+      "mappedHairLinks": 0
+    },
+    "consensus": {
+      "pointCount": 62,
+      "correct": 35,
+      "abstained": 25,
+      "points": [
+        {
+          "xy": [
+            120,
+            38
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            178,
+            35
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            105,
+            58
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            151,
+            55
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            196,
+            68
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            79,
+            93
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            154,
+            71
+          ],
+          "target": "path6028",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            212,
+            93
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            51,
+            143
+          ],
+          "target": "path5992",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            53,
+            173
+          ],
+          "target": "path6001",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            83,
+            181
+          ],
+          "target": "path6019",
+          "reference": "hair",
+          "prediction": "hair"
+        },
+        {
+          "xy": [
+            246,
+            156
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            278,
+            152
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            247,
+            183
+          ],
+          "target": "path5998",
+          "reference": "hair",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            128,
+            116
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            145,
+            133
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            156,
+            141
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            99,
+            144
+          ],
+          "target": "path5806",
+          "reference": "face",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            112,
+            157
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            182,
+            146
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            202,
+            139
+          ],
+          "target": "path5806",
+          "reference": "face",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            161,
+            167
+          ],
+          "target": "path5803",
+          "reference": "face",
+          "prediction": "face"
+        },
+        {
+          "xy": [
+            23,
+            331
+          ],
+          "target": "path6085",
+          "reference": "skin",
+          "prediction": "skin"
+        },
+        {
+          "xy": [
+            45,
+            331
+          ],
+          "target": "path6088",
+          "reference": "skin",
+          "prediction": "skin"
+        },
+        {
+          "xy": [
+            54,
+            339
+          ],
+          "target": "path6085",
+          "reference": "skin",
+          "prediction": "skin"
+        },
+        {
+          "xy": [
+            271,
+            344
+          ],
+          "target": "path6082",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            289,
+            344
+          ],
+          "target": "path6082",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            312,
+            346
+          ],
+          "target": "path6079",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            307,
+            360
+          ],
+          "target": "path6079",
+          "reference": "skin",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            100,
+            212
+          ],
+          "target": "path6853",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            119,
+            202
+          ],
+          "target": "path5929",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            183,
+            213
+          ],
+          "target": "path5929",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            231,
+            235
+          ],
+          "target": "path5908",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            103,
+            245
+          ],
+          "target": "path5974",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            123,
+            269
+          ],
+          "target": "path5929",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            174,
+            288
+          ],
+          "target": "path5914",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            216,
+            259
+          ],
+          "target": "path5908",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            118,
+            311
+          ],
+          "target": "path6091",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            161,
+            338
+          ],
+          "target": "path6112",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            140,
+            376
+          ],
+          "target": "path6091",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            206,
+            396
+          ],
+          "target": "path6094",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            73,
+            401
+          ],
+          "target": "path6091",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            226,
+            415
+          ],
+          "target": "path5926",
+          "reference": "clothing",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            146,
+            486
+          ],
+          "target": "path5746",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            196,
+            501
+          ],
+          "target": "path5755",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            146,
+            549
+          ],
+          "target": "path5746",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            212,
+            558
+          ],
+          "target": "path5755",
+          "reference": "clothing",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            60,
+            38
+          ],
+          "target": "path5866",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            56,
+            65
+          ],
+          "target": "path6354",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            55,
+            78
+          ],
+          "target": "path5866",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            223,
+            23
+          ],
+          "target": "path6070",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            254,
+            44
+          ],
+          "target": "path18234",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            248,
+            72
+          ],
+          "target": "path6070",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            231,
+            79
+          ],
+          "target": "path6070",
+          "reference": "accessory",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            132,
+            228
+          ],
+          "target": "path5989",
+          "reference": "accessory",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            144,
+            242
+          ],
+          "target": "path5989",
+          "reference": "accessory",
+          "prediction": "clothing"
+        },
+        {
+          "xy": [
+            15,
+            35
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            309,
+            42
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            9,
+            256
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            281,
+            293
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            23,
+            528
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        },
+        {
+          "xy": [
+            290,
+            588
+          ],
+          "target": null,
+          "reference": "background",
+          "prediction": "unknown"
+        }
+      ],
+      "wrong": 2,
+      "countsByObject": {
+        "face": 11,
+        "unknown": 402,
+        "skin": 6,
+        "clothing": 93,
+        "hair": 18
+      },
+      "drawnObjects": 530,
+      "junctions": {
+        "unresolved": 119,
+        "supported": 2,
+        "direction_only": 2
+      },
+      "hairBridges": 0,
+      "mappedHairLinks": 0
+    }
+  },
+  "changedAlgorithmFiles": [],
+  "frozenReference": "f2cd8db0a3b421ee838cc90e8f784f916f2680eacb992250fc86c49adf3763d6",
+  "author": "Kasuga; Editor at Large (vector redraw)"
+}

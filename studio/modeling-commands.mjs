@@ -1,5 +1,5 @@
 import {setValue,listSplice} from './change-data.mjs';
-import {automaticWeights,paintWeight} from './skeleton.mjs';
+import {automaticWeights,paintWeight,reparentBone} from './skeleton.mjs';
 import {at,unit} from './geometry.mjs';
 import {regularCage} from './keyforms.mjs';
 import {modelingCollections,validateModeling} from './modeling-check.mjs';
@@ -51,6 +51,12 @@ export function planModeling(model,index,cmd) {
   const id=cmd.id??cmd.value?.id;
   if (typeof id!=='string'||!id.length) throw Error('建模操作需要稳定 ID');
   const i=list.findIndex(e=>e.id===id);
+  if(name==='constraint'&&action==='move'){
+    if(i<0||!Number.isSafeInteger(cmd.index)||cmd.index<0||cmd.index>=list.length)throw Error('约束排序位置不存在');
+    const first=Math.min(i,cmd.index),count=Math.abs(i-cmd.index)+1;
+    const [item]=list.splice(i,1);list.splice(cmd.index,0,item);
+    return [listSplice(model,path,first,count,list.slice(first,first+count))];
+  }
   let value;
   if (action==='set'||(name==='skin'&&action==='auto')||(name==='curve'&&action==='fromSpine')) {
     if (!cmd.value||typeof cmd.value!=='object'||Array.isArray(cmd.value)||(cmd.value.id!=null&&cmd.value.id!==id)) throw Error('建模条目需要一致的 ID 和配置');
@@ -60,6 +66,7 @@ export function planModeling(model,index,cmd) {
   } else {
     if (i<0) throw Error('找不到建模条目 '+id);
     if (action==='remove') value=null;
+    else if(name==='skeleton'&&action==='reparent')value=reparentBone(old,id,cmd.parent,cmd.keepWorld??true);
     else if (name==='skin'&&action==='rebind') value=rebindSkin(model,old[i],cmd);
     else if (name==='skin'&&action==='weight') value=changeWeight(old[i],cmd);
     else if (name==='slot'&&action==='select') value={...old[i],active:cmd.choice};

@@ -1,5 +1,6 @@
 import {at,invert,unit} from './geometry.mjs';
 import {makeSkeleton} from './skeleton.mjs';
+import {axisVectorInverse,bearing,inheritedAxes,shortest} from './skeleton-transform.mjs';
 import {element,importDrawing} from './svg-dom.mjs';
 
 const html=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
@@ -64,12 +65,14 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
   }
   function drawBone(item,m) {
     // Constraints and parameter drivers belong to the posed skeleton, not to the bind editor.
-    const rest=makeSkeleton({...m.rig,constraints:[],bones:m.rig.bones.map(b=>({...b,drivers:{}}))})({}).world;
+    const {world:rest,axisSigns}=makeSkeleton({...m.rig,constraints:[],bones:m.rig.bones.map(b=>({...b,drivers:{}}))})({});
     const tip=at(rest.get(item.id),[item.length,0]),base=at(rest.get(item.id),[0,0]),parent=rest.get(item.parent)??unit;
     projectView([base,tip]);overlay.append(element('line',{x1:base[0],y1:base[1],x2:tip[0],y2:tip[1],stroke:'#067780','stroke-width':unitSize*3}));
     dot(base,'root',p=>{const [x,y]=at(invert(parent),p).map(rounded);return {op:'skeleton.set',value:{...item,x,y}};});
-    dot(tip,'tip',p=>{const [x,y]=at(invert(parent),p),dx=x-item.x,dy=y-item.y;
-      return {op:'skeleton.set',value:{...item,length:rounded(Math.hypot(dx,dy)),angle:rounded(Math.atan2(dy,dx)*180/Math.PI)}};});
+    dot(tip,'tip',p=>{
+      const axes=inheritedAxes(parent,item.inherit,axisSigns.get(item.parent)),v=axisVectorInverse(axes,p[0]-base[0],p[1]-base[1]);
+      const sx=item.scaleX??1,length=Math.hypot(...v)/Math.abs(sx),angle=item.angle+shortest(bearing(v)-(sx<0?180:0)-item.angle);
+      return {op:'skeleton.set',value:{...item,length:rounded(length),angle:rounded(angle)}};});
   }
   function drawCurve(item){
     projectView(item.spine);

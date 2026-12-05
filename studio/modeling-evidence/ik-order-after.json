@@ -1,0 +1,217 @@
+{
+  "target-after": {
+    "tip": [
+      10,
+      0
+    ],
+    "target": [
+      0,
+      10
+    ],
+    "actual": 14.142135623730951,
+    "reported": 14.142135623730951,
+    "atSolve": {
+      "target": [
+        10,
+        0
+      ],
+      "tip": [
+        10,
+        0
+      ],
+      "error": 0
+    },
+    "changedBy": [
+      {
+        "id": "move-target",
+        "order": 1,
+        "tipShift": 0,
+        "targetShift": 14.142135623730951,
+        "error": 14.142135623730951
+      }
+    ]
+  },
+  "parent-after": {
+    "tip": [
+      10,
+      0
+    ],
+    "target": [
+      6.123233995736766e-16,
+      10
+    ],
+    "actual": 14.142135623730951,
+    "reported": 14.142135623730951,
+    "atSolve": {
+      "target": [
+        10,
+        0
+      ],
+      "tip": [
+        10,
+        0
+      ],
+      "error": 0
+    },
+    "changedBy": [
+      {
+        "id": "turn-control",
+        "order": 1,
+        "tipShift": 0,
+        "targetShift": 14.142135623730951,
+        "error": 14.142135623730951
+      }
+    ]
+  },
+  "tip-parent-after": {
+    "tip": [
+      6.123233995736766e-16,
+      10
+    ],
+    "target": [
+      10,
+      0
+    ],
+    "actual": 14.142135623730951,
+    "reported": 14.142135623730951,
+    "atSolve": {
+      "target": [
+        10,
+        0
+      ],
+      "tip": [
+        10,
+        0
+      ],
+      "error": 0
+    },
+    "changedBy": [
+      {
+        "id": "turn-arm",
+        "order": 1,
+        "tipShift": 14.142135623730951,
+        "targetShift": 0,
+        "error": 14.142135623730951
+      }
+    ]
+  },
+  "move-both": {
+    "tip": [
+      6.123233995736766e-16,
+      10
+    ],
+    "target": [
+      6.123233995736766e-16,
+      10
+    ],
+    "actual": 0,
+    "reported": 0,
+    "atSolve": {
+      "target": [
+        10,
+        0
+      ],
+      "tip": [
+        10,
+        0
+      ],
+      "error": 0
+    },
+    "changedBy": [
+      {
+        "id": "turn-both",
+        "order": 1,
+        "tipShift": 14.142135623730951,
+        "targetShift": 14.142135623730951,
+        "error": 0
+      }
+    ]
+  },
+  "move-before": {
+    "tip": [
+      6.123233995736766e-16,
+      10
+    ],
+    "target": [
+      0,
+      10
+    ],
+    "actual": 6.123233995736766e-16,
+    "reported": 6.123233995736766e-16,
+    "atSolve": {
+      "target": [
+        0,
+        10
+      ],
+      "tip": [
+        6.123233995736766e-16,
+        10
+      ],
+      "error": 6.123233995736766e-16
+    },
+    "changedBy": []
+  },
+  "return": {
+    "tip": [
+      10,
+      0
+    ],
+    "target": [
+      10,
+      0
+    ],
+    "actual": 0,
+    "reported": 0,
+    "atSolve": {
+      "target": [
+        10,
+        0
+      ],
+      "tip": [
+        10,
+        0
+      ],
+      "error": 0
+    },
+    "changedBy": [
+      {
+        "id": "move-target",
+        "order": 1,
+        "tipShift": 0,
+        "targetShift": 14.142135623730951,
+        "error": 14.142135623730951
+      },
+      {
+        "id": "return",
+        "order": 2,
+        "tipShift": 0,
+        "targetShift": 14.142135623730951,
+        "error": 0
+      }
+    ]
+  },
+  "unrelated": {
+    "tip": [
+      10,
+      0
+    ],
+    "target": [
+      10,
+      0
+    ],
+    "actual": 0,
+    "reported": 0,
+    "atSolve": {
+      "target": [
+        10,
+        0
+      ],
+      "tip": [
+        10,
+        0
+      ],
+      "error": 0
+    },
+    "changedBy": []
+  }
+}

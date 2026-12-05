@@ -1,23 +1,31 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {home,pack,mutateFile} from './storage.mjs';
+import {home,pack,mutateFile,recoverFile} from './storage.mjs';
 import {serve,postLive} from './server.mjs';
 import {spawnSync} from 'node:child_process';
 import {documentSession,pointsOf,svgXml,sample} from './model.mjs';
 import {resourceInfo} from './resource-commands.mjs';
 import {blankProject} from './project-settings.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {readSelection} from './workspace-selection.mjs';
+import {boxSelection} from './vector-selection.mjs';
+import {motionEventsBetween} from './motion-events.mjs';
+import {capabilities} from './capabilities.mjs';
+import {svgSupport} from './svg-support.mjs';
+import {indexLayers,queryLayers} from './layer-tree.mjs';
 
 const [op,file,arg,...rest]=process.argv.slice(2);
 async function run() {
-  if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|points|preview|apply|undo|redo|sample|svg|pack|observe|render|serve|live|resources|analyze|review-paint 工程 [参数]');
+  if(op==='capabilities')return capabilities('file',file);
+  if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|selection|box-selection|points|preview|apply|undo|redo|sample|events|svg|pack|observe|render|serve|live|recover|resources|analyze|review-paint 工程 [参数]');
+  if(op==='recover')return recoverFile(file,arg);
   if(op==='new'){
     const model=blankProject(arg??'新角色',Number(rest[0]??512),Number(rest[1]??768));
     fs.writeFileSync(file,JSON.stringify(model),{flag:'wx'});return {project:file,view:model.view};
   }
   if(op==='serve') { await serve(file,Number(arg??4173));return; }
-  if(op==='analyze'||op==='review-paint'){
-    const script=op==='analyze'?'vision_structure.py':'vision_review.py';
+  if(op==='analyze'||op==='review-paint'||op==='export-media'){
+    const script={'analyze':'vision_structure.py','review-paint':'vision_review.py','export-media':'export_media.py'}[op];
     const result=spawnSync(process.env.PYTHON??'python',['-B','-X','utf8',path.join(home,script),file,arg,...rest],{stdio:'inherit'});
     if(result.error)throw result.error;if(result.status!==0)process.exitCode=result.status??1;return;
   }
@@ -29,6 +37,11 @@ async function run() {
   const model=JSON.parse(fs.readFileSync(file==='-'?0:file,'utf8')), savedVersion=model.version,session=documentSession(model);
   if(op==='fingerprint')return {sha256:sourceFingerprint(model)};
   if(op==='inspect')return session.inspect(arg);
+  if(op==='diagnostics')return svgSupport(model);
+  if(op==='layers')return queryLayers(indexLayers(model.source.svg),arg?JSON.parse(arg):{});
+  if(op==='selection')return readSelection(model,session.index);
+  if(op==='box-selection')return boxSelection(model,session.index,JSON.parse(arg),{mode:rest[0]??'contains'});
+  if(op==='events')return motionEventsBetween(model,Number(arg),Number(rest[0]),{includeStart:rest.includes('--include-start')});
   if(op==='resources')return resourceInfo(model,arg);
   if(op==='preview'){
     const command=JSON.parse(fs.readFileSync(arg==='-'?0:arg,'utf8').replace(/^\uFEFF/,''));
@@ -41,7 +54,7 @@ async function run() {
   }
   if(op==='info') return {title:model.title,format:model.format,savedVersion,version:model.version,revision:model.revision,historyCursor:model.history.cursor,
     paths:[...session.index.values()].filter(n=>n[0]==='path').length,parameters:model.rig.parameters,
-    surfaces:model.rig.surfaces.map(s=>s.id),strands:model.rig.strands.length,selection:model.inspection,view:model.view};
+    surfaces:model.rig.surfaces.map(s=>s.id),strands:model.rig.strands.length,selection:{...model.inspection,...readSelection(model,session.index),selected:readSelection(model,session.index).ids.at(-1)??null},view:model.view};
   if(op==='points') {const n=session.index.get(arg);if(n?.[0]!=='path')throw Error('需要 path ID');return pointsOf(n[1].d).map(({span,...p},i)=>({index:i,...p}));}
   if(op==='sample') return sample(model,Number(arg));
   if(op==='svg') {fs.writeFileSync(arg,svgXml(model.source.svg));return {svg:arg};}

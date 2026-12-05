@@ -1,0 +1,18 @@
+{
+  "offline": {
+    "separateDrafts": 2,
+    "browserRestart": true,
+    "sourcePixelsRestored": true,
+    "undoRedo": true
+  },
+  "live": {
+    "httpSelectionConflict": 409,
+    "uiCliPlayerSelection": [
+      "A",
+      "B"
+    ],
+    "diskRecoverySha256": "3ff152ffe59d5283f2720fbac18b347934f420c0fc0e52422ccf93ebe64cccdb",
+    "corruptOriginalPreserved": true,
+    "backupPreservedAcrossFailedEdit": true
+  }
+}

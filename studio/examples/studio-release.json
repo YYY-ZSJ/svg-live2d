@@ -51,6 +51,14 @@
       ]
     },
     {
+      "id": "wikipe",
+      "title": "Wikipe-tan · 可编辑发饰驱动",
+      "project": "holdout/wikipe/replay/wikipe.svgrig.json",
+      "source": "Kasuga 原画、Editor at Large 矢量重绘，Wikimedia Commons 的 Wikipe-tan full length.svg。发饰组和转轴由 Codex 核对原画，示例改了发饰填色并添加了骨与参数映射。",
+      "license": "原图及本例图像和派生角色工程 CC BY-SA 3.0。https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Wikipe-tan_full_length.svg",
+      "assets": ["holdout/wikipe/Wikipe-tan_full_length.svg", "holdout/wikipe/README.md", "holdout/wikipe/replay/workflow.json", "holdout/wikipe/replay/extremes.png"]
+    },
+    {
       "id": "fork",
       "title": "分叉发束 · 共享截面",
       "project": "../modeling-fork.svgrig.json",

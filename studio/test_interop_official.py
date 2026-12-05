@@ -63,9 +63,15 @@ def run(work, local):
     report = cli("import", "spine-4.2", project, write("coin.json", spine), converted, write("options.json", {"attachments": mappings}))
     cli("export", "spine-4.2", converted, exported)
     compared = subprocess.check_output(["node", HERE / "interop-reader-check.mjs", work / "package/dist/iife/spine-core.js", converted, exported], encoding="utf-8")
+    event_input=write("events-source.json",{"skeleton":{"spine":"4.2.22"},"bones":[{"name":"root"}],
+        "events":{"swish":{"audio":"audio/cloth.ogg","int":4,"float":.25,"string":"silk","volume":.6,"balance":.25},"quiet":{}},
+        "animations":{"cloth":{"events":[{"name":"swish"},{"time":.25,"name":"quiet"},{"time":.25,"name":"swish","volume":.5,"balance":-.25},
+                                         {"time":.5,"name":"swish","int":6,"float":1.5,"string":"linen"}]}}})
+    cli("import","spine-4.2",project,event_input,converted);cli("export","spine-4.2",converted,exported)
+    event_result=subprocess.check_output(["node",HERE/"interop-reader-events.mjs",work/"package/dist/iife/spine-core.js",event_input,converted,exported],encoding="utf-8")
     return {"hiyori": {"parameters": cdi["parameters"], "pendingRanges": len(cdi["requiresRanges"]),
                        "groups": len(d["ParameterGroups"]), "parts": len(d["Parts"]), "metadataEqual": True},
-            "coin": report, "reader": json.loads(compared)}
+            "coin": report, "reader": json.loads(compared), "events":json.loads(event_result)}
 
 
 if __name__ == "__main__":

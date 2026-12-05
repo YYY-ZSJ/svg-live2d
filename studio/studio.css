@@ -12,3 +12,6 @@ main{display:grid;grid-template-columns:204px minmax(0,1fr) 258px;min-height:0}.
 #tools input:not([type=checkbox]),#tools select,#tools textarea{width:100%;min-width:0;max-width:100%}
 #tools textarea{display:block;font:12px/1.4 Consolas,monospace;resize:vertical;color:inherit}
 #tools button{margin:2px 2px 2px 0}
+
+.layer-row{display:flex;min-width:0}.layer-row button:first-child{flex:1;min-width:0}.layer-row button+button{flex:none}
+.driver-key{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}.driver-key input[aria-label="贝塞尔控制坐标"]{grid-column:1/-1}

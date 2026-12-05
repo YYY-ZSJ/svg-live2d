@@ -1,6 +1,6 @@
 // A loopback session owns the on-disk revision. Both tabs and the CLI use its command endpoint.
-export function connectLive({currentRevision,replace,transport,notify}) {
-  let queue=Promise.resolve(),lastClock=-1;
+export function connectLive({currentRevision,replace,transport,selection,notify}) {
+  let queue=Promise.resolve(),lastClock=-1,lastSelection=-1;
   function sync(state) {
     // Queue external notifications and HTTP acknowledgements in order.
     queue=queue.catch(()=>{}).then(async()=>{
@@ -9,7 +9,10 @@ export function connectLive({currentRevision,replace,transport,notify}) {
         if(!res.ok)throw Error('读取工程失败');
         const m=await res.json();if(m.revision>currentRevision())replace(m);
       }
-      if(state.clock.sequence>lastClock){lastClock=state.clock.sequence;transport(state.clock);}
+      if(state.revision===currentRevision()&&state.selection&&state.selection.sequence>lastSelection){
+        lastSelection=state.selection.sequence;selection(state.selection);
+      }
+      if(state.clock.sequence>lastClock){const initial=lastClock<0;lastClock=state.clock.sequence;transport(state.clock,initial);}
     });
     return queue;
   }

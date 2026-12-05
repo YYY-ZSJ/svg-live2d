@@ -1,0 +1,18 @@
+{
+  "closedCircleSamples": 249,
+  "analyticArcLengthError": 0.0020837508874365085,
+  "maxPositionError": 0.000997562983527587,
+  "maxTangentDegrees": 0.3609651474534522,
+  "openExtrapolationSamples": 5,
+  "proportionalDistances": [
+    12.566287264323675,
+    45.552791333173325,
+    153.93701898796502
+  ],
+  "lengthSpacing": [
+    0,
+    12,
+    40
+  ],
+  "translationMix": 0.4
+}

@@ -1,5 +1,20 @@
 # SVG Live2D Studio
 
+研发范围及剩余问题见[固定操作矩阵](功能矩阵.md)。多选时可用 Shift 增减，再在「多选与排版」中框选、对齐或等距分布。打开「工程与画幅」可查看所有命令的字段、源 SVG 的限制说明并测量当前回放性能。媒体导出可选择姿态 SVG、透明 PNG、PNG 序列或 GIF。[导出与画幅](export.md)
+
+离线编辑一份文件后，从同一浏览器和同一编辑器文件打开「自动保存与恢复」可选回原稿。不同文件或不同浏览器配置的恢复记录独立；下载的工程可跨设备带走。实时会话每次文档编辑都会保存主文件并保留上一有效版本，界面可下载恢复副本。以下命令从仓库根运行。
+
+```powershell
+node studio/cli.mjs capabilities constraint.move
+node studio/cli.mjs diagnostics studio/examples/crystal.svgrig.json
+node studio/cli.mjs layers studio/examples/mouse-head.svgrig.json '{"term":"hair","offset":0,"limit":12}'
+node studio/cli.mjs selection ./角色.svgrig.json
+'{"op":"selection.set","ids":["A","B"]}' | node studio/cli.mjs live http://127.0.0.1:4173 -
+node studio/cli.mjs recover ./角色.svgrig.json ./从备份恢复的角色.svgrig.json
+```
+
+选区中的 A、B 需替换为当前工程的对象 ID。选区状态使用独立序号，图稿历史只记录文档编辑。通过 `GET /api/selection` 或 `studio.getSelection()` 查询玩家和编辑器收到的同一选区。对一组参数使用 `driver.set` 时，时间轴先求输入参数，再按依赖顺序计算目标参数，随后驱动关键形、骨和物理。解除映射可恢复该目标保存的手动值；有独立动画轨道的目标会提示冲突。[真实角色的参数与骨骼组合](examples/holdout/wikipe/README.md)
+
 Studio 用原生 SVG 编辑角色，在同一份工程中组合参数形状、骨骼、曲线、浅层投影、局部遮挡和弹性动画。打开离线包中的 `index.html`，选择角色后即可编辑或播放。各工程包含 SVG 源树、控制结构、动作及可撤销的历史。鼠耳、粉发、水晶精灵、自动绑定的 Animegirl 和主子发束教学工程使用同一运行时。[发行包与验收](../examples/studio-2d5/README.md) · [功能矩阵](功能矩阵.md)
 
 ## 启动和保存

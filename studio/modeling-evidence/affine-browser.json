@@ -1,0 +1,14 @@
+{
+  "boneMatrixMax": 1.221004225726574e-06,
+  "meshSurfaceMax": 3.106809925980145e-06,
+  "palmOriginMax": 3.4271949032624847e-06,
+  "materialSamples": 24,
+  "materialMaxChannel": 1,
+  "firstMotionChangedPixels": 38226,
+  "restVsOriginalMaxRGB": 0,
+  "editorPlayerTimelineSamples": 7,
+  "editorPlayerAndLoopMaxRGB": 0,
+  "uiUndoRedoAndReopen": true,
+  "reflectedTipDragError": 0.0004254126951325316,
+  "browser": "158.0.8127.91"
+}

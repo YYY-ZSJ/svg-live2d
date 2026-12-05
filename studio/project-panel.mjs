@@ -1,8 +1,24 @@
 import {blankProject} from './project-settings.mjs';
-export function mountProjectPanel({host,model,dispatch,saveAs,notify}) {
+import {svgSupport} from './svg-support.mjs';
+export function mountProjectPanel({host,model,dispatch,saveAs,notify,capabilities,benchmark}) {
   const el=document.createElement('details');
   el.innerHTML='<summary>工程与画幅</summary><label>工程名<input data-title></label><label>观察画幅 · x y 宽 高<input data-camera></label><button data-set>应用工程设置</button><button data-full>显示完整 SVG</button><button data-new>下载此尺寸的空白工程</button>';
   host.append(el);const field=n=>el.querySelector('[data-'+n+']');
+  const label=document.createElement('label'),commands=document.createElement('select'),usage=document.createElement('code');
+  label.textContent='查询命令字段';label.append(commands);el.append(label,usage);
+  for(const c of capabilities().commands)commands.add(new Option(c.group+' · '+c.op,c.op));
+  commands.onchange=()=>{const c=capabilities(commands.value);usage.textContent=[c.op,...c.fields].join(' ');};commands.onchange();
+  const measure=document.createElement('button');measure.textContent='测量当前画幅的回放性能';el.append(measure);
+  measure.onclick=async()=>{measure.disabled=true;try{
+    const result=await benchmark();saveAs(model().title+'.performance.json',JSON.stringify(result,null,2),'application/json');
+  }catch(e){notify(e.message);}finally{measure.disabled=false;}};
+  const inspect=document.createElement('button'),issues=document.createElement('ul');
+  inspect.textContent='检查当前 SVG 的编辑与回放限制';el.append(inspect,issues);
+  inspect.onclick=()=>{
+    const report=svgSupport(model());issues.replaceChildren();
+    if(!report.issues.length){issues.textContent='当前检查未发现受限项';return;}
+    for(const issue of report.issues){const li=document.createElement('li');li.textContent=(issue.id??issue.path)+' · '+issue.message+(issue.uri?' · '+issue.uri:'');issues.append(li);}
+  };
   function refresh(){field('title').value=model().title;field('camera').value=model().view.join(' ');}
   const coords=()=>field('camera').value.trim().split(/[\s,]+/).map(Number);
   const run=fn=>async()=>{try{await fn();}catch(e){notify(e.message);}};

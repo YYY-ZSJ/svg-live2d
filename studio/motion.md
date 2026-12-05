@@ -27,6 +27,47 @@ node studio/cli.mjs pack ./motion-demo.svgrig.json ./motion-player.html player
 | 调整混合顺序 | `{"op":"motion-layer-move","id":"turn1","to":0}` |
 | 删除混合层或片段 | `motion-layer-remove`、`motion-clip-remove` 均接受 `id`。先移除引用该片段的层。 |
 
+## 拖动关键帧和贝塞尔切线
+
+在“时间轴与关键帧”选择时间轴和参数。横轴是所选片段或主轴的秒数，纵轴是参数值。圆点对应真实关键帧，拖动可同时调整时间和值。选中一个圆点后，其到下一帧的非水平曲线显示两个方形切线控制点。拖动方点会将这一段写为归一化三次贝塞尔。线性、平滑、保持和自定义贝塞尔都按现有运行时的插值显示。保持段可用下方插值菜单切换，常值段可以先移动端点数值。按 Esc 可取消；指针松开时以一个带版本检查的事务提交。两个关键帧占用同一时刻或编辑期间工程版本变化时，会保留已保存的轨道并显示原因。
+
+同一编辑也可交给 `studio.dispatch` 或 CLI 的 `apply`。下面的事务将一帧从 0.7 秒移到 0.95 秒，保存参数值与它右侧一段的切线；此操作可一次撤销。
+
+```json
+{"op":"batch","commands":[
+  {"op":"motion-key-move","clip":"tilt","name":"roll","time":0.7,"to":0.95},
+  {"op":"motion-key","clip":"tilt","name":"roll","time":0.95,"value":2.6,"curve":[0.2,0.8,0.75,0.9]}
+]}
+```
+
+用鼠耳角色真实拖动切线后，0.25 秒时的侧倾角由 1.42857° 变为 2.66945°。再把关键帧往右下拖，源 SVG 逐对象相同，保存重开后在五个时刻的读数与编辑器、播放器及文件 CLI 一致。两客户端同步拖动、取消、过期手势、一次撤销与重做的复现命令为 `python -X utf8 studio/test_motion_graph.py ./曲线验收`。[曲线画面](examples/motion-event-evidence/curve.png) · [逐项结果](examples/motion-event-evidence/curve.json)
+
+## 时间轴事件
+
+在“时间轴事件”面板中选择主时间轴或片段，填写事件 ID、名称、秒数与可选 JSON 数据。保存后可以调整时间、定位、删除或撤销。片段的“定位事件”会跳到第一个实际满足混合权重的触发点。播放时面板显示最近 12 次触发，播放器通过 `studio-motion-event` 通知订阅者。重新打开已暂停的工程、拖动时间指针、定位、草案预览和区间查询均静默。编辑器与播放器用同一事件求值器。原生事件可携带嵌套 JSON；音效播放等响应由订阅方实现。[Spine 的动画事件说明](https://us.esotericsoftware.com/spine-events)
+
+```json
+{"op":"motion-event","id":"blink_closed","time":1.02,"name":"闭眼","payload":{"side":"both"}}
+```
+
+在命令中增加 `"clip":"片段ID"` 即可改动具名片段中的事件。对同一归属下的 ID 再次执行该命令可以调整名称、时间或数据。`motion-event-remove` 接受相同的 ID 和片段归属。
+
+```javascript
+window.addEventListener('studio-motion-event', ({detail}) => console.log(detail));
+const forward = studio.eventsBetween(0, 2.5, {includeStart:true});
+const backward = studio.eventsBetween(2.5, 0);
+```
+
+```powershell
+node studio/cli.mjs events ./motion-demo.svgrig.json 0 2.5 --include-start
+node --test studio/test_motion_events.mjs
+python -X utf8 studio/test_motion_events_browser.py ./动作事件验收
+```
+
+区间使用未取模的主时钟秒数。默认排除起点、包含抵达点，反向查询按抵达顺序返回。每条结果包含全程时间 `elapsed`、主时间轴局部秒数 `at`、主循环次数 `cycle`、片段与层 ID、原始键时间 `time`、局部播放方向和数据。新一轮从零起播会触发零秒标记一次，中途恢复从当时位置继续。落在同一时刻的循环尾键与下一轮首键各触发一次；片段的初次入口与最终出口只取实际经过的一侧。发生在同一层入口和出口之间的反播键按逆序触发。主时间轴结束后保持最后姿态的期间静默。
+
+主轴循环接点的排序先处理结束的周期，再处理新周期；同一主时间则依次取主轴与混合层顺序。片段内部接点先取离开的端点。禁用层和零权重层静默。可为单个层设置 0 到 1 的 `eventMinWeight`，只有包括淡入淡出的实际权重达到门槛时才触发。默认 0 允许在有权重的层首尾放置标记。单次查询若超过 10,000 个结果会提示拆分区间。延迟一帧能补报经过的事件，已有应用监听器收到的动作也由该应用管理。
+
 ## 物理与重开
 
 每条 `rig.physics` 记录关联一个稳定 SVG 对象与一个已建模的驱动参数。`gain` 将驱动参数的单位转成角度。`frequency` 以 Hz 表示弹性振荡频率，`damping` 是阻尼比，`limit` 为相对摆角上限。在目标的 SVG 局部空间中，`rotate` 固定 `root`，`bend` 固定经过 `root` 且垂直于 `tip-root` 的整条截线。后一种方式可保持同一直线上的两个布料固定点。子路径、描边、原有渐变与裁剪共用同一个局部变换。父骨骼、既有发束和表面变形在外层作用一次。
@@ -53,3 +94,5 @@ python -X utf8 studio/test_motion_browser.py ./motion-evidence
 示例发束根梢复用鼠耳工程中的标注，披肩两端和宝石连接点由原 SVG 路径人工指定，宝石多个绘图片段通过 `group` 合为同一个活动部件。上述结果属于开发样本的运动检查。
 
 给发束惯性设置 `anchor:"strand"` 会沿用对应发束解算后的原画固定点与梢点，修改已锚定的 SVG 几何后，两种控制会读取同一位置。`anchor:"local"` 使用显式的局部坐标。
+
+鼠耳事件夹具的离线编辑器在 1.2 秒内实播 6 个事件；播放器从已标记的 0.5 秒续播时收到后续 3 个。循环接点依次发出上一轮末键、下一轮首键和下一次反播片段标记。两个实时客户端同步新增事件、撤销与重做后，从 0.5 秒续播均收到相同的 5 个事件。另将实际播放区间延长至 3 秒，验证已连接的两个客户端均触发零秒标记，中途新客户端仅收到入场后的事件。[实际事件记录](examples/motion-event-evidence/events.json) · [离线编辑界面](examples/motion-event-evidence/editor.png)

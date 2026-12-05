@@ -1,7 +1,17 @@
-import {documentSession,pointsOf,sample,svgXml,checkedPose} from './model.mjs';
+import {documentSession,pointsOf,svgXml,checkedPose} from './model.mjs';
 import {mountDrawing} from './runtime.mjs';
 import {connectLive} from './live-client.mjs';
-import {playbackTime} from './motion-runtime.mjs';
+import {playbackTime,sampleAuthoredMotion} from './motion-runtime.mjs';
+import {motionEventCursor,motionEventsBetween} from './motion-events.mjs';
+import {readSelection,writeSelection} from './workspace-selection.mjs';
+import {boxSelection} from './vector-selection.mjs';
+import {capabilities} from './capabilities.mjs';
+import {measureFrames} from './frame-performance.mjs';
+import {svgSupport} from './svg-support.mjs';
+import {layerBrowser} from './layer-tree.mjs';
+import {exportMedia} from './export-media.mjs';
+import {mountExportPanel} from './export-panel.mjs';
+import {mountDriverPanel} from './parameter-driver-panel.mjs';
 import {effectiveStyle} from './vector-style.mjs';
 import {mountVectorPanel} from './vector-panel.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
@@ -16,14 +26,18 @@ import {resourceInfo} from './resource-commands.mjs';
 import {mountExposurePanel} from './exposure-panel.mjs';
 import {analyzeExposure} from './exposure.mjs';
 import {mountProjectPanel} from './project-panel.mjs';
+import {offlineRecovery,mountRecoveryPanel,previousLiveProject} from './recovery-panel.mjs';
 
 const $=id=>document.getElementById(id);
 const editor=document.body.dataset.mode==='editor';
+const currentCapabilities=op=>capabilities(document.body.dataset.live==='true'?'live':document.body.dataset.mode,op);
+const recovery=editor&&document.body.dataset.live!=='true'?offlineRecovery(location.pathname):null;
 let session,drawing,selected,pointIndex=0,time=0,playing=false,clockStart=0,frame=0,mode='pose',showHandle=false,report;
 let sendLive,draftModel,displayOptions;
 const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
 const notify=text=>{$('msg').textContent=text;};
+const layerView=layerBrowser({list:$('layerList'),count:$('layerCount'),search:$('search'),model:()=>session.model,selection:getSelection,pick,onError:notify});
 const safe=fn=>(...args)=>{try{const result=fn(...args);return result?.catch?result.catch(e=>notify(e.message)):result;}catch(e){notify(e.message);}};
 function saveAs(name,data,type) {
   const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
@@ -34,26 +48,48 @@ function display(p, options) {
   report=drawing.draw(p,options);
   displayOptions=options;
   $('time').value=time;$('current').textContent=time.toFixed(2);
-  for(const [name,value] of Object.entries(p)) {
+  for(const [name,value] of Object.entries(report.pose)) {
     const field=$('param-'+name);
     if(field){field.value=value;$('out-'+name).value=(name==='blink'?value.toFixed(2):value.toFixed(1))+((draftModel??session.model).rig.parameters[name]?.unit??'');}
   }
-  updateHandle();return report;
+  updateHandle();panels.forEach(panel=>panel.observe?.(report));return report;
 }
 function seek(seconds) {
   const m=draftModel??session.model,d=m.animation.duration;
   if(!Number.isFinite(seconds)) throw Error('时间必须为数值');
   time=Math.max(0,Math.min(d,seconds));mode='animation';
-  return display(sample(m,time),{time,animation:true});
+  return display(sampleAuthoredMotion(m,time),{time,animation:true});
 }
-function play() {
+async function benchmark(options={}) {
+  if(draftModel)throw Error('请先结束草案预览再测量工程');
+  const before={time,mode,playing};
+  const source=session.model,revision=source.revision;
+  pause();
+  try{
+    return await measureFrames({...options,duration:source.animation.duration,svg:()=>drawing.svg,seek:t=>{
+      if(session.model!==source||source.revision!==revision)throw Error('测量期间工程已变更');
+      seek(t);
+    }});
+  }finally{
+    if(session.model===source&&source.revision===revision){time=before.time;mode=before.mode;
+      if(mode==='animation')seek(time);else display(source.pose);
+      if(before.playing)play();}
+  }
+}
+function play(liveClock) {
   if(playing) {pause();updateHandle();return;}
   if(time>=session.model.animation.duration) time=0;
-  playing=true;clockStart=performance.now()-1000*time;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','暂停');
+  const start=liveClock?.elapsed??time;
+  const cursor=motionEventCursor(draftModel??session.model,liveClock?.from??time,{includeStart:liveClock?.includeStart??time===0});
+  playing=true;clockStart=performance.now()-1000*start;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','暂停');
   function tick(now){
     if(!playing)return;
-    const sampled=playbackTime(draftModel??session.model,(now-clockStart)/1000);
+    const elapsed=Math.max(start,(now-clockStart)/1000),sampled=playbackTime(draftModel??session.model,elapsed);
     seek(sampled.time);
+    try{for(const detail of cursor.advance(elapsed)){
+      if(!playing)return;
+      window.dispatchEvent(new CustomEvent('studio-motion-event',{detail}));
+    }}catch(e){pause();notify(e.message);return;}
     if(sampled.ended)pause();else frame=requestAnimationFrame(tick);
   }
   frame=requestAnimationFrame(tick);
@@ -66,17 +102,19 @@ function rebuild() {
   $('handles').setAttribute('viewBox',session.model.view.join(' '));
 }
 function dispatch(command) {
+  if(command.op==='selection.set')return setSelection(command.ids,command.point??0,command);
   if(draftModel)restoreDocument();
   if(sendLive)return sendLive(command);
   const wasPlaying=playing;pause();
   const rev=session.dispatch(command);
   // Edits to authoring data always rebuild derived geometry from the new rest drawing.
   const poseOnly=command.op==='pose';
-  if(!poseOnly){rebuild();controls();timelineSettings();refreshPanels();}
+  if(!poseOnly){selected=readSelection(session.model,session.index).ids.at(-1);rebuild();controls();timelineSettings();refreshPanels();}
   if(poseOnly) {mode='pose';display(session.model.pose);}
   else if(mode==='animation') seek(time); else display(session.model.pose);
   inspector();historyState();layers();refreshDepth();
   if(wasPlaying && !poseOnly) play();
+  if(recovery)recovery.save(snapshot()).catch(e=>notify('本机自动保存失败，请使用保存工程 · '+e.message));
   return rev;
 }
 function historyState(){
@@ -85,9 +123,23 @@ function historyState(){
   $('revision').textContent='rev '+m.revision+'  ·  '+h.cursor+' / '+h.entries.length;
 }
 function activePath(){const n=session.index.get(selected);return n?.[0]==='path'?n:undefined;}
+function getSelection(){return readSelection(session.model,session.index).ids;}
+function showSelection(state){
+  selected=state.ids.at(-1);pointIndex=state.point;inspector();layers();refreshPanels();
+}
+function setSelection(ids,point=0,guard={}) {
+  const command={...guard,op:'selection.set',ids,point};
+  if(sendLive)return sendLive(command);
+  if(command.expectRevision!==undefined&&command.expectRevision!==session.model.revision)throw Error('工程版本冲突');
+  const state=writeSelection(session.model,session.index,command);
+  showSelection(state);return state;
+}
 function selectPath(id,index=0) {
-  if(!session.index.has(id))return;
-  selected=id;pointIndex=index;inspector();layers();refreshPanels();
+  return setSelection([id],index);
+}
+function pick(id,extend){
+  if(!extend)return selectPath(id);
+  const ids=getSelection();return setSelection(ids.includes(id)?ids.filter(v=>v!==id):[...ids,id]);
 }
 function updateHandle(){
   if(!editor || !showHandle || playing || !activePath()){ $('handle').style.display='none';return; }
@@ -109,19 +161,7 @@ function inspector(){
   updateHandle();
 }
 function layers(){
-  if(!editor)return;
-  const term=$('search').value.toLowerCase().trim(),list=$('layerList');list.replaceChildren();
-  const m=session.model, groupIds=m.rig.bone?.members??[];
-  const rows=term?[...session.index].filter(([id,n])=>(id.toLowerCase().includes(term)||String(n[1]['inkscape:label']??'').toLowerCase().includes(term))).slice(0,80)
-    :(groupIds.length?groupIds.map(id=>[id,session.index.get(id)]):[...session.index].filter(([,n])=>n[0]==='path').slice(0,80));
-  const selectedEl=drawing.svg.getElementById(selected);
-  for(const [id,n] of rows){
-    const btn=document.createElement('button'),el=drawing.svg.getElementById(id);
-    btn.textContent=n[1]['inkscape:label']??id;btn.title=id;
-    if(el?.contains(selectedEl))btn.className='active';
-    btn.onclick=()=>selectPath(id);list.append(btn);
-  }
-  $('layerCount').textContent=groupIds.length?groupIds.length+' 组':rows.length+' 项';
+  if(editor)layerView.refresh();
 }
 function controls(){
   const box=$('params');box.replaceChildren();
@@ -132,9 +172,10 @@ function controls(){
     const out=document.createElement('output');out.id='out-'+id;head.append(label,out);
     const range=document.createElement('input');
     Object.assign(range,{id:'param-'+id,type:'range',min:p.min,max:p.max,step:id==='blink'?.01:.1});
-    let draft;
-    range.oninput=()=>{pause();draft={...report.pose,[id]:Number(range.value)};display(draft);};
-    range.onchange=safe(()=>{const pending=dispatch({op:'pose',values:draft??{...report.pose,[id]:Number(range.value)}});draft=null;return pending;});
+    const driver=session.model.rig.parameterDrivers?.find(d=>d.target===id);
+    if(driver){range.disabled=true;label.textContent+=' ← '+driver.source;}
+    range.oninput=()=>{pause();display({...report.pose,[id]:Number(range.value)});};
+    range.onchange=safe(()=>dispatch({op:'pose',values:{[id]:Number(range.value)}}));
     row.append(head,range);box.append(row);
   }
   const sel=$('surface');sel.replaceChildren();
@@ -144,7 +185,7 @@ function controls(){
 function refreshDepth(){const s=session.model.rig.surfaces.find(v=>v.id===$('surface').value);$('depth').value=s?.depth??'';}
 function snapshot(){
   const m=structuredClone(session.model);
-  m.workspace={time,mode,playing,selected,point:pointIndex};
+  m.workspace={...m.workspace,time,mode,playing,selected:selected??null,selection:getSelection(),point:pointIndex};
   return m;
 }
 function timelineSettings() {
@@ -168,16 +209,18 @@ function loadProject(m) {
   // Stage a full mount while the existing asset is still available to roll back on invalid rig data.
   const old=session, oldDrawing=drawing;
   try {session=next;rebuild();} catch(e) {session=old;drawing=oldDrawing;if(oldDrawing)$('drawing').replaceChildren(oldDrawing.svg);throw e;}
-  const w=m.workspace??{};selected=w.selected??m.inspection?.selected??[...session.index].find(([,n])=>n[0]==='path')?.[0];
-  pointIndex=w.point??m.inspection?.point??0;time=w.time??0;mode=w.mode??'pose';
+  const w=m.workspace??{},selection=readSelection(m,session.index);selected=selection.ids.at(-1);
+  pointIndex=selection.point;time=w.time??0;mode=w.mode??'pose';
   $('docTitle').textContent=m.title;$('workTitle').textContent=m.title;document.title=m.title+' · SVG Live2D Studio';
   $('viewLabel').textContent=editor?'SVG 角色工作区':'动画回放';
   timelineSettings();refreshPanels();
   controls();if(mode==='animation')seek(time);else display(m.pose);
-  inspector();layers();historyState();notify(m.source.name+'  ·  SVG');
+  inspector();layers();historyState();
+  const issueCount=svgSupport(m).issues.length;
+  notify(m.source.name+(issueCount?' · '+issueCount+' 项 SVG 说明可在「工程与画幅」中查看':' · SVG'));
+  recovery?.opened();
   if(w.playing===true&&mode==='animation'&&document.body.dataset.live!=='true')play();
 }
-$('search').oninput=layers;
 function setTransport(t,running,kind='animation'){
   if(sendLive)return sendLive({op:'transport',time:t,playing:running,mode:kind});
   pause();if(kind==='pose'){time=0;mode='pose';display(session.model.pose);}else {seek(t);if(running)play();}
@@ -194,13 +237,13 @@ $('undo').onclick=safe(()=>dispatch({op:'undo'}));$('redo').onclick=safe(()=>dis
 $('surface').onchange=refreshDepth;
 $('applyDepth').onclick=safe(()=>dispatch({op:'surface-depth',id:$('surface').value,value:$('depth').valueAsNumber}));
 $('editMode').onclick=()=>{showHandle=!showHandle;$('editMode').setAttribute('aria-pressed',showHandle);$('editMode').textContent=showHandle?'隐藏控制点':'显示控制点';updateHandle();};
-$('point').onchange=()=>{pointIndex=parseInt($('point').value)||0;inspector();};
+$('point').onchange=safe(()=>setSelection(getSelection(),parseInt($('point').value)||0));
 $('applyPoint').onclick=safe(()=>dispatch({op:'point',id:selected,index:pointIndex,x:$('px').valueAsNumber,y:$('py').valueAsNumber}));
 $('applyStyle').onclick=safe(()=>dispatch({op:'style',id:selected,name:'fill',value:$('fill').value.trim()}));
 $('swatch').oninput=()=>{$('fill').value=$('swatch').value;};
-$('drawing').onclick=e=>{
-  if(editor&&!playing){const id=pickedSource(drawing.svg,e,session.index);if(id)selectPath(id);}
-};
+$('drawing').onclick=safe(e=>{
+  if(editor&&!playing){const id=pickedSource(drawing.svg,e,session.index);if(id)return pick(id,e.shiftKey||e.ctrlKey||e.metaKey);}
+});
 $('handle').onpointerdown=e=>{
   e.preventDefault();const handle=$('handle');handle.setPointerCapture(e.pointerId);
   let last;
@@ -228,29 +271,45 @@ loadProject(JSON.parse($('project').textContent));
 if(editor){
   const ctx={model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
-    select:selectPath,dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountVectorPanel,mountModelingPanel,mountMotionPanel,mountStructurePanel,mountExposurePanel,mountResourcePanel,mountInteropPanel,mountProjectPanel]){
+    select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
+    exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
+  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountMotionPanel,mountStructurePanel,mountExposurePanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
+  }
+  if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}
+  else{
+    const button=document.createElement('button');button.textContent='下载上一次修改前的工程';
+    button.onclick=safe(async()=>{const m=await previousLiveProject();saveAs(m.title+'.recovered.svgrig.json',JSON.stringify(m),'application/json');});
+    $('tools').append(button);
   }
 }
 window.studio={dispatch,inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
+  capabilities:currentCapabilities,benchmark,diagnostics:()=>svgSupport(session.model),layers:options=>layerView.query(options),
+  exportMedia:opts=>exportMedia(draftModel??session.model,opts),
+  recovery:recovery?{list:recovery.list,flush:recovery.flush,restore:async id=>loadProject(await recovery.open(id)),remove:recovery.remove}:document.body.dataset.live==='true'?{previous:previousLiveProject}:null,
   preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},options);},
-  select:selectPath,source:()=>svgXml(session.model.source.svg)};
+  select:selectPath,getSelection,setSelection,boxSelection:(rect,options)=>boxSelection(session.model,session.index,rect,options),
+  eventsBetween:(a,b,options)=>motionEventsBetween(draftModel??session.model,a,b,options),source:()=>svgXml(session.model.source.svg)};
 if(document.body.dataset.live==='true'){
   $('open').hidden=true;
   sendLive=connectLive({
     currentRevision:()=>session.model.revision, notify,
     replace:m=>{
       const running=playing, poseChanged=JSON.stringify(session.model.pose)!==JSON.stringify(m.pose);
-      m.workspace={time,mode:poseChanged?'pose':mode,selected,point:pointIndex};
+      m.workspace={...m.workspace,time,mode:poseChanged?'pose':mode};
       loadProject(m);if(running&&!poseChanged)play();
       notify('已同步到本地工程');
     },
-    transport:c=>{
+    selection:state=>{
+      session.model.workspace={...session.model.workspace,selection:state.ids,selected:state.ids.at(-1)??null,selectionRevision:state.sequence,point:state.point};
+      showSelection(state);
+    },
+    transport:(c,initial)=>{
       pause();
       if(c.mode==='pose'){mode='pose';time=0;display(session.model.pose);return;}
-      const sampled=c.playing?playbackTime(session.model,c.time+(Date.now()-c.stamp)/1000):{time:c.time,ended:false};
-      seek(sampled.time);if(c.playing&&!sampled.ended)play();
+      const elapsed=c.time+Math.max(0,Date.now()-c.stamp)/1000;
+      const sampled=c.playing?playbackTime(session.model,elapsed):{time:c.time,ended:false};
+      seek(sampled.time);if(c.playing&&!sampled.ended)play({elapsed,from:initial?elapsed:c.time,includeStart:!initial&&c.time===0});
     }
   });
 }else if(!editor&&session.model.workspace?.playing===undefined)play();

@@ -1,8 +1,7 @@
-import {at, invert, mul, rotate, unit} from './geometry.mjs';
+import {at,invert,mul,unit} from './geometry.mjs';
+import {pathTargets} from './skeleton-path.mjs';
+import {affineDefaults,aimWorld,axisSigns,axisVectorInverse,bearing,boneChannels,boneWorld,checkTwoBoneAffine,degrees,inheritedAxes,relativeBone,shortest} from './skeleton-transform.mjs';
 
-const degrees = radians => radians * 180 / Math.PI;
-const angleOf = p => degrees(Math.atan2(p[1],p[0]));
-const shortest = angle => ((angle + 180) % 360 + 360) % 360 - 180;
 const clamp = (n,lo,hi) => Math.min(hi,Math.max(lo,n));
 
 export function orderedBones(bones) {
@@ -29,71 +28,137 @@ export function driverValue(drivers,pose,parameters) {
   },0);
 }
 
-function forward(bones,local) {
+function forward(bones,local,signs,applyPath) {
   const result=new Map();
   for (const b of bones) {
-    const p=local.get(b.id), matrix=rotate([0,0],p.angle);
-    matrix[4]=p.x; matrix[5]=p.y;
-    result.set(b.id,mul(result.get(b.parent)??unit,matrix));
+    const p=local.get(b.id),parent=result.get(b.parent)??unit;
+    const axes=inheritedAxes(parent,b.inherit,signs.get(b.parent));
+    if(applyPath)applyPath(b,p,parent,axes);
+    try {result.set(b.id,boneWorld(parent,axes,p));}
+    catch(error){throw Error(error.message+' '+b.id);}
   }
   return result;
 }
 
-function solveIK(c,byId,local,world,pose,params) {
-  const [firstId,secondId]=c.bones, first=byId.get(firstId), a=local.get(firstId);
+export function reparentBone(bones,id,parent,keepWorld=true) {
+  const ordered=orderedBones(bones),byId=new Map(ordered.map(b=>[b.id,b])),bone=byId.get(id);
+  if(!bone||parent!==null&&!byId.has(parent)||typeof keepWorld!=='boolean')throw Error('请指定存在的骨骼与新运动父骨；根骨使用 null');
+  for(let b=byId.get(parent);b;b=byId.get(b.parent))if(b.id===id)throw Error('运动父骨不可位于自己的子树中');
+  if(!keepWorld||parent===(bone.parent??null))return {...bone,parent};
+  const signs=axisSigns(ordered),rest=forward(ordered,byId,signs);
+  return relativeBone(bone,parent,rest.get(parent)??unit,rest.get(id),signs.get(id),signs.get(parent)??1);
+}
+
+function targetOf(c,world,pose,params) {
   const target=c.targetBone?at(world.get(c.targetBone),c.target??[0,0]):[...c.target];
-  target[0]+=driverValue(c.drivers?.x,pose,params); target[1]+=driverValue(c.drivers?.y,pose,params);
-  const [tx,ty]=at(invert(world.get(first.parent)??unit),target);
-  const direction=[tx-a.x,ty-a.y], bearing=angleOf(direction), mix=c.mix??1;
+  return [target[0]+driverValue(c.drivers?.x,pose,params),target[1]+driverValue(c.drivers?.y,pose,params)];
+}
+
+function solveIK(c,byId,local,world,target,signs) {
+  const [firstId,secondId]=c.bones, first=byId.get(firstId), a=local.get(firstId);
+  const parent=world.get(first.parent)??unit,axes=inheritedAxes(parent,first.inherit,signs.get(first.parent));
+  const origin=world.get(firstId),dx=target[0]-origin[4],dy=target[1]-origin[5],mix=c.mix??1;
   if (!secondId) {
-    if (Math.hypot(...direction)>1e-10) a.angle+=shortest(bearing-a.angle)*mix;
-    return target;
+    if(Math.hypot(dx,dy)>1e-10)aimWorld(a,axes,bearing([dx,dy]),mix);
+    return;
   }
   const second=byId.get(secondId), b=local.get(secondId), link=Math.hypot(b.x,b.y);
   if (link<=1e-9) throw Error('IK 的两个骨根重合 '+c.id);
-  const tip=second.length, d=Math.hypot(...direction);
+  const direction=axisVectorInverse(axes,dx,dy);
+  const tip=second.length*Math.abs(b.scaleX),d=Math.hypot(...direction)/Math.abs(a.scaleX);
   const elbow=(c.bend??1)*Math.acos(clamp((d*d-link*link-tip*tip)/(2*link*tip),-1,1));
-  const bendBase=angleOf([b.x,b.y]);
-  const shoulder=bearing-degrees(Math.atan2(tip*Math.sin(elbow),link+tip*Math.cos(elbow)))-bendBase;
+  const secondAngle=Math.atan2(b.y,b.x)+elbow;
+  const shoulder=bearing(direction)-bearing([a.scaleX*(b.x+tip*Math.cos(secondAngle)),a.scaleY*(b.y+tip*Math.sin(secondAngle))]);
   a.angle+=shortest(shoulder-a.angle)*mix;
-  b.angle+=shortest(bendBase+degrees(elbow)-b.angle)*mix;
-  return target;
+  b.angle+=shortest(degrees(secondAngle)-(b.scaleX<0?180:0)-b.angle)*mix;
+}
+
+const distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+function ikState(c,byId,world,target){
+  const end=c.bones.at(-1),tip=at(world.get(end),[byId.get(end).length,0]);
+  return {target,tip,error:distance(tip,target)};
+}
+
+// An ordered pass may move an earlier goal or effector through any of its ancestors.
+// Compile affected observers once; independent constraints incur no per-pose IK measurements.
+function constraintSchedule(list,byId){
+  const watch=new Map();
+  return list.map((rule,order)=>{
+    const written=rule.bones??[rule.bone],earlier=new Set();
+    for(const id of written)for(const observer of watch.get(id)??[])earlier.add(observer);
+    if(rule.type==='ik')for(const id of [rule.bones.at(-1),rule.targetBone]){
+      for(let bone=byId.get(id);bone;bone=byId.get(bone.parent)){
+        if(!watch.has(bone.id))watch.set(bone.id,new Set());watch.get(bone.id).add(rule);
+      }
+    }
+    return {rule,order,earlier};
+  });
+}
+
+function copyTransform(c,byId,local,world,signs){
+  const follower=local.get(c.bone),mix=c.mix??1,channels=c.channels??['angle'];
+  if(mix===0)return;
+  if(c.space==='world'){
+    const current=world.get(c.bone),source=world.get(c.from),parent=world.get(byId.get(c.bone).parent)??unit;
+    if(channels.includes('x')||channels.includes('y')){
+      const point=[current[4],current[5]];
+      for(const [i,name] of ['x','y'].entries())if(channels.includes(name))point[i]+=(source[4+i]+(c.offset?.[name]??0)-point[i])*mix;
+      [follower.x,follower.y]=at(invert(parent),point);
+    }
+    if(channels.includes('angle')){
+      const bone=byId.get(c.bone),axes=inheritedAxes(parent,bone.inherit,signs.get(bone.parent));
+      aimWorld(follower,axes,bearing(source)+(c.offset?.angle??0),mix);
+    }
+    return;
+  }
+  const source=local.get(c.from);
+  for(const name of channels){
+    const difference=source[name]+(c.offset?.[name]??0)-follower[name];
+    follower[name]+=(name==='angle'?shortest(difference):difference)*mix;
+  }
 }
 
 // Locals are in the parent bone's rest coordinates. Bind inverses never include posed parents.
-export function makeSkeleton(rig) {
+export function makeSkeleton(rig,resolvePath) {
   const bones=orderedBones(rig.bones??[]), byId=new Map(bones.map(b=>[b.id,b]));
-  const bind=forward(bones,byId), inverseBind=new Map([...bind].map(([id,m])=>[id,invert(m)]));
+  const signs=axisSigns(bones),bind=forward(bones,byId,signs),inverseBind=new Map([...bind].map(([id,m])=>[id,invert(m)]));
+  const schedule=constraintSchedule(rig.constraints??[],byId);
+  for(const {rule:c} of schedule)if(c.type==='ik'&&c.bones.length===2)checkTwoBoneAffine(byId.get(c.bones[0]),byId.get(c.bones[1]),rig.parameters);
   return pose=>{
     const local=new Map();
     for (const b of bones) {
       const p={};
-      for (const name of ['x','y','angle']) p[name]=b[name]+driverValue(b.drivers?.[name],pose,rig.parameters);
+      for(const name of boneChannels)p[name]=(b[name]??affineDefaults[name])+driverValue(b.drivers?.[name],pose,rig.parameters);
       local.set(b.id,p);
     }
-    let world=forward(bones,local);
-    const targets=new Map();
-    for (const c of rig.constraints??[]) {
-      if (c.type==='ik') targets.set(c.id,solveIK(c,byId,local,world,pose,rig.parameters));
+    let world=forward(bones,local,signs);
+    const reports=new Map(),paths=new Map(),driver=ds=>driverValue(ds,pose,rig.parameters);
+    for (const {rule:c,order,earlier} of schedule) {
+      const goal=c.type==='ik'?targetOf(c,world,pose,rig.parameters):null;
+      if (goal) solveIK(c,byId,local,world,goal,signs);
       if (c.type==='limit') {
-        const bone=local.get(c.bone); bone.angle=clamp(bone.angle,c.min,c.max);
+        const bone=local.get(c.bone);bone.angle+=(clamp(bone.angle,c.min,c.max)-bone.angle)*(c.mix??1);
       }
-      if (c.type==='copy') {
-        const a=local.get(c.bone),b=local.get(c.from), mix=c.mix??1;
-        for (const key of c.channels??['angle']) {
-          const difference=b[key]+(c.offset?.[key]??0)-a[key];
-          a[key]+=(key==='angle'?shortest(difference):difference)*mix;
-        }
+      if(c.type==='copy')copyTransform(c,byId,local,world,signs);
+      let path;
+      if(c.type==='path'){
+        if(!resolvePath)throw Error('路径约束缺少源 SVG 几何 '+c.path);
+        const guide=resolvePath(c,id=>mul(world.get(id),inverseBind.get(id)));
+        path=pathTargets(c,guide,byId,driver);paths.set(c.id,path.report);
       }
-      world=forward(bones,local);
+      world=forward(bones,local,signs,path?.apply);
+      if(goal){const atSolve=ikState(c,byId,world,goal);reports.set(c.id,{order,atSolve,final:atSolve,changedBy:[]});}
+      for(const rule of earlier){
+        const r=reports.get(rule.id),final=ikState(rule,byId,world,targetOf(rule,world,pose,rig.parameters));
+        const tipShift=distance(r.final.tip,final.tip),targetShift=distance(r.final.target,final.target);
+        const noise=32*Number.EPSILON*Math.max(1,...final.tip.map(Math.abs),...final.target.map(Math.abs));
+        if(tipShift>noise||targetShift>noise)r.changedBy.push({id:c.id,order,tipShift,targetShift,error:final.error});
+        r.final=final;
+      }
     }
-    const delta=new Map(),errors={};
+    const delta=new Map(),errors=Object.fromEntries([...reports].map(([id,r])=>[id,r.final.error]));
     for (const [id,m] of world) delta.set(id,mul(m,inverseBind.get(id)));
-    for (const c of rig.constraints??[]) if (c.type==='ik') {
-      const id=c.bones.at(-1),tip=at(world.get(id),[byId.get(id).length,0]),target=targets.get(c.id);
-      errors[c.id]=Math.hypot(tip[0]-target[0],tip[1]-target[1]);
-    }
-    return {world,delta,errors};
+    return {world,delta,axisSigns:signs,errors,ik:Object.fromEntries(reports),paths:Object.fromEntries(paths)};
   };
 }
 
@@ -120,7 +185,7 @@ export function paintWeight(prior,id,weight) {
 
 // Inverse squared distance to finite bone segments. Only the requested bones participate.
 export function automaticWeights(bones,points,{bones:ids,falloff=2,influences=4}={}) {
-  const ordered=orderedBones(bones),bind=forward(ordered,new Map(bones.map(b=>[b.id,b])));
+  const ordered=orderedBones(bones),bind=forward(ordered,new Map(bones.map(b=>[b.id,b])),axisSigns(ordered));
   const segments=ordered.filter(b=>!ids||ids.includes(b.id)).map(b=>{
     const m=bind.get(b.id); return {id:b.id,a:at(m,[0,0]),b:at(m,[b.length,0])};
   });

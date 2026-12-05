@@ -1,0 +1,162 @@
+{
+  "machine": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "logicalProcessors": 12,
+    "processor": "AMD Ryzen 5 7535H with Radeon Graphics"
+  },
+  "browser": "158.0.8127.91",
+  "chromeFlags": [
+    "--disable-gpu",
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required"
+  ],
+  "headless": true,
+  "method": "前台 headless Chrome，软件渲染，DPR 1。预热 30 帧后 120 个均匀动作时刻。evaluation 为同步 seek 求值；frameInterval 为相邻 requestAnimationFrame 时间差，包含布局、绘制调度和计数开销。两者均不含截图编码。",
+  "projects": [
+    {
+      "project": "mouse-head.svgrig.json",
+      "projectSha256": "e23d7584509b49a9add6a58503d2ba2d4b4cc4504b7872b4b4af5cf4d328c3d3",
+      "playerSha256": "0316ea27c119aba86a5df0131ea9d46c2cd1074f52d906e5eec5199c762f768d",
+      "sourceNodes": 8358,
+      "sourcePaths": 1186,
+      "nativeSize": [
+        712,
+        640
+      ],
+      "results": [
+        {
+          "size": [
+            1024,
+            920
+          ],
+          "frames": 120,
+          "warmup": 30,
+          "duration": 5,
+          "viewportCSS": [
+            1024,
+            920
+          ],
+          "dpr": 1,
+          "evaluation": {
+            "samples": 120,
+            "medianMs": 1.300000000745058,
+            "p95Ms": 1.8999999985098839,
+            "maxMs": 2.5
+          },
+          "frameInterval": {
+            "samples": 120,
+            "medianMs": 33.299999999999955,
+            "p95Ms": 33.40000000000009,
+            "maxMs": 33.40000000000009
+          },
+          "peakSvgDescendants": 8497,
+          "peakAt": 0,
+          "visibility": "visible"
+        },
+        {
+          "size": [
+            712,
+            640
+          ],
+          "frames": 120,
+          "warmup": 30,
+          "duration": 5,
+          "viewportCSS": [
+            712,
+            640
+          ],
+          "dpr": 1,
+          "evaluation": {
+            "samples": 120,
+            "medianMs": 1.300000000745058,
+            "p95Ms": 1.900000000372529,
+            "maxMs": 2.199999999254942
+          },
+          "frameInterval": {
+            "samples": 120,
+            "medianMs": 16.700000000000045,
+            "p95Ms": 33.40000000000009,
+            "maxMs": 33.40000000000009
+          },
+          "peakSvgDescendants": 8497,
+          "peakAt": 0,
+          "visibility": "visible"
+        }
+      ]
+    },
+    {
+      "project": "pink-costume.svgrig.json",
+      "projectSha256": "21580dec9a7bd5cc9b3587eeaf5258a9c37c26c12be6627fe16a4afb63478482",
+      "playerSha256": "cad4ed6667f196207c5bcc351fb0a8b6e87966db6220f84f61f7246727b643b3",
+      "sourceNodes": 2424,
+      "sourcePaths": 1698,
+      "nativeSize": [
+        1122,
+        1402
+      ],
+      "results": [
+        {
+          "size": [
+            819,
+            1024
+          ],
+          "frames": 120,
+          "warmup": 30,
+          "duration": 4,
+          "viewportCSS": [
+            819,
+            1024
+          ],
+          "dpr": 1,
+          "evaluation": {
+            "samples": 120,
+            "medianMs": 1.5,
+            "p95Ms": 2.300000000745058,
+            "maxMs": 7.5
+          },
+          "frameInterval": {
+            "samples": 120,
+            "medianMs": 33.29999999999973,
+            "p95Ms": 33.40000000000009,
+            "maxMs": 50
+          },
+          "peakSvgDescendants": 2546,
+          "peakAt": 0.03361344537815126,
+          "visibility": "visible"
+        },
+        {
+          "size": [
+            1122,
+            1402
+          ],
+          "frames": 120,
+          "warmup": 30,
+          "duration": 4,
+          "viewportCSS": [
+            1122,
+            1402
+          ],
+          "dpr": 1,
+          "evaluation": {
+            "samples": 120,
+            "medianMs": 1.5,
+            "p95Ms": 2.199999999254942,
+            "maxMs": 11.700000001117587
+          },
+          "frameInterval": {
+            "samples": 120,
+            "medianMs": 50,
+            "p95Ms": 66.70000000000027,
+            "maxMs": 100
+          },
+          "peakSvgDescendants": 2546,
+          "peakAt": 0.03361344537815126,
+          "visibility": "visible"
+        }
+      ]
+    }
+  ]
+}

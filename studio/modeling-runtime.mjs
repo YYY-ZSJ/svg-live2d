@@ -6,6 +6,7 @@ import {cageMotion,makeSkinSurface,nearUnit} from './skin-surface.mjs';
 import {selectorAppearance,authoredInstances,drawVisibility} from './skin-appearance.mjs';
 import {bindSpringTransform} from './dynamics-transform.mjs';
 import {makeCurveRig,curveEdge,matchEdge} from './skin-curve.mjs';
+import {bindPathGuides} from './skeleton-path-dom.mjs';
 
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
 function sourceSpace(svg) {
@@ -91,7 +92,7 @@ function showSurface(r,{affine,motion,opacity,visible,posedVertices},slot,ensure
 }
 
 export function mountModeling(svg,model) {
-  const rig=model.rig,solve=makeSkeleton(rig),curves=makeCurveRig(rig),get=id=>{
+  const rig=model.rig,curves=makeCurveRig(rig),get=id=>{
     const node=svg.getElementById(id);if (!node) throw Error('找不到绑定绘图对象 '+id);return node;
   };
   const slots=rig.slots??[],ids=new Set([...(rig.forms??[]).map(f=>f.target),...(rig.skins??[]).map(s=>s.target),
@@ -122,6 +123,7 @@ export function mountModeling(svg,model) {
     }
     records.forEach(first);records.splice(0,records.length,...sorted);
   }
+  const guides=bindPathGuides(svg,records,rig.constraints??[]),solve=makeSkeleton(rig,guides.resolve);
   const orders=bindOrders(rig.orders??[],get);
   let defs,nextId=0;
   function ensureMesh(r) {
@@ -130,6 +132,7 @@ export function mountModeling(svg,model) {
     return makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances);
   }
   function draw(pose,{inspectGeometry=false}={}) {
+    guides.reset();
     const skeleton=solve(pose),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),slotsActive={},choices=new Map(),folded={},meshes={},seams={};
     const toSvg=inspectGeometry?invert(six(svg.getScreenCTM())):null;
     for (const slot of slots) {
@@ -160,7 +163,7 @@ export function mountModeling(svg,model) {
         if(edge)seams[r.curve.id]=Math.max(...edge.map((p,i)=>Math.hypot(seen[i][0]-p[0],seen[i][1]-p[1])));
       }
     }
-    return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,slots:slotsActive,
+    return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots:slotsActive,
       orders:orders.map(f=>f(pose)),meshes,folded,seams};
   }
   draw.bindPhysics=id=>{

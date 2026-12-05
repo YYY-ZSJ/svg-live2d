@@ -1,6 +1,7 @@
 import {orderedBones} from './skeleton.mjs';
 import {externalId,readBoneTracks,writeBoneTracks} from './interop-spine-tracks.mjs';
 import {readSlots,readSlotTracks,writeSlots,writeSlotTracks} from './interop-spine-slots.mjs';
+import {eventDefinitions,readEventKeys,writeEventKeys} from './interop-spine-events.mjs';
 
 function originOf(value=[0,0]) {
   if(!Array.isArray(value)||value.length!==2||!value.every(Number.isFinite))throw Error('原点需要两个 SVG 用户坐标');
@@ -42,16 +43,17 @@ export function readSpine(model,index,data,options) {
   if(typeof version!=='string'||!/^4\.2(?:\.|$)/.test(version))throw Error('需要标记为 Spine 4.2 的 JSON');
   const losses=[],origin=originOf(options.origin);
   const {byBone,zero}=readBones(data,origin,losses);
-  const slots=readSlots(data,index,byBone,options,losses),limits=new Map(),clips=[];
+  const slots=readSlots(data,index,byBone,options,losses),limits=new Map(),clips=[],definitions=eventDefinitions(data,losses);
   collision(model.rig.bones,byBone.keys(),'骨骼');
   collision(model.rig.slots,slots.native.map(s=>s.record.id),'槽位');
   for(const r of slots.regions)if(model.rig.skins?.some(s=>s.target===r.target))throw Error('附件已绑定，请先处理旧绑定 '+r.target);
-  for(const k of Object.keys(data))if(!['skeleton','bones','slots','skins','animations'].includes(k))losses.push('未映射的 Spine 章节 '+k);
+  for(const k of Object.keys(data))if(!['skeleton','bones','slots','skins','animations','events'].includes(k))losses.push('未映射的 Spine 章节 '+k);
   for(const [label,a] of Object.entries(data.animations??{})) {
     const tracks=readBoneTracks(label,a,byBone,limits,losses);
     readSlotTracks(label,a,slots.native,tracks,limits,losses);
-    for(const k of Object.keys(a))if(!['bones','slots'].includes(k))losses.push(label+' 未映射动画章节 '+k);
-    if(Object.keys(tracks).length)clips.push({id:externalId('SpineClip',label),label,duration:durationOf(a)||1,tracks});
+    const events=readEventKeys(label,a.events,definitions,losses);
+    for(const k of Object.keys(a))if(!['bones','slots','events'].includes(k))losses.push(label+' 未映射动画章节 '+k);
+    if(Object.keys(tracks).length||events.length)clips.push({id:externalId('SpineClip',label),label,duration:durationOf(a)||1,tracks,...(events.length?{events}:{})});
   }
   collision(model.animation.clips,clips.map(c=>c.id),'片段');
   const commands=[];
@@ -61,15 +63,16 @@ export function readSpine(model,index,data,options) {
   }
   commands.push(...[...byBone.values()].map(value=>({op:'skeleton.set',value})),...slots.commands,
     ...slots.native.map(s=>({op:'slot.set',value:s.record})),...clips.map(c=>({op:'motion-clip',...c})));
-  const active=options.animation===false?null:options.animation===undefined?
-    (Object.keys(model.animation.tracks).length || model.animation.layers?.length?null:clips[0]):clips.find(c=>c.label===options.animation);
+  const masterInUse=Object.keys(model.animation.tracks).length||model.animation.layers?.length||model.animation.events?.length;
+  const active=options.animation===false?null:options.animation===undefined?(masterInUse?null:clips[0]):clips.find(c=>c.label===options.animation);
   if(typeof options.animation==='string' && !active)throw Error('选定动画没有可导入的轨道 '+options.animation);
   if(active) {
-    if(Object.keys(model.animation.tracks).length || model.animation.layers?.length)throw Error('主时间轴已有动画，请使用 animation:false 导入命名片段');
-    commands.push({op:'motion-settings',duration:active.duration},...Object.entries(active.tracks).map(([name,keys])=>({op:'track',name,keys})));
+    if(masterInUse)throw Error('主时间轴已有动画，请使用 animation:false 导入命名片段');
+    commands.push({op:'motion-settings',duration:active.duration},...Object.entries(active.tracks).map(([name,keys])=>({op:'track',name,keys})),
+      ...(active.events??[]).map(e=>({op:'motion-event',...e})));
   }
   const meta={version,origin,zero,regions:slots.regions,empty:slots.native.filter(e=>e.empty).map(e=>({slot:e.record.id,choice:e.empty})),
-    clips:clips.map(c=>({id:c.id,name:c.label})),master:active?.label??null};
+    clips:clips.map(c=>({id:c.id,name:c.label})),master:active?.label??null,...(definitions.size?{eventDefaults:Object.fromEntries(definitions)}:{})};
   commands.push({op:'interop.meta',format:'spine-4.2',value:meta});
   return {command:{op:'batch',commands},report:{bones:byBone.size,slots:slots.native.length,clips:clips.length,master:meta.master,losses}};
 }
@@ -77,6 +80,10 @@ export function readSpine(model,index,data,options) {
 export function writeSpine(model,options) {
   const meta=model.interop?.['spine-4.2'],rig=model.rig,origin=originOf(options.origin??meta?.origin),losses=[];
   const bones=orderedBones(rig.bones??[]).map(b=>{
+    for(const [channel,rest] of Object.entries({scaleX:1,scaleY:1,shear:0,inherit:'normal'})){
+      if(b[channel]!=null&&b[channel]!==rest)losses.push(b.id+'/'+channel+' 的原生设置姿态或继承暂未转换');
+      for(const driver of b.drivers?.[channel]??[])losses.push(b.id+'/'+channel+' 的驱动 '+driver.parameter+' 暂未转换');
+    }
     const [x,y]=b.parent?[0,0]:origin;
     const bone={name:b.id,x:b.x-x,y:y-b.y,rotation:-b.angle,length:meta?.zero.includes(b.id)&&b.length===1?0:b.length};
     if(b.parent!=null)bone.parent=b.parent;return bone;
@@ -84,29 +91,34 @@ export function writeSpine(model,options) {
   if(!bones.length)throw Error('工程没有可导出的层级骨骼');
   if(bones.filter(b=>b.parent==null).length!==1)throw Error('Spine 文件需要一个根骨骼');
   const {slots,skins,supported}=writeSlots(rig,meta,options,losses);
-  function convert(label,tracks) {
+  const definitions=new Map(Object.entries(structuredClone(meta?.eventDefaults??{})));
+  function convert(label,{tracks,events}) {
     const consumed=new Set(),bone=writeBoneTracks(rig,tracks,model.pose,losses,consumed);
     const attachment=writeSlotTracks(supported,tracks,consumed,losses),out={};
     if(Object.keys(bone).length)out.bones=bone;
     if(Object.keys(attachment).length)out.slots=attachment;
+    if(events?.length)out.events=writeEventKeys(label,events,definitions,losses);
     for(const k of Object.keys(tracks))if(!consumed.has(k))losses.push(label+' 未映射的参数轨道 '+k);
     return out;
   }
   const animations=new Map();
   for(const clip of model.animation.clips??[]) {
     const label=meta?.clips?.find(c=>c.id===clip.id)?.name??clip.id;
-    animations.set(label,convert(label,clip.tracks));
+    animations.set(label,convert(label,clip));
   }
-  if(Object.keys(model.animation.tracks).length){
+  if(Object.keys(model.animation.tracks).length||model.animation.events?.length){
     const name=options.animation??meta?.master??'animation';
     // The current editable master takes precedence over its original imported clip.
-    animations.set(name,convert(name,model.animation.tracks));
+    const current=convert(name,model.animation);
+    if(animations.has(name)&&JSON.stringify(animations.get(name).events??[])!==JSON.stringify(current.events??[]))losses.push(name+' 的同名片段事件被当前主时间轴替代');
+    animations.set(name,current);
   }
   for(const field of ['surfaces','eyes','strands','occlusion','forms','orders','constraints','physics'])if(rig[field]?.length)losses.push('原生 '+field+' 未映射到 Spine');
   if(rig.bone)losses.push('旧版头部投影控制未导出');
+  for(const driver of rig.parameterDrivers??[])losses.push('参数映射 '+driver.source+' → '+driver.target+' 需要先烘焙');
   if(rig.skins?.some(s=>!slots.some(slot=>Object.values(rig.slots?.find(v=>v.id===slot.name)?.choices??{}).includes(s.target))))losses.push('槽位外或非刚性蒙皮未导出');
   if(model.animation.layers?.length)losses.push('组合播放层需单独烘焙，已导出源片段');
   if(slots.length)losses.push('JSON 引用外部图集，区域使用已提供的尺寸与放置数据；SVG 图片和图集文件由外部准备。');
-  const data={skeleton:{spine:meta?.version??'4.2.22'},bones,slots,skins,animations:Object.fromEntries(animations)};
+  const data={skeleton:{spine:meta?.version??'4.2.22'},bones,slots,skins,...(definitions.size?{events:Object.fromEntries(definitions)}:{}),animations:Object.fromEntries(animations)};
   return {data,report:{bones:bones.length,slots:slots.length,animations:animations.size,losses:[...new Set(losses)]}};
 }

@@ -57,7 +57,7 @@ function checkStyle(index,name,value) {
 }
 
 // Split only at declaration boundaries. Data URLs, strings and CSS comments may themselves contain semicolons.
-function declarations(css) {
+export function declarations(css) {
   let from=0,quote='',depth=0,comment=false;
   const out=[];
   for(let i=0;i<=css.length;i++) {

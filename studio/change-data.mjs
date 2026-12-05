@@ -15,7 +15,12 @@ function container(model,path) {
 const present=value=>({exists:true,value:structuredClone(value)});
 function property(model,path,after) {
   const [object,key]=container(model,path);
-  return {scope:'value',path:[...path],before:Object.hasOwn(object,key)?present(object[key]):{exists:false},after};
+  const before=Object.hasOwn(object,key)?present(object[key]):{exists:false};
+  if(before.exists&&!after.exists&&!Array.isArray(object)){
+    const keys=Object.keys(object),next=keys[keys.indexOf(String(key))+1];
+    if(next!==undefined)before.insertBefore=next;
+  }
+  return {scope:'value',path:[...path],before,after};
 }
 export function setValue(model,path,value) {return property(model,path,present(value));}
 export function removeValue(model,path) {return property(model,path,{exists:false});}
@@ -30,7 +35,18 @@ export function applyDataChange(model,delta,side) {
   if (delta.scope==='splice') {
     const other=side==='before'?'after':'before';
     object[key].splice(delta.index,delta[other].length,...structuredClone(value));
-  } else if (value.exists) object[key]=structuredClone(value.value);
+  } else if (value.exists) {
+    const insert=!Object.hasOwn(object,key)&&value.insertBefore!==undefined?Object.keys(object).indexOf(value.insertBefore):-1;
+    object[key]=structuredClone(value.value);
+    if(insert>=0){
+      // Parameters and resources are shown in authored order. Restore a removed key in its old slot.
+      for(const name of Object.keys(object).slice(insert)){
+        if(name===String(key))continue;
+        const descriptor=Object.getOwnPropertyDescriptor(object,name);
+        delete object[name];Object.defineProperty(object,name,descriptor);
+      }
+    }
+  }
   else delete object[key];
   return true;
 }

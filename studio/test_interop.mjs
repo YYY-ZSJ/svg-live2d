@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {prepareImport,exportFormat} from './interop.mjs';
 import {documentSession,sample} from './model.mjs';
 import {makeSkeleton} from './skeleton.mjs';
+import {motionEventsBetween} from './motion-events.mjs';
 
 function fresh(){
   const svg=['svg',{id:'art',viewBox:'0 0 80 80'},
@@ -21,6 +22,26 @@ const options={origin:[20,30],attachments:{looks:{a:'ink',b:'paper'}}};
 function imported(s,data=source,opts=options) {
   const result=prepareImport(s.model,'spine-4.2',data,opts);s.dispatch(result.command);return result;
 }
+test('Spine event-only clip, inherited defaults and per-key audio values survive import, editing and reopening',()=>{
+  const s=fresh(),data={skeleton:{spine:'4.2.22'},bones:[{name:'root'}],
+    events:{ring:{int:2,float:.25,string:'key',audio:'ring.ogg',volume:.2,balance:-.5},quiet:{}},
+    animations:{hello:{events:[{name:'ring'},{time:.5,name:'ring',int:7,volume:.6,balance:.2},{time:1,name:'quiet'}]}}};
+  const r=imported(s,data,{});assert.deepEqual(r.report.losses,[]);assert.equal(r.report.master,'hello');
+  const events=motionEventsBetween({...s.model,animation:{...s.model.animation,loop:false}},0,1,{includeStart:true});
+  assert.deepEqual(events.map(e=>e.name),['ring','ring','quiet']);
+  assert.deepEqual(events[0].payload,{int:2,float:.25,string:'key',audio:'ring.ogg',volume:1,balance:0});
+  assert.equal(events[1].payload.int,7);assert.equal(events[2].payload.string,'');
+  const x=exportFormat(s.model,'spine-4.2');assert.deepEqual(x.data.events,data.events);assert.deepEqual(x.report.losses,[]);
+  const copy=fresh();imported(copy,x.data,{});assert.deepEqual(copy.model.animation.events,s.model.animation.events);
+  s.dispatch({op:'motion-event',id:'native',name:'extra',time:.6,payload:{int:9,layers:['tag'],value:{strength:3}}});
+  const exported=exportFormat(documentSession(JSON.parse(JSON.stringify(s.model))).model,'spine-4.2');
+  assert.ok(exported.report.losses.some(l=>l.includes('hello/native')&&l.endsWith('layers')));
+  assert.ok(exported.report.losses.some(l=>l.endsWith('value')));assert.ok(exported.report.losses.some(l=>l.includes('同名')));
+  assert.deepEqual(exported.data.animations.hello.events.find(e=>e.name==='extra'),{time:.6,name:'extra',int:9});
+  s.dispatch({op:'undo'});s.dispatch({op:'undo'});assert.equal(s.model.animation.events,undefined);
+  const occupied=fresh();occupied.dispatch({op:'motion-event',id:'existing',time:.4});
+  const joined=imported(occupied,data,{});assert.equal(joined.report.master,null);assert.equal(occupied.model.animation.events[0].id,'existing');
+});
 test('Cubism display metadata matches independently specified shape; ranges need separate evidence',()=>{
   const s=fresh(),r=prepareImport(s.model,'cubism-cdi3',cdi,{parameters:{ParamTest:{min:-1,max:1,default:0}}});
   assert.deepEqual(r.report.requiresRanges,['NoRange']);s.dispatch(r.command);
@@ -67,4 +88,14 @@ test('native smooth curve exports absolute Spine 4.2 cubic coordinates; unsuppor
   const info=imported(fresh(),broken).report;
   assert.equal(info.bones,1);assert.equal(info.slots,0);
   assert.ok(info.losses.some(e=>e.includes('drawOrder')));assert.ok(info.losses.some(e=>e.includes('骨链')));
+});
+
+test('Spine export reports the affected bone, affine inheritance and each unmapped driver',()=>{
+  const s=fresh();imported(s);const b=s.model.rig.bones[1];
+  Object.assign(b,{scaleX:1.2,scaleY:.8,shear:10,inherit:'orthogonal'});
+  b.drivers.shear=[{parameter:'fold',gain:1}];b.drivers.scaleX=[{parameter:'wide',gain:1}];
+  const {losses}=exportFormat(s.model,'spine-4.2').report;
+  for(const channel of ['scaleX','scaleY','shear','inherit'])assert.ok(losses.some(line=>line.startsWith('tip/'+channel)));
+  assert.ok(losses.some(line=>line.includes('tip/scaleX 的驱动 wide')));
+  assert.ok(losses.some(line=>line.includes('tip/shear 的驱动 fold')));
 });

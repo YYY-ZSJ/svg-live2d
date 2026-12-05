@@ -1,7 +1,10 @@
 # Keep the original SVG input and packed player fingerprints portable across checkouts.
 *.mjs text eol=lf
+vector-clipper.mjs text eol=lf -whitespace
 *.css text eol=lf
 *.html text eol=lf
 examples/mouse-head-source/character.svg text eol=lf
 # The evaluation uses the original downloaded bytes, including its original line endings.
 examples/holdout/third/Magicgirl.svg -text -whitespace
+examples/holdout/wikipe/Wikipe-tan_full_length.svg -text -whitespace
+examples/holdout/wikipe/*.json text eol=lf

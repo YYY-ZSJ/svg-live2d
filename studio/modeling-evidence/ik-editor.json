@@ -1,0 +1,70 @@
+{
+  "targetLast": {
+    "order": 0,
+    "atSolve": {
+      "target": [
+        105,
+        48
+      ],
+      "tip": [
+        105,
+        48
+      ],
+      "error": 0
+    },
+    "final": {
+      "target": [
+        95,
+        58
+      ],
+      "tip": [
+        105,
+        48
+      ],
+      "error": 14.142135623730951
+    },
+    "changedBy": [
+      {
+        "id": "move-target",
+        "order": 1,
+        "tipShift": 0,
+        "targetShift": 14.142135623730951,
+        "error": 14.142135623730951
+      }
+    ]
+  },
+  "ikLast": {
+    "order": 1,
+    "atSolve": {
+      "target": [
+        95,
+        58
+      ],
+      "tip": [
+        95,
+        58
+      ],
+      "error": 0
+    },
+    "final": {
+      "target": [
+        95,
+        58
+      ],
+      "tip": [
+        95,
+        58
+      ],
+      "error": 0
+    },
+    "changedBy": []
+  },
+  "reorderedPixels": {
+    "max_rgb": 212,
+    "pixels_gt2": 14411
+  },
+  "undoRedoMaxRgb": 0,
+  "savedPlayerMatchesEditor": true,
+  "reparentPreservesRestWorld": true,
+  "browser": "158.0.8127.91"
+}

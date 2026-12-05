@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import {pack,mutateFile} from './storage.mjs';
-import {documentSession} from './model.mjs';
+import {pack,mutateFile,recoveryCopy} from './storage.mjs';
+import {documentSession,indexTree} from './model.mjs';
+import {readSelection} from './workspace-selection.mjs';
+import {capabilities} from './capabilities.mjs';
+import {svgSupport} from './svg-support.mjs';
+import {indexLayers,queryLayers} from './layer-tree.mjs';
 import {analyzeSnapshot,reconstructRaster} from './vision-service.mjs';
 // A transaction may carry an embedded project asset in base64.
 const maxCommandBytes=32*1024*1024;
@@ -20,8 +24,10 @@ export async function serve(file,port) {
   if(!Number.isInteger(port)||port<0||port>65535)throw Error('端口无效');
   const readModel=()=>JSON.parse(fs.readFileSync(file,'utf8')), initial=readModel();
   let revision=initial.revision, savedPose=JSON.stringify(initial.pose);
+  const selectionOf=m=>readSelection(m,indexTree(m.source.svg));
+  let selection=selectionOf(initial);
   let clock={mode:'pose',time:0,playing:false,stamp:Date.now(),sequence:0};
-  const clients=new Set(), state=()=>({revision,clock});
+  const clients=new Set(), state=()=>({revision,clock,selection});
   const broadcast=()=>{for(const client of clients)client.write('data: '+JSON.stringify(state())+'\n\n');};
   function transport(cmd,duration){
     const time=Number(cmd.time??0),mode=cmd.mode??'animation';
@@ -31,7 +37,7 @@ export async function serve(file,port) {
   function adopt(model,showPose=false) {
     const pose=JSON.stringify(model.pose);
     if(showPose||pose!==savedPose)transport({mode:'pose',time:0,playing:false},model.animation.duration);
-    savedPose=pose;revision=model.revision;
+    savedPose=pose;revision=model.revision;selection=selectionOf(model);
   }
   const server=http.createServer(async(req,res)=>{
     const json=(value,code=200)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
@@ -45,6 +51,14 @@ export async function serve(file,port) {
       }
       if(req.method==='GET'){
         if(route==='/api/state')return json(state());
+        if(route==='/api/capabilities')return json(capabilities('live',url.searchParams.get('op')??undefined));
+        if(route==='/api/selection')return json(selection);
+        if(route==='/api/diagnostics')return json(svgSupport(readModel()));
+        if(route==='/api/layers')return json(queryLayers(indexLayers(readModel().source.svg),JSON.parse(url.searchParams.get('q')??'{}')));
+        if(route==='/api/recovery'){
+          if(!fs.existsSync(file+'.bak'))return json({error:'还没有上一版工程备份'},404);
+          return json(recoveryCopy(file).model);
+        }
         if(route==='/api/project')return json(readModel());
         if(route==='/api/object')return json(documentSession(readModel()).inspect(url.searchParams.get('id')));
         if(route==='/'||route==='/player'){
@@ -59,6 +73,7 @@ export async function serve(file,port) {
       const cmd=JSON.parse(Buffer.concat(chunks).toString('utf8')), m=readModel();
       if(m.revision!==revision){adopt(m);broadcast();}
       if(cmd.expectRevision!==revision)return json({error:'工程版本冲突',revision},409);
+      if(cmd.expectSelectionSequence!==undefined&&cmd.expectSelectionSequence!==selectionOf(m).sequence)return json({error:'选区版本冲突',selection:selectionOf(m)},409);
       if(route==='/api/preview')return json(documentSession(m).preview(cmd));
       if(cmd.op==='structure.fromRaster')return json(await reconstructRaster(cmd));
       if(cmd.op==='structure.vision'||cmd.op==='structure.reviewPaint'){
@@ -77,7 +92,7 @@ export async function serve(file,port) {
   await new Promise((ok,no)=>{server.once('error',no);server.listen(port,'127.0.0.1',ok);});
   const watcher=fs.watch(path.dirname(file),(_event,name)=>{
     if(name!==path.basename(file))return;
-    try{const m=readModel();if(m.revision!==revision){adopt(m);broadcast();}}catch{/* Atomic edit is still in progress. */}
+    try{const m=readModel();if(m.revision!==revision||m.workspace?.selectionRevision!==undefined&&m.workspace.selectionRevision!==selection.sequence){adopt(m);broadcast();}}catch{/* Atomic edit is still in progress. */}
   });
   server.on('close',()=>watcher.close());
   console.log('http://127.0.0.1:'+server.address().port);

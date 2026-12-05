@@ -1,0 +1,45 @@
+{
+  "crystal": {
+    "source": "4ad75faada26ed6c0934ddd98e1680c8d803c76636b2b31c43478b5913d448de",
+    "path": "native-path-1",
+    "closed": true,
+    "boneSamples": 72,
+    "yawDegrees": [
+      0,
+      7,
+      -7
+    ],
+    "carrierSwayDegrees": [],
+    "maxNativePointError": 0.029278302720118395,
+    "maxNativeAngleDegrees": 0.4592855491303851,
+    "maxNativeArcLengthError": 0.06052238280335587,
+    "originalLength": 201.9285170415915,
+    "afterPathEditLength": 188.41857209805485,
+    "undoRestoresLength": true,
+    "editorVsPlayerAndLoopMaxRgb": 0
+  },
+  "pink-costume": {
+    "source": "cfb0d52db47e6cbd559803890011eafdae0393466045fb1990b82df6c9ef4988",
+    "path": "native-path-10",
+    "closed": false,
+    "boneSamples": 72,
+    "yawDegrees": [
+      0,
+      7,
+      -7
+    ],
+    "carrierSwayDegrees": [
+      0,
+      2,
+      -2
+    ],
+    "maxNativePointError": 0.2730060287570167,
+    "maxNativeAngleDegrees": 0.39480624780358653,
+    "maxNativeArcLengthError": 0.00030223671498674776,
+    "originalLength": 156.83856537472371,
+    "afterPathEditLength": 188.86496912593256,
+    "undoRestoresLength": true,
+    "editorVsPlayerAndLoopMaxRgb": 0
+  },
+  "browser": "158.0.8127.91"
+}

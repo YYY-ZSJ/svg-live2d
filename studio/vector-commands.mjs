@@ -1,6 +1,10 @@
 import {editPath} from './path-data.mjs';
 import {planEffectiveStyle} from './vector-style.mjs';
 import {planObjects} from './vector-objects.mjs';
+import {planSelection} from './vector-selection.mjs';
+import {editTopology} from './path-topology.mjs';
+import {captureLegacyAnchors} from './rig-commands.mjs';
+import {planBoolean} from './vector-boolean.mjs';
 import {listSplice,nodePath,setValue} from './change-data.mjs';
 
 function editStops(model,index,cmd) {
@@ -32,6 +36,13 @@ function editStops(model,index,cmd) {
 }
 
 export function planVector(model,index,cmd) {
+  if(cmd.op==='path.boolean')return planBoolean(model,index,cmd);
+  if(cmd.op.startsWith('selection.'))return planSelection(model,index,cmd);
+  if(['path.split','path.deleteNode','path.open','path.close','path.break','path.join'].includes(cmd.op)){
+    const node=index.get(cmd.id);if(node?.[0]!=='path')throw Error('请选择 SVG 路径 '+cmd.id);
+    const before=node[1].d??'',after=editTopology(before,cmd);
+    return [...captureLegacyAnchors(model,index,{op:'attr',id:cmd.id,name:'d'}),{scope:'attr',id:cmd.id,key:'d',before,after}];
+  }
   if(cmd.op==='style')return planEffectiveStyle(model,index,cmd);
   if(cmd.op==='gradient-stop')return editStops(model,index,cmd);
   if(cmd.op==='point' || cmd.op==='arc') {

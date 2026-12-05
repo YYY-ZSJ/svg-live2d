@@ -1,0 +1,668 @@
+{
+  "fixture": "mouse-head",
+  "durationSeconds": 1.2,
+  "offline": {
+    "playback": [
+      {
+        "elapsed": 0,
+        "at": 0,
+        "cycle": 0,
+        "id": "begin",
+        "name": "begin",
+        "time": 0,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      },
+      {
+        "elapsed": 0.25,
+        "at": 0.25,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.5,
+        "at": 0.5,
+        "cycle": 0,
+        "id": "blink",
+        "name": "blink",
+        "time": 0.5,
+        "payload": {
+          "gain": 0.7,
+          "note": "眼睑闭合"
+        },
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      },
+      {
+        "elapsed": 0.65,
+        "at": 0.65,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.05,
+        "at": 1.05,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.2,
+        "at": 1.2,
+        "cycle": 0,
+        "id": "finish",
+        "name": "finish",
+        "time": 1.2,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      }
+    ],
+    "resumedAtMarker": [
+      {
+        "elapsed": 0.65,
+        "at": 0.65,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.05,
+        "at": 1.05,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.2,
+        "at": 1.2,
+        "cycle": 0,
+        "id": "finish",
+        "name": "finish",
+        "time": 1.2,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      }
+    ],
+    "masterLoop": [
+      {
+        "elapsed": 1.2,
+        "at": 1.2,
+        "cycle": 0,
+        "id": "finish",
+        "name": "finish",
+        "time": 1.2,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      },
+      {
+        "elapsed": 1.2,
+        "at": 0,
+        "cycle": 1,
+        "id": "begin",
+        "name": "begin",
+        "time": 0,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      },
+      {
+        "elapsed": 1.45,
+        "at": 0.25,
+        "cycle": 1,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      }
+    ],
+    "undoRedoReopen": true,
+    "seekSideEffects": 0
+  },
+  "live": {
+    "editorPlayerAgree": true,
+    "clipEventSaved": true,
+    "resumeFromSeconds": 0.5,
+    "playback": [
+      {
+        "elapsed": 0.53,
+        "at": 0.53,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.65,
+        "at": 0.65,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.93,
+        "at": 0.93,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.05,
+        "at": 1.05,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.2,
+        "at": 1.2,
+        "cycle": 0,
+        "id": "finish",
+        "name": "finish",
+        "time": 1.2,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      }
+    ],
+    "lateJoinTakeDuration": 3,
+    "freshStart": [
+      {
+        "elapsed": 0,
+        "at": 0,
+        "cycle": 0,
+        "id": "begin",
+        "name": "begin",
+        "time": 0,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      },
+      {
+        "elapsed": 0.13,
+        "at": 0.13,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.25,
+        "at": 0.25,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.5,
+        "at": 0.5,
+        "cycle": 0,
+        "id": "blink",
+        "name": "blink",
+        "time": 0.5,
+        "payload": {
+          "gain": 0.7,
+          "note": "眼睑闭合"
+        },
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      },
+      {
+        "elapsed": 0.53,
+        "at": 0.53,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.65,
+        "at": 0.65,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 0.93,
+        "at": 0.93,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.05,
+        "at": 1.05,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.33,
+        "at": 1.33,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.4500000000000002,
+        "at": 1.4500000000000002,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.73,
+        "at": 1.73,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.85,
+        "at": 1.85,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.13,
+        "at": 2.13,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.25,
+        "at": 2.25,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.5300000000000002,
+        "at": 2.5300000000000002,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.6500000000000004,
+        "at": 2.6500000000000004,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.93,
+        "at": 2.93,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 3,
+        "at": 3,
+        "cycle": 0,
+        "id": "finish",
+        "name": "finish",
+        "time": 3,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      }
+    ],
+    "lateJoin": [
+      {
+        "elapsed": 0.93,
+        "at": 0.93,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.05,
+        "at": 1.05,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.33,
+        "at": 1.33,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.4500000000000002,
+        "at": 1.4500000000000002,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.73,
+        "at": 1.73,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 1.85,
+        "at": 1.85,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.13,
+        "at": 2.13,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.25,
+        "at": 2.25,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.5300000000000002,
+        "at": 2.5300000000000002,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.6500000000000004,
+        "at": 2.6500000000000004,
+        "cycle": 0,
+        "id": "touch",
+        "name": "touch",
+        "time": 0.15,
+        "payload": {
+          "part": "ear"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 2.93,
+        "at": 2.93,
+        "cycle": 0,
+        "id": "fold",
+        "name": "fold",
+        "time": 0.27,
+        "payload": {
+          "cloth": "collar"
+        },
+        "clip": "gesture",
+        "layer": "backwards",
+        "direction": -1
+      },
+      {
+        "elapsed": 3,
+        "at": 3,
+        "cycle": 0,
+        "id": "finish",
+        "name": "finish",
+        "time": 3,
+        "payload": null,
+        "clip": null,
+        "layer": null,
+        "direction": 1
+      }
+    ]
+  }
+}

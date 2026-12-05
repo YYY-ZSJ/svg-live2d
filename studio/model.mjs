@@ -11,6 +11,7 @@ import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
 import {planExposure,validateExposure} from './exposure-commands.mjs';
 import {planSettings,validateView} from './project-settings.mjs';
+import {planDriver,validateDrivers} from './parameter-drivers.mjs';
 export {pointsOf} from './path-data.mjs';
 export {sampleMotion as sample} from './motion-runtime.mjs';
 // The SVG tree is authoritative. Runtime matrices, clipping windows and playback clocks are derived.
@@ -65,7 +66,7 @@ function plan(model,index,cmd) {
     if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
     return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
   }
-  const handlers=[planSettings,planRig,planMotion,planModeling,planStructure,planExposure,planResources,planInterop,planVector];
+  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planStructure,planExposure,planResources,planInterop,planVector];
   let deltas;
   for(const handler of handlers){deltas=handler(model,index,cmd);if(deltas)break;}
   if (!deltas) throw Error('未知文档命令 '+cmd.op);
@@ -96,7 +97,7 @@ export function documentSession(model) {
   }
   function validate() {
     syncIndex();validateView(model.view);checkedPose(model.rig,model.pose);validateBindings(model,index);
-    validateMotion(model,index);validateModeling(model.rig,index);checkStructure(model,index);validateResources(model);validateExposure(model,index);
+    validateMotion(model,index);validateDrivers(model);validateModeling(model.rig,index);checkStructure(model,index);validateResources(model);validateExposure(model,index);
   }
   validate();
   // Version 1 references, geometry and history have their original meaning in version 2.

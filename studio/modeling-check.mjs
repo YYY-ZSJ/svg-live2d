@@ -1,6 +1,8 @@
 import {orderedBones} from './skeleton.mjs';
 import {signedArea} from './keyforms.mjs';
 import {checkCurveDefinitions} from './skin-curve-check.mjs';
+import {checkPathRule} from './skeleton-path.mjs';
+import {boneChannels,checkAffineChannels,checkTwoBoneAffine} from './skeleton-transform.mjs';
 
 const finite=Number.isFinite;
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
@@ -37,13 +39,15 @@ function checkDrivers(drivers,rig,channels) {
   }
 }
 
-function checkConstraint(c,bones,byId,rig) {
+function checkConstraint(c,bones,byId,rig,index) {
   check(c.mix==null||(finite(c.mix)&&c.mix>=0&&c.mix<=1),'约束混合超出范围');
+  if(c.type==='path'){checkPathRule(c,bones,index,checkDrivers,rig);return;}
   if (c.type==='ik') {
     check(Array.isArray(c.bones)&&[1,2].includes(c.bones.length)&&c.bones.every(b=>bones.has(b)),'IK 骨链无效');
     if (c.bones.length===2) {
       const b=byId.get(c.bones[1]);
       check(b.parent===c.bones[0]&&Math.hypot(b.x,b.y)>1e-9,'双骨 IK 需要相连、不同根点的父子骨');
+      checkTwoBoneAffine(byId.get(c.bones[0]),b,rig.parameters);
     }
     check(c.targetBone!=null?bones.has(c.targetBone)&&(c.target==null||pair(c.target)):pair(c.target),'IK 目标无效');
     for (let b=byId.get(c.targetBone);b;b=byId.get(b.parent)) check(!c.bones.includes(b.id),'IK 目标不可位于被控骨链内');
@@ -52,6 +56,8 @@ function checkConstraint(c,bones,byId,rig) {
   check(bones.has(c.bone),'约束骨骼不存在');
   if (c.type==='limit') { check(finite(c.min)&&finite(c.max)&&c.min<=c.max,'旋转限制无效');return; }
   check(c.type==='copy'&&bones.has(c.from)&&c.bone!==c.from,'复制约束源无效');
+  check(c.space==null||['local','world'].includes(c.space),'复制约束的空间应为 local 或 world');
+  if(c.space==='world')for(let b=byId.get(c.from);b;b=byId.get(b.parent))check(b.id!==c.bone,'世界空间复制的源不可位于被控骨骼之下');
   check((c.channels??['angle']).every(k=>['x','y','angle'].includes(k))&&Object.values(c.offset??{}).every(finite),'复制约束通道无效');
 }
 
@@ -86,11 +92,12 @@ export function validateModeling(rig,index) {
     check(Array.isArray(list)&&list.every(v=>v&&string(v.id))&&unique(list.map(v=>v.id)),'建模条目的 ID 为空或重复 '+key);
   }
   const bones=rig.bones??[],boneIds=ids(bones),byId=new Map(bones.map(b=>[b.id,b]));
-  orderedBones(bones);
+  const ordered=orderedBones(bones),minimumAreas=new Map();
   checkCurveDefinitions(rig,index,checkCage);
-  for (const b of bones) {
+  for (const b of ordered) {
     check([b.x,b.y,b.angle,b.length].every(finite)&&b.length>0,'骨骼坐标、角度或长度无效 '+b.id);
-    checkDrivers(b.drivers,rig,['x','y','angle']);
+    checkDrivers(b.drivers,rig,boneChannels);
+    minimumAreas.set(b.id,checkAffineChannels(b,rig.parameters,minimumAreas.get(b.parent)));
   }
   const requireObject=id=>check(index.has(id),'找不到 SVG 对象 '+id);
   const requireDrawing=id=>check(drawable.has(index.get(id)?.[0]),'请指定 SVG 可绘制对象 '+id);
@@ -107,7 +114,7 @@ export function validateModeling(rig,index) {
     if (s.weights!=null) checkWeights(s.weights,boneIds);
     check(s.mesh||s.weights,'蒙皮需要网格或骨骼');
   }
-  for (const c of rig.constraints??[]) checkConstraint(c,boneIds,byId,rig);
+  for (const c of rig.constraints??[]) checkConstraint(c,boneIds,byId,rig,index);
   for (const f of rig.forms??[]) { requireDrawing(f.target); checkForm(f,rig,skins.find(s=>s.target===f.target)); }
   const ownBones=new Set(skins.filter(s=>s.weights||s.vertexWeights).map(s=>s.target));
   for (const s of skins.filter(s=>s.vertexWeights||(rig.forms??[]).some(f=>f.target===s.target&&f.keys.some(k=>k.value.offsets)))) {

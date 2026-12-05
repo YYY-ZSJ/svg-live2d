@@ -1,0 +1,27 @@
+{
+  "source": "4fecbec51a5fb7db69154e1f57a3bac73bf28f3237742500ea3df609a47dddf4",
+  "conditions": {
+    "A": "原 SVG 使用预登记手工轴和原生 rotate",
+    "B": "人工确认发饰组/轴，Studio 参数映射 + 刚性骨绑定",
+    "C": {
+      "visibleAccessoryCandidates": 0,
+      "outcome": "未生成自动发饰绑定"
+    }
+  },
+  "editedSource": "path6070 fill",
+  "poses": 49,
+  "project": "wikipe.svgrig.json",
+  "registeredROI": [
+    223,
+    0,
+    360,
+    132
+  ],
+  "errors": {
+    "maxChannel": 4,
+    "pixelsGt2": 4,
+    "editorPlayerMaxChannel": 0
+  },
+  "manualTiming": null,
+  "savedAndReopened": true
+}

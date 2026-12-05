@@ -1,40 +1,39 @@
 import {pathSegments,pointsOf} from './path-data.mjs';
+import {centerArc,pointOnArc} from './path-arc.mjs';
 const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
 function distanceToChord(p,a,b){
   const dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;
   const t=length?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length)):0;
   return Math.hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy));
 }
-function bezier(poly,tolerance,out,depth=0){
-  if(depth>=14||poly.slice(1,-1).every(p=>distanceToChord(p,poly[0],poly.at(-1))<=tolerance)){out.push(poly.at(-1));return;}
+function bezier(poly,tolerance,out,depth=0,strict=false){
+  if(poly.slice(1,-1).every(p=>distanceToChord(p,poly[0],poly.at(-1))<=tolerance)){out.push(poly.at(-1));return;}
+  if(depth>=14){if(strict)throw Error('曲线已达细分上限，请增大布尔容差');out.push(poly.at(-1));return;}
   let row=poly,left=[row[0]],right=[row.at(-1)];
   while(row.length>1){row=row.slice(1).map((v,i)=>midpoint(row[i],v));left.push(row[0]);right.unshift(row.at(-1));}
-  bezier(left,tolerance,out,depth+1);bezier(right,tolerance,out,depth+1);
+  bezier(left,tolerance,out,depth+1,strict);bezier(right,tolerance,out,depth+1,strict);
 }
 function elliptical(seg,tol,out){
-  let [rx,ry,rotation,large,sweep]=seg.arc;
-  const [x0,y0]=seg.from,[x1,y1]=seg.end;
-  if(!rx||!ry||(x0===x1&&y0===y1)){out.push(seg.end);return;}
-  const phi=rotation*Math.PI/180,c=Math.cos(phi),s=Math.sin(phi),dx=(x0-x1)/2,dy=(y0-y1)/2;
-  const xp=c*dx+s*dy,yp=-s*dx+c*dy,scale=Math.max(1,Math.hypot(xp/rx,yp/ry));rx*=scale;ry*=scale;
-  const u=xp/rx,v=yp/ry,r=u*u+v*v,k=(large===sweep?-1:1)*Math.sqrt(Math.max(0,1/r-1));
-  const ox=k*rx*v,oy=-k*ry*u,cx=(x0+x1)/2+c*ox-s*oy,cy=(y0+y1)/2+s*ox+c*oy;
-  const a=Math.atan2((yp-oy)/ry,(xp-ox)/rx);let arc=Math.atan2((-yp-oy)/ry,(-xp-ox)/rx)-a;
-  if(sweep&&arc<0)arc+=Math.PI*2;if(!sweep&&arc>0)arc-=Math.PI*2;
-  const step=2*Math.acos(Math.max(-1,1-tol/Math.max(rx,ry))),n=Math.ceil(Math.abs(arc)/step);
+  const arc=centerArc(seg);
+  if(!arc){out.push(seg.end);return;}
+  const step=2*Math.acos(Math.max(-1,1-tol/Math.max(arc.rx,arc.ry))),n=Math.ceil(Math.abs(arc.extent)/step);
   if(!Number.isFinite(n)||n>65536)throw Error('眼白弧长过大，请增大采样容差');
-  for(let i=1;i<n;i++){const t=a+arc*i/n,x=rx*Math.cos(t),y=ry*Math.sin(t);out.push([cx+c*x-s*y,cy+s*x+c*y]);}
+  for(let i=1;i<n;i++)out.push(pointOnArc(arc,i/n));
   out.push(seg.end);
+}
+export function segmentPolyline(s,tol,strict=false){
+  const pts=[s.from];
+  if(s.c1)bezier([s.from,s.c1,s.c2,s.end],tol,pts,0,strict);
+  else if(s.q)bezier([s.from,s.q,s.end],tol,pts,0,strict);
+  else if(s.arc)elliptical(s,tol,pts);
+  else pts.push(s.end);
+  return pts;
 }
 export function contourEdges(d,tol){
   const edges=[];
   for(const s of pathSegments(d)){
     if(s.type==='M')continue;
-    const pts=[s.from];
-    if(s.c1)bezier([s.from,s.c1,s.c2,s.end],tol,pts);
-    else if(s.q)bezier([s.from,s.q,s.end],tol,pts);
-    else if(s.arc)elliptical(s,tol,pts);
-    else pts.push(s.end);
+    const pts=segmentPolyline(s,tol);
     for(let i=1;i<pts.length;i++)edges.push([pts[i-1],pts[i]]);
   }
   return edges;

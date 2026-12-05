@@ -1,5 +1,8 @@
 import {editableStyles,effectiveStyle} from './vector-style.mjs';
 import {shapeTags} from './vector-objects.mjs';
+import {mountSelectionPanel} from './vector-selection-panel.mjs';
+import {mountTopologyPanel} from './vector-topology-panel.mjs';
+import {mountBooleanPanel} from './vector-boolean-panel.mjs';
 
 const shapeDefaults={
   path:{d:'M0 0 L30 0 L15 25 Z'}, rect:{width:'30',height:'20'}, circle:{r:'12',cx:'15',cy:'15'},
@@ -8,7 +11,8 @@ const shapeDefaults={
   polygon:{points:'0,20 15,0 30,20'}, polyline:{points:'0,20 15,0 30,20',fill:'none',stroke:'#333'},
   pattern:{width:'12',height:'12',patternUnits:'userSpaceOnUse'},mask:{maskUnits:'userSpaceOnUse'}
 };
-export function mountVectorPanel({host,model,index,selected,select,dispatch,notify,svg}) {
+export function mountVectorPanel(ctx) {
+  const {host,model,index,selected,select,dispatch,notify,svg}=ctx;
   let current='',lastExternal='',lastRevision=-1;
   function node(tag,content,parent) {
     const el=document.createElement(tag);if(content)el.textContent=content;parent?.append(el);return el;
@@ -36,6 +40,9 @@ export function mountVectorPanel({host,model,index,selected,select,dispatch,noti
     return el;
   }
   const main=details('SVG 对象与资源',host);
+  const refreshSelection=mountSelectionPanel({...ctx,host:main});
+  const refreshTopology=mountTopologyPanel({...ctx,host:main});
+  const refreshBoolean=mountBooleanPanel({...ctx,host:main});
   const find=input(main,'查找对象 ID 或类型');
   const list=choices(main,'对象',[]);
   const info=node('code','',main);
@@ -66,17 +73,17 @@ export function mountVectorPanel({host,model,index,selected,select,dispatch,noti
   button(layers,'创建',async()=>{
     const id=newId.value.trim();
     await dispatch({op:'create',tag:tag.value,id,parent:parent.value.trim()||null,before:before.value.trim()||null,attrs:JSON.parse(attrs.value||'{}')});
-    choose(id);
+    return choose(id);
   });
   button(layers,'复制选中对象',async()=>{
     const id=newId.value.trim();if(!id)throw Error('请填写副本 ID');
-    await dispatch({op:'duplicate',id:current,newId:id});choose(id);
+    await dispatch({op:'duplicate',id:current,newId:id});return choose(id);
   });
   button(layers,'调整绘制顺序',()=>dispatch({op:'reorder',id:current,before:before.value.trim()||null}));
   button(layers,'移动到父层',()=>dispatch({op:'reparent',id:current,parent:parent.value.trim()||null,before:before.value.trim()||null}));
   const members=input(layers,'同级分组成员 ID（空格分隔）');
   button(layers,'建立分组',async()=>{
-    const id=newId.value.trim();await dispatch({op:'group',id,members:members.value.trim().split(/\s+/)});choose(id);
+    const id=newId.value.trim();await dispatch({op:'group',id,members:members.value.trim().split(/\s+/)});return choose(id);
   });
   button(layers,'解除分组',()=>dispatch({op:'ungroup',id:current}));
   button(layers,'删除选中对象',()=>dispatch({op:'delete',id:current}));
@@ -106,12 +113,13 @@ export function mountVectorPanel({host,model,index,selected,select,dispatch,noti
     value.value=n?effectiveStyle(svg(),current,property.value):'';
     literal.value=n?.[1][attr.value]??'';transform.value=n?.[1].transform??'';
   }
-  function choose(id) {
+  async function choose(id) {
     if(!index().has(id))return;current=id;
-    if(index().get(id)[0]==='path')select(id);
+    await select(id);
     lastExternal=selected();search();inspect();
   }
   function refresh() {
+    refreshSelection();refreshTopology();refreshBoolean();
     const external=selected(),rev=model().revision,changed=external!==lastExternal;
     if(changed || !index().has(current))current=index().has(external)?external:(index().keys().next().value??'');
     lastExternal=external;
@@ -119,7 +127,7 @@ export function mountVectorPanel({host,model,index,selected,select,dispatch,noti
       lastRevision=rev;search();inspect();if(sheet.open)showSheet();
     }
   }
-  find.oninput=search;list.onchange=()=>choose(list.value);
+  find.oninput=search;list.onchange=()=>choose(list.value).catch(e=>notify(e.message));
   property.onchange=inspect;attr.oninput=()=>{literal.value=index().get(current)?.[1][attr.value]??'';};
   main.ontoggle=()=>{if(main.open){refresh();inspect();}};
   return refresh;

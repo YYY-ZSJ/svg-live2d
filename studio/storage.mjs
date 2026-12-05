@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {documentSession} from './model.mjs';
+import {writeSelection} from './workspace-selection.mjs';
 export const home=path.dirname(fileURLToPath(import.meta.url));
 const read=name=>fs.readFileSync(path.join(home,name),'utf8');
 // Native modules keep their own scopes, including cycles. The map travels inside the offline document.
@@ -28,13 +29,40 @@ export function pack(model,mode,live=false) {
     .replace('__PROJECT_JSON__',()=>json).replace('__STUDIO_IMPORTS__',()=>browserImports('ui.mjs'));
 }
 export function mutateFile(file,command) {
-  const lock=file+'.lock', fd=fs.openSync(lock,'wx'), tmp=file+'.'+randomUUID()+'.tmp';
+  const lock=file+'.lock', fd=fs.openSync(lock,'wx');
   try {
-    const model=JSON.parse(fs.readFileSync(file,'utf8'));
-    documentSession(model).dispatch(command);
-    fs.writeFileSync(tmp,JSON.stringify(model),'utf8');fs.renameSync(tmp,file);
+    const original=fs.readFileSync(file),model=JSON.parse(original),session=documentSession(model);
+    if(command.op==='selection.set'){
+      if(command.expectRevision!==undefined&&command.expectRevision!==model.revision)throw Error('工程版本冲突');
+      const selection=writeSelection(model,session.index,command);
+      replaceFile(file,JSON.stringify(model));
+      return {revision:model.revision,cursor:model.history.cursor,selection};
+    }
+    session.dispatch(command);
+    replaceFile(file+'.bak',original);
+    replaceFile(file,JSON.stringify(model));
     return {revision:model.revision,cursor:model.history.cursor};
   } finally {
-    fs.closeSync(fd);fs.rmSync(lock,{force:true});fs.rmSync(tmp,{force:true});
+    fs.closeSync(fd);fs.rmSync(lock,{force:true});
   }
+}
+
+function replaceFile(file,data) {
+  const tmp=file+'.'+randomUUID()+'.tmp';
+  try {
+    fs.writeFileSync(tmp,data,{flag:'wx',flush:true});
+    fs.renameSync(tmp,file);
+  } finally {fs.rmSync(tmp,{force:true});}
+}
+
+export function recoveryCopy(file) {
+  const bytes=fs.readFileSync(file+'.bak'),model=JSON.parse(bytes);
+  documentSession(model);
+  return {bytes,model};
+}
+export function recoverFile(file,destination) {
+  if(!destination)throw Error('请指定恢复副本的新文件名');
+  const {bytes,model}=recoveryCopy(file);
+  fs.writeFileSync(destination,bytes,{flag:'wx',flush:true});
+  return {file:destination,revision:model.revision,cursor:model.history.cursor};
 }

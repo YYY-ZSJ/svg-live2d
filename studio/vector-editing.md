@@ -30,7 +30,57 @@
 
 在仓库根运行 `node --test studio/test_vector.mjs`。在 studio 目录运行 `python -m unittest test_vector_render`。后者由 Chrome 检查源 SVG 中直接填充、内联填充、CSS 类、优先声明和继承的实际像素，并检查副本的渐变、裁剪、蒙版、跨父层位置、离线播放器保存重开，以及专门界面的矩形编辑。
 
+## 多选、移动与对齐
+
+在「SVG 对象与资源 → 多选与对齐」中开启「在画布上框选」。画布显示同一工程的静止原稿。点击或拖框建立选区，Shift 增选或切换单个对象，Alt 减选。「完整包含」和「与框相交」均按几何边界框选择。可以沿任意方向拖框。选区与编辑器对象检查及 Codex 会话共用，保存在工程工作区。退出框选即可查看原姿态或动画。
+
+左、右、上、下、水平居中和垂直居中可参照所选整体、工程画幅或指定对象。等间距分布保持首末两项固定，按各项实际宽度或高度计算间隙。移动量使用根 SVG 用户单位，在不同父组下通过父矩阵逆变换写回。若同时选中组和后代，移动只施加到组上一次。可将以下命令交给 `studio.dispatch` 或 `node studio/cli.mjs apply 角色.json 命令.json`。
+
+```jsonl
+{"op":"selection.set","ids":["left-star","middle-star","right-star"]}
+{"op":"selection.align","ids":["left-star","middle-star","right-star"],"edge":"center-y","relativeTo":"left-star"}
+{"op":"selection.distribute","ids":["left-star","middle-star","right-star"],"axis":"x"}
+{"op":"selection.move","ids":["left-star","middle-star"],"dx":12,"dy":-3}
+```
+
+在命令行运行 `node studio/cli.mjs box-selection 角色.json "[12,8,120,90]" contains` 可查询框中的源对象 ID。框选会测量路径、基本形状、普通引用及分组的源几何。路径复用静止轮廓细分，目标误差为画幅长边的十万分之一。几何边界取在描边、滤镜和剪裁之前。字体、嵌套独立视口及由 CSS 控制几何的对象暂未接入排版测量，图上仍可点选。涉及无法求逆的父变换会回滚整项编辑。
+
+`node --test studio/test_vector_selection.mjs` 检查不同父组、关键对象、曲线、局部引用、平均间隙、历史回滚和真实鼠耳旧绑定。`cd studio; python -m unittest test_vector_selection_ui` 实际拖动多选框、增减选、对齐并移动对象，检查重新打开的编辑器和播放器。
+
+## 闭合路径的并、交、差
+
+在画布上多选闭合路径，打开「SVG 对象与资源 → 路径布尔运算」。主体决定差集的方向，也决定结果的 ID、图层、变换和外观。可以切换运算和主体后预览，返回原画，再应用。原始路径、父层位置、变换矩阵、填充规则和计算精度可从工程 `provenance.pathBooleans` 查阅。结果是可继续编辑的 SVG 路径。完全相离的交集会生成空路径，撤销可恢复全部操作数。
+
+```json
+{"op":"path.boolean","ids":["sleeve","trim"],"operation":"difference","tolerance":0.05,"fillRules":{"sleeve":"evenodd","trim":"nonzero"}}
+```
+
+`operation` 另支持 `union` 和 `intersection`。命令读取属性、内联声明和祖先的填充规则。若文档的样式表可能控制填充规则，请提供每个操作数的有效 `fillRules`，界面会从静止源 SVG 的浏览器计算样式读取。布尔运算针对填充轮廓，描边宽度、滤镜、遮罩和裁剪不参与求交。不同父组通过静止 SVG 用户坐标换算。含非可逆变换、CSS 驱动几何、独立嵌套视口、直接绑定、跨运动父级或被其他对象引用的输入会提示修正或先在无绑定副本操作。
+
+控制曲线按根坐标容差细分后进入整数裁剪。默认容差为画幅长边的万分之一，量化网格间距为所选容差的八分之一。结果包含绝对坐标的 M、L 与 Z，支持凹形和多轮廓孔洞。细小于离散精度的缝隙可能合并。调小容差并预览，可以增加曲线细节。此容差约束输入曲线的近似，近切交点的位置对输入误差更敏感。
+
+整数裁剪复用 npm `clipper-lib@6.4.2`。原包 `clipper.js` 的 SHA-256 为 `a650c6946682edc1a64016f6553eeb5c32ce45eb7ca0ad5d8221961af011d97c`。离线的 `vector-clipper.mjs` 随附 Angus Johnson、Timo 与 Tom Wu 的版权和许可声明，使用本地 ESM 包装将原库诊断作为异常处理。该模块同时进入离线编辑器。 [源包](https://registry.npmjs.org/clipper-lib/-/clipper-lib-6.4.2.tgz) · [上游仓库](https://github.com/junmer/clipper-lib) · [Boost Software License 1.0](https://www.boost.org/LICENSE_1_0.txt) · [SVG 填充规则](https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty)
+
+运行 `node --test studio/test_vector_boolean.mjs` 检查面积、孔洞、反射、跨组运算、曲线误差、退化输入、绑定和事务。独立计算的三次贝塞尔在错切和非均匀缩放后，按 0.4、0.08、0.015 根单位细分，2001 个样点至结果边界的最大距离分别为 0.11534、0.02963、0.00751。进入 studio 运行 `python -m unittest test_vector_boolean_ui`，离线编辑器完成三种操作，实际修改结果路径、保存和重开。360 × 260 的 Chrome 玩家画面与分别渲染的源图遮罩比对，并、交、差相差 25、16、12 个二值边缘像素，超出一像素邻域的差异均为 0。
+
 ## 改稿与重绑
+
+在「SVG 对象与资源 → 路径节点与分段」中选择路径。点击预览中的曲线设定分割位置，或点击端点再删除。可以通过段列表选择重叠的线段，滑条表示该段的局部曲线参数。打开和闭合只作用于当前子路径。分割使用贝塞尔细分或椭圆的角度参数，保留相邻平滑段的实际控制点。删除端点时移除它的入边，由前一节点连接余下曲线。若需要完全移除图形，可使用删除对象。
+
+```jsonl
+{"op":"path.split","id":"outline","segment":1,"t":0.35}
+{"op":"path.deleteNode","id":"outline","segment":2}
+{"op":"path.close","id":"outline","segment":1}
+{"op":"path.open","id":"outline","segment":1}
+{"op":"path.break","id":"outline","segment":2}
+{"op":"path.join","id":"outline","segment":2,"otherSegment":3}
+```
+
+在现有节点断开开放轮廓，会把折点变成两条子路径共用位置的两个独立端点。在闭合轮廓上断开会将起点移到所选节点，保留原来的闭合边。接合时先点第一个端点，再按 Shift 点第二个端点。也能从列表指定重叠的端点。两个同位端点直接接合，分离时补一段直线，同一子路径两端接合时添加闭合边。反转子路径会同步反转三次控制点、平滑反射和椭圆弧方向。移动轮廓起点或断开路径可能改变填充闭合、虚线相位及端点标记。不同 SVG 对象各自保留身份，端点接合目前限同一路径内。运行 `node --test studio/test_vector_subpaths.mjs` 核对四种接合方向、断开和撤销恢复。
+
+单段椭圆弧支持旋转、圆弧标志和 SVG 自动扩大的半径。零半径退化直线可分割，重合端点的弧会提示无可分割的弧长。处于分割点的描边 `marker-mid` 按 SVG 标记规则增加一个实例。对已绑定的旧节点，编辑器会指出需要重新附着。勾选「同时重绑」会把相关眼睑或发束在当前原稿中的锚点位置与几何修改一起提交，撤销可恢复原始 `d` 和绑定。程序化调用可通过同一批命令明确传入 `binding.rebind`。[SVG 路径规范](https://www.w3.org/TR/SVG2/paths.html)
+
+`node --test studio/test_vector_topology.mjs` 检查分割前后的采样点、子路径和鼠耳原绑定。在 studio 运行 `python -m unittest test_vector_topology_ui` 可用 Chrome 实际点击三次曲线和椭圆弧、分割、开闭、删点和重开，并用鼠耳工程验证显式重绑及回放。
 
 旧工程第一次修改控制点、整段路径或绑定相关的局部变换前，Studio 会在原始静止图上登记来源点。眼白、上睫毛与发束的参考位置随后按同一来源解析。改动路径拓扑后，可把几何编辑与 `binding.rebind` 放入同一批命令。可用 `sourceIds` 指定所属发束或上睫毛内的路径，用 `rest` 给出新静止位置。发束坐标位于该发束的局部空间，眼睑坐标位于眼白的局部空间。
 

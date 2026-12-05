@@ -5,6 +5,7 @@ import {checkedPose,indexTree} from './model.mjs';
 import {sourceSpaces,resolveRest} from './binding-anchors.mjs';
 import {mountModeling} from './modeling-runtime.mjs';
 import {mountDynamics} from './dynamics.mjs';
+import {resolveDrivers} from './parameter-drivers.mjs';
 import {collectDrawIslands} from './draw-islands.mjs';
 import {authoredInstances} from './skin-appearance.mjs';
 import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
@@ -55,7 +56,7 @@ export function mountDrawing(host,model) {
   const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
   function draw(pose,context={}) {
     const {occlusion=true}=context;
-    const p={...model.pose,...checkedPose(rig,pose)};
+    const p=resolveDrivers(rig,{...model.pose,...checkedPose(rig,pose)});
     const bone=rig.bone?rotate(rig.bone.pivot,p[rig.bone.roll]):unit;
     for(const {el,basis} of boneMembers) transform(el,toParent(bone,basis));
     const planes=new Map(surfaces.map(s=>[s.id,surfaceMatrix(rig.projection,s,p)])), landmarks={};

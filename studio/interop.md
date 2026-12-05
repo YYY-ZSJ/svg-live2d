@@ -31,7 +31,10 @@ node studio/interop-cli.mjs export spine-4.2 animation.json portable.json
 
 ## 复核
 
+Spine 4.2 事件定义和片段事件键可以双向转换。保留同一时刻的多个键、没有参数轨道的纯事件片段，以及整数、浮点数、字符串、音频路径、音量和立体声平衡。音频文件需要另行提供；Studio 订阅者收到路径和数值。对未给出的音量和声像，锁定的 4.2.22 读取器在事件键中分别使用 1 和 0。UI 和命令行均会按具体事件键列出无法导出的嵌套 JSON 字段、逐键音频路径冲突和独立键 ID 的重建。可编辑的同名主轴与源片段若有不同事件，导出报告说明所采用的主轴。[Spine 事件格式](https://esotericsoftware.com/spine-json-format/#Events) · [锁定的读取器](https://github.com/EsotericSoftware/spine-runtimes/blob/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/spine-ts/spine-core/src/SkeletonJson.ts)
+
 - `node --test studio/test_interop.mjs` 检查元数据往返、坐标换算、两骨世界姿态、曲线、附件切换和保存后的撤销。
+- 在 `test_interop_official.py` 的独立构造用例中，官方 Core 4.2.22 读取原文件与导出文件并执行 4 个事件键，时间、名称、同刻键的次序与有效载荷逐项相同，Studio 的回放查询也得到同一结果。
 - `node --test studio/test_project.mjs` 通过独立 CLI 进程检查同一版本的几何、画幅、资源字节及解码类型分支，核对草案与实际提交、另存重开、撤销重做，以及非零中立值在骨骼和叠加片段中的结果。源指纹包含资源 URI、SHA-256 和 MIME。使用旧指纹的候选文件需要重新提取。旧工程中的人工决定可保留，在「结构分析与局部确认」复核相应部件即可继续绑定。
 - 在 studio 目录运行 `python -m unittest test_interop_ui` 可经离线编辑器实际选择 cdi3 文件、检查候选、导入、下载导出文件并撤销。
 - `python studio/test_interop_official.py --online` 下载并校验固定 SHA-256 的官方样例，以及固定 SHA-512 的官方 npm 读取器。第三方材料保存在临时目录。也可用 `--assets DIR` 提供同内容文件。Hiyori 的 70 项参数、12 个组和 26 个部件的显示数据逐字段相等。没有另给范围，70 项均列为待提供。 [固定 Hiyori 数据](https://github.com/Live2D/CubismWebSamples/blob/b1de66b0b1f1cb881d95fb6158622aeb6a2827bd/Samples/Resources/Hiyori/Hiyori.cdi3.json)

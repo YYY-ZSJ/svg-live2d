@@ -54,6 +54,8 @@ def pack_project(root,base,entry,slug):
     if recipe:
         operation=(base/recipe).resolve(strict=True)
         subprocess.run(['node',str(cli),'apply',str(project),str(operation)],check=True,stdout=subprocess.DEVNULL)
+        # The publication contains the approved project; editor-local recovery stays in the staging directory.
+        project.with_name(project.name+'.bak').unlink(missing_ok=True)
         model=json.loads(project.read_text(encoding='utf-8'))
         previous=set(model.get('resources',{}));resources=collect(model,source,paths)
         if previous!=set(model.get('resources',{})):
@@ -76,6 +78,8 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
+    docs=HERE.parent/'docs'
+    if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
     for path in sorted(HERE.iterdir()):
         if not path.is_file():continue
         if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json'}:
@@ -83,8 +87,8 @@ def copy_source(root):
     for area in ('vision','examples'):
         for path in (HERE/area).rglob('*'):
             if not path.is_file() or '__pycache__' in path.parts:continue
-            exposure_evidence=path.parent.name=='exposure-evidence' and path.suffix in {'.json','.png','.mp4'}
-            if not exposure_evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json'}:continue
+            evidence=path.parent.name in {'exposure-evidence','motion-event-evidence','export-evidence'}
+            if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json'}:continue
             dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
 
 
@@ -118,7 +122,7 @@ node source/studio/cli.mjs info projects/{first}/project.svgrig.json
 node source/studio/cli.mjs sample projects/{first}/project.svgrig.json 1
 node source/studio/cli.mjs pack projects/{first}/project.svgrig.json rebuilt.html editor
 
-若需进程间联动，运行 node source/studio/cli.mjs serve projects/{first}/project.svgrig.json 4173。该入口将编辑自动写入工程，建议先复制工程。PNG/MP4 导出另需 Python、Playwright、Chrome 与 FFmpeg，见 source/studio/README.md。
+若需进程间联动，运行 node source/studio/cli.mjs serve projects/{first}/project.svgrig.json 4173。该入口将编辑自动写入工程并保留上一版本。浏览器可直接导出当前 SVG、PNG、PNG 序列与 GIF；从命令行导出需 Python、Playwright 和 Chrome，MP4 另需 FFmpeg。见 source/studio/export.md。
 
 manifest.json 记录每个工程的来源、素材许可说明、修订号和各文件的 SHA-256。源代码、各角色素材的来源与许可分别按其原始说明处理。校验工具见 source/studio/test_release.py。
 

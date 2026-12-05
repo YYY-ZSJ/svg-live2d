@@ -8,8 +8,8 @@
 
 |命令|工程位置|编辑与执行|
 |---|---|---|
-|skeleton.set / remove|rig.bones|骨根的 x、y、angle 在父骨静止局部系中。长度沿本骨局部正 x 轴，角度为度。可独立驱动 x、y、angle。|
-|constraint.set / remove|rig.constraints|按声明顺序求单骨或双骨 IK、局部角度范围、局部变换复制。双骨支持弯曲方向、混合、固定根坐标目标及目标骨局部点。报告不可达目标的末端残差。|
+|skeleton.set / reparent / remove|rig.bones|骨根的 x、y、angle 在父骨静止局部系中。长度沿本骨局部正 x 轴，角度为度。可独立驱动 x、y、angle。更换运动父骨时可保留静止世界位姿。|
+|constraint.set / move / remove|rig.constraints|按列表顺序求单骨或双骨 IK、路径跟随、局部旋转范围、父局部或 SVG 根坐标变换复制。可混合、重排，并比较 IK 求解时与最终的端点距离。|
 |skin.set / auto / rebind / weight / remove|rig.skins|整件刚性或多骨混合、逐顶点权重、三角网格。按骨距生成权重时可限制候选骨和影响数。重新贴合边界保留三角索引、顶点数及形状格点。|
 |form.set / key / remove|rig.forms|1 至 4 个参数轴。格点可设置移动、旋转、缩放、透明度、可见性和每个网格顶点的局部位移。多参数用多线性格点插值，可仅在组合极限添加修正。|
 |curve.set / fromSpine / remove|rig.curves|用三个以上 SVG 静止坐标的中线节点建立弧长表。各控制站由参数驱动转角。子束通过主束的弧长位置和截面区间连接。可从源码中的 data-spine 初始化。|
@@ -62,6 +62,86 @@ python -X utf8 studio/verify_pink.py "$env:TEMP/pink-evidence"
 粉发工程的独立原始 SVG、默认姿态及循环接点在固定 561 × 701 视口的最大像素差均为 0。前腿爱心在 96 帧中有 12,044 个网格取样可见，52 个由真实裙面覆盖。前梢改绑手腕时，在正负极限检查的活动遮罩误差小于 0.00004 屏幕像素。[粉发成片](examples/pink-evidence/combined.mp4) · [关键姿态](examples/pink-evidence/poses.jpg) · [裙边与爱心](examples/pink-evidence/hem-heart.jpg) · [实测记录](examples/pink-evidence/verification.json)
 
 粉发工程沿用人工分层原画和人工骨点，38 条中线取自源 SVG。分叉示例是人工构造的数值夹具。完整创作质量、隐藏原形和未见角色自动识别需要独立数据验证。
+
+## 检查约束顺序与最终 IK 误差
+
+打开「参数形状、骨骼与附件」，选择「骨骼约束」和一条 IK。面板显示当前帧求解时和最终的目标、末端、距离，单位为根 SVG 用户坐标。后续约束移动目标、末端或它们的祖先时，面板按执行顺序列出产生位移的约束。选择「提前执行约束」或「推后执行约束」可调整顺序，支持撤销。已有 API `constraintError[id]` 返回最终距离；完整快照位于 `studio.observe().modeling.ik[id]`。
+
+```js
+studio.dispatch({op:'constraint.move', id:'reach', index:1}) // 目标位置从 0 开始
+studio.observe().modeling.ik.reach
+```
+
+同一可编辑夹具在固定 400 × 360 视口实点「推后执行约束」，重新排序后末端距离从 14.1421 降至 0，两个姿态有 14,411 个像素的通道差超过 2。保存重开的编辑器与播放器逐像素一致，撤销和重做都恢复对应画面。[图像对照](modeling-evidence/ik-order.png) · [编辑器实测](modeling-evidence/ik-editor.json)
+
+更换运动父骨时，面板默认保留选中骨和后代的静止世界位置与方向。结构化命令为 `{"op":"skeleton.reparent","id":"driver","parent":"mount","keepWorld":true}`，新父级使用 `null` 可移到根。`keepWorld:false` 则保留原父局部数值。已建立的参数驱动继续在新父级局部系中求值；两根祖先有不同动画时，动作会随新层级改变。跨两个旋转父级的数值测试中，选中骨和子骨的静止世界矩阵最大差为 2.23 × 10⁻¹⁶。改变有效双骨 IK 链时须同时重新配置对应约束。
+
+在 `fec3b3c` 上，单骨先命中 (10, 0)，后续约束把目标移动到 (0, 10)，最终距离实际为 14.1421，原诊断给出 0。反过来让目标和末端随共同祖先同步转动，最终实际重合，原诊断却给出 14.1421。现在两个案例的读数分别为 14.1421 和 0。回归也覆盖移动目标祖先、移动末端祖先、先后移走再移回和无关约束。[修改前](modeling-evidence/ik-order-before.json) · [修改后](modeling-evidence/ik-order-after.json)
+
+跨运动父级复制时可设置 `space:'world'`，平移偏移用 SVG 根轴，旋转用度；支持选择 `x`、`y`、`angle`，并通过 `mix` 混合。缺省 `space:'local'` 继续使用各自父骨局部值。角度限位也按 `mix` 混合。声明执行顺序及局部/世界空间的区分参考 Spine 的相应功能说明。本实现使用二维平移和转角。[空间与混合实验](modeling-evidence/constraint-space.json) · [Spine 约束顺序](https://esotericsoftware.com/spine-constraints) · [Spine 变换约束](https://esotericsoftware.com/spine-transform-constraints)
+
+```powershell
+node studio/test_skeleton_order.mjs
+node studio/test_skeleton_space.mjs
+python -X utf8 studio/test_skeleton_editor.py "$env:TEMP/ik-order"
+```
+
+## 沿可编辑 SVG 路径布骨
+
+在「骨骼约束」中展开「沿 SVG 路径放置骨骼」，指定源路径，按画面上的排列顺序追加骨骼，设置起点、间距、跟随方向和混合，然后保存。SVG 路径可保持原有填色、描边和层级。骨骼依原运动父级求值，列表顺序决定各骨在路径上的位置。编辑路径控制点会重建弧长表。
+
+```js
+studio.dispatch({op:'constraint.set',value:{id:'route',type:'path',path:'guide',bones:['pinA','pinB'],
+  positionMode:'percent',position:0,spacingMode:'percent',spacing:8,rotate:'tangent',
+  translateMix:1,rotateMix:0.8,drivers:{position:[{parameter:'travel',gain:1}]}}})
+studio.observe().modeling.paths.route
+```
+
+|设置|求值|
+|---|---|
+|位置 `fixed / percent`|根 SVG 距离或弧长百分数。负值允许反向行进。|
+|间距 `fixed / percent / length / proportional`|连续骨之间使用指定距离、弧长百分数、前骨长加偏移，或按照各前骨长度比例分配指定总跨度百分数。|
+|旋转 `tangent / chain / none`|朝切线、朝向下一骨根，或保留现有角度；角度偏移、旋转混合与移动混合可独立配置。|
+|端点与来源|开放路径沿端切线外推，闭合路径取模循环。硬拐点在对应弧长处取向外段。源图中独立的单子路径可作为导向；导向也可以随独立刚性骨和头部投影移动。多子路径、零弧长、受控骨反过来驱动导向、蒙皮网格或动力形变导向会收到具体错误。|
+
+开放用粉发发束原路径，闭合用水晶后发原轮廓。每个角色安排三个骨点，在三种转头姿态分别检查负位置、端点和正向越界。粉发同时驱动承载路径的刚性父骨。与 Chromium 的原生路径采样比较，144 个骨点样本的最大位置差为 0.274 SVG 单位，最大方向差为 0.46°。两份工程都通过路径控制点修改、撤销、保存重开、编辑器与播放器逐像素对照以及循环接点检查。精确圆上的另 249 个样本与解析结果相比，最大位置差为 0.001 SVG 单位。[水晶回放](modeling-evidence/crystal-path.png) · [粉发回放](modeling-evidence/pink-costume-path.png) · [浏览器数据](modeling-evidence/path-browser.json) · [解析圆](modeling-evidence/path-analytic.json)
+
+```powershell
+node studio/test_skeleton_path.mjs
+python -X utf8 studio/test_skeleton_path_editor.py "$env:TEMP/path-evidence" --projects "$env:TEMP/path-projects"
+```
+
+`--projects` 会同时保存两份可直接打开的完整示例工程。位置和间距的设计参考 Spine 4.2，绑定目标使用 SVG path 的稳定 ID。[Spine 路径约束](https://esotericsoftware.com/spine-path-constraints) · [SVG 原生弧长参照](https://developer.mozilla.org/en-US/docs/Web/API/SVGGeometryElement/getPointAtLength)
+
+## 编辑骨骼缩放、剪切与父变换继承
+
+在「骨骼」中选中一根骨，在「骨骼局部变换」中设置横纵缩放、剪切角和继承方式。单个骨的原生线性变换顺序为 SVG 的 `rotate(angle) skewX(shear) scale(scaleX,scaleY)`。关节位置始终经过完整父矩阵。部件按当前骨世界矩阵乘以静止逆矩阵移动。设置姿态可以包含负缩放和镜像。
+
+| 工程值 | 传给子骨轴的父变换 |
+|---|---|
+| `normal` | 完整线性矩阵，默认 |
+| `translation` | 子骨轴使用 SVG 根空间的方向与比例 |
+| `orthogonal` | 父骨的单位正交轴，包含镜像 |
+| `rotation` | 去除作者指定的轴镜像和拉伸后的旋转 |
+| `stretch` | 父骨轴的长度、垂直比例及剪切 |
+
+骨的第一轴定义朝向。运行时以父骨第一轴作有符号 QR 分解，将反射与旋转分别表达，再应用上表选定的分量。单骨 IK、世界角度复制及路径朝向会把目标方向反解到相应的父轴。双骨解析 IK 支持外部仿射父级，要求首骨的本地缩放绝对值相等、剪切为零，且次骨使用完整继承。参数范围穿过零缩放、剪切经过 ±90° 和近奇异矩阵会收到诊断。交换到 Spine 4.2 时，导出报告列出当前无法转换的通道。[Spine 骨骼变换与继承](https://us.esotericsoftware.com/spine-bones#Transform-inheritance)
+
+可以通过已有命令创建这些控制。示例沿用当前文档中的骨和参数。
+
+```js
+const bone = studio.snapshot().rig.bones.find(b => b.id === 'upper')
+studio.dispatch({op:'skeleton.set', value:{...bone, scaleX:1.12, scaleY:-0.85, shear:19, inherit:'normal',
+  drivers:{...bone.drivers, shear:[{parameter:'turn',gain:0.1}]}}})
+studio.observe().modeling.bones.upper
+```
+
+三层镜像骨架在 840 个动作点上与逐点的独立几何计算比较，最大差为 2.14×10⁻¹⁴ 个 SVG 单位。浏览器中，裁剪渐变袖口的多骨网格和刚性手掌与原生 DOMMatrix 的最大位差为 0.00000343 个 SVG 单位。四个动作的 24 处材质样点，最大通道差为 1。七个时间点的编辑器与播放器成像相同。[袖口动作](modeling-evidence/affine-sleeve.png) · [浏览器实测](modeling-evidence/affine-browser.json)
+
+```powershell
+node studio/test_skeleton_affine.mjs
+python -X utf8 studio/test_skeleton_affine_editor.py "$env:TEMP/bone-evidence" --project "$env:TEMP/affine.svgrig.json"
+```
 
 ## 从角色原有中线建立非线性发束绑定
 

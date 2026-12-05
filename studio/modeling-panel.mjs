@@ -2,6 +2,8 @@ import {modelingCollections} from './modeling-check.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {importDrawing} from './svg-dom.mjs';
 import {mountModelingCanvas} from './modeling-canvas.mjs';
+import {mountPathPanel} from './modeling-path-panel.mjs';
+import {mountBoneAxes} from './modeling-bone-panel.mjs';
 
 const labels={skeleton:'骨骼',form:'参数关键形状',skin:'表面蒙皮',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件与换装',order:'局部绘序'};
 const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
@@ -49,7 +51,7 @@ function initialCommand(name,model,index,target,measurement) {
   return {op:name+'.set',id,value};
 }
 
-export function mountModelingPanel({host,model,index,selected,select,dispatch,notify}) {
+export function mountModelingPanel({host,model,index,selected,select,dispatch,notify,observe=()=>null}) {
   const section=h('details'),summary=h('summary','参数形状、骨骼与附件');
   const toolbar=h('div'),kind=h('select'),items=h('select'),create=h('button','新建'),locate=h('button','定位对象');
   const body=h('textarea'),apply=h('button','应用配置'),drop=h('button','删除条目'),automatic=h('button','按骨距计算权重'),fit=h('button','重新贴合轮廓');
@@ -57,9 +59,26 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   body.rows=8;body.spellcheck=false;body.style.width='100%';body.style.boxSizing='border-box';
   for (const [id,title] of Object.entries(labels)) kind.append(option(id,title));
   toolbar.append(kind,items,create,locate);section.append(summary,toolbar,body,apply,drop,automatic,fit);host.append(section);
+  const constraintTools=h('div'),up=h('button','提前执行约束'),down=h('button','推后执行约束'),ikStatus=h('output');
+  ikStatus.setAttribute('aria-label','当前 IK 诊断');ikStatus.style.whiteSpace='pre-line';
+  constraintTools.append(up,down,ikStatus);section.append(constraintTools);
+  const parentTools=h('div'),parentBone=h('select'),preserve=h('input'),keepLabel=h('label'),reparent=h('button','更换运动父骨');
+  parentBone.setAttribute('aria-label','新运动父骨');preserve.type='checkbox';preserve.checked=true;
+  keepLabel.append(preserve,'保留静止世界坐标系');parentTools.append(parentBone,keepLabel,reparent);section.append(parentTools);
   let loaded=null;
   const getList=()=>model().rig[modelingCollections[kind.value]]??[];
   const current=()=>getList().find(v=>v.id===items.value);
+  const showBoneAxes=mountBoneAxes(section,{current,dispatch,notify});
+  const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:id=>{refresh();items.value=id;pick();}});
+  function showIk(report){
+    paths.observe(report);
+    if(!section.open||constraintTools.hidden)return;
+    const r=report?.modeling?.ik?.[items.value],point=p=>p.map(n=>+n.toFixed(3)).join(', ');
+    const row=(label,s)=>`${label}　目标 (${point(s.target)})　末端 (${point(s.tip)})　误差 ${+s.error.toFixed(4)}`;
+    const lines=r?[row('求解时',r.atSolve),row('最终',r.final)]:[];
+    if(r?.changedBy.length)lines.push('后续改动　'+r.changedBy.map(c=>c.id).join(' → '));
+    const message=lines.join('\n');if(ikStatus.textContent!==message)ikStatus.textContent=message;
+  }
   const redraw=mountModelingCanvas({host:section,model,dispatch,notify},()=>({kind:kind.value,item:current()}));
   const show=cmd=>{body.value=JSON.stringify(cmd,null,2);loaded=body.value;};
   function template() {
@@ -70,10 +89,20 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   }
   function pick() {
     const item=current();
+    paths.refresh(kind.value,item);
     if (item) show({op:kind.value+'.set',id:item.id,value:item});else template();
     drop.disabled=!item;locate.disabled=!item?.target;
     automatic.hidden=kind.value!=='skin';
     fit.hidden=kind.value!=='skin'||!item?.mesh;
+    constraintTools.hidden=kind.value!=='constraint'||!item;
+    if(!constraintTools.hidden){const row=getList().indexOf(item);up.disabled=row===0;down.disabled=row===getList().length-1;showIk(observe());}
+    parentTools.hidden=kind.value!=='skeleton'||!item;
+    showBoneAxes(parentTools.hidden?null:item);
+    if(!parentTools.hidden){
+      const bones=getList(),byId=new Map(bones.map(b=>[b.id,b]));
+      const canOwn=b=>{for(let x=b;x;x=byId.get(x.parent))if(x.id===item.id)return false;return true;};
+      parentBone.replaceChildren(option('','SVG 根坐标'),...bones.filter(canOwn).map(b=>option(b.id)));parentBone.value=item.parent??'';
+    }
     redraw();
   }
   function refresh(force=false) {
@@ -90,6 +119,10 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
     await dispatch(cmd);refresh();items.value=cmd.id??cmd.value?.id??'';pick();
   });
   drop.onclick=run(async()=>{await dispatch({op:kind.value+'.remove',id:items.value});items.value='';refresh(true);});
+  for(const [button,step] of [[up,-1],[down,1]])button.onclick=run(async()=>{
+    await dispatch({op:'constraint.move',id:items.value,index:getList().indexOf(current())+step});refresh(true);
+  });
+  reparent.onclick=run(async()=>{await dispatch({op:'skeleton.reparent',id:items.value,parent:parentBone.value||null,keepWorld:preserve.checked});refresh(true);});
   automatic.onclick=run(async()=>{
     const draft=JSON.parse(body.value),id=draft.value?.id??draft.id,target=draft.value?.target??selected();
     const {bounds,localToRoot}=measureModelingSource(model(),target);
@@ -102,5 +135,5 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
     const {bounds}=measureModelingSource(model(),s.target);await dispatch({op:'skin.rebind',id:s.id,bounds});refresh(true);
   });
   section.addEventListener('toggle',()=>{if(section.open&&!items.value&&body.value===loaded)template();});
-  refresh(true);return ()=>refresh();
+  refresh(true);const update=()=>refresh();update.observe=showIk;return update;
 }

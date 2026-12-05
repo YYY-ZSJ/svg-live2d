@@ -24,8 +24,18 @@ export function validateResources(model) {
   }
 }
 
+function resourceUses(model) {
+  const uses=sourceResourceUses(model.source.svg);
+  for(const clip of model.animation?.clips??[]){
+    if(clip.performance?.kind!=='wav-envelope')continue;
+    const uri=clip.performance.uri;
+    if(!uses.has(uri))uses.set(uri,new Set());
+    uses.get(uri).add('动画片段 '+clip.id);
+  }
+  return uses;
+}
 export function resourceInfo(model,uri) {
-  const table=model.resources??{},uses=sourceResourceUses(model.source.svg);
+  const table=model.resources??{},uses=resourceUses(model);
   const describe=name=>{
     if(!Object.hasOwn(table,name))throw Error('资源表中没有 '+name);
     const r=table[name],pad=r.data.endsWith('==')?2:r.data.endsWith('=')?1:0;
@@ -44,7 +54,7 @@ export function planResources(model,index,cmd) {
   }
   if (uri!==null && !Object.hasOwn(table,uri))throw Error('资源表中没有 '+uri);
   if (cmd.op==='resource-remove') {
-    const owners=sourceResourceUses(model.source.svg).get(uri);
+    const owners=resourceUses(model).get(uri);
     if (owners?.size)throw Error('先替换或解除这些对象的资源引用 '+[...owners].join('、'));
     return [removeValue(model,['resources',uri])];
   }
