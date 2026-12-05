@@ -62,7 +62,7 @@ export function mountDrawing(host,model) {
   const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh,svg,matteSource);
   const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
   const materials=mountMaterials(svg,model);
-  const crossings=mountCrossings(svg,model,get,defs,fresh);
+  const crossings=mountCrossings(svg,model,get,defs,fresh,indexed);
   function draw(pose,context={}) {
     const {occlusion=true}=context;
     materials.restore();
@@ -86,7 +86,7 @@ export function mountDrawing(host,model) {
     for(const eye of eyes) eye.draw(p[eye.parameter]);
     const gazePositions=gaze(p);
     const physics=dynamics(p,context),modeled=modeling(p,context);
-    return {pose:p,landmarks,gaze:gazePositions,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true)};
+    return {pose:p,landmarks,gaze:gazePositions,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true),crossingIssues:crossings.issues};
   }
   draw(model.pose);
   return {svg,draw};

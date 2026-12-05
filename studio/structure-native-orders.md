@@ -51,3 +51,12 @@ node studio/cli.mjs material-input studio/examples/material-order-evidence/layer
 node studio/cli.mjs native-orders studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json ./材质遮挡.json --materials
 python -B -X utf8 studio/test_material_orders.py
 ```
+
+
+### 相接边界的深度假设
+
+“边界推断（深度与原绘序）”从已归属材质的相接处取样。原 SVG 绘制顺序在边界两侧的多数票，与原图及镜像的相对深度一致时，保留一个待复核方向。结果存入 `structure.borderDepth`，与实际移开绘层得到的贡献分别存储。需要本机已校验的 `depth.onnx` 权重。单目预测不能给出唯一的隐藏结构。每个取样点保留两种方向、半径、原图、模型及当前材质指纹。特殊背景混合或没有足够的两个材质时会给出原因。[五作者对照](examples/material-order-evidence/depth-development/summary.json)
+
+```powershell
+node studio/cli.mjs native-orders 工程.json 遮挡推断.json --border-depth --side 640
+```

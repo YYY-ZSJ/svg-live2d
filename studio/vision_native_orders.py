@@ -139,9 +139,14 @@ def main():
     cmd=argparse.ArgumentParser(description=__doc__);cmd.add_argument('project',type=Path);cmd.add_argument('output',type=Path)
     cmd.add_argument('--side',type=int,default=SIDE);cmd.add_argument('--fronts',type=int,default=FRONTS)
     cmd.add_argument('--neighbors',type=int,default=NEIGHBOURS)
-    cmd.add_argument('--materials',action='store_true',help='使用当前材质归属，测量成组去层后的局部贡献变化');a=cmd.parse_args()
+    mode=cmd.add_mutually_exclusive_group()
+    mode.add_argument('--border-depth',action='store_true',help='用源绘序与双视图相对深度提出待确认的边界方向')
+    mode.add_argument('--materials',action='store_true',help='使用当前材质归属，测量成组去层后的局部贡献变化');a=cmd.parse_args()
     if a.project.resolve()==a.output.resolve():cmd.error('请使用独立的测量输出文件名')
-    if a.materials:
+    if a.border_depth:
+        from vision_border_depth import measure_border_depth
+        result=measure_border_depth(a.project,a.side)
+    elif a.materials:
         from vision_material_orders import measure_materials
         result=measure_materials(a.project,a.side)
     else:result=measure(a.project,a.side,a.fronts,a.neighbors)

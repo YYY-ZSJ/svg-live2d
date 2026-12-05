@@ -19,3 +19,12 @@
 ```powershell
 python -B -X utf8 studio/verify_material_orders.py ./五作者材质遮挡
 ```
+
+
+### 五作者的深度与原绘序对照
+
+在登记的 18 个圆域同时检查单目相对深度、源 SVG 绘图先后，以及两者同向的情况。两种观测都在小、大两个邻域检查，深度还需在原图和水平镜像上同向。全程未确认材质。成组移开同类源图得到 2 项正确、1 项错误；单用绘序 3 正确、4 错误；单用深度 5 正确、4 错误；两者同向 2 正确、1 错误。Niabot 衣领处出现新的正确方向；Bogdan 的饰品错归为衣料仍产生错报。未标注区域没有计入准确数。五位都是开发作者。这项试验尚不足以用任一推断替代逐处复核。[固定判据](depth-protocol.json) · [逐作者结果与拒判](depth-development/summary.json) · [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2)
+
+```powershell
+python -B -X utf8 studio/verify_border_depth.py ./五作者深度对照
+```

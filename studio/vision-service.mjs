@@ -66,9 +66,12 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
         args.push(...options.targets.map(id=>'--target='+id));
       }
     }
-    if(operation==='structure.nativeMeasure'&&options.materials!==undefined){
-      if(typeof options.materials!=='boolean')throw Error('materials 应为布尔值');
+    if(operation==='structure.nativeMeasure'){
+      for(const key of ['materials','borderDepth'])if(options[key]!==undefined&&typeof options[key]!=='boolean')throw Error(key+' 应为布尔值');
+      if(options.materials&&options.borderDepth)throw Error('请选择成组去层测量或局部深度推断');
       if(options.materials)args.push('--materials');
+      if(options.borderDepth)args.push('--border-depth');
+      if(options.side!==undefined)args.push('--side',String(options.side));
     }
     await runVision([project,candidate,...args],analyzers[operation],python);
     return JSON.parse(await fs.readFile(candidate,'utf8'));

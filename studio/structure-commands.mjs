@@ -21,7 +21,7 @@ export function checkStructure(model,index) {
   checkSourceStrokes(model,index);
   checkLimbOwnership(model,index);
   if(s.limbJointReview)checkJointReviews(model);
-  for(const cache of [s.nativeOrders,s.materialOrders])if(cache)checkNativeOrders(cache,cache.sourceFingerprint===sourceFingerprint(model)?index:null);
+  for(const cache of [s.nativeOrders,s.materialOrders,s.borderDepth])if(cache)checkNativeOrders(cache,cache.sourceFingerprint===sourceFingerprint(model)?index:null);
   if(s.schema!==1||s.space!=='svg-rest-user'||s.sourceHash!==model.source.sha256||!Array.isArray(s.parts))throw Error('结构数据版本、坐标或原图不符');
   const ids=new Set();
   for(const p of s.parts){
@@ -84,7 +84,7 @@ export function planStructure(model,index,cmd) {
     else delete next.limbOwnership;
     if(model.structure?.limbJointReview)next.limbJointReview=model.structure.limbJointReview;
     else delete next.limbJointReview;
-    for(const key of ['nativeOrders','materialOrders']){
+    for(const key of ['nativeOrders','materialOrders','borderDepth']){
       if(model.structure?.[key])next[key]=model.structure[key];else delete next[key];
     }
     const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));

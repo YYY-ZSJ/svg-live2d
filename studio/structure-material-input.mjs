@@ -2,6 +2,13 @@ import {digestText} from './resource-digest.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 
 export const materialBasis='svg-rest-material-removal';
+export const depthBasis='visible-border-depth-and-source-rank';
+export function orderField(basis='svg-rest-paint-removal'){
+  if(basis==='svg-rest-paint-removal')return 'nativeOrders';
+  if(basis===materialBasis)return 'materialOrders';
+  if(basis===depthBasis)return 'borderDepth';
+  throw Error('未知的原图遮挡依据');
+}
 export const surfaceKinds=['hair','face','skin','clothing','accessory','body'];
 const shapes=new Set(['path','rect','circle','ellipse','line','polyline','polygon','use','image','text']);
 const definitions=new Set(['defs','symbol','mask','clipPath','pattern','marker']);

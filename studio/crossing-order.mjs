@@ -1,4 +1,5 @@
 import {element,fitMaskViewport,wrap} from './svg-dom.mjs';
+import {crossingDrawings} from './crossing-check.mjs';
 import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
 
 function branch(parent,node){
@@ -7,53 +8,69 @@ function branch(parent,node){
   return node;
 }
 
-function mountPair(svg,parent,low,high,defs,fresh,lowId,highId){
+function mountPair(svg,parent,nodes,ids,defs,fresh){
   const pair=element('g');
   const normal=element('g'),alternate=element('g'),inside=element('mask',{id:fresh(),maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse','mask-type':'alpha'});
   const outside=element('mask',{id:fresh(),maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse','mask-type':'luminance'});
   const white=element('rect',{fill:'white'});outside.append(white);defs.append(inside,outside);
-  parent.insertBefore(pair,low);pair.append(normal,alternate);normal.append(low,high);
+  parent.insertBefore(pair,nodes[0]);pair.append(normal,alternate);normal.append(...nodes);
   const wrapPiece=(n,id)=>{
     const target=wrap(n);target.id=fresh();sourceAppearanceRoot(svg,target);
     return element('use',{href:'#'+target.id,'data-studio-crossing-source':id});
   };
-  const lower=wrapPiece(low,lowId),upper=wrapPiece(high,highId);
-  alternate.append(upper,lower);alternate.setAttribute('mask','url(#'+inside.id+')');alternate.setAttribute('display','none');
+  const copies=nodes.map((node,i)=>wrapPiece(node,ids[i]));
+  alternate.append(copies.at(-1),...copies.slice(1,-1),copies[0]);alternate.setAttribute('mask','url(#'+inside.id+')');alternate.setAttribute('display','none');
   // Add the two complementary premultiplied coverages across a subpixel boundary.
   alternate.style.mixBlendMode='plus-lighter';
-  let last='';
+  let last='',clipped=[];
   return selected=>{
     const key=JSON.stringify(selected);
     if(key!==last){
       last=key;inside.replaceChildren();outside.replaceChildren(white);
-      for(const [x,y,width,height] of selected){
-        inside.append(element('rect',{x,y,width,height}));outside.append(element('rect',{x,y,width,height,fill:'black'}));
+      clipped=[];
+      for(const region of selected){
+        if(Array.isArray(region)){
+          const [x,y,width,height]=region;
+          inside.append(element('rect',{x,y,width,height}));outside.append(element('rect',{x,y,width,height,fill:'black'}));
+        }else{
+          const clip='url("#'+CSS.escape(region.stencil)+'")';
+          const cover=element('rect',{fill:'white','clip-path':clip}),hole=element('rect',{fill:'black','clip-path':clip});
+          inside.append(cover);outside.append(hole);clipped.push(cover,hole);
+        }
       }
       if(!selected.length){normal.removeAttribute('mask');alternate.setAttribute('display','none');pair.style.removeProperty('isolation');}
       else{pair.style.isolation='isolate';normal.setAttribute('mask','url(#'+outside.id+')');alternate.removeAttribute('display');}
     }
     if(!selected.length)return;
-    fitMaskViewport(svg,parent,[inside,outside,white]);
+    fitMaskViewport(svg,parent,[inside,outside,white,...clipped]);
   };
 }
 
-export function mountCrossings(svg,model,get,defs,fresh){
+export function mountCrossings(svg,model,get,defs,fresh,index){
   const pairs=new Map();
   for(const c of model.rig.crossings??[]){
     let pair=pairs.get(c.lower);
     if(!pair){
-      const p=get(c.parent),lower=branch(p,get(c.lower)),upper=branch(p,get(c.upper));
-      if(lower===upper)throw Error('绘制分区合并了两个局部交换对象');
-      pair={rules:[],update:mountPair(svg,p,lower,upper,defs,fresh,c.lower,c.upper)};pairs.set(c.lower,pair);
+      const parent=get(c.parent),list=crossingDrawings(index.get(c.parent));
+      const ids=list.slice(list.indexOf(c.lower),list.indexOf(c.upper)+1),nodes=ids.map(id=>branch(parent,get(id)));
+      let issue=null;
+      if(new Set(nodes).size<nodes.length)issue='运行时绘制组覆盖多个交换对象，请拆分到可独立绘制的层';
+      if(!issue&&nodes.some(n=>[n,...n.querySelectorAll('*')].some(el=>{
+        const css=getComputedStyle(el);return css.mixBlendMode!=='normal'||(css.backdropFilter&&css.backdropFilter!=='none');
+      })))issue='绘制区间依赖外部背景混合，请在具有独立混合背景的绘片上建立规则';
+      pair={rules:[],issue,update:issue?null:mountPair(svg,parent,nodes,ids,defs,fresh)};pairs.set(c.lower,pair);
     }
     pair.rules.push(c);
   }
-  return (pose,enabled)=>{
+  const evaluate=(pose,enabled)=>{
     const active=[];
     for(const pair of pairs.values()){
       const used=enabled?pair.rules.filter(r=>pose[r.parameter]>=r.range[0]&&pose[r.parameter]<=r.range[1]):[];
-      pair.update(used.map(r=>r.region));active.push(...used.map(r=>r.id));
+      if(pair.issue)continue;
+      pair.update(used.map(r=>r.stencil?{stencil:r.stencil}:r.region));active.push(...used.map(r=>r.id));
     }
     return active;
   };
+  evaluate.issues=Object.fromEntries([...pairs.values()].filter(p=>p.issue).flatMap(p=>p.rules.map(c=>[c.id,p.issue])));
+  return evaluate;
 }

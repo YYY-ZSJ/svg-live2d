@@ -1,7 +1,8 @@
 import {setValue} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
-import {materialBasis,materialInput,surfaceKinds} from './structure-material-input.mjs';
+import {depthBasis,materialInput,surfaceKinds,orderField} from './structure-material-input.mjs';
 import {digestText} from './resource-digest.mjs';
+import {planRig} from './rig-commands.mjs';
 import {svgStructure} from './structure-svg.mjs';
 
 const statuses=new Set(['candidate','confirmed','rejected']);
@@ -25,8 +26,8 @@ function checkRegion(region,w,h,view,index,seen){
 }
 
 export function checkNativeOrders(cache,index){
-  const materials=cache.basis===materialBasis;
-  if(cache.schema!==1||(!materials&&cache.basis!=='svg-rest-paint-removal')||cache.space!=='svg-rest-user'
+  const materials=orderField(cache.basis)!=='nativeOrders';
+  if(cache.schema!==1||typeof cache.basis!=='string'||cache.space!=='svg-rest-user'
     ||!hash(cache.sourceFingerprint)||!hash(cache.imageSha256)||!Number.isInteger(cache.sourceRevision)
     ||!Array.isArray(cache.view)||cache.view.length!==4||!cache.view.every(Number.isFinite)||cache.view[2]<=0||cache.view[3]<=0
     ||!Array.isArray(cache.pixelSize)||cache.pixelSize.length!==2||!cache.pixelSize.every(n=>Number.isInteger(n)&&n>0)
@@ -41,18 +42,46 @@ export function checkNativeOrders(cache,index){
       if(!Array.isArray(list)||list.some(id=>targets.get(id)!==kind||(index&&!index.has(id))))throw Error('局部源材质引用无效');
     }
   }
+  if(cache.basis===depthBasis){
+    if(!hash(cache.depthWeightSha256))throw Error('估计深度缺少权重摘要');
+    for(const t of cache.trials){
+      if(!Array.isArray(t.materials)||t.materials.length!==2||t.materials[0]===t.materials[1]||
+        !t.materials.every(k=>surfaceKinds.includes(k))||!Number.isInteger(t.radiusPixels)||t.radiusPixels<=0||!Array.isArray(t.windows))
+        throw Error('局部深度观测缺少两种邻接材质或取样域');
+      for(const w of t.windows){
+        if(!Array.isArray(w.at)||w.at.length!==2||!w.at.every((v,i)=>Number.isInteger(v)&&v>=0&&v<cache.pixelSize[i]))throw Error('局部深度观测点越界');
+        for(const [k,score] of [['depthFront','minDisparity'],['sourceFront','sourceVote']]){
+          if(w[k]===null&&w[score]===null)continue;
+          if(!t.materials.includes(w[k])||!Number.isFinite(w[score])||w[score]<0||w[score]>1)throw Error('局部前后方向与观测值不一致');
+        }
+      }
+    }
+  }
   for(const c of cache.candidates)checkRegion(c,...cache.pixelSize,cache.view,ids,seen);
 }
 
+function reviewedCrossing(model,index,cache,cmd,source){
+  const observed=cache?.candidates.find(c=>c.id===cmd.id);
+  if(!observed||observed.status!=='confirmed'||!observed.review)throw Error('请先复核并确认静止原画的局部关系');
+  const value=structuredClone(cmd.value??{});
+  const contains=(tree,id)=>Array.isArray(tree)&&(tree[1].id===id||tree.slice(2).some(c=>contains(c,id)));
+  const raw=orderField(cache.basis)==='nativeOrders';
+  const front=raw?[observed.front]:observed.frontSources,behind=raw?[observed.behind]:observed.visibleNeighbors;
+  if(!front.some(id=>contains(index.get(value.upper),id))||!behind.some(id=>contains(index.get(value.lower),id)))
+    throw Error('请指定原稿中同父的前后绘片，或显式选择各自包含观测源的父组');
+  value.evidence={basis:cache.basis,candidate:observed.id,sourceFingerprint:source,reviewNote:observed.review.note};
+  return planRig(model,index,{op:'binding.set',kind:'crossing',value});
+}
+
 export function planNativeOrders(model,index,cmd){
-  if(!['structure.nativeImport','structure.nativeReview'].includes(cmd.op))return null;
+  if(!['structure.nativeImport','structure.nativeReview','structure.bindOrder'].includes(cmd.op))return null;
   const category=cmd.op==='structure.nativeImport'?cmd.value?.basis:cmd.basis;
-  if(category!==undefined&&category!==materialBasis&&category!=='svg-rest-paint-removal')throw Error('未知的原图遮挡依据');
-  const key=category===materialBasis?'materialOrders':'nativeOrders',source=sourceFingerprint(model),old=model.structure?.[key];
-  const identity=key==='materialOrders'?materialInput(model).materialFingerprint:null;
-  if(cmd.op==='structure.nativeReview'){
+  const key=orderField(category),source=sourceFingerprint(model),old=model.structure?.[key];
+  const identity=key==='nativeOrders'?null:materialInput(model).materialFingerprint;
+  if(cmd.op!=='structure.nativeImport'){
     if(old&&identity&&old.materialFingerprint!==identity)throw Error('材质归属已经变化，请重新测量');
     if(!old||old.sourceFingerprint!==source)throw Error('源几何、画幅或资源已变化，请重新测量局部遮挡');
+    if(cmd.op==='structure.bindOrder')return reviewedCrossing(model,index,old,cmd,source);
     const i=old.candidates.findIndex(c=>c.id===cmd.id);
     if(i<0||!statuses.has(cmd.status))throw Error('请选择存在的局部关系与复核状态');
     const candidate={...old.candidates[i],status:cmd.status};
