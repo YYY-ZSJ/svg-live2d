@@ -45,9 +45,12 @@ def upper_contact_axis(pixels,shape,material):
 def hair_connection(part,owner,bridge):
     signature=json.dumps([part,owner,bridge["cubic"]],ensure_ascii=False,separators=(",",":")).encode("utf8")
     stable=hashlib.sha256(signature).hexdigest()[:24]
+    evidence = ("sampled bridge stayed within one occluding interval after endpoint clearance; hidden course requires review"
+                if bridge.get("occluderSupport") == "single-sampled-interval"
+                else "visible edge endpoints and local occluder support; hidden course requires review")
     return {"id":"hair/"+stable,"type":"strand-continuation","part":part,"owner":owner,"status":"candidate","cubic":bridge["cubic"],
             "ends":bridge["ends"],"cost":bridge["cost"],"hypothesis":bridge["status"],
-            "evidence":"visible edge endpoints and local occluder support; hidden course requires review"}
+            "evidence":evidence}
 
 
 def bind_hair_evidence(tracks,parts,codes,table,view):

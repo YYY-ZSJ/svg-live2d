@@ -16,6 +16,11 @@ from vision_capture import grab
 from vision_evidence import bind_hair_evidence
 from vision_vectorize import vectorize
 
+vision_dir=str(HERE/'vision')
+if vision_dir not in sys.path:sys.path.insert(0,vision_dir)
+from hair_links import PAIRING_MODES,match_candidates,pairing_range,track_ids
+from hair_traces import extract
+
 # Official VALID_BODY_PARTS_V2 order. There is no bare arm or bare leg label in this checkpoint.
 PARTS=('hair','headwear','face','eyes','eyewear','ears','earwear','nose','mouth','neck','neckwear','topwear',
        'handwear','bottomwear','legwear','footwear','tail','wings','objects')
@@ -52,24 +57,19 @@ def visible_labels(raw):
     return fine.astype(np.uint8),kind
 
 
-def hair_geometry(rgb,material,view):
+def hair_geometry(rgb,material,view,mode="sampled-fraction"):
     # Feed the existing luminance contours and geometric continuation solver the anime model's visible materials.
-    folder=str(HERE/'vision')
-    if folder not in sys.path:sys.path.insert(0,folder)
-    from hair_traces import extract
-    from hair_links import match_candidates,track_ids
     h,w=material.shape;hair=material==KINDS.index('hair')
     classes=np.where(hair,3,np.where(material==0,0,2)).astype(np.uint8)
     fragments=extract(rgb,classes)
-    if not fragments:return {'visible':[],'inferred':[]}
-    _,_,width,height=cv2.boundingRect(hair.astype(np.uint8))
-    gap=float(np.clip(max(width,height)*.12,12,96))
-    bridges,alternatives,_,_=match_candidates(fragments,classes==2,gap);tracks=track_ids(len(fragments),bridges)
+    gap,single=pairing_range(hair,mode)
+    bridges,alternatives,_,_=match_candidates(fragments,classes==2,gap,single_interval=single)
+    tracks=track_ids(len(fragments),bridges)
     def point(p):return [round(view[0]+float(p[0])*view[2]/w,4),round(view[1]+float(p[1])*view[3]/h,4)]
     seen=[{'id':str(i),'track':tracks[i],'points':[point(p) for p in cv2.approxPolyDP(f.points.astype('float32'),.65,False).reshape(-1,2)]}
           for i,f in enumerate(fragments)]
     sections=lambda rows:[{**c,'cubic':[point(p) for p in c['cubic']]} for c in rows]
-    return {'visible':seen,'inferred':sections(bridges),'alternatives':sections(alternatives)}
+    return {'pairingMode':mode,'maxGapPx':gap,'visible':seen,'inferred':sections(bridges),'alternatives':sections(alternatives)}
 
 
 def records(codes,table,fine,material,view):
@@ -93,8 +93,8 @@ def records(codes,table,fine,material,view):
     return parts
 
 
-def proposal(model,fingerprint,rgb,codes,ids,fine,kind,timings):
-    view=model['view'];parts=records(codes,ids,fine,kind,view);hair=hair_geometry(rgb,kind,view)
+def proposal(model,fingerprint,rgb,codes,ids,fine,kind,timings,hair_mode="sampled-fraction"):
+    view=model['view'];parts=records(codes,ids,fine,kind,view);hair=hair_geometry(rgb,kind,view,hair_mode)
     return {'schema':1,'space':'svg-rest-user','sourceHash':model['source']['sha256'],'sourceRevision':model['revision'],
             'sourceFingerprint':fingerprint,'method':'see-through-19-native-paint','parts':parts,'joints':[],'occlusion':[],
             'hairTracks':hair,'connections':bind_hair_evidence(hair,parts,codes,ids,view),
@@ -105,7 +105,7 @@ def proposal(model,fingerprint,rgb,codes,ids,fine,kind,timings):
                            'luminance fragments and possible hidden hair connections require review','no inferred global order or automatic completion']}
 
 
-def run(project,side,raster=None):
+def run(project,side,raster=None,hair_mode="sampled-fraction"):
     with tempfile.TemporaryDirectory() as folder:
         t=Path(folder);candidate=t/'rgb.png';data=t/'logits.npz'
         if raster:
@@ -122,15 +122,16 @@ def run(project,side,raster=None):
             model,codes,ids=vectorize(project,rgb,labels,material)
             raster.write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),'utf8')
         fp=json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint',str(raster or project)]))['sha256']
-        return proposal(model,fp,rgb,codes,ids,fine,material,timing)
+        return proposal(model,fp,rgb,codes,ids,fine,material,timing,hair_mode)
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('input',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--side',type=int,default=640);p.add_argument('--raster-project',type=Path)
+    p.add_argument("--hair-mode",choices=PAIRING_MODES,default=PAIRING_MODES[0])
     a=p.parse_args()
     if len({v.resolve() for v in (a.input,a.output,a.raster_project) if v is not None})!=(3 if a.raster_project else 2):p.error('输入、报告和重建工程须另存')
     if not 64<=a.side<=2048:p.error('长边须为64至2048')
-    report=run(a.input,a.side,a.raster_project);a.output.write_text(json.dumps(report,ensure_ascii=False,separators=(',',':')),'utf8')
+    report=run(a.input,a.side,a.raster_project,a.hair_mode);a.output.write_text(json.dumps(report,ensure_ascii=False,separators=(',',':')),'utf8')
     print(json.dumps({'parts':len(report['parts']),'counts':{k:sum(p['kind']==k for p in report['parts']) for k in KINDS},
                       'timing':report['reference']['timing']},ensure_ascii=False))

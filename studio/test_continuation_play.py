@@ -115,8 +115,8 @@ def missed_pair(browser,work,protocol):
                        'manualAcceptedAndBound':True,'survivesDifferentAnalyzer':True}
 
 
-def restored_reference(m,c,case,protocol):
-    truth=json.loads((CASE_DIR/'prepared'/case/'hidden-reference.json').read_bytes())
+def restored_reference(m,c,case,protocol,case_dir):
+    truth=json.loads((case_dir/'prepared'/case/'hidden-reference.json').read_bytes())
     pair=next((row for row in truth if sorted(c['ends'])==sorted(row['ends'])),None)
     if not pair:return None
     ref=copy.deepcopy(m)
@@ -145,16 +145,16 @@ def isolated_movement(browser,work,m,c,size):
     return counts
 
 
-def playback(browser,work,path,c,protocol,out):
+def playback(browser,work,path,c,protocol,out,*,case_dir=CASE_DIR):
     m=json.loads(path.read_bytes());size=protocol['pixels'];first=None;max_error=0.;travel=[];missing=[];selected=[];previous={}
     case=next(entry['id'] for entry in protocol['cases'] if
-              hashlib.sha256((CASE_DIR/'prepared'/entry['id']/'visible.svg').read_bytes()).hexdigest()==m['source']['sha256'])
+              hashlib.sha256((case_dir/'prepared'/entry['id']/'visible.svg').read_bytes()).hexdigest()==m['source']['sha256'])
     html=work/'after.html';pack(path,html);pg=truth_page(browser,html,size,geometry=True)
     original=browser.new_page(viewport={'width':size[0],'height':size[1]},device_scale_factor=1)
-    original.goto((CASE_DIR/'prepared'/case/'visible.svg').as_uri())
+    original.goto((case_dir/'prepared'/case/'visible.svg').as_uri())
     rest=np.asarray(Image.open(BytesIO(original.screenshot(omit_background=True))).convert('RGBA'),dtype=np.int32)
-    original.close();front=np.asarray(Image.open(CASE_DIR/'prepared'/case/'occluder.png'))==255;front_error=0
-    truth=restored_reference(m,c,case,protocol);ref=None
+    original.close();front=np.asarray(Image.open(case_dir/'prepared'/case/'occluder.png'))==255;front_error=0
+    truth=restored_reference(m,c,case,protocol,case_dir);ref=None
     if truth:
         control=work/'complete.json';write_json(control,truth);control_html=work/'complete.html';pack(control,control_html);ref=truth_page(browser,control_html,size)
     for i in [*range(49),36,12,0]:

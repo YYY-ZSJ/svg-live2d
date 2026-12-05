@@ -40,11 +40,11 @@ def nearest_ends(fragments,mask,maximum):
     return links
 
 
-def infer(folder,protocol):
+def infer(folder,protocol,*,single_interval=False):
     records=json.loads((folder/'visible.json').read_bytes())
     mask=np.asarray(Image.open(folder/'occluder.png'))>=protocol['maskAlpha']
     frags=[Fragment(np.array(f['pointsPx'],dtype=np.float32),(True,True),np.full((2,3),128.)) for f in records]
-    ordered,alternatives,ends,options=match_candidates(frags,mask,protocol['maxGapPx'])
+    ordered,alternatives,ends,options=match_candidates(frags,mask,protocol['maxGapPx'],single_interval=single_interval)
     return records,{'nearest':nearest_ends(frags,mask,protocol['maxGapPx']),'ordered':ordered,'alternatives':alternatives,
                     'eligibleEnds':ends,'endsWithDirectionalCandidate':options}
 
@@ -94,7 +94,7 @@ def save_candidate(folder,out,records,predictions,protocol):
             a,b=[records[i]['target'] for i,_ in p['ends']]
             links.append(hair_connection(a,b,bridge))
     fingerprint=json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint','-'],input=json.dumps(m).encode()))['sha256']
-    candidate={'schema':1,'method':'given-visible-strokes-and-occluder/ordered-endpoints','space':'svg-rest-user',
+    candidate={'schema':1,'method':"given-visible-strokes-and-occluder/"+predictions.get('rule','ordered-endpoints'),'space':'svg-rest-user',
         'sourceRevision':m['revision'],'sourceHash':m['source']['sha256'],'sourceFingerprint':fingerprint,
         'reference':{'view':m['view'],'pixelSize':[W,H]},'parts':parts,'hairTracks':tracks,'connections':links,'occlusion':[],
         'assumptions':['Supplied visible contours and occluder. Inferred hidden cubics carry no paint and require local review.']}

@@ -14,6 +14,7 @@ from PIL import Image
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE/"vision"))
 from analyze import analyze, load_rgb
+from hair_links import PAIRING_MODES
 from models import Models, PARTS
 from weights import CACHE
 from vision_capture import grab
@@ -32,7 +33,8 @@ def contours_for_report(scene,view):
     convert=lambda xy:project_point(xy,view,scene["size"])
     hair=scene["hair"]
     sections=lambda rows:[{**b,"cubic":[convert(p) for p in b["cubic"]]} for b in rows]
-    return {"visible":[{"id":str(f["id"]),"track":f["track"],"points":[convert(p) for p in f["points"]]} for f in hair["fragments"]],
+    return {"pairingMode":hair.get("mode","sampled-fraction"),"maxGapPx":hair["max_gap_px"],
+            "visible":[{"id":str(f["id"]),"track":f["track"],"points":[convert(p) for p in f["points"]]} for f in hair["fragments"]],
             "inferred":sections(hair["bridges"]),"alternatives":sections(hair.get("alternatives",[]))}
 
 def candidate_records(codes,table,labels,uncertain,scene,view,method,material,rgb):
@@ -99,6 +101,7 @@ def main():
     parser.add_argument("--method",choices=["fine-only","material-consensus"],default="material-consensus")
     parser.add_argument("--baseline",type=Path,help="同次推理另存 fine-only 对照")
     parser.add_argument("--proof",type=Path);parser.add_argument("--raster",action="store_true")
+    parser.add_argument("--hair-mode",choices=PAIRING_MODES,default=PAIRING_MODES[0])
     args=parser.parse_args()
     if not 64<=args.max_side<=4096:parser.error("分析边长需在 64–4096 范围")
     portrait=(CACHE/"portrait.onnx").is_file() and not args.general
@@ -107,13 +110,13 @@ def main():
         rgb=load_rgb(args.input);h,w=rgb.shape[:2]
         if max(h,w)>args.max_side:
             rgb=np.asarray(Image.fromarray(rgb).resize(tuple(max(1,round(d*args.max_side/max(w,h))) for d in (w,h)),Image.Resampling.LANCZOS))
-        scene,arrays=analyze(rgb,Models(portrait=portrait,depth=False,offline=args.offline))
+        scene,arrays=analyze(rgb,Models(portrait=portrait,depth=False,offline=args.offline),args.hair_mode)
         m,codes,table=vectorize(args.input,rgb,arrays[2],arrays[1])
     else:
         m=json.loads(args.input.read_text(encoding="utf8"))
         models=Models(portrait=portrait,depth=False,offline=args.offline)
         rgb,codes,table=grab(args.input,m["view"],args.max_side,offline=args.offline)
-        scene,arrays=analyze(rgb,models)
+        scene,arrays=analyze(rgb,models,args.hair_mode)
     digest=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint","-"],input=json.dumps(m,ensure_ascii=False).encode("utf8")))["sha256"]
     struct=evidence(m,rgb,codes,table,scene,arrays,args.method)
     struct["sourceFingerprint"]=digest

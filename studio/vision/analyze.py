@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-from hair_links import match_candidates, track_ids
+from hair_links import PAIRING_MODES, match_candidates, pairing_range, track_ids
 from hair_traces import extract
 from image_junctions import rgb_orders
 from materials import PALETTE, group_probabilities, owners
@@ -39,7 +39,7 @@ def infer_materials(rgb, models, raw, turns):
     return owners(rgb, probabilities, models.portrait, semantic_turns, whole)
 
 
-def analyze(rgb, models):
+def analyze(rgb, models, hair_mode="sampled-fraction"):
     h, w = rgb.shape[:2]
     raw = models.probabilities(rgb)
     ph, pw = raw.shape[:2]
@@ -52,9 +52,9 @@ def analyze(rgb, models):
         item["source"] = "semantic_regions"
     junctions.extend(rgb_orders(rgb, parts))
     fragments = extract(rgb, material)
-    _, _, hair_w, hair_h = cv2.boundingRect(np.uint8(material == 3))
-    gap = float(np.clip(max(hair_w, hair_h) * .12, 12, 96))
-    bridges, alternatives, ends, candidates = match_candidates(fragments, (material == 1) | (material == 2), gap)
+    gap, single = pairing_range(material == 3, hair_mode)
+    bridges, alternatives, ends, candidates = match_candidates(
+        fragments, (material == 1) | (material == 2), gap, single_interval=single)
     tracks = track_ids(len(fragments), bridges)
     traces = []
     for i, fragment in enumerate(fragments):
@@ -71,7 +71,7 @@ def analyze(rgb, models):
              "pose": {"input_box": box.round(2).tolist(), "ccw_degrees": 90*turns,
                       "orientation_responses": qualities.round(4).tolist(), "joints": joints},
              "uncertain_fraction": round(float(uncertain.mean()), 5), "junctions": junctions,
-             "hair": {"max_gap_px": gap, "endpoints": ends, "endpoints_with_candidates": candidates,
+             "hair": {"mode": hair_mode, "max_gap_px": gap, "endpoints": ends, "endpoints_with_candidates": candidates,
                       "fragments": traces, "bridges": bridges, "alternatives": alternatives}}
     views = models.depth.views(rgb) if models.depth else ()
     scene["depth_hints"] = hints(rgb, parts, views, junctions) if views else []
@@ -126,9 +126,10 @@ if __name__ == "__main__":
     parser.add_argument("image", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--general", action="store_true", help="关闭动漫头像模型")
+    parser.add_argument("--hair-mode", choices=PAIRING_MODES, default=PAIRING_MODES[0])
     args = parser.parse_args()
     original = load_rgb(args.image)
-    analysis, arrays = analyze(original, Models(portrait=not args.general,depth=True))
+    analysis, arrays = analyze(original, Models(portrait=not args.general,depth=True),args.hair_mode)
     save_result(args.output, original, analysis, arrays)
     print(args.output.resolve())
 
