@@ -1,0 +1,160 @@
+{
+  "frozenGit": "3dc819d5e4fe66582e65ed6b752b1391f835a4b2",
+  "acceptedRun": 5,
+  "runs1to4": {
+    "inferenceStarted": false,
+    "inputHashGate": "liftarn-latinbooker SVG filter sometimes renders soft shadow with 43 pixels one level apart, same ID pass",
+    "acceptedSha256": "8124aa03720a7fb670ee470b4c30c56e20d6d030536e7df5e2786a0523f5e898",
+    "rejectedSha256": "b579f2dde57858d9ea7b1dda9085b5926e3611e2d0f4e1eec80016a5c5be5209",
+    "rawCacheFiles": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "modelForwardsOnRegisteredRGB": 4,
+  "preexistingInferenceCache": false,
+  "total": {
+    "prior": {
+      "correct": 99,
+      "wrong": 11,
+      "abstained": 11,
+      "unscored": 4
+    },
+    "originalAtr": {
+      "correct": 95,
+      "wrong": 18,
+      "abstained": 8,
+      "unscored": 4
+    },
+    "context": {
+      "correct": 95,
+      "abstained": 14,
+      "unscored": 4,
+      "wrong": 12
+    }
+  },
+  "byLabel": {
+    "prior": {
+      "shoe": {
+        "correct": 28,
+        "wrong": 5
+      },
+      "sock": {
+        "wrong": 6
+      },
+      "ankleSkin": {
+        "correct": 4,
+        "abstained": 6
+      },
+      "trousers": {
+        "correct": 22
+      },
+      "upperCloth": {
+        "correct": 8
+      },
+      "skin": {
+        "correct": 6,
+        "abstained": 1
+      },
+      "empty": {
+        "correct": 12
+      },
+      "ambiguousCuff": {
+        "unscored": 4
+      },
+      "backpack": {
+        "correct": 4
+      },
+      "bareFoot": {
+        "correct": 12
+      },
+      "belt": {
+        "correct": 3
+      },
+      "groundShadow": {
+        "abstained": 4
+      }
+    },
+    "originalAtr": {
+      "shoe": {
+        "correct": 33
+      },
+      "sock": {
+        "wrong": 6
+      },
+      "ankleSkin": {
+        "abstained": 4,
+        "correct": 6
+      },
+      "trousers": {
+        "correct": 22
+      },
+      "upperCloth": {
+        "correct": 8
+      },
+      "skin": {
+        "correct": 7
+      },
+      "empty": {
+        "correct": 12
+      },
+      "ambiguousCuff": {
+        "unscored": 4
+      },
+      "backpack": {
+        "correct": 4
+      },
+      "bareFoot": {
+        "wrong": 12
+      },
+      "belt": {
+        "correct": 3
+      },
+      "groundShadow": {
+        "abstained": 4
+      }
+    },
+    "context": {
+      "shoe": {
+        "correct": 33
+      },
+      "sock": {
+        "abstained": 6
+      },
+      "ankleSkin": {
+        "abstained": 4,
+        "correct": 6
+      },
+      "trousers": {
+        "correct": 22
+      },
+      "upperCloth": {
+        "correct": 8
+      },
+      "skin": {
+        "correct": 7
+      },
+      "empty": {
+        "correct": 12
+      },
+      "ambiguousCuff": {
+        "unscored": 4
+      },
+      "backpack": {
+        "correct": 4
+      },
+      "bareFoot": {
+        "wrong": 12
+      },
+      "belt": {
+        "correct": 3
+      },
+      "groundShadow": {
+        "abstained": 4
+      }
+    }
+  },
+  "humanOperationSeconds": null
+}

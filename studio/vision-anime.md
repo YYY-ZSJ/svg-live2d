@@ -88,3 +88,9 @@ $op | ConvertTo-Json -Depth 32 -Compress | node studio/cli.mjs apply actor.svgri
 ```
 
 局部连接在 SVG 内保留原路径和可编辑的选区路径，运行时按实际位移切换完整原件和两块互补裁剪。刚性连接引用主体的当前权重，曲线与加权网格使用同一材质映射。浏览器按 SVG 的 `use` 和 `clipPath` 执行原画实例及其剪裁。滤镜、混合模式、既有外部实例引用和分辨率不足的细线会限制归属判断。局部选区的单位是静止 SVG 坐标，条件变化后可重新测量并连接。[SVG 2 实例与样式](https://www.w3.org/TR/SVG2/struct.html#UseElement) · [CSS Masking 的裁剪定义](https://www.w3.org/TR/css-masking-1/#the-clip-path)
+
+## 复核可见鞋面
+
+在结构面板中生成当前 SVG 的候选，再点“复核可见鞋面”。命令行可用 `node studio/cli.mjs review-footwear actor.svgrig.json shoes.json`，实时服务提供 `structure.footwearReview`。看到明确侧别后，可在“转轴”选择 `predicted-foot-ankle`，对照原画确认再绑定。两只鞋合画在同一绘片或鞋侧证据冲突时，检查会保留材质判断和待确认原因。仅安装已校验的本地自然人 ATR/RTMPose 研究权重即可运行；动漫 19 类候选也可作为上游。
+
+[已有两幅图的开发回归与可编辑工程](structure-evidence/anime-see-through/footwear-context/README.md) · [四个独立来源的首次结果、袜与裸足错误及两幅循环回放](examples/holdout/footwear-context/first-pass/README.md)
