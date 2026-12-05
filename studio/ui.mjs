@@ -15,6 +15,9 @@ import {svgSupport} from './svg-support.mjs';
 import {layerBrowser} from './layer-tree.mjs';
 import {exportMedia} from './export-media.mjs';
 import {mountExportPanel} from './export-panel.mjs';
+import {mountReplayPanel} from './replay-panel.mjs';
+import {auditMotion} from './motion-audit.mjs';
+import {replayIdentity,replayTake} from './replay-take.mjs';
 import {reviewClock} from './review-clock.mjs';
 import {mountReviewClock} from './review-clock-panel.mjs';
 import {mountDriverPanel} from './parameter-driver-panel.mjs';
@@ -133,6 +136,7 @@ function dispatch(command) {
   try{const result=editDocument(command);return result?.then?result.then(success,failed):success(result);}
   catch(e){return failed(e);}
 }
+function setsPose(command){return command.op==='pose'||(command.op==='batch'&&command.commands.some(c=>c.op==='pose'));}
 function editDocument(command) {
   if(draftModel)restoreDocument();
   if(sendLive)return sendLive(command);
@@ -141,10 +145,10 @@ function editDocument(command) {
   // Edits to authoring data always rebuild derived geometry from the new rest drawing.
   const poseOnly=command.op==='pose';
   if(!poseOnly){selected=readSelection(session.model,session.index).ids.at(-1);rebuild();controls();timelineSettings();refreshPanels();}
-  if(poseOnly) {mode='pose';display(session.model.pose);}
+  if(setsPose(command)) {mode='pose';display(session.model.pose);}
   else if(mode==='animation') seek(time); else display(session.model.pose);
   inspector();historyState();layers();refreshDepth();
-  if(wasPlaying && !poseOnly) play();
+  if(wasPlaying && !setsPose(command)) play();
   if(recovery)recovery.save(snapshot()).catch(e=>notify('本机自动保存失败，请使用保存工程 · '+e.message));
   return rev;
 }
@@ -231,7 +235,12 @@ function restoreDocument(){
 function previewCommand(command){
   const draft=session.preview(command);
   pause();draftModel=draft.model;
-  try{drawing=mountDrawing($('drawing'),draftModel);if(mode==='animation')seek(time);else display(draftModel.pose);}
+  try{
+    drawing=mountDrawing($('drawing'),draftModel);
+    if(setsPose(command))display(draftModel.pose,{previewPose:true});
+    else if(mode==='animation')seek(time);
+    else display(draftModel.pose);
+  }
   catch(e){restoreDocument();throw e;}
   notify('草案预览 · 基于 rev '+draft.baseRevision);
   return {baseRevision:draft.baseRevision,revision:draft.revision,report};
@@ -320,9 +329,9 @@ loadProject(JSON.parse($('project').textContent));
 if(editor){
   const ctx={model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
-    select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
+    pause,select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
     exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReviewClock]){
+  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReplayPanel,mountReviewClock]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
   if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}
@@ -335,6 +344,8 @@ if(editor){
 window.studio={dispatch,reviewStructure:id=>inspectStructure(session.model,id),inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),forecastView:(cmd,size)=>forecastView(session.model,cmd,size),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
   capabilities:currentCapabilities,assessment,benchmark,audioState:()=>voice.state(),diagnostics:()=>svgSupport(session.model),layers:options=>layerView.query(options),
   exportMedia:opts=>exportMedia(draftModel??session.model,opts),
+  replayIdentity:()=>replayIdentity(draftModel??session.model),replay:spec=>replayTake(draftModel??session.model,spec),
+  auditMotion:spec=>auditMotion(draftModel??session.model,spec),
   recovery:recovery?{list:recovery.list,flush:recovery.flush,restore:async id=>loadProject(await recovery.open(id)),remove:recovery.remove}:document.body.dataset.live==='true'?{previous:previousLiveProject}:null,
   preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},{...options,previewPose:true});},
   select:selectPath,getSelection,setSelection,boxSelection:(rect,options)=>boxSelection(session.model,session.index,rect,options),

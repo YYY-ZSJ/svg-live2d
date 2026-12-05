@@ -8,7 +8,7 @@ import {bindSpringTransform} from './dynamics-transform.mjs';
 import {makeCurveRig,curveEdge,matchEdge} from './skin-curve.mjs';
 import {bindPathGuides} from './skeleton-path-dom.mjs';
 import {bindSlots} from './modeling-outfits.mjs';
-import {meshLinkFrame,linkedSurface} from './modeling-mesh-links.mjs';
+import {meshLinkFrame,meshLinkSource,linkedSurface} from './modeling-mesh-links.mjs';
 import {bindAttachments} from './modeling-attachments.mjs';
 import {propertySampler} from './property-tracks.mjs';
 import {refinePositions} from './skin-refinement.mjs';
@@ -128,7 +128,7 @@ export function mountModeling(svg,model) {
       if(c.source.parent)r.curveParent=byId.get(curves.items.get(c.source.parent.id).source.target);
     }
     for(const link of rig.meshLinks??[]){
-      const r=byId.get(link.target),master=byId.get(rig.skins.find(s=>s.id===link.source).target);
+      const r=byId.get(link.target),master=byId.get(meshLinkSource(rig,link).target);
       r.link=meshLinkFrame(link,r,master);r.skin={mesh:r.link.mesh};r.appearance=selectorAppearance(svg,r.node);master.hasLinks=true;
     }
     bindSharedEdges(rig,byId);

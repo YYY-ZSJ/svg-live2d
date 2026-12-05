@@ -1,8 +1,9 @@
 import {closedLidMatrix} from './geometry.mjs';
 import {resolveRest,sourceSpaces} from './binding-anchors.mjs';
+import {surfaceCameras,projectView} from './projection-stack.mjs';
 import {checkCrossings} from './crossing-check.mjs';
 export const bindingTypes={
-  bone:{field:'bone'},projection:{field:'projection'},surface:{field:'surfaces',key:'id'},
+  bone:{field:'bone'},projection:{field:'projection'},view:{field:'viewControls',key:'id'},viewShape:{field:'viewShapes',key:'id'},surface:{field:'surfaces',key:'id'},
   eye:{field:'eyes',key:'surface'},gaze:{field:'gazes',key:'surface'},strand:{field:'strands',key:'target'},occlusion:{field:'occlusion',key:'id'},
   island:{field:'drawIslands',key:'parent'},crossing:{field:'crossings',key:'id'}
 };
@@ -40,11 +41,13 @@ export function validateBindings(model,index) {
     require(Number.isFinite(model.pose[id])&&model.pose[id]>=p.min&&model.pose[id]<=p.max,'工程姿态 '+id);
   }
   if(r.bone) {members(r.bone.members);disjoint(r.bone.members);require(vector(r.bone.pivot),'旋转中心');param(r.bone.roll);}
-  if(r.projection) {require(vector(r.projection.origin)&&Number.isFinite(r.projection.focal)&&r.projection.focal>0,'投影');param(r.projection.yaw);param(r.projection.pitch);}
+  const cameras=r.viewControls??[];
+  require(Array.isArray(cameras)&&cameras.every(v=>typeof v.id==='string'&&v.id.length&&v.id!==projectView)&&new Set(cameras.map(v=>v.id)).size===cameras.length,'命名视角 ID');
+  for(const v of [...cameras,...(r.projection?[r.projection]:[])]){require(vector(v.origin)&&Number.isFinite(v.focal)&&v.focal>0,'投影焦点或原点');param(v.yaw);param(v.pitch);}
   const surfaces=new Map(),owner=new Map();
   for(const s of r.surfaces) {
-    require(r.projection,'请先建立浅层投影');require(!surfaces.has(s.id),'表面 ID '+s.id);surfaces.set(s.id,s);
-    require(vector(s.center)&&vector(s.slope)&&Number.isFinite(s.depth)&&Math.abs(s.depth)<r.projection.focal/2,'表面 '+s.id);
+    const views=surfaceCameras(r,s);require(!surfaces.has(s.id),'表面 ID '+s.id);surfaces.set(s.id,s);
+    require(vector(s.center)&&vector(s.slope)&&Number.isFinite(s.depth)&&views.every(v=>Math.abs(s.depth)<v.focal/2),'表面 '+s.id);
     members(s.targets);disjoint(s.targets);
     for(const id of s.targets){require(!owner.has(id),'多重表面 '+id);owner.set(id,s.id);}
   }

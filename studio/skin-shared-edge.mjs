@@ -8,8 +8,8 @@ const contains=(node,child)=>node===child||node.slice(2).some(n=>Array.isArray(n
 
 function checkSide(mesh,edge,id){
   if(!Array.isArray(edge)||edge.length<2||!edge.every(i=>Number.isInteger(i)&&mesh.vertices[i]))throw Error('共享边需要至少两个有效顶点 '+id);
-  const path=edge.at(-1)===edge[0]?edge.slice(1):edge;
-  if(new Set(path).size!==path.length)throw Error('共享边不得折返或重复经过顶点 '+id);
+  const closed=edge.at(-1)===edge[0],path=closed?edge.slice(1):edge;
+  if(closed&&path.length<3||new Set(path).size!==path.length)throw Error('共享边不得折返或重复经过顶点 '+id);
   const owners=facesFor(mesh.triangles);
   for(let i=1;i<edge.length;i++){
     if(owners.get(edgeKey(edge[i-1],edge[i]))?.length!==1)throw Error('共享边顶点对必须是相邻的外边。拓扑细分后请同时更新两侧顶点 '+id);

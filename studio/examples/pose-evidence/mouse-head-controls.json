@@ -1,0 +1,350 @@
+{
+  "op": "batch",
+  "commands": [
+    {
+      "op": "param.set",
+      "id": "bodyYaw",
+      "value": {
+        "min": -14,
+        "max": 14,
+        "label": "bodyYaw",
+        "unit": "",
+        "default": 0
+      }
+    },
+    {
+      "op": "param.set",
+      "id": "bodyPitch",
+      "value": {
+        "min": -6,
+        "max": 6,
+        "label": "bodyPitch",
+        "unit": "",
+        "default": 0
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "view",
+      "value": {
+        "id": "body-view",
+        "yaw": "bodyYaw",
+        "pitch": "bodyPitch",
+        "origin": [
+          350,
+          545
+        ],
+        "focal": 1350
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "face",
+        "targets": [
+          "face"
+        ],
+        "center": [
+          343,
+          406
+        ],
+        "depth": 25,
+        "slope": [
+          0.15,
+          -0.03
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "leftEar",
+        "targets": [
+          "mouse_ear_l"
+        ],
+        "center": [
+          292,
+          224
+        ],
+        "depth": -23,
+        "slope": [
+          0.27,
+          0.05
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "rightEar",
+        "targets": [
+          "mouse_ear_r"
+        ],
+        "center": [
+          552,
+          275
+        ],
+        "depth": -34,
+        "slope": [
+          -0.34,
+          -0.08
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "rearHair",
+        "targets": [
+          "hair_back"
+        ],
+        "center": [
+          365,
+          302
+        ],
+        "depth": -15,
+        "slope": [
+          0.035,
+          0
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "sideHair",
+        "targets": [
+          "hair_sides"
+        ],
+        "center": [
+          391,
+          337
+        ],
+        "depth": 25,
+        "slope": [
+          0.11,
+          -0.02
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "fringe",
+        "targets": [
+          "hair_front"
+        ],
+        "center": [
+          373,
+          295
+        ],
+        "depth": 43,
+        "slope": [
+          0.13,
+          -0.05
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "lips",
+        "targets": [
+          "mouth"
+        ],
+        "center": [
+          299,
+          509
+        ],
+        "depth": 46,
+        "slope": [
+          0.25,
+          -0.15
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "nose",
+        "targets": [
+          "native-path-658",
+          "native-path-659",
+          "native-path-660"
+        ],
+        "parent": "face",
+        "center": [
+          286,
+          465
+        ],
+        "depth": 68,
+        "slope": [
+          0.3,
+          -0.09
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "eyeL",
+        "targets": [
+          "native-path-1105",
+          "native-path-1107",
+          "native-path-1109",
+          "native-path-1111",
+          "native-path-1114",
+          "native-path-1115",
+          "native-path-1116",
+          "native-path-1117",
+          "native-path-1118",
+          "native-path-1119",
+          "native-path-1126",
+          "native-path-1128",
+          "native-path-1129",
+          "native-path-1133",
+          "native-path-1135",
+          "native-path-1136",
+          "native-path-1139",
+          "native-path-1140",
+          "native-path-1141",
+          "native-path-1144",
+          "native-path-1147",
+          "native-path-1148",
+          "native-path-1149",
+          "native-path-1154",
+          "native-path-1157"
+        ],
+        "center": [
+          267,
+          419
+        ],
+        "depth": 34,
+        "slope": [
+          0.48,
+          -0.04
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "eyeR",
+        "targets": [
+          "native-path-1106",
+          "native-path-1108",
+          "native-path-1110",
+          "native-path-1112",
+          "native-path-1113",
+          "native-path-1120",
+          "native-path-1121",
+          "native-path-1122",
+          "native-path-1123",
+          "native-path-1124",
+          "native-path-1125",
+          "native-path-1127",
+          "native-path-1130",
+          "native-path-1131",
+          "native-path-1132",
+          "native-path-1134",
+          "native-path-1137",
+          "native-path-1138",
+          "native-path-1142",
+          "native-path-1143",
+          "native-path-1145",
+          "native-path-1146",
+          "native-path-1150",
+          "native-path-1151",
+          "native-path-1152",
+          "native-path-1153",
+          "native-path-1155",
+          "native-path-1156",
+          "native-path-1158"
+        ],
+        "center": [
+          385,
+          444
+        ],
+        "depth": 44,
+        "slope": [
+          -0.38,
+          -0.08
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "costume",
+        "targets": [
+          "body",
+          "cape",
+          "pendant"
+        ],
+        "center": [
+          350,
+          540
+        ],
+        "slope": [
+          0.12,
+          -0.03
+        ],
+        "depth": 18,
+        "views": [
+          "body-view"
+        ]
+      }
+    }
+  ]
+}

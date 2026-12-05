@@ -1,0 +1,63 @@
+[
+  {
+    "character": "mouse-head",
+    "source": "ac857d39dc68c495ced8f6337c2e41739d7f91397b7e7b6caed23050ed3a47ed",
+    "headYawPitchRoll": [
+      16,
+      10,
+      5
+    ],
+    "bodyYawPitch": [
+      14,
+      6
+    ],
+    "torsoBoneSway": 0,
+    "surfaces": [
+      "face",
+      "nose",
+      "leftEar",
+      "rightEar",
+      "lips",
+      "costume"
+    ],
+    "poses": 36,
+    "points": 648,
+    "maxSvgError": 8.727889301483599e-05,
+    "neutralPixels": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  },
+  {
+    "character": "pink-costume",
+    "source": "cfb0d52db47e6cbd559803890011eafdae0393466045fb1990b82df6c9ef4988",
+    "headYawPitchRoll": [
+      12,
+      7,
+      3
+    ],
+    "bodyYawPitch": [
+      10,
+      5
+    ],
+    "torsoBoneSway": 2,
+    "surfaces": [
+      "face",
+      "eyePlane",
+      "lips",
+      "bow",
+      "garment"
+    ],
+    "poses": 36,
+    "points": 540,
+    "maxSvgError": 0.00012779597856779637,
+    "neutralPixels": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  }
+]

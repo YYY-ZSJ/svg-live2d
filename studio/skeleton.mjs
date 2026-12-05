@@ -42,12 +42,16 @@ function forward(bones,local,signs,applyPath) {
   return result;
 }
 
+export function restBoneFrames(bones) {
+  const ordered=orderedBones(bones),byId=new Map(ordered.map(b=>[b.id,b])),signs=axisSigns(ordered);
+  return {ordered,byId,signs,world:forward(ordered,byId,signs)};
+}
+
 export function reparentBone(bones,id,parent,keepWorld=true) {
-  const ordered=orderedBones(bones),byId=new Map(ordered.map(b=>[b.id,b])),bone=byId.get(id);
+  const {byId,signs,world:rest}=restBoneFrames(bones),bone=byId.get(id);
   if(!bone||parent!==null&&!byId.has(parent)||typeof keepWorld!=='boolean')throw Error('请指定存在的骨骼与新运动父骨；根骨使用 null');
   for(let b=byId.get(parent);b;b=byId.get(b.parent))if(b.id===id)throw Error('运动父骨不可位于自己的子树中');
   if(!keepWorld||parent===(bone.parent??null))return {...bone,parent};
-  const signs=axisSigns(ordered),rest=forward(ordered,byId,signs);
   return relativeBone(bone,parent,rest.get(parent)??unit,rest.get(id),signs.get(id),signs.get(parent)??1);
 }
 
@@ -122,8 +126,8 @@ function copyTransform(c,byId,local,world,signs){
 
 // Locals are in the parent bone's rest coordinates. Bind inverses never include posed parents.
 export function makeSkeleton(rig,resolvePath) {
-  const bones=orderedBones(rig.bones??[]), byId=new Map(bones.map(b=>[b.id,b]));
-  const signs=axisSigns(bones),bind=forward(bones,byId,signs),inverseBind=new Map([...bind].map(([id,m])=>[id,invert(m)]));
+  const {ordered:bones,byId,signs,world:bind}=restBoneFrames(rig.bones??[]);
+  const inverseBind=new Map([...bind].map(([id,m])=>[id,invert(m)]));
   const schedule=constraintSchedule(rig.constraints??[],byId);
   for(const {rule:c} of schedule)if(c.type==='ik'&&c.bones.length===2)checkTwoBoneAffine(byId.get(c.bones[0]),byId.get(c.bones[1]),rig.parameters);
   return (pose,properties)=>{

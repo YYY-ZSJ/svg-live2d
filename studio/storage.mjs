@@ -29,7 +29,13 @@ export function pack(model,mode,live=false) {
     .replace('__PROJECT_JSON__',()=>json).replace('__STUDIO_IMPORTS__',()=>browserImports('ui.mjs'));
 }
 export function mutateFile(file,command) {
-  const lock=file+'.lock', fd=fs.openSync(lock,'wx');
+  const lock=file+'.lock';
+  let fd;
+  try {fd=fs.openSync(lock,'wx');}
+  catch(error){
+    if(error.code!=='EEXIST')throw error;
+    throw Error('工程已有写入锁，请待写入结束后重试。若写入程序已中断，可用 recover 原工程 新工程 --latest-valid 另存最新有效版本。',{cause:error});
+  }
   try {
     const original=fs.readFileSync(file),model=JSON.parse(original),session=documentSession(model);
     if(command.op==='selection.set'){
@@ -47,22 +53,36 @@ export function mutateFile(file,command) {
   }
 }
 
-function replaceFile(file,data) {
+function replaceFile(file,data,exclusive=false) {
   const tmp=file+'.'+randomUUID()+'.tmp';
   try {
     fs.writeFileSync(tmp,data,{flag:'wx',flush:true});
-    fs.renameSync(tmp,file);
+    if(!exclusive)fs.renameSync(tmp,file);
+    else {
+      try {fs.linkSync(tmp,file);}
+      catch(error) {
+        if(!['ENOSYS','ENOTSUP','EOPNOTSUPP','EPERM'].includes(error.code))throw error;
+        // Removable volumes may not support hard links. Exclusive copy still preserves an existing target.
+        fs.copyFileSync(tmp,file,fs.constants.COPYFILE_EXCL);
+      }
+    }
   } finally {fs.rmSync(tmp,{force:true});}
 }
 
-export function recoveryCopy(file) {
-  const bytes=fs.readFileSync(file+'.bak'),model=JSON.parse(bytes);
-  documentSession(model);
-  return {bytes,model};
+export function recoveryCopy(file,latestValid=false) {
+  const rejected=[];
+  for(const source of latestValid?['current','backup']:['backup']){
+    try {
+      const bytes=fs.readFileSync(source==='current'?file:file+'.bak'),model=JSON.parse(bytes);
+      documentSession(model);
+      return {bytes,model,source,rejected};
+    } catch(error){rejected.push({source,reason:error.message});}
+  }
+  throw Error('无法取得有效工程 · '+rejected.map(item=>item.source+' '+item.reason).join(' | '));
 }
-export function recoverFile(file,destination) {
+export function recoverFile(file,destination,latestValid=false) {
   if(!destination)throw Error('请指定恢复副本的新文件名');
-  const {bytes,model}=recoveryCopy(file);
-  fs.writeFileSync(destination,bytes,{flag:'wx',flush:true});
-  return {file:destination,revision:model.revision,cursor:model.history.cursor};
+  const {bytes,model,source,rejected}=recoveryCopy(file,latestValid);
+  replaceFile(destination,bytes,true);
+  return {file:destination,source,rejected,revision:model.revision,cursor:model.history.cursor};
 }

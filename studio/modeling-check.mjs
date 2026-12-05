@@ -68,7 +68,7 @@ function checkConstraint(c,bones,byId,rig,index) {
   check((c.channels??['angle']).every(k=>['x','y','angle'].includes(k))&&Object.values(c.offset??{}).every(finite),'复制约束通道无效');
 }
 
-function checkForm(form,rig,vertexCount) {
+export function checkForm(form,rig,vertexCount) {
   const axes=form.axes;
   check(Array.isArray(axes)&&axes.length>0&&axes.length<=4&&unique(axes.map(a=>a.parameter)),'关键形状需要 1 到 4 个不同的参数轴');
   for (const a of axes) {

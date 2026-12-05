@@ -1,0 +1,428 @@
+{
+  "base": {
+    "revision": 0,
+    "sourceFingerprint": "403e0dd20bc03bd466bb9086c80aab0f59a9a633ce4a24b0583040e6852678c5",
+    "modelSha256": "2ef563e8430fefa1ae73748c6f437e3205953b4b173bc6ad8c9d7caf8651122b",
+    "modulesSha256": "fea089115460013e4b171974c4751c3bbdc5743f76cee480c919d95034ac9ab1"
+  },
+  "result": {
+    "revision": 7,
+    "sourceFingerprint": "0bb55090850dd5a6a4b01724bac38bdd1fae07d42a82d32cd9bc48741142ba6a",
+    "modelSha256": "a3f3fa9cc2f90720c96b3446439421e3cc342c3c696a8f0cac9b18e3c2432b9f",
+    "modulesSha256": "fea089115460013e4b171974c4751c3bbdc5743f76cee480c919d95034ac9ab1"
+  },
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "devicePixelRatio": 1
+  },
+  "trace": [
+    {
+      "op": "selection.set",
+      "revision": 0,
+      "cursor": 0
+    },
+    {
+      "op": "attr",
+      "revision": 1,
+      "cursor": 1
+    },
+    {
+      "op": "motion-clip",
+      "revision": 2,
+      "cursor": 2
+    },
+    {
+      "op": "motion-layer",
+      "revision": 3,
+      "cursor": 3
+    },
+    {
+      "op": "motion-event",
+      "revision": 4,
+      "cursor": 4
+    },
+    {
+      "op": "physics-set",
+      "revision": 5,
+      "cursor": 5
+    },
+    {
+      "op": "undo",
+      "revision": 6,
+      "cursor": 4
+    },
+    {
+      "op": "redo",
+      "revision": 7,
+      "cursor": 5
+    }
+  ],
+  "images": 62,
+  "views": [
+    {
+      "view": "角色",
+      "size": [
+        140,
+        126
+      ],
+      "times": [
+        0,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.6666666666666666,
+        0.8333333333333334,
+        1,
+        1.1666666666666667,
+        1.3333333333333333,
+        1.5,
+        1.6666666666666667,
+        1.8333333333333333,
+        2,
+        2.1666666666666665,
+        2.3333333333333335,
+        2.5,
+        2.6666666666666665,
+        2.8333333333333335,
+        3,
+        3.1666666666666665,
+        3.3333333333333335,
+        3.5,
+        3.6666666666666665,
+        3.8333333333333335,
+        4,
+        4.166666666666667,
+        4.333333333333333,
+        4.5,
+        4.666666666666667,
+        4.833333333333333,
+        5
+      ],
+      "rgbaSha256": [
+        "6aa75d038818d37c7109eb0fd869199fa10bf771e7364172d47a70038e866746",
+        "ecefb8009545eb2fb5c46968b6ac1ba4b6d7cd4c4fe2105ccd5960c9e98da502",
+        "0d8946246b83818a6c72c1783ca94f97d37f43f67c5d84b9a4b0ea5ef7a1a0b2",
+        "71191e151f9253717612b3367b88c660fc738bc3a68f6e9d1d4e229e1252dac3",
+        "ee10b3314de6f50efb66344143384b8c10e3870058862e88f2e12c7ecf0dca08",
+        "72deba72f2c5edcd814fc2441005f59da0e7f4efaa45f92430ed2b181741aaf1",
+        "64bb0356ccaa591b7dcfa4b148b14435c39327bcdc9458913ea9f23ee7c7bee8",
+        "a0014991e1f3e86474cdff0783a8bcb75bfda84ab1ced122d32565a8048b4611",
+        "99dd8bd913bdf37783e3fbe9395880fd3adf056e9017bb87044bc746f3c46d54",
+        "e3abf89ba11c2071fac9f51d57b8894b476c1f185b59628ab04728e27626997f",
+        "95f07dc97a42a41e09d45dc6f5e39ced918d75eb2727ffbc8701d5213e9b5397",
+        "1c5bdd7ce621a98c331cf5f7e366f8e6c022076e81306f7585391b1cd24307ed",
+        "431b5c9ab271ff248f2f874af201472ed3d2f39ee4877dca936a722c6be211a1",
+        "c4adb9b53beb4122fe209d1ffbec31a24adfcc423b914a4a1c89e2d79992271a",
+        "73b9603d4b7f7376edaf18b7775c2150cb26cea99ccbf367e02c21ef2f933f88",
+        "1c7fdda8b701b107839994bc1f401ec85139a499480c360d06987a906b64512d",
+        "24c4ded6a61036d28ab8b825a6496c580af2712781d4ed251caa35d3ac56dd77",
+        "cfa0f174a7d0aeead9fc25dfe4994074529204e88eed7925ac0031ce14ba1e41",
+        "de1fe612948b9769b6b59b3ae06d4c69571a5e9171c39c5aae58467179b75dc7",
+        "e451030bed076dd7aac79befaf4ff04d7a2a117387d6d3177a62a0434dcc92e6",
+        "0dcd589118febdca70c516a076eadbcb1983fc85375feba42d367e543ca1481b",
+        "dc404bfe46177715a4ffb9447011821a427767a204f38e1a88379f102c188fc9",
+        "b63f90a659773239ba56d87324d47c6239375b05b462ae51810f593116b9f25d",
+        "dff93dba5f77db12bdd29b4f3f1ac425561b0fa2e48829bcf3029f36f3e6f40f",
+        "47110b9c254420d13498af054a13eb0eb88283a152134c20162748ea922f5204",
+        "4e8a8fabd7b1eececa9b7409e64824e28fd1008cb90a6c845c34afd35f35fcb7",
+        "c3bd88182f36c1b162d2333a34730bb3d1876a1e680f66c1c46790495e4c7c43",
+        "c7447c02105afde019287e1d5df4e7703a71cc0509d95ae8f8a5ed210f4d5926",
+        "00133264be54ca5264d186649d2b82211d253b2cfd3f3cc05675f21c45e67861",
+        "615991373716596fdaec7b7550529ffa32561c7a8ba9774cea0ff7cd9f83bad4",
+        "6aa75d038818d37c7109eb0fd869199fa10bf771e7364172d47a70038e866746"
+      ]
+    },
+    {
+      "view": "发梢",
+      "size": [
+        127,
+        120
+      ],
+      "times": [
+        0,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.6666666666666666,
+        0.8333333333333334,
+        1,
+        1.1666666666666667,
+        1.3333333333333333,
+        1.5,
+        1.6666666666666667,
+        1.8333333333333333,
+        2,
+        2.1666666666666665,
+        2.3333333333333335,
+        2.5,
+        2.6666666666666665,
+        2.8333333333333335,
+        3,
+        3.1666666666666665,
+        3.3333333333333335,
+        3.5,
+        3.6666666666666665,
+        3.8333333333333335,
+        4,
+        4.166666666666667,
+        4.333333333333333,
+        4.5,
+        4.666666666666667,
+        4.833333333333333,
+        5
+      ],
+      "rgbaSha256": [
+        "91d60c9873ffd7e46a72caa731f33b7008694123f9c204e8a61289d3b4da8310",
+        "047450a0be48b6a4e4c36b69c2599548e7b98048e85d4a1f5b031907e90f23ee",
+        "ece63f46d786144834dd37997e8ba19582d37ebf1349b7a9803b30794cb79e26",
+        "130a6341bb1b44229f4f3cd4d649109a501dddc1b782769fa171a776be81873d",
+        "2933b13f294455037bb1847bfe910b234357b093ab32fd506e2182e0aefa6bb0",
+        "44fdfbeb587925d2e349003a858c3c99412283ad5d905376536ec694fc361d4f",
+        "47c86fba94dbf5b2d9418ab50fbf6f3446c6c39e4529b0aa83b438bd8a8f5164",
+        "b8500d11d2e78005e3c73891bf45e0a6d4a3ff6c2c0b612db9524436caed31d8",
+        "4445baedc4a1944bb9f137dc41807ef2ed49541a8b312b232d2742f0976c4fd9",
+        "dd0274521f8e22299d3ff610f9abb8701aa468fc6d7ab6883f46d7a281a005b7",
+        "bfcd31cc4faa6f7e64c78e46de64b55fb3cb8069edcb1903b7cd003cdb951917",
+        "6bb7acf4af26f2b82f72ef363b99dbd4602d45c741d1d9c9a6f25f3c84964591",
+        "3b7844c238c30b028a46ad46870c16ee693f9a085a8add9fa7cd5b5f0fd11d52",
+        "6ed19fafc1a5cad57be43e3bb7ccc85f6a8a770682f1f591dc0d74d2e697246f",
+        "636010e4d52b7ab7029b55f2ecb17c13659ed72c49e5e0b1f2fb13e2d57971c2",
+        "7caa6e08110e414e052ad084636d2a021d641419022b9183950e465d89f52b3f",
+        "6ddaba8ed3f042aa73552fafec227181fa3e51f749269c4497c7d1c17310aa04",
+        "c48b6047f13b1ae558c33d91f90216f6d6a682ae48cc84513fe9c18b413cc491",
+        "a7298c148c98baa92873fdf26ae5cde8fccbc833c13da74defb5030b723fb2a3",
+        "cbda0b7d6bce588683de52bb681e042c159498d9f1fbf3a63ca84add7292e9a8",
+        "de97edbaed4d8aa5859e53a32a284f594d163eb8f07791438d9b16dd0ac2da4c",
+        "8836a1af3ba18f36b7949d35aa9a27d2e7ba7253cddce6f82f3484a9f4f26c0d",
+        "63890d9ad1f3a6892234c356a290dd0ccac57d088986588807df9fdef0cf86a2",
+        "d842eaf300652f738682571e80f30ca2530551b722e09fe7c02b5a3601f79d90",
+        "818779122f37ecd04563a3c6320170f3764ea8d674df0eff6a0ccae2effa0758",
+        "e4e63b58769b23bfeab572bb47a70bc4c0d1ce6f4f97cce80c15666224bad3f3",
+        "e660e1ac6e729b8d127bacbf3dadd2fc0150b59e8e675a139bde258a3789626c",
+        "6085c9ca4b3c356a0807f2157b629caf9f3f7162d4c969d8f3c4a5af392f3689",
+        "34883bf24328497294b579fdeddb559f09ce1179f0893c4b175f0707277f1fd3",
+        "d9c3c30c6f7e5752c70e1b0b57188c95660c522174d23bdacc1fac077e5d62ce",
+        "91d60c9873ffd7e46a72caa731f33b7008694123f9c204e8a61289d3b4da8310"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "from": 0,
+      "to": 5,
+      "includeStart": true,
+      "hits": [
+        {
+          "elapsed": 0,
+          "at": 0,
+          "cycle": 0,
+          "id": "origin",
+          "name": "origin",
+          "time": 0,
+          "payload": {
+            "index": 0
+          },
+          "clip": null,
+          "layer": null,
+          "direction": 1
+        },
+        {
+          "elapsed": 0.75,
+          "at": 0.75,
+          "cycle": 0,
+          "id": "land",
+          "name": "放下",
+          "time": 0.75,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": -1
+        },
+        {
+          "elapsed": 1.25,
+          "at": 1.25,
+          "cycle": 0,
+          "id": "lift",
+          "name": "抬起",
+          "time": 0.25,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": -1
+        },
+        {
+          "elapsed": 1.75,
+          "at": 1.75,
+          "cycle": 0,
+          "id": "land",
+          "name": "放下",
+          "time": 0.75,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": -1
+        },
+        {
+          "elapsed": 2.25,
+          "at": 2.25,
+          "cycle": 0,
+          "id": "lift",
+          "name": "抬起",
+          "time": 0.25,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": -1
+        },
+        {
+          "elapsed": 5,
+          "at": 0,
+          "cycle": 1,
+          "id": "origin",
+          "name": "origin",
+          "time": 0,
+          "payload": {
+            "index": 0
+          },
+          "clip": null,
+          "layer": null,
+          "direction": 1
+        }
+      ]
+    },
+    {
+      "from": 2.3,
+      "to": 0.8,
+      "hits": [
+        {
+          "elapsed": 2.25,
+          "at": 2.25,
+          "cycle": 0,
+          "id": "lift",
+          "name": "抬起",
+          "time": 0.25,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": 1
+        },
+        {
+          "elapsed": 1.75,
+          "at": 1.75,
+          "cycle": 0,
+          "id": "land",
+          "name": "放下",
+          "time": 0.75,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": 1
+        },
+        {
+          "elapsed": 1.25,
+          "at": 1.25,
+          "cycle": 0,
+          "id": "lift",
+          "name": "抬起",
+          "time": 0.25,
+          "payload": null,
+          "clip": "response",
+          "layer": "back",
+          "direction": 1
+        }
+      ]
+    },
+    {
+      "from": 4.95,
+      "to": 5.2,
+      "hits": [
+        {
+          "elapsed": 5,
+          "at": 0,
+          "cycle": 1,
+          "id": "origin",
+          "name": "origin",
+          "time": 0,
+          "payload": {
+            "index": 0
+          },
+          "clip": null,
+          "layer": null,
+          "direction": 1
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "match": true,
+    "mismatchCount": 0,
+    "firstDifferences": []
+  },
+  "changedCommand": {
+    "match": false,
+    "mismatchCount": 65,
+    "firstDifferences": [
+      "result",
+      "commandsSha256",
+      "inspect",
+      {
+        "view": "角色",
+        "frame": 1,
+        "time": 0,
+        "different": [
+          "rgbaSha256"
+        ]
+      },
+      {
+        "view": "角色",
+        "frame": 2,
+        "time": 0.16666666666666666,
+        "different": [
+          "rgbaSha256"
+        ]
+      },
+      {
+        "view": "角色",
+        "frame": 3,
+        "time": 0.3333333333333333,
+        "different": [
+          "rgbaSha256"
+        ]
+      },
+      {
+        "view": "角色",
+        "frame": 4,
+        "time": 0.5,
+        "different": [
+          "rgbaSha256"
+        ]
+      },
+      {
+        "view": "角色",
+        "frame": 5,
+        "time": 0.6666666666666666,
+        "different": [
+          "rgbaSha256"
+        ]
+      },
+      {
+        "view": "角色",
+        "frame": 6,
+        "time": 0.8333333333333334,
+        "different": [
+          "rgbaSha256"
+        ]
+      },
+      {
+        "view": "角色",
+        "frame": 7,
+        "time": 1,
+        "different": [
+          "rgbaSha256"
+        ]
+      }
+    ]
+  },
+  "corruptPngDetected": true,
+  "sourcesUnmodified": true
+}

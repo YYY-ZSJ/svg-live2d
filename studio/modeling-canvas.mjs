@@ -1,5 +1,6 @@
 import {at,invert,unit} from './geometry.mjs';
-import {makeSkeleton} from './skeleton.mjs';
+import {restBoneFrames} from './skeleton.mjs';
+import {normalizedWeights,vertexWeights} from './skin-weights.mjs';
 import {axisVectorInverse,bearing,inheritedAxes,shortest} from './skeleton-transform.mjs';
 import {element,importDrawing} from './svg-dom.mjs';
 import {mountWeightBrush} from './modeling-weight-brush.mjs';
@@ -27,7 +28,8 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
   const shadow=view.attachShadow({mode:'open'}),help=html('small','拖动端点调整骨骼，或拖动选中形状的网格顶点。');
   bone.setAttribute('aria-label','权重骨骼');weight.setAttribute('aria-label','顶点骨权重');
   weight.type='number';weight.min='0';weight.max='1';weight.step='.05';
-  controls.append(vertexLabel,bone,weight,paint);panel.append(summary,axes,view,controls,help);host.append(panel);
+  const influences=html('output');influences.setAttribute('aria-label','当前顶点的影响骨');
+  controls.append(vertexLabel,bone,weight,paint,influences);panel.append(summary,axes,view,controls,help);host.append(panel);
   let previous='',chosen=0,positions=[],root,overlay,unitSize=1,currentId='';
   const state=()=>selection();
   const redraw=()=>{previous='';refresh();};
@@ -37,9 +39,10 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
     const {kind,item}=state();controls.hidden=kind!=='skin'||!item?.mesh;
     if (controls.hidden) return;
     vertexLabel.textContent='顶点 '+chosen;
-    const list=item.vertexWeights?.[chosen]??item.weights??{};
-    const total=Object.values(list).reduce((a,b)=>a+b,0);
-    weight.value=rounded(total?(list[bone.value]??0)/total:0);
+    const list=normalizedWeights(vertexWeights(item,chosen));
+    weight.value=rounded(list[bone.value]??0);
+    influences.textContent=Object.entries(list).filter(([,w])=>w>0).sort((a,b)=>b[1]-a[1])
+      .map(([id,w])=>id+' '+rounded(100*w)+'%').join(' · ')||'此顶点没有骨权重';
     brush.refresh(item);
   }
   bone.onchange=redraw;
@@ -72,7 +75,7 @@ export function mountModelingCanvas({host,model,dispatch,notify},selection) {
   }
   function drawBone(item,m) {
     // Constraints and parameter drivers belong to the posed skeleton, not to the bind editor.
-    const {world:rest,axisSigns}=makeSkeleton({...m.rig,constraints:[],bones:m.rig.bones.map(b=>({...b,drivers:{}}))})({});
+    const {world:rest,signs:axisSigns}=restBoneFrames(m.rig.bones);
     const tip=at(rest.get(item.id),[item.length,0]),base=at(rest.get(item.id),[0,0]),parent=rest.get(item.parent)??unit;
     projectView([base,tip]);overlay.append(element('line',{x1:base[0],y1:base[1],x2:tip[0],y2:tip[1],stroke:'#067780','stroke-width':unitSize*3}));
     dot(base,'root',p=>{const [x,y]=at(invert(parent),p).map(rounded);return {op:'skeleton.set',value:{...item,x,y}};});

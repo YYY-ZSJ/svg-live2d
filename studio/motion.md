@@ -44,6 +44,16 @@ node studio/cli.mjs pack ./motion-demo.svgrig.json ./motion-player.html player
 
 ## 时间轴事件
 
+「时间轴编排」列出当前主轴或片段的参数和事件，主轴还显示已排入的片段。Ctrl（macOS 可用 Command）点选圆点可跨轨多选，向左右拖动会平移整组选帧。曲线图还支持 Shift 连选，拖动选中圆点同时调整时间和值，保留相对间距和已有切线。松开指针时统一检查目标范围、已有帧和工程修订号。双击事件行可以在指针时刻添加具名事件，拖动菱形改变时刻。横拖片段条会平移整个播放区间，纵向拖到另一条已排入的片段则改变混合顺序，两类变化可在同一手势内完成。
+
+```json
+{"op":"motion-keys-shift","clip":"comp","items":[{"name":"roll","time":0.2},{"name":"pitch","time":0.35}],"dt":0.15}
+```
+
+可选 `dv` 是所选参数各自原单位的数值增量。源帧缺失、与未选帧冲突、值或时间越界均会退回整个事务。选中帧可以移到同组另一帧同时腾出的时间。
+
+实际鼠耳编辑器验收中，两帧同时右移 0.2 秒并上移约 1°，跨轨选中的两个参数帧随后共同右移约 0.15 秒。事件拖至 1.850001 秒后，保存重开的播放器报告同一触发时间。组合片段拖至 0.699997 秒并换序，1.3 秒的侧倾角从 −4° 改为 1.54044°。编辑器、重开播放器与 CLI 在 7 次采样中一致。用 `node --test studio/test_motion_shift.mjs` 和 `python -B -X utf8 studio/test_motion_arrangement.py ./时间轴编排验收` 可复核。[时间轴](examples/arrangement-evidence/arrangement.png) · [曲线](examples/arrangement-evidence/multi-curve.png) · [检查记录](examples/arrangement-evidence/checks.json)
+
 在“时间轴事件”面板中选择主时间轴或片段，填写事件 ID、名称、秒数与可选 JSON 数据。保存后可以调整时间、定位、删除或撤销。片段的“定位事件”会跳到第一个实际满足混合权重的触发点。播放时面板显示最近 12 次触发，播放器通过 `studio-motion-event` 通知订阅者。重新打开已暂停的工程、拖动时间指针、定位、草案预览和区间查询均静默。编辑器与播放器用同一事件求值器。原生事件可携带嵌套 JSON；音效播放等响应由订阅方实现。[Spine 的动画事件说明](https://us.esotericsoftware.com/spine-events)
 
 ```json

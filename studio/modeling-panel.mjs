@@ -12,6 +12,8 @@ import {mountAttachmentPanel} from './modeling-attachment-panel.mjs';
 import {mountTopologyPanel} from './modeling-topology-panel.mjs';
 import {mountDeformerPanel} from './modeling-deformer-panel.mjs';
 import {mountSeamPanel} from './modeling-seam-panel.mjs';
+import {mountChainCreator} from './modeling-chain-panel.mjs';
+import {mountIkEditor} from './modeling-ik-panel.mjs';
 
 const labels={skeleton:'骨骼',form:'参数关键形状',deformer:'父子变形器',seam:'两片共享边',skin:'表面蒙皮',meshLink:'共享网格材质',curve:'曲线发束与分叉',constraint:'骨骼约束',slot:'附件插槽',outfit:'套装与组合换装',attachment:'点、边界与裁剪附件',order:'局部绘序'};
 const h=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
@@ -58,13 +60,16 @@ function initialCommand(name,model,index,target,measurement) {
     value=name==='slot'?{id,choices:{a:target,b:sibling},active:'a'}:{id,parent:owner?.[0]??'layer',targets:[sibling,target],parameter:param,range:[p.max,p.max]};
   }
   if(name==='outfit')value={id,choices:Object.fromEntries((rig.slots??[]).map(s=>[s.id,s.active]))};
-  if(name==='meshLink')value={id,target,source:(rig.skins??[]).find(s=>s.mesh)?.id??''};
+  if(name==='meshLink'){
+    const skin=(rig.skins??[]).find(s=>s.mesh);
+    value=skin?{id,target,source:skin.id}:{id,target,sourceKind:'curve',source:rig.curves?.[0]?.id??''};
+  }
   if(name==='seam'){const skins=(rig.skins??[]).filter(s=>s.mesh);value={id,source:skins[0]?.id,target:skins[1]?.id,sourceEdge:[],targetEdge:[],radius:0};}
   if(name==='attachment')value={id,kind:'point',bone:first,point:[0,0],angle:0};
   return {op:name+'.set',id,value};
 }
 
-export function mountModelingPanel({host,model,index,selected,select,dispatch,notify,observe=()=>null,inspectGeometry}) {
+export function mountModelingPanel({host,model,index,selected,select,dispatch,notify,observe=()=>null,inspectGeometry,svg,pause}) {
   const section=h('details'),summary=h('summary','参数形状、骨骼与附件');
   const toolbar=h('div'),kind=h('select'),items=h('select'),create=h('button','新建'),locate=h('button','定位对象');
   const body=h('textarea'),apply=h('button','应用配置'),drop=h('button','删除条目'),automatic=h('button','按骨距计算权重'),fit=h('button','重新贴合轮廓');
@@ -84,6 +89,8 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   const showBoneAxes=mountBoneAxes(section,{current,dispatch,notify});
   const autoWeights=mountAutoWeightOptions(section);
   const selectItem=id=>{refresh();items.value=id;pick();};
+  const chains=mountChainCreator(section,{model,dispatch,notify,onSaved:selectItem});
+  const ik=mountIkEditor(section,{model,svg,pause,dispatch,notify,observe,onSaved:selectItem});
   const gridCreator=mountGridCreator(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSaved:id=>{selectItem(id);redraw.open();}});
   const paths=mountPathPanel(section,{model,index,selected,dispatch,notify,onSaved:selectItem});
   const outfits=mountOutfitPanel(section,{model,dispatch,notify,observe,onSave:selectItem});
@@ -93,6 +100,7 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   const deformer=mountDeformerPanel(section,{model,selected,dispatch,notify,measure:measureModelingSource,onSave:selectItem});
   const shared=mountSeamPanel(section,{model,dispatch,notify,onSave:selectItem});
   function showIk(report){
+    ik.observe(report);
     paths.observe(report);
     outfits.observe(report);
     attach.observe(report);
@@ -115,6 +123,7 @@ export function mountModelingPanel({host,model,index,selected,select,dispatch,no
   }
   function pick() {
     const item=current();
+    chains(kind.value);ik.refresh(kind.value,item);
     gridCreator(kind.value);
     paths.refresh(kind.value,item);
     outfits.refresh(kind.value,item);

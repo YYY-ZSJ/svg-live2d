@@ -9,6 +9,7 @@ import {regularCage} from './keyforms.mjs';
 import {modelingCollections,validateModeling} from './modeling-check.mjs';
 import {prepareCurve} from './modeling-curve-fit.mjs';
 import {reparentDeformer} from './modeling-deformers.mjs';
+import {chainFromRest} from './modeling-chain.mjs';
 
 function checkBounds(bounds) {
   if (!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||bounds[2]<=0||bounds[3]<=0) throw Error('自动权重需要源局部边界 [x,y,w,h]');
@@ -63,6 +64,11 @@ export function planModeling(model,index,cmd) {
   if (!Object.hasOwn(modelingCollections,name)) return null;
   if (extra.length) throw Error('建模命令名无效');
   const path=['rig',collection],old=model.rig[collection]??[],list=[...old];
+  if(name==='skeleton'&&action==='chain'){
+    const added=chainFromRest(old,cmd),bones=[...old,...added];
+    validateModeling({...model.rig,bones},index,model.source.svg);
+    return [Object.hasOwn(model.rig,collection)?listSplice(model,path,old.length,0,added):setValue(model,path,bones)];
+  }
   if(name==='outfit'&&action==='use'){
     checkOutfits({...model.rig,outfitStack:cmd.ids});
     if(!Array.isArray(cmd.ids))throw Error('套装穿戴顺序需要数组');

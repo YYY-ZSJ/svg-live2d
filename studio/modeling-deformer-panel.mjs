@@ -20,9 +20,10 @@ export function mountDeformerPanel(host,{model,selected,dispatch,notify,measure,
     const target=selected();if(!target)throw Error('请先选中一个 SVG 对象来确定静止局部坐标系');
     const m=measure(model(),target),p=model().rig.parameters[axis.value],warp=kind.value==='warp',x=cols.valueAsNumber,y=rows.valueAsNumber;
     if(!p||![x,y].every(n=>Number.isInteger(n)&&n>=1&&n<=32)||!Number.isFinite(extent.valueAsNumber))throw Error('请检查参数、幅度和控制格单元数');
-    const keyValues=[...new Set([p.min,Math.min(p.max,Math.max(p.min,0)),p.max])],axes=[{parameter:axis.value,keys:keyValues}];
+    const rest=Math.min(p.max,Math.max(p.min,model().pose[axis.value]??0));
+    const keyValues=[...new Set([p.min,rest,p.max])],axes=[{parameter:axis.value,keys:keyValues}];
     const keys=keyValues.map(t=>{
-      const a=t===0?0:extent.valueAsNumber*(t<0?-1:1);
+      const a=t===rest?0:extent.valueAsNumber*(t<rest?-1:1);
       return {at:[t],value:warp?{offsets:Array.from({length:(x+1)*(y+1)},(_,i)=>[a*(Math.floor(i/(x+1))/y)**2,0])}:{angle:a}};
     });
     const value={id:id.value,kind:kind.value,targets:[],frame:m.localToRoot,pivot:m.center,axes,keys,...(warp?{grid:{bounds:m.bounds,cols:x,rows:y}}:{})};

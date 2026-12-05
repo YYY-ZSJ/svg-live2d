@@ -1,3 +1,5 @@
+import {mountViewShapePanel} from './view-shape-panel.mjs';
+import {mountProjectionPanel} from './projection-panel.mjs';
 import {mountGazePanel} from './gaze-panel.mjs';
 import {bindingTypes,bindingId} from './rig-check.mjs';
 
@@ -51,5 +53,5 @@ export function mountAuthoringPanel(ctx) {
   find('[data-fit]').onclick=run(()=>dispatch({op:'binding.fitEye',value:JSON.parse(input.value).value}));
   find('[data-rebind]').onclick=run(()=>dispatch({op:'binding.rebind',kind:kind.value,id:entry.value}));
   find('[data-remove]').onclick=run(()=>dispatch(kind.value==='parameter'?{op:'param.remove',id:entry.value}:{op:'binding.remove',kind:kind.value,id:entry.value}));
-  refresh();pick();const gaze=mountGazePanel(ctx);return ()=>{refresh();gaze();};
+  refresh();pick();const gaze=mountGazePanel(ctx),projections=mountProjectionPanel(ctx),shapes=mountViewShapePanel(ctx);return ()=>{refresh();gaze();projections();shapes();};
 }

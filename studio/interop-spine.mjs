@@ -117,7 +117,7 @@ export function writeSpine(model,options) {
     if(animations.has(name)&&JSON.stringify(animations.get(name).events??[])!==JSON.stringify(current.events??[]))losses.push(name+' 的同名片段事件被当前主时间轴替代');
     animations.set(name,current);
   }
-  for(const field of ['surfaces','eyes','gazes','strands','occlusion','crossings','forms','orders','constraints','physics','physicsGroups'])if(rig[field]?.length)losses.push('原生 '+field+' 未映射到 Spine');
+  for(const field of ['surfaces','viewControls','viewShapes','eyes','gazes','strands','occlusion','crossings','forms','orders','constraints','physics','physicsGroups'])if(rig[field]?.length)losses.push('原生 '+field+' 未映射到 Spine');
   for(const [field,label] of [['outfits','套装'],['outfitStack','穿戴顺序'],['meshLinks','网格材质链接'],['attachments','点、边界及裁剪附件'],['deformers','变形控制链与控制格'],['sharedEdges','表面共享边界']]){
     if(rig[field]?.length)losses.push('原生 '+field+'（'+label+'）未映射到 Spine');
   }

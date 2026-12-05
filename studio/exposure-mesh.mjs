@@ -59,6 +59,15 @@ export function materialPoint(cells,svgPoint) {
   return at(hit.toMaterial,svgPoint);
 }
 
+// Locate a fixed source-material point, then apply that triangle's actual posed SVG coordinates.
+export function posedSurfacePoint(map,point) {
+  for(const indices of map.triangles){
+    const from=triangle(indices.map(i=>map.source[i]));
+    if(inside(from.inverse,point))return at(mul(frame(indices.map(i=>map.svg[i])),from.inverse),point);
+  }
+  throw Error('指定材料点不在源网格覆盖范围');
+}
+
 // Grid cells keep the same source triangle throughout replay. At a shared edge either inverse agrees.
 export function materialRegions(cells,grid) {
   const {x,y,w,h,step}=grid,owners=new Int32Array(w*h).fill(-1);

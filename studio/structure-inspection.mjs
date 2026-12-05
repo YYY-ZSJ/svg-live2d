@@ -3,8 +3,9 @@ import {boundsAxis} from './structure-commands.mjs';
 
 function candidates(part,structure,fingerprint){
   const options=[],fallback=boundsAxis(part.bounds);
-  function add(id,label,origin,kind,axis,evidence,fp){
-    const value={kind,owner:part.owner??null,axis:axis??null};
+  const shape=(kind,owner,axis)=>JSON.stringify([kind,owner??null,axis?.root,axis?.tip]);
+  function add(id,label,origin,kind,axis,evidence,fp,owner=part.owner){
+    const value={kind,owner:owner??null,axis:axis??null};
     options.push({id,label,origin,value,displayAxis:axis??fallback,evidence:evidence??[],sourceState:!fp?'unrecorded':fp===fingerprint?'current':'stale'});
   }
   const source=structure.sourceFingerprint,current=part.confirmation?part.confirmation.sourceFingerprint:source;
@@ -14,8 +15,10 @@ function candidates(part,structure,fingerprint){
       add('axis/'+i,'附着候选 '+(i+1),a.basis,part.kind,a,[a.basis],source);
   }
   for(const [id,label,record] of [['prior','颜色建议前',part.appearancePrior],['latest','最近推断',part.latestInference],['inference','确认前的推断',part.inference]]){
-    if(record&&record.kind!==part.kind&&!options.some(c=>c.value.kind===record.kind))
-      add(id,label,'inference',record.kind,part.axis,record.evidence,source);
+    if(!record)continue;
+    const a=Object.hasOwn(record,'axis')?record.axis:part.axis,o=Object.hasOwn(record,'owner')?record.owner:part.owner;
+    if(!options.some(c=>shape(c.value.kind,c.value.owner,c.value.axis)===shape(record.kind,o,a)))
+      add(id,label,'inference',record.kind,a,record.evidence,record.sourceFingerprint??source,o);
   }
   if(part.axis&&fallback&&JSON.stringify([part.axis.root,part.axis.tip])!==JSON.stringify([fallback.root,fallback.tip]))
     add('bounds','范围纵轴（几何对照）','extent-hypothesis',part.kind,fallback,[fallback.basis],source);
@@ -38,7 +41,11 @@ function relatedBindings(model,ids){
   for(const [type,list] of [['deformer',rig.deformers],['surface',rig.surfaces],['order',rig.orders]])
     for(const entry of list??[])add(type,entry.id,entry.targets??[]);
   for(const eye of rig.eyes??[])add('eye',eye.surface,[eye.aperture,...Object.values(eye.members??{}).flat()]);
-  for(const rule of rig.occlusion??[])add('occlusion',rule.id??rule.subject,[rule.subject,rule.foreground,...rule.targets??[]]);
+  for(const g of rig.gazes??[])add('gaze',g.surface,rig.eyes.find(e=>e.surface===g.surface)?.members.iris??[]);
+  for(const rule of rig.occlusion??[])add('occlusion',rule.id??rule.subject,[rule.subject,rule.foreground]);
+  for(const rule of rig.crossings??[])add('crossing',rule.id,[rule.lower,rule.upper]);
+  for(const slot of rig.slots??[])add('slot',slot.id,Object.values(slot.choices));
+  for(const a of rig.attachments??[])if(a.kind==='clip')add('attachment',a.id,[a.target,a.resource]);
   if(rig.bone)add('bone',rig.bone.id,rig.bone.members);
   for(const id of bones)found.push({type:'skeleton',id,targets:[]});
   return found;
@@ -46,26 +53,38 @@ function relatedBindings(model,ids){
 
 // Include groups above a visible fragment and children below a selected source group,
 // without treating neighbouring objects in the same layer as members.
-function relatedSource(root,targets){
-  const ids=new Set();
-  function visit(n,inside){
-    if(!Array.isArray(n))return false;
+function relatedSource(root,targets,rig){
+  const ids=new Set(),fragments=[],line=[];
+  const materials=new Map();
+  for(const c of rig.curves??[])materials.set(c.target,{kind:'curve',id:c.id});
+  for(const s of rig.skins??[])if(s.mesh)materials.set(s.target,{kind:'skin',id:s.id});
+  for(const l of rig.meshLinks??[])materials.set(l.target,{kind:l.sourceKind??'skin',id:l.source,link:l.id});
+  function visit(n,inside,parent,position,ancestorMaterial){
     const id=n[1].id,selected=inside||targets.has(id);
-    let hit=selected;
-    for(const child of n.slice(2))if(visit(child,selected))hit=true;
-    if(hit&&id)ids.add(id);
+    const binding=materials.get(id),material=binding?{...binding,sourceTarget:id}:ancestorMaterial;
+    if(id)line.push(id);
+    if(targets.has(id)){
+      const control=material?.kind==='curve'?rig.curves.find(c=>c.id===material.id):null;
+      const crossing=(rig.crossings??[]).filter(c=>line.includes(c.lower)||line.includes(c.upper)).map(c=>c.id);
+      fragments.push({target:id,sourceParent:parent??null,sourceElementIndex:position,material,
+        curveParent:control?.parent??null,localOrders:crossing});
+    }
+    let hit=selected,count=0;
+    for(const child of n.slice(2))if(Array.isArray(child)&&visit(child,selected,id??parent,count++,material))hit=true;
+    if(id){line.pop();if(hit)ids.add(id);}
     return hit;
   }
-  visit(root,false);return ids;
+  visit(root,false,null,0,null);return {ids,fragments};
 }
 
 function reviewHistory(model,id){
   const rows=[];
   for(const [i,entry] of model.history.entries.entries()){
     for(const d of entry.deltas??[]){
-      if(d.path?.[0]!=='structure'||d.path[1]!=='parts')continue;
-      const parts=d.scope==='splice'?d.after:[d.after?.value];
-      const p=parts?.find(p=>p?.id===id);
+      if(d.path?.[0]!=='structure'||d.path.length>1&&d.path[1]!=='parts')continue;
+      const record=v=>d.path.length===1?v.value?.parts?.find(p=>p.id===id):d.scope==='splice'?v.find(p=>p.id===id):v.value;
+      const p=record(d.after);
+      if(p?.id!==id||JSON.stringify(p.confirmation)===JSON.stringify(record(d.before)?.confirmation))continue;
       if(p?.confirmation)rows.push({entry:i+1,applied:i<model.history.cursor,status:p.status,kind:p.kind,note:p.confirmation.note??''});
     }
   }
@@ -75,8 +94,8 @@ function reviewHistory(model,id){
 export function inspectStructure(model,partId){
   const s=model.structure,part=s?.parts.find(p=>p.id===partId);
   if(!part)throw Error('找不到待复核的结构部件 '+partId);
-  const fingerprint=sourceFingerprint(model),ids=relatedSource(model.source.svg,new Set(part.targets));
-  return structuredClone({id:part.id,status:part.status,kind:part.kind,owner:part.owner??null,targets:part.targets,
+  const fingerprint=sourceFingerprint(model),{ids,fragments}=relatedSource(model.source.svg,new Set(part.targets),model.rig);
+  return structuredClone({id:part.id,status:part.status,kind:part.kind,owner:part.owner??null,targets:part.targets,fragments,
     bounds:part.bounds??null,visible:part.visible,completion:part.completion,candidates:candidates(part,s,fingerprint),
     relatedParts:s.parts.filter(p=>p.id!==part.id&&(p.owner===part.id||p.id===part.owner)).map(p=>p.id),
     connections:(s.connections??[]).filter(c=>c.part===part.id||c.owner===part.id),

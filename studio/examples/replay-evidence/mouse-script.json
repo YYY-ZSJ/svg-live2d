@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "commands": [
+    {
+      "op": "selection.set",
+      "ids": [
+        "hair_front_B1"
+      ]
+    },
+    {
+      "op": "attr",
+      "id": "hair_front_B1",
+      "name": "opacity",
+      "value": ".78"
+    },
+    {
+      "op": "motion-clip",
+      "id": "response",
+      "duration": 1,
+      "tracks": {
+        "roll": [
+          [
+            0,
+            -3,
+            "linear"
+          ],
+          [
+            0.4,
+            4,
+            "linear"
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      },
+      "events": [
+        {
+          "id": "lift",
+          "time": 0.25,
+          "name": "抬起"
+        },
+        {
+          "id": "land",
+          "time": 0.75,
+          "name": "放下"
+        }
+      ]
+    },
+    {
+      "op": "motion-layer",
+      "id": "back",
+      "clip": "response",
+      "rate": -1,
+      "offset": 1,
+      "start": 0.5,
+      "end": 2.5,
+      "loop": true,
+      "weight": 0.75,
+      "fadeIn": 0.2,
+      "fadeOut": 0.2,
+      "mode": "add"
+    },
+    {
+      "op": "motion-event",
+      "id": "origin",
+      "time": 0,
+      "payload": {
+        "index": 0
+      }
+    },
+    {
+      "op": "physics-set",
+      "id": "fringe",
+      "target": "hair_front_B1",
+      "anchor": "strand",
+      "driver": "roll",
+      "kind": "bend",
+      "gain": 2,
+      "frequency": 1.8,
+      "damping": 0.4,
+      "initial": "cycle"
+    },
+    {
+      "op": "undo"
+    },
+    {
+      "op": "redo"
+    }
+  ],
+  "timeline": {
+    "start": 0,
+    "end": 5,
+    "fps": 6,
+    "includeEnd": true
+  },
+  "inspect": [
+    "hair_front_B1"
+  ],
+  "views": [
+    {
+      "id": "角色",
+      "view": [
+        34,
+        45,
+        712,
+        640
+      ],
+      "width": 140,
+      "height": 126
+    },
+    {
+      "id": "发梢",
+      "view": [
+        252,
+        220,
+        227,
+        215
+      ],
+      "width": 127,
+      "height": 120
+    }
+  ],
+  "eventWindows": [
+    {
+      "from": 0,
+      "to": 5,
+      "includeStart": true
+    },
+    {
+      "from": 2.3,
+      "to": 0.8
+    },
+    {
+      "from": 4.95,
+      "to": 5.2
+    }
+  ],
+  "base": {
+    "revision": 0,
+    "sourceFingerprint": "403e0dd20bc03bd466bb9086c80aab0f59a9a633ce4a24b0583040e6852678c5",
+    "modelSha256": "2ef563e8430fefa1ae73748c6f437e3205953b4b173bc6ad8c9d7caf8651122b"
+  }
+}

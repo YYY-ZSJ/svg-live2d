@@ -1,0 +1,144 @@
+{
+  "source": "ac857d39dc68c495ced8f6337c2e41739d7f91397b7e7b6caed23050ed3a47ed",
+  "size": [
+    356,
+    320
+  ],
+  "states": 49,
+  "additionalSeeks": [
+    12,
+    36,
+    0
+  ],
+  "surfaces": [
+    "face",
+    "lips",
+    "fringe",
+    "eyeL",
+    "eyeR"
+  ],
+  "maxNativePremultiplied": 0,
+  "maxChangedOver8": 8189,
+  "reopenedTimelineMaxOnWhite": 0,
+  "hairTipTravel": 27.753679957855283,
+  "loop": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "samples": [
+    {
+      "frame": 8,
+      "pose": {
+        "yaw": 13.856406460551018,
+        "pitch": 1.2246467991473533e-15,
+        "roll": 3.464101615137755,
+        "blink": 0,
+        "mouthOpen": 1.0,
+        "mouthWide": 0.5888972745734183,
+        "brow": 0.6198076211353316
+      },
+      "materialReference": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "styleVsOff": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "occlusion": [
+        1,
+        0
+      ]
+    },
+    {
+      "frame": 12,
+      "pose": {
+        "yaw": 16.0,
+        "pitch": -10.0,
+        "roll": 4.898587196589413e-16,
+        "blink": 1.0,
+        "mouthOpen": 0.5000000000000001,
+        "mouthWide": 8.327598234202002e-17,
+        "brow": 0.6599999999999999
+      },
+      "materialReference": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "styleVsOff": {
+        "max": 192,
+        "over2": 13846,
+        "over8": 8189,
+        "mean": 3.319917485955056
+      },
+      "occlusion": [
+        1,
+        0
+      ]
+    },
+    {
+      "frame": 20,
+      "pose": {
+        "yaw": 7.999999999999999,
+        "pitch": 10.0,
+        "roll": -3.4641016151377544,
+        "blink": 0,
+        "mouthOpen": 0.49999999999999983,
+        "mouthWide": -0.5888972745734183,
+        "brow": 0.51
+      },
+      "materialReference": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "styleVsOff": {
+        "max": 174,
+        "over2": 11178,
+        "over8": 6798,
+        "mean": 2.7529406601123596
+      },
+      "occlusion": [
+        0.7407407407407407,
+        0
+      ]
+    },
+    {
+      "frame": 36,
+      "pose": {
+        "yaw": -16.0,
+        "pitch": 10.0,
+        "roll": 1.4695761589768238e-15,
+        "blink": 1.0,
+        "mouthOpen": 0.4999999999999997,
+        "mouthWide": 2.4982794702606004e-16,
+        "brow": 0.06
+      },
+      "materialReference": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "styleVsOff": {
+        "max": 177,
+        "over2": 12630,
+        "over8": 7192,
+        "mean": 2.729371488764045
+      },
+      "occlusion": [
+        0,
+        1
+      ]
+    }
+  ]
+}

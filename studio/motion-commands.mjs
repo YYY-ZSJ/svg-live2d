@@ -4,6 +4,7 @@ import {checkPhysicsGroup} from './dynamics-groups.mjs';
 import {performanceClip,validatePerformance} from './performance-clips.mjs';
 import {planMaterial,validateMaterials} from './material-model.mjs';
 import {timelineOwner} from './motion-owner.mjs';
+import {planKeyShift} from './motion-key-shift.mjs';
 import {planProperty,validateProperties} from './property-tracks.mjs';
 
 const nonnegative = n=>Number.isFinite(n) && n>=0;
@@ -166,6 +167,7 @@ export function planMotion(model,index,cmd) {
     case 'material-set': case 'material-key': case 'material-remove': return planMaterial(model,index,cmd);
     case 'expression-set': case 'lip-sync': return editRecord(model,index,performanceClip(model,cmd),'clips');
     case 'motion-key': case 'motion-key-move': case 'motion-key-remove': return editKey(model,cmd);
+    case 'motion-keys-shift': return planKeyShift(model,cmd);
     case 'motion-event': case 'motion-event-remove': return editEvent(model,cmd);
     case 'motion-clip': case 'motion-clip-remove': return editRecord(model,index,cmd,'clips');
     case 'motion-layer': case 'motion-layer-remove': return editRecord(model,index,cmd,'layers');

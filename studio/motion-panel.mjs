@@ -1,5 +1,6 @@
 import {mountEventPanel} from './motion-event-panel.mjs';
 import {mountMotionGraph} from './motion-graph.mjs';
+import {mountArrangement} from './motion-arrangement.mjs';
 import {mountMaterialPanel} from './material-panel.mjs';
 import {mountPropertyPanel} from './property-panel.mjs';
 import {mountDynamicsPanel} from './dynamics-panel.mjs';
@@ -48,7 +49,7 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     row(num('tx','梢点 X'),num('ty','梢点 Y'))+row(num('frequency','频率 Hz'),num('damping','阻尼比'))+
     row(num('gain','驱动增益'),num('limit','最大摆幅 °'))+selectBox('initial','初始状态')+row(button('writeSpring','保存惯性'),button('deleteSpring','移除惯性'));
   host.innerHTML=section('时间轴与关键帧',row(num('duration','总时长 s'),check('loop','循环播放'))+button('settings','更新时间轴')+clipFields)+
-    section('动作片段',library)+section('片段混合',layers)+'<div data-m="events"></div><div data-m="materials"></div><div data-m="properties"></div><div data-m="physicsGroups"></div>'+section('跟随惯性',spring);
+    '<div data-m="arrangement"></div>'+section('动作片段',library)+section('片段混合',layers)+'<div data-m="events"></div><div data-m="materials"></div><div data-m="properties"></div><div data-m="physicsGroups"></div>'+section('跟随惯性',spring);
   const el=id=>host.querySelector(`[data-m="${id}"]`);
   const refreshEvents=mountEventPanel({host:el('events'),model,dispatch,notify,seek});
   const refreshMaterials=mountMaterialPanel({host:el('materials'),model,selected,dispatch,notify});
@@ -80,6 +81,10 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     try{seek(seekClipTime(model().animation,val('owner'),time));}catch(e){notify(e.message);}
   }
   const graph=mountMotionGraph({host:el('graph'),read:readGraph,dispatch,notify,onSelect:showKey});
+  const refreshArrangement=mountArrangement({host:el('arrangement'),model,dispatch,notify,
+    onLayer:id=>{set('layer',id);showLayer();},onKey:(clip,name,t)=>{
+      set('owner',clip);set('track',name);showKeys();graph.choose(t);showKey(readGraph().keys.find(k=>k[0]===t));
+    }});
 
   function showKeys() {
     const anim=model().animation, clip=anim.clips?.find(c=>c.id===val('owner'));
@@ -117,7 +122,7 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     fillOptions(el('layer'),[['','新建混合层'],...(a.layers??[]).map(l=>[l.id,l.id])]);
     fillOptions(el('spring'),[['','新建绑定'],...(m.rig.physics??[]).map(s=>[s.id,s.id])]);
     if (!val('clipDuration')) set('clipDuration',a.duration);
-    showKeys();showLayer();showSpring();refreshEvents();refreshMaterials();refreshProperties();refreshGroups();
+    showKeys();showLayer();showSpring();refreshEvents();refreshMaterials();refreshProperties();refreshGroups();refreshArrangement();
   }
   el('owner').onchange=el('track').onchange=showKeys;el('layer').onchange=showLayer;el('spring').onchange=showSpring;
   via('settings',()=>({op:'motion-settings',duration:n('duration'),loop:el('loop').checked}));

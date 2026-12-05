@@ -10,7 +10,9 @@
       "license": "本地研发示例。原始立绘的再分发许可未单独提供。",
       "assets": [
         "mouse-head-source/character.svg",
-        "binding-evidence/results.json"
+        "binding-evidence/results.json",
+        "replay-evidence/mouse-script.json",
+        "physics-group-evidence/mouse-group-commands.json"
       ]
     },
     {
@@ -106,6 +108,48 @@
         "profile-view/README.md",
         "profile-view/replay.json",
         "profile-view/poses.png"
+      ]
+    },
+    {
+      "id": "mouse-view-keys",
+      "title": "鼠耳少女 · 五表面关键视角",
+      "project": "pose-evidence/mouse-style.svgrig.json",
+      "source": "复用鼠耳的头部原稿。五组局部风格关键形与七条参数轨通过结构化命令制作。",
+      "license": "本地研发示例。原始立绘的再分发许可未单独提供。",
+      "assets": [
+        "pose-evidence/mouse-style-commands.json",
+        "pose-evidence/mouse-style.mp4",
+        "pose-evidence/mouse-styles.json"
+      ]
+    },
+    {
+      "id": "stilg4r",
+      "title": "Chibi Neko · 条纹围巾",
+      "project": "creation-evidence/stilg4r.svgrig.json",
+      "source": "stilg4r 原画。首测后复核围巾，保留原矢量条纹，示范骨、形、惯性和局部绘序。",
+      "license": "CC0 1.0。https://openclipart.org/detail/172524/chibi-neko",
+      "assets": [
+        "creation-evidence/README.md",
+        "creation-evidence/checks.json",
+        "creation-evidence/stilg4r-script.json",
+        "creation-evidence/stilg4r.mp4",
+        "creation-evidence/stilg4r-motion.png",
+        "holdout/cohort-5/stilg4r/Chibi-Neko.svg"
+      ]
+    },
+    {
+      "id": "allorge",
+      "title": "Chibi boy01 · 鞋部混合绑定",
+      "project": "creation-evidence/allorge.svgrig.json",
+      "source": "Lionel Allorge 原画。首测后复核鞋面与小腿，加入混合绑定、改稿与踝口遮挡。",
+      "license": "本例工程、画面与原画采用 CC BY-SA 3.0。https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg · https://creativecommons.org/licenses/by-sa/3.0/",
+      "assets": [
+        "creation-evidence/README.md",
+        "creation-evidence/checks.json",
+        "creation-evidence/allorge-script.json",
+        "creation-evidence/allorge.mp4",
+        "creation-evidence/allorge-motion.png",
+        "holdout/cohort-5/allorge/Chibi_boy01.svg"
       ]
     }
   ]

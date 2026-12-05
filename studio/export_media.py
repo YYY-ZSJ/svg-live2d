@@ -6,7 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from observe import browser_for,open_page,pack
+from observe import browser_for,download_blob_url,open_page,pack
 from release_assets import collect
 from export_movie import movie
 
@@ -23,12 +23,7 @@ def export(project,output,options):
             page=open_page(browser,html,(600,600),capture=False);page.set_default_timeout(0)
             def download_to(stage, settings):
                 url=page.evaluate("async opts=>URL.createObjectURL(await studio.exportMedia(opts))",settings)
-                try:
-                    with page.expect_download(timeout=15000) as download:
-                        page.evaluate("u=>{const a=document.createElement('a');a.href=u;a.download='result';a.click();}",url)
-                    download.value.save_as(stage)
-                finally:
-                    page.evaluate("u=>URL.revokeObjectURL(u)",url)
+                download_blob_url(page,stage,url)
             if options['format']=='mp4':
                 stage=movie(tmp, download_to, options)
             else:

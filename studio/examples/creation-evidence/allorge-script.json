@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "base": {
+    "sourceFingerprint": "943aa9b9f8191487c430661926d88e49abbcfabf6ce51a0d6179024842a6090c"
+  },
+  "commands": [
+    {
+      "op": "structure.analyze"
+    },
+    {
+      "op": "group",
+      "id": "left-shoe",
+      "members": [
+        "path4416",
+        "path4418",
+        "path4420",
+        "path4420-0",
+        "path4420-1"
+      ]
+    },
+    {
+      "op": "batch",
+      "commands": [
+        {
+          "op": "project.set",
+          "title": "Chibi boy01 · 左侧鞋面"
+        },
+        {
+          "op": "structure.part",
+          "id": "buckled-shoe",
+          "kind": "accessory",
+          "targets": [
+            "left-shoe"
+          ],
+          "axis": {
+            "root": [
+              110.9375,
+              903.125
+            ],
+            "tip": [
+              37.5,
+              959.375
+            ]
+          },
+          "note": "原画左侧鞋由五个相邻绘图组成。整鞋绕预登记踝轴移动，皮肤只在踝口接触区域位于鞋面前。鞋底、上鞋面及三条鞋带留在同一材料坐标系。 Lionel Allorge · CC-BY-SA-3.0 · https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg"
+        },
+        {
+          "op": "param.set",
+          "id": "sway",
+          "value": {
+            "min": -6,
+            "max": 6,
+            "default": 0
+          }
+        },
+        {
+          "op": "param.set",
+          "id": "flex",
+          "value": {
+            "min": -1,
+            "max": 1,
+            "default": 0
+          }
+        },
+        {
+          "op": "param.set",
+          "id": "response",
+          "value": {
+            "min": 0,
+            "max": 1,
+            "default": 0
+          }
+        },
+        {
+          "op": "structure.bind",
+          "id": "review/buckled-shoe",
+          "parameter": "sway",
+          "control": "rigid"
+        },
+        {
+          "op": "form.set",
+          "value": {
+            "id": "shape-correction",
+            "target": "left-shoe",
+            "pivot": [
+              220.5876127784083,
+              945.4415077027069
+            ],
+            "axes": [
+              {
+                "parameter": "flex",
+                "keys": [
+                  -1,
+                  0,
+                  1
+                ]
+              }
+            ],
+            "keys": [
+              {
+                "at": [
+                  -1
+                ],
+                "value": {
+                  "scale": [
+                    1.03,
+                    0.98
+                  ]
+                }
+              },
+              {
+                "at": [
+                  1
+                ],
+                "value": {
+                  "scale": [
+                    0.955,
+                    1.025
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "physics-group",
+          "id": "contact-dynamics",
+          "inputs": [
+            {
+              "parameter": "sway",
+              "gain": 1
+            }
+          ],
+          "strengthParameter": "response"
+        },
+        {
+          "op": "physics-set",
+          "id": "local-response",
+          "target": "left-shoe",
+          "kind": "rotate",
+          "root": [
+            220.5876127784083,
+            945.4415077027069
+          ],
+          "tip": [
+            150.90622238651113,
+            998.8144875773515
+          ],
+          "group": "contact-dynamics",
+          "gain": 1.2,
+          "frequency": 1.75,
+          "damping": 0.52,
+          "limit": 8,
+          "initial": "cycle"
+        },
+        {
+          "op": "param.set",
+          "id": "cameraYaw",
+          "value": {
+            "min": -8,
+            "max": 8,
+            "default": 0
+          }
+        },
+        {
+          "op": "param.set",
+          "id": "cameraPitch",
+          "value": {
+            "min": -5,
+            "max": 5,
+            "default": 0
+          }
+        },
+        {
+          "op": "binding.set",
+          "kind": "projection",
+          "value": {
+            "origin": [
+              110.9375,
+              903.125
+            ],
+            "focal": 1800,
+            "yaw": "cameraYaw",
+            "pitch": "cameraPitch"
+          }
+        },
+        {
+          "op": "binding.set",
+          "kind": "surface",
+          "value": {
+            "id": "material",
+            "targets": [
+              "left-shoe"
+            ],
+            "center": [
+              110.9375,
+              903.125
+            ],
+            "slope": [
+              0,
+              0
+            ],
+            "depth": 0
+          }
+        },
+        {
+          "op": "binding.set",
+          "kind": "surface",
+          "value": {
+            "id": "adjacent",
+            "targets": [
+              "path4392"
+            ],
+            "center": [
+              110.9375,
+              903.125
+            ],
+            "slope": [
+              0,
+              0
+            ],
+            "depth": 0
+          }
+        },
+        {
+          "op": "binding.set",
+          "kind": "occlusion",
+          "value": {
+            "id": "contact",
+            "subject": "left-shoe",
+            "regionSurface": "material",
+            "foreground": "path4392",
+            "foregroundSurface": "adjacent",
+            "region": [
+              68.75,
+              871.875,
+              64.0625,
+              43.75
+            ],
+            "driver": "sway",
+            "direction": 1,
+            "start": 2,
+            "full": 4
+          }
+        },
+        {
+          "op": "motion-settings",
+          "duration": 2,
+          "loop": true
+        },
+        {
+          "op": "track",
+          "name": "sway",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              6
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1.5,
+              -6
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "op": "track",
+          "name": "flex",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.375,
+              1
+            ],
+            [
+              0.875,
+              0.3
+            ],
+            [
+              1.375,
+              -1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "op": "track",
+          "name": "response",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.125,
+              1
+            ],
+            [
+              1.875,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "batch",
+      "commands": [
+        {
+          "op": "point",
+          "id": "path4418",
+          "segment": 2,
+          "role": "end",
+          "x": 228.36993,
+          "y": 985.5412399999999
+        },
+        {
+          "op": "style",
+          "id": "path4418",
+          "name": "fill",
+          "value": "#eb972c"
+        }
+      ]
+    },
+    {
+      "op": "undo"
+    },
+    {
+      "op": "redo"
+    },
+    {
+      "op": "structure.confirm",
+      "id": "review/buckled-shoe",
+      "value": {},
+      "note": "原画左侧鞋由五个相邻绘图组成。整鞋绕预登记踝轴移动，皮肤只在踝口接触区域位于鞋面前。鞋底、上鞋面及三条鞋带留在同一材料坐标系。 改稿后重核同一部件、根、梢与接触范围。 Lionel Allorge · CC-BY-SA-3.0 · https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg"
+    }
+  ],
+  "views": [
+    {
+      "id": "full",
+      "width": 288,
+      "height": 640,
+      "view": [
+        0,
+        0,
+        450.0,
+        1000.0
+      ]
+    }
+  ],
+  "timeline": {
+    "start": 0,
+    "end": 2,
+    "fps": 12,
+    "includeEnd": true
+  },
+  "inspect": [
+    "left-shoe",
+    "path4418"
+  ],
+  "includeProject": true
+}

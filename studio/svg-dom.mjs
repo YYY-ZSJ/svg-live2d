@@ -14,6 +14,18 @@ export function transform(el,m) {
   if(m.every((v,i)=>Math.abs(v-[1,0,0,1,0,0][i])<1e-10)) el.removeAttribute('transform');
   else el.setAttribute('transform','matrix('+m.map(n=>+n.toFixed(8)).join(' ')+')');
 }
+// userSpaceOnUse percentages have no offset for an off-origin viewBox. Cover the visible SVG in the mask's local space.
+export function fitMaskViewport(svg,space,elements) {
+  const box=svg.viewBox.baseVal,toLocal=space.getScreenCTM().inverse().multiply(svg.getScreenCTM());
+  const xs=[],ys=[];
+  for(const x of [box.x,box.x+box.width])for(const y of [box.y,box.y+box.height]){
+    const p=new DOMPoint(x,y).matrixTransform(toLocal);xs.push(p.x);ys.push(p.y);
+  }
+  if(![...xs,...ys].every(Number.isFinite))return;
+  const x=Math.floor(Math.min(...xs))-1,y=Math.floor(Math.min(...ys))-1;
+  const bounds={x,y,width:Math.ceil(Math.max(...xs))-x+1,height:Math.ceil(Math.max(...ys))-y+1};
+  for(const [name,v] of Object.entries(bounds))for(const el of elements)if(el.getAttribute(name)!==String(v))el.setAttribute(name,v);
+}
 export function importDrawing(host, tree, view, resources, protectHierarchy=false) {
   const xml=svgXml(tree), parsed=new DOMParser().parseFromString(xml,'image/svg+xml');
   if(parsed.querySelector('parsererror')) throw Error('工程 SVG 无法解析');

@@ -1,11 +1,9 @@
-import {element,transform} from './svg-dom.mjs';
+import {element,fitMaskViewport,transform} from './svg-dom.mjs';
 import {smooth} from './geometry.mjs';
 const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
-const bounds={x:'-100%',y:'-100%',width:'300%',height:'300%'};
 function matteFor(node,defs,fresh){
-  const mask=element('mask',{id:fresh(),maskUnits:'userSpaceOnUse',...bounds});
-  mask.append(element('rect',{...bounds,fill:'white'}));defs.append(mask);
-  return {node,mask,patches:[]};
+  const mask=element('mask',{id:fresh(),maskUnits:'userSpaceOnUse'}),white=element('rect',{fill:'white'});
+  mask.append(white);defs.append(mask);return {node,mask,white,patches:[]};
 }
 export function bindOcclusion(rules,surfaces,get,defs,fresh,svg,reference=id=>id) {
   const mattes=new Map(), root=svg.getScreenCTM();
@@ -24,10 +22,10 @@ export function bindOcclusion(rules,surfaces,get,defs,fresh,svg,reference=id=>id
   });
   return (pose,enabled)=>{
     const weights=rules.map(r=>enabled?smooth((pose[r.driver]*r.direction-r.start)/(r.full-r.start)):0);
-    for(const {node,mask,patches} of mattes.values()){
+    for(const {node,mask,white,patches} of mattes.values()){
       const active=patches.some(p=>weights[p.i]>0);
       if(!active){node.removeAttribute('mask');continue;}
-      node.setAttribute('mask','url(#'+mask.id+')');
+      fitMaskViewport(svg,node,[mask,white]);node.setAttribute('mask','url(#'+mask.id+')');
       const inverse=node.getScreenCTM().inverse();
       for(const {i,group,use} of patches){
         group.setAttribute('opacity',enabled==='white-matte'?0:weights[i]);

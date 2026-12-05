@@ -1,0 +1,8 @@
+{
+  "chainHistory": 1,
+  "nearResidual": 1.4210854715202004e-14,
+  "unreachableResidual": 58.37537838521492,
+  "motionPixels": 3613,
+  "playerPairs": 5,
+  "playerMaxChannelError": 0
+}

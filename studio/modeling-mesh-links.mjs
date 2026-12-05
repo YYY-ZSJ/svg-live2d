@@ -2,12 +2,18 @@ import {at,invert,mul,unit} from './geometry.mjs';
 import {cageMotion} from './skin-surface.mjs';
 
 const contains=(a,b)=>a===b||a.slice(2).some(n=>Array.isArray(n)&&contains(n,b));
+export function meshLinkSource(rig,link){
+  const kind=link.sourceKind??'skin';
+  if(kind==='curve')return rig.curves?.find(c=>c.id===link.source);
+  if(kind==='skin')return rig.skins?.find(s=>s.id===link.source&&s.mesh);
+  throw Error('共享形变来源应为 skin 或 curve');
+}
 export function checkMeshLinks(rig,index,requireDrawing){
   const skins=rig.skins??[],links=rig.meshLinks??[],targets=new Set();
   for(const link of links){
-    requireDrawing(link.target);const master=skins.find(s=>s.id===link.source);
-    if(!master?.mesh)throw Error('链接材质需要已有主网格蒙皮 '+link.id);
-    const source=index.get(master.target),target=index.get(link.target);
+    requireDrawing(link.target);const master=meshLinkSource(rig,link);
+    if(!master)throw Error('链接材质需要已有主网格蒙皮或发束曲线 '+link.id);
+    requireDrawing(master.target);const source=index.get(master.target),target=index.get(link.target);
     if(targets.has(link.target)||contains(source,target)||contains(target,source))throw Error('链接材质与主网格需要独立绘制对象 '+link.target);
     targets.add(link.target);
     const own=[...skins,...(rig.curves??[]),...(rig.forms??[]),...(rig.physics??[])];

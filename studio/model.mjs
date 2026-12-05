@@ -10,6 +10,7 @@ import {transferKey} from './keyform-transfer.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
+import {planViewKey,validateViewShapes} from './view-shape.mjs';
 import {planViewCorrection,validateViewCorrections} from './view-commands.mjs';
 import {planExposure,validateExposure} from './exposure-commands.mjs';
 import {planSettings,validateView} from './project-settings.mjs';
@@ -69,7 +70,7 @@ function plan(model,index,cmd) {
     if (!Object.hasOwn(model.rig.parameters,cmd.name)) throw Error('参数轨道无效');
     return [{scope:'track',id:cmd.name,before:model.animation.tracks[cmd.name]??null,after:structuredClone(cmd.keys)}];
   }
-  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planStructure,planExposure,planViewCorrection,planResources,planInterop,planVector];
+  const handlers=[planSettings,planRig,planDriver,planMotion,planModeling,planStructure,planExposure,planViewCorrection,planViewKey,planResources,planInterop,planVector];
   let deltas;
   for(const handler of handlers){deltas=handler(model,index,cmd);if(deltas)break;}
   if (!deltas) throw Error('未知文档命令 '+cmd.op);
@@ -100,7 +101,7 @@ export function documentSession(model) {
   }
   function validate(auditSources=false) {
     syncIndex();validateView(model.view);checkedPose(model.rig,model.pose);validateBindings(model,index);
-    validateMotion(model,index);validateDrivers(model);validateModeling(model.rig,index,model.source.svg);checkStructure(model,index);validateResources(model);validateExposure(model,index);validateViewCorrections(model,index,auditSources);
+    validateMotion(model,index);validateDrivers(model);validateModeling(model.rig,index,model.source.svg);checkStructure(model,index);validateResources(model);validateExposure(model,index);validateViewCorrections(model,index,auditSources);validateViewShapes(model.rig);
   }
   validate(true);
   // Version 1 references, geometry and history have their original meaning in version 2.

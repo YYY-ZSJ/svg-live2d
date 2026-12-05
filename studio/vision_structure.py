@@ -93,6 +93,7 @@ def main():
     parser.add_argument("input",type=Path);parser.add_argument("output",type=Path)
     parser.add_argument("--project",type=Path,help="另存带候选和历史的工程")
     parser.add_argument("--general",action="store_true",help="仅使用全身解析和姿态权重")
+    parser.add_argument("--offline",action="store_true",help="使用本地校验过的解析与姿态权重，SVG 观察仅使用工程内资源")
     parser.add_argument("--max-side",type=int,default=640)
     parser.add_argument("--method",choices=["fine-only","material-consensus"],default="material-consensus")
     parser.add_argument("--baseline",type=Path,help="同次推理另存 fine-only 对照")
@@ -105,11 +106,13 @@ def main():
         rgb=load_rgb(args.input);h,w=rgb.shape[:2]
         if max(h,w)>args.max_side:
             rgb=np.asarray(Image.fromarray(rgb).resize(tuple(max(1,round(d*args.max_side/max(w,h))) for d in (w,h)),Image.Resampling.LANCZOS))
-        scene,arrays=analyze(rgb,Models(portrait=portrait,depth=False))
+        scene,arrays=analyze(rgb,Models(portrait=portrait,depth=False,offline=args.offline))
         m,codes,table=vectorize(args.input,rgb,arrays[2],arrays[1])
     else:
-        m=json.loads(args.input.read_text(encoding="utf8"));rgb,codes,table=grab(args.input,m["view"],args.max_side)
-        scene,arrays=analyze(rgb,Models(portrait=portrait,depth=False))
+        m=json.loads(args.input.read_text(encoding="utf8"))
+        models=Models(portrait=portrait,depth=False,offline=args.offline)
+        rgb,codes,table=grab(args.input,m["view"],args.max_side,offline=args.offline)
+        scene,arrays=analyze(rgb,models)
     digest=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint","-"],input=json.dumps(m,ensure_ascii=False).encode("utf8")))["sha256"]
     struct=evidence(m,rgb,codes,table,scene,arrays,args.method)
     struct["sourceFingerprint"]=digest

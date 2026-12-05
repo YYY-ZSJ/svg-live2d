@@ -1,4 +1,5 @@
 import {element} from './svg-dom.mjs';
+import {shiftKeys} from './motion-key-shift.mjs';
 
 const box={left:34,right:310,top:13,bottom:128};
 const clip01=x=>Math.max(0,Math.min(1,x));
@@ -27,7 +28,7 @@ function geometry(state,selected) {
   return {d:d+'H'+box.right,knots,tangents};
 }
 
-function paint(svg,state,selected) {
+function paint(svg,state,selected,chosen) {
   const {left,right,top,bottom}=box,{d,knots,tangents}=geometry(state,selected);
   const parts=[element('path',{d:'M'+left+' '+top+'V'+bottom+'H'+right,fill:'none',stroke:'#84939c'})];
   function label(x,y,text,anchor){
@@ -41,8 +42,11 @@ function paint(svg,state,selected) {
     parts.push(element('rect',{x:x-4,y:y-4,width:8,height:8,rx:1,fill:'#f3ab52',stroke:'#704b27',
       'data-curve-handle':index,role:'button','aria-label':(index?'末端':'起点')+'贝塞尔控制点'}));
   }
-  knots.forEach(([cx,cy],i)=>parts.push(element('circle',{cx,cy,r:i===selected?5:4,fill:i===selected?'#f9e19c':'#74b6bb',stroke:'#1b6069',
-    'data-curve-key':i,tabindex:0,role:'button','aria-label':state.keys[i][0]+' 秒，值 '+state.keys[i][1]})));
+  knots.forEach(([cx,cy],i)=>{
+    const active=chosen.has(state.keys[i][0]);
+    parts.push(element('circle',{cx,cy,r:active?5:4,fill:active?'#f9e19c':'#74b6bb',stroke:'#1b6069','aria-pressed':String(active),
+      'data-curve-key':i,tabindex:0,role:'button','aria-label':state.keys[i][0]+' 秒，值 '+state.keys[i][1]}));
+  });
   svg.replaceChildren(...parts);
 }
 
@@ -50,39 +54,51 @@ function dragResult(drag,point) {
   const {start,index,handle}=drag,{x,y,time,value}=chart(start),keys=start.keys.map(k=>[...k]);
   const [t,v,curve]=keys[index],p={time:t,value:v},base={op:'motion-key',name:start.name,clip:start.clip};
   if(handle===null){
-    p.time=time(point.x);p.value=value(point.y);
-    if(keys.some((k,i)=>i!==index&&k[0]===p.time))throw Error('目标时间已有关键帧');
-    keys[index]=[p.time,p.value,...keys[index].slice(2)];keys.sort((a,b)=>a[0]-b[0]);
-    const commands=[];
-    if(p.time!==t)commands.push({op:'motion-key-move',name:start.name,clip:start.clip,time:t,to:p.time});
-    if(p.value!==v)commands.push({...base,...p});
-    return {keys,selected:keys.findIndex(k=>k[0]===p.time),commands};
+    let dt=time(point.x)-t,dv=value(point.y)-v;
+    for(const [kt,kv] of keys)if(drag.chosen.has(kt)){
+      dt=Math.max(-kt,Math.min(start.duration-kt,dt));dv=Math.max(start.min-kv,Math.min(start.max-kv,dv));
+    }
+    const moved=shiftKeys(keys,[...drag.chosen],dt,dv,start),anchor=moved.moved.get(t);
+    const items=[...drag.chosen].map(time=>({name:start.name,time}));
+    return {keys:moved.keys,selected:moved.keys.findIndex(k=>k[0]===anchor),chosen:new Set(moved.moved.values()),
+      commands:dt===0&&dv===0?[]:[{op:'motion-keys-shift',clip:start.clip,items,dt,dv}]};
   }
   const [end,next]=keys[index+1],h=[...handles(curve)],j=2*handle;
   h[j]=rounded(clip01((point.x-x(t))/(x(end)-x(t))));h[j+1]=rounded(clip01((point.y-y(v))/(y(next)-y(v))));
   keys[index]=[t,v,h];
-  return {keys,selected:index,commands:[{...base,...p,curve:h}]};
+  return {keys,selected:index,chosen:drag.chosen,commands:[{...base,...p,curve:h}]};
 }
 
 export function mountMotionGraph({host,read,dispatch,notify,onSelect}) {
   const svg=element('svg',{viewBox:'0 0 320 150',tabindex:0,'aria-label':'参数曲线编辑器','data-curve':'graph'});
   svg.style.cssText='display:block;width:100%;touch-action:none;user-select:none;cursor:crosshair';
   const readout=document.createElement('output');readout.setAttribute('data-curve','status');host.append(svg,readout);
-  let time=null,drag=null;
+  let time=null,drag=null,owner=null,chosen=new Set();
   function refresh(){
     const s=read();if(!s){svg.replaceChildren();readout.textContent='';return;}
+    const id=JSON.stringify([s.clip,s.name]);if(owner!==id){owner=id;time=null;chosen.clear();}
+    const times=new Set(s.keys.map(k=>k[0]));chosen=new Set([...chosen].filter(t=>times.has(t)));
     const found=s.keys.findIndex(k=>k[0]===time),i=found>=0?found:0;time=s.keys[i]?.[0]??null;
-    paint(svg,s,i);readout.textContent=s.keys.length?'拖动圆点调整关键帧，拖动方点调整切线。':'这条轨道还没有关键帧。';
+    if(!chosen.size&&time!==null)chosen.add(time);
+    paint(svg,s,i,chosen);readout.textContent=s.keys.length?'已选 '+chosen.size+' 帧。Ctrl 点选，Shift 连选；拖动圆点平移，方点调整切线。':'这条轨道还没有关键帧。';
   }
-  function choose(t){time=t;refresh();}
+  function choose(t,selection=new Set([t])){time=t;chosen=selection;refresh();}
   function reset(){if(drag&&svg.hasPointerCapture(drag.pointer))svg.releasePointerCapture(drag.pointer);drag=null;refresh();}
   svg.onpointerdown=e=>{
     const marker=e.target.closest('[data-curve-key],[data-curve-handle]'),s=read();if(!marker||!s||e.button!==0)return;
     const handle=marker.hasAttribute('data-curve-handle')?Number(marker.dataset.curveHandle):null;
     const index=handle===null?Number(marker.dataset.curveKey):s.keys.findIndex(k=>k[0]===time);
     if(index<0)return;
-    e.preventDefault();svg.focus({preventScroll:true});svg.setPointerCapture(e.pointerId);
-    time=s.keys[index][0];drag={start:s,index,handle,pointer:e.pointerId,x:e.clientX,y:e.clientY,changed:false};paint(svg,s,index);
+    e.preventDefault();svg.focus({preventScroll:true});
+    const target=s.keys[index][0],multi=e.ctrlKey||e.metaKey||e.shiftKey;
+    if(handle===null){
+      if(e.shiftKey&&time!==null)for(const [t] of s.keys){if(t>=Math.min(time,target)&&t<=Math.max(time,target))chosen.add(t);}
+      else if(e.ctrlKey||e.metaKey){
+        if(chosen.has(target)&&chosen.size>1){chosen.delete(target);choose([...chosen].at(-1),chosen);return;}chosen.add(target);
+      }else if(!chosen.has(target))chosen=new Set([target]);
+    }
+    svg.setPointerCapture(e.pointerId);time=target;
+    drag={start:s,index,handle,pointer:e.pointerId,x:e.clientX,y:e.clientY,changed:false,chosen:new Set(chosen),multi};paint(svg,s,index,chosen);
   };
   function move(e) {
     if(!drag||e.pointerId!==drag.pointer)return;
@@ -90,19 +106,19 @@ export function mountMotionGraph({host,read,dispatch,notify,onSelect}) {
     if(!drag.changed)return;
     const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     try{
-      const result=dragResult(drag,point);drag.result=result;drag.error=null;paint(svg,{...drag.start,keys:result.keys},result.selected);
+      const result=dragResult(drag,point);drag.result=result;drag.error=null;paint(svg,{...drag.start,keys:result.keys},result.selected,result.chosen);
       const [t,v]=result.keys[result.selected];readout.textContent=t+' s · '+v;
     }catch(error){drag.result=null;drag.error=error.message;readout.textContent=error.message;}
   }
   svg.onpointermove=move;
   svg.onpointerup=async e=>{
     if(!drag||e.pointerId!==drag.pointer)return;
-    move(e);const {start,index,changed,result,error}=drag;reset();
-    if(!changed){choose(start.keys[index][0]);onSelect(start.keys[index]);return;}
+    move(e);const {start,index,changed,result,error,multi}=drag;reset();
+    if(!changed){const k=start.keys[index];choose(k[0],multi?chosen:new Set([k[0]]));onSelect(k);return;}
     if(error){notify(error);return;}if(!result?.commands.length)return;
     try{
       await dispatch({op:'batch',commands:result.commands,expectRevision:start.revision});
-      const key=result.keys[result.selected];choose(key[0]);onSelect(key);
+      const key=result.keys[result.selected];choose(key[0],result.chosen);onSelect(key);
     }catch(error){notify(error.message);refresh();}
   };
   svg.onpointercancel=reset;

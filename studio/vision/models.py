@@ -42,12 +42,12 @@ def foreground_box(foreground):
 
 
 class Models:
-    def __init__(self, portrait=False, depth=False):
+    def __init__(self, portrait=False, depth=False, *, offline=False):
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 4
         opts.inter_op_num_threads = 1
         self.parsing, self.pose = [
-            ort.InferenceSession(str(checkpoint(name)), opts, providers=["CPUExecutionProvider"])
+            ort.InferenceSession(str(checkpoint(name, offline=offline)), opts, providers=["CPUExecutionProvider"])
             for name in ("parsing.onnx", "pose.onnx")]
         self.portrait = None
         if portrait:
@@ -59,7 +59,7 @@ class Models:
         self.depth = None
         if depth:
             from depth_cues import Depth
-            self.depth = Depth(checkpoint("depth.onnx"), opts)
+            self.depth = Depth(checkpoint("depth.onnx", offline=offline), opts)
 
     def probabilities(self, rgb):
         small = Image.fromarray(rgb).resize((512, 512), Image.Resampling.BILINEAR)

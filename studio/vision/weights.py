@@ -26,12 +26,17 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def checkpoint(name, cache=CACHE):
+def checkpoint(name, cache=CACHE, *, offline=False):
     url, expected = FILES[name]
-    cache.mkdir(parents=True, exist_ok=True)
     target = cache / name
-    if target.is_file() and digest(target) == expected:
-        return target
+    if target.is_file():
+        if digest(target) == expected:
+            return target
+        if offline:
+            raise ValueError(f"离线权重 {target} 的 SHA-256 不符，期望 {expected}")
+    elif offline:
+        raise FileNotFoundError(f"缺少离线权重 {target}，请准备已校验的文件或设置 PUPPET_MODEL_DIR。")
+    cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=cache) as scratch:
         download = Path(scratch) / "download"
         with urllib.request.urlopen(url, timeout=90) as response, download.open("wb") as out:

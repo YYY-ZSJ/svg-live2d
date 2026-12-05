@@ -1,5 +1,7 @@
-import {unit,mul,invert,at,rotate,surfaceMatrix,strandMatrix} from './geometry.mjs';
+import {unit,mul,invert,at,rotate,strandMatrix} from './geometry.mjs';
 import {element,wrap,transform,importDrawing} from './svg-dom.mjs';
+import {surfaceCameras,projectSurface} from './projection-stack.mjs';
+import {viewKeys} from './view-shape.mjs';
 import {mountGaze} from './gaze.mjs';
 import {bindEye} from './eyelids.mjs';
 import {checkedPose,indexTree} from './model.mjs';
@@ -41,7 +43,7 @@ export function mountDrawing(host,model) {
   };
   const boneMembers=(rig.bone?.members??[]).map(id=>{const el=wrapBound(get(id));return {el,basis:localSpace(el)};});
   const islands=collectDrawIslands(svg,rig,get,uses);
-  const surfaces=rig.surfaces.map(s=>({...s,elements:islands.has(s.id)?[islands.get(s.id)]:s.targets.map(id=>wrapBound(get(id)))}));
+  const surfaces=rig.surfaces.map(s=>({...s,cameras:surfaceCameras(rig,s),correct:viewKeys(rig,s.id),elements:islands.has(s.id)?[islands.get(s.id)]:s.targets.map(id=>wrapBound(get(id)))}));
   for(const s of surfaces) s.bases=s.elements.map(localSpace);
   const hair=rig.strands.map(def=>{
     const s=rest('strand',def),node=get(s.target),el=wrapBound(node);
@@ -67,7 +69,7 @@ export function mountDrawing(host,model) {
     const p=resolveDrivers(rig,{...model.pose,...checkedPose(rig,pose)});
     const bone=rig.bone?rotate(rig.bone.pivot,p[rig.bone.roll]):unit;
     for(const {el,basis} of boneMembers) transform(el,toParent(bone,basis));
-    const planes=new Map(surfaces.map(s=>[s.id,surfaceMatrix(rig.projection,s,p)])), landmarks={};
+    const planes=new Map(surfaces.map(s=>{const plane=projectSurface(s.cameras,s,p);return [s.id,s.correct?mul(plane,s.correct(p)):plane];})), landmarks={};
     for(const s of surfaces) {
       const matrix=planes.get(s.id);
       const local=s.parent?mul(invert(planes.get(s.parent)),matrix):matrix;

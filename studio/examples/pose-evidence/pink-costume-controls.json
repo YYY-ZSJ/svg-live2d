@@ -1,0 +1,205 @@
+{
+  "op": "batch",
+  "commands": [
+    {
+      "op": "param.set",
+      "id": "bodyYaw",
+      "value": {
+        "min": -10,
+        "max": 10,
+        "label": "bodyYaw",
+        "unit": "",
+        "default": 0
+      }
+    },
+    {
+      "op": "param.set",
+      "id": "bodyPitch",
+      "value": {
+        "min": -5,
+        "max": 5,
+        "label": "bodyPitch",
+        "unit": "",
+        "default": 0
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "view",
+      "value": {
+        "id": "body-view",
+        "yaw": "bodyYaw",
+        "pitch": "bodyPitch",
+        "origin": [
+          550,
+          790
+        ],
+        "focal": 2000
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "face",
+        "targets": [
+          "face"
+        ],
+        "center": [
+          543,
+          316
+        ],
+        "depth": 29,
+        "slope": [
+          0.11,
+          -0.04
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "eyePlane",
+        "targets": [
+          "eyes"
+        ],
+        "center": [
+          552,
+          329
+        ],
+        "depth": 46,
+        "slope": [
+          0.22,
+          -0.04
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "lips",
+        "targets": [
+          "mouth"
+        ],
+        "center": [
+          542,
+          414
+        ],
+        "depth": 43,
+        "slope": [
+          0.13,
+          -0.06
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "fringe",
+        "targets": [
+          "fringe",
+          "ahoge"
+        ],
+        "center": [
+          513,
+          236
+        ],
+        "depth": 45,
+        "slope": [
+          0.12,
+          -0.01
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "bow",
+        "targets": [
+          "bow",
+          "ribbons"
+        ],
+        "center": [
+          650,
+          168
+        ],
+        "depth": 31,
+        "slope": [
+          -0.12,
+          0.01
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "tail",
+        "targets": [
+          "tail_left",
+          "tail_right"
+        ],
+        "center": [
+          558,
+          300
+        ],
+        "depth": 4,
+        "slope": [
+          0.04,
+          -0.01
+        ],
+        "views": [
+          "body-view",
+          "@project"
+        ]
+      }
+    },
+    {
+      "op": "binding.set",
+      "kind": "surface",
+      "value": {
+        "id": "garment",
+        "targets": [
+          "body",
+          "neck"
+        ],
+        "center": [
+          554,
+          601
+        ],
+        "depth": 7,
+        "slope": [
+          0.035,
+          -0.02
+        ],
+        "views": [
+          "body-view"
+        ]
+      }
+    }
+  ]
+}

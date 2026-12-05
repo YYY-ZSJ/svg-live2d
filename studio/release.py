@@ -82,7 +82,7 @@ def copy_source(root):
     if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
     for path in sorted(HERE.iterdir()):
         if not path.is_file():continue
-        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json'}:
+        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json','structure-native-probe.js'}:
             shutil.copyfile(path,target/path.name)
     for area in ('vision','examples'):
         for path in (HERE/area).rglob('*'):

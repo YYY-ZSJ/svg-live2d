@@ -11,6 +11,7 @@ export function checkCurveDefinitions(rig,index,checkCage) {
   for (const c of curves){
     require(['g','path','use','polygon','polyline','rect','ellipse','circle'].includes(index.get(c.target)?.[0]),'绘制对象 '+c.target);
     require(Array.isArray(c.spine)&&c.spine.length>=3&&c.spine.every((p,i)=>pair(p)&&(!i||Math.hypot(p[0]-c.spine[i-1][0],p[1]-c.spine[i-1][1])>1e-8)),c.id+' 需要至少三个不同的连续节点');
+    if(c.spineSource!=null)require(index.has(c.spineSource),'中线来源已移除，请改选源路径并重新绑定 '+c.spineSource);
     require(c.space==null||c.space==='svg-rest','坐标系');
     require(Array.isArray(c.widths)&&c.widths.every(p=>pair(p)&&p[1]>0)&&stations(c.widths.map(p=>p[0])),'截面半宽');
     require(c.caps==null||pair(c.caps)&&c.caps.every(v=>v>=0),'根梢端盖长度');

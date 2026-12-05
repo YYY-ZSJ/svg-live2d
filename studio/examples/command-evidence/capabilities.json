@@ -1,0 +1,37 @@
+{
+  "fileOperations": 129,
+  "offline": {
+    "editor": {
+      "operations": 129,
+      "queries": 23,
+      "previewAndRestore": [
+        "blue",
+        "red",
+        1
+      ]
+    },
+    "player": {
+      "operations": 129,
+      "queries": 23,
+      "previewAndRestore": [
+        "blue",
+        "red",
+        1
+      ]
+    }
+  },
+  "httpOperations": 134,
+  "httpOnly": [
+    "structure.fromRaster",
+    "structure.nativeMeasure",
+    "structure.reviewPaint",
+    "structure.vision",
+    "transport"
+  ],
+  "objectAndResourcesAcrossClients": true,
+  "staleRevision": 409,
+  "missingBinding": "请先建立绑定 missing",
+  "sourceDigestBefore": "0865bb79dad534e3845891ae9de9e8db52f54970c1ec50719ec178cbde79c236",
+  "sourceDigestAfter": "3f526882f6aad6ef9d5a288578a9a0bc218197aca9eb9030f1a69f644da7b13a",
+  "undoRedoAndPreview": true
+}

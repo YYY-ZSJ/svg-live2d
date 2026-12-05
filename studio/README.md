@@ -11,7 +11,10 @@ node studio/cli.mjs layers studio/examples/mouse-head.svgrig.json '{"term":"hair
 node studio/cli.mjs selection ./角色.svgrig.json
 '{"op":"selection.set","ids":["A","B"]}' | node studio/cli.mjs live http://127.0.0.1:4173 -
 node studio/cli.mjs recover ./角色.svgrig.json ./从备份恢复的角色.svgrig.json
+node studio/cli.mjs recover ./角色.svgrig.json ./接着编辑的角色.svgrig.json --latest-valid
 ```
+
+写入程序中断且文件仍提示已有写入锁时，使用 `--latest-valid` 将通过文档和资源校验的当前工程另存到一个新文件；当前工程损坏时会尝试上一版。命令结果中的 `source` 标明实际取自 `current` 或 `backup`，`rejected` 给出放弃当前文件的具体原因。恢复目的文件必须是新路径。旧锁仍保护原文件，后续可直接编辑恢复出的工程。
 
 选区中的 A、B 需替换为当前工程的对象 ID。选区状态使用独立序号，图稿历史只记录文档编辑。通过 `GET /api/selection` 或 `studio.getSelection()` 查询玩家和编辑器收到的同一选区。对一组参数使用 `driver.set` 时，时间轴先求输入参数，再按依赖顺序计算目标参数，随后驱动关键形、骨和物理。解除映射可恢复该目标保存的手动值；有独立动画轨道的目标会提示冲突。[真实角色的参数与骨骼组合](examples/holdout/wikipe/README.md)
 
@@ -95,3 +98,5 @@ python -B -X utf8 studio/test_release.py ./Studio.zip ./发行验收.json
 ### 半透明部件交叉
 
 图层树多选原稿中先后绘制的两个相邻兄弟片段，在「局部交叉绘序」使用选区，填写同一父组局部坐标中的矩形、参数与生效区间。每条规则指定一个局部，相同的两片可在多处穿插。命令 `binding.set` 的 `kind` 为 `crossing`，`value` 包含 `id,parent,lower,upper,region,parameter,range`。两个原生画序的互补覆盖按预乘值合成，原有源路径和绑定仍可修改。普通 source-over 透明图层、相邻画序及局部矩形已验证。[同件混合工程](modeling-evidence/mixed-crossing.svgrig.json) · [独立像素与物理测量](modeling-evidence/mixed-crossing.json)
+
+「头身分层投影」可分配多个局部视角，头部与躯干分别控制。「关键视角风格修正」可在选定角度调整下颌、嘴、眼部或发际线的局部形状，直接预览组合动作。[可编辑工程、视频和复核命令](examples/pose-evidence/README.md)

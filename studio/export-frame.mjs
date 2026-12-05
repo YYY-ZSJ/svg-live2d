@@ -40,19 +40,20 @@ export async function openExportFrame(model,options) {
     if([...svg.querySelectorAll('style')].some(n=>/@import\b/i.test(n.textContent)))throw Error('导出独立文件需要把外部样式表并入源 SVG');
     await doc.fonts.ready;
     const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-    const ctx=canvas.getContext('2d',{willReadFrequently:options.format==='gif'});
-    function xml(time,pose){
-      if(time!=null){if(!Number.isFinite(time)||time<0||time>model.animation.duration)throw Error('停帧时间超出工程时间轴');drawing.draw(sampleAuthoredMotion(model,time),{animation:true,time});}
-      else drawing.draw(pose??model.pose);
-      return staticXml(svg,width,height);
+    const ctx=canvas.getContext('2d',{willReadFrequently:options.format==='gif'||options.readPixels===true});let report;
+    function render(time,pose,inspectGeometry=false){
+      if(time!=null){if(!Number.isFinite(time)||time<0||time>model.animation.duration)throw Error('停帧时间超出工程时间轴');report=drawing.draw(sampleAuthoredMotion(model,time),{animation:true,time,inspectGeometry});}
+      else report=drawing.draw(pose??model.pose,{inspectGeometry});
+      return report;
     }
+    function xml(time,pose){render(time,pose);return staticXml(svg,width,height);}
     async function pixels(time,pose){
       const url=URL.createObjectURL(new Blob([xml(time,pose)],{type:'image/svg+xml;charset=utf-8'})),image=new Image();
       try{image.src=url;await image.decode();ctx.clearRect(0,0,width,height);ctx.drawImage(image,0,0);}
       finally{URL.revokeObjectURL(url);}
       return canvas;
     }
-    return {xml,pixels,view,width,height,close:()=>frame.remove()};
+    return {svg,render,xml,pixels,view,width,height,observe:()=>report,close:()=>frame.remove()};
   }catch(error){frame.remove();throw error;}
 }
 

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "commands": [
+    {
+      "op": "batch",
+      "commands": [
+        {
+          "op": "skeleton.set",
+          "value": {
+            "id": "ankle-guide",
+            "parent": null,
+            "x": 110.9375,
+            "y": 903.125,
+            "angle": 142.54942176826327,
+            "length": 92.50475072259803,
+            "drivers": {
+              "angle": [
+                {
+                  "parameter": "sway",
+                  "gain": 1
+                }
+              ]
+            },
+            "evidence": "local-review"
+          }
+        },
+        {
+          "op": "skeleton.set",
+          "value": {
+            "id": "reflected-guide",
+            "parent": null,
+            "x": 110.9375,
+            "y": 903.125,
+            "angle": 142.54942176826327,
+            "length": 92.50475072259803,
+            "drivers": {
+              "angle": [
+                {
+                  "parameter": "sway",
+                  "gain": -1
+                }
+              ]
+            },
+            "evidence": "local-review"
+          }
+        },
+        {
+          "op": "constraint.set",
+          "value": {
+            "id": "toe-goal",
+            "type": "ik",
+            "bones": [
+              "auto/review/buckled-shoe"
+            ],
+            "targetBone": "ankle-guide",
+            "target": [
+              92.50475072259803,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "op": "batch",
+      "commands": [
+        {
+          "op": "constraint.set",
+          "value": {
+            "id": "late-copy",
+            "type": "copy",
+            "bone": "ankle-guide",
+            "from": "reflected-guide",
+            "channels": [
+              "angle"
+            ]
+          }
+        },
+        {
+          "op": "form.key",
+          "id": "shape-correction",
+          "at": [
+            1
+          ],
+          "value": {
+            "scale": [
+              0.955,
+              1.025
+            ],
+            "move": [
+              8,
+              -6
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "start": 0,
+    "end": 2,
+    "fps": 8,
+    "includeEnd": true
+  },
+  "audit": {
+    "tolerance": 0.01,
+    "contacts": [
+      {
+        "id": "ankle-painted-root",
+        "a": {
+          "target": "left-shoe",
+          "point": [
+            220.5876127784083,
+            945.4415077027069
+          ]
+        },
+        "b": {
+          "bone": "auto/review/buckled-shoe",
+          "point": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  }
+}

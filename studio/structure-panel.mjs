@@ -1,5 +1,7 @@
 import {readBase64File} from './import-browser.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
+import {addStructureComparison} from './structure-compare-panel.mjs';
+import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs}) {
   const panel=document.createElement('details');
@@ -8,12 +10,14 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
   const list=()=>model().structure?.parts??[], item=()=>list().find(p=>p.id===parts.value);
+  let comparison,native;
   function detail() {
     const p=item();
     field('evidence').textContent=p?[p.status,p.evidence.join(' · '),p.confirmation?.note].filter(Boolean).join(' · '):'尚无候选';
     field('axis').replaceChildren(new Option('当前轴或范围轴',''),...(p?.anchorCandidates??[]).map((v,i)=>new Option(v.basis,String(i))));
     if(p){kind.value=p.kind;field('owner').value=p.owner??'';}
     for(const k of ['confirm','reject','bind','preview'])field(k).disabled=!p;
+    comparison?.();
   }
   function refresh(){
     const id=parts.value;
@@ -23,7 +27,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     field('link').replaceChildren(...links.map((c,i)=>new Option([c.part,c.type,c.owner,c.status].filter(Boolean).join(' · '),String(i))));
     if(prev&&links[Number(prev)])field('link').value=prev;
     field('acceptlink').disabled=field('rejectlink').disabled=!links.length;
-    detail();
+    detail();native?.();
   }
   function action(name,fn){field(name).onclick=async()=>{try{await fn();refresh();}catch(e){notify(e.message);}};}
   action('scan',()=>dispatch({op:'structure.analyze'}));action('load',()=>file.click());
@@ -72,9 +76,12 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const controlLabel=document.createElement('label'),control=document.createElement('select');
   controlLabel.append('绑定方式',control);control.append(new Option('刚性骨','rigid'),new Option('沿静止中线弯曲','curve'));
   field('driver').closest('label').before(controlLabel);
+  comparison=addStructureComparison(panel,{model,part:item,parameter:()=>field('driver').value.trim()||'motion',control:()=>control.value,note:()=>field('note').value,dispatch,notify});
+  control.onchange=field('driver').onchange=comparison;
   const proposal=()=>({op:'structure.bind',id:parts.value,parameter:field('driver').value,control:control.value});
   action('preview',()=>preview(proposal()));action('bind',()=>dispatch(proposal()));action('return',restore);
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
+  native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
   refresh();return refresh;
 }

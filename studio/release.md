@@ -44,3 +44,19 @@ node --test studio/test_resources.mjs
 接口范例 `{"op":"resource-set","uri":"art/ink.png","mime":"image/png","data":"…文件字节的 base64…"}` 接受可选的 `sha256`。`{"op":"resource-attach","id":"image1","uri":"art/ink.png"}` 为现有图像切换内容，`uri:null` 可解除。`{"op":"resource-remove","uri":"art/ink.png"}` 删除表项。浏览器内调用 `studio.resources("art/ink.png")` 可读取 MIME、字节数、SHA-256 和源 SVG 引用 ID。随包代码包含 `studio/vision` 的视觉分析模块和依赖清单。历史回归素材可按文件名在源码仓库核对。[示例工程与研究素材](https://github.com/YYY-ZSJ/svg-live2d/tree/main/studio/examples)
 
 在正式发行的五个工程上，验收固定每个画幅的长边为 384 px，短边按原比例计算。程序记录开始、中途和结束时的 RGB 摘要，并比较编辑器与播放器。保存后在新页面直接读取停帧，验证已保存的视图和求值状态。ZIP 和原生源工程另有独立 SHA-256，断网请求数与实际浏览器版本写入验收记录。[发行包及验收记录](../examples/studio-2d5/README.md)
+
+## 中断写入与可选依赖
+
+从仓库根运行以下命令。第一项会实际终止测试工程的写入进程，第二项分别验证缺失、损坏和可用的本地依赖。
+
+```powershell
+python studio/test_disk_recovery.py
+python studio/test_optional_dependencies.py
+node studio/cli.mjs analyze studio/examples/crystal.svgrig.json ./候选.json --offline --general
+```
+
+`recover 原工程 新文件 --latest-valid` 优先取当前完整工程，再尝试上一有效备份。两份都无法验证时会分别报出原因。普通 `recover` 继续用上一版。恢复前先写同目录临时文件，再独占发布；本轮 Windows NTFS 验证了发布前终止时目标仍不存在。不能创建硬链接的文件系统会回退到独占复制，复制时的掉电行为尚未实测。[Node 文件系统接口](https://nodejs.org/api/fs.html#fslinksyncexistingpath-newpath)
+
+实测覆盖首次生成备份前、主文件原子替换前和替换后强制终止三个时刻，恢复文件与选中的有效版本逐字节一致。随后对恢复副本编辑和撤销均成功。损坏 JSON、错误骨绑定、资源摘要失配、过期事务、竞争恢复到同名文件，以及构建坏工程覆盖已有发行包均有回归。已验证篡改 ZIP 内的工程会报告具体文件。
+
+视觉分析的 `--offline` 使用本地检查过 SHA-256 的公开解析和姿态权重，历史单独转换的头像权重由用户提供。SVG 引用的外置素材须已纳入工程资源表。实测空缓存和损坏缓存均给出对应错误；在有权重的机器上运行 Crystal 回归，代理请求为零。有完整工程资源时也验证了停用网络后保留原 HTTP URI 的图片仍能产生正确颜色和对象 ID。该测试只核实依赖和输入来源。MP4 缺少 FFmpeg 时在抓帧前给出提示；本机使用已有 FFmpeg、FFprobe 实际导出并读回三帧 H.264 和 AAC。依赖完整性和可选模型仍需在目标机器上分别检验。

@@ -1,4 +1,4 @@
-import {element,wrap} from './svg-dom.mjs';
+import {element,fitMaskViewport,wrap} from './svg-dom.mjs';
 import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
 
 function branch(parent,node){
@@ -33,12 +33,7 @@ function mountPair(svg,parent,low,high,defs,fresh,lowId,highId){
       else{pair.style.isolation='isolate';normal.setAttribute('mask','url(#'+outside.id+')');alternate.removeAttribute('display');}
     }
     if(!selected.length)return;
-    // The complement covers the actual viewport expressed in the moving parent's local coordinates.
-    const rect=svg.viewBox.baseVal,local=parent.getScreenCTM().inverse().multiply(svg.getScreenCTM());
-    const corners=[rect.x,rect.x+rect.width].flatMap(x=>[rect.y,rect.y+rect.height].map(y=>new DOMPoint(x,y).matrixTransform(local)));
-    const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y),x=Math.floor(Math.min(...xs))-1,y=Math.floor(Math.min(...ys))-1;
-    const bounds={x,y,width:Math.ceil(Math.max(...xs))-x+1,height:Math.ceil(Math.max(...ys))-y+1};
-    for(const [name,value] of Object.entries(bounds))for(const el of [inside,outside,white])if(el.getAttribute(name)!==String(value))el.setAttribute(name,String(value));
+    fitMaskViewport(svg,parent,[inside,outside,white]);
   };
 }
 

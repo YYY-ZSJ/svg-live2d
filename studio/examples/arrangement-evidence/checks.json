@@ -1,0 +1,52 @@
+{
+  "curve": {
+    "delta": [
+      0.20000000000000007,
+      0.9999990000000001
+    ],
+    "tangentBefore": [
+      0.15,
+      0.2,
+      0.9,
+      0.8
+    ],
+    "tangentAfter": [
+      0.200001,
+      0.249999,
+      0.9,
+      0.8
+    ]
+  },
+  "arrangement": {
+    "multiTrackShift": 0.15000099999999994,
+    "marker": {
+      "id": "event_1",
+      "name": "抬头",
+      "time": 1.850001
+    },
+    "layers": [
+      "second",
+      "first"
+    ],
+    "shiftedStart": 0.699997,
+    "rollBeforeAfter": [
+      -4,
+      1.5404368019397898
+    ]
+  },
+  "events": [
+    {
+      "elapsed": 1.850001,
+      "at": 1.850001,
+      "cycle": 0,
+      "id": "event_1",
+      "name": "抬头",
+      "time": 1.850001,
+      "payload": null,
+      "clip": null,
+      "layer": null,
+      "direction": 1
+    }
+  ],
+  "saveReopenPoseCount": 7
+}

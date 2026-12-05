@@ -8,6 +8,8 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
   const id=field(panel,'附件或材质 ID',tag('input')),type=field(panel,'附件类型',tag('select'));
   for(const [k,v] of [['point','随骨点'],['bounds','随骨多边形'],['clip','SVG 裁剪或蒙版']])type.add(new Option(v,k));
   const target=field(panel,'附件或材质 SVG 对象',tag('input')),pick=tag('button','采用所选 SVG 对象');panel.append(pick);
+  const sourceKind=field(panel,'材质形变来源',tag('select'));
+  sourceKind.add(new Option('蒙皮网格','skin'));sourceKind.add(new Option('发束曲线','curve'));
   const master=field(panel,'共享主网格',tag('select')),resource=field(panel,'裁剪或蒙版资源',tag('select'));
   const bone=field(panel,'附件运动骨',tag('select')),points=field(panel,'附件局部坐标',tag('input')),angle=field(panel,'点附件方向',tag('input'));
   angle.type='number';angle.step='any';
@@ -17,10 +19,15 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
   const hide=(e,value)=>{e.parentElement.hidden=value;};
   function toggle(){
     const linked=category==='meshLink',clip=!linked&&type.value==='clip';
-    hide(type,linked);hide(master,!linked);hide(target,!linked&&!clip);pick.hidden=!linked&&!clip;hide(resource,!clip);
+    hide(type,linked);hide(sourceKind,!linked);hide(master,!linked);hide(target,!linked&&!clip);pick.hidden=!linked&&!clip;hide(resource,!clip);
     hide(bone,linked||clip);hide(points,linked||clip);hide(angle,linked||type.value!=='point');
     hide(slot,linked);hide(choice,linked||!slot.value);
   }
+  function masters(value){
+    const rig=model().rig,sources=sourceKind.value==='curve'?rig.curves??[]:(rig.skins??[]).filter(s=>s.mesh);
+    options(master,sources.map(s=>s.id),value);
+  }
+  sourceKind.onchange=()=>masters();
   function setChoice(v){const s=(model().rig.slots??[]).find(x=>x.id===slot.value);options(choice,Object.keys(s?.choices??{}),v);toggle();}
   slot.onchange=()=>setChoice();type.onchange=()=>{points.value=type.value==='point'?'[0,0]':'[[0,0],[12,0],[0,8]]';toggle();};
   pick.onclick=()=>{target.value=selected()??'';};
@@ -29,6 +36,7 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
       let value;
       if(category==='meshLink'){
         value={...editing,id:id.value,target:target.value,source:master.value};
+        if(sourceKind.value==='curve')value.sourceKind='curve';else delete value.sourceKind;
       }else{
         value={id:id.value,kind:type.value};
         if(slot.value)value.when={slot:slot.value,choice:choice.value};
@@ -49,7 +57,7 @@ export function mountAttachmentPanel(host,{model,index,selected,dispatch,notify,
     panel.hidden=!['attachment','meshLink'].includes(kind);if(panel.hidden)return;
     if(kind===category&&editing===item)return;category=kind;editing=item;
     id.value=item?.id??'';target.value=item?.target??selected()??'';
-    type.value=item?.kind??'point';options(master,(model().rig.skins??[]).filter(s=>s.mesh).map(s=>s.id),item?.source);
+    type.value=item?.kind??'point';sourceKind.value=item?.sourceKind??'skin';masters(item?.source);
     options(resource,[...index()].filter(([,node])=>['mask','clipPath'].includes(node[0])).map(([key])=>key),item?.resource);
     options(bone,(model().rig.bones??[]).map(b=>b.id),item?.bone??'','SVG 根坐标');points.value=JSON.stringify(item?.point??item?.points??[0,0]);angle.value=item?.angle??0;
     options(slot,(model().rig.slots??[]).map(s=>s.id),item?.when?.slot??'','始终启用');setChoice(item?.when?.choice);live.textContent='';report(observe());

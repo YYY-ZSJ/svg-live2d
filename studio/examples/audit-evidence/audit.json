@@ -1,0 +1,147 @@
+{
+  "shoe": {
+    "samples": 17,
+    "failures": [
+      {
+        "code": "ik-after-constraint",
+        "id": "toe-goal",
+        "firstTime": 0.125,
+        "peakTime": 0.5,
+        "peakError": 19.33875887598103,
+        "unit": "svg",
+        "sampleCount": 14
+      },
+      {
+        "code": "contact-gap",
+        "id": "ankle-painted-root",
+        "firstTime": 0.125,
+        "peakTime": 0.375,
+        "peakError": 10.539030053031194,
+        "unit": "svg",
+        "sampleCount": 8
+      }
+    ],
+    "ikAtPeak": {
+      "code": "ik-after-constraint",
+      "id": "toe-goal",
+      "error": 19.33875887598103,
+      "unit": "svg",
+      "atSolve": {
+        "target": [
+          32.02257225008694,
+          951.3905475932471
+        ],
+        "tip": [
+          32.02257225008694,
+          951.3905475932471
+        ],
+        "error": 0
+      },
+      "final": {
+        "target": [
+          43.78202436769794,
+          966.7431656356837
+        ],
+        "tip": [
+          32.02257225008694,
+          951.3905475932471
+        ],
+        "error": 19.33875887598103
+      },
+      "changedBy": [
+        {
+          "id": "late-copy",
+          "order": 1,
+          "tipShift": 0,
+          "targetShift": 19.33875887598103,
+          "error": 19.33875887598103
+        }
+      ]
+    },
+    "contactAtPeak": {
+      "code": "contact-gap",
+      "id": "ankle-painted-root",
+      "firstTime": 0.125,
+      "peakTime": 0.375,
+      "peakError": 10.539030053031194,
+      "unit": "svg",
+      "sampleCount": 8
+    },
+    "invalidTransactionMessage": "约束排序位置不存在",
+    "repairedExtremePixelChanges": {
+      "max": 255,
+      "over2": 13473,
+      "over8": 13385,
+      "mean": 40.245258620689654
+    },
+    "repairedMatchesOriginal": true,
+    "offOriginCropAtSamePixelScale": [
+      {
+        "max": 7,
+        "over2": 45,
+        "over8": 0,
+        "mean": 0.013563218390804597
+      },
+      {
+        "max": 7,
+        "over2": 45,
+        "over8": 0,
+        "mean": 0.014022988505747127
+      },
+      {
+        "max": 7,
+        "over2": 45,
+        "over8": 0,
+        "mean": 0.013793103448275862
+      },
+      {
+        "max": 7,
+        "over2": 45,
+        "over8": 0,
+        "mean": 0.013977011494252874
+      },
+      {
+        "max": 7,
+        "over2": 45,
+        "over8": 0,
+        "mean": 0.013563218390804597
+      }
+    ],
+    "uiCliFramesEqual": true,
+    "savedReopenedUndoRedo": true
+  },
+  "mesh": {
+    "summary": [
+      {
+        "code": "mesh-fold",
+        "id": "cloth",
+        "firstTime": 0.5,
+        "peakTime": 1,
+        "peakError": 1,
+        "unit": "areaRatio",
+        "sampleCount": 4
+      },
+      {
+        "code": "singular-surface",
+        "id": "ring",
+        "firstTime": 1,
+        "peakTime": 1,
+        "peakError": null,
+        "unit": null,
+        "sampleCount": 1
+      }
+    ],
+    "times": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2,
+      0.25
+    ],
+    "maxMeshContactError": 0
+  },
+  "browser": "158.0.8127.108"
+}

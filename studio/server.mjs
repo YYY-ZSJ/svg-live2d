@@ -5,6 +5,8 @@ import {pack,mutateFile,recoveryCopy} from './storage.mjs';
 import {documentSession,indexTree} from './model.mjs';
 import {readSelection} from './workspace-selection.mjs';
 import {inspectStructure} from './structure-inspection.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+import {resourceInfo} from './resource-commands.mjs';
 import {capabilities} from './capabilities.mjs';
 import {propertiesAt} from './property-tracks.mjs';
 import {physicsAt} from './dynamics.mjs';
@@ -59,6 +61,8 @@ export async function serve(file,port) {
         if(route==='/api/capabilities')return json(capabilities('live',url.searchParams.get('op')??undefined));
         if(route==='/api/selection')return json(selection);
         if(route==='/api/review-structure')return json(inspectStructure(readModel(),url.searchParams.get('id')));
+        if(route==='/api/resources')return json(resourceInfo(readModel(),url.searchParams.get('uri')??undefined));
+        if(route==='/api/fingerprint')return json({sha256:sourceFingerprint(readModel())});
         if(route==='/api/diagnostics')return json(svgSupport(readModel()));
         if(route==='/api/layers')return json(queryLayers(indexLayers(readModel().source.svg),JSON.parse(url.searchParams.get('q')??'{}')));
         if(route==='/api/recovery'){
@@ -82,8 +86,8 @@ export async function serve(file,port) {
       if(cmd.expectSelectionSequence!==undefined&&cmd.expectSelectionSequence!==selectionOf(m).sequence)return json({error:'选区版本冲突',selection:selectionOf(m)},409);
       if(route==='/api/preview')return json(documentSession(m).preview(cmd));
       if(cmd.op==='structure.fromRaster')return json(await reconstructRaster(cmd));
-      if(cmd.op==='structure.vision'||cmd.op==='structure.reviewPaint'){
-        const candidate=await analyzeSnapshot(m,{reviewPaint:cmd.op==='structure.reviewPaint'});
+      if(['structure.vision','structure.reviewPaint','structure.nativeMeasure'].includes(cmd.op)){
+        const candidate=await analyzeSnapshot(m,cmd.op);
         if(readModel().revision!==m.revision)return json({error:'视觉分析期间工程已改动，请重试',revision:readModel().revision},409);
         return json(candidate);
       }
