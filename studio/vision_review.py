@@ -20,8 +20,8 @@ MIN_SEPARATION=3
 MIN_PIXELS=12
 
 
-def appearance(model,codes,table,rgb):
-    """Aggregate actual visible pixels for source leaves and any candidate group that owns those leaves."""
+def visible_part_pixels(model,codes,table):
+    """Map editable leaves and groups to the original paint pixels they own."""
     members={}
     def leaves(node):
         if not isinstance(node,list):return []
@@ -32,18 +32,25 @@ def appearance(model,codes,table,rgb):
     code=codes.ravel();order=np.argsort(code,kind="stable");values=code[order]
     runs=np.split(order,np.flatnonzero(np.diff(values))+1)
     by_id={table[int(code[g[0]])]:g for g in runs if len(g) and int(code[g[0]]) in table}
-    lab=cv2.cvtColor(rgb.astype(np.float32)/255,cv2.COLOR_RGB2LAB).reshape(-1,3)
-    h,w=codes.shape;scale=math.hypot(w,h);out={}
+    out={}
     for part in model["structure"]["parts"]:
         ids={leaf for target in part["targets"] for leaf in members.get(target,[]) if leaf in by_id}
-        if not ids:continue
-        pixels=np.concatenate([by_id[id_] for id_ in sorted(ids)])
+        if ids:out[part["id"]]=np.concatenate([by_id[id_] for id_ in sorted(ids)])
+    return out
+
+
+def appearance(model,codes,table,rgb,by_part=None):
+    """Measure flat colors and centers on visible source paint only."""
+    lab=cv2.cvtColor(rgb.astype(np.float32)/255,cv2.COLOR_RGB2LAB).reshape(-1,3)
+    h,w=codes.shape;scale=math.hypot(w,h);out={}
+    if by_part is None:by_part=visible_part_pixels(model,codes,table)
+    for id_,pixels in by_part.items():
         if len(pixels)<MIN_PIXELS:continue
         colors=lab[pixels];color=np.median(colors,axis=0)
         if np.quantile(np.linalg.norm(colors-color,axis=1),.8)>MAX_SPREAD:continue
         if (color[0]<12 or color[0]>96) and np.hypot(*color[1:])<8:continue
         y,x=np.unravel_index(pixels,(h,w))
-        out[part["id"]]=(color,np.array([np.median(x),np.median(y)])/scale)
+        out[id_]=(color,np.array([np.median(x),np.median(y)])/scale)
     return out
 
 

@@ -18,9 +18,9 @@ def pick_candidate(structure,codes,table,motion):
     return min(choices,key=lambda p:(-pixels[p['id']],p['id']))['id'] if choices else None
 
 
-def setup(work,model,structure,ref,codes,ids,condition):
+def setup(work,model,structure,ref,codes,ids,condition,fixed_id=None):
     motion=ref['motion'];manual=condition=='B'
-    target=motion['referencePaintId'] if manual else pick_candidate(structure,codes,ids,motion)
+    target=motion['referencePaintId'] if manual else fixed_id or pick_candidate(structure,codes,ids,motion)
     w,h=ref['rasterSize'];vx,vy,vw,vh=model['view']
     xy=lambda p:[vx+p[0]*vw/w,vy+p[1]*vh/h]
     commands=[{'op':'param.set','id':'registered-sway','value':{'min':-6,'max':6},'initial':0},{'op':'structure.import','value':structure}]
@@ -33,9 +33,9 @@ def setup(work,model,structure,ref,codes,ids,condition):
     entry=work/(condition+'.html');pack(file,entry);return target,file,entry
 
 
-def compare_motion(model,methods,ref,codes,ids,out):
+def compare_motion(model,methods,ref,codes,ids,out,*,fixed_source=None):
     with tempfile.TemporaryDirectory() as folder,sync_playwright() as api,browser_for(api) as browser:
-        work=Path(folder);entries={k:setup(work,model,struct,ref,codes,ids,k) for k,struct in methods.items()}
+        work=Path(folder);entries={k:setup(work,model,struct,ref,codes,ids,k,fixed_source) for k,struct in methods.items()}
         w,h=ref['rasterSize'];scale=1024/max(w,h);size=(round(w*scale),round(h*scale))
         roi=[round(q*scale) for q in ref['motion']['roi']];x,y,r,b=roi
         pages={k:open_page(browser,item[2],size) for k,item in entries.items()};frames=[];thumbs=[];rest={}
@@ -47,7 +47,7 @@ def compare_motion(model,methods,ref,codes,ids,out):
                 if t==0:rest[k]=pics[k]
                 if step==48:assert np.array_equal(rest[k],pics[k])
             ref_image=pics['B'];row={'frame':step}
-            for k in ['A','B','C']:
+            for k in entries:
                 delta=np.abs(pics[k].astype('int16')-ref_image.astype('int16')).max(axis=2)
                 changed=np.abs(pics[k].astype('int16')-rest[k].astype('int16')).max(axis=2)
                 row[k]={'roiPixelsGT8':int((delta[y:b,x:r]>8).sum()),'animatedPixelsGT8':int((changed>8).sum())}
