@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-from hair_links import match, track_ids
+from hair_links import match_candidates, track_ids
 from hair_traces import extract
 from image_junctions import rgb_orders
 from materials import PALETTE, group_probabilities, owners
@@ -54,7 +54,7 @@ def analyze(rgb, models):
     fragments = extract(rgb, material)
     _, _, hair_w, hair_h = cv2.boundingRect(np.uint8(material == 3))
     gap = float(np.clip(max(hair_w, hair_h) * .12, 12, 96))
-    bridges, ends, candidates = match(fragments, (material == 1) | (material == 2), gap)
+    bridges, alternatives, ends, candidates = match_candidates(fragments, (material == 1) | (material == 2), gap)
     tracks = track_ids(len(fragments), bridges)
     traces = []
     for i, fragment in enumerate(fragments):
@@ -72,7 +72,7 @@ def analyze(rgb, models):
                       "orientation_responses": qualities.round(4).tolist(), "joints": joints},
              "uncertain_fraction": round(float(uncertain.mean()), 5), "junctions": junctions,
              "hair": {"max_gap_px": gap, "endpoints": ends, "endpoints_with_candidates": candidates,
-                      "fragments": traces, "bridges": bridges}}
+                      "fragments": traces, "bridges": bridges, "alternatives": alternatives}}
     views = models.depth.views(rgb) if models.depth else ()
     scene["depth_hints"] = hints(rgb, parts, views, junctions) if views else []
     return scene, (baseline, material, parts, uncertain, *views)

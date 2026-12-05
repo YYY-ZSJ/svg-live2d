@@ -57,18 +57,19 @@ def hair_geometry(rgb,material,view):
     folder=str(HERE/'vision')
     if folder not in sys.path:sys.path.insert(0,folder)
     from hair_traces import extract
-    from hair_links import match,track_ids
+    from hair_links import match_candidates,track_ids
     h,w=material.shape;hair=material==KINDS.index('hair')
     classes=np.where(hair,3,np.where(material==0,0,2)).astype(np.uint8)
     fragments=extract(rgb,classes)
     if not fragments:return {'visible':[],'inferred':[]}
     _,_,width,height=cv2.boundingRect(hair.astype(np.uint8))
     gap=float(np.clip(max(width,height)*.12,12,96))
-    bridges,_,_=match(fragments,classes==2,gap);tracks=track_ids(len(fragments),bridges)
+    bridges,alternatives,_,_=match_candidates(fragments,classes==2,gap);tracks=track_ids(len(fragments),bridges)
     def point(p):return [round(view[0]+float(p[0])*view[2]/w,4),round(view[1]+float(p[1])*view[3]/h,4)]
     seen=[{'id':str(i),'track':tracks[i],'points':[point(p) for p in cv2.approxPolyDP(f.points.astype('float32'),.65,False).reshape(-1,2)]}
           for i,f in enumerate(fragments)]
-    return {'visible':seen,'inferred':[{**c,'cubic':[point(p) for p in c['cubic']]} for c in bridges]}
+    sections=lambda rows:[{**c,'cubic':[point(p) for p in c['cubic']]} for c in rows]
+    return {'visible':seen,'inferred':sections(bridges),'alternatives':sections(alternatives)}
 
 
 def records(codes,table,fine,material,view):

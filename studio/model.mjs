@@ -7,6 +7,7 @@ import {planMotion,validateMotion} from './motion-commands.mjs';
 import {validateModeling} from './modeling-check.mjs';
 import {planModeling} from './modeling-commands.mjs';
 import {transferKey} from './keyform-transfer.mjs';
+import {bindContinuation,detachContinuation} from './hair-continuation.mjs';
 import {planStructure,bindingProposal,checkStructure} from './structure-commands.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
@@ -124,7 +125,13 @@ export function documentSession(model) {
         const commands=command.op==='batch'?command.commands:[command];
         if(!Array.isArray(commands)||!commands.length) throw Error('需要至少一个编辑命令');
         for(const command of commands) {
-          const expanded=command.op==='structure.bind'?bindingProposal(model,command):[command];
+          let expanded=[command];
+          if(command.op==='structure.bind')expanded=bindingProposal(model,command);
+          if(command.op==='structure.bindConnection')expanded=bindContinuation(model,command);
+          if(command.op==='structure.connection'&&command.status!=='confirmed'){
+            const id=command.id??model.structure?.connections?.[command.index]?.id;
+            if(id)expanded=[...detachContinuation(model.rig,id),command];
+          }
           for(const cmd of expanded){
             syncIndex();
             for(const d of plan(model,index,cmd)) {apply(d,side);applied.push(d);}

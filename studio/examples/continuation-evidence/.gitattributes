@@ -1,0 +1,2 @@
+prepared/**/*.svg -text
+prepared/**/*.json text eol=lf

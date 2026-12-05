@@ -1,0 +1,99 @@
+{
+  "experiment": "conditional-occluded-author-strokes-v1",
+  "source": "examples/hair-fork-evidence/paulliu-anime-girl.svg",
+  "sourceSha256": "a3d8e94291d1b8abdb4719110a0ea1a68ccbaa716fa38d7c5a58f7da5597b45f",
+  "layer": "layer6",
+  "strokes": [
+    "path10059",
+    "path10061",
+    "path21603",
+    "path4715",
+    "path5611",
+    "path6506",
+    "path7401",
+    "path8296"
+  ],
+  "hand": "examples/hair-hand-evidence/source.svg",
+  "handId": "hand_right",
+  "view": [
+    288,
+    55,
+    250,
+    200
+  ],
+  "pixels": [
+    500,
+    400
+  ],
+  "cases": [
+    {
+      "id": "narrow-band",
+      "rect": [
+        288,
+        134,
+        250,
+        12
+      ]
+    },
+    {
+      "id": "hand-left",
+      "center": [
+        353,
+        139
+      ],
+      "angle": -64,
+      "scale": 0.6
+    },
+    {
+      "id": "hand-right",
+      "center": [
+        443,
+        138
+      ],
+      "angle": -64,
+      "scale": 0.6
+    },
+    {
+      "id": "hand-lower",
+      "center": [
+        463,
+        169
+      ],
+      "angle": -32,
+      "scale": 0.62
+    }
+  ],
+  "visibleSamplingPx": 0.5,
+  "maskAlpha": 128,
+  "maxGapPx": 96,
+  "minimumVisibleRunPx": 4,
+  "frameRate": 24,
+  "duration": 2,
+  "rangeDegrees": [
+    -14,
+    14
+  ],
+  "reference": "Eight original continuous, open, painted hair strokes. Use their hidden samples only in scoring. Test under three poses of a hand silhouette plus a narrow-band control. Dark and light stroke identities are not passed to the matcher.",
+  "comparisons": "nearest unused other fragment within the same fixed distance of this occluder, conservative ordered matching, its reject/alternative sets and locally reviewed binding. Count all eligible true pairs, errors and misses per case, the hidden curve distance in pixels, and alternatives containing an unseen pair. Keep no-partner visible endpoints. This is a geometry-conditional stress test on development artwork, not end-to-end segmentation or a new holdout author.",
+  "bindingCaseSelection": "If it has proposals use hand-right; otherwise use the first case in protocol order with a proposal and select its first candidate. Do not use hidden truth to choose the interaction example.",
+  "preparedSha256": {
+    "prepared/hand-left/hidden-reference.json": "14eebcd60f31096e7ae3a4f5322834f5a1286de88d4e50faa67712de40ea47fb",
+    "prepared/hand-left/occluder.png": "7c891b87b862c9367a74a59319758e47a9ff676347f6ae1fbfee6e153af8e9e3",
+    "prepared/hand-left/visible.json": "0a0700261e4352e5b241918b30fdef5b02c0a33987ec943e69cd7acd81dc91b9",
+    "prepared/hand-left/visible.svg": "f106558d9d29acd141dc8d47574aba7feba250f084006c5a5a09105a246ad12c",
+    "prepared/hand-lower/hidden-reference.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "prepared/hand-lower/occluder.png": "d9b8ac04d54e5877fa674688e23fbdca48635cd288df6918fd01fdd6810a40fd",
+    "prepared/hand-lower/visible.json": "be692f838277c0cde31d6468a2a7bd0b7d430a5fceb553472d1091b4243fce64",
+    "prepared/hand-lower/visible.svg": "0af874ce85c097f9a8f7a4a198cb2f7bf7baa12fdc2c63199b3b158c4a62ac39",
+    "prepared/hand-right/hidden-reference.json": "344094d97c022bbb9bb030f976c6300887e9fe318bf2bb5dcf869ec792183d94",
+    "prepared/hand-right/occluder.png": "be26495eebc20e61b2932b2427d73fc55a5aac3d80f874d30dfe0b7a5b96a781",
+    "prepared/hand-right/visible.json": "8f41f9e725576dc91cffdfad7b6afd860f029442e3616445405f592c3f491de8",
+    "prepared/hand-right/visible.svg": "1c7207fb48a2805a29434814c5769d471a7038ba2a9026f81f89df01bd9e06a2",
+    "prepared/narrow-band/hidden-reference.json": "67e13078122693c520d472636f3096c376823e52202dcdbf9c2ca5750a733c83",
+    "prepared/narrow-band/occluder.png": "6bd56707dadf56291864a9ab6c5ff5213676fd049e1ea9ae831a0c8a66deb2e3",
+    "prepared/narrow-band/visible.json": "e65457a96b4f833d18bb5d97d28b89217cf4049c75f314fd72b69758c392118d",
+    "prepared/narrow-band/visible.svg": "2392516cb7bd5ac3c8223b26373991e3b0240b889338baf1e93ae533851294d0"
+  },
+  "scoring": "Count unsplit complete spans with two visible fragments >=4 px. Report the greedy result, conservative result, and all offered hypotheses separately. Score the sampled hidden shape only for an actually correct endpoint pair.",
+  "motionChecks": "Review unchanged source and both saved contours, verify preview/withdraw/undo/reopen; maximum shared-mesh point difference 1e-8 SVG over 49 frames plus 3 seeks; fixed hand; motion shown in both fragment envelopes; report any newly exposed missing paint separately."
+}

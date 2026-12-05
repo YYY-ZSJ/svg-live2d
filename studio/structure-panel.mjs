@@ -1,6 +1,7 @@
 import {readBase64File} from './import-browser.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
 import {addStructureComparison} from './structure-compare-panel.mjs';
+import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs}) {
@@ -10,7 +11,10 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
   const list=()=>model().structure?.parts??[], item=()=>list().find(p=>p.id===parts.value);
-  let comparison,native;
+  let comparison,native,continuation;
+  const entries=()=>model().structure?.connections??[];
+  const optionId=(c,i)=>c.id??('index/'+i);
+  const selectedLink=()=>entries().find((c,i)=>optionId(c,i)===field('link').value);
   function detail() {
     const p=item();
     field('evidence').textContent=p?[p.status,p.evidence.join(' · '),p.confirmation?.note].filter(Boolean).join(' · '):'尚无候选';
@@ -23,11 +27,11 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     const id=parts.value;
     parts.replaceChildren(...list().map(p=>new Option(p.id+' · '+p.kind,p.id)));
     if(list().some(p=>p.id===id))parts.value=id;
-    const links=model().structure?.connections??[],prev=field('link').value;
-    field('link').replaceChildren(...links.map((c,i)=>new Option([c.part,c.type,c.owner,c.status].filter(Boolean).join(' · '),String(i))));
-    if(prev&&links[Number(prev)])field('link').value=prev;
+    const links=entries(),prev=field('link').value;
+    field('link').replaceChildren(...links.map((c,i)=>new Option([c.part,c.type,c.owner,c.hypothesis==='alternative'?'其他可行配对':'',c.status].filter(Boolean).join(' · '),optionId(c,i))));
+    if(links.some((c,i)=>optionId(c,i)===prev))field('link').value=prev;
     field('acceptlink').disabled=field('rejectlink').disabled=!links.length;
-    detail();native?.();
+    detail();native?.();continuation?.();
   }
   function action(name,fn){field(name).onclick=async()=>{try{await fn();refresh();}catch(e){notify(e.message);}};}
   action('scan',()=>dispatch({op:'structure.analyze'}));action('load',()=>file.click());
@@ -81,7 +85,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   parts.onchange=()=>{detail();if(item())select(item().targets[0]);};
   action('confirm',()=>dispatch({op:'structure.confirm',id:parts.value,value:{kind:kind.value,owner:field('owner').value||null,...(field('axis').value?{axis:item().anchorCandidates[Number(field('axis').value)]}:{})},note:field('note').value}));
   action('reject',()=>dispatch({op:'structure.reject',id:parts.value,note:field('note').value}));
-  for(const [actionName,status] of [['acceptlink','confirmed'],['rejectlink','rejected']])action(actionName,()=>dispatch({op:'structure.connection',index:Number(field('link').value),status,note:field('note').value}));
+  for(const [actionName,status] of [['acceptlink','confirmed'],['rejectlink','rejected']])action(actionName,()=>dispatch({op:'structure.connection',index:entries().indexOf(selectedLink()),status,note:field('note').value}));
   const controlLabel=document.createElement('label'),control=document.createElement('select');
   controlLabel.append('绑定方式',control);control.append(new Option('刚性骨','rigid'),new Option('沿静止中线弯曲','curve'));
   field('driver').closest('label').before(controlLabel);
@@ -92,5 +96,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
+  continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
+  field('link').onchange=continuation;
   refresh();return refresh;
 }

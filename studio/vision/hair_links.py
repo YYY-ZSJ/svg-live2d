@@ -3,7 +3,7 @@ from collections import defaultdict
 from itertools import product
 import cv2
 import numpy as np
-from strand_alignment import assignments
+from strand_alignment import AMBIGUITY, assignments
 
 TANGENT_SPAN = 8.
 MAX_COST = 2.15
@@ -58,7 +58,7 @@ def bridge_candidate(first, second, occluders, max_gap):
     return float(fit), control
 
 
-def match(fragments, occluders, max_gap):
+def match_candidates(fragments, occluders, max_gap):
     """Compare complete assignments as well as the option of leaving endpoints unmatched."""
     distance = cv2.distanceTransform(np.uint8(~occluders.astype(bool)), cv2.DIST_L2, 5)
     ends, cells, options = {}, defaultdict(list), defaultdict(list)
@@ -82,13 +82,23 @@ def match(fragments, occluders, max_gap):
                         options[other].append((cost, key, ctrl))
                         options[key].append((cost, other, ctrl[::-1]))
             cells[cell].append(key)
-    bridges = []
-    for first,second in assignments(options, ends):
-        a,b = sorted((first,second))
-        cost,_,ctrl = next(candidate for candidate in options[a] if candidate[1]==b)
-        bridges.append({"ends": [list(a), list(b)], "cost": round(cost, 5),
-                        "cubic": ctrl.round(3).tolist(), "status": "inferred"})
-    return bridges, len(ends), len(options)
+    selected={tuple(sorted(pair)) for pair in assignments(options,ends)}
+    best={p:min(cost for cost,_,_ in choices) for p,choices in options.items()}
+    bridges=[];alternatives=[]
+    for a in sorted(options):
+        for cost,b,ctrl in sorted(options[a],key=lambda v:(v[0],v[1])):
+            if a>=b:continue
+            accepted=(a,b) in selected
+            if not accepted and max(cost-best[a],cost-best[b])>AMBIGUITY:continue
+            record={"ends":[list(a),list(b)],"cost":round(cost,5),"cubic":ctrl.round(3).tolist(),
+                    "status":"inferred" if accepted else "alternative"}
+            (bridges if accepted else alternatives).append(record)
+    return bridges,alternatives,len(ends),len(options)
+
+
+def match(fragments,occluders,max_gap):
+    bridges,_,ends,options=match_candidates(fragments,occluders,max_gap)
+    return bridges,ends,options
 
 
 def track_ids(n, bridges):

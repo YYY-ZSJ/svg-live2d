@@ -31,8 +31,9 @@ def project_point(xy,view,size):
 def contours_for_report(scene,view):
     convert=lambda xy:project_point(xy,view,scene["size"])
     hair=scene["hair"]
+    sections=lambda rows:[{**b,"cubic":[convert(p) for p in b["cubic"]]} for b in rows]
     return {"visible":[{"id":str(f["id"]),"track":f["track"],"points":[convert(p) for p in f["points"]]} for f in hair["fragments"]],
-            "inferred":[{**b,"cubic":[convert(p) for p in b["cubic"]]} for b in hair["bridges"]]}
+            "inferred":sections(hair["bridges"]),"alternatives":sections(hair.get("alternatives",[]))}
 
 def candidate_records(codes,table,labels,uncertain,scene,view,method,material,rgb):
     # Sort once by ownership. Runtime cost is linear in image pixels plus the sort, independent of path count.

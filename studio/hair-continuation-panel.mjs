@@ -1,0 +1,44 @@
+import {element} from './svg-dom.mjs';
+import {restImage} from './structure-rest-image.mjs';
+import {exclusiveContinuation,visibleConnectionEnds} from './hair-continuation.mjs';
+
+export function mountContinuationPanel(host,{model,connection,parameter,note,dispatch,preview,notify}){
+  const box=document.createElement('fieldset');host.append(box);
+  box.innerHTML='<legend>遮挡后的发束连接</legend><div data-hair-picture></div><output></output><label>发根所在片段<select aria-label="发根所在片段"><option value="part">第一段</option><option value="owner">第二段</option></select></label><button data-hair-preview>预览续线绑定</button><button data-hair-bind>确认并绑定两段</button><button data-hair-withdraw>撤回连接及绑定</button>';
+  const orient=box.querySelector('select'),picture=box.querySelector('[data-hair-picture]'),status=box.querySelector('output');
+  let revision=-1,shown;
+  function refresh(){
+    const m=model(),c=connection();box.hidden=c?.type!=='strand-continuation';if(box.hidden)return;
+    if(revision===m.revision&&c===shown)return;revision=m.revision;shown=c;
+    const traces=c.review?.visibleContours??visibleConnectionEnds(m.structure,c)??[];
+    const candidates=m.structure.connections.filter(v=>v!==c&&exclusiveContinuation(v,c));
+    const configured=m.rig.curves?.find(v=>v.evidence?.continuation===c.id);
+    const state=c.hypothesis==='alternative'?'其他可行配对':'推测续线';
+    status.textContent=state+' · '+c.status+' · 共用端点的其他配对 '+candidates.length+(configured?' · 已绑定':'');
+    if(configured)orient.value=configured.evidence.root;
+    picture.replaceChildren();
+    if(!c.cubic?.length)return;
+    const points=[...c.cubic,...candidates.flatMap(v=>v.cubic??[])],xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const lo=[Math.min(...xs),Math.min(...ys)],w=Math.max(...xs)-lo[0],h=Math.max(...ys)-lo[1];
+    const pad=Math.max(w,h,Math.min(m.view[2],m.view[3])*.012)/2,unit=pad*.05;
+    const svg=element('svg',{width:'100%',height:165,viewBox:[lo[0]-pad,lo[1]-pad,w+2*pad,h+2*pad].join(' '),'aria-label':'原图可见线段与隐藏续线候选'});
+    const [x,y,width,height]=m.view;svg.append(element('image',{href:restImage(m),x,y,width,height,preserveAspectRatio:'none'}));
+    for(const t of traces.filter(Boolean))svg.append(element('polyline',{points:t.points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#167565','stroke-width':unit}));
+    for(const v of [...candidates,c].filter(v=>v.cubic?.length===4)){
+      svg.append(element('path',{d:'M'+v.cubic[0].join(' ')+' C'+v.cubic.slice(1).map(p=>p.join(' ')).join(' '),fill:'none',
+        stroke:v===c?'#024e67':'#a86526','stroke-width':unit*(v===c?1.5:1),'stroke-dasharray':[3*unit,2*unit].join(' ')}));
+    }
+    picture.append(svg);
+  }
+  function command(){
+    const c=connection(),m=model();
+    const bind={op:'structure.bindConnection',id:c.id,root:orient.value,parameter:parameter()};
+    const confirm={op:'structure.connection',id:c.id,status:'confirmed',note:note()};
+    return {op:'batch',expectRevision:m.revision,commands:c.status==='confirmed'?[bind]:[confirm,bind]};
+  }
+  for(const [key,action] of [['preview',()=>preview(command())],['bind',()=>dispatch(command())],
+    ['withdraw',()=>dispatch({op:'structure.connection',id:connection().id,status:'candidate',note:note()})]]){
+    box.querySelector('[data-hair-'+key+']').onclick=async()=>{try{await action();refresh();}catch(error){notify(error.message);}};
+  }
+  return refresh;
+}

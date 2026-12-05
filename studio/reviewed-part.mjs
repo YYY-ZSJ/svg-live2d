@@ -49,4 +49,5 @@ export function preserveReviewedParts(previous,next) {
     if(part.owner)include(old.get(part.owner));
   }
   for(const p of old.values())if(p.origin==='local-selection')include(p);
+  for(const c of previous?.connections??[])if(c.review?.visibleContours){include(old.get(c.part));include(old.get(c.owner));}
 }

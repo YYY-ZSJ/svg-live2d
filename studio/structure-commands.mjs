@@ -1,3 +1,4 @@
+import {exclusiveContinuation,validContinuation,visibleConnectionEnds} from './hair-continuation.mjs';
 import {listSplice,setValue} from './change-data.mjs';
 import {svgStructure} from './structure-svg.mjs';
 import {makeSkeleton} from './skeleton.mjs';
@@ -32,7 +33,16 @@ export function checkStructure(model,index) {
     const seen=new Set([p.id]);let parent=p.owner;
     while(parent!=null){if(seen.has(parent)||!ids.has(parent))throw Error('逻辑归属引用无效 '+p.id);seen.add(parent);parent=byId.get(parent).owner;}
   }
-  for(const c of s.connections??[]) if(!ids.has(c.part)||(c.owner!=null&&!ids.has(c.owner)))throw Error('连接缺少部件');
+  const confirmed=[];
+  for(const c of s.connections??[]){
+    if(!ids.has(c.part)||(c.owner!=null&&!ids.has(c.owner)))throw Error('连接缺少部件');
+    if(c.type!=='strand-continuation'||!Object.hasOwn(c,'ends'))continue;
+    if(!validContinuation(c))throw Error('发束连接端点或隐藏曲线无效 '+c.id);
+    if(c.status==='confirmed'){
+      if(confirmed.some(previous=>exclusiveContinuation(previous,c)))throw Error('同一可见端点有两个已确认续线 '+c.id);
+      confirmed.push(c);
+    }
+  }
 }
 export function planStructure(model,index,cmd) {
   const native=planNativeOrders(model,index,cmd);if(native)return native;
@@ -65,12 +75,28 @@ export function planStructure(model,index,cmd) {
       return prior&&prior.part===c.part&&prior.owner===c.owner?{...c,status:prior.status,
         review:{...prior.review,sourceFingerprint:reviewFingerprint(prior.review,model.structure)}}:c;
     });
+    const nextIds=new Set(next.connections.map(c=>c.id));
+    for(const [id,prior] of reviewed){
+      if(!nextIds.has(id)&&prior.review?.visibleContours)next.connections.push({...structuredClone(prior),currentInference:'not-reproduced'});
+    }
     return [setValue(model,['structure'],next)];
   }
   if(cmd.op==='structure.connection'){
     const s=model.structure,i=cmd.id?(s?.connections??[]).findIndex(c=>c.id===cmd.id):cmd.index;
     if(!s || !Number.isInteger(i)||i<0||i>=(s.connections??[]).length||!['confirmed','rejected','candidate'].includes(cmd.status))throw Error('连接复核目标或状态无效');
-    const next={...s.connections[i],status:cmd.status,review:{note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
+    if(cmd.status==='confirmed'){
+      const conflict=s.connections.find((c,j)=>j!==i&&c.status==='confirmed'&&exclusiveContinuation(c,s.connections[i]));
+      if(conflict)throw Error('此发束端点已有已确认续线，请先撤回 '+conflict.id);
+    }
+    const connection=s.connections[i],review={note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)};
+    if(cmd.status==='confirmed'&&connection.type==='strand-continuation'&&connection.ends){
+      if((connection.review?.sourceFingerprint??s.sourceFingerprint)!==review.sourceFingerprint)
+        throw Error('续线的可见端点依据已过期，请重新分析当前原图');
+      const traces=connection.review?.visibleContours??visibleConnectionEnds(s,connection);
+      if(!traces?.every(Boolean))throw Error('缺少原图可见端点，请重新分析');
+      review.visibleContours=traces.map(t=>({id:t.id,points:structuredClone(t.points)}));
+    }
+    const next={...connection,status:cmd.status,review};
     return [setValue(model,['structure','connections',i],next)];
   }
   if(cmd.op!=='structure.confirm'&&cmd.op!=='structure.reject')return null;

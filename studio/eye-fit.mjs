@@ -1,7 +1,7 @@
 import {pathSegments,pointsOf} from './path-data.mjs';
 import {centerArc,pointOnArc} from './path-arc.mjs';
 const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
-function distanceToChord(p,a,b){
+export function distanceToChord(p,a,b){
   const dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;
   const t=length?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length)):0;
   return Math.hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy));

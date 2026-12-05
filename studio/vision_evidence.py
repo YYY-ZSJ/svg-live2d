@@ -1,5 +1,7 @@
 """Use coarser material evidence when a region has no reliable fine-grained body label."""
 import collections
+import hashlib
+import json
 import math
 import numpy as np
 
@@ -40,6 +42,14 @@ def upper_contact_axis(pixels,shape,material):
     if contact.sum()<max(4,len(cols)*.2):return None
     return [[float(np.median(cols[contact]))+.5,float(np.median(rows[contact]))+.5],[float(np.median(x))+.5,float(y.max())+.5]]
 
+def hair_connection(part,owner,bridge):
+    signature=json.dumps([part,owner,bridge["cubic"]],ensure_ascii=False,separators=(",",":")).encode("utf8")
+    stable=hashlib.sha256(signature).hexdigest()[:24]
+    return {"id":"hair/"+stable,"type":"strand-continuation","part":part,"owner":owner,"status":"candidate","cubic":bridge["cubic"],
+            "ends":bridge["ends"],"cost":bridge["cost"],"hypothesis":bridge["status"],
+            "evidence":"visible edge endpoints and local occluder support; hidden course requires review"}
+
+
 def bind_hair_evidence(tracks,parts,codes,table,view):
     hair={p["id"] for p in parts if p["kind"]=="hair"}
     h,w=codes.shape
@@ -57,9 +67,8 @@ def bind_hair_evidence(tracks,parts,codes,table,view):
     for f in tracks["visible"]:
         f["surfaceCandidate"]=owner(f);mapped[int(f["id"])]=f["surfaceCandidate"]
     links=[]
-    for bridge in tracks["inferred"]:
+    for bridge in [*tracks["inferred"],*tracks.get("alternatives",[])]:
         a,b=(mapped.get(pair[0]) for pair in bridge["ends"])
         if a and b and a!=b:
-            links.append({"id":"hair/"+"-".join(f"{f}:{end}" for f,end in bridge["ends"]),"type":"strand-continuation","part":a,"owner":b,"status":"candidate","cubic":bridge["cubic"],
-                          "evidence":"matching ordered edge endpoints mapped to nearby visible hair surfaces"})
+            links.append(hair_connection(a,b,bridge))
     return links
