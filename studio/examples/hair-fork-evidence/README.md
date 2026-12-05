@@ -2,7 +2,7 @@
 
 [打开可编辑工程](joint-coverage/hair.svgrig.json) · [看两秒循环](joint-coverage/fork.mp4) · [看三种姿态](joint-coverage/extremes.png) · [同一帧的接缝放大，左为独立裁片，右为共享材质](delivery/joint-before-after.png)
 
-实验使用 paulliu 创作的《Anime Girl with Background》。裁取角色画面右侧的一束蓝紫色发梢，保留原稿三个路径、两组父变换及其引用的渐变。path2058 包含底色和描边，path8296 为内线，path26924 使用从不透明衰减到全透明的高光。完整 SVG、作者、来源、视窗、动作和原始测点在首次回放前以提交 3161e83 封存。该作者当时未参与本项目的绑定调试，此后计入开发回归。素材的可见分叉、归属、局部中线、截面和动作范围由 Codex 对原图作局部判读。数学求解生成弧长截面、网格、绑定和逐帧变形。隐藏几何没有真值。[作者原作](https://openclipart.org/detail/176114/anime-girl-with-background) · [来源的 CC0 声明](https://openclipart.org/share) · [原 SVG](paulliu-anime-girl.svg) · [实验条件](fixture.json) · [事前哈希](freeze.json)
+实验使用 paulliu 创作的《Anime Girl with Background》。裁取角色画面右侧的一束蓝紫色发梢，保留原稿三个路径、两组父变换及其引用的渐变。path2058 包含底色和描边，path8296 在完整原稿中为内线，登记裁片内单独渲染的最大 alpha 为 0，path26924 使用从不透明衰减到全透明的高光。完整 SVG、作者、来源、视窗、动作和原始测点在首次回放前以提交 3161e83 封存。该作者当时未参与本项目的绑定调试，此后计入开发回归。素材的可见分叉、归属、局部中线、截面和动作范围由 Codex 对原图作局部判读。数学求解生成弧长截面、网格、绑定和逐帧变形。隐藏几何没有真值。[作者原作](https://openclipart.org/detail/176114/anime-girl-with-background) · [来源的 CC0 声明](https://openclipart.org/share) · [原 SVG](paulliu-anime-girl.svg) · [实验条件](fixture.json) · [事前哈希](freeze.json)
 
 ## 相同条件下的回放
 
@@ -56,3 +56,7 @@ node studio/cli.mjs export-media studio/examples/hair-fork-evidence/joint-covera
 共同材质模式要求一个已经确认的完整 SVG 绘图对象、一条主束、父束末端的已登记连接与可验证的静止截面。系统拒绝跨对象冒接、多根仅相交、面积重叠、分界截空或静止截面错位；颜色和几何相近不会触发合并。独立的发丝、穿过手的前后绘片、透明衣物叠层应保持单独目标与局部绘序。原稿同一绘图中合法叠加的底色及笔触仍按作者绘序复合。允许树状末端分叉；任意中段连接、自动推断谁属于同一材料、运动中的自交穿插判定和未见角色上的自动绑定仍需单独验证。
 
 本例实测环境为桌面 Chrome 158.0.8127.108。主测试使用设备像素比 1，另用相同浏览器模拟设备像素比 2，在同样的 1024 物理像素下五个姿态逐像素一致。两块独立的半透明测试颜色在四个姿态下均按原绘序合成，alpha 为 192/255。回放按每秒 24 帧采样，含截图读回的单帧耗时记录在数值文件中。没有进行多设备实时帧率测量，也没有人工修正用时记录。
+
+## 高光与内线的位置测量
+
+保留完整的原始路径和裁片，分别只显示登记的两支材料。高光的 40 个原稿截面锚点在 49 帧共定位 1,960 次，P95 为 0.330、最大 0.477 显示像素，没有漏点或同向多解。故意错开 5 像素的对照最大为 5.494，超出 2 像素线。另一支原画内线在本裁片完全透明，不能给出位移值。该次两支笔触的联合验收仍未通过。[登记](delivery/ink-position-protocol.json) · [含不可测结果的逐笔数据](delivery/ink-positions.json)

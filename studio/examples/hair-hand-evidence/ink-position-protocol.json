@@ -1,0 +1,46 @@
+{
+  "study": "登记鼠耳原画实际可见内部笔触的最终屏幕位置",
+  "role": "固定开发回归。无法测量的 paulliu path8296 保留原结果。",
+  "sourceProject": "separate-layers.svgrig.json",
+  "projectSha256LF": "bb6e8c7724f9ad13dffe59d7a7342ed8d642ea5eaf8d9291c2e5ef00afb148a4",
+  "art": "source.svg",
+  "svgSha256LF": "42b8a418b8095b788ab1da4dd02c713d6a26d17a3f71f0d0b11bb8b08b48f9ec",
+  "motion": "原分片工程 ±14°。取其原主网格和独立内线链接，其他颜料按 ID 隔离作测量，原拟合及原动画均保留。",
+  "testedPaths": [
+    "native-path-13",
+    "native-path-14",
+    "native-path-15",
+    "native-path-16"
+  ],
+  "inkSelection": "取原发束最后四笔强可见的非均匀内纹，每支分别测量。按原画子路径序号对应。",
+  "rowStepSvg": 3,
+  "rows": "从原画视窗顶部加三个源单位起，每三个单位横扫完整可视高度。",
+  "view": [
+    32,
+    340,
+    256,
+    192
+  ],
+  "displaySide": 1024,
+  "pixelSize": [
+    1024,
+    768
+  ],
+  "truthSize": [
+    2048,
+    1536
+  ],
+  "frames": 49,
+  "fps": 24,
+  "alphaLevels": [
+    32,
+    64,
+    128
+  ],
+  "subpixelsPerPixel": 16,
+  "minimumSlopePerDisplayPixel": 8,
+  "searchRadiusDisplayPx": 8,
+  "thresholdDisplayPx": 2,
+  "negativeControl": "在第 0、12、36 帧将测得图像水平移 5 个显示像素；同一定位程序应拒绝。",
+  "acceptance": "逐笔报告所有找到的位置、两极值、漏点、多解和 2 像素门槛。无地标不计通过。只判定裸纹材料位置；整画遮挡使用既有 49 帧分区绘序对照。"
+}

@@ -1,0 +1,398 @@
+{
+  "registration": "c4d4ac6",
+  "results": [
+    {
+      "id": "path8296",
+      "uniqueAnchors": 0,
+      "attempted": 0,
+      "located": 0,
+      "restMaxAlpha": 0.0,
+      "passedTwoPx": null,
+      "reason": "\u767b\u8bb0\u88c1\u5207\u5185\u6ca1\u6709\u53ef\u6d4b\u7684\u6e90\u753b\u6750\u8d28\u8fb9"
+    },
+    {
+      "id": "path26924",
+      "anchors": [
+        {
+          "branch": "shaft-surface",
+          "point": [
+            420.8433839829275,
+            141.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.0848574773902,
+            141.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            420.8566184985442,
+            141.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.07193758074936,
+            141.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.0086561481255,
+            145.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.2430496423706,
+            145.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.0294286568479,
+            145.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.23169632720254,
+            145.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.11515090811963,
+            148.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.31265140503876,
+            148.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.1258346688034,
+            148.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.2932715600775,
+            148.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.19718809475256,
+            154.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.2552043995468,
+            154.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.2107824395052,
+            154.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.2411199020127,
+            154.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.194665494907,
+            157.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.1564164165376,
+            157.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            421.20573723981397,
+            157.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "shaft-surface",
+          "point": [
+            428.13705158307516,
+            157.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            420.83900369623655,
+            168.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            427.2664741847826,
+            168.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            420.8497563844086,
+            168.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            427.2556046195652,
+            168.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            420.6394396158061,
+            171.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            426.87520862108653,
+            171.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            420.6516169173161,
+            171.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            426.8636984921731,
+            171.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            420.10069444444446,
+            177.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            425.8592932326356,
+            177.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            420.1115451388889,
+            177.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            425.8473997978116,
+            177.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            419.0611167899792,
+            185.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            423.8690363010915,
+            185.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            419.0820214043793,
+            185.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            423.8574245964933,
+            185.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            418.2097486413044,
+            190.0
+          ],
+          "alpha": 64,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            422.04236029984423,
+            190.0
+          ],
+          "alpha": 64,
+          "sign": -1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            418.22655819321943,
+            190.0
+          ],
+          "alpha": 128,
+          "sign": 1
+        },
+        {
+          "branch": "left-surface",
+          "point": [
+            422.0293800298546,
+            190.0
+          ],
+          "alpha": 128,
+          "sign": -1
+        }
+      ],
+      "uniqueAnchors": 40,
+      "attempted": 1960,
+      "located": 1960,
+      "missing": [],
+      "nonuniqueCrossings": 0,
+      "p95Px": 0.32999086860719484,
+      "maxPx": 0.47684042367722695,
+      "passedTwoPx": true,
+      "shiftedControl": {
+        "frames": [
+          0,
+          12,
+          36
+        ],
+        "shiftPx": 5,
+        "maxPx": 5.494289151037019,
+        "misses": [],
+        "rejected": true
+      }
+    }
+  ]
+}
