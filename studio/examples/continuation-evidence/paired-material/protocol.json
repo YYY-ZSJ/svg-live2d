@@ -1,0 +1,19 @@
+{
+  "id": "paired-native-paint-field-v1",
+  "beforeHoldoutInference": true,
+  "baseline": "Original c194497 OpenMoji arc-2, native view 576x576, swing +14/-14 deg in 2 s, 24 fps. It had 6950 new exterior ink pixels at -14 deg and maximum 43.01 px from the authored stationary fill.",
+  "hypothesis": "After a native contour pairing, a plausible fill has observed paint immediately to one side of both source strokes, and its native alpha boundary follows both strokes. Distinct candidate fills are scored separately. Confirmation identifies a paint owner; it does not establish an anatomical material from RGB. A planar field can carry a wide fill around a turning stroke while retaining the original curve frames.",
+  "heldOut": {
+    "source": "https://openclipart.org/detail/265898/anime-curso-inkscape",
+    "artist": "ftolosa",
+    "license": "CC0, https://openclipart.org/share",
+    "sha256": "42a64f12ce5fd2c04ec488fb2f287dfb6341a81639483e77ecb4b5948869b760",
+    "scope": "Different full-body artist and artwork. Viewed only to screen SVG/semantic eligibility before registering, never used to tune pairing or material scores. Preserve the original SVG, its 210 mm x 297 mm full-art camera and all unrelated paths. Use native source path path180, an authored purple hair fill and black stroke. Split its stroke and fill into independent source objects, reuse the original local d for the fill. Cut the stroke around its native arc fraction 0.32 with an opaque front circle whose radius in output pixels is max(4, 0.035 times the shorter transformed path-bounds axis). Retain two anonymous open pieces in the author's stacking slot. Source paint restrictions and all altered regions must be disclosed. Other body/paint paths are distractors. Analyze at 864 px long side."
+  },
+  "conditions": [
+    "Unchanged two stroked source pieces driven by their original confirmed curve, with independent fill fixed.",
+    "Only infer associations from whole native scene, measured two editable strokes and their alpha contributions. No owner IDs, painted semantic names or reference decision in the algorithm. Report local confirmation count separately and record any missing fully automatic prefix.",
+    "Same source, camera, timing and driver amplitude after assigning mutually confirmed materials to a common field; approved manual input is not autonomous identification."
+  ],
+  "checks": "For each work measure ink against the CURRENT independently isolated fill silhouette at 0,+14,-14 deg. Count previously absent ink pixels farther outside than half the actual stroke width plus one analysis pixel. Require at least 80% reduction at the baseline's worse extremum, unchanged neutral, opaque front, positive real movement of both inks and chosen fill, clean 49-pose loop/three seeks and zero reported folds. Report sharp inward deviations, crop/camera, alpha/mask and collateral contact changes separately. File round-trip, history, obsolete evidence and conflicting bindings need explicit checks. A remaining visible break fails full appearance even if the outer boundary improves."
+}
