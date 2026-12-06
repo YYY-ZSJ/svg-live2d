@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {materialPathCompiler,drawMaterialPath,simpleDiskBoundary} from './mesh-bezier.mjs';
+import {materialPathCompiler,drawMaterialPath,materialAffineWindow,simpleDiskBoundary} from './mesh-bezier.mjs';
 import {pathSegments} from './path-data.mjs';
 import {segmentPoint} from './path-topology.mjs';
 import {at,unit} from './geometry.mjs';
@@ -61,4 +61,18 @@ test('a self-crossing rim, an annular mesh and disconnected meshes cannot render
   const ring={vertices:v,triangles:[[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]]};
   assert.ok(!simpleDiskBoundary(ring)(v));
   assert.ok(!simpleDiskBoundary({vertices:v,triangles:[[0,1,2],[4,5,6]]})(v));
+});
+
+test('a native paint needs the same motion throughout its footprint within the mesh',()=>{
+  const grid={vertices:[],triangles:[]};
+  for(let y=0;y<=3;y++)for(let x=0;x<=4;x++)grid.vertices.push([x,y]);
+  for(let y=0;y<3;y++)for(let x=0;x<4;x++){
+    const i=y*5+x;grid.triangles.push([i,i+1,i+6],[i,i+6,i+5]);
+  }
+  const move=[0,1,-1,0,7,-2],maps=grid.triangles.map((_,i)=>i%8<4?unit:move);
+  assert.equal(materialAffineWindow(grid,[2.1,1.1,2.9,1.9])(maps),move);
+  assert.equal(materialAffineWindow(grid,[1.1,1.1,1.9,1.9])(maps),unit);
+  assert.equal(materialAffineWindow(grid,[1.8,1.1,2.1,1.9])(maps),null);
+  assert.equal(materialAffineWindow(grid,[-.2,1,1,2]),null);
+  assert.equal(materialAffineWindow(grid,[6,5,7,6]),null);
 });

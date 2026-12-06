@@ -179,7 +179,7 @@ export function mountModeling(svg,model,pixelRatio) {
     const frame=(r.link?.master??r).skin?.regionBinding?.frame;
     const commonPixels=Boolean(r.curveSheet||frame&&(r.link||r.hasLinks));
     const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,commonPixels,pixelRatio,frame?pixelPaths:null);
-    return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample):sample();
+    return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample,r.direct):sample();
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {
     pixelPaths.clear();

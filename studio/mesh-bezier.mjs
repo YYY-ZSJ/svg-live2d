@@ -5,6 +5,8 @@ import {facesFor} from './skin-topology.mjs';
 
 const paramTolerance=1e-9;
 const materialTolerance=1e-7;
+// Bounding the displacement at Bézier controls or the corners of a box bounds its interior.
+const sameAt=(a,b,[x,y])=>[0,1].every(j=>Math.abs((a[j]-b[j])*x+(a[j+2]-b[j+2])*y+(a[j+4]-b[j+4]))<=materialTolerance);
 const segmentCommands={2:'L',3:'Q',4:'C'};
 const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
 const bezierValue=(a,t)=>a.length===1?a[0]:bezierValue(a.slice(1).map((v,i)=>a[i]+(v-a[i])*t),t);
@@ -62,6 +64,26 @@ function faceAt(faces,point){
     const area=cross(a,b,c);if(!area)return false;
     return cross(a,b,point)/area>=-paramTolerance&&cross(b,c,point)/area>=-paramTolerance&&cross(c,a,point)/area>=-paramTolerance;
   });
+}
+
+// On a verified simple disk, an interior point and a box clear of the rim certify
+// containment. Include every face whose bounds overlap, even when only a corner touches.
+export function materialAffineWindow(mesh,box){
+  if(!box)return null;
+  const [x,y,r,b]=box,faces=mesh.triangles.map(t=>t.map(i=>mesh.vertices[i]));
+  const overlaps=points=>![[x,r],[y,b]].some(([lo,hi],axis)=>
+    points.every(p=>p[axis]<lo)||points.every(p=>p[axis]>hi));
+  if(faceAt(faces,[(x+r)/2,(y+b)/2])<0)return null;
+  for(const owners of facesFor(mesh.triangles).values()){
+    if(owners.length===1&&overlaps([mesh.vertices[owners[0].a],mesh.vertices[owners[0].b]]))return null;
+  }
+  const touched=faces.flatMap((tri,i)=>overlaps(tri)?[i]:[]);
+  const corners=[[x,y],[r,y],[r,b],[x,b]];
+  return matrices=>{
+    const first=matrices[touched[0]];
+    if(!touched.every(i=>corners.every(p=>sameAt(matrices[i],first,p))))return null;
+    return corners.every(p=>sameAt(first,unit,p))?unit:first;
+  };
 }
 function splitCurve(points,edges,faces){
   const times=[1];
@@ -121,8 +143,6 @@ export function materialPathCompiler(mesh){
 // Original source d is retained. Only the display path is written, in its original local space.
 export function drawMaterialPath(pieces,matrices,back=unit){
   const xy=(m,p)=>at(back,at(m,p)).map(v=>+v.toFixed(8)).join(' ');
-  // Bounding the displacement on all control points also bounds it along the Bézier.
-  const sameAt=(a,b,[x,y])=>[0,1].every(j=>Math.abs((a[j]-b[j])*x+(a[j+2]-b[j+2])*y+(a[j+4]-b[j+4]))<=materialTolerance);
   const out=[];
   let penAtRest=true,startAtRest=true,rawPrevious=false;
   for(let i=0;i<pieces.length;i++){

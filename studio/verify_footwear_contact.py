@@ -66,24 +66,40 @@ def replay(browser,case,projects,bone,size,work,out):
     # Rotate just the root art group(s), in a new SVG, independently of all Studio bones and surfaces.
     root=original.evaluate("""()=>{const svg=document.querySelector('svg'),g=document.createElementNS(svg.namespaceURI,'g');g.id='native-artwork';
       [...svg.children].filter(x=>!['defs','metadata','style','title','desc'].includes(x.localName)).forEach(e=>g.append(e));svg.append(g);return g.id}""")
-    native_rotation(original,[root],[bone['x'],bone['y']]);rest=pixels(original.screenshot(omit_background=True));records={};strips=[]
+    pivot=[bone['x'],bone['y']];native_rotation(original,[root],pivot)
+    rest=pixels(original.screenshot(omit_background=True));records={};strips=[]
+    master=next(s for s in m['rig']['skins'] if any(r['bone']==bone['id'] for r in s.get('regionBinding',{}).get('regions',[])))
+    owned=[master['target'],*[link['target'] for link in m['rig']['meshLinks'] if link['source']==master['id']]]
+    native_owned=raw_page(browser,source,m['view'],size);native_rotation(native_owned,owned,pivot)
+    core_refs={}
     for label,path in zip(('registeredPaints','allCandidatePaints','fixedSeam'),projects):
         entry=path.with_suffix('.html');pack(path,entry);page=truth_page(browser,entry,size);rows=[]
         for t in TIMES:
             # These are the five registered linear keys, sampled over one complete cycle.
-            angle=float(np.interp(t,[0,.5,1,1.5,2],[0,6,0,-6,0]));original.evaluate('a=>rotateFoot(a)',angle)
-            ideal=pixels(original.screenshot(omit_background=True));actual=screenshot_surface(page,t)
-            er=difference(crop(ideal,case['core']),crop(actual,case['core']))
+            angle=float(np.interp(t,[0,.5,1,1.5,2],[0,6,0,-6,0]))
+            if angle not in core_refs:
+                refs=[]
+                for reference in (original,native_owned):
+                    reference.evaluate('a=>rotateFoot(a)',angle)
+                    refs.append(crop(pixels(reference.screenshot(omit_background=True)),case['core']).copy())
+                core_refs[angle]=(*refs,difference(*refs))
+            entire,owned_ref,reference_delta=core_refs[angle]
+            actual=screenshot_surface(page,t);lower=crop(actual,case['core'])
+            er=difference(entire,lower)
             protection=[difference(crop(actual,b),crop(rest,b)) for b in case['protect']];fixed=max(r['max'] for r in protection)
             neck=crop(actual,case['interiorCollar']);old=crop(rest,case['interiorCollar'])
             holes=int(((neck[:,:,3]<32)&(old[:,:,3]>240)).sum())
             white=int(((on_white(neck).min(axis=2)>247)&(on_white(old).min(axis=2)<=247)).sum())
-            rows.append({'t':t,'degrees':angle,'coreOver8':er['over8'],'protectedMax':fixed,'protected':protection,'newClearCollarPixels':holes,'newWhiteCollarPixels':white})
+            rows.append({'t':t,'degrees':angle,'coreOver8':er['over8'],'coreVsNativeOwned':difference(owned_ref,lower),
+                         'nativeWholeVsNativeOwned':reference_delta,'protectedMax':fixed,'protected':protection,
+                         'newClearCollarPixels':holes,'newWhiteCollarPixels':white})
+            if label=='fixedSeam' and t in (.5,1.5):
+                rows[-1]['paintMethods']=page.evaluate('t=>Object.fromEntries(Object.entries(renderTruth(t).modeling.meshes).map(([id,v])=>[id,v.rendering?.method]))',t)
             if t in (.5,1.5):
                 x,_,r,_=case['core'];strips.append((label+' '+str(angle),Image.fromarray(on_white(actual)[case['protect'][0][3]:,x:r].astype('uint8'))))
             if t in (0,2):assert difference(rest,actual)['max']==0
         page.close();records[label]=rows
-    original.close();sheet(out/'limits.png',strips,width=250)
+    original.close();native_owned.close();sheet(out/'limits.png',strips,width=250)
     return records
 
 def run(out):

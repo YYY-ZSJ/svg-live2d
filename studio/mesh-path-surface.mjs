@@ -1,9 +1,10 @@
-import {invert} from './geometry.mjs';
+import {invert,unit} from './geometry.mjs';
 import {relativeSpace} from './exposure-render.mjs';
-import {materialPathCompiler,drawMaterialPath,simpleDiskBoundary} from './mesh-bezier.mjs';
+import {materialPathCompiler,drawMaterialPath,materialAffineWindow,simpleDiskBoundary} from './mesh-bezier.mjs';
 
 const paintEffects=['clip-path','mask-image','filter','marker-start','marker-mid','marker-end'];
 const metadata=new Set(['title','desc','metadata']);
+const sampledPaint='材质含原生描边或非实色填充';
 
 function controlOverlap(svg,node,model){
   const {rig,animation}=model;
@@ -33,11 +34,27 @@ function inspectPaint(svg,node){
     if(!['path','g'].includes(el.localName))return '材质含有 '+el.localName+' 图元';
     const css=getComputedStyle(el);
     if(paintEffects.some(k=>{const v=css.getPropertyValue(k);return v&&v!=='none';}))return '材质含裁剪、蒙版、滤镜或标记';
-    if(el.localName==='path'&&(css.stroke!=='none'||/url\(|context-/i.test(css.fill)))return '材质含原生描边或非实色填充';
     if(['fill-box','stroke-box'].includes(css.transformBox)&&css.transform!=='none')return '局部变换依赖变形后边界框';
     if(el.style.getPropertyValue('d')||css.mixBlendMode!=='normal')return '材质含 CSS 路径或混合模式';
+    if(el.localName==='path'&&(css.stroke!=='none'||/url\(|context-/i.test(css.fill)))return sampledPaint;
   }
   return null;
+}
+
+function paintBounds(svg,node){
+  if(node.localName!=='path'||node.childElementCount)return null;
+  if([...svg.querySelectorAll('style')].some(s=>/\[\s*(?:transform|style)\b/i.test(s.textContent)))return null;
+  const css=getComputedStyle(node),{x,y,width,height}=node.getBBox();
+  if(!width&&!height)return null;
+  let pad=0;
+  if(css.stroke!=='none'){
+    if(css.vectorEffect!=='none'||!css.strokeWidth.endsWith('px')||css.strokeLinejoin==='arcs')return null;
+    // getBBox() omits strokes. This bound includes square caps and projected miter joins.
+    const limit=css.strokeLinejoin.startsWith('miter')?Number(css.strokeMiterlimit):1;
+    pad=Number.parseFloat(css.strokeWidth)*Math.max(Math.SQRT2,limit)/2;
+    if(!Number.isFinite(pad))return null;
+  }
+  return [x-pad,y-pad,x+width+pad,y+height+pad];
 }
 
 function visiblePaths(node){
@@ -48,10 +65,12 @@ function visiblePaths(node){
   });
 }
 
-export function makeLinkedPathSurface(svg,node,model,mesh,sampling){
+export function makeLinkedPathSurface(svg,node,model,mesh,sampling,direct){
   let source=[],active=false,tiles,reason=controlOverlap(svg,node,model)??inspectPaint(svg,node);
   const boundary=simpleDiskBoundary(mesh);
-  if(!reason&&!boundary(mesh.vertices))reason='静止材质网格需要单一无自交边界';
+  const disk=(!reason||reason===sampledPaint)&&boundary(mesh.vertices);
+  const affineOnPaint=disk&&direct?materialAffineWindow(mesh,paintBounds(svg,node)):null;
+  if(!reason&&!disk)reason='静止材质网格需要单一无自交边界';
   if(!reason){
     const compile=materialPathCompiler(mesh);
     try{
@@ -71,7 +90,13 @@ export function makeLinkedPathSurface(svg,node,model,mesh,sampling){
     get holder(){return tiles?.holder.isConnected?tiles.holder:node;},
     get rendering(){return rendering;},
     apply(matrices,vertices,folds){
-      const failure=reason||(folds.length?'材质三角退化或翻折':!boundary(vertices)?'材质网格外边界相交':null);
+      const invalid=(!reason||affineOnPaint)&&(folds.length?'材质三角退化或翻折':!boundary(vertices)?'材质网格外边界相交':null);
+      const affine=affineOnPaint&&!invalid&&affineOnPaint(matrices);
+      if(affine){
+        restore();tiles?.clear();direct(affine===unit?null:affine);
+        rendering={method:'source-affine'};return;
+      }
+      const failure=reason||invalid;
       if(failure){
         restore();tiles??=sampling();tiles.apply(matrices,vertices);
         rendering={method:'svg-sampling',reason:failure};return;
