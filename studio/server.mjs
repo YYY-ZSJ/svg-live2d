@@ -8,6 +8,7 @@ import {inspectStructure} from './structure-inspection.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {resourceInfo} from './resource-commands.mjs';
 import {capabilities} from './capabilities.mjs';
+import {displayRasterService} from './display-raster-service.mjs';
 import {propertiesAt} from './property-tracks.mjs';
 import {physicsAt} from './dynamics.mjs';
 import {svgSupport} from './svg-support.mjs';
@@ -31,7 +32,9 @@ export async function serve(file,port) {
   let revision=initial.revision, savedPose=JSON.stringify(initial.pose);
   const selectionOf=m=>readSelection(m,indexTree(m.source.svg));
   let selection=selectionOf(initial);
-  let clock={mode:'pose',time:0,playing:false,stamp:Date.now(),sequence:0};
+  const workspace=initial.workspace??{},animated=workspace.mode==='animation';
+  const initialTime=animated&&Number.isFinite(workspace.time)?Math.max(0,Math.min(initial.animation.duration,workspace.time)):0;
+  let clock={mode:animated?'animation':'pose',time:initialTime,playing:animated&&workspace.playing===true,stamp:Date.now(),sequence:0};
   const clients=new Set(), state=()=>({revision,clock,selection});
   const broadcast=()=>{for(const client of clients)client.write('data: '+JSON.stringify(state())+'\n\n');};
   function transport(cmd,duration){
@@ -44,6 +47,7 @@ export async function serve(file,port) {
     if(showPose||pose!==savedPose)transport({mode:'pose',time:0,playing:false},model.animation.duration);
     savedPose=pose;revision=model.revision;selection=selectionOf(model);
   }
+  const raster=displayRasterService();
   const server=http.createServer(async(req,res)=>{
     const json=(value,code=200)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
     try {
@@ -76,11 +80,17 @@ export async function serve(file,port) {
           res.end(pack(readModel(),route==='/'?'editor':'player',true));return;
         }
       }
-      if(!['/api/command','/api/preview'].includes(route)||req.method!=='POST')return json({error:'未知接口'},404);
+      if(!['/api/command','/api/preview','/api/raster-png'].includes(route)||req.method!=='POST')return json({error:'未知接口'},404);
       if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return json({error:'需要本机会话'},403);
       const chunks=[];let bytes=0;
       for await(const part of req){bytes+=part.length;if(bytes>maxCommandBytes)return json({error:'单次事务超过 32 MiB'},413);chunks.push(part);}
-      const cmd=JSON.parse(Buffer.concat(chunks).toString('utf8')), m=readModel();
+      const body=Buffer.concat(chunks).toString('utf8');
+      if(route==='/api/raster-png'){
+        if(req.headers['content-type']!=='image/svg+xml')return json({error:'本机合成器需要 SVG 画面'},415);
+        const png=await raster.render(body);
+        res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(png);return;
+      }
+      const cmd=JSON.parse(body), m=readModel();
       if(m.revision!==revision){adopt(m);broadcast();}
       if(cmd.expectRevision!==revision)return json({error:'工程版本冲突',revision},409);
       if(cmd.expectSelectionSequence!==undefined&&cmd.expectSelectionSequence!==selectionOf(m).sequence)return json({error:'选区版本冲突',selection:selectionOf(m)},409);
@@ -104,6 +114,6 @@ export async function serve(file,port) {
     if(name!==path.basename(file))return;
     try{const m=readModel();if(m.revision!==revision||m.workspace?.selectionRevision!==undefined&&m.workspace.selectionRevision!==selection.sequence){adopt(m);broadcast();}}catch{/* Atomic edit is still in progress. */}
   });
-  server.on('close',()=>watcher.close());
+  server.on('close',()=>{watcher.close();raster.close();});
   console.log('http://127.0.0.1:'+server.address().port);
 }

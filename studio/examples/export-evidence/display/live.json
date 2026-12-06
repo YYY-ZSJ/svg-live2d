@@ -1,0 +1,13 @@
+{
+  "clients": 2,
+  "cli_batch": true,
+  "ui_undo": true,
+  "cli_redo": true,
+  "shared_pose": true,
+  "shared_seek_play_pause": true,
+  "stale_revision_http": 409,
+  "file_cli_observed": true,
+  "late_join_matches": true,
+  "saved_revision": 5,
+  "cursor": 1
+}

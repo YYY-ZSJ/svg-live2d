@@ -12,7 +12,11 @@ node studio/cli.mjs svg studio/examples/export-evidence/sleeve.svgrig.json ./edi
 
 本地命令依赖 Node、Python、Playwright 与 Chrome，输出写入临时目录后一次发布。目标文件名已存在时会报错。离线 HTML 执行四种导出均使用浏览器内置能力和包内代码。原有的 `node studio/cli.mjs render 工程 影片.mp4 --fps 24` 使用 FFmpeg 编码 H.264。静态画面使用 RGBA；只有源图或显示部件绘制的背景才携带颜色。
 
-单帧 PNG 默认通过 Canvas 编码，与网页下载、帧序列的栅格化一致。需要和舞台的透明显示逐像素核对时，命令可加 `--rasterizer display`。它在指定画幅下重新打开同一姿态的独立 SVG，然后读取浏览器合成结果。1024×1024 的原生渐变发束以及 517×409 的局部裁切各检查了三个姿态。显式 display 的六张 PNG 与舞台逐像素相同，默认 Canvas 在完整发束极限姿态的最大通道差为 73/255。[同条件实测](examples/hair-fork-evidence/README.md)
+使用 `node studio/cli.mjs serve 工程.svgrig.json 4173` 启动本机 Studio。在浏览器打开终端给出的地址，「导出画面与动画」默认采用**本机舞台合成**。命令行 `export-media` 也默认使用这个方式。每一帧在禁止联网和脚本的独立 SVG 文档中按输出尺寸合成，再送入 PNG、帧序列、GIF 或视频编码器。当前姿态可包含尚在预览的改稿。文件命令省略姿态和时间时读取上次保存的姿态或动画停帧。输入 `--time` 可明确覆盖该时刻。
+
+直接双击便携 HTML 时使用**浏览器分块**，无需本机服务。导出 PNG 前可以点「预览 PNG」查看该尺寸的实际输出。等价命令选项是 `--rasterizer tiled`。老工程的整画布对照可用 `--rasterizer canvas` 重放。桌面软件光栅化的分块尺寸和相邻纹素边界来自 Chromium 的实现。不同浏览器、图形后端和复杂局部蒙版需要分别核对。[Chromium 分块尺寸](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/layers/tile_size_calculator.cc) · [边界与内部绘制范围](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/base/tiling_data.cc)
+
+在渐变发束的 1024×1024 全画幅和 517×409 裁片，便携 PNG 的八个采样姿态均与原生舞台逐像素一致。Chibi Neko 围巾启用局部前后交换时，便携输出与原生舞台仍有最大 139/255 的预乘通道误差。本机 Studio 与 CLI 在相同 0.375 秒、576×640 画幅逐像素相同。完整鞋带角色在对应 288×640 条件下两种方式都吻合。[修复前后与已知差异](examples/export-evidence/display/README.md)
 
 ```javascript
 const png = await studio.exportMedia({format:'png', width:480, time:1.02});
@@ -32,6 +36,7 @@ GIF 使用逐帧调色板与二值透明度，alpha 达到 128/255 时写入颜�
 
 ```powershell
 python -X utf8 studio/test_export_media.py ./导出验收
+python -B -X utf8 studio/test_export_display.py ./舞台导出对照
 python -X utf8 studio/test_export_codec.py
 ```
 

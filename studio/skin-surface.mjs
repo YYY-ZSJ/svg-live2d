@@ -33,14 +33,14 @@ function meshPerimeter(triangles) {
 }
 // A one-device-pixel apron on outer edges lets the authored silhouette provide its own antialias.
 // Internal edges retain exactly one owner, including at vertices shared by three or more triangles.
-function coverageTriangle(points,outer,screen,back) {
+function coverageTriangle(points,outer,screen,back,ratio) {
   if(!outer.some(Boolean))return points;
   const p=points.map(q=>at(screen,q)),orientation=Math.sign(signedArea(p))||1;
   const edges=p.map((a,j)=>{
     const b=p[(j+1)%3],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);
     if(l<1e-7)return [0,0,0];
     const nx=y/l*orientation,ny=-x/l*orientation;
-    return [nx,ny,nx*a[0]+ny*a[1]+(outer[j]?1/(globalThis.devicePixelRatio||1):0)];
+    return [nx,ny,nx*a[0]+ny*a[1]+(outer[j]?1/ratio:0)];
   });
   return p.map((q,i)=>{
     const [x,y,d]=edges[(i+2)%3],[u,v,e]=edges[i],det=x*v-y*u;
@@ -59,7 +59,7 @@ export function cageMotion(mesh,posed) {
 
 // Each triangle samples the entire styled SVG object in its bind-space window.
 // The authoring subtree and its paint servers remain live and unique in the DOM.
-export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,continuousMaterial=false) {
+export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,continuousMaterial=false,pixelRatio) {
   const holder=element('g',{id:fresh(),'data-model-surface':node.id}), tiles=element('g',{style:'isolation:isolate'});
   const hiddenSource=element('g',{display:'none'}), pieces=[];
   const localInverse=invert(local),perimeter=meshPerimeter(mesh.triangles);
@@ -83,12 +83,12 @@ export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,
       // All neighbouring clips use the identical destination vertex, in one parent space.
       // Computing separate transformed rest clips can leave subpixel cracks between them.
       const coords=vertices.map(p=>at(local,p)),view=holder.parentElement.getScreenCTM(),screen=[view.a,view.b,view.c,view.d,view.e,view.f],back=invert(screen);
-      const ratio=node.ownerDocument.defaultView.devicePixelRatio||1;
+      const ratio=pixelRatio??node.ownerDocument.defaultView.devicePixelRatio;
       const pixels=continuousMaterial?mul([ratio,0,0,ratio,0,0],screen):null,fromPixels=pixels?invert(pixels):null;
       const rect=continuousMaterial?defs.ownerSVGElement.getBoundingClientRect():null;
       const viewport=rect&&{left:Math.floor(rect.left*ratio),top:Math.floor(rect.top*ratio),right:Math.ceil(rect.right*ratio),bottom:Math.ceil(rect.bottom*ratio)};
       pieces.forEach(({mapping,polygon,mask,t,outer},i)=>{
-        const boundary=coverageTriangle(t.map(j=>coords[j]),outer,screen,back);
+        const boundary=coverageTriangle(t.map(j=>coords[j]),outer,screen,back,ratio);
         polygon.setAttribute('points',boundary.map(p=>p.join(',')).join(' '));
         if(continuousMaterial){
           mask.setAttribute('d',runPath(trianglePixelRuns(boundary.map(p=>at(pixels,p)),viewport)));

@@ -1,60 +1,76 @@
 """Export a portable SVG pose, RGBA PNG, numbered PNG ZIP or animated GIF from the live Studio renderer."""
 import argparse
+import base64
 import hashlib
 import json
 import os
 import tempfile
 from pathlib import Path
-from xml.etree import ElementTree
 from playwright.sync_api import sync_playwright
 from observe import browser_for,download_blob_url,open_page,pack
 from release_assets import collect
 from export_movie import movie
+from display_raster import DisplayRaster
 
 
-def display_png(browser, svg, output):
-    root=ElementTree.parse(svg).getroot()
-    width,height=(int(root.attrib[key]) for key in ('width','height'))
-    page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+def display_export_url(page, display, options):
+    # Pull each SVG before capturing it. A synchronous Playwright binding cannot drive the same browser reentrantly.
+    job=page.evaluate_handle("""opts=>{
+      let waiting,queued,respond;
+      function post(message){
+        if(waiting){const send=waiting;waiting=null;send(message);}else queued=message;
+      }
+      const raster=svg=>new Promise(ok=>{respond=ok;post({svg});});
+      import('studio/export-media.mjs').then(({exportMedia})=>exportMedia(studio.snapshot(),opts,undefined,undefined,raster))
+        .then(blob=>post({url:URL.createObjectURL(blob)})).catch(error=>post({error:error.message}));
+      return {receive(){if(queued){const msg=queued;queued=null;return msg;}return new Promise(ok=>{waiting=ok;});},
+        painted(data){const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));respond(new Blob([bytes],{type:'image/png'}));}};
+    }""",options)
     try:
-        page.goto(svg.as_uri(),wait_until='load')
-        page.evaluate('document.fonts.ready')
-        page.screenshot(path=str(output),type='png',omit_background=True,animations='allow',scale='css')
-    finally:
-        page.close()
+        while True:
+            message=job.evaluate('j=>j.receive()')
+            if 'error' in message:raise ValueError(message['error'])
+            if 'url' in message:return message['url']
+            encoded=base64.b64encode(display.png(message['svg'])).decode('ascii')
+            job.evaluate('(j,png)=>j.painted(png)',encoded)
+    finally:job.dispose()
 
 
 def export(project,output,options):
-    options=dict(options);rasterizer=options.pop('rasterizer',None)
-    if rasterizer not in (None,'canvas','display') or rasterizer is not None and options['format']!='png':
-        raise ValueError('单帧 PNG 的 rasterizer 可选 canvas 或 display')
+    options=dict(options);rasterizer=options.get('rasterizer')
+    raster=options['format'] in ('png','png-sequence','gif','mp4')
+    if rasterizer is not None and (not raster or rasterizer not in ('canvas','tiled','display')):
+        raise ValueError('仅栅格画面可选择光栅方式')
     project=Path(project).resolve(strict=True);output=Path(output).resolve()
     if output.exists():raise FileExistsError(f'输出已存在，请另选文件名：{output}')
     data=project.read_bytes();model=json.loads(data.decode('utf-8-sig'));collect(model,project,[])
+    if options['format'] in ('png','svg') and not any(options.get(key) is not None for key in ('time','pose')):
+        workspace=model.get('workspace',{})
+        if workspace.get('mode')=='animation':options['time']=workspace.get('time',0)
+        else:options['pose']=model['pose']
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as d:
         tmp=Path(d);snapshot=tmp/'input.json';snapshot.write_text(json.dumps(model),encoding='utf-8')
         html=tmp/'player.html';pack(snapshot,html)
         with sync_playwright() as api,browser_for(api) as browser:
             page=open_page(browser,html,(600,600),capture=False);page.set_default_timeout(0)
+            display=DisplayRaster(browser) if raster and rasterizer in (None,'display') else None
             def download_to(stage, settings):
-                url=page.evaluate("async opts=>URL.createObjectURL(await studio.exportMedia(opts))",settings)
+                if display and settings['format']!='wav':url=display_export_url(page,display,settings)
+                else:url=page.evaluate("async opts=>URL.createObjectURL(await studio.exportMedia(opts))",settings)
                 download_blob_url(page,stage,url)
-            if rasterizer=='display':
-                svg=tmp/'pose.svg';stage=tmp/'result.png'
-                download_to(svg,{**options,'format':'svg'})
-                display_png(browser,svg,stage)
-            elif options['format']=='mp4':
+            if options['format']=='mp4':
                 stage=movie(tmp, download_to, options)
             else:
                 stage=tmp/'result';download_to(stage,options)
+            if display:display.close()
         # Link publication is atomic and also refuses a competing process that creates the same destination.
         if os.name=='nt':os.rename(stage,output)
         else:os.link(stage,output)
     with output.open('rb') as stream:checksum=hashlib.file_digest(stream,'sha256').hexdigest()
     result={'file':str(output),'format':options['format'],'sourceProjectSha256':hashlib.sha256(data).hexdigest(),
             'outputSha256':checksum,'bytes':output.stat().st_size}
-    if options['format']=='png':result['rasterizer']=rasterizer or 'canvas'
+    if raster:result['rasterizer']=rasterizer or 'display'
     return result
 
 
@@ -62,7 +78,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('project',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--format',choices=('png','svg','png-sequence','gif','wav','mp4'));p.add_argument('--width',type=int);p.add_argument('--height',type=int)
     p.add_argument('--view',type=float,nargs=4,metavar=('X','Y','WIDTH','HEIGHT'))
-    p.add_argument('--rasterizer',choices=('canvas','display'),help='单帧 PNG：canvas 与网页导出一致，display 使用透明浏览器合成器')
+    p.add_argument('--rasterizer',choices=('tiled','canvas','display'),help='默认 display 使用本机舞台合成，tiled 与便携网页相同，canvas 复现原来的整画布光栅化')
     still=p.add_mutually_exclusive_group();still.add_argument('--time',type=float);still.add_argument('--pose',type=json.loads)
     for name in ['start','end','fps']:p.add_argument('--'+name,type=float)
     p.add_argument('--include-end',dest='includeEnd',default=None,action='store_true')

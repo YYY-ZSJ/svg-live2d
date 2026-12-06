@@ -1,0 +1,112 @@
+{
+  "fixture": "已知 4 片非线性表面、渐变、半透明、clip、mask、工程内位图",
+  "size": [
+    192,
+    144
+  ],
+  "checks": [
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  ],
+  "staticSvgIndependent": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "gifFrames": 8,
+  "gifDelaysMs": [
+    130,
+    120,
+    130,
+    120,
+    130,
+    120,
+    130,
+    120
+  ],
+  "gifAlphaThresholdExact": true,
+  "gifOpaqueMeanError": 0.9060083093640141,
+  "sequenceFrames": 9,
+  "sequenceClosed": true,
+  "unchangedSource": true,
+  "uiMatches": [
+    "png",
+    "svg",
+    "png-sequence",
+    "gif"
+  ],
+  "noClobberOrPartial": true,
+  "seqSha256": "f0daf25716f08e4e8062be2e8d23462cb8d9f659dbe6ab5f6ede62d562b2b08b",
+  "mouseCrop": {
+    "view": [
+      240,
+      170,
+      552,
+      400
+    ],
+    "size": [
+      276,
+      200
+    ],
+    "time": 1.02,
+    "comparison": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  }
+}

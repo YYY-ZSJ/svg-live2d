@@ -117,7 +117,7 @@ function showSurface(r,{affine,motion,opacity,visible,posedVertices},slot,ensure
   r.visibility(opacity,visible,slot);
 }
 
-export function mountModeling(svg,model) {
+export function mountModeling(svg,model,pixelRatio) {
   const rig=model.rig,curves=makeCurveRig(rig),deformers=makeDeformers(rig),get=id=>{
     const node=svg.getElementById(id);if (!node) throw Error('找不到绑定绘图对象 '+id);return node;
   };
@@ -175,7 +175,7 @@ export function mountModeling(svg,model) {
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
-    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet));
+    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet),pixelRatio);
     return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample):sample();
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {

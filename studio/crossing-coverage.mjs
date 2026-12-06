@@ -28,9 +28,9 @@ export function checkCoverage(c,r){
   }
 }
 
-export function matchesCoverage(c,shape,mat,frame,fingerprint){
+export function matchesCoverage(c,shape,mat,frame,fingerprint,pixelRatio){
   if(!c||c.sourceFingerprint!==fingerprint||!shape||Object.keys(shape).some(k=>shape[k]!==c.shape[k]))return false;
-  const box=frame.getBoundingClientRect(),dpr=frame.ownerDocument.defaultView.devicePixelRatio;
+  const box=frame.getBoundingClientRect(),dpr=pixelRatio??frame.ownerDocument.defaultView.devicePixelRatio;
   if(dpr!==1||Math.abs(box.width-c.pixels[0])>1e-6||Math.abs(box.height-c.pixels[1])>1e-6||
      [box.left,box.top].some(v=>Math.abs(v-Math.round(v))>1e-6))return false;
   return [mat.a,mat.b,mat.c,mat.d,mat.e,mat.f].every((x,i)=>Math.abs(x-c.matrix[i])<1e-6);

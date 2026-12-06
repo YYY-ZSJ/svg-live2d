@@ -1,0 +1,561 @@
+{
+  "browser": "158.0.8127.108",
+  "cases": {
+    "stilg4r": {
+      "source": {
+        "author": "stilg4r",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://openclipart.org/detail/172524/chibi-neko",
+        "original": "Chibi-Neko.svg",
+        "originalSha256": "da7c054dc8fa4c93c3676daaab8b904b5ff8a3ab68f2e7ee7a5e9ccf21c305bf",
+        "referenceSha256": "39f4cdaab49586059d8616ef3e783cc7030f6ceb4cf17386b5c81c7faa1b5134",
+        "scoredPoints": 60,
+        "rgbSha256": "12d0611284fa1e62ddbeab09f778b82abba1f32b8fa430f9f62c8d0d55287fec"
+      },
+      "originalAndScoringFileUnchanged": true,
+      "originalScoringSha256": "4938958bf870fdd836dcc3f795db1dbb4dcf14a6d8bc77986b619fe9b9a89141",
+      "rawSvgExactTree": true,
+      "rawVsNativeSvgCanvas": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "rawVsNativeDom": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "sourceEditedAtPeak": {
+        "max": 87,
+        "over2": 4400,
+        "over8": 4318,
+        "mean": 0.9506157769097222
+      },
+      "frozenSinglePiece": "path3954",
+      "unassistedSvgCandidate": {
+        "id": "path3954",
+        "kind": "unknown",
+        "status": "unknown",
+        "confidence": 0,
+        "axis": null
+      },
+      "confirmedWholeSurface": "g3956",
+      "reviewedCoordSystem": {
+        "root": [
+          140.6656076388889,
+          218.12273437500002
+        ],
+        "tip": [
+          88.00262152777778,
+          407.854890625
+        ],
+        "localRoot": [
+          -106.46440487331816,
+          465.85272724151616
+        ],
+        "localTip": [
+          -159.12739098442927,
+          655.5848834915162
+        ],
+        "contact": [
+          122.64932291666666,
+          214.66046875,
+          33.95376736111113,
+          23.543406250000004
+        ]
+      },
+      "views": [
+        {
+          "id": "full",
+          "width": 576,
+          "height": 640,
+          "view": [
+            0.0,
+            0.0,
+            399.13,
+            443.17
+          ]
+        }
+      ],
+      "frames": 25,
+      "fps": 12,
+      "peakRootErrorSvg": 4.5273633042305653e-05,
+      "peakTipMotionSvg": 20.679862964493648,
+      "peakSpringDegrees": 2.6151249462011306,
+      "stateAtSave": 0.75,
+      "reverseSeeks": 5,
+      "undoRedoPixelExact": true,
+      "reopenedFramesMatch": true,
+      "cleanCommandRebuild": true,
+      "ablationsAt": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.5
+      ],
+      "ablations": {
+        "bone": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 255,
+            "over2": 16884,
+            "over8": 16493,
+            "mean": 6.363444010416667
+          },
+          {
+            "max": 255,
+            "over2": 25639,
+            "over8": 24942,
+            "mean": 10.8947265625
+          },
+          {
+            "max": 255,
+            "over2": 17547,
+            "over8": 16978,
+            "mean": 7.007169596354166
+          },
+          {
+            "max": 255,
+            "over2": 26493,
+            "over8": 25942,
+            "mean": 10.842833116319444
+          }
+        ],
+        "shape": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 255,
+            "over2": 11999,
+            "over8": 11577,
+            "mean": 4.367027452256944
+          },
+          {
+            "max": 255,
+            "over2": 12806,
+            "over8": 12362,
+            "mean": 4.684689670138889
+          },
+          {
+            "max": 255,
+            "over2": 8659,
+            "over8": 8155,
+            "mean": 2.7346815321180555
+          },
+          {
+            "max": 255,
+            "over2": 11012,
+            "over8": 10562,
+            "mean": 3.7076524522569443
+          }
+        ],
+        "inertia": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 255,
+            "over2": 13205,
+            "over8": 12785,
+            "mean": 4.977175564236111
+          },
+          {
+            "max": 255,
+            "over2": 8593,
+            "over8": 8146,
+            "mean": 2.811027018229167
+          },
+          {
+            "max": 255,
+            "over2": 15486,
+            "over8": 15001,
+            "mean": 6.050290256076389
+          },
+          {
+            "max": 255,
+            "over2": 8467,
+            "over8": 7982,
+            "mean": 2.6590440538194446
+          }
+        ],
+        "occlusion": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 126,
+            "over2": 98,
+            "over8": 67,
+            "mean": 0.010069444444444445
+          },
+          {
+            "max": 161,
+            "over2": 88,
+            "over8": 76,
+            "mean": 0.01938747829861111
+          },
+          {
+            "max": 161,
+            "over2": 85,
+            "over8": 73,
+            "mean": 0.016533745659722224
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          }
+        ]
+      },
+      "export": {
+        "pngFrames": 25,
+        "sequencePixelExact": true,
+        "legacyReplayMatchesCanvas": true,
+        "independentSvgDifference": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        },
+        "standaloneSvgVsStage": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        },
+        "video": {
+          "file": "stilg4r.mp4",
+          "frames": 24,
+          "seconds": 2,
+          "codec": "h264",
+          "maxFrameMeanRGBOnWhite": 0.8974446614583333
+        }
+      },
+      "humanCorrectionTime": null,
+      "frameRgbaSha256": [
+        "586361c610ba4d25744dc8c8ccec4b60dfea1fa5426d38662e59cccae1f83cf3",
+        "70caf6bfc79a6ae5441d90074f75a36a1c40e49666c942a432ab56c476c184f6",
+        "9bc1f49b8c2b11957d436ed61d5fc831cd43f7a987b511c34d8b8f6bee510ddb",
+        "d707113b04c8bb4fd9d44b5db9d6b9055f4b3f3f8cb177ad027cf2f583f88095",
+        "f913e6fbd87f73e1b968539c17235e4cf5a530d10e674c9268ba746d0a4f8d22",
+        "37c02ede72341b9d5675298e26890ea125ddaa06ea4b021c265b48fdc7cd47ed",
+        "40d8fe523312b8b842510b96c0e0171fc198b4e33083a312e00c96624df4dc22",
+        "9b188e09b101b457dab52bfadff006fb30fe08d32bf85a05ed2479e58a96003f",
+        "92c131785c1a7bc8f09a2b57a04be3328b63eaff0273c71651b5e8abebd6f72d",
+        "19b7cde2ea989caf84ad7f9262c1f8740351cbfb4ec463dc7cb717d1cbcf7f39",
+        "4baf3d3014db64da6e67d403efbc8c32d1037e2aaaa0565e9ed9a1d2e8033c79",
+        "1fe1cc36cb87d022931a9eced0a6da95b2d1c7462e7d0b31de058572829e7d7c",
+        "93228b0660e16dc94956c52cad0310ab72b1766654f828328d32db310b0ea016",
+        "e03b15680ab274bb3ba3708be64b4ec4913d39e909fb94b01b3b38990ba8a853",
+        "7f3004b30807c77519c61a992cad3a43a70d1f28c87e9c021b9b612e95ccab0f",
+        "efbff46dd2f86548fce2bfb4ed82799d9f697e8f79b3932f3177b9549efab31a",
+        "d78ae72b2e896dc103e75891e47c0311d2f24e6d6bbda1af7ea632ddbde50070",
+        "b5adbe73191d177c6157b7e8b6801674132407bfed7c84874c49c22b6418d4f2",
+        "b25281de41ade3fd9da6e0d802434376a043036fd2a7d8af472786a90147a4ef",
+        "b6ecae31cbe5e309014843b79c900d011c31f2221975b0a0cc8ba3b39d19fdaa",
+        "cc6a0eae5ff4a8f833cb2d2bfdd7cc4a3d8f8717ef2aac23627f305d68e41433",
+        "f619cf5cd2db44c814959cea03e9470b83ad10c677a8f43d4ffaa0bda650b555",
+        "678fa202c69f6f01bb586330ee247c30d09824463bb8d324bbd7b270bea3ae0e",
+        "6bc436b15054dea2d6a9966d480590a688aa1e7fbc66bc0e81e6f3b3236d28a4",
+        "586361c610ba4d25744dc8c8ccec4b60dfea1fa5426d38662e59cccae1f83cf3"
+      ]
+    },
+    "allorge": {
+      "source": {
+        "author": "Lionel Allorge",
+        "license": "CC-BY-SA-3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg",
+        "original": "Chibi_boy01.svg",
+        "originalSha256": "585fac4853427516002d862dfa1effc742bcb888cfcca4e5bec393dbcac65b31",
+        "referenceSha256": "35266ebfe971a21b46f327ff924146e334a3044c34bb00a4e0d12d0cf7be3b69",
+        "scoredPoints": 57,
+        "rgbSha256": "342ac2427b9bfd5dba5deab705d407b244e8f55a5ba259ad1173aa8cae3fa471"
+      },
+      "originalAndScoringFileUnchanged": true,
+      "originalScoringSha256": "91a965ae00cf43db8b0dc0cc92ca42c4294e7c3ad9d10fc275632d4ba73c8ced",
+      "rawSvgExactTree": true,
+      "rawVsNativeSvgCanvas": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "rawVsNativeDom": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "sourceEditedAtPeak": {
+        "max": 145,
+        "over2": 789,
+        "over8": 676,
+        "mean": 0.10198567708333334
+      },
+      "frozenSinglePiece": "path4420-0",
+      "unassistedSvgCandidate": {
+        "id": "path4420-0",
+        "kind": "unknown",
+        "status": "unknown",
+        "confidence": 0,
+        "axis": null
+      },
+      "confirmedWholeSurface": "left-shoe",
+      "reviewedCoordSystem": {
+        "root": [
+          110.9375,
+          903.125
+        ],
+        "tip": [
+          37.5,
+          959.375
+        ],
+        "localRoot": [
+          220.5876127784083,
+          945.4415077027069
+        ],
+        "localTip": [
+          150.90622238651113,
+          998.8144875773515
+        ],
+        "contact": [
+          68.75,
+          871.875,
+          64.0625,
+          43.75
+        ]
+      },
+      "views": [
+        {
+          "id": "full",
+          "width": 288,
+          "height": 640,
+          "view": [
+            0,
+            0,
+            450.0,
+            1000.0
+          ]
+        }
+      ],
+      "frames": 25,
+      "fps": 12,
+      "peakRootErrorSvg": 7.689495494183757e-05,
+      "peakTipMotionSvg": 9.215711753938303,
+      "peakSpringDegrees": 2.6151249462011306,
+      "stateAtSave": 0.75,
+      "reverseSeeks": 5,
+      "undoRedoPixelExact": true,
+      "reopenedFramesMatch": true,
+      "cleanCommandRebuild": true,
+      "ablationsAt": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.5
+      ],
+      "ablations": {
+        "bone": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 255,
+            "over2": 1457,
+            "over8": 1374,
+            "mean": 0.6960774739583333
+          },
+          {
+            "max": 255,
+            "over2": 1723,
+            "over8": 1660,
+            "mean": 1.1309516059027778
+          },
+          {
+            "max": 255,
+            "over2": 1457,
+            "over8": 1361,
+            "mean": 0.7199110243055555
+          },
+          {
+            "max": 255,
+            "over2": 1955,
+            "over8": 1904,
+            "mean": 1.3027560763888888
+          }
+        ],
+        "shape": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 255,
+            "over2": 1210,
+            "over8": 1015,
+            "mean": 0.4487087673611111
+          },
+          {
+            "max": 255,
+            "over2": 1216,
+            "over8": 1073,
+            "mean": 0.5059027777777778
+          },
+          {
+            "max": 248,
+            "over2": 1087,
+            "over8": 831,
+            "mean": 0.2646430121527778
+          },
+          {
+            "max": 255,
+            "over2": 1200,
+            "over8": 1008,
+            "mean": 0.3979275173611111
+          }
+        ],
+        "inertia": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 252,
+            "over2": 1269,
+            "over8": 1165,
+            "mean": 0.48701171875
+          },
+          {
+            "max": 152,
+            "over2": 1003,
+            "over8": 877,
+            "mean": 0.22138671875
+          },
+          {
+            "max": 254,
+            "over2": 1400,
+            "over8": 1302,
+            "mean": 0.6447645399305556
+          },
+          {
+            "max": 178,
+            "over2": 1163,
+            "over8": 1036,
+            "mean": 0.2559678819444444
+          }
+        ],
+        "occlusion": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 78,
+            "over2": 75,
+            "over8": 72,
+            "mean": 0.014501953125
+          },
+          {
+            "max": 147,
+            "over2": 90,
+            "over8": 87,
+            "mean": 0.036610243055555554
+          },
+          {
+            "max": 76,
+            "over2": 90,
+            "over8": 86,
+            "mean": 0.01869574652777778
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          }
+        ]
+      },
+      "export": {
+        "pngFrames": 25,
+        "sequencePixelExact": true,
+        "legacyReplayMatchesCanvas": true,
+        "independentSvgDifference": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        },
+        "standaloneSvgVsStage": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        },
+        "video": {
+          "file": "allorge.mp4",
+          "frames": 24,
+          "seconds": 2,
+          "codec": "h264",
+          "maxFrameMeanRGBOnWhite": 1.6416106047453705
+        }
+      },
+      "humanCorrectionTime": null,
+      "frameRgbaSha256": [
+        "462af625de8f70a0352474ab9bf42f7a92629017728ca132dcc4a8e010da39aa",
+        "769204bf382723c46ca430b89ba2a4d17ec3913bd25494ca3d0d159585450d8f",
+        "272de28a4c3a824ba7e09d71bee57113fc88335938a5f97d3c56b0fb009d4969",
+        "b12a90a598693aa89b6e8f55282ca8a43d546f6fa9d3ee18ea602e1d6bff96f4",
+        "1ec67f0db9ca023782f6f163f1e7b2f2177b6f192b0efb29b950cec92b4e43ee",
+        "ef311e6c6027bed9c7a45f39d1397319de5f2bb3c90fd504cb84137e9f575ace",
+        "fd21add28bb7c274cf060b44de6ceff8014a922e9d02ed0e3df33d1a0e30e1f0",
+        "256cb292ba129080b1be520c22d7295dfc8aece47bd66c3f43327cd8359c397b",
+        "9f5307e4ac0c49a3ecd4d6b0083eaaa9bc6e31bfbeb044afe820fb1e906f1e1f",
+        "2456e53126fd8ed8cedaba72654f9de2004f87464c299419d024d8dd3953fee7",
+        "b0c64099f3f4ae0d61dd31242decf41ba192c770a1bcb6546e97d0e1c6155029",
+        "71d39ad20f16eaeacef8f22b68bc4aa2dd28315cfa2e34950ad61ea445fa6019",
+        "d8a73ca4a4bf254adee7b7a1a735510acf5feaf6f269012b50801dad5e950fc4",
+        "22cb13e8a48a5217e580e4d05ee25acfc741130a6dc5b8c37c7e10d79bf75210",
+        "4702ba13f1ea7cbe92d2af03ab58f1cb0db9b178a59844e7725c00b5fe2dde46",
+        "58ca6c58f91d0baffc4bec8c46128b621ab3cc8923860efcdf4a71f91ec272c0",
+        "b415065c3a8dfb0e4fae2acd28045f3e138b06e9c8888578fb6c67acb8ca6c72",
+        "56444dcfedce3092258c8881462b87f12d5f37d7c5a2c78383b81a74387100be",
+        "2070bda6f8205736894669fc58c4845f3c928ede7441c6d10850033068154bfa",
+        "85da0fc0f1010ac812a2eddcc56e1401cdd79057e2c551ee571eaf3bef20d156",
+        "e053f18683e3895d9802658af56bd28bf92867f08737fa2681b31dda6dc9c177",
+        "b0018759954a5c03d3eb5982e862bd6847d65f5844429ea0d962e0af6f561889",
+        "d1756b98e10038ee7bf083800ec878ff0af6afce4db6a0e7c7828318336aab87",
+        "5c6c0a208c0aff146499da59e9d93e3784323dd3091bbe42c386bda0b53ab21d",
+        "462af625de8f70a0352474ab9bf42f7a92629017728ca132dcc4a8e010da39aa"
+      ]
+    }
+  }
+}

@@ -140,15 +140,29 @@ def verify_movie(tmp, proj, view, opts, images):
 
 def verify_export(browser, tmp, proj, view, images):
     opts=['--view',*map(str,view['view']),'--width',str(view['width']),'--height',str(view['height'])]
+    legacy=tmp/(proj.stem+'-canvas.zip')
+    run_export(proj,legacy,*opts,'--fps',str(FPS),'--include-end','--rasterizer','canvas')
+    with zipfile.ZipFile(legacy) as z:
+        rows=json.loads(z.read('frames.json'))['frames']
+        assert [r['time'] for r in rows]==TIMES
+        assert all(np.array_equal(a,pixels(z.read(r['name']))) for a,r in zip(images,rows))
+    html=tmp/(proj.stem+'-display.html');pack(proj,html,'player')
+    stage=truth_page(browser,html,(view['width'],view['height']),view['view'])
+    native=[screenshot_surface(stage,t) for t in TIMES];stage.close()
     pngs=tmp/(proj.stem+'-frames.zip');run_export(proj,pngs,*opts,'--fps',str(FPS),'--include-end')
     with zipfile.ZipFile(pngs) as z:
         rows=json.loads(z.read('frames.json'))['frames']
         assert [r['time'] for r in rows]==TIMES
-        assert all(np.array_equal(a,pixels(z.read(r['name']))) for a,r in zip(images,rows))
+        for a,r in zip(native,rows):
+            err=difference(a,pixels(z.read(r['name'])))
+            assert err['max']==0,(proj.name,r['time'],err)
     paused=tmp/(proj.stem+'-extreme.svg');run_export(proj,paused,*opts,'--time','.5')
     actual=native_frame(browser,paused,view)
     diff=difference(actual,images[round(.5*FPS)]);assert diff['mean']<.12 and diff['over8']<100,diff
-    return {'pngFrames':len(rows),'sequencePixelExact':True,'independentSvgDifference':diff,'video':verify_movie(tmp,proj,view,opts,images)}
+    independent=difference(native_frame(browser,paused,view,False),native[round(.5*FPS)])
+    assert independent['max']==0,independent
+    return {'pngFrames':len(rows),'sequencePixelExact':True,'legacyReplayMatchesCanvas':True,
+            'independentSvgDifference':diff,'standaloneSvgVsStage':independent,'video':verify_movie(tmp,proj,view,opts,native)}
 
 
 def author(browser, empty, tmp, out, case, registry):

@@ -52,7 +52,7 @@ const editor=document.body.dataset.mode==='editor';
 const currentCapabilities=op=>capabilities(document.body.dataset.live==='true'?'live':document.body.dataset.mode,op);
 const recovery=editor&&document.body.dataset.live!=='true'?offlineRecovery(location.pathname):null;
 let session,drawing,selected,pointIndex=0,time=0,playing=false,clockStart=0,frame=0,mode='pose',showHandle=false,report;
-let sendLive,draftModel,displayOptions;
+let sendLive,draftModel,displayOptions,displayPose;
 const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
 const notify=text=>{$('msg').textContent=text;};
@@ -81,7 +81,7 @@ function pause() {
 }
 function display(p, options) {
   report=drawing.draw(p,options);
-  displayOptions=options;showMode();
+  displayPose=p;displayOptions=options;showMode();
   $('time').value=time;$('current').textContent=time.toFixed(2);
   for(const [name,value] of Object.entries(report.pose)) {
     const field=$('param-'+name);
@@ -237,6 +237,15 @@ function snapshot(){
   m.workspace={...m.workspace,time,mode,playing,selected:selected??null,selection:getSelection(),point:pointIndex};
   return m;
 }
+async function localDisplayPng(source) {
+  const response=await fetch('/api/raster-png',{method:'POST',headers:{'Content-Type':'image/svg+xml'},body:source});
+  if(!response.ok)throw Error((await response.json()).error);
+  return response.blob();
+}
+function exportDisplayedMedia(options,progress) {
+  const displayPng=document.body.dataset.live==='true'?localDisplayPng:undefined;
+  return exportMedia(draftModel??session.model,options,progress,{pose:displayPose,context:displayOptions},displayPng);
+}
 function timelineSettings() {
   const d=session.model.animation.duration;
   $('time').max=d;$('duration').textContent='/ '+d.toFixed(2)+' s';time=Math.max(0,Math.min(time,d));
@@ -335,7 +344,7 @@ if(editor){
   const ctx={service:cmd=>requestCommand({...cmd,expectRevision:session.model.revision}),model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
     inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
     pause,select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
-    exportPose:()=>mode==='animation'?{time}:{pose:report.pose},dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
+    exportDisplayedMedia,dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
   for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountContactBindingPanel,mountSourceStrokePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReplayPanel,mountReviewClock]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
@@ -348,7 +357,7 @@ if(editor){
 }
 window.studio={dispatch,reviewStructure:id=>inspectStructure(session.model,id),inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),forecastView:(cmd,size)=>forecastView(session.model,cmd,size),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
   capabilities:currentCapabilities,assessment,benchmark,audioState:()=>voice.state(),diagnostics:()=>svgSupport(session.model),layers:options=>layerView.query(options),
-  exportMedia:opts=>exportMedia(draftModel??session.model,opts),
+  exportMedia:exportDisplayedMedia,
   replayIdentity:()=>replayIdentity(draftModel??session.model),replay:spec=>replayTake(draftModel??session.model,spec),
   auditMotion:spec=>auditMotion(draftModel??session.model,spec),
   sourceStroke:query=>inspectSourceStrokes(draftModel??session.model,query),

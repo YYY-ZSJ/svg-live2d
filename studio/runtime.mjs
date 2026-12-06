@@ -17,7 +17,7 @@ import {bindOcclusion} from './local-occlusion.mjs';
 import {mountMaterials} from './material-runtime.mjs';
 import {mountCrossings} from './crossing-order.mjs';
 
-export function mountDrawing(host,model) {
+export function mountDrawing(host,model,{pixelRatio}={}) {
   const rig=model.rig, legacy=Boolean(rig.bone||rig.surfaces.length||rig.strands.length||rig.eyes.length||rig.occlusion.length||rig.crossings?.length);
   const keyedMaterials=rig.materials?.length||model.animation.materials?.length||model.animation.clips?.some(c=>c.materials?.length);
   const svg=importDrawing(host,model.source.svg,model.view,model.resources,legacy||Boolean(keyedMaterials));
@@ -60,9 +60,9 @@ export function mountDrawing(host,model) {
     projections.set(id,holder.id);return holder.id;
   }
   const mask=bindOcclusion(rig.occlusion,surfaces,get,defs,fresh,svg,matteSource);
-  const modeling=mountModeling(svg,model),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
+  const modeling=mountModeling(svg,model,pixelRatio),dynamics=mountDynamics(svg,model,hair,modeling.bindPhysics);
   const materials=mountMaterials(svg,model);
-  const crossings=mountCrossings(svg,model,get,defs,fresh,indexed);
+  const crossings=mountCrossings(svg,model,get,defs,fresh,indexed,pixelRatio);
   function draw(pose,context={}) {
     const {occlusion=true}=context;
     materials.restore();

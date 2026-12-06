@@ -98,6 +98,7 @@ def dependencies(root):
     return {'offlineEditorPlayer':{'runtime':'支持离线 ES 模块 import map 的 Chromium 浏览器','externalNetwork':False},
             'commandLine':{'runtime':'Node.js 22+','npmPackages':[]},
             'releaseBuilder':{'runtime':'Python 3.11+ 与 Node.js 22+'},
+            'localDisplayExport':{'runtime':'Python、Playwright 与 Chrome','externalNetwork':False},
             'capture':{'runtime':['Python','Playwright','Chrome'],'video':['FFmpeg'],'verification':['FFprobe','Pillow']},
             'optionalVision':{'requirementsFile':requirements,'packages':(root/requirements).read_text(encoding='utf-8').split(),
                               'weightURLsAndHashes':weights,'cacheEnvironment':'PUPPET_MODEL_DIR','weightsBundled':False},
@@ -125,7 +126,7 @@ node source/studio/cli.mjs info projects/{first}/project.svgrig.json
 node source/studio/cli.mjs sample projects/{first}/project.svgrig.json 1
 node source/studio/cli.mjs pack projects/{first}/project.svgrig.json rebuilt.html editor
 
-若需进程间联动，运行 node source/studio/cli.mjs serve projects/{first}/project.svgrig.json 4173。该入口将编辑自动写入工程并保留上一版本。浏览器可直接导出当前 SVG、PNG、PNG 序列与 GIF；从命令行导出需 Python、Playwright 和 Chrome，MP4 另需 FFmpeg。见 source/studio/export.md。
+若需进程间联动，运行 node source/studio/cli.mjs serve projects/{first}/project.svgrig.json 4173。该入口将编辑自动写入工程并保留上一版本。双击便携页面可直接预览和下载分块 PNG、PNG 序列与 GIF。本机 Studio 的默认舞台合成和文件导出命令使用 Python、Playwright 与 Chrome。导出 MP4 还需 FFmpeg。见 source/studio/export.md。
 
 manifest.json 记录每个工程的来源、素材许可说明、修订号和各文件的 SHA-256。源代码、各角色素材的来源与许可分别按其原始说明处理。校验工具见 source/studio/test_release.py。
 

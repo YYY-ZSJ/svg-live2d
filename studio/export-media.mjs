@@ -10,9 +10,12 @@ export function exportSamples(duration,{start=0,end=duration,fps=24,includeEnd=f
   return Array.from({length:count},(_,i)=>includeEnd&&i===count-1?end:start+i/fps);
 }
 
-export async function exportMedia(model,options={},progress=()=>{}) {
+export async function exportMedia(model,options={},progress=()=>{},displayedFrame,displayPng) {
   const {signal,...settings}=options;options={...structuredClone(settings),signal};
   const format=options.format??'png',sequence=format==='png-sequence'||format==='gif';
+  if(options.rasterizer!=null&&(!['canvas','tiled','display'].includes(options.rasterizer)||(!sequence&&format!=='png')))throw Error('仅栅格画面可选择光栅方式');
+  const rasterizer=options.rasterizer??(displayPng?'display':'tiled');
+  if(rasterizer==='display'&&!displayPng)throw Error('舞台合成需要本机 Studio 服务或 export-media 命令');
   if(format==='wav'){
     if(options.time!=null||options.pose!=null)throw Error('WAV 混音使用主轴起止时间');
     return new Blob([exportWave(model,options)],{type:'audio/wav'});
@@ -23,7 +26,8 @@ export async function exportMedia(model,options={},progress=()=>{}) {
   const {duration}=model.animation,fps=options.fps??24,times=sequence?exportSamples(duration,options):null;
   if(format==='gif'&&(fps>50||options.loop!==undefined&&typeof options.loop!=='boolean'))throw Error('GIF 帧率上限为 50；循环设置为布尔值');
   const revision=model.revision,frozen=structuredClone({source:model.source,view:model.view,pose:model.pose,rig:model.rig,animation:model.animation,resources:model.resources});
-  const frame=await openExportFrame(frozen,{...options,format});
+  const currentFrame=!sequence&&options.time==null&&options.pose==null?structuredClone(displayedFrame):undefined;
+  const frame=await openExportFrame(frozen,{...options,format,rasterizer},currentFrame,rasterizer==='display'?displayPng:undefined);
   try{
     if(format==='svg')return new Blob([frame.xml(options.time,options.pose)],{type:'image/svg+xml;charset=utf-8'});
     if(format==='png')return await pngBlob(await frame.pixels(options.time,options.pose));

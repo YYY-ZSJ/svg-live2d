@@ -45,7 +45,7 @@ function mirror(svg,owner,first,last,fresh){
   return {alternate,sync};
 }
 
-export function viewportCrossing(svg,parent,first,last,fresh,fingerprint){
+export function viewportCrossing(svg,parent,first,last,fresh,fingerprint,pixelRatio){
   copyRenderedStyles(svg,svg);
   const {alternate,sync}=mirror(svg,parent,first,last,fresh);
   const frame=element('svg',{width:'100%',height:'100%','data-studio-viewport-crossing':''});
@@ -67,7 +67,7 @@ export function viewportCrossing(svg,parent,first,last,fresh,fingerprint){
     sync();const world=frame.getScreenCTM().inverse().multiply(parent.getScreenCTM());
     for(const r of rules){
       const c=r.coverage,shape=c&&clipSampleShape(svg.getElementById(r.stencil));
-      modes[r.id]=matchesCoverage(c,shape,world,frame,fingerprint)?'registered-pixels':'vector';
+      modes[r.id]=matchesCoverage(c,shape,world,frame,fingerprint,pixelRatio)?'registered-pixels':'vector';
     }
     const key=JSON.stringify(modes);
     if(key!==previous){

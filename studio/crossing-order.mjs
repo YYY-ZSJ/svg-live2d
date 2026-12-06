@@ -48,7 +48,7 @@ function mountPair(svg,parent,nodes,ids,defs,fresh){
   };
 }
 
-export function mountCrossings(svg,model,get,defs,fresh,index){
+export function mountCrossings(svg,model,get,defs,fresh,index,pixelRatio){
   const pairs=new Map(),rules=model.rig.crossings??[];
   const fingerprint=rules.some(r=>r.coverage)?sourceFingerprint(model):null;let currentFrame=()=>svg;
   const oneSpan=new Set(rules.map(r=>r.lower)).size===1;const coverage={};
@@ -65,7 +65,7 @@ export function mountCrossings(svg,model,get,defs,fresh,index){
       let update=null;
       if(!issue){
         if(oneSpan&&(nodes.length>2||rules.some(r=>r.stencil))){
-          const v=viewportCrossing(svg,parent,nodes[0],nodes.at(-1),fresh,fingerprint);
+          const v=viewportCrossing(svg,parent,nodes[0],nodes.at(-1),fresh,fingerprint,pixelRatio);
           update=used=>Object.assign(coverage,v.update(used));currentFrame=()=>v.frame;
         }else{
           const local=mountPair(svg,parent,nodes,ids,defs,fresh);
