@@ -1,0 +1,228 @@
+{
+  "protocol": "docs/结构验收.md v1；静止原画独立登记；融合预测须在本清单提交后由另一工作线运行。",
+  "referenceAssessor": "Codex static visual review, author-supplied artwork only",
+  "modelFreezeCommit": "9781c1255bb7fb463d35d5868a293edfa64e0324",
+  "autoThreshold": 0.58,
+  "gates": {
+    "equalAuthorCorrectAtLeast": 0.8,
+    "equalAuthorWrongAtMost": 0.08,
+    "eachAuthorCorrectAtLeast": 0.65,
+    "reviewLimit": 4,
+    "reviewOutsideCorrectAtLeast": 0.85,
+    "reviewOutsideWrongAtMost": 0.05,
+    "occlusionPrecisionAndRecallAtLeast": 0.8
+  },
+  "camera": "Original SVG view, white background, long side 640 px, no crop or mirror. Relation and motion coordinates below refer to this raster.",
+  "inputModes": [
+    "authoritative source SVG with any existing labels",
+    "rendered RGB plus anonymized paint IDs",
+    "flattened RGB only"
+  ],
+  "fitToCohort": false,
+  "referenceOnOriginalHiddenShape": false,
+  "humanTimeAvailable": false,
+  "humanCorrectionSeconds": null,
+  "caseSelection": "Five source artists, one distinct single full-body drawing apiece. Whole-repository ID/artist/filename search and original-picture review; uploaders previously used or sharing artwork excluded.",
+  "actionKeys": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      6
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1.5,
+      -6
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "sampleNormalization": "Original files and RGB pixels use raw bytes. JSON references fixed UTF-8 / LF. Program hashes normalize CRLF to LF.",
+  "codeSha256": {
+    "vision_capture.py": "0bd89dca8ee8ecb15b9ea7d88e3058c1dc54db043e942866ad1fe5e821d2e3da",
+    "import_svg.py": "1c7afc550f9fc3dda34a9c12cc0c7e6345d4f8dc02dce72ac3cc015ffe8d94ec",
+    "vision_material_fusion.py": "76f89184cc718f954c6e2173b516ee15310bb1c106b844bde291bca8c6593373",
+    "train_material_fusion.py": "c3ebf023100e409259d9143799dcf896090e1150ab7cb7a127c2e096cc391dbd",
+    "verify_structure_cohort.py": "254b1184542651624dc0a5f8a165915f620b3db7aa6dfca04049fdf6c945d3f7",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "verify_cohort_motion.py": "eb06ee5960022f9154c06dd469ac250c26cbd922c1c7661aa241c1fbc4385f47"
+  },
+  "weightsSha256": {
+    "material-fusion-v1.json": "a134abde2be500f9fd6794f2cf0c46d50e5b77f5cdfae7694b46d3c685132782"
+  },
+  "cases": {
+    "lovelylovely22": {
+      "author": "Lovelylovely22",
+      "work": "Chibi Alien Girl",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/351293/chibi-alien-girl",
+      "download": "https://openclipart.org/download/351293",
+      "original": "original.svg",
+      "originalSha256": "49ae73958191b7ff3b9bd9e3115cd80f388272012a63acacd67412346ce1943c",
+      "referenceSha256": "79869dea06d14190cbe090e41ba3d82260f461e45ac8b8dd2a78b0e8b17c6464",
+      "scoredPoints": 54,
+      "sampleCounts": {
+        "hair": 12,
+        "face": 12,
+        "skin": 12,
+        "clothing": 10,
+        "background": 8
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        188.97297,
+        180.43676
+      ],
+      "rasterSize": [
+        640,
+        611
+      ],
+      "rgbSha256": "8acba6742f16ef2de51d5131e328cb42a5ddb19a713221d0f9b8cc19794cd418",
+      "pngFileSha256": "f729a13897afadbd5e58a4f41c2fc2253146c713b237e6a878ae2211f08a73b9",
+      "nativeDrawables": 35
+    },
+    "peileppe": {
+      "author": "Peileppe",
+      "work": "Sorcerer Chibi",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/20092/sorcerer-chibi",
+      "download": "https://openclipart.org/download/20092",
+      "original": "original.svg",
+      "originalSha256": "fbcbfcba51d19134921c7bbfdbca9eb1ee69f4848cdd9db4b0ce4d8c0738a81c",
+      "referenceSha256": "791ab7423d6e2802577e210751adf4c5135318f1a6bdfacc46562b594d02b4b2",
+      "scoredPoints": 60,
+      "sampleCounts": {
+        "hair": 13,
+        "face": 11,
+        "skin": 8,
+        "clothing": 14,
+        "accessory": 7,
+        "background": 7
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        200.02,
+        286.48
+      ],
+      "rasterSize": [
+        447,
+        640
+      ],
+      "rgbSha256": "604a13512f23b412e563aa7ee7c2dd5bccfb9d331b6e3f5e4310de6973317bac",
+      "pngFileSha256": "3600b6363e9a0577bacf06e4dea2554ba3fb95ac5e947b829ad6db9786c354cc",
+      "nativeDrawables": 52
+    },
+    "cirenovy": {
+      "author": "cirenovy",
+      "work": "Girl with black pigtails",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/262240/girl-with-black-pigtails",
+      "download": "https://openclipart.org/download/262240",
+      "original": "original.svg",
+      "originalSha256": "b85f7e6358512e1baaefe8f8ccd3b0ad379f15aed0293ba1ffe281614781ff95",
+      "referenceSha256": "66982f013e9d2e58b563ab1a67a2a28058c78cb1269465e64d6d1bad754e7a52",
+      "scoredPoints": 71,
+      "sampleCounts": {
+        "hair": 14,
+        "face": 12,
+        "skin": 14,
+        "clothing": 12,
+        "accessory": 12,
+        "background": 7
+      },
+      "svgViewBox": [
+        0,
+        0,
+        401.0,
+        635.0
+      ],
+      "rasterSize": [
+        404,
+        640
+      ],
+      "rgbSha256": "1aeee8a89fcd37ec9a1f941c9e246f4a84d145a0d7a38a9ca8f3582747246262",
+      "pngFileSha256": "5772d65a47e857f47d9950a896ad50ef5ebf717c6b96ee7ed56ca2eddd6118d9",
+      "nativeDrawables": 192
+    },
+    "mahua-sarkar": {
+      "author": "Mahua_Sarkar",
+      "work": "anime 1",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/281058/anime-1",
+      "download": "https://openclipart.org/download/281058",
+      "original": "original.svg",
+      "originalSha256": "49b2528b1c69b39d7f489e7e81b63f849d2f9a841ab8ce9673ae1d0c810e45e5",
+      "referenceSha256": "52877fe874d15398ce3c97c6f1d0dc432db39891fd70f4f3a446ce83b609f136",
+      "scoredPoints": 72,
+      "sampleCounts": {
+        "hair": 16,
+        "face": 8,
+        "skin": 16,
+        "clothing": 14,
+        "accessory": 10,
+        "background": 8
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        2000.0,
+        2000.0
+      ],
+      "rasterSize": [
+        640,
+        640
+      ],
+      "rgbSha256": "2bfcfa5f0b9584cf213cef817ddd1f86dbae4d833e19cda68d0c23796e1eb649",
+      "pngFileSha256": "22ae821b07234e36157585c70121e3ac01a8193e39dd5406843b0fc9d90d363b",
+      "nativeDrawables": 9339
+    },
+    "argumento": {
+      "author": "argumento",
+      "work": "Chibi Zapatista",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/285838/chibi-zapatista",
+      "download": "https://openclipart.org/download/285838",
+      "original": "original.svg",
+      "originalSha256": "c3df409d91fec370be0539bd248cb79817ca84175a03c9ef19881524334f6673",
+      "referenceSha256": "c1e36798d3fc865eb9601d76d7aa3fda8abf176aad1b99a782a3c65c691a6a7d",
+      "scoredPoints": 66,
+      "sampleCounts": {
+        "hair": 10,
+        "face": 9,
+        "skin": 11,
+        "clothing": 11,
+        "accessory": 17,
+        "background": 8
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        210.0,
+        297.0
+      ],
+      "rasterSize": [
+        453,
+        640
+      ],
+      "rgbSha256": "100de9d7cd9b32dba372401d151d634078310553ef0e67d85d8159eb4004d284",
+      "pngFileSha256": "7fc43dc3b28fb601a628485123d54fe85107dd37b25a4b8258d5c0f358d94da0",
+      "nativeDrawables": 69
+    }
+  },
+  "registeredPoints": 323
+}
