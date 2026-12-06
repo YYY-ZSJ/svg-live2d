@@ -25,9 +25,12 @@ async function inWorkspace(run) {
 }
 export const isSnapshotAnalysis=op=>Object.hasOwn(analyzers,op);
 const runVision=(args,script=program,python=process.env.PYTHON??'python')=>execute(python,['-B','-X','utf8',script,...args],{windowsHide:true,maxBuffer:1024*1024});
-function animeRefineArgs({withoutExpert=false,part,region,direction}={}){
+function animeRefineArgs({withoutExpert=false,fusion=false,part,region,direction}={}){
   if(typeof withoutExpert!=='boolean')throw Error('withoutExpert 应为布尔值');
+  if(typeof fusion!=='boolean')throw Error('fusion 应为布尔值');
+  if(fusion&&withoutExpert)throw Error('双解析器材质融合需要启用独立解析器');
   const args=withoutExpert?['--without-expert']:[];
+  if(fusion)args.push('--fusion');
   if(part===undefined&&region===undefined&&direction===undefined)return args;
   const numbers=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
   if(typeof part!=='string'||!part.length||!numbers(region,4)||region[2]<=region[0]||region[3]<=region[1])throw Error('需要部件和有效的左上右下 SVG 动作范围');

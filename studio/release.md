@@ -28,6 +28,8 @@ python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip --hash-only
 
 `manifest.json` 的 `dependencies` 分项列出离线浏览器、命令行、截图、视频、视觉模型及外部兼容读取器所需条件。视觉分析所用 Python 包直接读取本次发行附带的 `vision/requirements.txt`，下载位置与字节校验值指向同包的 `vision/weights.py`。默认发行包含分析源码和回归工具，权重依赖通过 `PUPPET_MODEL_DIR` 管理。进入 Studio、修改原生 SVG 和播放已有角色时不需要这些权重。使用系统字体的文本外观受系统字体安装情况影响；需要固定字形时可将字体登记为工程资源。
 
+双解析器材质复核的线性系数随包保存在 `source/studio/vision/material-fusion-v1.json`。需要重新分析时，在本机配置这两套解析器。已计算的候选、已确认的材质和绑定随工程保存，断网可继续编辑和播放。
+
 ```powershell
 python -X utf8 studio/test_release_assets.py
 ```

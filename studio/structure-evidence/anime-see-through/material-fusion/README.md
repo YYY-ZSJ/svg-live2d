@@ -19,4 +19,8 @@ python -B -X utf8 studio/train_material_fusion.py ./fusion-train
 node studio/cli.mjs review-anime ./character.svgrig.json ./candidate.json --fusion
 ```
 
-本机 Studio 的「复核肢体材质和局部摆轴」提供同一候选操作；HTTP 命令为 `{"op":"structure.animeRefine","fusion":true}`。草案结果通过 `structure.import` 提交，随工程保存。仅凭颜色或上游模型相互赞同不足以证明隐藏结构。
+本机 Studio 的「复核肢体材质和局部摆轴」提供同一候选操作。HTTP 命令为 `{"op":"structure.animeRefine","fusion":true}`，提交时使用当前工程修订号。草案结果通过 `structure.import` 写入工程。在 wuhon 整图上，文件命令与本机界面产生相同的材质候选。此前确认的人脸保留。选中的原生饰品从未知变为候选，经过局部确认、绑定和保存。独立播放器重开后，9 个姿态的 RGB 与编辑器相同。两个极限的实际画面分别有 979 和 990 个像素的变化大于 8/255。过期原画与冲突的解析器选项均得到错误反馈。[工程](editor/editable-project.zip) · [回放](editor/fusion-replay.png) · [逐帧检查](editor/editor.json)
+
+```powershell
+python -B -X utf8 studio/test_material_fusion.py ./fusion-editor
+```

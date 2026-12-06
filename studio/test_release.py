@@ -28,6 +28,10 @@ def validate_zip(archive,root):
             deps=manifest['dependencies'];vision=deps['optionalVision']
             for ref in [vision['requirementsFile'],vision['weightURLsAndHashes'],deps['optionalExternalReaders']['compatibilityDocument']]:
                 if ref not in manifest['files']:raise ValueError('运行依赖说明没有随包提供 '+ref)
+            if 'materialFusion' in deps:
+                fusion=deps['materialFusion']
+                if fusion['coefficients'] not in manifest['files'] or any(k not in deps for k in fusion['requires']):
+                    raise ValueError('双解析器的融合系数或解析器登记缺失')
         for name in names:
             raw=z.read(name)
             if name!='manifest.json' and hashlib.sha256(raw).hexdigest()!=manifest['files'][name]:raise ValueError('摘要不符 '+name)

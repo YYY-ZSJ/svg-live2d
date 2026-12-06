@@ -24,14 +24,16 @@ def optional_expert(model,rgb,codes,table):
     return evidence(model,rgb,codes,table,scene,arrays,'material-consensus'),'offline/natural-material-consensus'
 
 
-def review(model,first,second,rgb,codes,table,*,expert,axis_request=None):
+def review(model,first,second,rgb,codes,table,*,expert,axis_request=None,fusion=False):
     result=copy.deepcopy(first);result['sourceRevision']=model['revision']
+    result.pop('materialFusion',None)
     pixels=visible_part_pixels({**model,'structure':result},codes,table)
     styles=appearance(model,codes,table,rgb,by_part=pixels)
     parts=result['parts'];other={p['id']:p for p in (second or {}).get('parts',[])}
     for p in parts:
-        if p.get('materialReview') and p['status'] not in ('confirmed','rejected'):
-            p.update(p.pop('materialReview')['original'])
+        if p['status'] in ('confirmed','rejected'):continue
+        for key in ('fusionReview','materialReview'):
+            if key in p:p.update(p.pop(key)['original'])
     seeds=face_paints(parts,styles);counts=Counter()
     for p in parts:
         suggestion=refine_limb(p,styles,seeds,other.get(p['id']))
@@ -51,10 +53,15 @@ def review(model,first,second,rgb,codes,table,*,expert,axis_request=None):
         if axis_result['axis']:p['anchorCandidates'].append(axis_result['axis'])
     result['animeReview']={'method':'visible-face-paint-and-limb-evidence-v1','secondExpert':expert,'visibleFacePaints':sorted(seeds),
                            'suggested':dict(counts),'axis':axis_result,'axisTarget':axis_request['id'] if axis_request else None}
+    if fusion:
+        if second is None:raise ValueError('双解析器材质融合需要本机独立解析器或同一画稿的 --expert-file · '+str(expert))
+        from vision_material_fusion import apply_review
+        apply_review(model,result,second,rgb,codes,table)
     return result
 
 
-def run(project,secondary,skip_expert,axis):
+def run(project,secondary,skip_expert,axis,*,fusion=False):
+    if fusion and skip_expert:raise ValueError('双解析器材质融合与停用独立解析器不能同时选用')
     model=json.loads(project.read_bytes());first=model.get('structure') or {}
     if first.get('method')!='see-through-19-native-paint':raise ValueError('请先对当前工程运行动漫专用解析并导入候选')
     fp=json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint',str(project)]))['sha256']
@@ -69,17 +76,18 @@ def run(project,secondary,skip_expert,axis):
             raise ValueError('独立解析结果需要同一 SVG、RGB 和原生可见材质投票')
     elif skip_expert:second,expert=None,'disabled'
     else:second,expert=optional_expert(model,rgb,codes,table)
-    return review(model,first,second,rgb,codes,table,expert=expert,axis_request=axis)
+    return review(model,first,second,rgb,codes,table,expert=expert,axis_request=axis,fusion=fusion)
 
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('input',type=Path);ap.add_argument('output',type=Path)
     backend=ap.add_mutually_exclusive_group();backend.add_argument('--expert-file',type=Path);backend.add_argument('--without-expert',action='store_true')
+    ap.add_argument('--fusion',action='store_true',help='结合两个可见材质解析器与原稿画色产生可复核的候选')
     ap.add_argument('--part');ap.add_argument('--region',nargs=4,type=float,metavar=('LEFT','TOP','RIGHT','BOTTOM'))
     ap.add_argument('--direction',nargs=2,type=float,default=[0,1],metavar=('DX','DY'));a=ap.parse_args()
     if bool(a.part)!=bool(a.region):ap.error('部件与动作范围需一起指定')
     if a.output.resolve() in {p.resolve() for p in (a.input,a.expert_file) if p is not None}:ap.error('候选须写入独立输出文件')
     req={'id':a.part,'region':a.region,'direction':a.direction} if a.part else None
-    result=run(a.input,a.expert_file,a.without_expert,req)
+    result=run(a.input,a.expert_file,a.without_expert,req,fusion=a.fusion)
     a.output.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),'utf8')
     print(json.dumps(result['animeReview'],ensure_ascii=False))
