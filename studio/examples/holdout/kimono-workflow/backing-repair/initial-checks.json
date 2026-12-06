@@ -1,0 +1,693 @@
+{
+  "frames": [
+    {
+      "t": 0.0,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 16,
+        "over2": 86,
+        "over8": 5,
+        "mean": 0.005735393638619445
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.08333333333333333,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 582,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 582,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 185,
+        "over2": 233,
+        "over8": 151,
+        "mean": 0.0622546808030679
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.16666666666666666,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 552,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 552,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 302,
+        "over8": 227,
+        "mean": 0.14688698398375818
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.25,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 522,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 522,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 358,
+        "over8": 283,
+        "mean": 0.2411910669975186
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.3333333333333333,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 463,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 463,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 443,
+        "over8": 365,
+        "mean": 0.3565080081209113
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.4166666666666667,
+      "prior": {
+        "knownVacated": 3,
+        "opaqueAtVacated": 3,
+        "knownMovingInterior": 401,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 3,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 401,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 501,
+        "over8": 423,
+        "mean": 0.4511391833972479
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.5,
+      "prior": {
+        "knownVacated": 17,
+        "opaqueAtVacated": 17,
+        "knownMovingInterior": 346,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 17,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 346,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 563,
+        "over8": 486,
+        "mean": 0.5424204827430634
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.5833333333333334,
+      "prior": {
+        "knownVacated": 33,
+        "opaqueAtVacated": 33,
+        "knownMovingInterior": 304,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 33,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 304,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 599,
+        "over8": 521,
+        "mean": 0.5993401759530792
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.6666666666666666,
+      "prior": {
+        "knownVacated": 29,
+        "opaqueAtVacated": 29,
+        "knownMovingInterior": 309,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 29,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 309,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 590,
+        "over8": 514,
+        "mean": 0.5934863523573201
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.75,
+      "prior": {
+        "knownVacated": 13,
+        "opaqueAtVacated": 13,
+        "knownMovingInterior": 353,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 13,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 353,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 546,
+        "over8": 468,
+        "mean": 0.5202458831491089
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.8333333333333334,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 426,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 426,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 481,
+        "over8": 404,
+        "mean": 0.4147811865553801
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 0.9166666666666666,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 499,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 499,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 391,
+        "over8": 315,
+        "mean": 0.277870516580194
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.0,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 566,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 566,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 238,
+        "over2": 260,
+        "over8": 185,
+        "mean": 0.09907511842995714
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.0833333333333333,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 176,
+        "over2": 238,
+        "over8": 153,
+        "mean": 0.05972817505075569
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.1666666666666667,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 289,
+        "over8": 207,
+        "mean": 0.13637491540717347
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.25,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 353,
+        "over8": 271,
+        "mean": 0.2111493345364313
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.3333333333333333,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 428,
+        "over8": 345,
+        "mean": 0.2950823370178209
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.4166666666666667,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 501,
+        "over8": 421,
+        "mean": 0.3988326189939093
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.5,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 561,
+        "over8": 484,
+        "mean": 0.47520302278366794
+      },
+      "outside": {
+        "max": 71,
+        "over2": 76,
+        "over8": 3,
+        "mean": 0.006056846379427025
+      }
+    },
+    {
+      "t": 1.5833333333333333,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 602,
+        "over8": 519,
+        "mean": 0.5161008346492217
+      },
+      "outside": {
+        "max": 255,
+        "over2": 86,
+        "over8": 12,
+        "mean": 0.015108278817956237
+      }
+    },
+    {
+      "t": 1.6666666666666667,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 595,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 595,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 594,
+        "over8": 515,
+        "mean": 0.5209959395443267
+      },
+      "outside": {
+        "max": 255,
+        "over2": 86,
+        "over8": 13,
+        "mean": 0.014933453643131063
+      }
+    },
+    {
+      "t": 1.75,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 596,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 596,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 569,
+        "over8": 486,
+        "mean": 0.48206068125422963
+      },
+      "outside": {
+        "max": 51,
+        "over2": 77,
+        "over8": 4,
+        "mean": 0.0058030678998420935
+      }
+    },
+    {
+      "t": 1.8333333333333333,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 591,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 591,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 504,
+        "over8": 426,
+        "mean": 0.4070042860365441
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 1.9166666666666667,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 590,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 590,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 255,
+        "over2": 358,
+        "over8": 276,
+        "mean": 0.19874238664561245
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    },
+    {
+      "t": 2.0,
+      "prior": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "after": {
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      "change": {
+        "max": 16,
+        "over2": 86,
+        "over8": 5,
+        "mean": 0.005735393638619445
+      },
+      "outside": {
+        "max": 7,
+        "over2": 73,
+        "over8": 0,
+        "mean": 0.005086848635235732
+      }
+    }
+  ],
+  "undoPeak": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "redoPeak": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "redoSource": true,
+  "savedPlayerMax": 0
+}

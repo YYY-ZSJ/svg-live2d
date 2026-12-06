@@ -28,3 +28,19 @@ python -B -X utf8 studio/verify_registered_workflow.py results/kimono-first --sh
 python -B -X utf8 studio/verify_registered_workflow.py results/kimono-assisted
 python -B -X utf8 studio/test_group_fragments.py -v
 ```
+
+## 共用黑色底稿的后验修正
+
+几何检查定位到 `native-path-25`。作者用一条路径画整个人物的黑色底形，六颗珠子的外侧也属于这条路径。移动另外 19 条珠子路径时，底形留在原位。第一次切分沿鬓发画线，确实清掉了旧珠影，但右摆时会把一条直边从头发上扯出。[第一次切分的实帧，上排为此前回放](backing-repair/initial-comparison.png) · [测量](backing-repair/initial-checks.json)
+
+修正工程保留了 `native-path-25` 的原生几何及 ID。静止与活动的两个绘制实例引用同一原稿。活动部分的蒙版取自六颗珠子各自的原生外环和末珠饰纹。静止部分的可编辑裁剪沿原有鬓发贝塞尔方向衔接。遮住的发缘形状、外环扩展范围和饰品归属是此次辅助编辑的判断。活动底片与珠子用同一根骨骼、同一参数和相同的局部惯性设置。每条修改可由一份 Studio 批事务重放或撤回。[修正工程](backing-repair/character.svgrig.json) · [命令](backing-repair/correction.json) · [MP4](backing-repair/character.mp4) · [便携编辑器与播放器](backing-repair/portable.zip)
+
+相机、摆角和帧时刻沿用登记值。25 帧里，以 5×5 邻域排除模糊轮廓后，可以确认要腾空的 95 个像素时刻，原工程仍有 95 个覆盖，新工程为 0。在 13,039 个可判定的移动内部像素时刻，两次均为 0 处漏底。下图的下排依次是中性、正摆和反摆，末珠向右摆开时能看到发侧和珠缘成为各自独立的轮廓。[局部同帧对照](backing-repair/comparison.png)
+
+**登记的中性保真门仍未通过。** 下方验证命令会记录逐项结果，并以状态码 1 报告这一项。 在 260×682 画幅内，10 个像素与修正前中性图的预乘通道或覆盖差超过 2/255，最大 32/255，集中在串珠与头发交界的抗锯齿边缘。该门限仍沿用原登记。单独去掉骨骼、修形、惯性、遮挡，峰值分别影响 1203、533、711、487 个像素，遮挡窗口外为 0。窄幅局部检查裁面右侧也有最多 13 个像素在末珠向右移动时变化，详见各帧记录。没有有分层真值的隐藏发缘，也没有独立真人判分或人工用时记录。
+
+撤销、重做、保存重开、断网便携编辑器及播放器均还原对应画面，25 个独立 PNG 与同尺寸舞台截图的最大通道差为 0。单帧 SVG 同样为 0。MP4 为 24 帧、2 秒，白底单帧平均 RGB 差最高 1.69/255。包内 596 个文件已校验，断网期间外部请求为 0。后验修正和发布验证的机器运行耗时约 41 秒。[修正后的逐帧测量、消融、默认导出及包摘要](backing-repair/checks.json)
+
+```powershell
+python -B -X utf8 studio/examples/holdout/kimono-workflow/repair_backing.py results/kimono-backing --require-all
+```

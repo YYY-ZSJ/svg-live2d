@@ -18,12 +18,17 @@ def exported(cli, project, dest, *args):
 
 
 def ablate(page,work,c,view,images):
-    material=[c['target'],c['target']+'-lights']
+    snapshot=page.evaluate('studio.snapshot()')
+    part='review/'+c['part'];material=set()
+    for item in snapshot['structure']['parts']:
+        if item['id']==part or item.get('owner')==part:
+            material.update(item['targets'])
+    rig=snapshot['rig']
     ops={
-        'bone':[{'op':'skin.remove','id':'auto/review/'+c['part']+'/'+target} for target in material],
-        'shape':[{'op':'form.remove','id':x} for x in ['shape-correction','light-shape']],
-        'inertia':[{'op':'physics-remove','id':x} for x in ['local-response','light-response']],
-        'occlusion':[{'op':'binding.remove','kind':'occlusion','id':x} for x in ['contact','light-contact']],
+        'bone':[{'op':'skin.remove','id':item['id']} for item in rig['skins'] if item['target'] in material],
+        'shape':[{'op':'form.remove','id':item['id']} for item in rig['forms'] if item['target'] in material],
+        'inertia':[{'op':'physics-remove','id':item['id']} for item in rig['physics'] if item['target'] in material],
+        'occlusion':[{'op':'binding.remove','kind':'occlusion','id':item['id']} for item in rig['occlusion'] if item['subject'] in material],
     }
     result={}
     for name, commands in ops.items():
