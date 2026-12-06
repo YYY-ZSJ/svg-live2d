@@ -25,6 +25,7 @@ import {mountTransferPanel} from './keyform-transfer-panel.mjs';
 import {mountCrossingPanel} from './crossing-panel.mjs';
 import {effectiveStyle} from './vector-style.mjs';
 import {mountVectorPanel} from './vector-panel.mjs';
+import {mountPosedPathHandle,nearestPosedEndpoint} from './posed-path-handle.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
 import {pickedSource} from './skin-surface.mjs';
 import {mountMotionPanel} from './motion-panel.mjs';
@@ -56,6 +57,8 @@ const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
 const notify=text=>{$('msg').textContent=text;};
 const indicator=workspaceIndicator($('viewLabel'));
+const stageHandle=editor&&mountPosedPathHandle({handle:$('handle'),button:$('editMode'),commit:dispatch,select:selectPath,notify,
+  fields:([x,y])=>{$('px').value=+x.toFixed(4);$('py').value=+y.toFixed(4);}});
 const voice=performanceAudio(notify);
 const review=reviewClock();
 const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:(action,note)=>review.change(action,note,session.model),read:review.read};
@@ -71,7 +74,11 @@ function showMode(){
   if(displayOptions?.previewPose)return indicator.mode('姿态预览');
   indicator.mode(mode==='animation'?'动画暂停':editor?'姿态编辑':'角色姿态');
 }
-function pause() {playing=false;cancelAnimationFrame(frame);voice.stop();$('play').textContent='▶';$('play').setAttribute('aria-label','播放');showMode();}
+function pause() {
+  const wasPlaying=playing;playing=false;cancelAnimationFrame(frame);voice.stop();
+  $('play').textContent='▶';$('play').setAttribute('aria-label','播放');showMode();
+  if(wasPlaying&&showHandle)updateHandle();
+}
 function display(p, options) {
   report=drawing.draw(p,options);
   displayOptions=options;showMode();
@@ -179,13 +186,16 @@ function pick(id,extend){
   if(!extend)return selectPath(id);
   const ids=getSelection();return setSelection(ids.includes(id)?ids.filter(v=>v!==id):[...ids,id]);
 }
+function stageGeometry(){
+  if(Object.values(report.modeling.meshes).some(m=>!m.affine&&!m.surfaceMap))
+    report=drawing.draw(report.pose,{...displayOptions,inspectGeometry:true});
+  return report;
+}
 function updateHandle(){
-  if(!editor || !showHandle || playing || !activePath()){ $('handle').style.display='none';return; }
-  const el=drawing.svg.getElementById(selected),mat=el?.getScreenCTM(),overlay=$('handles').getScreenCTM();
-  const point=pointsOf(activePath()[1].d)[pointIndex];
-  if(!mat||!overlay||!point){$('handle').style.display='none';return;}
-  const p=new DOMPoint(point.x,point.y).matrixTransform(mat).matrixTransform(overlay.inverse());
-  $('handle').setAttribute('cx',p.x);$('handle').setAttribute('cy',p.y);$('handle').style.display='block';
+  if(!stageHandle)return;
+  const path=showHandle&&!playing&&!draftModel&&activePath(),d=path&&path[1].d,point=d&&pointsOf(d)[pointIndex];
+  if(!point||!report){stageHandle.refresh(null);return;}
+  stageHandle.refresh({svg:drawing.svg,id:selected,index:pointIndex,d,point,revision:session.model.revision,frame:stageGeometry()});
 }
 function inspector(){
   const path=activePath(),pts=path?pointsOf(path[1].d):[];
@@ -286,22 +296,14 @@ $('applyPoint').onclick=safe(()=>dispatch({op:'point',id:selected,index:pointInd
 $('applyStyle').onclick=safe(()=>dispatch({op:'style',id:selected,name:'fill',value:$('fill').value.trim()}));
 $('swatch').oninput=()=>{$('fill').value=$('swatch').value;};
 $('drawing').onclick=safe(e=>{
-  if(editor&&!playing){const id=pickedSource(drawing.svg,e,session.index);if(id)return pick(id,e.shiftKey||e.ctrlKey||e.metaKey);}
+  if(!editor||playing)return;
+  const id=pickedSource(drawing.svg,e,session.index),multi=e.shiftKey||e.ctrlKey||e.metaKey;
+  if(!id)return;
+  const path=session.index.get(id);
+  if(showHandle&&!draftModel&&!multi&&path?.[0]==='path')
+    return selectPath(id,nearestPosedEndpoint(drawing.svg,id,path[1].d,stageGeometry(),[e.clientX,e.clientY]));
+  return pick(id,multi);
 });
-$('handle').onpointerdown=e=>{
-  e.preventDefault();const handle=$('handle');handle.setPointerCapture(e.pointerId);
-  let last;
-  const move=e=>{
-    const point=new DOMPoint(e.clientX,e.clientY),mat=drawing.svg.getElementById(selected).getScreenCTM();
-    last=point.matrixTransform(mat.inverse());const shown=point.matrixTransform($('handles').getScreenCTM().inverse());
-    handle.setAttribute('cx',shown.x);handle.setAttribute('cy',shown.y);$('px').value=last.x.toFixed(2);$('py').value=last.y.toFixed(2);
-  };
-  const end=e=>{handle.onpointermove=handle.onpointerup=handle.onpointercancel=null;
-    if(last&&e.type==='pointerup')safe(()=>dispatch({op:'point',id:selected,index:pointIndex,x:+last.x.toFixed(2),y:+last.y.toFixed(2)}))();
-    inspector();
-  };
-  handle.onpointermove=move;handle.onpointerup=end;handle.onpointercancel=end;
-};
 function locateSelection(){
   if(!selected)return false;
   layerView.reveal(selected);
