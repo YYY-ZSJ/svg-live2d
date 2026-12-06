@@ -1,0 +1,153 @@
+{
+  "id": "manual-native-surface-span-v1",
+  "beforeImplementationAndHoldout": true,
+  "hypothesis": "With one point on a proposed occluder and two operator-given visible surface points, the original SVG can establish whether the same observed source genuinely connects through the area exposed by concealing that foreground. Same source ID alone is insufficient. No prior network success or existing hair endpoints are required.",
+  "development": "Previously missed hair regions in adam_lowe, rygle; FEN for true transparency; JZA for different native owners. Keep their existing fully automatic numbers.",
+  "holdout": {
+    "author": "xox",
+    "title": "Anime style girl",
+    "page": "https://openclipart.org/detail/176252/anime-style-girl",
+    "download": "https://openclipart.org/download/176252/3f.svg",
+    "license": "Openclipart CC0 public domain https://openclipart.org/share",
+    "sha256": "f191119ab1b6401866069d9a49c6cba2343d93f62751902c513bf45c4c7830ef",
+    "view": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "pixels": [
+      640,
+      480
+    ],
+    "priorExposure": "Only screened for the existence of open source strokes before the earlier JZA trial. All 16 paths were closed and the source was ineligible. No prior H05 detector result, tuning or animation on this illustrator was found in the repository. This is one full independent artwork. Existing observed SVG ID maps were used for labels and tap registration only.",
+    "cases": [
+      {
+        "id": "left-highlight",
+        "disk": [
+          288,
+          278,
+          14
+        ],
+        "endsPx": [
+          [
+            286,
+            293
+          ],
+          [
+            288,
+            262
+          ]
+        ],
+        "expected": "existing-paint",
+        "expectedSource": "path2255"
+      },
+      {
+        "id": "right-shadow",
+        "disk": [
+          586,
+          267,
+          14
+        ],
+        "endsPx": [
+          [
+            584,
+            251
+          ],
+          [
+            590,
+            282
+          ]
+        ],
+        "expected": "existing-paint",
+        "expectedSource": "path8396"
+      },
+      {
+        "id": "fringe-glint",
+        "disk": [
+          454,
+          179,
+          13
+        ],
+        "endsPx": [
+          [
+            443,
+            167
+          ],
+          [
+            465,
+            188
+          ]
+        ],
+        "expected": "existing-paint",
+        "expectedSource": "path16965"
+      },
+      {
+        "id": "parallel-same-paint",
+        "disk": [
+          288,
+          278,
+          14
+        ],
+        "endsPx": [
+          [
+            279,
+            291
+          ],
+          [
+            296,
+            264
+          ]
+        ],
+        "expected": "unresolved",
+        "sameSource": "path2255"
+      },
+      {
+        "id": "different-paints",
+        "disk": [
+          586,
+          267,
+          14
+        ],
+        "endsPx": [
+          [
+            584,
+            251
+          ],
+          [
+            601,
+            268
+          ]
+        ],
+        "expected": "different-visible-sources",
+        "visibleSources": [
+          "path8396",
+          "path3802"
+        ]
+      },
+      {
+        "id": "intact-control",
+        "disk": null,
+        "frontPx": [
+          288,
+          278
+        ],
+        "endsPx": [
+          [
+            286,
+            293
+          ],
+          [
+            288,
+            262
+          ]
+        ],
+        "expected": "unresolved"
+      }
+    ]
+  },
+  "coordinates": "endsPx and frontPx are zero-based analysis pixel indices, passed at pixel centers in original SVG view coordinates. A disk uses its continuous center (x,y), radius in pixels and fill #5b7f85. Operator places the front point at its center, with zero camera or geometry changes across checks.",
+  "scoring": "For each positive, an accepted route inside the original foreground footprint must show the registered artist source and at least 95% agreement with the independent intact native ID map sampled along measured source pixels. Negative cases must abstain or return different visible sources as registered. Report every attempted case, counts and reasons, including the full uncut control; all six outcomes required for this assisted subset. Pure RGB proposal score on these inputs is a separate comparison; do not credit the preselected positions as recognized landmarks. A refusal or missed route is a failure on a positive, even with correct endpoint IDs.",
+  "controls": "Also replay a full character, with source geometry intact, edit the selected real object, save/reopen, undo/redo, and reject stale source information. Three deterministic operator-selected taps plus a note per local request; grading points come from the reference, each case counts as assisted. No human seconds recorded.",
+  "exclusions": "This measures observed continuity of existing SVG paint or a true transparent aperture under one removed front. It does not identify hair semantically, recover a unique hidden medial line, certify pixels known only from a flattened image or create missing art."
+}
