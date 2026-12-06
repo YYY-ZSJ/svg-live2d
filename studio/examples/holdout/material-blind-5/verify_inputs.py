@@ -40,6 +40,15 @@ def check_case(work,key,entry,render,registry_dir=ROOT):
         assert digest(rgb.tobytes())==ref['rgbSha256'] and len(names)==entry['nativeDrawables']
         x,y=ref['motion']['paintSeed'];assert names[int(codes[y,x])]==ref['motion']['referencePaintId']
         hits=[names[int(codes[y,x])] for _,x,y in ref['seeds']];assert len(set(hits))==len(hits)
+        if 'visibleNativeSourceIds' in ref:
+            assert hits==ref['seedNativeSourceIds'] and len(hits)==4
+            visible={label:[names.get(int(codes[y,x])) for x,y in row] for label,row in ref['samples'].items()}
+            assert visible==ref['visibleNativeSourceIds']
+            covered=[paint for row in visible.values() for paint in row if paint is not None]
+            outside=[paint for paint in covered if paint not in hits]
+            assert len(covered)==entry['coveredRegisteredPoints']
+            assert len(outside)==entry['outsideSeedPaintCoveredPoints']
+            assert len(set(outside))==entry['distinctNativePaintsAtOutsidePoints']
     return len(points)
 
 
@@ -49,7 +58,9 @@ if __name__=='__main__':
     parser.add_argument('--registry',type=Path,default=ROOT/'freeze.json',help='Load another source-only cohort with the same reference format')
     args=parser.parse_args();registry=json.loads(args.registry.read_bytes())
     cases=registry['cases']
-    assert len({v['author'].casefold() for v in cases.values()})==len({v['originalSha256'] for v in cases.values()})==5
+    expected_authors=registry.get('registeredAuthors',5)
+    assert expected_authors>0 and len(cases)==expected_authors
+    assert len({v['author'].casefold() for v in cases.values()})==len({v['originalSha256'] for v in cases.values()})==expected_authors
     with tempfile.TemporaryDirectory() as tmp:
         counts={key:check_case(Path(tmp),key,entry,args.render,args.registry.parent) for key,entry in cases.items()}
     assert sum(counts.values())==registry['registeredPoints']

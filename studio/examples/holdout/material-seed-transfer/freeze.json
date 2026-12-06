@@ -1,0 +1,133 @@
+{
+  "protocol": "四个局部确认种子向同一角色其他原生绘片迁移的独立小样本登记。动作与相机沿用 docs/结构验收.md v1 和旧五作者试验。",
+  "registeredAuthors": 2,
+  "referenceAssessor": "Codex, original-only visual annotation. No human assessor or measured correction time.",
+  "modelFreezeCommit": null,
+  "autoThreshold": null,
+  "algorithmRegistration": "登记者只查看原稿、静止 RGB 和可见原生绘片拾取。评分者独立冻结候选和对照的代码、权重、参数及计分规则，再以本文件和各 reference.json 的哈希运行首测。",
+  "gates": {
+    "equalAuthorCorrectAtLeast": 0.8,
+    "equalAuthorWrongAtMost": 0.08,
+    "eachAuthorCorrectAtLeast": 0.65,
+    "reviewLimit": 4,
+    "reviewOutsideCorrectAtLeast": 0.85,
+    "reviewOutsideWrongAtMost": 0.05,
+    "occlusionPrecisionAndRecallAtLeast": 0.8
+  },
+  "camera": "Original SVG view, white background, long side 640 px, no crop or mirror. Relation and motion coordinates below refer to this raster.",
+  "inputModes": [
+    "native SVG, four original-coordinate local observations supplied separately",
+    "the same native SVG with zero confirmed points as a paired automatic baseline"
+  ],
+  "fitToCohort": false,
+  "referenceOnOriginalHiddenShape": false,
+  "humanTimeAvailable": false,
+  "humanCorrectionSeconds": null,
+  "caseSelection": "两位新作者各一幅完整原生 SVG。按原稿选择了不同画法和姿态：简洁色块舞者及密集笔画带印花的侧身舞者。检索仓库现有登记的作者名、作品号、文件历史与原字节；外部预训练模型的训练名单未知。",
+  "evaluationUnits": {
+    "allRegistered": "保留全部硬标点，作者等权，记录原生覆盖和白背景。",
+    "outsideSeedPaint": "另外评估全部有原生绘片覆盖、且该绘片为四个种子均未命中的硬标点。以原稿可见绘片 ID 判同源，排除整个已确认源件。各角色须记录分母、正确、错误和待确认数。",
+    "mixedNativeSurface": "相同原生 SVG 绘片上可以存在不同局部可见表面标签；保留这些标点和原生拾取结果。",
+    "generalAcceptance": "仅两位作者的专项独立试验。产品级多作者条件仍见 docs/结构验收.md。"
+  },
+  "actionKeys": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      6
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1.5,
+      -6
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "sampleNormalization": "Original files and RGB pixels use raw bytes. JSON references fixed UTF-8 / LF. Program hashes normalize CRLF to LF.",
+  "codeSha256": {},
+  "weightsSha256": {},
+  "cases": {
+    "salvor": {
+      "author": "salvor",
+      "work": "Ballerina",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/169535/ballerina",
+      "download": "https://openclipart.org/download/169535",
+      "original": "original.svg",
+      "originalSha256": "571cd9adbce22b79880439119ecb7bc941ebc2312456e88a43b876e4387fd72d",
+      "referenceSha256": "7dd0d1769425330a0347a8987fa962a9af079654aef2aa206c0c32875b2b8d12",
+      "scoredPoints": 80,
+      "sampleCounts": {
+        "hair": 12,
+        "face": 16,
+        "skin": 17,
+        "clothing": 19,
+        "accessory": 8,
+        "background": 8
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        622.78,
+        712.71
+      ],
+      "rasterSize": [
+        559,
+        640
+      ],
+      "rgbSha256": "723c3bb2333b3eb6f4cbd7a95a40d8c11351f2b17b751582ea556595e8b13c7c",
+      "pngFileSha256": "6bebba3faa82a2863293e758a189ed544c6ee85a4043143404c21fff02fe09aa",
+      "nativeDrawables": 33,
+      "coveredRegisteredPoints": 75,
+      "outsideSeedPaintCoveredPoints": 55,
+      "distinctNativePaintsAtOutsidePoints": 19
+    },
+    "hotta": {
+      "author": "hotta",
+      "work": "A Girl Dancing",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/321883/a-girt-dancing",
+      "download": "https://openclipart.org/download/321883",
+      "original": "original.svg",
+      "originalSha256": "c94d14d21205f4d78d2f72e18c3ff25061e2d276473dbb5d9f68ed88b014475c",
+      "referenceSha256": "e4c4bd0ff628181c9fdcc1fb3dede824db3c0c760f2c1a242db72ca388857359",
+      "scoredPoints": 91,
+      "sampleCounts": {
+        "hair": 14,
+        "face": 13,
+        "skin": 21,
+        "clothing": 28,
+        "accessory": 7,
+        "background": 8
+      },
+      "svgViewBox": [
+        0,
+        0,
+        600.96,
+        960.0
+      ],
+      "rasterSize": [
+        401,
+        640
+      ],
+      "rgbSha256": "ee5c678eab17cdf32f9208240a2a6ddd6a1e2c97161c4ae16a4d65d6b93932fa",
+      "pngFileSha256": "dedd103b593fdac94076b7859aff87eddc4ac1dc2200cab63e7c946b23f28b31",
+      "nativeDrawables": 624,
+      "coveredRegisteredPoints": 91,
+      "outsideSeedPaintCoveredPoints": 67,
+      "distinctNativePaintsAtOutsidePoints": 43
+    }
+  },
+  "registeredPoints": 171
+}
