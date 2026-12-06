@@ -55,12 +55,14 @@ def original_and_mask(browser,scene,size,front):
 
 
 def paint_effect(page,full,target):
-    previous=page.evaluate("""id=>{const n=document.querySelector('[data-model-surface="'+CSS.escape(id)+'"]')??document.getElementById(id);
-      if(!n)throw Error('对象缺失 '+id);const saved=n.getAttribute('style');n.style.setProperty('display','none','important');return saved;}""",target)
+    targets=[target] if isinstance(target,str) else target
+    previous=page.evaluate("""ids=>{const nodes=ids.map(id=>document.querySelector('[data-model-surface="'+CSS.escape(id)+'"]')??document.getElementById(id));
+      if(nodes.some(n=>!n))throw Error('绘片缺失 '+ids);
+      return nodes.map(n=>{const saved=n.getAttribute('style');n.style.setProperty('display','none','important');return saved;});}""",targets)
     try:missing=pixels(page.screenshot(omit_background=True))
     finally:
-        page.evaluate("""([id,saved])=>{const n=document.querySelector('[data-model-surface="'+CSS.escape(id)+'"]')??document.getElementById(id);
-          if(saved===null)n.removeAttribute('style');else n.setAttribute('style',saved);}""",[target,previous])
+        page.evaluate("""([ids,styles])=>ids.forEach((id,i)=>{const n=document.querySelector('[data-model-surface="'+CSS.escape(id)+'"]')??document.getElementById(id);
+          if(styles[i]===null)n.removeAttribute('style');else n.setAttribute('style',styles[i]);})""",[targets,previous])
     def premult(m):return np.dstack(((m[:,:,:3]*m[:,:,3:]+127)//255,m[:,:,3]))
     return premult(full)-premult(missing)
 

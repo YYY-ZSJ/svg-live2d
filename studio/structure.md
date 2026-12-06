@@ -84,3 +84,19 @@ $paintSample = Get-Content -Raw -Encoding utf8 观测.json | ConvertFrom-Json
 ## 发丝连接的可见端与隐藏路径
 
 从可见发丝分析中查看自动配对、其他可行配对和已拒绝配对。确认后可用 `structure.bindConnection` 选择发根侧，各绘片共同沿原稿弧长运动；使用 `structure.connection` 撤回会移走此决定产生的绑定。漏配可以点选或用 `structure.addContinuation` 指定两端，并记录推断依据。原稿编辑后，过期端点需要重新分析和复核。两个绘片保留各自的稳定 ID 和源绘序，控制曲线可编辑。[配对成绩、完整操作和重放](examples/continuation-evidence/README.md)
+
+
+## 复合路径中的填色和孔洞
+
+在「结构分析与局部确认 → 检查复合路径的填色和孔洞」指定原稿路径和子路径序号，或从画布取选中的路径。子路径按原稿 `M` / `m` 的顺序从零编号。编辑器用同一画幅分别渲染完整原稿、省略该子路径及隐藏整条路径三种情况。蓝色表示省略后失去的绘片贡献，橙色表示省略后新出现的绘片贡献，紫色表示其他画色变化。默认比较黑白底上的预乘颜色，阈值为 8/255。可据此辨认孔洞、依赖相邻轮廓的填色，以及当前视图中被挡住的部分。
+
+填写「新绘片 ID」后，Studio 通过实际文档命令生成分离草案，并按输入的测量尺寸检查整张静止原画。所有像素差值在 2/255 内时可以保存为独立绘片。返回的批量命令带有原稿指纹和修订检查，支持整体撤销重做。分离出的绘片可另行绑定，其运动需要在实际角度与导出尺寸复查。
+
+```js
+const report = await studio.sourceStroke({
+  contour: "path618", subpath: 12, pixelSize: 864, splitId: "reviewed-hair-shade"
+});
+if (report.separation?.command) await studio.dispatch(report.separation.command);
+```
+
+把相同查询写入 `query.json`，再运行 `node studio/cli.mjs source-stroke 工程.svgrig.json query.json 报告.json` 可取得同一结果。查询可省略 `splitId`，该模式只观察原稿。截图中局部轮廓可见，并不能确定它应跟随的运动表面。

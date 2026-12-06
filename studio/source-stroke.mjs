@@ -8,6 +8,7 @@ import {nativeStrokeSampling} from './source-stroke-record.mjs';
 import {endpointClearancePx,measureSourceEnds} from './source-stroke-ends.mjs';
 import {discoverStrokeFronts} from './source-stroke-fronts.mjs';
 import {sourceFillOutlines,sourceEffect} from './source-fill-outlines.mjs';
+import {measureContourPaint} from './source-contour-paint.mjs';
 
 const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
 const maxSamples=48000,maxSide=2048,maxTargets=64;
@@ -19,9 +20,9 @@ function sampling(view,pixelSize){
   return {x:view[0],y:view[1],w:Math.ceil(view[2]/step),h:Math.ceil(view[3]/step),step};
 }
 
-function subpaths(d){
+function subpaths(d,sourceCommands=false){
   const groups=[];
-  for(const s of pathSegments(d)){
+  for(const s of pathSegments(d,{sourceCommands})){
     if(s.type==='M')groups.push([]);
     groups.at(-1).push({...s,command:s.type});
   }
@@ -148,7 +149,12 @@ async function inspectPath(svg,node,foreground,grid,front){
 export async function inspectSourceStrokes(model,query){
   let requested=query?.targets??(query?.target?[query.target]:null),frontId=query?.foreground;
   const view=query?.view??model.view,fingerprint=sourceFingerprint(model),orderId=query?.localOrder;
-  const whole=query?.discoverForegrounds===true;
+  const whole=query?.discoverForegrounds===true,contour=query?.contour;
+  const newId=query?.splitId;
+  if(newId!==undefined&&(contour===undefined||typeof newId!=='string'||!newId.trim()||query.view!==undefined))
+    throw Error('检查分离后的静止外观需要整个原画和新的绘片 ID');
+  if(contour!==undefined&&(typeof contour!=='string'||!contour||whole||requested||frontId||orderId||query.endpoints||query.authoredOutlines))
+    throw Error('子路径贡献检查需要单独指定源路径和序号');
   if(whole&&(frontId||requested||orderId||query.view))throw Error('整图检索只接受原稿和测量分辨率');
   if(orderId){
     const cache=model.structure?.nativeOrders,region=cache?.candidates.find(c=>c.id===orderId);
@@ -156,12 +162,22 @@ export async function inspectSourceStrokes(model,query){
     if(frontId||requested)throw Error('使用原生局部关系时请单独传 localOrder');
     requested=[region.behind];frontId=region.front;
   }
-  if(!whole&&!frontId||requested!==null&&(!Array.isArray(requested)||!requested.length||requested.length>maxTargets||
+  if(contour===undefined&&!whole&&!frontId||requested!==null&&(!Array.isArray(requested)||!requested.length||requested.length>maxTargets||
     requested.some(s=>typeof s!=='string'||!s)||new Set(requested).size!==requested.length))throw Error('请指定前件，可另选至多 64 条不同的源笔触');
   const grid=sampling(view,query.pixelSize),raw={...model,rig:{surfaces:[],strands:[],eyes:[],occlusion:[],parameters:{}},animation:{duration:1,tracks:{}},pose:{}};
   const frame=await openExportFrame(raw,{view:model.view,width:grid.w,height:grid.h});
   try{
     const {svg}=frame;
+    if(contour!==undefined){
+      const node=svg.getElementById(contour);
+      if(node?.localName!=='path'||!node.getAttribute('d')||node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))
+        throw Error('请选择有独立显示实例的原稿路径');
+      if(cssOwnsGeometry(node))throw Error('CSS 接管了源几何，请先分离实际 d');
+      const result=await measureContourPaint(svg,node,subpaths(node.getAttribute('d'),true),query.subpath,grid,
+        newId===undefined?null:{model,raw,newId,fingerprint});
+      return {...result,id:'contour/'+digestText(JSON.stringify([fingerprint,contour,query.subpath,view,grid.w,grid.h,newId??null])),
+        basis:'rest-svg-contour-removal',sourceRevision:model.revision,sourceFingerprint:fingerprint,grid};
+    }
     const authoredOutlines=query.authoredOutlines===true;
     const blocked=!authoredOutlines&&Array.from(svg.querySelectorAll('*')).some(n=>{
       if(n.closest('defs,mask,clipPath,pattern,marker,symbol'))return false;
