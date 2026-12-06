@@ -53,5 +53,9 @@
   "staleEvidence": "工程版本有变，请重新测量填色",
   "invalidOwner": "填色缺少独立的原画边缘证据 ink-0",
   "conflictingBindingRollback": "绘片已有独立材质绑定 native-path-1",
-  "svgUnchanged": true
+  "svgUnchanged": true,
+  "sourceMeasurement": "native-alpha-planes",
+  "candidateCountMeasured": 5,
+  "nativeEdgePrefilter": false,
+  "unsupportedPaints": 0
 }

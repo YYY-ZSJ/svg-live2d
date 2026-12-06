@@ -91,13 +91,16 @@ def review(browser,work,before,out,case):
         assert '版本' in stale,stale
         snapshot=pg.evaluate('studio.snapshot()')
         assert snapshot['source']==json.loads(before.read_bytes())['source']
+        retained=next(c for c in snapshot['structure']['connections'] if c['id']==case['id'])['review']['materials']
+        scope={k:e[k] for k in ['sourceMeasurement','candidateCountMeasured','nativeEdgePrefilter','unsupportedPaints'] if k in e}
+        assert all(retained[k]==v for k,v in scope.items())
         saved=out/'after.svgrig.json'
         with pg.expect_download() as d:pg.locator('#save').evaluate('b=>b.click()')
         d.value.save_as(saved);pg.close()
         pg=editor(browser,work,saved,'reopened');assert rig(pg)==new and pg.evaluate('studio.snapshot().source')==snapshot['source'];pg.close()
         return saved,{'measurementSuggested':e['suggested'],'prechecked':proposed,'operatorConfirmed':[target],
             'sourcePrerequisites':case['assistance'],'unchangedCurveDriversAndGain':True,'draftUndoRedoReopen':True,
-            'staleEvidence':stale,'invalidOwner':invalid,'conflictingBindingRollback':conflict,'svgUnchanged':True}
+            'staleEvidence':stale,'invalidOwner':invalid,'conflictingBindingRollback':conflict,'svgUnchanged':True,**scope}
     finally:server.terminate();server.wait(timeout=15)
 
 

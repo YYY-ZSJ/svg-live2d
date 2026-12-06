@@ -1,0 +1,59 @@
+{
+  "measurementSuggested": null,
+  "prechecked": [],
+  "operatorConfirmed": [
+    "path612"
+  ],
+  "sourcePrerequisites": {
+    "automaticForegrounds": [
+      "front"
+    ],
+    "noInputFront": true,
+    "selectedAfterViewingAuthorReference": "hair/58e8b912ec3d82e3063197c2",
+    "candidateCount": 1,
+    "savedAutomaticScanAndUndoRedo": true,
+    "initialBindResponse": "闭合中线需分段或手动指定截面",
+    "operatorAxis": [
+      [
+        47.892578125,
+        0.16992199420928955
+      ],
+      [
+        111.23087310791016,
+        71.02267456054688
+      ]
+    ],
+    "reviewedOutlineWitnesses": [
+      {
+        "fitMaxPx": 0.1661,
+        "arcLengthPx": 38.4904,
+        "endOffsetsPx": [
+          0.0425,
+          0.076
+        ],
+        "visibleRunPx": [
+          12,
+          12
+        ],
+        "visibleMaximumBorderDistancePx": [
+          0.2244,
+          0.2126
+        ],
+        "source": "path618",
+        "subpath": 12
+      }
+    ],
+    "outlineKnots": 0,
+    "boundSource": "reviewed-strokes-and-authored-fill-boundary"
+  },
+  "unchangedCurveDriversAndGain": true,
+  "draftUndoRedoReopen": true,
+  "staleEvidence": "工程版本有变，请重新测量填色",
+  "invalidOwner": "填色缺少独立的原画边缘证据 ink-0",
+  "conflictingBindingRollback": "绘片已有独立材质绑定 path612",
+  "svgUnchanged": true,
+  "sourceMeasurement": "original-removal-and-single-source-alpha",
+  "candidateCountMeasured": 4,
+  "nativeEdgePrefilter": true,
+  "unsupportedPaints": 529
+}

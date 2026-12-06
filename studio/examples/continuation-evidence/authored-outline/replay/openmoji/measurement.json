@@ -97,5 +97,9 @@
         ]
       ]
     }
-  ]
+  ],
+  "candidateCountMeasured": 5,
+  "sourceMeasurement": "native-alpha-planes",
+  "nativeEdgePrefilter": false,
+  "unsupportedPaints": 0
 }

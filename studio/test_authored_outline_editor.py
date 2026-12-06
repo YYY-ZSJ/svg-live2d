@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 import tempfile
 
+import numpy as np
 from playwright.sync_api import sync_playwright
 from export_media import export
 from observe import browser_for,pack
-from paired_paint_playback import comparison,comparison_image,sample
+from paired_paint_playback import comparison,comparison_image,isolated_fill,sample
 from prepare_paired_paint_holdout import split_painted_outline
-from replay_native_pairs import original_and_mask
+from replay_native_pairs import original_and_mask,paint_effect
 from score_hair_continuations import write_json
 from test_continuation_play import editor,exec_cmd,rig
 from test_export_media import difference,screenshot_surface,truth_page
@@ -17,6 +18,24 @@ from test_whole_native_editor import choose_and_bind
 from verify_authored_outline_pairs import STUDY
 from verify_paired_materials import review
 from verify_whole_native_pairs import OPENMOJI
+
+
+def other_witnesses(browser,work,project,case):
+    sources={w['source'] for w in case['assistance']['reviewedOutlineWitnesses']}-{case['fill']}
+    if not sources:return {}
+    html=work/'other-witness.html';pack(project,html);page=truth_page(browser,html,case['size'])
+    result={}
+    for target in sorted(sources):
+        counts={};base=None
+        for frame in (0,12,36):
+            full=screenshot_surface(page,frame/24)
+            visible=np.abs(paint_effect(page,full,target)).max(axis=2)>8
+            outside=visible&~isolated_fill(page,case['fill'])
+            if base is None:base=outside
+            counts[str(frame)]={'visibleContribution':int(visible.sum()),'outsideFill':int(outside.sum()),
+                                'newOutsideFill':int((outside&~base).sum())}
+        result[target]=counts
+    page.close();return result
 
 
 def edit_and_resume(browser,work,project,case,poses):
@@ -59,6 +78,8 @@ def verify(out,author,video):
             case['original'],case['frontMask']=original_and_mask(browser,scene,case['size'],'front')
             a,first=sample(browser,work,before,case);b,second=sample(browser,work,after,case)
             gates=comparison(a,b,case);comparison_image(first,second,dest/'poses.png')
+            audit=other_witnesses(browser,work,after,case)
+            if audit:write_json(dest/'other-paint.json',audit)
             edit=edit_and_resume(browser,work,after,case,second)
             write_json(dest/'playback.json',{'camera':case['size'],'allowancePx':case['allowance'],'before':a,'after':b,'gates':gates,'sourceEdit':edit})
             print(author,gates,edit,flush=True)

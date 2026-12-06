@@ -29,6 +29,14 @@ export function reviewHairMaterials(model,index,cmd){
   });
   const record={sourceFingerprint:fp,measurementBasis:e.basis,revision:model.revision,source:'local-review',note,
     ink:[...e.ink],inkBounds:[...e.inkBounds],gridCells:e.gridCells,pixelSize:[...e.pixelSize],suggested:e.suggested??null,selected};
+  if(e.sourceMeasurement!==undefined){
+    if(!['native-alpha-planes','original-removal-and-single-source-alpha'].includes(e.sourceMeasurement)||
+       !Number.isInteger(e.candidateCountMeasured)||e.candidateCountMeasured<selected.length||
+       !Number.isInteger(e.unsupportedPaints)||e.unsupportedPaints<0||typeof e.nativeEdgePrefilter!=='boolean')
+      throw Error('原画贡献测量的范围或方式无效');
+    record.sourceMeasurement=e.sourceMeasurement;record.candidateCountMeasured=e.candidateCountMeasured;
+    record.nativeEdgePrefilter=e.nativeEdgePrefilter;record.unsupportedPaints=e.unsupportedPaints;
+  }
   return [setValue(model,['structure','connections',at,'review'],{...c.review,materials:record})];
 }
 

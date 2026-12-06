@@ -7,6 +7,8 @@ import subprocess
 import cv2
 import numpy as np
 from observe import HERE
+from native_pair_contributions import intersecting_fill_edges,paint_coverage
+from ridge_paint import composed
 from vision_capture import pixels,source_page
 from vision_ink_companions import ALPHA,INFO,MAX_NEIGHBORS,isolated_alpha
 from vision_native_orders import PROBE
@@ -66,32 +68,41 @@ def inspect(project,connection,side):
         targets=parts[c[key]]['targets']
         if len(targets)!=1:raise ValueError('材质检索需要两个独立的原稿描边路径')
         ids.append(targets[0])
-    with source_page(project,view,side,offline=True) as (page,w,h):
+    with source_page(project,view,side,offline=True,white_background=False) as (page,w,h):
+        rest_style=page.evaluate('()=>document.documentElement.style.cssText')
         info={v['id']:v for v in page.evaluate(INFO)};native={v['id']:v for v in page.evaluate(PROBE)}
-        if any(v['reason'] in ('mix-blend-mode','source-filter','marker-instance') for v in native.values()):
-            raise ValueError('原画中含有影响周边像素的滤镜、混合或标记')
         if any(k not in info or info[k]['fill']!='none' or info[k]['tag']!='path' or native[k]['reason'] for k in ids):
             raise ValueError('两端应为可独立测量的开放描边原件')
+        original=None
+        if any(v['reason'] in ('mix-blend-mode','source-filter','marker-instance') for v in native.values()):
+            page.evaluate('s=>{document.documentElement.style.cssText=s;}',rest_style);original=composed(page)
+        else:
+            page.evaluate('ids=>nativePaint.contributors(ids)',ids);ink_shown=pixels(page)
         visible=[np.array(t['points']) for t in c['review']['visibleContours']]
-        page.evaluate('ids=>nativePaint.contributors(ids)',ids);ink_shown=pixels(page)
         scale=np.array([w/view[2],h/view[3]]);origin=np.array(view[:2])
         sides=[];inks=[]
         for i,id_ in enumerate(ids):
-            ink=isolated_alpha(page,id_)>=ALPHA;inks.append(ink)
+            if original is None:ink,shown=isolated_alpha(page,id_)>=ALPHA,ink_shown[:,:,i]>=ALPHA
+            else:ink,shown=paint_coverage(page,id_,original)
+            inks.append(ink)
             xy,normal=resample((visible[i]-origin)*scale)
             width=lookup(cv2.distanceTransform(ink.astype('uint8'),cv2.DIST_L2,5),xy)
             radius=np.maximum(1,width)+2
-            sides.append((lookup(ink_shown[:,:,i],xy)>=ALPHA,xy+normal*radius[:,None],xy-normal*radius[:,None]))
+            sides.append((lookup(shown,xy),xy+normal*radius[:,None],xy-normal*radius[:,None]))
         marked=inks[0]|inks[1];x,y,xx,yy=source_box(marked)
         gap=cv2.distanceTransform((~marked).astype('uint8'),cv2.DIST_L2,5)
         candidates=[k for k,v in info.items() if k not in ids and v['tag']=='path' and v['fill']!='none' and not native[k]['reason']
                     and v['box'][0]<=xx and v['box'][2]>=x and v['box'][1]<=yy and v['box'][3]>=y]
-        if len(candidates)>MAX_NEIGHBORS:raise ValueError('邻近填色超过 72 件，请先拆为独立绘片')
+        prefiltered=len(candidates)>MAX_NEIGHBORS
+        if prefiltered:candidates=intersecting_fill_edges(page,candidates,sides)
+        if len(candidates)>MAX_NEIGHBORS:raise ValueError('两段描边邻近有超过 72 件候选色片，请指定更局部的可见笔触')
         rows=[]
         for target in candidates:
-            solid=isolated_alpha(page,target)>=ALPHA
+            if original is None:
+                solid=isolated_alpha(page,target)>=ALPHA
+                page.evaluate('id=>nativePaint.contributors([id])',target);shown=pixels(page)[:,:,0]>=ALPHA
+            else:solid,shown=paint_coverage(page,target,original)
             if not solid.any():continue
-            page.evaluate('id=>nativePaint.contributors([id])',target);shown=pixels(page)[:,:,0]>=ALPHA
             support=[]
             for valid,pos,neg in sides:
                 a,b=lookup(solid,pos),lookup(solid,neg)
@@ -110,7 +121,9 @@ def inspect(project,connection,side):
         if lead>=MIN_LEAD:winner=rows[0]['target']
     return {'schema':1,'basis':'native-two-sided-fill-contribution','connection':connection,'ink':ids,'sourceFingerprint':fp,
             'sourceRevision':m['revision'],'pixelSize':[w,h],'inkBounds':np.r_[origin+[x,y]/scale,origin+[xx,yy]/scale].tolist(),
-            'gridCells':GRID_CELLS,'suggested':winner,'candidates':rows}
+            'gridCells':GRID_CELLS,'suggested':winner,'candidates':rows,'candidateCountMeasured':len(candidates),
+            'sourceMeasurement':'native-alpha-planes' if original is None else 'original-removal-and-single-source-alpha',
+            'nativeEdgePrefilter':prefiltered,'unsupportedPaints':sum(bool(v['reason']) for v in native.values())}
 
 
 if __name__=='__main__':

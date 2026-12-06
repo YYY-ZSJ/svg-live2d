@@ -1,0 +1,173 @@
+{
+  "camera": [
+    864,
+    864
+  ],
+  "allowancePx": 5.3875,
+  "before": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 10.198039054870605,
+        "maxInteriorPx": 8.5440034866333,
+        "outside": 424,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 14573,
+        "opaqueFillPixels": 219097,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 0,
+          "ink-1": 0,
+          "path612": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 84.75848388671875,
+        "maxInteriorPx": 28.017850875854492,
+        "outside": 5769,
+        "newOutside": 5664,
+        "newInside": 957,
+        "inkPixels": 12910,
+        "opaqueFillPixels": 219097,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 14885,
+          "ink-1": 766,
+          "path612": 3041
+        }
+      },
+      "36": {
+        "maxExteriorPx": 53.413482666015625,
+        "maxInteriorPx": 48.50773239135742,
+        "outside": 9498,
+        "newOutside": 9381,
+        "newInside": 755,
+        "inkPixels": 16494,
+        "opaqueFillPixels": 219097,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 18450,
+          "ink-1": 691,
+          "path612": 2836
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 0,
+    "maxTravelSvg": 13.465877439647302,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "after": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 10.198039054870605,
+        "maxInteriorPx": 8.5440034866333,
+        "outside": 424,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 14573,
+        "opaqueFillPixels": 219097,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 0,
+          "ink-1": 0,
+          "path612": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 9.05538558959961,
+        "maxInteriorPx": 8.5440034866333,
+        "outside": 185,
+        "newOutside": 184,
+        "newInside": 14,
+        "inkPixels": 12612,
+        "opaqueFillPixels": 217843,
+        "changedFillSilhouettePixels": 36646,
+        "changedContributionsOver8": {
+          "ink-0": 15656,
+          "ink-1": 6406,
+          "path612": 17683
+        }
+      },
+      "36": {
+        "maxExteriorPx": 9.433980941772461,
+        "maxInteriorPx": 75.0,
+        "outside": 416,
+        "newOutside": 413,
+        "newInside": 215,
+        "inkPixels": 16240,
+        "opaqueFillPixels": 219693,
+        "changedFillSilhouettePixels": 36532,
+        "changedContributionsOver8": {
+          "ink-0": 19157,
+          "ink-1": 6652,
+          "path612": 22889
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 0,
+    "maxTravelSvg": 14.979616631788106,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "gates": {
+    "worstBaselineFrame": 36,
+    "before": 9381,
+    "after": 413,
+    "outsideReduction": 0.9559748427672956,
+    "sameRegisteredRange": [
+      -14,
+      14
+    ],
+    "outerEdgeGate": true,
+    "playbackGate": true
+  },
+  "sourceEdit": {
+    "source": "ink-0",
+    "stroke": "#6c32cb",
+    "restPixelsOver8": 10225,
+    "extremePixelsOver8": 8189,
+    "movementAfterEditPixelsOver8": 31972,
+    "undoRedoSourceExact": true,
+    "unmodifiedRig": true,
+    "independentReopenedPlayer": true
+  }
+}

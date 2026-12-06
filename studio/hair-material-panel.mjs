@@ -11,7 +11,10 @@ export function mountHairMaterialPanel(parent,{model,connection,note,service,pre
     }
     q('preview').disabled=q('apply').disabled=!evidence;
     const active=c.review?.materials?.selected.map(r=>r.target)??[];
-    q('status').textContent=evidence?(evidence.suggested?'测量建议 '+evidence.suggested:'两端没有唯一填色归属，请核对源件'):'已复核填色 '+(active.join('、')||'0 件');
+    const info=evidence??c.review?.materials;
+    const scope=info?.sourceMeasurement==='original-removal-and-single-source-alpha'?
+      ' · 保留原画效果，逐件测量 '+info.candidateCountMeasured+' 个候选。原图含 '+info.unsupportedPaints+' 个无法单独着色的原件':'';
+    q('status').textContent=(evidence?(evidence.suggested?'测量建议 '+evidence.suggested:'两端没有唯一填色归属，请核对源件'):'已复核填色 '+(active.join('、')||'0 件'))+scope;
   }
   function load(e){
     if(e?.basis!=='native-two-sided-fill-contribution'||e.connection!==connection()?.id||
