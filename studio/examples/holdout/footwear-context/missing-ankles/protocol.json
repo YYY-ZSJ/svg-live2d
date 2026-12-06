@@ -1,0 +1,408 @@
+{
+  "status": "Pre-registered before running either the material or pose model on these two original SVGs. Do not retune on the first pass.",
+  "development": [
+    "Firkin / Cartoon man 15, previously observed natural missing ankles"
+  ],
+  "camera": "Original SVG viewBox, 640 px longest side, white background, both original axes retained. Points are integer [x,y] in this raster.",
+  "model": "Local frozen ATR square / mirror visible shoe votes and the existing pose model. Existing thresholds for shoe vote, source visibility and agreement. No generator or hidden-foot ground truth.",
+  "conditions": [
+    "A: unassisted production output with both existing models",
+    "B: separate missing-joint ablation, explicitly emptying the two ankle observations with unchanged paint probabilities; never report as a natural detection failure",
+    "C: human-readable original marks for the visible-boot case plus a repeat of the unchanged production scoring"
+  ],
+  "acceptance": {
+    "positive": "both visually distinct shoes have a candidate evidence pixel on their source paint; each evidence point must actually hit the recorded source, no candidate on a listed non-shoe source, and no side or binding before manual confirmation",
+    "negative": "zero suggested shoe windows on the source with no drawn feet, even in explicit missing-joint ablation",
+    "manual": "preserve original missing observations and both submitted review marks across undo, redo, save and offline reopen",
+    "classification": "Adding an observation window must not alter material verdicts or automatically create a bone. Report any missed or false window."
+  },
+  "humanCorrectionSeconds": null,
+  "license": "https://openclipart.org/share",
+  "cases": [
+    {
+      "name": "qubodup",
+      "work": "Cute Platformer Game Character",
+      "source": "qubodup/source.svg",
+      "raster": [
+        607,
+        640
+      ],
+      "sourceSha256": "56b996425fccef93c4144e695992d2a163516d14a07b9fa1b8ba0e80aa51a869",
+      "rgbSha256": "d22129b0529f5c0499f390950bc1ef6701fe5f60296f882cfe620f1ee7e16f1b",
+      "sourceUrl": "https://openclipart.org/detail/173958/cute-platformer-game-character",
+      "download": "https://openclipart.org/download/173958",
+      "license": "CC0-1.0",
+      "credit": "qubodup based the drawing on PeterBrough. Two separated brown shoes cover the lower blue legs. Human marks estimate the covered hinge; only visible shoe ownership is directly observable.",
+      "referenceSource": "source-only static visual judgment by Codex",
+      "visibleSamples": [
+        {
+          "xy": [
+            147,
+            590
+          ],
+          "surface": "shoe",
+          "side": "right",
+          "source": "path3779",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            174,
+            574
+          ],
+          "surface": "shoe",
+          "side": "right",
+          "source": "path3779",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            196,
+            604
+          ],
+          "surface": "shoe",
+          "side": "right",
+          "source": "path3779",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            226,
+            617
+          ],
+          "surface": "shoe",
+          "side": "right",
+          "source": "path3779",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            260,
+            595
+          ],
+          "surface": "shoe",
+          "side": "right",
+          "source": "path3779",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            394,
+            596
+          ],
+          "surface": "shoe",
+          "side": "left",
+          "source": "path2922",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            418,
+            581
+          ],
+          "surface": "shoe",
+          "side": "left",
+          "source": "path2922",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            447,
+            609
+          ],
+          "surface": "shoe",
+          "side": "left",
+          "source": "path2922",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            476,
+            593
+          ],
+          "surface": "shoe",
+          "side": "left",
+          "source": "path2922",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            504,
+            603
+          ],
+          "surface": "shoe",
+          "side": "left",
+          "source": "path2922",
+          "rgb": [
+            85,
+            34,
+            0
+          ]
+        },
+        {
+          "xy": [
+            223,
+            538
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path2916",
+          "rgb": [
+            0,
+            79,
+            255
+          ]
+        },
+        {
+          "xy": [
+            407,
+            523
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path2918",
+          "rgb": [
+            0,
+            79,
+            255
+          ]
+        },
+        {
+          "xy": [
+            295,
+            376
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path2816",
+          "rgb": [
+            255,
+            29,
+            29
+          ]
+        },
+        {
+          "xy": [
+            286,
+            175
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path2863",
+          "rgb": [
+            255,
+            102,
+            0
+          ]
+        },
+        {
+          "xy": [
+            42,
+            295
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path2873",
+          "rgb": [
+            255,
+            153,
+            85
+          ]
+        },
+        {
+          "xy": [
+            105,
+            540
+          ],
+          "surface": "other",
+          "side": null,
+          "source": null,
+          "rgb": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "manualJointPixels": {
+        "right": [
+          228,
+          570
+        ],
+        "left": [
+          414,
+          567
+        ]
+      },
+      "expectedSeparateShoeWindows": 2
+    },
+    {
+      "name": "voyeg3r",
+      "work": "boy-teaching.svg",
+      "source": "voyeg3r/source.svg",
+      "raster": [
+        453,
+        640
+      ],
+      "sourceSha256": "b4b4e3e0b213cf71c1f4f529a3e4718d9686c991f4c920935e0bd452ef1dc2a1",
+      "rgbSha256": "2c506b04c80c8c13ca3f5eba2ebc60397048d5ee3df42dd3728fd120dea5c41d",
+      "sourceUrl": "https://openclipart.org/detail/278094",
+      "download": "https://openclipart.org/download/278094",
+      "license": "CC0-1.0",
+      "credit": "The published illustration stops at the upper trousers. Its white canvas continues below; no foot or shoe is drawn. This is the native artwork, not a crop made for the study.",
+      "referenceSource": "source-only static visual judgment by Codex",
+      "visibleSamples": [
+        {
+          "xy": [
+            182,
+            173
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path3769",
+          "rgb": [
+            67,
+            45,
+            32
+          ]
+        },
+        {
+          "xy": [
+            239,
+            249
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path3790",
+          "rgb": [
+            238,
+            203,
+            171
+          ]
+        },
+        {
+          "xy": [
+            201,
+            363
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path3792",
+          "rgb": [
+            63,
+            68,
+            87
+          ]
+        },
+        {
+          "xy": [
+            281,
+            468
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path3810",
+          "rgb": [
+            12,
+            7,
+            11
+          ]
+        },
+        {
+          "xy": [
+            100,
+            253
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path3798",
+          "rgb": [
+            242,
+            201,
+            171
+          ]
+        },
+        {
+          "xy": [
+            315,
+            420
+          ],
+          "surface": "other",
+          "side": null,
+          "source": "path3812",
+          "rgb": [
+            238,
+            203,
+            171
+          ]
+        },
+        {
+          "xy": [
+            235,
+            529
+          ],
+          "surface": "other",
+          "side": null,
+          "source": null,
+          "rgb": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "xy": [
+            115,
+            576
+          ],
+          "surface": "other",
+          "side": null,
+          "source": null,
+          "rgb": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "manualJointPixels": {},
+      "expectedSeparateShoeWindows": 0
+    }
+  ]
+}
