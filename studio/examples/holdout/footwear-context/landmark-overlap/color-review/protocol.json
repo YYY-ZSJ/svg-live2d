@@ -1,0 +1,30 @@
+{
+  "baseline": "3e29401",
+  "status": "registered after recording the misclassified GDJ ankle correction, before running local-palette suggestions",
+  "inputs": "The unchanged, two-ankle projects in ../results, same long-edge 640 image and ATR/RTMPose. GDJ is now a development regression, bc78 is a previously measured control. The seven prior no-review original results remain separate.",
+  "suggestion": "Only an independently visible, spatially remote, unreviewed native paint whose visible median differs by at most 1 CIE Lab may be presented as a color reference. Keep at most 3, rank by distance then number of original visible pixels. Suggestion alone must preserve all decisions. Any point displayed must land on that actual source leaf in the registered static render. A visible color match is not inferred skin.",
+  "cases": [
+    {
+      "name": "gdj",
+      "query": "native-path-109",
+      "selectedKnownHand": "native-path-20",
+      "manualFootParts": [
+        "native-path-108",
+        "native-path-109"
+      ],
+      "role": "known errant barefoot pair, after two explicit ankle reviews",
+      "expected": "the preregistered hand is inspectable before it is confirmed. One additional explicit hand review leaves both feet uncertain and removes shoe axes; manual foot confirmations are additional, not inferred."
+    },
+    {
+      "name": "bc78",
+      "query": "imagebot_40",
+      "controls": [
+        "imagebot_40",
+        "imagebot_41"
+      ],
+      "role": "previous independent angle control; black boots and warm colored skin",
+      "expected": "presenting additional choices alone does not change either boot decision. A black boot must not propose the warm colored visible hands."
+    }
+  ],
+  "humanSeconds": null
+}
