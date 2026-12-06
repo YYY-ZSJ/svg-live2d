@@ -6,7 +6,7 @@ import {makeSkeleton} from './skeleton.mjs';
 import {curveProposal,curveIdFor} from './modeling-structure-bind.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
-import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
+import {reviewedPart,reviewedRoot,preserveReviewedParts} from './reviewed-part.mjs';
 import {applyPaintSuggestions,currentPaintSeeds} from './paint-suggestions.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
@@ -159,6 +159,10 @@ export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.
   if(!part||part.status==='rejected'||part.kind==='unknown'||part.kind==='background')throw Error('请先确认该部件的可动归属');
   const fingerprint=sourceFingerprint(model);
   if(reviewFingerprint(part.confirmation,model.structure)!==fingerprint)throw Error('部件的几何、画幅或资源依据已变更或缺失，请重新分析或局部确认此部件');
+  if(part.axis?.rootJoint){
+    const joint=reviewedRoot(model,part.axis.rootJoint,fingerprint);
+    if(!joint.xy.every((v,i)=>v===part.axis.root[i]))throw Error('关节位置已修订，请用当前关节更新此部件的轴后重新应用绑定');
+  }
   if(part.status==='candidate'&&part.appearanceSuggestion&&!currentPaintSeeds(part.appearanceSuggestion,id=>model.structure.parts.find(p=>p.id===id),fingerprint))
     throw Error('参考部件的确认已变化，请重新检查建议或确认该绘片');
   const control=cmd.control??'rigid',id='auto/'+part.id,param=cmd.parameter??'motion',commands=[];
@@ -182,7 +186,10 @@ export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.
   }
   const [x,y]=root, length=Math.hypot(tip[0]-x,tip[1]-y);
   if(!Number.isFinite(length)||length<=0)throw Error('轴线长度无效');
-  commands.push({op:'skeleton.set',value:{id,parent,x,y,angle:Math.atan2(tip[1]-y,tip[0]-x)*180/Math.PI,length,drivers:{angle:[{parameter:param,gain:cmd.gain??1}]},evidence:axis.basis}});
+  // atan2 and hypot may differ in their last bits across browser and CLI math libraries.
+  const angle=Math.atan2(tip[1]-y,tip[0]-x)*180/Math.PI;
+  commands.push({op:'skeleton.set',value:{id,parent,x,y,angle:Number(angle.toPrecision(14)),length:Number(length.toPrecision(14)),
+    drivers:{angle:[{parameter:param,gain:cmd.gain??1}]},evidence:axis.basis}});
   for(const target of part.targets)commands.push({op:'skin.set',value:{id:id+'/'+target,target,weights:{[id]:1},evidence:part.status}});
   return commands;
 }

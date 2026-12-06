@@ -1,5 +1,12 @@
 import {sourceFingerprint} from './source-identity.mjs';
 import {layoutGeometry,unionBounds} from './vector-layout-geometry.mjs';
+import {currentJointReviews} from './limb-joint-review.mjs';
+
+export function reviewedRoot(model,name,fingerprint){
+  const mark=currentJointReviews(model,fingerprint).find(row=>row.name===name);
+  if(!mark)throw Error('原画上缺少当前关节的确认记录 '+name+'，请先在肢体面板确认位置');
+  return mark;
+}
 
 export function reviewedPart(model,index,cmd) {
   const targets=cmd.targets;
@@ -24,9 +31,12 @@ export function reviewedPart(model,index,cmd) {
     completion:{targets:[],basis:'unknown'},status:'confirmed',confidence:0,evidence:['user-selected-source-objects'],confirmation:review,inference:null};
   if(envelope)part.bounds=envelope;
   if(cmd.axis){
-    const {root,tip}=cmd.axis;
+    const {tip,rootJoint}=cmd.axis;
+    const joint=rootJoint===undefined?null:reviewedRoot(model,rootJoint,review.sourceFingerprint);
+    const root=joint?.xy??cmd.axis.root;
+    if(joint&&cmd.axis.root!==undefined&&(!Array.isArray(cmd.axis.root)||cmd.axis.root.length!==2||!root.every((v,i)=>v===cmd.axis.root[i])))throw Error('显式根点与所选关节的原画坐标不一致');
     if(![root,tip].every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))||Math.hypot(root[0]-tip[0],root[1]-tip[1])<=0)throw Error('局部转轴的根和端应为两个不同的原图坐标');
-    part.axis={root:[...root],tip:[...tip],basis:'local-review'};
+    part.axis={root:[...root],tip:[...tip],basis:'local-review',...(joint?{rootJoint,rootJointRevision:joint.revision}:{})};
   }
   return part;
 }

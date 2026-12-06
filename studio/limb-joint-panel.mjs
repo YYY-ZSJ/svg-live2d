@@ -3,6 +3,9 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {currentJointReviews,footwearLandmarks,limbJoints} from './limb-joint-review.mjs';
 
 const labels={shoulder:'肩',elbow:'肘',wrist:'腕',hip:'髋',knee:'膝',ankle:'踝'};
+export function jointLabel(name){
+  const [side,joint]=name.split('_');return (side==='left'?'人物左':'人物右')+labels[joint];
+}
 export function mountLimbJointPanel(host,{model,dispatch,notify}){
   host.innerHTML=`<details><summary>在原画上确认关节或取局部观察点</summary>
   <label>关节<select data-lj="name"></select></label>
@@ -15,7 +18,7 @@ export function mountLimbJointPanel(host,{model,dispatch,notify}){
   <button data-lj="probe">加入局部观察点</button> <button data-lj="clear">清空待测点</button><output data-lj="points"></output></details>`;
   const get=k=>host.querySelector('[data-lj="'+k+'"]'),board=get('board'),image=board.querySelector('image'),dots=board.querySelector('g');
   const details=host.firstElementChild,name=get('name');
-  name.replaceChildren(...limbJoints.map(n=>{const [s,j]=n.split('_');return new Option((s==='left'?'人物左':'人物右')+labels[j],n);}));
+  name.replaceChildren(...limbJoints.map(n=>new Option(jointLabel(n),n)));
   let lastSource=null,points=null,manualFrame=null,chooseZoom=false;
   function zoomMode(on){
     chooseZoom=on;get('zoom').setAttribute('aria-pressed',String(on));board.style.cursor=on?'zoom-in':'crosshair';

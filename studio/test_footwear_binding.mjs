@@ -69,6 +69,27 @@ function stackedSource(){
   s.dispatch({op:'structure.import',value:inference});return {s,m,root};
 }
 
+test('a manually chosen source can reuse the reviewed joint when material parsing abstains',()=>{
+  const {s,m,root}=stackedSource(),target='paper',name='right_ankle',tip=[53,104];
+  const part={op:'structure.part',id:'manual-shoe',kind:'accessory',targets:[target],axis:{rootJoint:name,tip},note:'从原稿确认鞋面'};
+  const bind={op:'structure.bind',id:'review/manual-shoe',parameter:'turn'};
+  const axis=()=>m.structure.parts.find(p=>p.id===bind.id).axis;
+  const rigBefore=structuredClone(m.rig);
+  assert.throws(()=>s.preview({...part,axis:{rootJoint:'left_ankle',tip}}),/缺少当前关节/);
+  assert.throws(()=>s.preview({...part,axis:{...part.axis,root:[10,99]}}),/不一致/);
+  s.dispatch(part);
+  assert.deepEqual(axis().root,root);assert.equal(axis().rootJoint,name);assert(Number.isInteger(axis().rootJointRevision));
+  const draft=s.preview(bind).model;s.dispatch(bind);assert.deepEqual(draft.rig,m.rig);
+  s.dispatch({op:'undo'});assert.deepEqual(m.rig,rigBefore);s.dispatch({op:'redo'});
+  const oldControl=structuredClone(m.rig),revised=[42,92];
+  s.dispatch({op:'structure.limbJoint',name,xy:revised,note:'重新核对原图'});
+  assert.deepEqual(m.rig,oldControl);assert.throws(()=>s.preview(bind),/位置已修订/);
+  s.dispatch(part);s.dispatch(bind);
+  assert.deepEqual(axis().root,revised);
+  const bone=m.rig.bones.find(b=>b.id==='auto/'+bind.id);assert.deepEqual([bone.x,bone.y],revised);
+  s.dispatch({op:'structure.limbJoint',name,xy:null});assert.throws(()=>s.preview(bind),/缺少当前关节/);
+});
+
 test('explicit same-side source paints share one editable ankle bone; other materials, stale axes and existing skins are refused',()=>{
   const {s,m,root}=stackedSource();
   const cmd={op:'structure.bindFootStack',side:'right',parts:['paint-a','paint-b'],note:'核对鞋面和底边'},old=structuredClone(m.rig);

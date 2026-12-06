@@ -4,6 +4,8 @@
 
 如果视觉分析漏掉了整件饰品或衣物，可以在图层树选中原稿对象，在“从选区补建部件”填写归属及可选转轴，再预览和应用绑定。命令 `structure.part` 接受 `id, targets, kind, owner?, axis?, note?`，返回记录的部件 ID 为 `review/名称`。两端使用静止原图坐标。复核记录保留源指纹和所选对象；重新分析会保留手工补建的部件，改稿后重新绑定需要确认新依据。更改对象后再次应用绑定会移除该部件旧目标上的自动绑定。原画中被遮住的形状仍按未知记录。
 
+已经在「肢体归属与随骨绑定」中标出的关节可作为局部转轴根点。在「从选区补建部件」里选择关节，再指定端点。对应命令可写成 `{"op":"structure.part","id":"shoe","kind":"accessory","targets":["shoe-paint"],"axis":{"rootJoint":"right_ankle","tip":[140,460]},"note":"原画确认"}`。部件会保存当时的根点、关节名及关节修订号。如果后来挪动了关节，再绑定前需以同一部件名保存新轴。已制作的动作可以继续回放。[两个完整角色的操作与结果](examples/holdout/footwear-context/missing-ankles/manual-binding/README.md)
+
 ```powershell
 python -m pip install -r studio/vision/requirements.txt
 python -m pip install playwright

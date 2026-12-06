@@ -45,7 +45,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     field('link').replaceChildren(...links.map((c,i)=>new Option([c.part,c.type,c.owner,c.hypothesis==='alternative'?'其他可行配对':'',c.status].filter(Boolean).join(' · '),optionId(c,i))));
     if(links.some((c,i)=>optionId(c,i)===prev))field('link').value=prev;
     field('acceptlink').disabled=field('rejectlink').disabled=!links.length;
-    detail();native?.();continuation?.();picker?.();
+    detail();native?.();continuation?.();picker?.();refreshReviewJoints();
   }
   function action(name,fn){field(name).onclick=async()=>{try{await fn();refresh();}catch(e){notify(e.message);}};}
   action('scan',()=>dispatch({op:'structure.analyze'}));action('load',()=>file.click());
@@ -109,7 +109,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const proposal=()=>({op:'structure.bind',id:parts.value,parameter:field('driver').value,control:control.value});
   action('preview',()=>preview(proposal()));action('bind',()=>dispatch(proposal()));action('return',restore);
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
-  addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
+  const refreshReviewJoints=addReviewForm({panel,model,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,preview,notify});
   addInkPanel(panel,{model,selected,service,preview,dispatch,notify});
   addRegionSkinPanel(panel,{model,selected,dispatch,preview,notify});

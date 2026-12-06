@@ -33,7 +33,6 @@ export function bindFootStack(model,index,cmd){
   const partCommand={op:'structure.part',id:base,kind:'accessory',targets,axis:{root,tip},note};
   const part=reviewedPart(model,index,partCommand),commands=bindingProposal(model,{parameter:cmd.parameter??base},part);
   const bone=commands.find(c=>c.op==='skeleton.set').value;
-  for(const k of ['length','angle'])bone[k]=Number(bone[k].toPrecision(14));
   bone.evidence={basis:'reviewed-foot-stack',side,sourceFingerprint:structure.sourceFingerprint,joint:structure.limbJointReview.find(r=>r.name===side+'_ankle'),
     selected:chosen.map(({id,target,axis,pixels})=>({id,target,axis,pixels})),note:note.trim()};
   return [partCommand,...commands];
