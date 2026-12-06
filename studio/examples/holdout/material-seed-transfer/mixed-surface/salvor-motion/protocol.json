@@ -1,0 +1,125 @@
+{
+  "source": "../../salvor/original.svg",
+  "firstRegistration": "../../salvor/reference.json",
+  "sourceSha256": "571cd9adbce22b79880439119ecb7bc941ebc2312456e88a43b876e4387fd72d",
+  "firstReferenceSha256": "7dd0d1769425330a0347a8987fa962a9af079654aef2aa206c0c32875b2b8d12",
+  "rgbSha256": "723c3bb2333b3eb6f4cbd7a95a40d8c11351f2b17b751582ea556595e8b13c7c",
+  "raster": [
+    559,
+    640
+  ],
+  "registrationOrigin": "在原生材质首测之后，由 Codex 仅看静止作者原稿为脸/胸同片执行任务指定。此前的四种子、布结动作和材质成绩单独保留。没有真人工时或遮挡后原画真值。",
+  "sourceUrl": "https://openclipart.org/detail/169535/ballerina",
+  "license": "CC0-1.0",
+  "sharedPaint": "path2999",
+  "headDetails": [
+    "path3005",
+    "path3007",
+    "path3009",
+    "path3011",
+    "path3013",
+    "path3015",
+    "path3017",
+    "path3019",
+    "path3028",
+    "path3033"
+  ],
+  "motion": "头部绕颈根侧倾，头发、眼、鼻、嘴的源件随头骨。场景中的双臂和衣服固定。",
+  "pivotPx": [
+    303,
+    190
+  ],
+  "faceRigidRectPx": [
+    212,
+    36,
+    350,
+    165
+  ],
+  "transitionPx": 26,
+  "faceInside": [
+    [
+      250,
+      106
+    ],
+    [
+      310,
+      128
+    ],
+    [
+      296,
+      138
+    ],
+    [
+      288,
+      157
+    ],
+    [
+      316,
+      132
+    ]
+  ],
+  "protectedOnSharedPaint": [
+    [
+      301,
+      192
+    ],
+    [
+      310,
+      234
+    ],
+    [
+      321,
+      246
+    ]
+  ],
+  "neckTransition": [
+    [
+      296,
+      175
+    ]
+  ],
+  "swingKeys": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      8
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1.5,
+      -8
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "samples": 25,
+  "faceROI": [
+    220,
+    48,
+    337,
+    151
+  ],
+  "torsoROI": [
+    279,
+    202,
+    342,
+    261
+  ],
+  "staticFromRow": 205,
+  "camera": "全幅 559×640、白底、默认按比例居中。标点沿旧视觉登记的两个独立像素轴换算回 SVG，绘制比较共用默认相机。",
+  "hypothesis": "同一闭合绘片上的脸部区域应随头骨刚性转动，下颈和胸部区域应维持静止。仅整件刚性会移动胸部原画。局部权重应减少该处破绽，同时保留脸部运动。",
+  "acceptance": {
+    "geometry": "5 个脸点逐帧距独立根点旋转不超过 0.05 个登记像素，3 个保护点逐帧位移不超过 0.05。上颈第4个点单报过渡。极限脸点最大位移应达到 8 像素。",
+    "pixels": "全 25 姿态同相机。胸口 ROI 和第205行以下保持原稿，超8/255的像素计数为零；脸部 ROI 与独立原生头部旋转同一门槛，记录实际失败。首尾完整帧逐像素相同。",
+    "editing": "局部网格由正式 UI 写入。检查 CLI 同等权重、预览/撤销/重做、可继续编辑的完整工程重开，以及极限帧导出 SVG 与播放器。"
+  },
+  "humanOperationSeconds": null
+}
