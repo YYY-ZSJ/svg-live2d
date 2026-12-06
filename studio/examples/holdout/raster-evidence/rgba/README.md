@@ -11,9 +11,12 @@
 
 原图由本机 Studio 的文件选择入口导入。两幅图分别改色、撤销、重做、保存，再由独立播放器重开，RGBA 输出逐像素一致。全透明图产生空画幅。另用多色、带孔、含 256 级透明度的受控图验证透明度，全部像素一致。之前的不透明角色也重新做了原稿、改色和绑定回放。[可编辑工程](replay/editable.svgrig.json) · [同底色的旧版、原图、当前版本](replay/comparison.png) · [输出统计](replay/checks.json) · [不透明角色对照](replay/opaque-control.json)
 
+在相同的 384×384 像素、2,048 种颜色与覆盖率组合上，每个材质只遍历自己的像素。两版本输出的完整路径列表摘要相同。三次测量的中位数从 3.97 秒降到 0.42 秒，计时只含轮廓生成。[设备、方法参数与原始用时](replay/contour-cost.json)
+
 从仓库根目录运行，使用已安装的本地结构解析器、Chrome 和 Git 中冻结的旧实现。
 
 ```powershell
 python -B -X utf8 studio/test_raster_alpha.py ./rgba-replay
 python -B -X utf8 studio/verify_raster.py ./opaque-control
+python -B -X utf8 studio/benchmark_raster_contours.py ./rgba-cost.json
 ```

@@ -10,15 +10,8 @@ import numpy as np
 from PIL import Image, ImageOps
 from import_svg import import_project
 
-def boundary_path(mask, origin):
-    # Boundaries lie on pixel cell edges. Adjacent colors share the same integer coordinates.
-    p=np.pad(mask,1);edges=defaultdict(set)
-    neighbors=[p[:-2,1:-1],p[1:-1,2:],p[2:,1:-1],p[1:-1,:-2]]
-    starts=[(0,0),(1,0),(1,1),(0,1)]
+def trace_loops(edges):
     dirs=[(1,0),(0,1),(-1,0),(0,-1)]
-    for direction,(neighbor,(sx,sy)) in enumerate(zip(neighbors,starts)):
-        ys,xs=np.nonzero(mask&~neighbor)
-        for x,y in zip(xs.tolist(),ys.tolist()):edges[x+sx+origin[0],y+sy+origin[1]].add(direction)
     loops=[]
     while edges:
         start=next(iter(edges));point=start;direction=min(edges[point]);corners=[]
@@ -32,6 +25,23 @@ def boundary_path(mask, origin):
         points=[pt for i,(pt,d) in enumerate(corners) if d!=corners[i-1][1]]
         loops.append('M'+'L'.join(f'{x} {y}' for x,y in points)+'Z')
     return ''.join(loops)
+
+
+def paint_contours(component,paints,origin):
+    # Visit the pixels of each ink/opacity just once. Transparent antialiasing can
+    # add hundreds of distinct paints even inside one connected semantic region.
+    values=np.pad(np.where(component,paints.astype(np.int32),-1),1,constant_values=-1)
+    ys,xs=np.nonzero(component)
+    inks=paints[ys,xs];order=np.argsort(inks,kind='stable')
+    runs=np.split(order,np.flatnonzero(np.diff(inks[order]))+1)
+    sides=[(0,-1,0,0),(1,0,1,0),(0,1,1,1),(-1,0,0,1)]
+    for run in runs:
+        ink=int(inks[run[0]]);y,x=ys[run],xs[run];edges=defaultdict(set)
+        for direction,(dx,dy,sx,sy) in enumerate(sides):
+            exposed=values[y+1+dy,x+1+dx]!=ink
+            px=x[exposed]+origin[0]+sx;py=y[exposed]+origin[1]+sy
+            for pt in zip(px.tolist(),py.tolist()):edges[pt].add(direction)
+        yield ink,trace_loops(edges)
 
 def sampled_ink(source,rgb):
     h,w=rgb.shape[:2]
@@ -71,12 +81,12 @@ def vectorize(source,rgb,labels,materials):
             x,y,bw,bh,area=stats[k];crop=np.s_[y:y+bh,x:x+bw]
             component=components[crop]==k;codes[crop][component]=idx
             dest=ET.SubElement(root,'g',id=id_)
-            for paint in np.unique(paints[crop][component]):
-                tone,opacity=divmod(int(paint),256)
+            for paint,path in paint_contours(component,paints[crop],(x,y)):
+                tone,opacity=divmod(paint,256)
                 r,g,b=palette[tone]
                 attrs={'fill-rule':'evenodd'}
                 if opacity!=255:attrs['fill-opacity']=format(opacity/255,'.8g')
-                ET.SubElement(dest,'path',fill=f'#{r:02x}{g:02x}{b:02x}',d=boundary_path(component&(paints[crop]==paint),(x,y)),attrib=attrs)
+                ET.SubElement(dest,'path',fill=f'#{r:02x}{g:02x}{b:02x}',d=path,attrib=attrs)
     with tempfile.TemporaryDirectory() as temp:
         out=Path(temp)/(source.stem+'.svg');ET.ElementTree(root).write(out,encoding='utf-8')
         model=import_project(out)

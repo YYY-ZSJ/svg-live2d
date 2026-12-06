@@ -1,0 +1,26 @@
+{
+  "baseline": "d1b8a6c",
+  "size": [
+    384,
+    384
+  ],
+  "paints": 2048,
+  "visibleCells": 146163,
+  "polygonListSha256": "5e251df9b104cd344fbe89184bfaa55b8811d10e67f0e553eeb959a0d088ddde",
+  "seconds": {
+    "baseline": [
+      3.8899660000024596,
+      4.037867099992582,
+      3.9716004000074463
+    ],
+    "current": [
+      0.44403040000179317,
+      0.40668210000148974,
+      0.421947499999078
+    ]
+  },
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "numpy": "2.5.1"
+}
