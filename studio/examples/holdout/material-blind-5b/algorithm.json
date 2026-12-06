@@ -1,0 +1,53 @@
+{
+  "dataCommit": "2708c7bc00e09526cc95ebbd21968f969c881ed9",
+  "dataSha256": "587d612f2fd2013cef3f08d63632cbef4293f18784e509b2551c37810b46ede9",
+  "sourceCommit": "e3b27b4fbea6e5119df8a9b251050657ba2e89b0",
+  "method": "dual-parser-visible-border-v2",
+  "autoThreshold": 0.58,
+  "weightsSha256": {
+    "material-fusion-v1.json": "a134abde2be500f9fd6794f2cf0c46d50e5b77f5cdfae7694b46d3c685132782",
+    "material-fusion-adjacent-v2.json": "dd48339f1a26bd652d001ada34ed12d76ca18ce7edee66e2bda1d243db72da10"
+  },
+  "codeSha256": {
+    "verify_material_fusion_cohort.py": "d36e4d458ce607deca0f5b987539dba0ffdc7479070fab1a69c3dec47d168e23",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "verify_structure_cohort.py": "254b1184542651624dc0a5f8a165915f620b3db7aa6dfca04049fdf6c945d3f7",
+    "verify_cohort_motion.py": "eb06ee5960022f9154c06dd469ac250c26cbd922c1c7661aa241c1fbc4385f47",
+    "vision_material_fusion.py": "11354be710aebfd1628ae276a844fc42613e9821ef63ff44c40a222d7cdcefc2",
+    "vision_paint_contacts.py": "623280495924b813551c4f84c17c3474e49678c5bc0a4aa12abc6574d1f2434e",
+    "train_material_contacts.py": "dc742b41c8be888c1804ce2c50e767ec8524653ab4b6a7c15b8ab8d04f56ccd5",
+    "train_material_fusion.py": "2a651033a31a48de2c6731655b602c4b87f9903242f903b72a999c019f9a0b0a",
+    "vision_capture.py": "ce3c88e5c563156f098c547e3d860907e4c54e1e2dae6f40b21394010b65ce08",
+    "import_svg.py": "1c7afc550f9fc3dda34a9c12cc0c7e6345d4f8dc02dce72ac3cc015ffe8d94ec",
+    "vision_anime_refine.py": "9a0961f0236cd15e57375e6889e9fc2b4c6f5516ea2de573bec7780210931454",
+    "vision_review.py": "747b9a579977429aab6df297b22d60472a76c7b794cc03fb374a8e1d738736a4",
+    "vision_anime_structure.py": "7ddd8a0e6a5aeb4a2aaee1313f1b6039f1cde6cf55211b553a1170e450397ca1",
+    "vision_anime_worker.py": "996c6b0bdc7c2b5e543d115271a3ace1253b97870184dd11eff4a36d04466f93",
+    "vision_structure.py": "5d217563f564d29b7a9b59128186f00cfd7ebd32b230f4f23064777edcf7b824",
+    "vision_vectorize.py": "20bfccc139d9280c7bac6a3b0d26d059117c12e46cb8750266bcfc71c9132d8b",
+    "vision/weights.py": "84641115e5f906b169c19cd00b81de21370fa19e58a0c79d18bf6d5d7c2330b0",
+    "vision/anime-see-through.json": "ac84a30a1c49ea78c58d94ffce0d0cb587ce73d6cd770b792f91c8116e5c93ec",
+    "vision_evidence.py": "85ae4ace934a7109514c28c7796e5eb057b9153ba7a5c37f0f6ad67f3d005ef1",
+    "vision/models.py": "e148af0395b937317b97c0352459a110f2ab03614b5d6142bf3825ad10245639",
+    "vision/analyze.py": "b108587c3d1acce4d7407dd2eefc403d0e4e0203c3d9d7cb3b50066407996316",
+    "vision/hair_links.py": "a502ca06a67f4a3e8b360a691a4a0aadc6c474812ff38c1fc965fc6027113473",
+    "vision_anime_axis.py": "8a1fa7c0f764b447c413414a1878759cab0aa9e811c96eaa6a58f6b39ab4f7b2",
+    "vision_anime_limb.py": "c0e6585ce08b6b134d803b71e306cbc4d3456d44a22c55ae9c1e9cdae5def0af"
+  },
+  "conditions": {
+    "native": "original visible paint IDs plus RGB",
+    "anonymous": "same RGB and IDs without source or ancestor names",
+    "rgb": "editable regions reconstructed from flattened RGB; no original SVG IDs",
+    "motion": "A seven-author dual-parser model; B author-registration paint and pivot; C twelve-author shared-border model; same existing binding/selector, 49 poses, 1024px; no intended motion change",
+    "assisted": "at most four registered native paint confirmations; report before and after on the same outside-confirmed-object denominator",
+    "directSourceAlpha": "separate post-run native audit at the registered points; never count transparent canvas as semantic inference"
+  },
+  "development": {
+    "authors": 12,
+    "registeredPoints": 758,
+    "fitVisiblePoints": 656,
+    "reportSha256": "c163bcec1efe298d6a04de5d89a5c4e1524fb50e3af9363b6f69321ed17dce02"
+  },
+  "thresholdsAndGates": "unchanged from source registry",
+  "humanConfirmationSeconds": null
+}
