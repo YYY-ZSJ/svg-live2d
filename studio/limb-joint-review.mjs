@@ -5,14 +5,21 @@ import {svgStructure} from './structure-svg.mjs';
 export const limbJoints=['left','right'].flatMap(side=>['shoulder','elbow','wrist','hip','knee','ankle'].map(end=>side+'_'+end));
 const position=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const inside=(p,[x,y,w,h])=>p[0]>=x&&p[0]<=x+w&&p[1]>=y&&p[1]<=y+h;
+function validWindows(rows,view){
+  if(!Array.isArray(rows))return [];
+  return rows.filter(w=>position(w?.point)&&inside(w.point,view)&&Array.isArray(w.bounds)&&w.bounds.length===4&&
+    w.bounds.every(Number.isFinite)&&w.bounds[0]<=w.point[0]&&w.point[0]<w.bounds[2]&&
+    w.bounds[1]<=w.point[1]&&w.point[1]<w.bounds[3]&&typeof w.source==='string'&&Number.isSafeInteger(w.pixels)&&w.pixels>0);
+}
 export function footwearLandmarks(model,fp){
   const structure=model.structure;
   if(!structure||structure.sourceFingerprint!==fp)return null;
   const report=structure.footwearReview;
   if(!report){
     const old=structure.lastFootwearLandmarks;
-    return old?.sourceFingerprint===fp&&old.space==='svg-rest-user'&&old.joints&&
-      Object.values(old.joints).every(j=>position(j?.xy))?old:null;
+    if(old?.sourceFingerprint!==fp||old.space!=='svg-rest-user'||!old.joints||
+       !Object.values(old.joints).every(j=>position(j?.xy)))return null;
+    return old.paintWindows?{...old,paintWindows:validWindows(old.paintWindows,model.view)}:old;
   }
   const context=report.context,size=context?.captureSize??structure.reference?.pixelSize;
   if(!position(size)||size.some(v=>v<=0))return null;
@@ -24,8 +31,11 @@ export function footwearLandmarks(model,fp){
   }
   const both=joints.left_ankle&&joints.right_ankle;
   const separationPixels=both?Math.hypot(...joints.left_ankle.captureXY.map((v,i)=>v-joints.right_ankle.captureXY[i])):null;
+  const evidence=context.paintWindowEvidence;
+  const windows=evidence?.space==='svg-rest-user'&&evidence.basis==='paired-shoe-votes-without-observed-ankles'
+    ?validWindows(evidence.windows,model.view):[];
   return {sourceFingerprint:fp,space:'svg-rest-user',captureSize:size,joints,separationPixels,
-    weightsSha256:report.weightsSha256};
+    ...(windows.length?{paintWindows:windows}:{}),weightsSha256:report.weightsSha256};
 }
 export function checkJointReviews(model){
   const rows=model.structure?.limbJointReview??[],seen=new Set(),fingerprint=sourceFingerprint(model);

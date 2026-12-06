@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 from vision_anime_limb import face_paints
-from vision_footwear_regions import bilateral_votes, paired_fields, propose_regions
+from vision_footwear_regions import bilateral_votes, missing_ankle_windows, paired_fields, propose_regions
 from vision_footwear_skin import MAX_REFERENCE_ANKLE_SHARE, color_choices, matching_paints, outside_ankles
 from vision_capture import grab
 from vision_review import HERE, MAX_COLOR_DISTANCE, appearance, visible_part_pixels
@@ -220,6 +220,7 @@ def review(model, rgb, codes, table, models):
     skin.update({key:styles[key][0] for key in confirmed})
     started = perf_counter()
     views, context = observe_views(rgb,models)
+    no_observed_ankles=not context['ankles']
     unreviewed = (p['id'] for p in structure['parts'] if p['id'] in styles and p['status'] not in ('confirmed','rejected'))
     witnesses = inferred_upper_paints(pixels,unreviewed,codes.shape,views,context)
     leaves = set(table.values())
@@ -285,6 +286,13 @@ def review(model, rgb, codes, table, models):
                                   'context':context,'counts':counts,'seconds':round(perf_counter()-started,4),
                                   'weightsSha256':{k:FILES[k][1] for k in ('parsing.onnx','pose.onnx')},
                                   'scope':'visible shoe candidates; socks and concealed surfaces have no independent label'}
+    if no_observed_ankles:
+        reasons=('insufficient-ankle-support','paired-context-and-visible-ankle')
+        eligible=(pixels[p['id']] for p in structure['parts'] if p['id'] in pixels and p.get('footwearReview',{}).get('reason') in reasons
+                  and not p['footwearReview'].get('skinPaintEvidence') and p['status'] not in ('confirmed','rejected'))
+        excluded=(pixels[p['id']] for p in structure['parts'] if p['id'] in pixels and p['status'] in ('confirmed','rejected'))
+        context['paintWindowEvidence']={'basis':'paired-shoe-votes-without-observed-ankles','space':'svg-rest-user',
+            'windows':missing_ankle_windows(views,codes,table,eligible,excluded,model['view'],MIN_VISIBLE)}
     return structure
 
 

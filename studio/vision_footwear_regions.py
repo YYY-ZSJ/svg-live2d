@@ -15,9 +15,12 @@ def bilateral_votes(samples, side_margin):
     return [(delta[0] * sign >= side_margin) & (delta[1] * sign >= side_margin) for sign in (1, -1)]
 
 
+def paired_support(views):
+    return np.logical_and.reduce([(v[...,3]>=.99)&(v[...,0]+v[...,1]>v[...,2]) for v in (views[k] for k in VIEWS)])
+
+
 def paired_fields(views, side_margin):
-    valid = np.logical_and.reduce([(v[..., 3] >= .99) & (v[..., 0] + v[..., 1] > v[..., 2])
-                                  for v in (views[k] for k in VIEWS)])
+    valid = paired_support(views)
     maps = []
     for agrees in bilateral_votes(views, side_margin):
         _, labels, stats, _ = cv2.connectedComponentsWithStats((agrees & valid).astype('uint8'), connectivity=8)
@@ -28,6 +31,31 @@ def paired_fields(views, side_margin):
 def bounds(stats):
     x, y, w, h, _ = map(int, stats)
     return [x, y, x+w, y+h]
+
+
+def missing_ankle_windows(views,codes,names,eligible,excluded,view,min_pixels):
+    """Locate visible paint that supports a local review. No joint or anatomical side is inferred."""
+    mask=np.zeros(codes.shape,dtype=bool)
+    for pixels in eligible:mask.flat[pixels]=True
+    if not mask.any():return []
+    support=paired_support(views)&(codes!=0)
+    for pixels in excluded:support.flat[pixels]=False
+    _,islands=cv2.connectedComponents(support.astype('uint8'),connectivity=8)
+    ys,xs=np.nonzero(mask&support)
+    groups=islands[ys,xs];scale=np.asarray(view[2:])/codes.shape[::-1];origin=np.asarray(view[:2])
+    def point(x,y):
+        return (origin+np.array([x,y])*scale).round(6).tolist()
+    windows=[]
+    for island,count in zip(*np.unique(groups,return_counts=True)):
+        if count<min_pixels:continue
+        take=groups==island;x,y=xs[take],ys[take]
+        # A centroid can be in an unpainted hole. Choose an actually observed pixel.
+        best=np.argmin((x-x.mean())**2+(y-y.mean())**2)
+        ix,iy=int(x[best]),int(y[best]);ids,sizes=np.unique(codes[y,x],return_counts=True)
+        paints={names[int(i)]:int(n) for i,n in zip(ids,sizes)}
+        windows.append({'point':point(ix,iy),'pixel':[ix,iy],'source':names[int(codes[iy,ix])],
+                        'bounds':point(x.min(),y.min())+point(x.max()+1,y.max()+1),'sourcePixels':paints,'pixels':int(count)})
+    return sorted(windows,key=lambda w:(-w['pixels'],w['pixel'][1],w['pixel'][0]))
 
 
 def side_matches(labels, islands, substantial, stats, dominant_share):

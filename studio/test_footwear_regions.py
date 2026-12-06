@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 from vision_footwear import MIN_BILATERAL_SHARE, MIN_DOMINANT_SHARE, MIN_VISIBLE, SIDE_MARGIN, REVIEWED_AXIS, reviewed_local_side
-from vision_footwear_regions import paired_fields, propose_regions
+from vision_footwear_regions import missing_ankle_windows, paired_fields, propose_regions
 
 
 class PairGeometry(unittest.TestCase):
@@ -36,6 +36,20 @@ class PairGeometry(unittest.TestCase):
     def test_countervailing_view_abstains(self):
         self.labels[24:33,56:72]=[.04,.03,.9,1]
         self.assertEqual(self.propose()['reason'],'side-vote-not-unique-per-island')
+
+    def test_missing_joints_locate_painted_votes_without_assigning_a_side_or_axis(self):
+        ids=np.where(self.mask,7,0);ids[:,55:]*=2
+        ids[27:30,11:14]=0
+        eligible=[np.flatnonzero(ids)]
+        views=dict.fromkeys(('square','mirror'),self.labels)
+        def observe(excluded):
+            return missing_ankle_windows(views,ids,{7:'shared',14:'tip'},eligible,excluded,[-10,8,180,80],MIN_VISIBLE)
+        a,b=observe([])
+        self.assertEqual({a['source'],b['source']},{'shared','tip'})
+        for w in (a,b):
+            x,y=w['pixel'];self.assertNotEqual(ids[y,x],0)
+            self.assertEqual(w['point'],[2*x-10,2*y+8]);self.assertNotIn('side',w);self.assertNotIn('root',w)
+        self.assertEqual([w['source'] for w in observe([np.flatnonzero(ids==14)])],['shared'])
 
     def test_reviewed_side_needs_two_marks_and_disjoint_distances_without_paired_negative_votes(self):
         ctx={'ankles':{s:{'basis':REVIEWED_AXIS} for s in ('left','right')},'ankleRadius':20}

@@ -6,6 +6,7 @@ const labels={shoulder:'肩',elbow:'肘',wrist:'腕',hip:'髋',knee:'膝',ankle:
 export function mountLimbJointPanel(host,{model,dispatch,notify}){
   host.innerHTML=`<details><summary>在原画上确认关节或取局部观察点</summary>
   <label>关节<select data-lj="name"></select></label>
+  <label data-lj="windowLabel" hidden>查看原画局部<select data-lj="window"></select></label><output data-lj="evidence"></output>
   <svg data-lj="board" style="width:100%;height:220px;background:#f4f4f4;cursor:crosshair" aria-label="点选静止原图位置"><image/><g/></svg>
   <label>原画 X<input data-lj="x" type="number" step="any"></label><label>原画 Y<input data-lj="y" type="number" step="any"></label>
   <output data-lj="status"></output><label>关节判断依据<input data-lj="note"></label>
@@ -28,8 +29,26 @@ export function mountLimbJointPanel(host,{model,dispatch,notify}){
   function showPoints(fp){get('points').textContent=queries(fp).map(p=>p.join(', ')).join('　');}
   function dot(p,color){
     const circle=document.createElementNS(board.namespaceURI,'circle');
-    for(const [key,value] of Object.entries({cx:p[0],cy:p[1],r:Math.max(...model().view.slice(2))*.012,fill:color,stroke:'white','stroke-width':Math.max(...model().view.slice(2))*.002}))circle.setAttribute(key,value);
+    const size=Math.max(board.viewBox.baseVal.width,board.viewBox.baseVal.height);
+    for(const [key,value] of Object.entries({cx:p[0],cy:p[1],r:size*.012,fill:color,stroke:'white','stroke-width':size*.002}))circle.setAttribute(key,value);
     dots.append(circle);
+  }
+  function frameEvidence(view,windows){
+    const select=get('window'),prior=select.value;
+    select.replaceChildren(new Option('查看完整原画',''),...windows.map((w,i)=>new Option(w.source+' · '+w.pixels+' 像素',String(i))));
+    if(prior!==''&&windows[Number(prior)])select.value=prior;
+    get('windowLabel').hidden=!windows.length;
+    const chosen=select.value===''?null:windows[Number(select.value)];
+    let frame=view;
+    if(chosen){
+      const [x,y,r,b]=chosen.bounds,pad=Math.max(r-x,b-y)/2;
+      const l=Math.max(view[0],x-pad),t=Math.max(view[1],y-pad);
+      frame=[l,t,Math.min(view[0]+view[2],r+pad)-l,Math.min(view[1]+view[3],b+pad)-t];
+    }
+    board.setAttribute('viewBox',frame.join(' '));
+    get('evidence').textContent=chosen?'绿色点是两次鞋面取景都支持的可见绘片 '+chosen.source+'。选好左踝或右踝后，在原稿上点击实际关节位置。':
+      windows.length?'模型未定位两踝，现有 '+windows.length+' 处原画表面可放大核对。':'';
+    return chosen;
   }
   function refresh(){
     if(!details.open)return;
@@ -42,6 +61,7 @@ export function mountLimbJointPanel(host,{model,dispatch,notify}){
     const manual=currentJointReviews(m,fp),review=manual.find(j=>j.name===name.value);
     const automatic=r?.sourceFingerprint===fp?r.joints.find(j=>j.name===name.value):null;
     const feet=name.value.endsWith('_ankle')?footwearLandmarks(m,fp):null,foot=feet?.joints[name.value];
+    const chosen=frameEvidence(m.view,feet?.paintWindows??[]);
     const original=automatic?.support==='local-confirmation'?automatic.modelXY:automatic?.xy;
     const p=review?.xy??original??foot?.xy;
     get('x').value=p?.[0]??'';get('y').value=p?.[1]??'';get('note').value=review?.note??'';
@@ -51,7 +71,7 @@ export function mountLimbJointPanel(host,{model,dispatch,notify}){
       foot?'鞋面复核的原始踝点 '+foot.xy.map(v=>v.toFixed(2)).join(', '):'',
       Number.isFinite(separation)&&separation<=1?'两个模型踝点相距不足或等于一个取景像素，请对照左右脚':'',
       '本图已确认 '+manual.length+' 个关节'].filter(Boolean).join(' · ');
-    dots.replaceChildren();if(foot)dot(foot.xy,'#7557a1');if(original)dot(original,'#466eae');if(review)dot(review.xy,'#a23930');showPoints(fp);
+    dots.replaceChildren();if(chosen)dot(chosen.point,'#17624a');if(foot)dot(foot.xy,'#7557a1');if(original)dot(original,'#466eae');if(review)dot(review.xy,'#a23930');showPoints(fp);
   }
   board.addEventListener('click',e=>{
     const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse()),[x,y,w,h]=model().view;
@@ -63,6 +83,6 @@ export function mountLimbJointPanel(host,{model,dispatch,notify}){
   get('remove').onclick=run(()=>dispatch({op:'structure.limbJoint',name:name.value,xy:null}));
   get('probe').onclick=run(()=>{const xy=pos(),old=queries();if(old.length>=64)throw Error('一次最多测量 64 个局部位置');
     points=old.some(p=>p[0]===xy[0]&&p[1]===xy[1])?old:[...old,xy];showPoints();});
-  get('clear').onclick=()=>{points=[];showPoints();};name.onchange=refresh;details.ontoggle=refresh;
+  get('clear').onclick=()=>{points=[];showPoints();};name.onchange=get('window').onchange=refresh;details.ontoggle=refresh;
   return {refresh,queries};
 }
