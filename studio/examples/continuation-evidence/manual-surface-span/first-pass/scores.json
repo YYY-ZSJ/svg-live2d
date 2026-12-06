@@ -1,0 +1,804 @@
+{
+  "sourceSha256": "f191119ab1b6401866069d9a49c6cba2343d93f62751902c513bf45c4c7830ef",
+  "allPassed": false,
+  "cases": {
+    "left-highlight": {
+      "registered": {
+        "id": "left-highlight",
+        "disk": [
+          288,
+          278,
+          14
+        ],
+        "endsPx": [
+          [
+            286,
+            293
+          ],
+          [
+            288,
+            262
+          ]
+        ],
+        "expected": "existing-paint",
+        "expectedSource": "path2255"
+      },
+      "actual": {
+        "basis": "operator-three-points",
+        "space": "svg-rest-user",
+        "sourceRevision": 0,
+        "sourceFingerprint": "73de7c821ed572cd32ba751dce78b9d07bf704a77ba8513b5462e06e193f66e9",
+        "view": [
+          0.0,
+          0.0,
+          1024.0,
+          768.0
+        ],
+        "pixelSize": [
+          640,
+          480
+        ],
+        "alphaSha256": "95b1947622b5d9304315ffbd035c3176749cc990d9bf0ecf43f43ac0742025a6",
+        "samples": [
+          {
+            "point": [
+              461.6,
+              445.6
+            ],
+            "pixel": [
+              288,
+              278
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "test-front",
+            "whiteCompositeRGB": [
+              91,
+              127,
+              133
+            ]
+          },
+          {
+            "point": [
+              458.4,
+              469.6
+            ],
+            "pixel": [
+              286,
+              293
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          },
+          {
+            "point": [
+              461.6,
+              420.0
+            ],
+            "pixel": [
+              288,
+              262
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          }
+        ],
+        "front": "test-front",
+        "target": "path2255",
+        "status": "existing-paint",
+        "nativePixelRoute": {
+          "points": [
+            [
+              458.4,
+              466.4
+            ],
+            [
+              458.4,
+              429.6
+            ],
+            [
+              460.0,
+              428.0
+            ],
+            [
+              460.0,
+              424.8
+            ],
+            [
+              461.6,
+              423.2
+            ]
+          ],
+          "samples": 28,
+          "connectedPaintPixels": 264,
+          "lengthPx": 27.828,
+          "maximumTipClearancePx": 2.0,
+          "basis": "8-connected measured source pixels inside the removed front"
+        },
+        "semanticHair": "unknown",
+        "measurement": "original-composition-differences",
+        "routeSearchLimitReached": false,
+        "reason": "实际显露的同一绘片连接两端"
+      },
+      "grading": {
+        "samples": 28,
+        "intactSourceShare": 1.0,
+        "outsideOriginalFrontPixels": 0
+      },
+      "passes": true,
+      "operatorInputPoints": 3,
+      "wholeRgbGeometry": {
+        "accepted": 18,
+        "hitsBothRegisteredTapsWithin3px": false
+      }
+    },
+    "right-shadow": {
+      "registered": {
+        "id": "right-shadow",
+        "disk": [
+          586,
+          267,
+          14
+        ],
+        "endsPx": [
+          [
+            584,
+            251
+          ],
+          [
+            590,
+            282
+          ]
+        ],
+        "expected": "existing-paint",
+        "expectedSource": "path8396"
+      },
+      "actual": {
+        "basis": "operator-three-points",
+        "space": "svg-rest-user",
+        "sourceRevision": 0,
+        "sourceFingerprint": "d9296641d48a42bbdd457585f86a4402e7781dda906f54717e03138a660b84e4",
+        "view": [
+          0.0,
+          0.0,
+          1024.0,
+          768.0
+        ],
+        "pixelSize": [
+          640,
+          480
+        ],
+        "alphaSha256": "463614d909eda55648435f84782b3fd78420a50f1e5f5061257a170a69971f0f",
+        "samples": [
+          {
+            "point": [
+              938.4,
+              428.0
+            ],
+            "pixel": [
+              586,
+              267
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "test-front",
+            "whiteCompositeRGB": [
+              91,
+              127,
+              133
+            ]
+          },
+          {
+            "point": [
+              935.2,
+              402.4
+            ],
+            "pixel": [
+              584,
+              251
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path8396",
+            "whiteCompositeRGB": [
+              26,
+              26,
+              26
+            ]
+          },
+          {
+            "point": [
+              944.8,
+              452.0
+            ],
+            "pixel": [
+              590,
+              282
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path8396",
+            "whiteCompositeRGB": [
+              26,
+              26,
+              26
+            ]
+          }
+        ],
+        "front": "test-front",
+        "target": "path8396",
+        "status": "existing-paint",
+        "nativePixelRoute": {
+          "points": [
+            [
+              935.2,
+              405.6
+            ],
+            [
+              935.2,
+              410.4
+            ],
+            [
+              936.8,
+              412.0
+            ],
+            [
+              936.8,
+              416.8
+            ],
+            [
+              938.4,
+              418.4
+            ],
+            [
+              938.4,
+              429.6
+            ],
+            [
+              940.0,
+              431.2
+            ],
+            [
+              940.0,
+              439.2
+            ],
+            [
+              941.6,
+              440.8
+            ],
+            [
+              941.6,
+              442.4
+            ],
+            [
+              943.2,
+              444.0
+            ],
+            [
+              943.2,
+              447.2
+            ],
+            [
+              944.8,
+              448.8
+            ]
+          ],
+          "samples": 28,
+          "connectedPaintPixels": 176,
+          "lengthPx": 29.485,
+          "maximumTipClearancePx": 2.0,
+          "basis": "8-connected measured source pixels inside the removed front"
+        },
+        "semanticHair": "unknown",
+        "measurement": "original-composition-differences",
+        "routeSearchLimitReached": false,
+        "reason": "实际显露的同一绘片连接两端"
+      },
+      "grading": {
+        "samples": 28,
+        "intactSourceShare": 1.0,
+        "outsideOriginalFrontPixels": 0
+      },
+      "passes": true,
+      "operatorInputPoints": 3,
+      "wholeRgbGeometry": {
+        "accepted": 18,
+        "hitsBothRegisteredTapsWithin3px": false
+      }
+    },
+    "fringe-glint": {
+      "registered": {
+        "id": "fringe-glint",
+        "disk": [
+          454,
+          179,
+          13
+        ],
+        "endsPx": [
+          [
+            443,
+            167
+          ],
+          [
+            465,
+            188
+          ]
+        ],
+        "expected": "existing-paint",
+        "expectedSource": "path16965"
+      },
+      "actual": {
+        "basis": "operator-three-points",
+        "space": "svg-rest-user",
+        "sourceRevision": 0,
+        "sourceFingerprint": "7d79c6fc66a330123208d48a36682789d34983aba14beffc33e4cba0fcd0022d",
+        "view": [
+          0.0,
+          0.0,
+          1024.0,
+          768.0
+        ],
+        "pixelSize": [
+          640,
+          480
+        ],
+        "alphaSha256": "95b1947622b5d9304315ffbd035c3176749cc990d9bf0ecf43f43ac0742025a6",
+        "samples": [
+          {
+            "point": [
+              727.2,
+              287.2
+            ],
+            "pixel": [
+              454,
+              179
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "test-front",
+            "whiteCompositeRGB": [
+              91,
+              127,
+              133
+            ]
+          },
+          {
+            "point": [
+              709.6,
+              268.0
+            ],
+            "pixel": [
+              443,
+              167
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path16965",
+            "whiteCompositeRGB": [
+              117,
+              117,
+              117
+            ]
+          },
+          {
+            "point": [
+              744.8,
+              301.6
+            ],
+            "pixel": [
+              465,
+              188
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path16965",
+            "whiteCompositeRGB": [
+              104,
+              104,
+              104
+            ]
+          }
+        ],
+        "front": "test-front",
+        "target": "path16965",
+        "status": "existing-paint",
+        "nativePixelRoute": {
+          "points": [
+            [
+              712.8,
+              271.2
+            ],
+            [
+              714.4,
+              272.8
+            ],
+            [
+              716.0,
+              272.8
+            ],
+            [
+              720.8,
+              277.6
+            ],
+            [
+              722.4,
+              277.6
+            ],
+            [
+              740.0,
+              295.2
+            ],
+            [
+              740.0,
+              298.4
+            ],
+            [
+              741.6,
+              300.0
+            ]
+          ],
+          "samples": 21,
+          "connectedPaintPixels": 73,
+          "lengthPx": 26.627,
+          "maximumTipClearancePx": 2.828,
+          "basis": "8-connected measured source pixels inside the removed front"
+        },
+        "semanticHair": "unknown",
+        "measurement": "original-composition-differences",
+        "routeSearchLimitReached": false,
+        "reason": "实际显露的同一绘片连接两端"
+      },
+      "grading": {
+        "samples": 21,
+        "intactSourceShare": 0.7619047619047619,
+        "outsideOriginalFrontPixels": 0
+      },
+      "passes": false,
+      "operatorInputPoints": 3,
+      "wholeRgbGeometry": {
+        "accepted": 18,
+        "hitsBothRegisteredTapsWithin3px": false
+      }
+    },
+    "parallel-same-paint": {
+      "registered": {
+        "id": "parallel-same-paint",
+        "disk": [
+          288,
+          278,
+          14
+        ],
+        "endsPx": [
+          [
+            279,
+            291
+          ],
+          [
+            296,
+            264
+          ]
+        ],
+        "expected": "unresolved",
+        "sameSource": "path2255"
+      },
+      "actual": {
+        "basis": "operator-three-points",
+        "space": "svg-rest-user",
+        "sourceRevision": 0,
+        "sourceFingerprint": "73de7c821ed572cd32ba751dce78b9d07bf704a77ba8513b5462e06e193f66e9",
+        "view": [
+          0.0,
+          0.0,
+          1024.0,
+          768.0
+        ],
+        "pixelSize": [
+          640,
+          480
+        ],
+        "alphaSha256": "95b1947622b5d9304315ffbd035c3176749cc990d9bf0ecf43f43ac0742025a6",
+        "samples": [
+          {
+            "point": [
+              461.6,
+              445.6
+            ],
+            "pixel": [
+              288,
+              278
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "test-front",
+            "whiteCompositeRGB": [
+              91,
+              127,
+              133
+            ]
+          },
+          {
+            "point": [
+              447.2,
+              466.4
+            ],
+            "pixel": [
+              279,
+              291
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          },
+          {
+            "point": [
+              474.4,
+              423.2
+            ],
+            "pixel": [
+              296,
+              264
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          }
+        ],
+        "front": "test-front",
+        "target": "path2255",
+        "status": "unresolved",
+        "nativePixelRoute": null,
+        "semanticHair": "unknown",
+        "measurement": "original-composition-differences",
+        "routeSearchLimitReached": false,
+        "reason": "两点之间缺少经过该前件、并与两个可见像素相连的原画路线"
+      },
+      "grading": null,
+      "passes": true,
+      "operatorInputPoints": 3,
+      "wholeRgbGeometry": {
+        "accepted": 18,
+        "hitsBothRegisteredTapsWithin3px": false
+      }
+    },
+    "different-paints": {
+      "registered": {
+        "id": "different-paints",
+        "disk": [
+          586,
+          267,
+          14
+        ],
+        "endsPx": [
+          [
+            584,
+            251
+          ],
+          [
+            601,
+            268
+          ]
+        ],
+        "expected": "different-visible-sources",
+        "visibleSources": [
+          "path8396",
+          "path3802"
+        ]
+      },
+      "actual": {
+        "basis": "operator-three-points",
+        "space": "svg-rest-user",
+        "sourceRevision": 0,
+        "sourceFingerprint": "d9296641d48a42bbdd457585f86a4402e7781dda906f54717e03138a660b84e4",
+        "view": [
+          0.0,
+          0.0,
+          1024.0,
+          768.0
+        ],
+        "pixelSize": [
+          640,
+          480
+        ],
+        "alphaSha256": "463614d909eda55648435f84782b3fd78420a50f1e5f5061257a170a69971f0f",
+        "samples": [
+          {
+            "point": [
+              938.4,
+              428.0
+            ],
+            "pixel": [
+              586,
+              267
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "test-front",
+            "whiteCompositeRGB": [
+              91,
+              127,
+              133
+            ]
+          },
+          {
+            "point": [
+              935.2,
+              402.4
+            ],
+            "pixel": [
+              584,
+              251
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path8396",
+            "whiteCompositeRGB": [
+              26,
+              26,
+              26
+            ]
+          },
+          {
+            "point": [
+              962.4,
+              429.6
+            ],
+            "pixel": [
+              601,
+              268
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path3802",
+            "whiteCompositeRGB": [
+              51,
+              51,
+              51
+            ]
+          }
+        ],
+        "front": "test-front",
+        "target": null,
+        "status": "different-visible-sources",
+        "nativePixelRoute": null,
+        "semanticHair": "unknown",
+        "reason": "两个端点分属不同的可见来源；可另行核对两段原生描边"
+      },
+      "grading": null,
+      "passes": true,
+      "operatorInputPoints": 3,
+      "wholeRgbGeometry": {
+        "accepted": 18,
+        "hitsBothRegisteredTapsWithin3px": false
+      }
+    },
+    "intact-control": {
+      "registered": {
+        "id": "intact-control",
+        "disk": null,
+        "frontPx": [
+          288,
+          278
+        ],
+        "endsPx": [
+          [
+            286,
+            293
+          ],
+          [
+            288,
+            262
+          ]
+        ],
+        "expected": "unresolved"
+      },
+      "actual": {
+        "basis": "operator-three-points",
+        "space": "svg-rest-user",
+        "sourceRevision": 0,
+        "sourceFingerprint": "93d1c0d567d6b798d9bdcc74b49fe8d5539897c1f0dce04e38b4705d9954f25f",
+        "view": [
+          0.0,
+          0.0,
+          1024.0,
+          768.0
+        ],
+        "pixelSize": [
+          640,
+          480
+        ],
+        "alphaSha256": "95b1947622b5d9304315ffbd035c3176749cc990d9bf0ecf43f43ac0742025a6",
+        "samples": [
+          {
+            "point": [
+              461.6,
+              445.6
+            ],
+            "pixel": [
+              288,
+              278
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          },
+          {
+            "point": [
+              458.4,
+              469.6
+            ],
+            "pixel": [
+              286,
+              293
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          },
+          {
+            "point": [
+              461.6,
+              420.0
+            ],
+            "pixel": [
+              288,
+              262
+            ],
+            "state": "paint-observed",
+            "alpha": 255,
+            "target": "path2255",
+            "whiteCompositeRGB": [
+              77,
+              77,
+              77
+            ]
+          }
+        ],
+        "front": "path2255",
+        "target": null,
+        "status": "unresolved",
+        "nativePixelRoute": null,
+        "semanticHair": "unknown",
+        "reason": "至少一个端点仍落在前件本身，请选择遮挡外的两侧"
+      },
+      "grading": null,
+      "passes": true,
+      "operatorInputPoints": 3,
+      "wholeRgbGeometry": {
+        "accepted": 17,
+        "hitsBothRegisteredTapsWithin3px": false
+      }
+    }
+  }
+}
