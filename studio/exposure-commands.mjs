@@ -6,6 +6,7 @@ import {contourCandidates,contourModeFor} from './exposure-contour.mjs';
 import {topologyRebinds} from './vector-topology-binding.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 import {pinContourPaint,releaseContourPaint} from './exposure-paint-change.mjs';
+import {planExposureStudy,validateExposureStudies} from './exposure-studies.mjs';
 
 const allowedGradient=new Set(['id','href','gradientUnits','gradientTransform','x1','y1','x2','y2','cx','cy','r','fx','fy','fr']);
 function patchNodes(index,proposal) {
@@ -32,6 +33,7 @@ function patchNodes(index,proposal) {
 }
 
 export function validateExposure(model,index) {
+  validateExposureStudies(model);
   const ids=new Set();
   for(const record of model.exposures??[]){
     const r=record.rule;
@@ -85,7 +87,7 @@ function removePatch(model,index,record) {
 }
 
 export function planExposure(model,index,cmd) {
-  if(cmd.op!=='exposure.apply'&&cmd.op!=='exposure.remove')return null;
+  if(cmd.op!=='exposure.apply'&&cmd.op!=='exposure.remove')return planExposureStudy(model,index,cmd);
   const records=model.exposures??[];
   if(cmd.op==='exposure.remove'){
     const n=records.findIndex(r=>r.id===cmd.id);if(n<0)throw Error('此补片不存在');

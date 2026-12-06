@@ -11,18 +11,8 @@ import {nativeContour} from './exposure-contour-dom.mjs';
 import {wholeNeutral,exposureDraft,verifyRest} from './exposure-verification.mjs';
 import {groupCoverage} from './exposure-composition.mjs';
 import {transmittedMaterial} from './exposure-transmission.mjs';
+import {checkExposureRule,checkExposureMotion} from './exposure-studies.mjs';
 
-function checkRule(model,r) {
-  for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
-  if(!/^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(r.id))throw Error('接触 ID 无效');
-  if(!Array.isArray(r.times)||!r.times.length||r.times.some(t=>!Number.isFinite(t)||t<0||t>model.animation.duration))throw Error('请提供时间轴内需要检查的秒数');
-  if(r.coverage!=null&&!['material-bridge','material-contour'].includes(r.coverage))throw Error('显露材质检查方式无效');
-  if(r.contourMode!=null&&(r.coverage!=='material-contour'||!['adaptive','unsplit','corner','source-span'].includes(r.contourMode)))throw Error('衣纹轮廓模式无效');
-  if(r.contourMode==='corner'&&r.outline)throw Error('折角的独立描边需要单独确认');
-  if(r.contourMode==='source-span'&&r.outline)throw Error('恢复完整曲段时，独立描边需要另外确认');
-  if(r.paintFrame!=null&&(r.coverage!=='material-contour'||r.paintFrame!=='keep-visible'))throw Error('材质参考方式无效');
-  if(r.outline!=null&&(r.coverage!=='material-contour'||typeof r.outline!=='string'||!r.outline.trim()||r.outline===r.material))throw Error('共同描边需要独立的已确认源对象');
-}
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
 const materialStyle=(path,contour)=>{
   const s=getComputedStyle(path);
@@ -42,7 +32,7 @@ function siblingsOfMaterial(back,material) {
 }
 
 export async function analyzeExposure(model,rule) {
-  checkRule(model,rule);
+  checkExposureRule(rule);checkExposureMotion(model,rule);
   const contour=rule.coverage==='material-contour',bridge=contour||rule.coverage==='material-bridge';
   const footprint=bridge?[rule.material,...(model.exposures??[]).filter(r=>!r.contour&&r.rule.material===rule.material&&r.rule.back===rule.back).map(r=>r.id+'-completion')]:[];
   model=structuredClone(exposureInput(model));rule=structuredClone(rule);

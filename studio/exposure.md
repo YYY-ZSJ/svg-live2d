@@ -2,6 +2,10 @@
 
 在“局部显露与补全”中选前件、随动后件组，以及后件内已有填色的路径。圈选的区域使用后件局部坐标。录入接触依据及要采样的秒数后，面板会在一份独立的工程快照上渲染。可先预览，写下确认说明再应用。补片是普通 SVG 路径，可以改控制点、改色、移除、撤销和重做。
 
+「保存检查条件」将圈选、对象归属、材料模式、参考姿态、采样时间和依据保存到工程的 `exposureStudies`。在新会话里从「工程中的检查条件」选取并载入，就能接着改动或重新检查。已有工程可从已应用的补片载入原条件。若源对象、动作长度或参数范围改变，载入时会指出要修正的字段。资料中的一次推测只有经过当前工程检查和单独确认后才会产生绘制修改。
+
+程序可通过 `studio.dispatch({op:"exposure.saveStudy",rule})` 新增或按同一 ID 更新条件，用 `studio.dispatch({op:"exposure.removeStudy",id:rule.id})` 移除，用 `studio.snapshot().exposureStudies` 查询。文件 CLI 的 `preview`、`apply` 和文档历史执行相同命令。拒绝轮廓时，报告的 `rejectedContours` 给出采样格、局部坐标和触发条件。面板可把该点标在当前姿态的原稿上。[完整花袖工程、实际操作及回放](examples/exposure-evidence/cloth/contact-diagnosis/README.md)
+
 粉发工程已经有一份来自裙摆回归的接触记录，可直接运行。
 
 ```powershell

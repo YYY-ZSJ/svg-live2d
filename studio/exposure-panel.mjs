@@ -3,23 +3,30 @@ import {element} from './svg-dom.mjs';
 import {visibleInstance} from './exposure-render.mjs';
 import {inverseSurfaceMap,materialPoint} from './exposure-mesh.mjs';
 import {mountExposureDiagnosis} from './exposure-diagnosis-panel.mjs';
+import {mountExposureStudies,readStudy} from './exposure-study-panel.mjs';
 
-export function mountExposurePanel({host,model,svg,selected,dispatch,preview,restore,notify,saveAs,inspectGeometry}) {
+export function mountExposurePanel({host,model,index,svg,selected,dispatch,preview,restore,notify,saveAs,inspectGeometry}) {
   const selectPart=(id,label)=>`<label>${label}<input data-e="${id}"></label><button data-e="pick-${id}">使用所选对象</button>`;
-  host.innerHTML='<details><summary>局部显露与补全</summary><label>接触 ID<input data-e="id"></label>'+
+  host.innerHTML='<details><summary>局部显露与补全</summary><label>工程中的检查条件<select data-e="studies"></select></label><button data-e="load-study">载入条件</button> <button data-e="forget-study">移除条件</button><label>接触 ID<input data-e="id"></label>'+
     selectPart('front','前件')+selectPart('back','随动后件组')+selectPart('material','后件填色路径')+
     '<label><input type="checkbox" data-e="bridge">由两侧现存衣纹延续，可检查半透明材质</label>'+
     '<label><input type="checkbox" data-e="contour">修复原生衣纹轮廓，共用原路径的透明度和填色</label>'+
     '<label><input type="checkbox" data-e="corner">确认缺口内有一个由两侧直边相交形成的折角</label>'+
     '<label><input type="checkbox" data-e="source-span">确认缺口两侧原属同一条三次贝塞尔曲线，可合并相邻分段</label>'+
+    '<label>未指定折角或同源曲线时<select data-e="curve-mode"><option value="">默认细分</option><option value="adaptive">按采样间距细分</option><option value="unsplit">保留单段曲线</option></select></label>'+
     '<label><input type="checkbox" data-e="paint-frame">轮廓包围框变化时，固定可见材质坐标</label>'+
     selectPart('outline','已确认共用此边的独立描边（可选）')+
     '<label>接触区域 · 后件局部点列<textarea data-e="roi" rows="2"></textarea></label><button data-e="capture">在画布圈选</button>'+
-    '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192"></label><button data-e="analyze">检查实际显露</button>'+
+    '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label>'+
+    '<label>参考姿态参数（可选 JSON）<input data-e="rest" placeholder="使用默认姿态"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192" placeholder="192"></label>'+
+    '<button data-e="save-study">保存检查条件</button> <button data-e="analyze">检查实际显露</button>'+
     '<p><output data-e="result"></output></p><div data-e="diagnosis" hidden></div><label>确认说明<input data-e="note"></label><button data-e="preview">预览补片</button> <button data-e="cancel">返回编辑</button> <button data-e="apply">应用补片</button> <button data-e="report">保存报告</button>'+
     '<label>已确认的局部补片<select data-e="applied"></select></label><button data-e="remove">移除补片</button></details>';
   const el=k=>host.querySelector(`[data-e="${k}"]`), val=k=>el(k).value.trim();let result,checkedModel,stop=null;
   const diagnosis=mountExposureDiagnosis(el('diagnosis'),{svg,inspectGeometry,verifyRule,notify});
+  const studies=mountExposureStudies({field:el,action,model,index,dispatch,notify,clearReport:()=>{
+    if(stop)stop();result=null;diagnosis.set(null);el('result').textContent='';ready();
+  }});
   function action(id,fn){el(id).onclick=async()=>{try{await fn();}catch(e){notify(e.message);}};}
   function resetContour(){for(const id of ['corner','source-span','paint-frame'])el(id).checked=false;}
   el('bridge').onchange=()=>{if(el('bridge').checked){el('contour').checked=false;resetContour();}};
@@ -35,7 +42,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     if(stale()){
       result=null;diagnosis.set(null);el('result').textContent='工程已修改，可重新采样';
     }
-    ready();el('applied').replaceChildren(...(model().exposures??[]).map(r=>new Option(r.id,r.id)));
+    studies();ready();el('applied').replaceChildren(...(model().exposures??[]).map(r=>new Option(r.id,r.id)));
     el('remove').disabled=!el('applied').length;
     if(!val('times'))el('times').value=Array.from({length:13},(_,i)=>+(i*model().animation.duration/12).toFixed(6)).join(', ');
   }
@@ -61,9 +68,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     root.addEventListener('click',point,true);el('capture').textContent='完成圈选';
     stop=()=>{root.removeEventListener('click',point,true);line.remove();el('capture').textContent='在画布圈选';stop=null;};
   });
-  function rule(){const mode=['corner','source-span'].find(k=>el(k).checked);return {id:val('id'),front:val('front'),back:val('back'),material:val('material'),roi:JSON.parse(val('roi')),
-    evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN),
-    ...(el('contour').checked?{coverage:'material-contour',...(val('outline')?{outline:val('outline')}:{}),...(mode?{contourMode:mode}:{}),...(el('paint-frame').checked?{paintFrame:'keep-visible'}:{})}:el('bridge').checked?{coverage:'material-bridge'}:{})};}
+  const rule=()=>readStudy(el);
   function verifyRule(){
     if(stale())throw Error('工程已修改，可重新采样');
     if(JSON.stringify(rule())!==JSON.stringify(result?.rule))throw Error('接触条件已修改，请重新检查');

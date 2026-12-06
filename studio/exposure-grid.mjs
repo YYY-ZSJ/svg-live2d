@@ -1,10 +1,14 @@
-export function exposureGrid(rule) {
+export function exposureBounds(rule) {
   const p=rule.roi,res=rule.resolution??192;
   if (!Array.isArray(p)||p.length<3||p.some(v=>!Array.isArray(v)||v.length!==2||!v.every(Number.isFinite)))throw Error('接触区域需要后件局部坐标中的多边形');
   if(!Number.isInteger(res)||res<16||res>1024)throw Error('采样长边应为 16–1024 像素');
   const xs=p.map(v=>v[0]),ys=p.map(v=>v[1]),x=Math.min(...xs),y=Math.min(...ys),width=Math.max(...xs)-x,height=Math.max(...ys)-y;
   if(width<=0||height<=0)throw Error('接触区域没有面积');
-  const step=Math.max(width,height)/res,w=Math.ceil(width/step),h=Math.ceil(height/step),inside=new Uint8Array(w*h);
+  const step=Math.max(width,height)/res;
+  return {x,y,step,w:Math.ceil(width/step),h:Math.ceil(height/step)};
+}
+export function exposureGrid(rule) {
+  const p=rule.roi,{x,y,step,w,h}=exposureBounds(rule),inside=new Uint8Array(w*h);
   for(let row=0;row<h;row++)for(let col=0;col<w;col++) {
     const px=x+(col+.5)*step,py=y+(row+.5)*step;let contained=false;
     for(let i=0,j=p.length-1;i<p.length;j=i++){

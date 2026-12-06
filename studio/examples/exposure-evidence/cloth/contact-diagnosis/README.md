@@ -14,9 +14,17 @@ Sobek 左侧花袖的同源三次曲线候选在采样窗顶边改变了一点**
 
 原独立首测及追加确认的成品超差继续保留。此次没有改变候选几何、动作范围、采样窗口或通过阈值。[原花袖实验](../sobek-flower/README.md) · [事前检验条件](protocol.md)
 
+## 关掉 Studio 后继续检查
+
+打开[带有待复查条件的花袖工程](sobek-pending-contact.svgrig.json)，展开「局部显露与补全」，载入 `cloth-contact`，再点「检查实际显露」。该工程保留完整原始 SVG 的其余部件和已登记的局部裁缺，工程里没有应用补片。保存、关闭、重新打开后，17 个姿态重现了同一处描边拒判。独立播放器的 17 帧逐像素对照均为零差。移除检查条件可撤销。删除其引用的 `path3336` 后，载入原条件会显示缺少的对象 ID，并允许重新指定。[重开数据与报告](saved-study.json)
+
+这组操作还复现了窄窗口中右栏挡住「重做」的问题。800 px 宽时，舞台中心栏的可用宽度为 442 px，原工具栏溢出到 551.39 px，鼠标中心命中了右侧圈选文本框。修正后在 640、800、1024、1440 px 四种宽度下实际点击撤销与重做均通过。[窗口宽度与命中对象](stage-widths.json)
+
 在仓库根目录运行以下命令可重现检查。
 
 ```powershell
 node --test studio/test_exposure_contour.mjs
 python studio/verify_cloth_contact_points.py studio/examples/exposure-evidence/cloth/contact-diagnosis
+python studio/verify_cloth_studies.py studio/examples/exposure-evidence/cloth/contact-diagnosis
+python studio/test_stage_history_width.py studio/examples/exposure-evidence/cloth/contact-diagnosis/stage-widths.json
 ```
