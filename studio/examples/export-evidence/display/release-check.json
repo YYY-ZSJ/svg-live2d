@@ -1,0 +1,98 @@
+{
+  "archiveSha256": "f55ec14e4e4f6dfcd8b1d06602d5ebdbff087ef2b73d7348d74643ff40666a7f",
+  "files": 643,
+  "hashes": "passed",
+  "browser": "158.0.8127.108",
+  "networkRequests": 0,
+  "projects": [
+    {
+      "id": "stilg4r",
+      "sourceSvg": "474652a4fbf8620454a036033d34f4ded7d7670085def0e95094fdd6070f3d7e",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 9,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 346,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "985fdfd54c10132f4363718f423105eb5482a680b9dbac84c9ea7e863836ff34",
+        "41fa1c4e2f5ceeec89fbe17fba6bf8de1da7dd2cbc4a797dc9f16507d4672b4d",
+        "985fdfd54c10132f4363718f423105eb5482a680b9dbac84c9ea7e863836ff34"
+      ],
+      "reopenedRgbSha256": "41fa1c4e2f5ceeec89fbe17fba6bf8de1da7dd2cbc4a797dc9f16507d4672b4d"
+    },
+    {
+      "id": "allorge",
+      "sourceSvg": "30f2b2bc8a951f822e8c60b07eed0c5090e59d3b219252cb9befbbfe5480f827",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "resources": 0,
+      "editedRevision": 10,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 173,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0",
+        "1d9f151ae4ce374aee66d711e01c4f14003bd61d253dd453c78cbc4a2881f6a5",
+        "10b59bb9bd3b9b3ad63b632022d7de954f7e76127a318d3e900801aa04c9c7b0"
+      ],
+      "reopenedRgbSha256": "1d9f151ae4ce374aee66d711e01c4f14003bd61d253dd453c78cbc4a2881f6a5"
+    }
+  ],
+  "sourceCommit": "d5244d743b16b1e434461f3c0909cc5d33a0a3d0",
+  "profileRelativeTo": "studio/examples",
+  "releaseProfile": {
+    "title": "SVG 角色工作室 · 双角色验证 d5244d7",
+    "projects": [
+      {
+        "id": "stilg4r",
+        "title": "Chibi Neko · 条纹围巾",
+        "project": "creation-evidence/stilg4r.svgrig.json",
+        "source": "stilg4r 原画。首测后复核围巾，保留原矢量条纹，示范骨、形、惯性和局部绘序。",
+        "license": "CC0 1.0。https://openclipart.org/detail/172524/chibi-neko",
+        "assets": [
+          "creation-evidence/README.md",
+          "creation-evidence/checks.json",
+          "creation-evidence/stilg4r-script.json",
+          "export-evidence/display/stilg4r.mp4",
+          "creation-evidence/stilg4r-motion.png",
+          "holdout/cohort-5/stilg4r/Chibi-Neko.svg",
+          "export-evidence/display/checks.json",
+          "export-evidence/display/creation.json"
+        ]
+      },
+      {
+        "id": "allorge",
+        "title": "Chibi boy01 · 鞋部混合绑定",
+        "project": "creation-evidence/allorge.svgrig.json",
+        "source": "Lionel Allorge 原画。首测后复核鞋面与小腿，加入混合绑定、改稿与踝口遮挡。",
+        "license": "本例工程、画面与原画采用 CC BY-SA 3.0。https://commons.wikimedia.org/wiki/File:Chibi_boy01.svg · https://creativecommons.org/licenses/by-sa/3.0/",
+        "assets": [
+          "creation-evidence/README.md",
+          "creation-evidence/checks.json",
+          "creation-evidence/allorge-script.json",
+          "export-evidence/display/allorge.mp4",
+          "creation-evidence/allorge-motion.png",
+          "holdout/cohort-5/allorge/Chibi_boy01.svg",
+          "export-evidence/display/checks.json",
+          "export-evidence/display/creation.json"
+        ]
+      }
+    ]
+  }
+}
