@@ -10,6 +10,7 @@ const analyzers={
   'crossing.measureCoverage':fileURLToPath(new URL('./crossing_coverage.py',import.meta.url)),
   'structure.footwearReview':fileURLToPath(new URL('./vision_footwear.py',import.meta.url)),
   'structure.nativePairs':fileURLToPath(new URL('./native_strand_pairs.py',import.meta.url)),
+  'structure.rgbPairs':fileURLToPath(new URL('./rgb_strand_pairs.py',import.meta.url)),
   'structure.measurePairMaterials':fileURLToPath(new URL('./native_pair_materials.py',import.meta.url)),
   'structure.limbMeasure':fileURLToPath(new URL('./limb_ownership.py',import.meta.url)),
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
@@ -48,6 +49,15 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.rgbPairs'){
+      const side=options.pixelSize??768;
+      if(!Number.isInteger(side)||side<128||side>1536)throw Error('整图像素长边须在 128 至 1536 内');
+      args.push('--pixel-size',String(side));
+      if(options.point!==undefined){
+        if(!Array.isArray(options.point)||options.point.length!==2||!options.point.every(Number.isFinite))throw Error('点击的前件位置使用两个 SVG 坐标');
+        args.push('--point',...options.point.map(String));
+      }
+    }
     if(operation==='structure.measurePairMaterials'){
       const side=options.pixelSize??768;
       if(typeof options.connection!=='string'||!options.connection||!Number.isInteger(side)||side<128||side>1536)
