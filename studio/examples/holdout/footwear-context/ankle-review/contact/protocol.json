@@ -1,0 +1,17 @@
+{
+  "action": "Same stored complete character, 640-pixel longest side, fixed camera, right foot at ±6° over 2 s, 25 samples including loop. Native rigid rotation of the full drawing is scored only inside the preregistered isolated lower-shoe window. Other-side and upper-body windows must remain stationary. Shoe-collar contact is inferred from the visible original; no hidden ground truth or real artist time.",
+  "cases": [
+    {
+      "name": "firkin", "registered": "../../ankle-holdout/firkin", "role": "development after inspecting the five-paint failures",
+      "shared": ["path18258"], "seamPx": [[86,579],[164,585]], "depthPx": 11,
+      "core": [28,600,183,640], "protect": [[0,0,398,561],[200,0,398,640]], "interiorCollar": [94,577,159,588],
+      "collarMetric": "Count newly exposed background alpha < 32 inside the stored opaque interior; count nearly white RGB in the same colored ankle window separately."
+    },
+    {
+      "name": "j4p4n", "registered": "../j4p4n", "role": "independent original for transfer, used earlier for rigid two-paint replay; seam and thresholds registered before applying this field",
+      "shared": [], "seamPx": [[323,600],[354,600]], "depthPx": 9,
+      "core": [284,617,369,640], "protect": [[0,0,533,559],[390,0,533,640]], "interiorCollar": [333,586,351,598],
+      "collarMetric": "Count newly exposed background alpha < 32 inside the stored opaque interior; the original sock is white."
+    }
+  ]
+}
