@@ -1,0 +1,18 @@
+{
+  "id": "whole-native-source-ends-v1",
+  "registeredBeforeFrontInference": true,
+  "hypothesis": "A later filled source object intersecting outward continuations of at least two distinct visibly painted open paths can supply a foreground hypothesis without selecting it by name. Equivalent group/child alpha observations must be deduplicated. Endpoints, the occluding mask and native stroke paint are source observations. A common track, missing shape, or semantic hair identity remain hypotheses.",
+  "input": "Complete source SVG and full-art camera only. No manually selected front, hair path IDs, pair list, crop or authored hidden stroke. Imported SVG identity and native draw order are input facts. Run original flat-RGB and native-with-selected-front baselines separately.",
+  "development": "All four 864px JZA full-scene inputs with 13 pairs and three 576px OpenMoji inputs with 3 pairs. Same previous references, including negatives. These authors are development cases.",
+  "independent": {
+    "original": "annie.svg",
+    "source": "https://openclipart.org/detail/171797/annie",
+    "author": "sammo241",
+    "license": "CC0, https://openclipart.org/share",
+    "sha256": "11b26e416d0dbdb93e925f01de984df376100825a6e5a56b7e1540b2960a6696",
+    "scope": "First use of this author's work in this project. Screened only for source geometry eligibility. The maker's full body, existing features, groups and native camera survive. Use the front grey hair source path3768-4 and its original paint. For three independent runs split the original stroke while retaining its full fill; insert an opaque circle at native arc fraction 0.24, 0.52 or 0.80, respectively. Use a circle of radius max(4 px, 3.5% of the shorter transformed bounds axis), full-art long side 864 px, nominal stroke sampling at every 0.5 output px. If multiple intervals occur keep all reference pairs. Do not move the circle to rescue a difficult placement. Mask/provenance/reference are unavailable to inference. These are three placements on ONE new character."
+  },
+  "comparison": "Use the old RGB baseline where available. Compare (1) native with known foreground and unchanged matcher, (2) full SVG without selected foreground, using the exact same continuous-mask matcher, (3) any subsequent native paint or geometric matcher separately. Report accepted true/false/missing separately per work, all alternative and unregistered pairs, foreground support, refused inputs, and local confirmations separately. Every off-target prediction counts against the finite registered task. Require at least 80% true recall and at most 8% incorrect among accepted predictions separately per author, without bypassing abstentions. The tested work cannot establish performance on raw bitmaps.",
+  "negative": "Take the entire independent drawing without any test mask or cuts. Count inferred pair proposals explicitly as unverified and require no auto-accepted pair involving the unsplit registered hair object. A renamed-ID replay must produce equivalent registered pair predictions.",
+  "scope": "Opaque native filled geometry, optionally grouped; open unfilled visibly contributing source strokes within a bounded full-art scene. RGB-only images, filters, marker instances, paint-identical or absent source edges may require local review or abstention. No hidden geometry or semantic hair labels are presumed."
+}
