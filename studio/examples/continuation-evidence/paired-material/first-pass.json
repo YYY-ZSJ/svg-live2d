@@ -1,0 +1,11 @@
+{
+  "case": "ftolosa",
+  "originalProtocol": "dbdbe10",
+  "renderCamera": "complete 210 mm x 297 mm artwork, 611 x 864 px",
+  "foregroundSelection": "test operator supplied the registered opaque foreground",
+  "nativePairing": {"correct": 1, "incorrect": 0, "missing": 0},
+  "acceptedContinuation": "hair/9dd11bf1faf6ba18c801325f",
+  "firstBinding": {"passed": false, "editorError": "闭合中线需分段或手动指定截面"},
+  "cause": "The two visible parts and the inferred hidden segment trace both sides of a single closed hair silhouette. Treating the complete outline as the root-to-tip midline returns to its origin.",
+  "supplementaryConditionRegisteredBeforeFillMeasurement": "Keep this first-pass failure. For a separate assisted comparison, the operator supplies a straight animation axis with its root at the author's original open-path seam and tip at the farthest visible sample from that root. The same three collinear controls, swing track, camera, source and stroke thickness are used in both conditions. The algorithm receives neither the fill ID nor the screening reference. Identify this axis using the local source contours as operator evidence. Report material choice and render quality separately."
+}
