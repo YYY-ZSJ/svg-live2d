@@ -5,6 +5,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {documentSession} from './model.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
 const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
@@ -57,7 +58,9 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
     if(operation==='structure.ridgePaint'){
-      if(typeof options.review!=='string'||!options.review)throw Error('请选择已经保存的像素判断');
+      const saved=model.structure?.ridgeReviews?.find(r=>r.id===options.review);
+      if(!saved)throw Error('请选择已经保存的像素判断');
+      if(saved.observation.sourceFingerprint!==sourceFingerprint(model))throw Error('原稿已变化，请重新检查像素候选');
       args.push('--review='+options.review);
     }
     if(operation==='structure.rgbPairs'){
@@ -65,7 +68,7 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
       if(!Number.isInteger(side)||side<128||side>1536)throw Error('整图像素长边须在 128 至 1536 内');
       args.push('--pixel-size',String(side));
       if(options.method!==undefined){
-        if(!['ridges','contour-contacts','semantic-contacts'].includes(options.method))throw Error('未知的可见色线测量方式');
+        if(!['ridges','contour-contacts','semantic-contacts','semantic-supported'].includes(options.method))throw Error('未知的可见色线测量方式');
         args.push('--method',options.method);
       }
       if(options.point!==undefined){

@@ -60,3 +60,14 @@ def rank_contacts(geometric, material):
     return {**geometric,'method':'semantic-contacts','fronts':fronts,
             'semanticBasis':'See-through prediction on the two visible traces, after RGB geometry',
             'weightsSha256':SPEC['weightSha256']}
+
+
+def require_both_hair(report):
+    fronts=[]
+    for front in report['fronts']:
+        supported=[];alternatives=list(front['alternatives'])
+        for p in front['accepted']:
+            if p['semanticEvidence']['status']=='hair-supported':supported.append(p)
+            else:alternatives.append({**p,'status':'alternative','missingHairSupport':True})
+        fronts.append({**front,'accepted':supported,'alternatives':alternatives})
+    return {**report,'method':'semantic-supported','fronts':fronts}

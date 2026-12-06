@@ -11,6 +11,7 @@ export function mountRidgePanel({host,model,select,dispatch,service,notify,size}
   const method=document.createElement('select'),label=document.createElement('label');label.textContent='切口观察方式';
   method.add(new Option('细线中心与切向','ridges'));method.add(new Option('沿遮挡边缘追踪色纹','contour-contacts'));
   method.add(new Option('遮挡边缘与可见发材质（需本机动漫模型）','semantic-contacts'));
+  method.add(new Option('只将双端支持头发的连线列为候选','semantic-supported'));
   label.append(method);el('whole').before(label);
   const live=document.body.dataset.live==='true',rows=el('rows');
   label.hidden=!live;
@@ -57,6 +58,7 @@ export function mountRidgePanel({host,model,select,dispatch,service,notify,size}
       const e=v.semanticEvidence,labels={hair:'头发',accessory:'饰品',face:'面部',skin:'皮肤',clothing:'衣物',body:'躯体',unknown:'未知'};
       el('info').textContent+=' 模型对两侧可见线段的判断为'+e.sides.map(s=>labels[s.supported]).join('／')+'。';
       if(v.demotedByVisibleMaterial)el('info').textContent+='两端都支持其他材质，已列在备选中。';
+      if(v.missingHairSupport)el('info').textContent+='双端头发证据不足，仍可从备选复核。';
     }
     const observed=row?.nativeObservation;
     if(observed)el('info').textContent+=' '+observed.reason+'。'+(observed.nativePixelRoute?
@@ -95,10 +97,10 @@ export function mountRidgePanel({host,model,select,dispatch,service,notify,size}
     const value=await service({op:'structure.ridgePaint',review:current().id});
     await dispatch({op:'structure.ridgePaintImport',value});notify(value.reason);
   }
-  pick.onclick=()=>{
+  pick.onclick=async()=>{
     const v=current()?.nativeObservation;
     if(v?.sourceFingerprint!==sourceFingerprint(model())){notify('原稿已修改，请重新核对绘片');return;}
-    if(v?.target)select(v.target);
+    if(v?.target)try{await select(v.target);}catch(e){notify(e.message);}
   };
   for(const [button,fn] of [[el('whole'),()=>search(false)],[el('local'),()=>search(true)],[el('save'),save],[el('native'),checkSource],[reveal,checkPaint]])
     button.onclick=async()=>{try{busy=true;buttons();await fn();}catch(e){notify(e.message);}finally{busy=false;buttons();}};

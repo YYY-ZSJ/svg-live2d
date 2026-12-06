@@ -27,7 +27,7 @@ def search(page,local=False):
     return value
 
 
-def run(output,video):
+def run(output,video,method='ridges'):
     output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp,sync_playwright() as api,browser_for(api) as browser:
         work=Path(tmp);model=work/'edit.json';write_json(model,import_project(JZA/'full-scene/narrow-band/scene.svg'))
@@ -37,13 +37,17 @@ def run(output,video):
             page.wait_for_function('!!window.studio');page.evaluate('studio.pause()')
             page.get_by_text('检查遮挡下的原生笔触',exact=True).click();page.locator('[data-ss="size"]').fill('864')
             page.get_by_text('从整幅像素检查细线遮挡',exact=True).click()
-            expected={'ink-10','ink-5'}
+            page.get_by_label('切口观察方式').select_option(method)
+            expected={'ink-3','ink-7'} if method=='semantic-contacts' else {'ink-10','ink-5'}
             report=search(page)
             def find(report):
                 rows=[(f,p) for f in report['fronts'] for p in f['accepted']+f['alternatives']]
                 return next((i,f,p) for i,(f,p) in enumerate(rows) if {q['visibleOwner'] for q in p['pieces']}==expected)
             i,front,pair=find(report);rows=page.locator('[data-r="rows"]');rows.select_option(str(i))
             assert page.locator('[data-r="map"] polyline').count()==2
+            if method=='semantic-contacts':
+                assert pair['semanticEvidence']['status']=='hair-supported'
+                assert '头发／头发' in page.locator('details:has(> [data-r="map"]) > [data-r="info"]').inner_text()
             page.locator('[data-r="note"]').fill('在整图同色填片上的两段墨线，隐藏笔路待核对')
             page.locator('[data-r="save"]').click()
             page.wait_for_function('studio.snapshot().structure?.ridgeReviews?.length===1')
@@ -61,6 +65,7 @@ def run(output,video):
                 const svg=document.querySelector('[data-r="map"] svg'),p=new DOMPoint(x+(px+.5)*w/pw,y+(py+.5)*h/ph)
                   .matrixTransform(svg.getScreenCTM()),b=svg.getBoundingClientRect();return {x:p.x-b.x,y:p.y-b.y};}""",{'report':report,'front':front})
             page.locator('[data-r="map"] svg').click(position=xy)
+            page.get_by_label('切口观察方式').select_option(method)
             local=search(page,True);assert local['condition']=='operator-point'
             i,_,_=find(local);rows.select_option(str(i))
             page.locator('[data-r="native"]').click()
@@ -94,7 +99,8 @@ def run(output,video):
               body:JSON.stringify({op:'structure.ridgeReview',value:v,expectRevision:s.revision,decision:'uncertain',note:'复核'})});
               return [r.status,(await r.json()).error]}""",doc['structure']['ridgeReviews'][0]['observation'])
             assert stale[0]==400 and '版本' in stale[1],stale
-            write_json(output/'editor.json',{'work':'JZA/narrow-band','autoProposedPairs':sum(len(f['accepted']) for f in report['fronts']),
+            write_json(output/'editor.json',{'work':'JZA/narrow-band','method':method,'materialVotes':pair.get('semanticEvidence'),
+              'autoProposedPairs':sum(len(f['accepted']) for f in report['fronts']),
               'locallySelectedForegroundPoint':True,'operatorSelectedAndConfirmed':sorted(expected),'nativePair':native['id'],
               'undoRedoReopen':True,'retainedReviewAfterNewAnalysis':True,'staleSnapshot':stale,'boundParameter':'swing',
               'rangeDegrees':[-14,14],'frames':49,'backwardRepeatFrames':3,'loopMax':0,'neutralVsSource':neutral,'changedPeakPixels':travel,
@@ -105,4 +111,5 @@ def run(output,video):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('output',type=Path);parser.add_argument('--video',action='store_true')
-    args=parser.parse_args();run(args.output.resolve(),args.video)
+    parser.add_argument('--method',choices=['ridges','semantic-contacts'],default='ridges')
+    args=parser.parse_args();run(args.output.resolve(),args.video,args.method)

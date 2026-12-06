@@ -99,9 +99,10 @@ def source_report(project, side, point=None,method='ridges'):
         point = np.floor((np.array(point) - view[:2]) / step).astype(int)
         if not (0 <= point[0] < w and 0 <= point[1] < h):
             raise ValueError('指定的局部前件点超出 SVG 画幅')
-    if method=='semantic-contacts':
-        from ridge_semantics import rank_contacts, infer_material
+    if method in ('semantic-contacts','semantic-supported'):
+        from ridge_semantics import rank_contacts, infer_material, require_both_hair
         report=rank_contacts(detect(rgb,method='contour-contacts',point=point),infer_material(rgb))
+        if method=='semantic-supported':report=require_both_hair(report)
     else:
         report=detect(rgb,method=method,point=point)
     for front in report['fronts']:
@@ -130,7 +131,7 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--pixel-size', type=int, default=768)
     parser.add_argument('--point', type=float, nargs=2, metavar=('X', 'Y'))
-    parser.add_argument('--method', choices=['ridges','contour-contacts','semantic-contacts'], default='ridges')
+    parser.add_argument('--method', choices=['ridges','contour-contacts','semantic-contacts','semantic-supported'], default='ridges')
     args = parser.parse_args()
     result = source_report(args.project.resolve(), args.pixel_size, args.point,args.method)
     with args.output.open('x', encoding='utf8', newline='\n') as stream:

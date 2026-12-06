@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from observe import HERE
 from rgb_strand_pairs import detect, observed_source
-from ridge_semantics import read_material, rank_contacts
+from ridge_semantics import read_material, rank_contacts, require_both_hair
 from score_hair_continuations import write_json
 from score_rgb_ridges import assess
 from verify_contour_contacts import independent as rygle_cases
@@ -57,13 +57,7 @@ def new_artist(work):
 
 def policies(raw,material):
     ranked=rank_contacts(raw,material)
-    strict=[]
-    for f in ranked['fronts']:
-        yes=[];others=list(f['alternatives'])
-        for p in f['accepted']:
-            (yes if p['semanticEvidence']['status']=='hair-supported' else others).append(p)
-        strict.append({**f,'accepted':yes,'alternatives':others})
-    return {'geometry':raw,'defer-competing':ranked,'supported-only':{**ranked,'fronts':strict}}
+    return {'geometry':raw,'defer-competing':ranked,'supported-only':require_both_hair(ranked)}
 
 
 def score_case(name,data,material,out):
@@ -86,6 +80,21 @@ def score_case(name,data,material,out):
     return row
 
 
+def full_camera_gates(results):
+    gates={}
+    for artist in sorted({r['artist'] for r in results.values()}):
+        rows=[r for r in results.values() if r['artist']==artist]
+        gates[artist]={}
+        for method in ('geometry','defer-competing','supported-only'):
+            scores=[r['conditions'][method+'/whole']['accepted'] for r in rows]
+            hits,wrong,missing=(sum(s[k] for s in scores) for k in ('right','wrong','missing'))
+            recall=hits/(hits+missing);wrong_share=wrong/(hits+wrong) if hits+wrong else None
+            gates[artist][method]={'includingIntactControls':True,'right':hits,'wrong':wrong,'missing':missing,
+                'recall':round(recall,5),'wrongAmongAccepted':round(wrong_share,5) if wrong_share is not None else None,
+                'passes':recall>=.8 and wrong_share is not None and wrong_share<=.08}
+    return gates
+
+
 def verify(out,cache,development=False):
     out.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory() as folder:
@@ -104,7 +113,7 @@ def verify(out,cache,development=False):
         rows=[r for name,r in results.items() if r['artist']==artist and not name.endswith('intact')]
         totals[artist]={method:{k:sum(r['conditions'][method]['accepted'][k] for r in rows)
                         for k in ('right','wrong','missing')} for method in rows[0]['conditions']}
-    write_json(out/'scores.json',{'cases':results,'total':totals})
+    write_json(out/'scores.json',{'cases':results,'total':totals,'fullCameraGates':full_camera_gates(results)})
 
 
 if __name__=='__main__':
