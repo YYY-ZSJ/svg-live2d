@@ -59,6 +59,10 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.reviewPaint'&&options.method!==undefined){
+      if(!['color','context'].includes(options.method))throw Error('请选择原画颜色或视觉特征复核');
+      args.push('--method',options.method);
+    }
     if(operation==='structure.motionTargets'){
       const {region,kind,limit=8}=options;
       if(typeof kind!=='string'||!Array.isArray(region)||region.length!==4||!region.every(Number.isFinite)||

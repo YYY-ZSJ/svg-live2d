@@ -1,5 +1,6 @@
 import {digestText} from './resource-digest.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {currentPaintSeeds} from './paint-suggestions.mjs';
 
 export const materialBasis='svg-rest-material-removal';
 export const depthBasis='visible-border-depth-and-source-rank';
@@ -16,12 +17,15 @@ const definitions=new Set(['defs','symbol','mask','clipPath','pattern','marker']
 // Only visible source targets participate. Completion geometry has no independent visible label.
 export function materialInput(model){
   const source=sourceFingerprint(model),structure=model.structure,assigned=new Map(),owners=[];
-  for(const part of structure?.parts??[]){
+  const byId=new Map((structure?.parts??[]).map(p=>[p.id,p]));
+  for(const part of byId.values()){
     if(!['candidate','confirmed','rejected'].includes(part.status))continue;
     const kind=part.kind==='strand'?'hair':part.kind;
     if(!surfaceKinds.includes(kind)&&part.status==='candidate')continue;
     const reviewed=part.status!=='candidate';
-    const basis=reviewed?'local-confirmation':structure.method??'svg-source-hints';
+    const match=part.appearanceSuggestion;
+    if(!reviewed&&match&&!currentPaintSeeds(match,id=>byId.get(id),source))continue;
+    const basis=reviewed?'local-confirmation':match?'review-guided/'+(match.method??structure.localAppearanceReview?.method??'paint')+'/'+match.seed:structure.method??'svg-source-hints';
     const ref=reviewed&&Object.hasOwn(part.confirmation??{},'sourceFingerprint')?part.confirmation.sourceFingerprint:structure.sourceFingerprint;
     if(ref!==source)continue;
     for(const target of part.visible?.targets??[]){

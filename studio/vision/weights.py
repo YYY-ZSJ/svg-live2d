@@ -13,6 +13,9 @@ PARSER = "https://huggingface.co/mattmdjaga/segformer_b2_clothes/resolve/584abc1
 POSE = ("https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/"
         "rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip")
 FILES = {
+    "dinov2-small.onnx": ("https://huggingface.co/onnx-community/dinov2-small/resolve/"
+                          "8b1f705a3a7f6f062f6bdd21986c1583d3ef105d/onnx/model.onnx",
+                          "f22797eabf810a75e41de68d378541ebea372122b25c4ce3ef25ff618250c20a"),
     "parsing.onnx": (PARSER, "a93a8dac171b5c1fcc53632a8bfc180bfd9759ea69a3e207451bb07f76add54f"),
     "pose.onnx": (POSE, "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c"),
     "depth.onnx": ("https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/"
@@ -55,6 +58,10 @@ def checkpoint(name, cache=CACHE, *, offline=False):
 
 
 if __name__ == "__main__":
-    for filename in FILES:
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("names",nargs="*",help="单独准备指定的模型，例如 dinov2-small.onnx")
+    for filename in parser.parse_args().names or ("parsing.onnx","pose.onnx","depth.onnx"):
+        if filename not in FILES:parser.error("未知模型 "+filename)
         print(checkpoint(filename))
 

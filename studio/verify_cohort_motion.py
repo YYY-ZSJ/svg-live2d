@@ -12,18 +12,20 @@ from verify_head import picture,sheet
 KEYS=[[0,0],[.5,6],[1,0],[1.5,-6],[2,0]]
 
 
-def pick_candidate(structure,codes,table,motion):
+def pick_candidate(structure,codes,table,motion,include_confirmed=False):
     x,y,r,b=motion['roi'];pixels=collections.Counter(table.get(int(n)) for n in codes[y:b,x:r].ravel())
-    choices=[p for p in structure['parts'] if p['status']=='candidate' and p['kind']==motion['kind'] and pixels[p['id']]>0]
+    eligible={'candidate','confirmed'} if include_confirmed else {'candidate'}
+    choices=[p for p in structure['parts'] if p['status'] in eligible and p['kind']==motion['kind'] and pixels[p['id']]>0]
     return min(choices,key=lambda p:(-pixels[p['id']],p['id']))['id'] if choices else None
 
 
-def setup(work,model,structure,ref,codes,ids,condition,fixed_id=None):
+def setup(work,model,structure,ref,codes,ids,condition,fixed_id=None,use_saved=False):
     motion=ref['motion'];manual=condition=='B'
-    target=motion['referencePaintId'] if manual else fixed_id or pick_candidate(structure,codes,ids,motion)
+    target=motion['referencePaintId'] if manual else fixed_id or pick_candidate(structure,codes,ids,motion,include_confirmed=use_saved)
     w,h=ref['rasterSize'];vx,vy,vw,vh=model['view']
     xy=lambda p:[vx+p[0]*vw/w,vy+p[1]*vh/h]
-    commands=[{'op':'param.set','id':'registered-sway','value':{'min':-6,'max':6},'initial':0},{'op':'structure.import','value':structure}]
+    commands=[{'op':'param.set','id':'registered-sway','value':{'min':-6,'max':6},'initial':0}]
+    if not use_saved:commands.append({'op':'structure.import','value':structure})
     file=work/(condition+'.json');write(file,model)
     if manual:
         commands.append({'op':'structure.confirm','id':target,'value':{'kind':motion['kind'],'axis':{'root':xy(motion['root']),'tip':xy(motion['tip']),'basis':'frozen-visible-paint-review'}},'note':'事前原画单绘制件和旋转轴'})
@@ -33,9 +35,13 @@ def setup(work,model,structure,ref,codes,ids,condition,fixed_id=None):
     entry=work/(condition+'.html');pack(file,entry);return target,file,entry
 
 
-def compare_motion(model,methods,ref,codes,ids,out,*,fixed_source=None):
+def compare_motion(model,methods,ref,codes,ids,out,*,fixed_source=None,saved_models=None):
     with tempfile.TemporaryDirectory() as folder,sync_playwright() as api,browser_for(api) as browser:
-        work=Path(folder);entries={k:setup(work,model,struct,ref,codes,ids,k,fixed_source) for k,struct in methods.items()}
+        work=Path(folder);entries={};saved_models=saved_models or {}
+        for k,structure in methods.items():
+            document=saved_models.get(k,model)
+            if k in saved_models and document['structure']!=structure:raise ValueError('回放工程与计分结构不符 '+k)
+            entries[k]=setup(work,document,structure,ref,codes,ids,k,fixed_source,use_saved=k in saved_models)
         w,h=ref['rasterSize'];scale=1024/max(w,h);size=(round(w*scale),round(h*scale))
         roi=[round(q*scale) for q in ref['motion']['roi']];x,y,r,b=roi
         pages={k:open_page(browser,item[2],size) for k,item in entries.items()};frames=[];thumbs=[];rest={}

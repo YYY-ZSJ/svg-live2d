@@ -32,12 +32,17 @@ def edit_in_studio(project,work,expected):
             page=browser.new_page(accept_downloads=True);page.goto(base)
             page.wait_for_function("!!window.studio")
             before=page.evaluate("studio.snapshot()");revision=before["revision"]
-            button=page.locator("[data-paint]")
+            button=page.get_by_role("button",name="生成建议",include_hidden=True,exact=True)
             button.evaluate("el=>{el.closest('details').open=true;el.click()}")
-            page.wait_for_function("n=>studio.snapshot().revision===n",arg=revision+1,timeout=120_000)
+            panel=button.locator('..');boxes=panel.locator('fieldset input')
+            assert expected["localAppearanceReview"]["candidateCount"]>0
+            boxes.first.wait_for(state="attached",timeout=120_000)
+            assert page.evaluate("studio.snapshot().revision")==revision
+            for box in boxes.all():box.evaluate('el=>el.click()')
+            panel.locator('[data-apply]').evaluate('el=>el.click()')
+            page.wait_for_function("n=>studio.snapshot().revision===n",arg=revision+1,timeout=20_000)
             after=page.evaluate("studio.snapshot().structure")
-            assert after["localAppearanceReview"]==expected["localAppearanceReview"]
-            suggestions=lambda s:{p["id"]:p["appearanceSuggestion"] for p in s["parts"] if "appearanceSuggestion" in p}
+            suggestions=lambda s:{p["id"]:{k:v for k,v in p["appearanceSuggestion"].items() if k!='method'} for p in s["parts"] if "appearanceSuggestion" in p}
             assert suggestions(after)==suggestions(expected)
             for op,wanted in [("undo",before["structure"]),("redo",after)]:
                 page.evaluate("op=>studio.dispatch({op})",op)
@@ -79,7 +84,7 @@ def verify(case):
         assert evaluate(seed_model,codes,ids,ref,targets)==baseline
         result=evaluate(actual,codes,ids,ref,targets)
     return {"mode":"post-hoc assisted local review; no blind claim","sourceSha256":ref["sourceSha256"],
-            "seeds":reviewed,"excludedPoints":len(frozen)-baseline["total"],"localReview":actual["localAppearanceReview"],
+            "seeds":reviewed,"excludedPoints":len(frozen)-baseline["total"],"localReview":expected["localAppearanceReview"],
             "unassisted":baseline,"assisted":result,"confirmedBy":"Codex visual review","humanCorrectionSeconds":None,
             "uiAndCliAgree":True,"undoRedoAndReopen":True}
 

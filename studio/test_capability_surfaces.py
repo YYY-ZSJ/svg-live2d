@@ -53,7 +53,13 @@ def run():
             url=server.stdout.readline().strip();assert url.startswith('http://127.0.0.1:')
             status,cat=call(url,'/api/capabilities');assert status==200
             live=operations(cat)
-            assert set(live)-set(ops)=={'transport','crossing.measureCoverage','structure.footwearReview','structure.vision','structure.animeVision','structure.animeRefine','structure.inkMeasure','structure.limbMeasure','structure.fromRaster','structure.reviewPaint','structure.nativeMeasure'}
+            analysis={'crossing.measureCoverage','structure.footwearReview','structure.vision','structure.animeVision','structure.animeRefine',
+                      'structure.inkMeasure','structure.limbMeasure','structure.fromRaster','structure.reviewPaint','structure.nativeMeasure',
+                      'structure.rgbPairs','structure.nativePairs','structure.ridgePaint','structure.surfaceSpan','structure.measurePairMaterials',
+                      'structure.sampleSource','structure.motionTargets'}
+            assert set(live)-set(ops)==analysis|{'transport'}
+            assert all(live[k]['scope']=='analysis' and live[k]['history']=='none' for k in analysis)
+            assert 'clipInstance?' in ops['selection.set']['fields'] and 'clipContours' in cat['browserQueries']
             assert cat['post']==['/api/command','/api/preview']
             for name in ('view.key','binding.rebind','constraint.move','motion-keys-shift'):
                 assert call(url,'/api/capabilities?op='+name)[1]['fields']==ops[name]['fields']

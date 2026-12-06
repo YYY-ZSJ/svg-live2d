@@ -1,4 +1,5 @@
 import {sourceFingerprint} from './source-identity.mjs';
+import {currentPaintSeeds} from './paint-suggestions.mjs';
 import {boundsAxis} from './structure-commands.mjs';
 
 function candidates(part,structure,fingerprint){
@@ -8,13 +9,16 @@ function candidates(part,structure,fingerprint){
     const value={kind,owner:owner??null,axis:axis??null};
     options.push({id,label,origin,value,displayAxis:axis??fallback,evidence:evidence??[],sourceState:!fp?'unrecorded':fp===fingerprint?'current':'stale'});
   }
-  const source=structure.sourceFingerprint,current=part.confirmation?part.confirmation.sourceFingerprint:source;
-  add('current','当前记录',part.confirmation?'local-review':part.origin??structure.method,part.kind,part.axis,part.evidence,current);
+  const source=structure.sourceFingerprint,match=part.status==='candidate'?part.appearanceSuggestion:null;
+  const current=part.confirmation?part.confirmation.sourceFingerprint:source;
+  const origin=part.confirmation?'local-review':match?'review-guided/'+match.seed:part.origin??structure.method;
+  add('current','当前记录',origin,part.kind,part.axis,part.evidence,current);
+  if(match&&!currentPaintSeeds(match,id=>structure.parts.find(p=>p.id===id),fingerprint))options[0].sourceState='stale';
   for(const [i,a] of (part.anchorCandidates??[]).entries()){
     if(!part.axis||JSON.stringify([a.root,a.tip])!==JSON.stringify([part.axis.root,part.axis.tip]))
       add('axis/'+i,'附着候选 '+(i+1),a.basis,part.kind,a,[a.basis],source);
   }
-  for(const [id,label,record] of [['prior','颜色建议前',part.appearancePrior],['latest','最近推断',part.latestInference],['inference','确认前的推断',part.inference]]){
+  for(const [id,label,record] of [['prior','局部复核前',part.appearancePrior],['latest','最近推断',part.latestInference],['inference','确认前的推断',part.inference]]){
     if(!record)continue;
     const a=Object.hasOwn(record,'axis')?record.axis:part.axis,o=Object.hasOwn(record,'owner')?record.owner:part.owner;
     if(!options.some(c=>shape(c.value.kind,c.value.owner,c.value.axis)===shape(record.kind,o,a)))

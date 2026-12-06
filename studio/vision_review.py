@@ -68,37 +68,62 @@ def hypothesis(sample,seeds,styles):
     return {"kind":kind,"seed":id_,"deltaE76":round(delta,3),"normalizedDistance":round(dist,4)}
 
 
-def refine(project):
-    model=json.loads(project.read_text("utf8"));s=copy.deepcopy(model.get("structure"))
-    if not s:raise ValueError("请先生成结构候选并确认少量可见部件")
-    fp=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(project)]))["sha256"]
-    if s.get("sourceFingerprint")!=fp:raise ValueError("源图或画幅已改动，请重新分析后复核")
-    size=s.get("reference",{}).get("pixelSize",[640])
-    rgb,codes,table=grab(project,model["view"],max(size));styles=appearance(model,codes,table,rgb)
-    seeds=[p for p in s["parts"] if p["status"]=="confirmed" and p["id"] in styles and
+def propose(model,rgb,codes,table,method="color"):
+    if method not in ("color","context"):raise ValueError("未知的绘片复核方法")
+    s=copy.deepcopy(model["structure"]);fp=s["sourceFingerprint"]
+    pixels=visible_part_pixels(model,codes,table)
+    styles=appearance(model,codes,table,rgb,pixels)
+    eligible=[p for p in s["parts"] if p["status"]=="confirmed" and p["id"] in pixels and
            p.get("confirmation",{}).get("sourceFingerprint")==fp and p["kind"] not in ("unknown","background")]
-    if not seeds:raise ValueError("请确认一个有充分可见像素的实色部件作为依据")
+    color_seeds=[p for p in eligible if p["id"] in styles]
+    seeds=eligible if method=="context" else color_seeds
+    if not seeds:
+        if method=="color":raise ValueError("请确认一个有充分可见像素的实色部件作为依据")
+        raise ValueError("请先确认一个有可见源像素的部件")
+    if method=="context":
+        from vision_seed_features import context_match,feature_grid,paint_descriptors
+        descriptors=paint_descriptors(feature_grid(rgb),codes.shape,pixels)
     changed=0
     for part in s["parts"]:
         if part["status"] in ("confirmed","rejected"):continue
         if "appearancePrior" in part:
             part.update(part.pop("appearancePrior"));part.pop("appearanceSuggestion",None)
-        sample=styles.get(part["id"]);match=hypothesis(sample,seeds,styles) if sample is not None else None
+        sample=styles.get(part["id"]);match=hypothesis(sample,color_seeds,styles) if sample is not None else None
+        if method=="context":match=context_match(part["id"],part["kind"],descriptors,seeds,match)
         if match is None or match["kind"]==part["kind"]:continue
         prior={k:copy.deepcopy(part[k]) for k in ("kind","status","confidence","evidence")}
+        if method=="context":
+            score=match["cosine"];basis="visible patch similarity to reviewed "
+        else:
+            score=max(0.,1-match["deltaE76"]/MAX_COLOR_DISTANCE);basis="candidate from nearby paint of reviewed "
         part.update(kind=match["kind"],status="candidate",appearancePrior=prior,appearanceSuggestion=match,
-                    confidence=round(max(0.,1-match["deltaE76"]/MAX_COLOR_DISTANCE),4),
-                    evidence=[*part["evidence"],"candidate from nearby paint of reviewed "+match["seed"]])
+                    confidence=round(score,4),evidence=[*part["evidence"],basis+match["seed"]])
         changed+=1
     s["sourceRevision"]=model["revision"]
-    s["localAppearanceReview"]={"method":"local-visible-Lab","sourceFingerprint":fp,"seeds":[p["id"] for p in seeds],
-                                "candidateCount":changed,"confidenceMeaning":"paint similarity only"}
+    s["localAppearanceReview"]={"method":"local-visible-Lab" if method=="color" else "visible-DINOv2-with-Lab",
+                                "sourceFingerprint":fp,"seeds":[p["id"] for p in seeds],"candidateCount":changed,
+                                "confidenceMeaning":"paint similarity only" if method=="color" else "descriptor similarity only"}
     return s
+
+
+def refine(project,method="color"):
+    model=json.loads(project.read_text("utf8"));s=model.get("structure")
+    if not s:raise ValueError("请先生成结构候选并确认少量可见部件")
+    fp=json.loads(subprocess.check_output(["node",str(HERE/"cli.mjs"),"fingerprint",str(project)]))["sha256"]
+    if s.get("sourceFingerprint")!=fp:raise ValueError("源图或画幅已改动，请重新分析后复核")
+    ref=s.get("reference",{})
+    if ref.get("rasterObservationSha256"):
+        from vision_raster_observation import restore
+        rgb,codes,table=restore(model,ref)
+    else:
+        rgb,codes,table=grab(project,model["view"],max(ref.get("pixelSize",[640])))
+    return propose(model,rgb,codes,table,method)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("project",type=Path);parser.add_argument("output",type=Path)
+    parser.add_argument("--method",choices=["color","context"],default="color")
     args=parser.parse_args()
     if args.project.resolve()==args.output.resolve():parser.error("候选结果需另存")
-    result=refine(args.project);args.output.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf8")
+    result=refine(args.project,args.method);args.output.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf8")
     print(json.dumps(result["localAppearanceReview"],ensure_ascii=False))

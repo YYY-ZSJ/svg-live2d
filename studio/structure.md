@@ -57,7 +57,11 @@ node studio/cli.mjs observe ./绑定练习.json ./绑定极限.png --pose '{}'
 
 ## 根据少量确认提出材质建议
 
-本地会话中先确认可见对象，在结构面板点“用已确认部件的颜色建议归属”。命令行使用 `node studio/cli.mjs review-paint ./已确认工程.json ./待复核候选.json`；HTTP 使用 `structure.reviewPaint`，由 `structure.import` 提交。模型从当前工程已确认的稳定对象找近邻，只对足够可见、色差和空间距离符合条件、异类证据分开的表面提出候选。每个建议带有依据对象、CIELAB 色差、距离及原判断。源指纹失效的确认需要重新核对。该操作可撤销和保存。
+本机 Studio 中先确认一个或多个可见原稿部件，然后打开「结构分析与局部确认 → 用已确认部件复核归属」。选择「附近实色」或「原画视觉特征与实色」，点击「生成建议」。可以分别在画布定位每个建议绘片和它引用的确认部件，查看色差、视觉相似度与最近竞争类别的差值。勾选要采用的绘片后，点击「采用勾选的建议」。它们会以候选身份保存，供进一步确认、设轴与绑定。撤销一次会还原本次所选的全部绘片。改稿或切换工程后需重新生成建议。
+
+颜色比较使用 CIELAB、空间距离与竞争色差。视觉特征模式将每片原画实际可见的像素汇集到 DINOv2 特征格上，比较同图中已经确认的源件。置信分值表示相似度。该模式需要已有 Python 视觉依赖，首次准备权重可执行 `python studio/vision/weights.py dinov2-small.onnx`。复核运行时从本地读取已校验的模型。带有原始观测的 RGB 重建工程在原像素上比较。[特征模型](https://github.com/facebookresearch/dinov2) · [固定权重及来源](vision/weights.py)
+
+文件命令 `node studio/cli.mjs review-paint ./已确认工程.json ./建议.json --method context` 生成可检查的候选文件。实时分析命令为 `structure.reviewPaint`，其 `method` 可取 `color` 或 `context`。用 `structure.applyPaintSuggestions` 提交时，`value` 传入本次候选结果，`parts` 仅列实际选择的部件 ID。工程修订、源指纹、源件与种子失败时整笔回滚。
 
 第三位作者的独立原图共 41 个点。没有确认时，材质合并版判对 8 个、错 13 个、拒判 20 个。另做四个对象的局部确认，排除这些对象上的全部点后，剩余 34 点的正确数由 8 升至 17，剩余 5 错和 12 个拒判。这组辅助结果只衡量同图操作。[预登记与两个实验](examples/holdout/third/README.md) · [权重准备](vision/README.md)
 

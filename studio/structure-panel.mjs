@@ -11,6 +11,7 @@ import {mountLimbPanel} from './limb-binding-panel.mjs';
 import {mountSourceSamples} from './source-sample-panel.mjs';
 import {mountMotionTargets} from './motion-target-panel.mjs';
 import {paintMethodField} from './paint-method-field.mjs';
+import {mountPaintSuggestions} from './paint-suggestions-panel.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs,service}) {
   const panel=document.createElement('details');
@@ -19,7 +20,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
   const list=()=>model().structure?.parts??[], item=()=>list().find(p=>p.id===parts.value);
-  let comparison,native,continuation,picker,animeReview,axisPart,refreshSource,refreshTargets;
+  let comparison,native,continuation,picker,animeReview,axisPart,refreshSource,refreshTargets,refreshPaint;
   const entries=()=>model().structure?.connections??[];
   const optionId=(c,i)=>c.id??('index/'+i);
   const selectedLink=()=>entries().find((c,i)=>optionId(c,i)===field('link').value);
@@ -72,15 +73,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
         notify('动漫模型已生成 '+value.parts.filter(p=>p.status==='candidate').length+' 个有归属依据的源件');
       }finally{button.disabled=false;}
     });
-    vision.insertAdjacentHTML('afterend','<button data-paint>用已确认部件的颜色建议归属</button>');
-    action('paint',async()=>{
-      const button=field('paint');button.disabled=true;
-      try {
-        const value=await service({op:'structure.reviewPaint'});
-        await dispatch({op:'structure.import',value});
-        notify('已生成 '+value.localAppearanceReview.candidateCount+' 个待复核的颜色归属建议');
-      } finally {button.disabled=false;}
-    });
+    refreshPaint=mountPaintSuggestions(panel,{model,service,dispatch,select:selectPaint,notify});
     vision.insertAdjacentHTML('afterend','<label><input type="checkbox" data-raster-fusion>导入图片时融合两种材质解析</label><button data-raster>从图片生成矢量工程</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
     const input=field('image'),button=field('raster');
     const rasterMethod=paintMethodField(field('raster-fusion'));
@@ -126,5 +119,5 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   field('link').onchange=continuation;
   const limbHost=document.createElement('div');host.append(limbHost);
   const updateLimb=mountLimbPanel({host:limbHost,model,selected,dispatch,preview,restore,notify,service});
-  refresh();return ()=>{refresh();updateLimb();refreshSource?.();refreshTargets?.();};
+  refresh();return ()=>{refresh();updateLimb();refreshSource?.();refreshTargets?.();refreshPaint?.();};
 }
