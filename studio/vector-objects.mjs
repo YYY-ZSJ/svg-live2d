@@ -93,10 +93,20 @@ function groupObjects(model,index,cmd) {
     return loc.i;
   }).sort((a,b)=>a-b);
   parentAllows(first.parent,'g');
-  const members=new Set(ids),span=first.parent.slice(positions[0],positions.at(-1)+1);
-  if(span.some(node=>Array.isArray(node)?!members.has(node[1].id):!/^[\t\n\r ]*$/.test(node)))throw Error('请选择绘制顺序连续的对象，或先调整顺序');
-  const group=['g',{id:validNewId(index,cmd.id)},...span];
-  return [listSplice(model,first.parentPath,positions[0],span.length,[group])];
+  if(cmd.splitRuns!==undefined&&typeof cmd.splitRuns!=='boolean')throw Error('分段分组需要布尔值');
+  const runs=[];
+  for(const position of positions){
+    const last=runs.at(-1),gap=last&&first.parent.slice(last.end+1,position);
+    if(!last||gap.some(n=>Array.isArray(n)||!/^[\t\n\r ]*$/.test(n)))runs.push({start:position,end:position});
+    else last.end=position;
+  }
+  if(runs.length>1&&!cmd.splitRuns)throw Error('请选择绘制顺序连续的对象，或先调整顺序');
+  const edits=runs.map(({start,end},i)=>{
+    const id=validNewId(index,i?cmd.id+'-'+(i+1):cmd.id);
+    const span=first.parent.slice(start,end+1);
+    return listSplice(model,first.parentPath,start,span.length,[['g',{id},...span]]);
+  });
+  return edits.reverse(); // Later sibling ranges must be replaced before earlier indices can change.
 }
 
 function ungroup(model,index,id) {

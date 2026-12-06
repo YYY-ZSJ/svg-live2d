@@ -93,9 +93,16 @@ export function mountVectorPanel(ctx) {
   button(layers,'调整绘制顺序',()=>dispatch({op:'reorder',id:current,before:before.value.trim()||null}));
   button(layers,'移动到父层',()=>dispatch({op:'reparent',id:current,parent:parent.value.trim()||null,before:before.value.trim()||null}));
   const members=input(layers,'同级分组成员 ID（空格分隔）');
-  button(layers,'建立分组',async()=>{
-    const id=newId.value.trim();await dispatch({op:'group',id,members:members.value.trim().split(/\s+/)});return choose(id);
-  });
+  async function group(splitRuns){
+    const id=newId.value.trim(),text=members.value.trim(),ids=text?text.split(/\s+/):ctx.getSelection();
+    await dispatch({op:'group',id,members:ids,splitRuns});
+    if(!splitRuns)return choose(id);
+    const selectedIds=new Set(ids);
+    const groups=[...index()].filter(([,n])=>n[0]==='g'&&n.slice(2).some(c=>Array.isArray(c)&&selectedIds.has(c[1].id)));
+    return ctx.setSelection(groups.map(([name])=>name));
+  }
+  button(layers,'建立分组',()=>group(false));
+  button(layers,'按绘制顺序分段编组',()=>group(true));
   button(layers,'解除分组',()=>dispatch({op:'ungroup',id:current}));
   button(layers,'删除选中对象',()=>dispatch({op:'delete',id:current}));
 
