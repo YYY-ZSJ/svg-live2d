@@ -33,20 +33,21 @@ def source_samples(page,leaf):
       return hits;
     }""",leaf)
 
-def add_group_bend(page,target):
-    return page.evaluate("""async id=>{
+def add_group_bend(page,target,form='pick-sample-bend',strength=1):
+    return page.evaluate("""async ([id,form,strength])=>{
+      studio.seek(0);
       const b=document.querySelector('#drawing svg').getElementById(id).getBBox();
       const x=b.x-b.width/4,y=b.y-b.height/4,w=b.width*1.5,h=b.height*1.5;
       const mesh={vertices:[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x+w/2,y+h/2]],
         triangles:[[0,1,4],[1,2,4],[2,3,4],[3,0,4]]};
-      const original=studio.snapshot().rig.skins.find(s=>s.target===id);
+      const original=studio.snapshot().rig.skins.find(s=>s.target===id)??{id:'pick-cage-'+id,target:id};
       await studio.dispatch({op:'batch',commands:[
         {op:'skin.set',value:{...original,mesh}},
-        {op:'form.set',value:{id:'pick-sample-bend',target:id,axes:[{parameter:'flex',keys:[-1,0,1]}],
-          keys:[-1,1].map(v=>({at:[v],value:{offsets:[[0,0],[0,0],[0,0],[0,0],[v*.12*w,-v*.10*h]]}}))}}
+        {op:'form.set',value:{id:form,target:id,axes:[{parameter:'flex',keys:[-1,0,1]}],
+          keys:[-1,1].map(v=>({at:[v],value:{offsets:[[0,0],[0,0],[0,0],[0,0],[strength*v*.12*w,-strength*v*.10*h]]}}))}}
       ]});studio.seek(.375);
       return !studio.observe().modeling.meshes[id].affine;
-    }""",target)
+    }""",[target,form,strength])
 
 
 class MeshPicking(unittest.TestCase):

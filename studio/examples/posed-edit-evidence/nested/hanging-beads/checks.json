@@ -1,0 +1,24 @@
+{
+  "project": "holdout/kimono-workflow/assisted/character.svgrig.json",
+  "mesh": [
+    "detail-cage",
+    "hanging-beads"
+  ],
+  "endpoint": 3,
+  "editTime": 0.375,
+  "samples": [
+    0,
+    0.375,
+    1.375,
+    2
+  ],
+  "size": [
+    260,
+    682
+  ],
+  "markerErrorCssPx": 2.6461230689872898e-05,
+  "dragErrorCssPx": 4.54851182910511e-06,
+  "peakChangedPixels": 9,
+  "reopenedEditorMax": 0,
+  "savedPlayerMax": 0
+}

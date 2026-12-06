@@ -17,12 +17,27 @@ function pickedChild(svg,instance,sourceId,point,index) {
   const source=svg.getElementById(sourceId);
   if(!source?.children.length)return sourceId;
   const sample=source.cloneNode(true);
+  const selector='use[data-model-object]',pieces=source.querySelectorAll(selector);
+  if(pieces.length)sample.querySelectorAll(selector).forEach((copy,i)=>{
+    const region=pickRegions.get(pieces[i]);
+    if(region)pickRegions.set(copy,{...region,piece:copy.closest('[data-model-triangle]')});
+  });
   instance.after(sample);
   try{
-    const leaf=svg.ownerDocument.elementsFromPoint(point.x,point.y)
-      .find(n=>sample.contains(n)&&index.has(n.id));
-    return leaf?.id??sourceId;
+    return paintedSource(svg,sample,svg.ownerDocument.elementsFromPoint(point.x,point.y),point,index,true)??sourceId;
   }finally{sample.remove();}
+}
+
+function paintedSource(svg,scope,hits,point,index,editChildren){
+  for(const hit of hits){
+    if(!scope.contains(hit))continue;
+    const region=pickRegions.get(hit);
+    if(!region){if(index.has(hit.id))return hit.id;continue;}
+    const screen=region.piece.getScreenCTM();
+    if(screen&&region.polygon.isPointInFill(point.matrixTransform(screen.inverse())))
+      return editChildren?pickedChild(svg,hit,region.source,point,index):region.source;
+  }
+  return null;
 }
 
 // SVG masks affect paint, but SVG hit testing also returns transparent parts of masked copies.
@@ -33,15 +48,8 @@ export function pickedSource(svg,event,index,editChildren=false) {
   if(!pickRegions.has(target))return index.has(target.id)?target.id:null;
   const point=new DOMPoint(event.clientX,event.clientY);
   const hits=svg.ownerDocument.elementsFromPoint(point.x,point.y);
-  for(const hit of target===event.target?hits:[target,...hits.filter(n=>n!==target)]) {
-    if(!svg.contains(hit))continue;
-    const region=pickRegions.get(hit);
-    if(!region){if(index.has(hit.id))return hit.id;continue;}
-    const screen=region.piece.getScreenCTM();
-    if(screen&&region.polygon.isPointInFill(point.matrixTransform(screen.inverse())))
-      return editChildren?pickedChild(svg,hit,region.source,point,index):region.source;
-  }
-  return null;
+  const ordered=target===event.target?hits:[target,...hits.filter(n=>n!==target)];
+  return paintedSource(svg,svg,ordered,point,index,editChildren);
 }
 
 function meshPerimeter(triangles) {

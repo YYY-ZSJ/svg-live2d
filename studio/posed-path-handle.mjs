@@ -7,36 +7,37 @@ const project=(matrix,[x,y])=>{
   return [p.x,p.y];
 };
 
-// A runtime mesh maps source material into root SVG space; affine ancestors already enter that map.
+// Each mesh observation maps its material into the root SVG coordinates of its source
+// instance. A surrounding mesh then samples that posed result in its own bind space.
 function pointSpace(svg,id,observation) {
   const node=svg.getElementById(id);
   if(!node||node.closest('defs,symbol,pattern,marker,mask,clipPath'))throw Error('此源对象需要选择绘制实例');
-  const meshes=observation.modeling.meshes;
-  let surface;
+  const {meshes,folded}=observation.modeling,screen=svg.getScreenCTM(),stack=[];
+  let from=node.getScreenCTM();
+  if(!from)throw Error('当前对象没有绘制坐标');
   for(let el=node;el&&el!==svg;el=el.parentElement){
-    if(!meshes[el.id]||meshes[el.id].affine)continue;
-    if(surface)throw Error('多层非线性表面需要在原稿中定位');
-    surface=el;
+    const mesh=meshes[el.id];
+    if(!mesh||mesh.affine)continue;
+    const local=el.getScreenCTM().inverse().multiply(from);
+    stack.push({id:el.id,local,map:mesh.surfaceMap});
+    from=screen;
   }
-  if(!surface){
-    const matrix=node.getScreenCTM();
-    if(!matrix)throw Error('当前对象没有绘制坐标');
-    return {screen:p=>project(matrix,p),inverse:()=>p=>project(matrix.inverse(),p)};
-  }
-  const map=meshes[surface.id].surfaceMap,screen=svg.getScreenCTM();
-  const local=surface.getScreenCTM().inverse().multiply(node.getScreenCTM());
+  if(!stack.length)return {screen:p=>project(from,p),inverse:()=>p=>project(from.inverse(),p)};
   return {
-    screen:p=>project(screen,posedSurfacePoint(map,project(local,p))),
+    screen(p){
+      for(const {local,map} of stack)p=posedSurfacePoint(map,project(local,p));
+      return project(screen,p);
+    },
     inverse(){
-      let cells;
-      try{cells=inverseSurfaceMap(map,observation.modeling.folded[surface.id]);}
-      catch{throw Error('此姿态的网格折叠、重叠或退化，无法唯一定位源点');}
-      const source=local.inverse(),root=screen.inverse();
+      const back=stack.map(({id,local,map})=>{
+        try{return {cells:inverseSurfaceMap(map,folded[id]),source:local.inverse()};}
+        catch{throw Error('此姿态的网格折叠、重叠或退化，无法唯一定位源点（'+id+'）');}
+      }).reverse(),root=screen.inverse();
       return p=>{
-        let material;
-        try{material=materialPoint(cells,project(root,p));}
+        p=project(root,p);
+        try{for(const {cells,source} of back)p=project(source,materialPoint(cells,p));}
         catch{throw Error('拖动位置超出当前材料网格');}
-        return project(source,material);
+        return p;
       };
     }
   };

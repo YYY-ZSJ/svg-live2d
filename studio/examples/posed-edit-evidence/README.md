@@ -23,7 +23,7 @@ python -B -X utf8 studio/test_vector_handles_ui.py -v
 python -B -X utf8 studio/record_posed_edit.py studio/examples/posed-edit-evidence
 ```
 
-当前舞台支持一般仿射层级和单层材料网格。路径跨多个非线性祖先、定义在资源画布里、或材料逆映射不唯一时，使用原稿分段画布。上述偏差度量的是交互坐标。角色结构和绑定来自已有工程，本实验没有测量自动识别准确率或真人修正用时。
+当前舞台覆盖一般仿射祖先及下列单层、双层材料网格。位于资源定义中的路径使用原稿分段画布。在折叠或多值映射处，舞台提示具体网格，作者可切换姿态或编辑原稿。上述偏差度量的是交互坐标。角色结构和绑定来自已有工程，本实验没有测量自动识别准确率或真人修正用时。
 
 ### 从弯曲网格里点选原画
 
@@ -33,4 +33,19 @@ python -B -X utf8 studio/record_posed_edit.py studio/examples/posed-edit-evidenc
 
 ```powershell
 python -B -X utf8 studio/test_stage_mesh_picking.py -v
+```
+
+### 两个非线性网格下编辑同一条原路径
+
+自内向外依次应用各网格的实际三角映射，并在相邻网格间转换坐标。拖动时按相反顺序还原到源路径。浏览器测试先用双层变形、带旋转和缩放的图稿，在实画像素中寻找两个独立颜色的圆点，实际点击和拖到对应位置，并检查内层折叠的诊断。再分别将完整角色的围巾底色和末珠编入局部细节网格，同时保留外层组已有的参数、骨骼及动作。
+
+| 可继续编辑的完整角色 | 标记与原生绘制片的位置差 | 拖动落点误差 | 0.375 秒改稿影响 |
+|---|---:|---:|---:|
+| [Chibi Neko](nested/g3956/character.svgrig.json) | 0.000047 CSS px | 0.000061 CSS px | 503 像素，[实帧](nested/g3956/peak.png) |
+| [Girl in Kimono](nested/hanging-beads/character.svgrig.json) | 0.000027 CSS px | 0.000005 CSS px | 9 像素，[实帧](nested/hanging-beads/peak.png) |
+
+两件均由实际舞台拖动提交，撤销后回到原图，重做后保存并重新打开编辑器。独立播放器的 0、0.375、1.375、2 秒与保存前四帧逐像素相同。两例只覆盖各自登记的位移。超出材料网格或逆映射不唯一时，原稿仍可编辑。[围巾检查](nested/g3956/checks.json) · [串珠检查](nested/hanging-beads/checks.json)
+
+```powershell
+python -B -X utf8 studio/test_nested_posed_handles.py --evidence results/nested-stage -v
 ```
