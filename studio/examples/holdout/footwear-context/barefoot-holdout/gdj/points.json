@@ -1,0 +1,433 @@
+{
+  "title": "Cartoon Child 2",
+  "credit": "GDJ; Openclipart lists Source Pixabay",
+  "source": "https://openclipart.org/detail/282747",
+  "download": "https://openclipart.org/download/282747",
+  "license": "CC0 via https://openclipart.org/share",
+  "registration": "Selected by inspecting the unposed original only; before running footwear or skin analysis on this drawing. Each foot and adjoining lower leg are a single visible flat paint, with no ankle seam. The artwork does not show individual toes.",
+  "sourceSha256": "715c007c9fd029b88cb1b2db6716f8a48f18be3e03188eda21ecbc7127bc818e",
+  "imageSize": [
+    426,
+    640
+  ],
+  "rgbSha256": "abc3c4295add7a6dc798da5175ab6c2a760ce7daea9aa6e7a1ee16e83c38b5b4",
+  "bilateralSources": [],
+  "points": [
+    {
+      "label": "bareFoot",
+      "xy": [
+        153,
+        605
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        161,
+        605
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        168,
+        609
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        176,
+        604
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        183,
+        609
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        188,
+        602
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        250,
+        603
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        254,
+        607
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        264,
+        607
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        270,
+        603
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        277,
+        605
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "bareFoot",
+      "xy": [
+        283,
+        602
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        174,
+        577
+      ],
+      "source": "native-path-109",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        259,
+        583
+      ],
+      "source": "native-path-108",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        66,
+        383
+      ],
+      "source": "native-path-21",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        98,
+        378
+      ],
+      "source": "native-path-21",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        348,
+        379
+      ],
+      "source": "native-path-20",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        362,
+        374
+      ],
+      "source": "native-path-20",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        203,
+        265
+      ],
+      "source": "native-path-4",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "skin",
+      "xy": [
+        234,
+        286
+      ],
+      "source": "native-path-4",
+      "rgb": [
+        164,
+        94,
+        77
+      ]
+    },
+    {
+      "label": "garment",
+      "xy": [
+        180,
+        556
+      ],
+      "source": "native-path-32",
+      "rgb": [
+        217,
+        100,
+        56
+      ]
+    },
+    {
+      "label": "garment",
+      "xy": [
+        259,
+        555
+      ],
+      "source": "native-path-25",
+      "rgb": [
+        217,
+        100,
+        56
+      ]
+    },
+    {
+      "label": "garment",
+      "xy": [
+        182,
+        513
+      ],
+      "source": "native-path-22",
+      "rgb": [
+        245,
+        134,
+        52
+      ]
+    },
+    {
+      "label": "garment",
+      "xy": [
+        257,
+        522
+      ],
+      "source": "native-path-22",
+      "rgb": [
+        245,
+        134,
+        52
+      ]
+    },
+    {
+      "label": "garment",
+      "xy": [
+        216,
+        375
+      ],
+      "source": "native-path-15",
+      "rgb": [
+        72,
+        136,
+        123
+      ]
+    },
+    {
+      "label": "garment",
+      "xy": [
+        142,
+        366
+      ],
+      "source": "native-path-19",
+      "rgb": [
+        72,
+        136,
+        123
+      ]
+    },
+    {
+      "label": "hair",
+      "xy": [
+        175,
+        165
+      ],
+      "source": "native-path-2",
+      "rgb": [
+        32,
+        30,
+        30
+      ]
+    },
+    {
+      "label": "hair",
+      "xy": [
+        260,
+        97
+      ],
+      "source": "native-path-2",
+      "rgb": [
+        32,
+        30,
+        30
+      ]
+    },
+    {
+      "label": "empty",
+      "xy": [
+        104,
+        603
+      ],
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "label": "empty",
+      "xy": [
+        208,
+        594
+      ],
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "label": "empty",
+      "xy": [
+        307,
+        607
+      ],
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "label": "empty",
+      "xy": [
+        12,
+        340
+      ],
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  ]
+}

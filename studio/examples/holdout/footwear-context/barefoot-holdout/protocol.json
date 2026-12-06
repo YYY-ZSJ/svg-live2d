@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "status": "registered before any footwear or skin inference on GDJ",
+  "baseline": "ea1a408374638678d486bd44c04635f73a15a730",
+  "setup": "Import full native SVG; structure.analyze first; no manual source identity, no reviewed ankle or skin, no invented geometry. Repeat with the identical RGB, landmark model, ATR probabilities, matching coords and on/off upper-body evidence. Also exercise the raw upstream anime workflow on previously seen Karate girl.",
+  "longEdge": 640,
+  "cases": [
+    "../liftarn-latinbooker",
+    "../rdevries",
+    "../culturalibre",
+    "../arousaland",
+    "../ankle-review/j4p4n",
+    "../ankle-holdout/firkin",
+    "gdj"
+  ],
+  "newSource": "gdj",
+  "development": [
+    "liftarn-latinbooker"
+  ],
+  "registeredPointsSha256": "5892ed6d92d05148fd3786b0fff6b9df0f17f6a9b4f414ae89e3866aad1aea51",
+  "weightsSha256": {
+    "parsing.onnx": "a93a8dac171b5c1fcc53632a8bfc180bfd9759ea69a3e207451bb07f76add54f",
+    "pose.onnx": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "portrait.onnx": "41e67803d308e10c0a9c7adf20af9cf20e71c68b005f04d39a604403916120bd"
+  },
+  "candidateHypothesis": {
+    "evidence": "A different, visible, flat SVG paint matches the proposed shoe in Lab and is consistently classified as bare arm / face in both square and mirrored ATR views, outside detected ankles. Both full paints must have independent visible pixels. Measure and retain the witnesses.",
+    "maxCieLabDistance": 1,
+    "minDominantPixelFractionBoth": 0.65,
+    "minValidCoverageBoth": 0.9,
+    "maxReferenceFractionInsideAnyAnkle": 0.1,
+    "minFootwearPixels": 6,
+    "onlyAction": "Request local review for conflicting footwear candidate. Color and upper-body votes alone cannot positively identify a bare foot or a tissue surface. Keep any explicit confirmation separately."
+  },
+  "successConditions": {
+    "development": "Suppress the 12 previously incorrect positive shoe decisions without claiming they are verified skin.",
+    "newBareFoot": "Report all 12 separately. No false shoe axis or shoe on any bare-foot point. Abstention is recorded separately from a correct other or affirmative skin.",
+    "preservation": "No previous correct true-shoe point becomes wrong or abstains across 3 first-pass shoe sources and 2 archived ankle sources. Report sock, empty, skin and mixed part cases separately.",
+    "scope": "Report sources, subjects and visible SVG paints as well as sampled pixels. No generalization claim beyond these inputs. No unseen challenge based on recolorings or crops."
+  },
+  "reviewer": "author labels on source artwork",
+  "humanOperationSeconds": null
+}
