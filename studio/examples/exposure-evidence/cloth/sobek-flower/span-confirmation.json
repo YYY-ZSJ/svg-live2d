@@ -1,0 +1,31 @@
+{
+  "solverCommit": "a53e487c966007c8fe527c276a21fecdb7ce3a4a",
+  "baselineFreezeSha256": "f025e542621bcb6cb5bfe726b5ecdc3d443835a8c139e4e2d756a4c00446d75e",
+  "source": "sobek-flower",
+  "contact": "left-sleeve",
+  "ruleChange": {
+    "contourMode": "source-span"
+  },
+  "condition": "对先前已见首次结果的独立角色给出一次附加局部假设。算法仅在另一作者的图形上开发；附加条件冻结后再预测。保留原始独立首测与完整作者参考。",
+  "sourceOfHypothesis": "Codex 在原稿真值对照前登记沿既有两侧曲线可否合因为单段的假设。真实用户时间未知。",
+  "score": "沿原作者登记的取景、时间、损伤、1%错位、4像素二值/软欠绘与静止零额外变化，不改衣袖运动及贴花。",
+  "implementationLfSha256": {
+    "exposure-contour.mjs": "28170f9919b71cbcb627bd725e428208db4e868a0ece15c0cb40378c26631066",
+    "exposure-contour-dom.mjs": "1bdabfaf90e04d6f16d7a56b8df9889f1e6cd952672447eb34d8ac3360eb52b5",
+    "exposure.mjs": "8f715f79ed1d3e276c5223e7ee50ab4dc1666a97f4f50cfcafa0e9c68a50ced4",
+    "exposure-commands.mjs": "2c59995d3cbb6810424972e29915310511e04b3319d531041c1d1811a964d8e7",
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "exposure-render.mjs": "c911ae288422f29d98b90e330fd88ef0f54c15b7c84179308c2fb2f5481a41c9",
+    "exposure-composition.mjs": "b9ccecadc93a2a504d5d7a2bea9c55411d6d8166e53853f719d5cd0d1d95dbae",
+    "exposure-input.mjs": "10fb9d27ab7c9d10e5e7eb1f4e5455aec472cf9856f815227f7184685109665b",
+    "exposure-transmission.mjs": "933320cbde832a1069525af24011909fa79f4f9b5a52dfb6be230eeaecf99bfa",
+    "exposure-verification.mjs": "b924f607ea696fba44cf42eb9605c7263afc782d3439f06538e629e1ed15d8ee",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7",
+    "exposure-cubic-span.mjs": "a6519a1bb5ec8609fb0e0ef4ebcfbc462038d727d177ccb958f35e0522385f30",
+    "exposure-panel.mjs": "b729e176ffdded6a5946644da4df4afee0112cdbfe790789b8bec99387e6387f",
+    "test_cloth_patterned.py": "92fdccc2c126663aa738acd4deaabd185f6a19eb28c76ac19eda38e1dfaa5b96",
+    "test_cloth_transfer.py": "9966692e8cb8acc427e8be9ed18b8ec6a7ef8ca57d16afdb4486315987234042"
+  },
+  "outcomePolicy": "拒判仍保留输入计分；超差保留；本角色不用作算法修订依据。"
+}
