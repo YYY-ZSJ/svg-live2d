@@ -106,7 +106,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   addInkPanel(panel,{model,selected,service,preview,dispatch,notify});
   addRegionSkinPanel(panel,{model,selected,dispatch,preview,notify});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
-  continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify});
+  continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify,service});
   picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});
   field('link').onchange=continuation;
   const limbHost=document.createElement('div');host.append(limbHost);

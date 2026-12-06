@@ -1,6 +1,7 @@
 import {segmentPolyline,distanceToChord} from './eye-fit.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {sourceSpaces} from './binding-anchors.mjs';
+import {applyHairMaterials,hairMaterialField} from './hair-material-review.mjs';
 
 const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -72,6 +73,7 @@ export function bindContinuation(model,cmd){
   const s=model.structure,c=s?.connections?.find(r=>r.id===cmd.id);
   if(!c||c.type!=='strand-continuation'||c.status!=='confirmed')throw Error('请先局部确认需要绑定的发束连接');
   if(c.review?.sourceFingerprint!==sourceFingerprint(model))throw Error('续线确认的原稿已改变，请重新分析和复核当前端点');
+  if(cmd.materialsOnly===true)return applyHairMaterials(model,c);
   if(!['part','owner'].includes(cmd.root))throw Error('请选择第一段或第二段作为发根一侧');
   const parts=[c.part,c.owner].map(id=>s.parts.find(p=>p.id===id));
   if(parts.some(p=>!p||p.status==='rejected'||!['hair','strand'].includes(p.kind)))throw Error('请先将两个绘图片段复核为发束');
@@ -85,23 +87,37 @@ export function bindContinuation(model,cmd){
   }
   if(cmd.root==='owner')parts.reverse();
   const targets=parts.flatMap(p=>p.targets);
+  const materials=c.review?.materials,materialField=hairMaterialField(model,materials);
+  const fills=materials?.selected?.map(r=>r.target)??[];
   if(new Set(targets).size!==targets.length)throw Error('连接两端引用了同一绘图，请先将需要独立运动的可见表面分片');
   const [,,w,h]=model.view,[px,py]=s.reference?.pixelSize??[w,h];
   const tolerance=cmd.tolerance??Math.max(w/px,h/py)/2;
   if(!Number.isFinite(tolerance)||tolerance<=0)throw Error('续线须使用正的静止 SVG 拟合误差');
-  const spine=continuationSpine(s,c,cmd.root,tolerance);
+  let spine=continuationSpine(s,c,cmd.root,tolerance);
+  let axisEvidence;
+  if(cmd.axis!=null){
+    if(!Array.isArray(cmd.axis)||cmd.axis.length!==2||!cmd.axis.every(validPoint)||
+       distance(...cmd.axis)<=tolerance||!cmd.axisNote?.trim())throw Error('人工驱动轴需要静止 SVG 中两个不同的点及复核依据');
+    const [a,b]=cmd.axis;
+    spine=[a,[(a[0]+b[0])/2,(a[1]+b[1])/2],b];
+    axisEvidence={axis:structuredClone(cmd.axis),source:'operator',note:cmd.axisNote.trim()};
+  }
   const id='continuation/'+c.id,param=cmd.parameter??'hairMotion',gain=cmd.gain??1;
   if(!Number.isFinite(gain))throw Error('续线驱动系数必须是有限数');
-  const evidence={continuation:c.id,source:'reviewed-visible-contours-and-inferred-cubic',root:cmd.root,sourceFingerprint:c.review.sourceFingerprint};
+  const evidence={continuation:c.id,source:'reviewed-visible-contours-and-inferred-cubic',root:cmd.root,
+    sourceFingerprint:c.review.sourceFingerprint,...(axisEvidence?{controlAxis:axisEvidence}:{})};
   const commands=detachContinuation(model.rig,c.id);
   if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,default:0,unit:'°'}});
   if((model.rig.curves??[]).some(r=>r.id===id&&r.evidence?.continuation!==c.id))throw Error('已有其他曲线使用此 ID '+id);
   commands.push({op:'curve.set',fit:true,fitTargets:targets,value:{id,target:targets[0],spine,space:'svg-rest',tolerance,
+    ...(materialField?{materialField}:{}),
     controls:[{u:0,drivers:[]},{u:.5,drivers:[{parameter:param,gain:gain/2}]},{u:1,drivers:[{parameter:param,gain}]}],evidence}});
-  for(const target of targets.slice(1)){
+  for(const target of [...targets.slice(1),...fills]){
     const linkId=id+'/paint/'+target;
     if((model.rig.meshLinks??[]).some(l=>l.id===linkId&&l.evidence?.continuation!==c.id))throw Error('已有其他材质使用此 ID '+linkId);
-    commands.push({op:'meshLink.set',value:{id:linkId,sourceKind:'curve',source:id,target,evidence}});
+    const fill=fills.includes(target);
+    commands.push({op:'meshLink.set',value:{id:linkId,sourceKind:'curve',source:id,target,
+      evidence:fill?{...evidence,materialRole:'paired-fill'}:evidence,...(fill?{render:'path'}:{})}});
   }
   return commands;
 }

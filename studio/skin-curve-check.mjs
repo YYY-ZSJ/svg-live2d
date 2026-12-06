@@ -34,6 +34,7 @@ export function checkCurveDefinitions(rig,index,checkCage) {
       require(typeof trim==='object'&&!Array.isArray(trim)&&Object.entries(trim).every(([key,rail])=>
         ['start','end'].includes(key)&&Array.isArray(rail)&&rail.length>=2&&rail.every((p,i)=>pair(p)&&(!i||Math.hypot(p[0]-rail[i-1][0],p[1]-rail[i-1][1])>1e-8))),'材料静止分界需要有效折线');
     }
+    if(c.materialField)require(!c.sheet&&!c.parent&&!curves.some(k=>k.parent?.id===c.id),'二维材质域使用独立曲线；主子束应使用共同分叉曲面');
     if(c.parent)require(Boolean(c.sheet)===Boolean(byId.get(c.parent.id)?.sheet),'独立绘片与共同材料不能直接共用曲线截面');
     require(!(rig.skins??[]).find(s=>s.target===c.target)?.mesh,'同一目标的曲线和手绘网格只能选一个');
     function separate(n){for(const child of n.slice(2).filter(Array.isArray)){require(!targets.has(child[1].id),'互相穿插的发束需要独立绘制片段');separate(child);}}

@@ -1,3 +1,5 @@
+import {makeHairMaterialField} from './hair-material-field.mjs';
+
 // Curves explicitly bound to the same continuous painted SVG share one tessellation.
 // Separate objects keep their own SVG compositing even if their geometry or paint matches.
 const epsilon=1e-8;
@@ -77,7 +79,9 @@ export function makeCurveSheets(items) {
     if(!groups.has(target))groups.set(target,[]);
     groups.get(target).push(r);
   }
-  return new Map([...groups].map(([id,members])=>[id,makeSheet(members)]));
+  const merged=new Map([...groups].map(([id,members])=>[id,makeSheet(members)]));
+  for(const r of items.values())if(r.source.materialField)merged.set(r.source.target,makeHairMaterialField(r));
+  return merged;
 }
 
 function makeSheet(members) {

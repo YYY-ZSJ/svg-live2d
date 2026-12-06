@@ -2,15 +2,26 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {element} from './svg-dom.mjs';
 import {restImage} from './structure-rest-image.mjs';
 import {exclusiveContinuation,visibleConnectionEnds} from './hair-continuation.mjs';
+import {mountHairMaterialPanel} from './hair-material-panel.mjs';
 
-export function mountContinuationPanel(host,{model,connection,parameter,note,dispatch,preview,notify}){
+export function mountContinuationPanel(host,{model,connection,parameter,note,dispatch,preview,notify,service}){
   const box=document.createElement('fieldset');host.append(box);
   box.innerHTML='<legend>遮挡后的发束连接</legend><div data-hair-picture></div><output></output><label>发根所在片段<select aria-label="发根所在片段"><option value="part">第一段</option><option value="owner">第二段</option></select></label><button data-hair-preview>预览续线绑定</button><button data-hair-bind>确认并绑定两段</button><button data-hair-withdraw>撤回连接及绑定</button>';
   const orient=box.querySelector('select'),picture=box.querySelector('[data-hair-picture]'),status=box.querySelector('output');
+  const axis=document.createElement('details');box.insertBefore(axis,box.querySelector('[data-hair-preview]'));
+  axis.innerHTML='<summary>手动指定驱动轴</summary><label>轴根（静止 SVG 坐标 x, y）<input data-axis-root></label><label>轴梢（静止 SVG 坐标 x, y）<input data-axis-tip></label>';
+  const axisFields=[axis.querySelector('[data-axis-root]'),axis.querySelector('[data-axis-tip]')];
+  const materials=mountHairMaterialPanel(box,{model,connection,note,service,preview,dispatch,notify});
   let revision=-1,shown;
   function refresh(){
     const m=model(),c=connection();box.hidden=c?.type!=='strand-continuation';if(box.hidden)return;
-    if(revision===m.revision&&c===shown)return;revision=m.revision;shown=c;
+    materials();
+    if(revision===m.revision&&c===shown)return;
+    if(shown?.id!==c.id){
+      const prior=m.rig.curves?.find(r=>r.evidence?.continuation===c.id)?.evidence?.controlAxis;
+      axisFields.forEach((el,i)=>el.value=prior?.axis[i].join(', ')??'');
+    }
+    revision=m.revision;shown=c;
     const traces=c.review?.visibleContours??visibleConnectionEnds(m.structure,c)??[];
     const candidates=m.structure.connections.filter(v=>v!==c&&exclusiveContinuation(v,c));
     const configured=m.rig.curves?.find(v=>v.evidence?.continuation===c.id);
@@ -35,6 +46,10 @@ export function mountContinuationPanel(host,{model,connection,parameter,note,dis
   function command(){
     const c=connection(),m=model();
     const bind={op:'structure.bindConnection',id:c.id,root:orient.value,parameter:parameter()};
+    if(axisFields.some(el=>el.value.trim())){
+      bind.axis=axisFields.map(el=>el.value.trim().split(/[,，\s]+/u).map(Number));
+      bind.axisNote=note();
+    }
     const confirm={op:'structure.connection',id:c.id,status:'confirmed',note:note()};
     const commands=[];
     if(c.nativePairScope)for(const id of [c.part,c.owner]){

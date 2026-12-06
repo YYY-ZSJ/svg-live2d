@@ -139,7 +139,7 @@ export function mountModeling(svg,model,pixelRatio) {
       r.appearance??=selectorAppearance(svg,r.node);
     }
     for (const c of curves.items.values()){
-      if(c.source.sheet)continue;
+      if(c.source.sheet||c.source.materialField)continue;
       const r=byId.get(c.source.target);
       r.curve=c;
       r.skin={...r.skin,mesh:curveMesh(r,c.mesh)};

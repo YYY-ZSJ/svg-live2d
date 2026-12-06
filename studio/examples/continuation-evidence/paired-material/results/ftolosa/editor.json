@@ -1,0 +1,47 @@
+{
+  "measurementSuggested": "path180",
+  "prechecked": [
+    "path180"
+  ],
+  "operatorConfirmed": [
+    "path180"
+  ],
+  "sourcePrerequisites": {
+    "selectedForeground": "front",
+    "acceptedHairPair": "hair/9dd11bf1faf6ba18c801325f",
+    "materialOwnerInputToAnalyzer": false,
+    "pairScore": {
+      "accepted": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 0,
+        "falsePairs": [],
+        "misses": []
+      },
+      "withAlternatives": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 0,
+        "falsePairs": [],
+        "misses": []
+      }
+    },
+    "firstFailedBind": "闭合中线需分段或手动指定截面",
+    "subsequentOperatorAxis": [
+      [
+        207.34588623046872,
+        291.5487060546875
+      ],
+      [
+        58.956354824986164,
+        349.28180455769416
+      ]
+    ]
+  },
+  "unchangedCurveDriversAndGain": true,
+  "draftUndoRedoReopen": true,
+  "staleEvidence": "工程版本有变，请重新测量填色",
+  "invalidOwner": "填色缺少独立的原画边缘证据 ink-0",
+  "conflictingBindingRollback": "绘片已有独立材质绑定 path180",
+  "svgUnchanged": true
+}

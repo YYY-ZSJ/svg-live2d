@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "basis": "native-two-sided-fill-contribution",
+  "connection": "hair/450c7f0adb9cca64dbf5e888",
+  "ink": [
+    "ink-5",
+    "ink-10"
+  ],
+  "sourceFingerprint": "de5c4d52579465d3a47058d2662b7ce0b858fa26fa23daaaa340b7a4da5eaf18",
+  "sourceRevision": 9,
+  "pixelSize": [
+    864,
+    634
+  ],
+  "inkBounds": [
+    88.93613425925925,
+    139.94700315457413,
+    167.37980324074073,
+    258.90195583596216
+  ],
+  "gridCells": 14,
+  "suggested": null,
+  "candidates": [
+    {
+      "target": "path3890",
+      "support": [
+        {
+          "eligible": 160,
+          "edgeAndVisibleFill": 28,
+          "fraction": 0.175
+        },
+        {
+          "eligible": 102,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0.0
+        }
+      ],
+      "minimumShare": 0.0,
+      "bounds": [
+        100.92752314814814,
+        180.93148264984228,
+        135.4027662037037,
+        243.40782334384858
+      ],
+      "pins": []
+    }
+  ]
+}

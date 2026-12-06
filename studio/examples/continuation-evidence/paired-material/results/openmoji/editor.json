@@ -1,0 +1,20 @@
+{
+  "measurementSuggested": "native-path-1",
+  "prechecked": [
+    "native-path-1"
+  ],
+  "operatorConfirmed": [
+    "native-path-1"
+  ],
+  "sourcePrerequisites": {
+    "selectedForeground": "front",
+    "acceptedHairPair": "hair/724a13267299d5b63b703040",
+    "source": "c194497 reviewed source pair"
+  },
+  "unchangedCurveDriversAndGain": true,
+  "draftUndoRedoReopen": true,
+  "staleEvidence": "工程版本有变，请重新测量填色",
+  "invalidOwner": "填色缺少独立的原画边缘证据 ink-0",
+  "conflictingBindingRollback": "绘片已有独立材质绑定 native-path-1",
+  "svgUnchanged": true
+}

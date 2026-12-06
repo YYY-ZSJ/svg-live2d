@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "basis": "native-two-sided-fill-contribution",
+  "connection": "hair/9dd11bf1faf6ba18c801325f",
+  "ink": [
+    "ink-0",
+    "ink-1"
+  ],
+  "sourceFingerprint": "4b7b942f475f6a87c51b4b23e6db3b5e0f9b061829dd08f321b2be807d5da9db",
+  "sourceRevision": 3,
+  "pixelSize": [
+    611,
+    864
+  ],
+  "inkBounds": [
+    58.455868139232194,
+    263.74015748031496,
+    215.63720246916765,
+    389.76377952755905
+  ],
+  "gridCells": 14,
+  "suggested": "path180",
+  "candidates": [
+    {
+      "target": "path180",
+      "support": [
+        {
+          "eligible": 211,
+          "edgeAndVisibleFill": 204,
+          "fraction": 0.96682
+        },
+        {
+          "eligible": 93,
+          "edgeAndVisibleFill": 80,
+          "fraction": 0.86022
+        }
+      ],
+      "minimumShare": 0.86022,
+      "bounds": [
+        58.455868139232194,
+        265.03937007874015,
+        215.63720246916765,
+        389.76377952755905
+      ],
+      "pins": [
+        [
+          186.40927,
+          305.96457
+        ],
+        [
+          191.60535,
+          315.05906
+        ]
+      ]
+    },
+    {
+      "target": "path4507",
+      "support": [
+        {
+          "eligible": 211,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0
+        },
+        {
+          "eligible": 93,
+          "edgeAndVisibleFill": 23,
+          "fraction": 0.24731
+        }
+      ],
+      "minimumShare": 0,
+      "bounds": [
+        96.12742760673738,
+        267.6377952755906,
+        184.46073946157713,
+        344.29133858267716
+      ],
+      "pins": []
+    }
+  ]
+}
