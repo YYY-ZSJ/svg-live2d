@@ -1,0 +1,3 @@
+*.svg -text
+*.json text eol=lf
+*.png -text

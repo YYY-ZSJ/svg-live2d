@@ -18,8 +18,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check_case(work,key,entry,render):
-    folder=ROOT/key;svg=folder/entry['original'];ref_file=folder/'reference.json';png=folder/'original.png'
+def check_case(work,key,entry,render,registry_dir=ROOT):
+    folder=registry_dir/key;svg=folder/entry['original'];ref_file=folder/'reference.json';png=folder/'original.png'
     assert digest(svg.read_bytes())==entry['originalSha256']
     assert digest(ref_file.read_bytes())==entry['referenceSha256']
     assert digest(png.read_bytes())==entry['pngFileSha256']
@@ -29,6 +29,7 @@ def check_case(work,key,entry,render):
     points=[tuple(p) for row in ref['samples'].values() for p in row]
     w,h=art.size
     assert len(set(points))==len(points)==entry['scoredPoints'] and len(points)>=40
+    assert {label:len(row) for label,row in ref['samples'].items()}==entry['sampleCounts']
     assert all(0<=x<w and 0<=y<h for x,y in points)
     assert len(ref['seeds'])<=4 and all([x,y] in ref['samples'][label] for label,x,y in ref['seeds'])
     if render:
@@ -45,10 +46,11 @@ def check_case(work,key,entry,render):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--render',action='store_true',help='Render the original white-background SVG and its native paint-ID pass offline')
-    args=parser.parse_args();registry=json.loads((ROOT/'freeze.json').read_bytes())
+    parser.add_argument('--registry',type=Path,default=ROOT/'freeze.json',help='Load another source-only cohort with the same reference format')
+    args=parser.parse_args();registry=json.loads(args.registry.read_bytes())
     cases=registry['cases']
     assert len({v['author'].casefold() for v in cases.values()})==len({v['originalSha256'] for v in cases.values()})==5
     with tempfile.TemporaryDirectory() as tmp:
-        counts={key:check_case(Path(tmp),key,entry,args.render) for key,entry in cases.items()}
+        counts={key:check_case(Path(tmp),key,entry,args.render,args.registry.parent) for key,entry in cases.items()}
     assert sum(counts.values())==registry['registeredPoints']
     print(json.dumps({'authors':len(cases),'points':counts,'total':sum(counts.values()),'sourceRenderChecked':args.render}))

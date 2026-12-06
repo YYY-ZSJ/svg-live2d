@@ -1,0 +1,220 @@
+{
+  "protocol": "后续五位作者材质实验 5b 的原稿登记，沿用 docs/结构验收.md v1 的采样、动作、相机、指标与上限。首批单列。",
+  "referenceAssessor": "Codex static visual review, author-supplied artwork only",
+  "modelFreezeCommit": null,
+  "autoThreshold": null,
+  "algorithmRegistration": "本清单封存原画标注和实验条件。评分者另行预注册方法、权重、代码、材料确认传播及阈值，绑定本清单的提交后才能生成预测。",
+  "gates": {
+    "equalAuthorCorrectAtLeast": 0.8,
+    "equalAuthorWrongAtMost": 0.08,
+    "eachAuthorCorrectAtLeast": 0.65,
+    "reviewLimit": 4,
+    "reviewOutsideCorrectAtLeast": 0.85,
+    "reviewOutsideWrongAtMost": 0.05,
+    "occlusionPrecisionAndRecallAtLeast": 0.8
+  },
+  "camera": "Original SVG view, white background, long side 640 px, no crop or mirror. Relation and motion coordinates below refer to this raster.",
+  "inputModes": [
+    "authoritative source SVG with any existing labels",
+    "rendered RGB plus anonymized paint IDs",
+    "flattened RGB only"
+  ],
+  "fitToCohort": false,
+  "referenceOnOriginalHiddenShape": false,
+  "humanTimeAvailable": false,
+  "humanCorrectionSeconds": null,
+  "caseSelection": "五名原仓库及前批均未收录的 Openclipart 画师。每人一幅独立单人全身原稿。对照作品号、作者、已有源文件以及原图外观；排除疑似同模板的候选。按原画选择，登记者未运行、读取材质模型预测。",
+  "actionKeys": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      6
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1.5,
+      -6
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "sampleNormalization": "Original files and RGB pixels use raw bytes. JSON references fixed UTF-8 / LF. Program hashes normalize CRLF to LF.",
+  "codeSha256": {},
+  "weightsSha256": {},
+  "cases": {
+    "mairin": {
+      "author": "mairin",
+      "work": "Summer Girl",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/4736/summer-girl-by-mairin",
+      "download": "https://openclipart.org/download/4736",
+      "original": "original.svg",
+      "originalSha256": "aa663c12d44dbc44259432f7e43ceaa5f725863b4632952996d9ac667aff891f",
+      "referenceSha256": "a26a88d31ad87492ffdffd7be1d4641baca44dc805e0ed76ad05c73c7c9de84e",
+      "scoredPoints": 63,
+      "sampleCounts": {
+        "hair": 12,
+        "face": 10,
+        "skin": 15,
+        "clothing": 14,
+        "accessory": 5,
+        "background": 7
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        200.0,
+        333.33
+      ],
+      "rasterSize": [
+        384,
+        640
+      ],
+      "rgbSha256": "704352acfa4a85775662bd78952b0a85da13944343c321f71065586b647177bd",
+      "pngFileSha256": "7225515976f3cc76027abae3db512f5f3a5b0537e7e57fd747b33ea043fb06a5",
+      "nativeDrawables": 58
+    },
+    "frankes": {
+      "author": "frankes",
+      "work": "Comic Girl Tini at School",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/190242/comic-girl-tini-at-school",
+      "download": "https://openclipart.org/download/190242",
+      "original": "original.svg",
+      "originalSha256": "1c458b2dc0b2ec6fe79dfe54515d6eda80ec13576b5c07ad734da51eb780c06a",
+      "referenceSha256": "db0f8f466b45b97f851022a88d662f9f75b652b40c070e988918fb9954ac5f7e",
+      "scoredPoints": 62,
+      "sampleCounts": {
+        "hair": 10,
+        "face": 12,
+        "skin": 8,
+        "clothing": 15,
+        "accessory": 10,
+        "background": 7
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        245.23,
+        325.48
+      ],
+      "rasterSize": [
+        482,
+        640
+      ],
+      "rgbSha256": "9c73afb7af08aa86320ce1a1eb1bb001ca7eec140931e98ffbb37cab660ee462",
+      "pngFileSha256": "23500a3779cbf698a01e413091539d2f03c2ee04607f717af33c19553cacbfae",
+      "nativeDrawables": 62
+    },
+    "anarres": {
+      "author": "anarres",
+      "work": "A cartoon person",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/184026/a-cartoon-person",
+      "download": "https://openclipart.org/download/184026",
+      "original": "original.svg",
+      "originalSha256": "dcbb1ee8d26a129da9ae2e4bca8ff056ebfc080d907e0714fbe7b0130c26c69d",
+      "referenceSha256": "6ae4591bc3ebe6c4e09cfbede3d762a8f1b3c1fd0e6bbd3ac565980bcd5389c2",
+      "scoredPoints": 61,
+      "sampleCounts": {
+        "hair": 12,
+        "face": 12,
+        "skin": 7,
+        "clothing": 16,
+        "accessory": 7,
+        "background": 7
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        493.89,
+        903.23
+      ],
+      "rasterSize": [
+        350,
+        640
+      ],
+      "rgbSha256": "08e1fe449d2743ddca073a22579f94e2a990417587e909458037eafd384948ca",
+      "pngFileSha256": "4d627734793af7002fd19b754bea6d8f549d88ba6faac7776f9d64a2dc0e0dcb",
+      "nativeDrawables": 22
+    },
+    "olku": {
+      "author": "OlKu",
+      "work": "witch flying on a broom",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/202132/witch-flying-on-a-broom",
+      "download": "https://openclipart.org/download/202132",
+      "original": "original.svg",
+      "originalSha256": "b5940230514b9a57a6e2fb6bf82b6add4051ada4d0a2f1fab4298a8265d4766a",
+      "referenceSha256": "be1009faee1a4a2fccae726e0f39fc43b4aa3a551e50f9cb4e397c1e0f157132",
+      "scoredPoints": 55,
+      "sampleCounts": {
+        "hair": 11,
+        "face": 6,
+        "skin": 11,
+        "clothing": 9,
+        "accessory": 10,
+        "background": 8
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        800.0,
+        468.0
+      ],
+      "rasterSize": [
+        640,
+        374
+      ],
+      "rgbSha256": "d7e3a9e39ba4a9b82cae368e6aaff305322128b573fead04a37ce843e31a74ee",
+      "pngFileSha256": "42a4301fc1caa9b7f78418393eb8a03656e5f194da69e25dacfc593a230e3a2b",
+      "nativeDrawables": 196
+    },
+    "barnheartowl": {
+      "author": "barnheartowl",
+      "work": "Girl in pigtails sitting at student desk",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "sourceUrl": "https://openclipart.org/detail/216910/girl-in-pigtails-sitting-at-student-desk",
+      "download": "https://openclipart.org/download/216910",
+      "original": "original.svg",
+      "originalSha256": "a394a354f889fda1f826a0b47b9bc1fd480c94905e3a86e2f717d216087cd27e",
+      "referenceSha256": "b601001ce294eb57230b0b0227efd3bd2d56f4d3e8940b7e6ea31c8804175d29",
+      "scoredPoints": 71,
+      "sampleCounts": {
+        "hair": 12,
+        "face": 9,
+        "skin": 14,
+        "clothing": 16,
+        "accessory": 12,
+        "background": 8
+      },
+      "svgViewBox": [
+        0.0,
+        0.0,
+        421.06938,
+        677.10713
+      ],
+      "rasterSize": [
+        398,
+        640
+      ],
+      "rgbSha256": "a873331d87ced6040b1f6e476ec9b7ec8951919553f479d8d74fc7da98b74ed5",
+      "pngFileSha256": "eebafc95563289d6d3968b016c3e7b0cef361d1605a8787b4053c11f2f0ef16f",
+      "nativeDrawables": 165
+    }
+  },
+  "registeredPoints": 312
+}
