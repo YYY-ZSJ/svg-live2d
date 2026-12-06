@@ -306,7 +306,8 @@ $('applyStyle').onclick=safe(()=>dispatch({op:'style',id:selected,name:'fill',va
 $('swatch').oninput=()=>{$('fill').value=$('swatch').value;};
 $('drawing').onclick=safe(e=>{
   if(!editor||playing)return;
-  const id=pickedSource(drawing.svg,e,session.index),multi=e.shiftKey||e.ctrlKey||e.metaKey;
+  const multi=e.shiftKey||e.ctrlKey||e.metaKey;
+  const id=pickedSource(drawing.svg,e,session.index,showHandle&&!draftModel&&!multi);
   if(!id)return;
   const path=session.index.get(id);
   if(showHandle&&!draftModel&&!multi&&path?.[0]==='path')

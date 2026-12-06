@@ -11,8 +11,22 @@ export const foldAreaTolerance=1e-8;
 const edgeKey=(a,b)=>Math.min(a,b)+','+Math.max(a,b);
 const pickRegions=new WeakMap();
 
+// A <use> retargets pointer events to itself. Query its authored children in the winning
+// triangle's actual transform so the browser also resolves strokes, clip paths and paint order.
+function pickedChild(svg,instance,sourceId,point,index) {
+  const source=svg.getElementById(sourceId);
+  if(!source?.children.length)return sourceId;
+  const sample=source.cloneNode(true);
+  instance.after(sample);
+  try{
+    const leaf=svg.ownerDocument.elementsFromPoint(point.x,point.y)
+      .find(n=>sample.contains(n)&&index.has(n.id));
+    return leaf?.id??sourceId;
+  }finally{sample.remove();}
+}
+
 // SVG masks affect paint, but SVG hit testing also returns transparent parts of masked copies.
-export function pickedSource(svg,event,index) {
+export function pickedSource(svg,event,index,editChildren=false) {
   const target=crossingHit(svg,event);
   const crossed=target.getAttribute?.('data-studio-crossing-source');
   if(crossed&&index.has(crossed))return crossed;
@@ -24,7 +38,8 @@ export function pickedSource(svg,event,index) {
     const region=pickRegions.get(hit);
     if(!region){if(index.has(hit.id))return hit.id;continue;}
     const screen=region.piece.getScreenCTM();
-    if(screen&&region.polygon.isPointInFill(point.matrixTransform(screen.inverse())))return region.source;
+    if(screen&&region.polygon.isPointInFill(point.matrixTransform(screen.inverse())))
+      return editChildren?pickedChild(svg,hit,region.source,point,index):region.source;
   }
   return null;
 }
