@@ -28,7 +28,7 @@ const groups=[
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? clipInstance? expectSelectionSequence?','transport':'time playing mode?'};
-const visionOps={'structure.ridgePaint':'review','structure.surfaceSpan':'points pixelSize?','structure.rgbPairs':'pixelSize? point? method?','structure.measurePairMaterials':'connection pixelSize?', 'structure.nativePairs':'foreground? whole? pixelSize? view?',
+const visionOps={'structure.ridgePaint':'review','structure.surfaceSpan':'points pixelSize?','structure.rgbPairs':'pixelSize? point? method?','structure.measurePairMaterials':'connection pixelSize?', 'structure.nativePairs':'foreground? whole? pixelSize? view? authoredOutlines?',
   'structure.motionTargets':'kind region limit?','structure.sampleSource':'points pixelSize?','crossing.measureCoverage':'rule width height','structure.footwearReview':'','structure.limbMeasure':'terminals? points? localSpan? visibleOverlap?','structure.vision':'hairMode?','structure.animeVision':'hairMode?','structure.animeRefine':'withoutExpert? fusion? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide? fusion?','structure.reviewPaint':'method?','structure.nativeMeasure':'materials? borderDepth? side?'};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','clipContours','resources','replay','replayIdentity','auditMotion','reviewStructure','sourceStroke','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];

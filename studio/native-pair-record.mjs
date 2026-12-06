@@ -38,6 +38,12 @@ export function importNativePairs(model,index,report){
        c.part!==owners.get(c.ends[0][0])||c.owner!==owners.get(c.ends[1][0])||!['inferred','alternative'].includes(c.hypothesis))
       throw Error('连接未引用本次检查中的两个可见源端');
     for(const [id,end] of c.ends)if(!traces.find(t=>t.id===id)?.endpointPaint[end])throw Error('所引端点没有观察到原画贡献');
+    if(c.outlineWitnesses!==undefined){
+      if(!Array.isArray(c.outlineWitnesses)||!c.outlineWitnesses.length||!c.outlineWitnesses.every(w=>
+        index.get(w.source)?.[0]==='path'&&Number.isSafeInteger(w.subpath)&&w.subpath>=0&&Number.isFinite(w.fitMaxPx)&&w.fitMaxPx>=0&&
+        Number.isFinite(w.arcLengthPx)&&w.arcLengthPx>0&&[w.visibleRunPx,w.endOffsetsPx,w.visibleMaximumBorderDistancePx].every(pair)))
+        throw Error('色片边界记录缺少源路径、对应子路径或双端实测');
+    }else if(c.outlinePath)throw Error('分段续线缺少实际色片边界依据');
   }
   const prior=s.connections??[],byId=new Map(prior.map(v=>[v.id,v])),fresh=new Set(connections.map(c=>c.id));
   const kept=prior.filter(c=>!fresh.has(c.id)&&(c.nativePairScope!==scope||c.review));

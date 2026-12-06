@@ -18,7 +18,9 @@ function sameObservation(a,i,b,j){
 export function validContinuation(c){
   return Array.isArray(c.ends)&&c.ends.length===2&&c.ends.every(p=>Array.isArray(p)&&p.length===2&&
     (Number.isSafeInteger(p[0])||typeof p[0]==='string')&&[0,1].includes(p[1]))&&
-    String(c.ends[0][0])!==String(c.ends[1][0])&&Array.isArray(c.cubic)&&c.cubic.length===4&&c.cubic.every(validPoint);
+    String(c.ends[0][0])!==String(c.ends[1][0])&&Array.isArray(c.cubic)&&c.cubic.length===4&&c.cubic.every(validPoint)&&
+    (!Object.hasOwn(c,'outlinePath')||Array.isArray(c.outlinePath)&&c.outlinePath.length>=2&&c.outlinePath.length<=2048&&
+      c.outlinePath.every(validPoint)&&distance(c.outlinePath[0],c.cubic[0])<1e-6&&distance(c.outlinePath.at(-1),c.cubic[3])<1e-6);
 }
 
 export function exclusiveContinuation(a,b){
@@ -57,7 +59,7 @@ export function continuationSpine(structure,c,root,tolerance){
   if(!Array.isArray(cubic)||cubic.length!==4||!cubic.every(validPoint)||
     distance(a.at(-1),cubic[0])>tolerance||distance(b[0],cubic[3])>tolerance)
     throw Error('隐藏候选曲线与当前可见端点未相接，请重新核对本处连接');
-  const inner=segmentPolyline({from:a.at(-1),c1:cubic[1],c2:cubic[2],end:b[0]},tolerance,true).slice(1,-1);
+  const inner=(c.outlinePath??segmentPolyline({from:a.at(-1),c1:cubic[1],c2:cubic[2],end:b[0]},tolerance,true)).slice(1,-1);
   const all=[...a,...inner,...b].filter((p,i,points)=>!i||distance(p,points[i-1])>1e-8);
   if(all.length<3)throw Error('可见两段不足以建立中线');
   return root==='owner'?all.reverse():all;
@@ -104,7 +106,7 @@ export function bindContinuation(model,cmd){
   }
   const id='continuation/'+c.id,param=cmd.parameter??'hairMotion',gain=cmd.gain??1;
   if(!Number.isFinite(gain))throw Error('续线驱动系数必须是有限数');
-  const evidence={continuation:c.id,source:'reviewed-visible-contours-and-inferred-cubic',root:cmd.root,
+  const evidence={continuation:c.id,source:c.outlineWitnesses?.length?'reviewed-strokes-and-authored-fill-boundary':'reviewed-visible-contours-and-inferred-cubic',root:cmd.root,
     sourceFingerprint:c.review.sourceFingerprint,...(axisEvidence?{controlAxis:axisEvidence}:{})};
   const commands=detachContinuation(model.rig,c.id);
   if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,default:0,unit:'°'}});

@@ -3,6 +3,7 @@ import {relativeSpace,sampleAlpha} from './exposure-render.mjs';
 import {pathSegments} from './path-data.mjs';
 import {endpointClearancePx} from './source-stroke-ends.mjs';
 import {nativeStrokeSampling} from './source-stroke-record.mjs';
+import {edgeNeighborhood,sourceEffect} from './source-fill-outlines.mjs';
 
 const definitions='defs,mask,clipPath,pattern,symbol,marker';
 const maxMasks=160,maxReports=6;
@@ -39,10 +40,10 @@ function enters(front,grid,e){
   return before&&after;
 }
 
-export async function discoverStrokeFronts(svg,grid,{boxInSvg,reused}){
+export async function discoverStrokeFronts(svg,grid,{boxInSvg,reused,authoredOutlines=false}){
   const ends=strokeEnds(svg,grid,reused),rows=[],unique=new Map();let checked=0;
   for(const node of svg.querySelectorAll(shapes)){
-    if(!node.id||node.closest(definitions)||reused(node,svg))continue;
+    if(!node.id||node.closest(definitions)||reused(node,svg)||authoredOutlines&&sourceEffect(node))continue;
     if(node.localName!=='g'&&getComputedStyle(node).fill==='none')continue;
     const [l,t,r,b]=boxInSvg(svg,node),pad=endpointClearancePx*grid.step;
     const nearby=ends.filter(e=>!node.contains(e.node)&&(e.node.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)&&
@@ -50,7 +51,9 @@ export async function discoverStrokeFronts(svg,grid,{boxInSvg,reused}){
     if(new Set(nearby.map(e=>e.node)).size<2)continue;
     if(++checked>maxMasks)throw Error('整图需要检查的前件超过 '+maxMasks+' 个，请使用指定前件检查');
     const alpha=await sampleAlpha(svg,svg,grid,[node]);
-    const hits=nearby.filter(e=>enters(alpha,grid,e));
+    const hits=nearby.filter(e=>enters(alpha,grid,e)||authoredOutlines&&
+      edgeNeighborhood(e.p,grid,endpointClearancePx,i=>alpha[i]>=nativeStrokeSampling.coveredAlpha)&&
+      edgeNeighborhood(e.p,grid,endpointClearancePx,i=>alpha[i]<nativeStrokeSampling.coveredAlpha));
     const targets=new Set(hits.map(e=>e.node));
     if(targets.size<2)continue;
     const coveredMask=alpha.map(a=>a>=nativeStrokeSampling.coveredAlpha?1:0);

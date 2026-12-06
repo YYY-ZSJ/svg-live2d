@@ -96,6 +96,8 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     }
     if(operation==='structure.nativePairs'){
       const size=options.pixelSize??768;
+      if(options.authoredOutlines!==undefined&&typeof options.authoredOutlines!=='boolean')throw Error('authoredOutlines 应为布尔值');
+      if(options.authoredOutlines)args.push('--authored-outlines');
       if(!Number.isInteger(size)||size<16||size>2048)throw Error('原稿测量长边应为 16 至 2048 像素');
       if(options.whole===true){
         if(options.foreground!=null||options.view!=null)throw Error('整图检索不接受指定前件或裁切范围');

@@ -11,6 +11,7 @@ export function mountSourceStrokePanel({host,model,selected,select,dispatch,prev
   const refreshRidges=mountRidgePanel({host,model,select,dispatch,service,notify,size:()=>el('size').valueAsNumber});
   const refreshSpans=mountSurfaceSpanPanel({host,model,select,dispatch,service,notify});
   if(document.body.dataset.live==='true'){
+    const guide=document.createElement('input'),label=document.createElement('label');guide.type='checkbox';label.append(guide,'核对现有色片的轮廓');el('measure').after(label);
     const pairs=document.createElement('button');pairs.textContent='从前件两侧的原稿端点寻找配对';
     el('measure').after(pairs);
     const scan=document.createElement('button'),choice=document.createElement('select'),record=document.createElement('button');
@@ -20,7 +21,7 @@ export function mountSourceStrokePanel({host,model,selected,select,dispatch,prev
     scan.onclick=async()=>{
       scan.disabled=true;choice.hidden=record.hidden=true;found=null;
       try{
-        found=await service({op:'structure.nativePairs',whole:true,pixelSize:el('size').valueAsNumber});
+        found=await service({op:'structure.nativePairs',whole:true,pixelSize:el('size').valueAsNumber,authoredOutlines:guide.checked});
         choice.replaceChildren(new Option('选择一组测量',''),...(found.automatic?[new Option('各领先前件一致支持的配对','/auto')]:[]),
           ...found.reports.map(r=>new Option(r.foreground+' · '+r.connections.length+' 对',r.foreground)));
         choice.value=found.automatic?'/auto':'';choice.hidden=record.hidden=!found.reports.length;
@@ -39,7 +40,7 @@ export function mountSourceStrokePanel({host,model,selected,select,dispatch,prev
     pairs.onclick=async()=>{
       pairs.disabled=true;
       try{
-        const value=await service({op:'structure.nativePairs',foreground:el('front').value,pixelSize:el('size').valueAsNumber});
+        const value=await service({op:'structure.nativePairs',foreground:el('front').value,pixelSize:el('size').valueAsNumber,authoredOutlines:guide.checked});
         await dispatch({op:'structure.nativePairImport',value});
         notify('已检出 '+value.visible.length+' 条有原画贡献的笔触、'+value.connections.length+' 个配对。可在结构面板复核两片归属和发根方向。');
       }catch(e){notify(e.message);}finally{pairs.disabled=false;}

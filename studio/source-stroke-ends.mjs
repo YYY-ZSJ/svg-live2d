@@ -3,7 +3,8 @@ import {simplifyTrace} from './hair-continuation.mjs';
 import {nativeStrokeSampling} from './source-stroke-record.mjs';
 
 const {coveredAlpha,visibleRunPx}=nativeStrokeSampling;
-const minPaintDelta=8,probeRadiusPx=1;
+export const minPaintDelta=8;
+const probeRadiusPx=1;
 export const endpointClearancePx=6;
 
 function alphaRuns(alpha){
@@ -17,7 +18,7 @@ function alphaRuns(alpha){
 }
 
 // Compare both black and white mattes so changes on a transparent backdrop count too.
-function paintDelta(before,after,i){
+export function paintDelta(before,after,i){
   const k=4*i,a=before[k+3]/255,b=after[k+3]/255;
   let delta=0;
   for(let ch=0;ch<3;ch++){
@@ -54,7 +55,7 @@ function endpointInk(points,end,grid,front,full,without){
   return null;
 }
 
-export async function measureSourceEnds(svg,fore,ids,grid,front,geometry){
+export async function measureSourceEnds(svg,fore,ids,grid,front,geometry,observeOutlines){
   const traces=[],withheld=[],full=await sampleRgba(svg,svg,grid,[svg]);
   for(const id of ids){
     const node=svg.getElementById(id);if(!node)throw Error('源笔触不存在 '+id);
@@ -65,6 +66,7 @@ export async function measureSourceEnds(svg,fore,ids,grid,front,geometry){
     if(ends.every(e=>!e)){withheld.push({target:id,reason:'两端均缺少可测的连续原画贡献'});continue;}
     traces.push({target:id,localToRoot:path.localToRoot,points:simplifyTrace(path.points,grid.step/4),ends});
   }
-  return {foreground:fore.id,grid,maskRuns:alphaRuns(front),traces,withheld,
+  const outlines=observeOutlines?await observeOutlines(traces,full):null;
+  return {foreground:fore.id,grid,maskRuns:alphaRuns(front),traces,withheld,...(outlines?{outlines}:{}),
     thresholds:{coveredAlpha,visibleRunPx,minPaintDelta,probeRadiusPx,endpointClearancePx}};
 }

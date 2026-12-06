@@ -7,6 +7,7 @@ import {digestText} from './resource-digest.mjs';
 import {nativeStrokeSampling} from './source-stroke-record.mjs';
 import {endpointClearancePx,measureSourceEnds} from './source-stroke-ends.mjs';
 import {discoverStrokeFronts} from './source-stroke-fronts.mjs';
+import {sourceFillOutlines,sourceEffect} from './source-fill-outlines.mjs';
 
 const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
 const maxSamples=48000,maxSide=2048,maxTargets=64;
@@ -82,10 +83,12 @@ function unsupported(node,svg){
   if(node.localName!=='path'||!node.getAttribute('d')||c.stroke==='none'||c.fill!=='none')return '请选择带描边、无填色的源 path';
   for(let n=node;n&&n!==svg.parentElement;n=n.parentElement){const css=getComputedStyle(n);
     if(css.filter!=='none'||css.mixBlendMode!=='normal'||['markerStart','markerMid','markerEnd'].some(k=>css[k]&&css[k]!=='none'))return '滤镜、混合或附加标记的独立贡献尚未验证';}
-  const old=node.getAttribute('d'),paint=c.d;
-  try{node.setAttribute('d',old==='M0 0'?'M1 0':'M0 0');if(paint&&getComputedStyle(node).d===paint)return 'CSS 接管源几何，请先分离实际 d';}
+  return cssOwnsGeometry(node)?'CSS 接管源几何，请先分离实际 d':null;
+}
+function cssOwnsGeometry(node){
+  const old=node.getAttribute('d'),paint=getComputedStyle(node).d;
+  try{node.setAttribute('d',old==='M0 0'?'M1 0':'M0 0');return Boolean(paint&&getComputedStyle(node).d===paint);}
   finally{node.setAttribute('d',old);}
-  return null;
 }
 
 function reused(el,svg){
@@ -159,21 +162,23 @@ export async function inspectSourceStrokes(model,query){
   const frame=await openExportFrame(raw,{view:model.view,width:grid.w,height:grid.h});
   try{
     const {svg}=frame;
-    const blocked=Array.from(svg.querySelectorAll('*')).some(n=>{
+    const authoredOutlines=query.authoredOutlines===true;
+    const blocked=!authoredOutlines&&Array.from(svg.querySelectorAll('*')).some(n=>{
       if(n.closest('defs,mask,clipPath,pattern,marker,symbol'))return false;
       const s=getComputedStyle(n);return s.mixBlendMode!=='normal'||s.filter!=='none';
     });
     if(blocked)throw Error('此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件');
     if(whole){
-      const result=await discoverStrokeFronts(svg,grid,{boxInSvg,reused}),observations=[];
+      const result=await discoverStrokeFronts(svg,grid,{boxInSvg,reused,authoredOutlines}),observations=[];
       for(const foreground of result.inspectedFronts){
-        const item=await inspectSourceStrokes(model,{foreground,pixelSize:query.pixelSize,endpoints:true});
+        const item=await inspectSourceStrokes(model,{foreground,pixelSize:query.pixelSize,endpoints:true,authoredOutlines});
         observations.push({...item,selection:'whole-svg-source-ends-and-foreground-alpha'});
       }
       return {id:'whole-source-ends/'+fingerprint,sourceRevision:model.revision,sourceFingerprint:fingerprint,
         basis:'whole-svg-source-ends-and-foreground-alpha',grid,...result,observations};
     }
     const fore=svg.getElementById(frontId);if(!fore)throw Error('前件不存在 '+frontId);
+    if(authoredOutlines&&sourceEffect(fore))throw Error('所选原画前件含有滤镜或混合，需单独核对');
     if(fore.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(fore,svg))throw Error('请选取独立显示的前件');
     const front=await sampleAlpha(svg,svg,grid,[fore]),strokes=[];
     let ids=requested;
@@ -190,7 +195,7 @@ export async function inspectSourceStrokes(model,query){
         const groups=subpaths(node.getAttribute('d'));
         if(groups.length!==1||groups[0].some(s=>s.type==='Z'))return {reason:'跨件配对须先取得一条独立的开放子路径'};
         return {...flatten(svg,node,groups[0],grid),localToRoot:relativeSpace(svg,node)};
-      });
+      },authoredOutlines?(traces,full)=>sourceFillOutlines(svg,fore,traces,full,front,grid,{boxInSvg,subpaths,flatten,reused,cssOwnsGeometry}):null);
       const id='endpoints/'+digestText(JSON.stringify([frontId,ids,view,grid.w,grid.h]));
       return {...result,id,sourceRevision:model.revision,sourceFingerprint:fingerprint,basis:'native-endpoint-paint-removal',
         selection:orderId?'native-paint-removal-pair':requested?'specified-source-paths':'foreground-alpha-and-source-bounds'};
