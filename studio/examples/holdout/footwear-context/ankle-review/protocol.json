@@ -1,0 +1,49 @@
+{
+  "method": "ATR rest+mirror thresholds from 6a036c7; unchanged. Compare generated ankle positions, two resting ankle positions confirmed from native image, then same positions plus a single skin paint confirmation. Keep rejection, explicit confirmation and algorithm output separate.",
+  "gates": [
+    "Report all reference points by correct/wrong/unknown, each source separately",
+    "All visibly confirmed shoes should be shoes with the correct side, adjacent skin and socks should not be labelled shoe; zero wrong on those points for full acceptance",
+    "Check reviewer record invalidation, same rest source and visible ID pass, and actual editor/command save, undo, redo and reopen",
+    "Count explicit supplied positions and skin-paint confirmations separately. No human time claim."
+  ],
+  "cases": [
+    {
+      "name": "firkin",
+      "registered": "../ankle-holdout/firkin",
+      "origin": "post-hoc known automatic rejection; previous commit c430e5c",
+      "joints": {
+        "right_ankle": [
+          112,
+          576
+        ],
+        "left_ankle": [
+          272,
+          576
+        ]
+      },
+      "skinPoint": [
+        111,
+        574
+      ]
+    },
+    {
+      "name": "j4p4n",
+      "registered": "j4p4n",
+      "origin": "Full Standing Kid, Openclipart #286610, previously observed original and native IDs only; no score or trial of ankle assistance. Distinct original from Firkin, prior authors of the remix only as described on its source page.",
+      "joints": {
+        "right_ankle": [
+          339,
+          579
+        ],
+        "left_ankle": [
+          443,
+          579
+        ]
+      },
+      "skinPoint": [
+        340,
+        554
+      ]
+    }
+  ]
+}
