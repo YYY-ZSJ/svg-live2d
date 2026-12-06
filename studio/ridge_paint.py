@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 from observe import HERE
-from vision_capture import pixels,source_page
+from vision_capture import BIT_MIDPOINT,MIN_BIT_MARGIN,pixels,source_page
 from vision_native_orders import PROBE
 from ridge_native_route import observed_route
 
@@ -30,7 +30,7 @@ def composed(page):
     return rgba.astype(np.int16)
 
 
-def opened_surface(project,view,side,front,target,paint,pixel_size):
+def opened_surface(project,view,side,front,target,paint,pixel_size,*,require_dominant=False):
     with source_page(project,view,side,offline=True,white_background=False) as (page,w,h):
         if [w,h]!=pixel_size:raise ValueError('无法重现原来的像素取景')
         # The temporary original stays intact while measuring colour, alpha and the result of toggling one selected object.
@@ -56,6 +56,14 @@ def opened_surface(project,view,side,front,target,paint,pixel_size):
             if target:
                 effect=np.max(np.abs(opened-without),axis=2)>=MIN_COMPOSITED_CHANGE
                 surface=pigment&effect&(opened[:,:,3]>=OPAQUE)
+                if require_dominant:
+                    # Leave every other author's paint unchanged. The difference between white and black
+                    # through the selected object's original alpha measures its effective contribution.
+                    page.evaluate('id=>nativePaint.hide(id)',front)
+                    page.evaluate('id=>nativePaint.tint(id,0)',target);dark=pixels(page).astype(np.int16)
+                    page.evaluate('id=>nativePaint.tint(id,7)',target);light=pixels(page).astype(np.int16)
+                    dominant=np.min(light-dark,axis=2)>=BIT_MIDPOINT+MIN_BIT_MARGIN
+                    return (surface&dominant,coverage,'single-source-colour-response'),None
             else:surface=opened[:,:,3]<=TRANSPARENT
             return (surface,coverage,'original-composition-differences'),None
         group=[target] if target else [id_ for id_ in items if id_!=front]

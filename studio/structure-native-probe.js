@@ -60,6 +60,7 @@
   const byId=new Map(items.map(a=>[a.id,a]));
   let hidden=[];
   window.nativePaint={
+    tint(id,bits){const a=byId.get(id);if(!a||a.reason)throw Error('绘片无法单独着色');a.update(bits);},
     plane(shift){for(const a of items)a.update((a.code>>>shift)&7);},
     contributors(groups){
       const map=new Map();

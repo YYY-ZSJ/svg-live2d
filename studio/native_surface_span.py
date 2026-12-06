@@ -26,7 +26,7 @@ def inspect(project,points,side):
     if front['target'] in (a['target'],b['target']):return {**report,'reason':'至少一个端点仍落在前件本身，请选择遮挡外的两侧'}
     if a['target']!=b['target']:return {**report,'status':'different-visible-sources','reason':'两个端点分属不同的可见来源；可另行核对两段原生描边'}
     target=a['target']
-    measured,reason=opened_surface(project,view,side,front['target'],target,None,[w,h])
+    measured,reason=opened_surface(project,view,side,front['target'],target,None,[w,h],require_dominant=True)
     if reason:return {**report,'reason':reason}
     surface,coverage,mode=measured
     _,labels=cv2.connectedComponents(np.uint8(coverage))
