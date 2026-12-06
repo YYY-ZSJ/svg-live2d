@@ -11,6 +11,16 @@ from test_export_display import local_editor
 from verify_structure import write
 
 
+PAINT_CASE='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 44">
+<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="9008" x2="9050">
+<stop stop-color="white"/><stop offset="1" stop-color="yellow"/></linearGradient></defs>
+<rect id="base" width="72" height="44" fill="blue"/>
+<path id="veil" d="M4 4h22v19H4z" fill="rgba(255,0,0,.15)"/>
+<rect id="mixed" x="37" y="4" width="22" height="19" fill="rgba(255,0,0,.5)"/>
+<g transform="translate(-9000 0)"><path id="line" d="M9008 34h42" fill="none" stroke="url(#ink)" stroke-width="5"/></g></svg>'''
+PAINT_POINTS=[[10,11],[42,11],[25,34]]
+
+
 def file_sample(svg,work,points):
     source=work/'figure.svg';source.write_text(svg,encoding='utf8')
     project=work/'figure.json';write(project,import_project(source))
@@ -57,6 +67,11 @@ def run(work,browser):
         assert request().json()['samples']==result['samples']
     _,bg=file_sample(source.replace('<g transform','<style>svg{background-color:white}</style><g transform'),work,[[48,48]])
     assert bg['samples'][0]['alpha']==255 and bg['samples'][0]['state']=='unresolved-paint',bg
+    _,observed=file_sample(PAINT_CASE,work,PAINT_POINTS)
+    base,mixed,line=observed['samples']
+    assert [row['target'] for row in observed['samples']]==['base',None,'line'],observed
+    assert base['whiteCompositeRGB'][2]>210 and mixed['state']=='unresolved-paint'
+    assert line['alpha']==255 and line['whiteCompositeRGB'][0]==255
     print('原画检查通过：同色白与透明、双层半透明、嵌套坐标、原画纸色、界面点选、文件/API、改稿与撤销')
 
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from observe import HERE
-from vision_capture import BIT_MIDPOINT,MIN_BIT_MARGIN,pixels,source_page
+from vision_capture import PROBE,dominant_ids,pixels,source_page
 
 SIDE=512
 FRONTS=40
@@ -18,18 +18,6 @@ RADIUS=3
 MIN_SUPPORT=4
 MIN_AFTER=212
 MIN_GAIN=192
-PROBE=(HERE/'structure-native-probe.js').read_text('utf8')
-
-
-def dominant_ids(page,h,w,known):
-    code=np.zeros((h,w),np.uint32);certain=np.ones((h,w),bool)
-    for shift in range(0,24,3):
-        page.evaluate('s=>nativePaint.plane(s)',shift)
-        image=pixels(page)
-        certain&=np.all(np.abs(image.astype(np.float32)-BIT_MIDPOINT)>=MIN_BIT_MARGIN,axis=2)
-        for ch in range(3):
-            code|=(image[:,:,ch]>BIT_MIDPOINT).astype(np.uint32)<<(shift+ch)
-    return np.where(certain&np.isin(code,list(known)),code,0)
 
 
 def touching(codes):
