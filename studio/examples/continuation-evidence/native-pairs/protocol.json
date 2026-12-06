@@ -1,0 +1,18 @@
+{
+  "experiment": "source-painted-endpoints-v1",
+  "registeredBeforeInference": true,
+  "matcher": "6070fbd, match_candidates(single_interval=True), unchanged cost and assignment",
+  "input": "Only the intact full character view, native source drawables, and a locally selected foreground object. Do not supply rear target IDs, semantic hair labels, the alpha image, an assignment or hidden geometry. Derive the foreground alpha and each endpoint's visible contribution by actually rendering the source.",
+  "algorithm": "Independent, single, open, unfilled, stroked paths behind the selected foreground. Require a 4-analysis-pixel contiguous contribution over 8/255 on either black or white matte within 6px of the source endpoint, sampling the centerline with 1px paint tolerance. Match a single uninterrupted foreground interval at alpha >=128. Use the foreground bounding-box diagonal plus twice the 6px end clearance, capped at 192px. Material ownership remains unknown until supported by separate evidence or explicit review. Hidden bridges have no paint.",
+  "developer": "All four sealed JZA full-scene inputs at long side 864. Score all 13 known endpoint pairs and every other proposed pair; compare to the frozen flat-RGB results. The full character is a post-hoc regression sample.",
+  "independent": {
+    "work": "Woman: Curly Hair, OpenMoji 15.1.0, first use in this experiment",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/15.1.0/color/svg/1F469-200D-1F9B1.svg",
+    "sha256": "8d11a5c68713c0dbdbbf928b7a097b0a69691fd3bace045366087d9ad06a2da5",
+    "license": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+    "fixture": "Preserve the complete 72 by 72 viewBox, rendering at 576 by 576. The 6th drawable in the original line group is the black open curly-hair outer stroke, manually identified from the intact original for grading only. Apply three opaque test occluders of radius 2.2 source units at fractions 0.10, 0.36, 0.70 of the author's native arc length. Cut the source into anonymous pieces by the actual rendered alpha with 0.5 analysis-pixel sampling. Score each split against its hidden author stroke. This tests outer hair ink in a bust illustration, independently of JZA's internal strands. Artificial occluders have no human-hand semantic claim.",
+    "negative": "Rerender the 0.36 case with a matching background-colored stroke that makes zero final paint difference; it must not supply usable endpoints. Do not remove it from the scored SVG."
+  },
+  "acceptance": "Report accepted true, false and missing, alternatives separately, and every withheld source reason. Require at least 80% true-pair recall and at most 8% false among accepted predictions separately per source to pass. The previous RGB baseline and given-cropped-contour results remain separate. Report cases if the thresholds fail.",
+  "playback": "For each author, choose the first correct accepted pair in registered fixture order, otherwise first correct available alternative. If neither exists record this and check local manual selection separately. Use the complete character, original view, +/-14 degrees, 2 seconds at 24 fps, 49 including loop closure and 3 out-of-order seeks. Check source and other parts are preserved, moved source paints, static foreground, shared binding, default image, undo/redo, save/reopen and independent player. Compare actual moving output with added intact hidden centerline as a separate reference when feasible. No human time measured."
+}
