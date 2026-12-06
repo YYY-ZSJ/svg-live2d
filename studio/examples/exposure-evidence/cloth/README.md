@@ -54,3 +54,5 @@ node --test studio/test_exposure_bridge.mjs studio/test_exposure_mesh.mjs
 局部绘序交换可能使原本靠后的遮片挡住缺口，也可能让底布显露。12 个条件用完整输出和默认前件单独移除的实测来确定哪些区域支持补全。[两种相反的旧错误、运动与材料坐标验证](local-order/README.md)
 
 另一位作者将青色底布、带黑色实线的白色嵌片和镂空蝶纹黑衣各画为独立路径。对照记录了原生填色与其同路径描边在两处开口的表现。[作者三层衣料、首测与同条件修正](patterned-kimono/README.md)
+
+冻结上述描边处理后，对另一位作者的花袖与服身接触进行首次移植。花瓣与袖片随动的 170 个观察通过，服身边缘仍有软透明欠绘。[独立作者首测及完整回放](sobek-flower/README.md)

@@ -1,0 +1,115 @@
+{
+  "protocol": "H06 第二位独立作者的花纹双袖，未参与本轮描边规则开发。",
+  "solverHashes": {
+    "exposure-contour.mjs": "4a5aa84f99c609e9314fc23d0b4923e9104235042275d499418d9ccebf099ef8",
+    "exposure-contour-dom.mjs": "5311b44fff7116f8b47a8c3e37b4ccc9ee5c0142fab79d97cfbc8578dba75338",
+    "exposure.mjs": "b459e42316ac3b5352803226280de62b18532859a2d965095be334bc83b95f64",
+    "exposure-commands.mjs": "c4a1e17e5e691583b110d6e9351bb04aebaffd4ef0f43617f965de0e45f07c1c",
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "exposure-render.mjs": "c911ae288422f29d98b90e330fd88ef0f54c15b7c84179308c2fb2f5481a41c9",
+    "exposure-composition.mjs": "b9ccecadc93a2a504d5d7a2bea9c55411d6d8166e53853f719d5cd0d1d95dbae",
+    "exposure-input.mjs": "10fb9d27ab7c9d10e5e7eb1f4e5455aec472cf9856f815227f7184685109665b",
+    "exposure-transmission.mjs": "933320cbde832a1069525af24011909fa79f4f9b5a52dfb6be230eeaecf99bfa",
+    "exposure-verification.mjs": "b924f607ea696fba44cf42eb9605c7263afc782d3439f06538e629e1ed15d8ee",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": true,
+  "materialDependencies": {
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967"
+  },
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex selected source IDs, contact and local motion range from original artwork before first scoring. 原服身 path3336 和同一路径黑色衣边延伸到袖片下方。两只袖同原作者的两组白瓣、红色花芯随动，保留中间静止发髻与其他绘序。",
+  "candidate": {
+    "method": "two-sided-polynomial",
+    "agreement": 8.946389466332374e-06,
+    "representation": "pitch-bounded",
+    "ring": 0,
+    "start": 7,
+    "removed": 3,
+    "materialTolerance": 0.014375000000000072,
+    "extensions": [
+      0.20891785955369807,
+      0.04010001563294533
+    ],
+    "newSpans": 1,
+    "maxChordDeviationInBack": 0.012407745055326786,
+    "added": 2051,
+    "witnessed": 1990,
+    "alwaysOtherForeground": 0,
+    "changedStrokeCells": 2262
+  },
+  "reason": null,
+  "intactCandidate": null,
+  "intactReason": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+  "missingUnion": 10115,
+  "condition": "named fill only",
+  "pairedOutline": null,
+  "accepted": true,
+  "acceptedInEditor": true,
+  "saveReopenRemoveUndo": true,
+  "sourceVsDamagedNeutral": {
+    "max": 51,
+    "over2": 315,
+    "over8": 125,
+    "mean": 0.06607246256927786
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": {
+    "width": 154,
+    "height": 314,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "isolatedPeak": {
+    "pixelsOver8": 408,
+    "meanPremultipliedRgba": 0.04828643798828125,
+    "alphaMae": 0.07891845703125,
+    "underdrawn": 188,
+    "overdrawn": 27,
+    "partialAlphaPixelsInReference": 241,
+    "edgePositions": [
+      {
+        "row": 118,
+        "expectedX": 66.5,
+        "observedX": 66.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 126,
+        "expectedX": 64.5,
+        "observedX": 64.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 134,
+        "expectedX": 62.5,
+        "observedX": 62.5,
+        "absoluteError": 0.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.018326545723805997,
+      "time": 1.0
+    },
+    "largestConnectedHole": {
+      "value": 0,
+      "time": 0.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 43,
+      "time": 0.75
+    },
+    "withinAreaAndBinaryHole": false,
+    "withinAreaAndSoftAlphaDeficit": false
+  }
+}
