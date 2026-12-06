@@ -1,6 +1,7 @@
 import {mountMotionWindow} from './vision-anime-window.mjs';
 import {mountFootRegions} from './footwear-region-panel.mjs';
 import {mountFootStack} from './footwear-stack-panel.mjs';
+import {mountFootSkinReferences} from './footwear-skin-panel.mjs';
 
 function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
   const box=document.createElement('fieldset');
@@ -9,6 +10,7 @@ function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
   const button=box.querySelector('button'),out=box.querySelector('output');
   const pair=mountFootRegions(box,{model,part,dispatch,preview,notify});
   const stack=mountFootStack(box,{model,part,dispatch,preview,notify});
+  const skin=mountFootSkinReferences(box,{model,part,dispatch,notify});
   const reasons={'outside-parser-view':'完整取景未覆盖该绘片','both-context-views-low':'两个视图均缺少鞋面证据','paired-context-and-visible-ankle':'两次取景与脚踝位置一致','insufficient-visible-paint':'可见像素不足','insufficient-ankle-support':'脚踝位置不足以支持整件','mixed-source-paint':'同一绘片的像素投票不一致','score-disagreement':'模型分数不足或相互冲突','source-paint-matches-face':'画色与已辨认的脸部接近'};
   const refresh=()=>{
     box.hidden=!model().structure;
@@ -24,7 +26,7 @@ function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
       s?.context?.anklePair?.distinguishable===false?'两踝落在同一像素范围，请在肢体面板核对原画中的位置':'',
       r.reason==='insufficient-ankle-support'?'可在肢体面板确认踝点，再复核鞋面':'',
       '原归属 '+r.original.kind,p.status==='confirmed'?'当前已确认 '+p.kind:''].filter(Boolean).join(' · ')):s?'本次鞋面候选 '+(s.counts.shoe??0)+' 件':'';
-    pair();stack();
+    pair();stack();skin();
   };
   button.onclick=async()=>{
     button.disabled=true;

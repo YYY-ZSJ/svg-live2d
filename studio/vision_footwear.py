@@ -12,6 +12,7 @@ import numpy as np
 
 from vision_anime_limb import face_paints
 from vision_footwear_regions import bilateral_votes, paired_fields, propose_regions
+from vision_footwear_skin import MAX_REFERENCE_ANKLE_SHARE, color_choices, matching_paints, outside_ankles
 from vision_capture import grab
 from vision_review import HERE, MAX_COLOR_DISTANCE, appearance, visible_part_pixels
 from vision_structure import Models
@@ -30,8 +31,6 @@ MIN_BILATERAL_SHARE = .15
 MAX_NONSHOE_MEAN = .15
 MIN_CROP_COVERAGE = .90
 MAX_CAPTURE_ATTEMPTS = 4
-MAX_UPPER_PAINT_DISTANCE = 1.0
-MAX_REFERENCE_ANKLE_SHARE = .10
 DISTINGUISHABLE_ANKLE_PIXELS = 1.
 SIDES = ('left', 'right')
 MODEL_AXIS = 'predicted-foot-ankle'
@@ -144,10 +143,7 @@ def inferred_upper_paints(pixels, ids, shape, views, context):
             shares[name] = float(np.mean(grid[indices[valid],4] > 0))
         if len(shares)!=2 or min(shares.values()) < MIN_DOMINANT_SHARE:
             continue
-        y,x = np.unravel_index(indices,shape)
-        xy = np.column_stack((x,y))
-        near = [np.linalg.norm(xy-joint['xy'],axis=1) <= context['ankleRadius'] for joint in context['ankles'].values()]
-        ankle_share = float(np.any(near,axis=0).mean())
+        ankle_share,_ = outside_ankles(indices,shape,context)
         if ankle_share <= MAX_REFERENCE_ANKLE_SHARE:
             witnesses[id_] = {'upperShare':{k:round(v,4) for k,v in shares.items()},
                               'ankleShare':round(ankle_share,4),'visiblePixels':len(indices)}
@@ -155,15 +151,10 @@ def inferred_upper_paints(pixels, ids, shape, views, context):
 
 
 def upper_paint_conflict(id_, witnesses, styles, pixels):
-    if id_ not in styles:
-        return None
-    matches = sorted((float(np.linalg.norm(styles[id_][0]-styles[other][0])),other)
-                     for other in witnesses if other!=id_)
-    for distance,other in matches:
-        if distance>MAX_UPPER_PAINT_DISTANCE:
-            break
-        if not np.intersect1d(pixels[id_],pixels[other],assume_unique=True).size:
-            return {'id':other,'deltaE76':round(distance,3),'basis':'inferred-visible-upper-skin',**witnesses[other]}
+    matches = matching_paints(id_,witnesses,styles,pixels)
+    if matches:
+        distance,other=min(matches)
+        return {'id':other,'deltaE76':round(distance,3),'basis':'inferred-visible-upper-skin',**witnesses[other]}
     return None
 
 
@@ -231,6 +222,9 @@ def review(model, rgb, codes, table, models):
     views, context = observe_views(rgb,models)
     unreviewed = (p['id'] for p in structure['parts'] if p['id'] in styles and p['status'] not in ('confirmed','rejected'))
     witnesses = inferred_upper_paints(pixels,unreviewed,codes.shape,views,context)
+    leaves = set(table.values())
+    leaf_parts = {p['id']:p['targets'][0] for p in structure['parts'] if p['id'] in styles and len(p['targets'])==1
+                  and p['targets'][0] in leaves and p['status'] not in ('confirmed','rejected')}
     origin,scale=np.array(model['view'][:2]),np.array(model['view'][2:])/np.array(codes.shape[::-1])
     context=reviewed_context(context,structure,origin,scale)
     fields = None
@@ -252,6 +246,11 @@ def review(model, rgb, codes, table, models):
                 result.update(decision='unknown',reason='matches-inferred-upper-skin',sideHypothesis=None,sideReason=None,
                               skinPaintEvidence=conflict)
                 result.pop('sideDistanceEvidence',None)
+            else:
+                choices=color_choices(part['id'],leaf_parts,styles,pixels,codes.shape,context,origin,scale)
+                if choices:
+                    result['paintReviewChoices']={'basis':'visible-flat-color-only','space':'svg-rest-user',
+                                                  'sourceFingerprint':structure['sourceFingerprint'],'candidates':choices}
         if skin_evidence:
             result['skinPaintEvidence'] = skin_evidence
             if skin_evidence['basis']=='confirmed-visible-skin' and result['reason']=='source-paint-matches-face':

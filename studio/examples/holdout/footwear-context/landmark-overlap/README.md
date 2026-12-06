@@ -8,8 +8,17 @@ bc78《Boy》是首测前登记的不同来源。原画人物倾斜，踝关节�
 
 两幅图均实测原画上的模型点、两次局部确认、撤销／重做、保存、独立离线重开和再次测量；重新测量后各保留原模型位置和校正依据。测试每幅使用两次脚本化的人工标注，真人耗时留空。该阶段两份压缩工程保留重测后的真实材质判断，GDJ 的错误也保留其中。
 
+## 校正后复核肤色与实际运动
+
+在 GDJ 已校正双踝的工程上，没有一片手部或脸部的自动上肢投票同时达到两次取景的 65%。Studio 的「核对原画中相同画色的表面」列出三个原生单绘片，分别命中脸与两条手臂。每项标出一个实际可见像素、源 ID、可见面积及 ΔE76。三个绘片的色差均为 0。只展示这些选择时，所有材料与侧别判断都和归档的旧工程相同。[输入和候选规则](color-review/protocol.json)
+
+作者在真实 Studio 里选择原稿右侧手掌 `native-path-20` 并确认皮肤，随后重新复核。两块脚部绘片都回到待定，错误鞋轴撤去。这个过程中另有两处已确认的踝点。bc78 的黑靴没有给出肤色参照，原属侧和材质结果同前。界面已实测撤销、重做、下载与离线重开。[可见手掌的原画标记](color-review/results/source-witness.png) · [两例的候选和逐阶段实测](color-review/results/gdj.json)
+
+再由作者分别确认 GDJ 的两块足部皮肤并设置人物右足的固定边。原生右脚与小腿共用一条路径。完整人物以相同画幅、2 秒、±8° 回放 25 帧；整片刚性转动时，上身、小腿与对侧脚的保护窗口最多出现 165 个通道差超过 8 的像素。启用局部权重后该数为 0，登记的足部窗口全部 25 帧均无通道差超过 8 的像素，独立极限 SVG 与播放器的最大通道差为 0。登记的手、双脚、两踝与固定边均为人工输入。当前结果限于此图和动作。[固定条件](color-review/motion.json) · [局部回放](color-review/results/motion.png) · [可编辑工程与极限 SVG](color-review/results/editable.zip)
+
 ```powershell
 python -B -X utf8 studio/verify_footwear_landmarks.py "$env:TEMP\ankle-overlap"
+python -B -X utf8 studio/verify_footwear_color_review.py "$env:TEMP\foot-color-review"
 python -B -X utf8 studio/test_footwear_decisions.py
 node --test studio/test_footwear_binding.mjs studio/test_skin_regions.mjs
 ```
