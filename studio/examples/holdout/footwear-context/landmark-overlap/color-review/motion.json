@@ -1,0 +1,68 @@
+{
+  "source": "gdj",
+  "target": "native-path-109",
+  "otherFoot": "native-path-108",
+  "role": "post-hoc manually identified right bare foot; original source path covers the lower leg as well. Compare whole-paint rigid binding to the same editable paint and fixed proximal edge.",
+  "size": [
+    426,
+    640
+  ],
+  "pivotPx": [
+    177,
+    594
+  ],
+  "seamY": 590,
+  "depthPx": 6,
+  "localBoxX": [
+    131,
+    207
+  ],
+  "boxBottom": 625,
+  "protected": [
+    [
+      0,
+      0,
+      426,
+      585
+    ],
+    [
+      216,
+      585,
+      426,
+      640
+    ]
+  ],
+  "footCore": [
+    140,
+    600,
+    203,
+    620
+  ],
+  "action": {
+    "duration": 2,
+    "fps": 12,
+    "angles": [
+      [
+        0,
+        0
+      ],
+      [
+        0.5,
+        8
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1.5,
+        -8
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "measure": "Keep the original artwork, full frame and action fixed. Count pixels over 8 levels against independent native rotation inside the foot-core window; report any change in the protected proximal region and opposite foot. Endpoints must equal original. Explicitly confirm both foot source paints after the one hand; time unknown."
+}
