@@ -8,7 +8,7 @@ function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
   panel.append(box);
   const button=box.querySelector('button'),out=box.querySelector('output');
   const pair=mountFootRegions(box,{model,part,dispatch,preview,notify});
-  const stack=mountFootStack(box,{model,dispatch,preview,notify});
+  const stack=mountFootStack(box,{model,part,dispatch,preview,notify});
   const reasons={'outside-parser-view':'完整取景未覆盖该绘片','both-context-views-low':'两个视图均缺少鞋面证据','paired-context-and-visible-ankle':'两次取景与脚踝位置一致','insufficient-visible-paint':'可见像素不足','insufficient-ankle-support':'脚踝位置不足以支持整件','mixed-source-paint':'同一绘片的像素投票不一致','score-disagreement':'模型分数不足或相互冲突','source-paint-matches-face':'画色与已辨认的脸部接近'};
   const refresh=()=>{
     box.hidden=!model().structure;

@@ -49,3 +49,5 @@ python -B -X utf8 studio/verify_ankle_material.py "$env:TEMP\reviewed-shoe-mater
 ```powershell
 python -B -X utf8 studio/verify_ankle_binding.py "$env:TEMP\ankle-stack-replay"
 ```
+
+后续用这两个已保存的工程修正共享墨线和鞋口固定边，记录完整鞋底的误差、鞋口透明缺口与未通过的保护区检查。[整鞋修正与回放](contact/README.md)

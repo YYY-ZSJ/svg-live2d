@@ -6,12 +6,16 @@ export function addRegionSkinPanel(host,{model,selected,dispatch,preview,notify}
   panel.innerHTML='<summary>同一绘片的独立局部运动</summary><label>源路径或叠绘组<input data-rs="target"></label><button data-rs="select">使用当前选择</button><label>外围骨骼<select data-rs="fixed"></select></label><label>局部骨骼<select data-rs="bone"></select></label><label>刚性范围（左 上 右 下）<input data-rs="box"></label><label>过渡宽度（SVG 单位）<input type="number" step="any" min="0" data-rs="margin"></label><button data-rs="add">加入局部范围</button><div data-rs="rows"></div><label>确认依据<input data-rs="note"></label><button data-rs="preview">预览局部蒙皮</button><button data-rs="apply">应用局部蒙皮</button><output data-rs="status"></output>';
   host.append(panel);
   const q=k=>panel.querySelector('[data-rs="'+k+'"]'),rows=q('rows');
+  const frameLabel=document.createElement('label'),axis=document.createElement('input');
+  frameLabel.append('范围参考轴（静止 SVG x₁ y₁ x₂ y₂，留空使用原画坐标）',axis);q('box').closest('label').before(frameLabel);
+  q('box').closest('label').firstChild.textContent='刚性范围（参考系内的左 上 右 下）';
   const render=document.createElement('select'),mode=document.createElement('label');
   render.add(new Option('分段矢量路径','path'));render.add(new Option('原生 SVG 材质采样','sample'));
   mode.append('非线性绘制',render);q('preview').before(mode);
   const target=()=>q('target').value.trim(),skin=()=>model().rig.skins?.find(s=>s.target===target());
   const regions=[],board=mountMotionWindow(panel,{model,part:()=>target()&&({id:target(),bounds:model().structure?.parts?.find(p=>p.targets.includes(target()))?.bounds}),region:q('box')});
-  q('add').before(panel.lastElementChild);
+  const boardPanel=panel.lastElementChild;q('add').before(boardPanel);
+  axis.oninput=()=>{boardPanel.hidden=Boolean(axis.value.trim());};
   let observed='',editingSkin=null;
   function list(){
     rows.replaceChildren();
@@ -32,6 +36,7 @@ export function addRegionSkinPanel(host,{model,selected,dispatch,preview,notify}
     q('apply').textContent=recipe?'按范围重建并替换顶点权重':'应用局部蒙皮';
     if(bones.length>1)q('bone').value=bones.find(id=>id!==q('fixed').value);
     regions.splice(0,regions.length,...structuredClone(recipe?.regions??[]));q('note').value=recipe?.note??'';
+    axis.value=recipe?.frame?.flat().join(' ')??'';axis.oninput();
     q('margin').placeholder='由刚性范围短边估计';q('box').value='';q('margin').value='';
     list();board();
     if(!bones.length)q('status').textContent='先在骨骼面板建立外围骨骼与局部骨骼。';
@@ -42,8 +47,11 @@ export function addRegionSkinPanel(host,{model,selected,dispatch,preview,notify}
     const old=skin();
     if(old!==editingSkin)throw Error('源件绑定已更新，请重新载入当前选择');
     if(old&&!old.regionBinding)throw Error('请先处理原有自定义蒙皮');
+    const values=axis.value.trim()?axis.value.trim().split(/[\s,，]+/).map(Number):null;
+    if(values&&(values.length!==4||!values.every(Number.isFinite)))throw Error('参考轴需要两处原画坐标');
     return {op:'skin.bindRegions',target:target(),id:old?.id??'regions-'+target(),fixedBone:q('fixed').value,
-      regions,note:q('note').value,replace:Boolean(old),expectSourceFingerprint:observed,render:render.value};
+      regions,note:q('note').value,replace:Boolean(old),expectSourceFingerprint:observed,render:render.value,
+      ...(values?{frame:[values.slice(0,2),values.slice(2)]}:{})};
   }
   panel.ontoggle=()=>{if(panel.open)load();};
   q('target').onchange=load;q('select').onclick=()=>{q('target').value=selected()??'';load();};

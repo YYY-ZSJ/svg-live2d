@@ -13,7 +13,7 @@ const groups=[
   ['绑定','param.set: id value initial?','param.remove: id','binding.fitEye: value','binding.set: kind value','binding.rebind: kind id rest? sourceIds?','binding.remove: kind id'],
   ['建模',...Object.keys(modelingCollections).flatMap(name=>[name+'.set: value',name+'.remove: id']),
     'deformer.key: id at value','deformer.reparent: id parent keepWorld?','deformer.bind: id target bounds? cols? rows?','skeleton.reparent: id parent keepWorld?','skeleton.chain: ids points parent?','constraint.move: id index','form.key: id at value','form.influence: id parameter range','form.transfer: id source from at mirror? weight? vertices? vertexMap?','skin.auto: value bounds','skin.weight: id bone weight vertex?',
-    'skin.topology: id action triangle? edge? weights? t? vertex? to? posed? bounds?','skin.rebind: id bounds? reweight?','skin.bindRegions: id target fixedBone regions note replace? expectSourceFingerprint? render?','skin.brush: id bone path radius weight mode? strength? falloff?','skin.lock: id bone locked vertices?','curve.fromSpine: value spineSource? fit? fitTargets? localToRoot?','slot.select: id choice','outfit.use: ids'],
+    'skin.topology: id action triangle? edge? weights? t? vertex? to? posed? bounds?','skin.rebind: id bounds? reweight?','skin.bindRegions: id target fixedBone regions note frame? replace? expectSourceFingerprint? render?','skin.brush: id bone path radius weight mode? strength? falloff?','skin.lock: id bone locked vertices?','curve.fromSpine: value spineSource? fit? fitTargets? localToRoot?','slot.select: id choice','outfit.use: ids'],
   ['时间轴','motion-settings: duration? loop?','motion-key: name time value curve? clip?','motion-key-move: name time to clip?','motion-key-remove: name time clip?','motion-keys-shift: items dt dv? clip?',
     'motion-clip: id duration? label? tracks? events?','motion-clip-remove: id','motion-layer: id clip start? end? offset? rate? weight? mode? fadeIn? fadeOut? loop? enabled? eventMinWeight?','motion-layer-move: id to','motion-layer-remove: id',
     'motion-event: id time name? payload? clip?','motion-event-remove: id clip?','expression-set: id values label?','lip-sync: id parameter uri settings? closed? open? sha256?'],
@@ -23,7 +23,7 @@ const groups=[
   ['骨与附件属性帧','property-set: id value clip?','property-key: id time value? curve? remove? clip?','property-remove: id clip?'],
   ['结构和显露','structure.analyze','structure.strokeImport: value','structure.bindSourceStroke: id target root parameter? gain?','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note? basis?','structure.bindOrder: id basis value','crossing.coverage: id value','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?','structure.bindContact: id target replace binding note owner?',
     'structure.nativePairImport: value','structure.pairMaterials: id evidence targets note',
-    'structure.limbImport: value','structure.limbJoint: name xy note?','structure.bindLimb: target replace note segment? kind? bone? parameter? part? reviewAlternative? pin?','structure.bindFootRegions: id note target? roots?','structure.bindFootStack: side parts note parameter?',
+    'structure.limbImport: value','structure.limbJoint: name xy note?','structure.bindLimb: target replace note segment? kind? bone? parameter? part? reviewAlternative? pin?','structure.bindFootRegions: id note target? roots?','structure.bindFootStack: side parts note parameter?','structure.attachFootStack: side parts seam depth note shared?',
     'structure.bind: id parameter? control?','structure.bindInk: evidence selections note','structure.unbindInk: id','structure.bindConnection: id root? parameter? tolerance? gain? materialsOnly? axis? axisNote?','structure.addContinuation: ends note handles?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
@@ -40,6 +40,7 @@ const bindingKinds=Object.keys(bindingTypes);
 const operationDetails={
   'structure.bindFootRegions':{requires:'当前源画的独立双侧鞋区与踝点证据，填写复核意见，可指定祖先绘图组或修正的 left/right 静止 SVG 踝点'},
   'structure.bindFootStack':{requires:'同一侧的鞋面候选与已确认踝点，parts 列出明确采用的源部件 ID'},
+  'structure.attachFootStack':{requires:'已有同侧踝轴，指定原画固定边、带宽和经核对的共享轮廓'},
   'binding.set':{kinds:bindingKinds,requires:'value 使用对应种类的结构；引用的源对象及参数须在该事务中存在'},
   'binding.remove':{kinds:bindingKinds,requires:'解除仍依赖该绑定的部件'},
   'binding.rebind':{kinds:['eye','strand'],requires:'已有绑定 ID 和可定位的源静止几何'},

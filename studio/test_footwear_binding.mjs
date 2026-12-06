@@ -56,7 +56,7 @@ test('changing an ankle retires its uncommitted measurements and undo restores t
   assert.deepEqual(m.structure.parts.find(p=>p.id===cmd.id).footwearReview,record.parts.find(p=>p.id===cmd.id).footwearReview);
 });
 
-test('explicit same-side source paints share one editable ankle bone; other materials, stale axes and existing skins are refused',()=>{
+function stackedSource(){
   const m=modelingFixture(),root=[40,90];
   for(const [i,target] of ['paint-a','paint-b','other-foot'].entries())m.source.svg.push(['path',{id:target,d:'M'+(34+i*4)+' 90h12v9h-12z'}]);
   const s=documentSession(m);s.dispatch({op:'structure.limbJoint',name:'right_ankle',xy:root,note:'踝点来自原画'});
@@ -66,7 +66,11 @@ test('explicit same-side source paints share one editable ankle bone; other mate
     p.footwearReview={decision:'shoe',sideHypothesis:target==='other-foot'?'left':'right',visiblePixels:40};
     p.anchorCandidates=[{basis:'reviewed-foot-ankle',root,tip:[42,98]}];
   }
-  s.dispatch({op:'structure.import',value:inference});
+  s.dispatch({op:'structure.import',value:inference});return {s,m,root};
+}
+
+test('explicit same-side source paints share one editable ankle bone; other materials, stale axes and existing skins are refused',()=>{
+  const {s,m,root}=stackedSource();
   const cmd={op:'structure.bindFootStack',side:'right',parts:['paint-a','paint-b'],note:'核对鞋面和底边'},old=structuredClone(m.rig);
   for(const parts of [['paint-a','other-foot'],['paint-a','paint-a'],[]])assert.throws(()=>s.preview({...cmd,parts}),/绘片/);
   s.dispatch({op:'skin.set',value:{id:'earlier',target:'paint-b',weights:{lower:1}}});
@@ -76,4 +80,19 @@ test('explicit same-side source paints share one editable ankle bone; other mate
   assert.deepEqual(m.rig.skins.slice(-2).map(v=>v.weights),cmd.parts.map(()=>({[bone.id]:1})));
   assert.throws(()=>s.dispatch(cmd),/已有叠绘控制/);s.dispatch({op:'undo'});assert.deepEqual(m.rig,old);s.dispatch({op:'redo'});assert.deepEqual(m.rig,draft.rig);
   s.dispatch({op:'undo'});s.dispatch({op:'style',id:'paint-b',name:'fill',value:'#a96670'});assert.throws(()=>s.preview(cmd),/过期/);
+});
+
+test('installing a fixed contact is atomic and preserves existing actions, other skins and edited weights',()=>{
+  const {s,m}=stackedSource();
+  s.dispatch({op:'structure.bindFootStack',side:'right',parts:['paint-a'],note:'登记踝轴'});
+  const prior=structuredClone(m.rig),oldMotion=structuredClone(m.animation),cmd={op:'structure.attachFootStack',side:'right',
+    parts:['paint-a','paint-b'],shared:[],seam:[[32,90],[49,91]],depth:2,note:'保留鞋口线'};
+  for(const [patch,re] of [[{parts:['paint-b']},/保留已有/],[{depth:0},/过渡/],[{shared:['sleeve']},/重叠/],[{seam:[[22,1],[22,1]]},/重合/]])
+    assert.throws(()=>s.dispatch({...cmd,...patch}),re);
+  assert.deepEqual(m.rig,prior);const future=s.preview(cmd);s.dispatch(cmd);assert.deepEqual(m.rig,future.model.rig);
+  assert.deepEqual(m.animation,oldMotion);assert(m.rig.skins.find(k=>k.id==='foot-stack-right/contact').regionBinding.frame);
+  assert.equal(m.rig.meshLinks.length,1);s.dispatch({op:'undo'});assert.deepEqual(m.rig,prior);
+  const id='auto/review/foot-stack-right/paint-a';
+  s.dispatch({op:'skin.set',value:{id,target:'paint-a',weights:{lower:.2,'auto/review/foot-stack-right':.8}}});
+  assert.throws(()=>s.preview(cmd),/自定权重/);
 });

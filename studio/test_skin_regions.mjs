@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {documentSession} from './model.mjs';
 import {makeSkeleton} from './skeleton.mjs';
 import {modelingFixture} from './test_modeling_fixture.mjs';
-import {at} from './geometry.mjs';
+import {at,invert} from './geometry.mjs';
 import {layoutGeometry} from './vector-layout-geometry.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {regionFrame,boxInFrame} from './skin-regions.mjs';
 
 function setup(){
   const m=modelingFixture();
@@ -46,4 +47,18 @@ test('ambiguous overlaps, missing support, stale observations and replacing an e
   assert.equal(original,s.model.revision);s.dispatch({...cmd,expectSourceFingerprint:sourceFingerprint(s.model)});
   assert.throws(()=>s.dispatch(cmd),/显式替换/);
   s.dispatch({...cmd,replace:true,regions:cmd.regions.slice(0,1)});assert.equal(s.model.rig.skins.at(-1).regionBinding.regions.length,1);
+});
+
+test('a rotated ankle edge keeps the whole zero-weight side fixed in a reflected SVG parent',()=>{
+  const s=setup(),axis=[[28,95],[59,98]],frame=regionFrame(axis),back=invert(frame);
+  const local=boxInFrame(back,[24,93,70,112]),box=[local[0],5,local[2],local[3]];
+  const recipe={...cmd,frame:axis,regions:[{bone:'upper',box,margin:5}]};
+  s.dispatch(recipe);const skin=s.model.rig.skins.at(-1),root=layoutGeometry(s.model,s.index,{ids:[cmd.target],measure:false}).entries.get(cmd.target).matrix;
+  const below=[],fixed=[];
+  skin.mesh.vertices.forEach((p,i)=>{const [x,y]=at(back,at(root,p)),w=skin.vertexWeights[i];
+    if(y<1e-7){assert.deepEqual(w,{outside:1});fixed.push(y);}
+    if(x>=box[0]-1e-7&&x<=box[2]+1e-7&&y>5-1e-7&&y<=box[3]+1e-7){assert.deepEqual(w,{upper:1});below.push(y);}
+  });
+  assert(fixed.length>1&&below.length>1);assert.deepEqual(skin.regionBinding.frame,axis);
+  s.dispatch({op:'undo'});assert.throws(()=>s.dispatch({...recipe,frame:[axis[0],axis[0]]}),/重合/);
 });
