@@ -1,0 +1,199 @@
+{
+  "study": "H06 作者三层衣料，首次测试同一路径上的白色嵌片和黑色描边，两个独立显露位置。",
+  "solverCommit": "293bd6ab4778d76ff69fedb0c3d19b8ac1abcac7",
+  "solverLfSha256": {
+    "exposure-contour.mjs": "974afa4b5f5a9baa9b9b38332a2e9558bdf6d071bdf3b2f2fd4e820d50950362",
+    "exposure-contour-dom.mjs": "1965a46d876ef35d04728c1e50c6533357512472f6a8d9386bffeb1275d84eb3",
+    "exposure.mjs": "f8c8770e7adc0ca8417765e259f5e8f7403efaddf83a6072752a7d5f98cf6c76",
+    "exposure-commands.mjs": "c4a1e17e5e691583b110d6e9351bb04aebaffd4ef0f43617f965de0e45f07c1c",
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "exposure-render.mjs": "c911ae288422f29d98b90e330fd88ef0f54c15b7c84179308c2fb2f5481a41c9",
+    "exposure-composition.mjs": "b9ccecadc93a2a504d5d7a2bea9c55411d6d8166e53853f719d5cd0d1d95dbae",
+    "exposure-input.mjs": "10fb9d27ab7c9d10e5e7eb1f4e5455aec472cf9856f815227f7184685109665b",
+    "exposure-transmission.mjs": "933320cbde832a1069525af24011909fa79f4f9b5a52dfb6be230eeaecf99bfa",
+    "exposure-verification.mjs": "b924f607ea696fba44cf42eb9605c7263afc782d3439f06538e629e1ed15d8ee",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "motion": {
+    "duration": 2,
+    "frames": 17,
+    "fps": 8,
+    "keys": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "backParameter": "same"
+  },
+  "cases": {
+    "button": {
+      "file": "source.svg",
+      "title": "Geisha cartoon",
+      "author": "dear_theophilus",
+      "license": "Openclipart CC0; original SVG metadata also declares public domain",
+      "url": "https://openclipart.org/detail/196104/geisha-cartoon",
+      "download": "https://openclipart.org/download/196104",
+      "licenseRecord": "https://openclipart.org/share",
+      "sha256": "9b21a365db2f143182db263ea073647961c49c86290bf68b2643fd5c7ead0908",
+      "material": "path3054",
+      "foreground": [
+        "path3021"
+      ],
+      "backMove": [
+        18,
+        -6
+      ],
+      "frontMove": [
+        0,
+        0
+      ],
+      "resolution": 120,
+      "pixels": 256,
+      "cut": {
+        "cx": 857.11,
+        "cy": 670.97,
+        "radius": 6.5
+      },
+      "roi": [
+        [
+          846.11,
+          659.97
+        ],
+        [
+          868.11,
+          659.97
+        ],
+        [
+          868.11,
+          681.97
+        ],
+        [
+          846.11,
+          681.97
+        ]
+      ],
+      "view": [
+        139,
+        773,
+        64,
+        64
+      ],
+      "edgeOffsetsLocalY": [],
+      "basis": "原作者黑衣 path3021 的雕空图案位于白色嵌片 path3054 之前，后方有青色布底 path3037；固定黑衣，白嵌片向右18、向上6个原图单位再返回。沿真实黑衣覆盖区留出闭合内孔。",
+      "sourceCoordinates": [
+        161,
+        798
+      ],
+      "neutralSourceLayersBackToFront": [
+        "path3037",
+        "path3054",
+        "path3021"
+      ]
+    },
+    "piping": {
+      "file": "source.svg",
+      "title": "Geisha cartoon",
+      "author": "dear_theophilus",
+      "license": "Openclipart CC0; original SVG metadata also declares public domain",
+      "url": "https://openclipart.org/detail/196104/geisha-cartoon",
+      "download": "https://openclipart.org/download/196104",
+      "licenseRecord": "https://openclipart.org/share",
+      "sha256": "9b21a365db2f143182db263ea073647961c49c86290bf68b2643fd5c7ead0908",
+      "material": "path3054",
+      "foreground": [
+        "path3021"
+      ],
+      "backMove": [
+        18,
+        -6
+      ],
+      "frontMove": [
+        0,
+        0
+      ],
+      "resolution": 120,
+      "pixels": 256,
+      "cut": {
+        "cx": 808.99,
+        "cy": 722.0,
+        "radius": 6.5
+      },
+      "roi": [
+        [
+          797.99,
+          711.0
+        ],
+        [
+          819.99,
+          711.0
+        ],
+        [
+          819.99,
+          733.0
+        ],
+        [
+          797.99,
+          733.0
+        ]
+      ],
+      "view": [
+        90.88,
+        824.03,
+        64,
+        64
+      ],
+      "edgeOffsetsLocalY": [
+        -3,
+        0,
+        3
+      ],
+      "basis": "原作者黑衣 path3021 的雕空图案位于白色嵌片 path3054 之前，后方有青色布底 path3037；固定黑衣，白嵌片向右18、向上6个原图单位再返回。沿真实黑衣覆盖区留出嵌片的外轮廓。",
+      "sourceCoordinates": [
+        112.88,
+        849.03
+      ],
+      "neutralSourceLayersBackToFront": [
+        "path3037",
+        "path3054",
+        "path3021"
+      ]
+    }
+  },
+  "originalMaterialSha256": "27364a3521e5bc993c4586b66b084f58ff6631342cb1ff04554f1b60c359ab08",
+  "damagedInputsSha256": "95b02212144e2935728c60b03e459ace59daa9308366735c0ee6fa70b0ca63e5",
+  "thresholds": {
+    "displayPremulAnyChannelOver8FractionMax": 0.01,
+    "largestBinaryHole8Connected": 4,
+    "largestSoftAlphaDeficitOver8Connected": 4,
+    "fullNeutralChangeAllowed": 0
+  },
+  "sourceScreening": {
+    "actorStudy": "仅查询二值原作者路径、真实绘序、变换与接触面，未运行补全或读取求解结果。540/680 原画查看与原始图层核验。",
+    "poses": "候选裁缺在静止黑布内，白嵌片相对移动时经过作者真实图案开口。雨滴形、圆点、蝴蝶与蜿蜒细饰由同一黑色复合路径留空，独立青布、白色嵌片及其黑色描边分别参与终图。",
+    "licenseAndTrace": "上传者记载其源自 Pixabay 提供的公共领域插图。隐藏真值限本 SVG 的独立作者图层。",
+    "reviewedBy": "Codex 根据原生 SVG 的填色、描边、相互覆盖和正反姿态确认材料及两个候选区。没有真人时间。"
+  },
+  "outcomes": [
+    "完整作者原层",
+    "受损未修",
+    "现有覆盖片",
+    "现有双侧延续",
+    "原生轮廓，拒判按未修画面计分"
+  ],
+  "controls": [
+    "完整原稿不提出补片",
+    "灰白填色与黑描边共用一条源路径，保留原有画序、黑衣图案和青色底布",
+    "保存重开/移除补全/撤销恢复同帧外观"
+  ],
+  "failurePolicy": "冻结后保留动作、取景、损伤、阈值、第一遍结果。后续产品改动另列同条件复测。"
+}
