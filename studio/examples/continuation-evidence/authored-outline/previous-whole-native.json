@@ -1,0 +1,29 @@
+{
+  "baseline": "c0112e0",
+  "cases": {
+    "intact": {
+      "error": "此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件",
+      "registered": 0,
+      "available": false,
+      "offeredPairs": 0
+    },
+    "cut-1": {
+      "error": "此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件",
+      "registered": 1,
+      "available": false,
+      "offeredPairs": 0
+    },
+    "cut-2": {
+      "error": "此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件",
+      "registered": 1,
+      "available": false,
+      "offeredPairs": 0
+    },
+    "cut-3": {
+      "error": "此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件",
+      "registered": 1,
+      "available": false,
+      "offeredPairs": 0
+    }
+  }
+}
