@@ -1,0 +1,30 @@
+{
+  "id": "native-authored-outline-1",
+  "frozenBeforeImplementationOrArtistInference": true,
+  "hypothesis": "Two actually visible open strokes may follow the same separately authored fill outline into an occluding front. A single measured boundary section, with evidence of local visible alignment on both sides, can constrain a candidate without extrapolating between tangents alone.",
+  "development": ["The three frozen OpenMoji cuts", "The three annie cuts", "The four JZA whole-camera cuts", "The ftolosa source and primary cut"],
+  "independent": {
+    "artist": "juliovivian13",
+    "title": "Julio Cesar Soares Vivian",
+    "original": "julio.svg",
+    "page": "https://openclipart.org/detail/345834/julio-cesar-soares-vivian",
+    "download": "https://openclipart.org/download/345834",
+    "license": "Openclipart public domain CC0 https://openclipart.org/share",
+    "sha256": "779649decb97391fb7737d70b4efecc6d4c8766b706da9e04d2ed64d11fe02a8",
+    "intactSourceView": [0, 0, 128, 128],
+    "pixels": [864, 864],
+    "registrationOnlyHairSource": "path612",
+    "fractions": [0.24, 0.52, 0.8],
+    "priorExposure": "No occurrence of this artist, original ID or source in the preceding H05/held-out examples. Only author metadata, the unchanged SVG geometry, and click inspection of the intact author artwork were used for eligibility. More than 1,000 real source paths, nested transforms and filtered details. The unaltered color portrait and its position in the full camera are retained.",
+    "preparation": "Use existing prepare_paired_paint_holdout.split_painted_outline with its original contrast, radius, anonymous direction and thresholds. Retain every registered fraction, including cases that are naturally clipped or retain no measurable source; report each denominator. Include the uncut original as negative control."
+  },
+  "conditions": {
+    "A": "Existing whole-native search using measured stroke endpoints, tangent cost, order and actual front alpha.",
+    "B": "Same complete source, camera and visible paint tests. Permit native painted fill borders to support connections. No operator prompts, no list of hair/fill/front IDs, no hidden reference geometry.",
+    "diagnostic": "Explicitly supplied front only, plus removed or changed source border controls. Report separately. Intact source part IDs are used only to score matches or inspect results after selection.",
+    "manual": "Studio selects a proposed pair and confirms hair identity before applying a common editable binding. Record all supplied axis, source and paint choices."
+  },
+  "measures": "Count correct unordered endpoint identities, every wrong or repeated match, and misses across all whole-camera cases including control; each artist gate retains >=80% recall and <=8% wrong among accepted. A confirmed native painted edge does not prove an invisible open stroke follows it. A gap lacking a unique observed shape guide retains its previous alternatives. Do not credit prepared color layers as inferred parts, manual review, or this native scan as flat-RGB structure recovery.",
+  "runtime": "Keep the original editor command path, supported materials, stable source identities, stored candidate evidence, undo and redo, and exercise actual motion. Geometry tolerance is in the declared analysis pixel resolution. Preserve unsupported originals and whole-frame failures.",
+  "svgReference": "https://www.w3.org/TR/SVG2/paths.html"
+}
