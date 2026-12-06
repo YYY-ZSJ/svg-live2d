@@ -1,0 +1,37 @@
+{
+  "previousImplicitColumnAt800": {
+    "columnWidth": 442,
+    "stageBarWidth": 551.390625,
+    "redoCenterX": 654.109375,
+    "sidePanelLeft": 592,
+    "hit": "roi"
+  },
+  "640": {
+    "columnWidth": 470,
+    "stageBarWidth": 470,
+    "redoCenterX": 443.0390625,
+    "sidePanelLeft": 470,
+    "hit": "redo"
+  },
+  "800": {
+    "columnWidth": 442,
+    "stageBarWidth": 442,
+    "redoCenterX": 544.71875,
+    "sidePanelLeft": 592,
+    "hit": "redo"
+  },
+  "1024": {
+    "columnWidth": 562,
+    "stageBarWidth": 562,
+    "redoCenterX": 718.71875,
+    "sidePanelLeft": 766,
+    "hit": "redo"
+  },
+  "1440": {
+    "columnWidth": 978,
+    "stageBarWidth": 978,
+    "redoCenterX": 1134.71875,
+    "sidePanelLeft": 1182,
+    "hit": "redo"
+  }
+}
