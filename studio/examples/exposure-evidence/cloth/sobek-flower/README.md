@@ -15,9 +15,12 @@ Tomas Sobek 的《Kokeshi doll》保留了完整的服身轮廓、两只描黑�
 
 另将保存的工程装入新的独立播放器，把原作者 SVG 上的十个点投影到各姿态，再检查 616 × 1,257 输出中的真实颜色。双袖、白瓣、红芯、服身和发髻共 170 个观察全部通过，最大位置误差 0.000000043 原图单位，各点 RGB 最大差为 0/255。这里测的是确认过归属后的随动，来源与动作由 Codex 指定。没有真人修正用时。[逐帧锚点结果](anchors.json)
 
+在另一位作者身上实现“合回一段三次曲线”以后，先以 `adf9e12` 登记本角色的追加局部确认和求解器 `a53e487`，再在相同输入上复查。求解器在遮挡与运动证据检查中拒绝该候选，保留裁缺输入，故这一独立条件仍有 21.011% 错位和 646 像素软欠绘。默认局部修复的 1.833% 首测仍可单独选择。这是已见首次结果的独立角色追加确认试验。[确认条件与版号](span-confirmation.json) · [拒判和逐项结果](confirmed-span/left-sleeve/first-score.json) · [同条件回放](confirmed-span/left-sleeve/left-sleeve-motion.mp4)
+
 ```powershell
 python -B -X utf8 studio/test_cloth_patterned.py ./花袖首次复测 --source sobek-flower
 python -B -X utf8 studio/verify_flower_motion.py studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve.svgrig.json ./花袖锚点.json
+python -B -X utf8 studio/test_cloth_patterned.py ./花袖单段确认 --source sobek-flower --current --confirm-span left-sleeve
 ```
 
 首次评分在两项门槛超出时返回非零。重新运行其他版本的算法时用 `--current` 和单独的输出目录。

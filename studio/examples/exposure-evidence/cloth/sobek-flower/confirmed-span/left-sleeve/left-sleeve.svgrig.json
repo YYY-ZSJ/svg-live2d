@@ -1,0 +1,898 @@
+{
+  "format": "svg-live2d.studio",
+  "version": 2,
+  "title": "left-sleeve · Tomas Sobek · Openclipart CC0",
+  "source": {
+    "name": "left-sleeve-missing.svg",
+    "sha256": "cfedde77057b21f953e5fb5ef5affa719c3391163b2244e9e57abe4c16c71503",
+    "svg": [
+      "svg",
+      {
+        "xmlns": "http://www.w3.org/2000/svg",
+        "xmlns:cc": "http://creativecommons.org/ns#",
+        "xmlns:dc": "http://purl.org/dc/elements/1.1/",
+        "xmlns:inkscape": "http://www.inkscape.org/namespaces/inkscape",
+        "xmlns:rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "xmlns:sodipodi": "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd",
+        "xmlns:svg": "http://www.w3.org/2000/svg",
+        "width": "43.397587mm",
+        "height": "88.689262mm",
+        "viewBox": "0 0 153.77098 314.25329",
+        "id": "svg2",
+        "version": "1.1",
+        "inkscape:version": "0.91 r",
+        "sodipodi:docname": "kokeshi_doll.svg",
+        "inkscape:export-filename": "/home/sankalpo/Projects/2010-05-30 Inkscape Drawings/kokeshi_doll.png",
+        "inkscape:export-xdpi": "572.78638",
+        "inkscape:export-ydpi": "572.78638"
+      },
+      [
+        "defs",
+        {
+          "id": "defs4"
+        },
+        [
+          "inkscape:path-effect",
+          {
+            "effect": "skeletal",
+            "id": "path-effect4406",
+            "is_visible": "true",
+            "pattern": "m -109.32888,-20.133076 c 0,-2.76 2.24,-5 5,-5 2.76,0 5.000002,2.24 5.000002,5 0,2.76 -2.240002,5 -5.000002,5 -2.76,0 -5,-2.24 -5,-5 z",
+            "copytype": "single_stretched",
+            "prop_scale": "1",
+            "scale_y_rel": "false",
+            "spacing": "0",
+            "normal_offset": "0",
+            "tang_offset": "0",
+            "prop_units": "false",
+            "vertical_pattern": "false",
+            "fuse_tolerance": "0"
+          }
+        ],
+        [
+          "inkscape:path-effect",
+          {
+            "effect": "skeletal",
+            "id": "path-effect4402",
+            "is_visible": "true",
+            "pattern": "m -97.076503,-1.2832693 c 0,-2.76 2.24,-5 5,-5 2.76,0 5,2.24 5,5 0,2.76 -2.24,5 -5,5 -2.76,0 -5,-2.24 -5,-5 z",
+            "copytype": "single_stretched",
+            "prop_scale": "1",
+            "scale_y_rel": "false",
+            "spacing": "0",
+            "normal_offset": "0",
+            "tang_offset": "0",
+            "prop_units": "false",
+            "vertical_pattern": "false",
+            "fuse_tolerance": "0"
+          }
+        ],
+        [
+          "inkscape:path-effect",
+          {
+            "effect": "powerstroke",
+            "id": "path-effect4169",
+            "is_visible": "true",
+            "offset_points": "0,0.5",
+            "sort_points": "true",
+            "interpolator_type": "Linear",
+            "interpolator_beta": "0.2",
+            "start_linecap_type": "zerowidth",
+            "linejoin_type": "round",
+            "miter_limit": "4",
+            "end_linecap_type": "zerowidth",
+            "cusp_linecap_type": "round"
+          }
+        ],
+        [
+          "filter",
+          {
+            "inkscape:collect": "always",
+            "style": "color-interpolation-filters:sRGB",
+            "id": "filter4259",
+            "x": "-0.034636181",
+            "width": "1.0692724",
+            "y": "-0.2722809",
+            "height": "1.5445617"
+          },
+          [
+            "feGaussianBlur",
+            {
+              "inkscape:collect": "always",
+              "stdDeviation": "0.83758613",
+              "id": "feGaussianBlur4261"
+            }
+          ]
+        ]
+      ],
+      [
+        "sodipodi:namedview",
+        {
+          "id": "base",
+          "pagecolor": "#ffffff",
+          "bordercolor": "#666666",
+          "borderopacity": "1.0",
+          "inkscape:pageopacity": "0.0",
+          "inkscape:pageshadow": "2",
+          "inkscape:zoom": "3.4462647",
+          "inkscape:cx": "76.885488",
+          "inkscape:cy": "157.12664",
+          "inkscape:document-units": "px",
+          "inkscape:current-layer": "layer1",
+          "showgrid": "false",
+          "inkscape:window-width": "1176",
+          "inkscape:window-height": "1337",
+          "inkscape:window-x": "1380",
+          "inkscape:window-y": "0",
+          "inkscape:window-maximized": "0",
+          "fit-margin-top": "0",
+          "fit-margin-left": "0",
+          "fit-margin-right": "0",
+          "fit-margin-bottom": "0"
+        }
+      ],
+      [
+        "metadata",
+        {
+          "id": "metadata7"
+        },
+        [
+          "rdf:RDF",
+          {},
+          [
+            "cc:Work",
+            {
+              "rdf:about": ""
+            },
+            [
+              "dc:format",
+              {},
+              "image/svg+xml"
+            ],
+            [
+              "dc:type",
+              {
+                "rdf:resource": "http://purl.org/dc/dcmitype/StillImage"
+              }
+            ],
+            [
+              "dc:title",
+              {}
+            ]
+          ]
+        ]
+      ],
+      [
+        "g",
+        {
+          "inkscape:label": "Layer 1",
+          "inkscape:groupmode": "layer",
+          "id": "layer1",
+          "transform": "translate(-161.18061,-196.39515)"
+        },
+        [
+          "g",
+          {
+            "id": "reviewed-garment"
+          },
+          [
+            "path",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffcc00;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "d": "M238.0683594 326.890625C273.4596252 326.8908691 295.2827454 401.6640015 302.1503906 446.3164062C304.7010193 462.9002991 298.5805664 482.3909607 293.7246094 497.8548279C292.3131409 502.3496704 291.0084839 506.504303 290.0546875 510.1484375H186.0214844C185.0703125 506.4957581 183.7677307 502.3314514 182.3586273 497.8265991C177.5218201 482.3635254 171.4298553 462.8877869 173.9863281 446.3164062C175.059433 439.3604431 176.4945221 431.6733093 178.2865906 423.6515808C178.4712524 423.6932068 178.6633759 423.7151489 178.860611 423.7151489C180.2965546 423.7151489 181.4606171 422.5510864 181.4606171 421.1151428C181.4606171 419.8842163 180.6052551 418.8530884 179.4564819 418.5837402C189.5690002 376.1530457 209.3426208 326.8908081 238.0683594 326.890625Z",
+              "id": "path3336",
+              "inkscape:connector-curvature": "0",
+              "sodipodi:nodetypes": "caccac"
+            }
+          ]
+        ],
+        [
+          "ellipse",
+          {
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+            "id": "path4165",
+            "cx": "238.06836",
+            "cy": "290.54135",
+            "rx": "54.415775",
+            "ry": "46.642094"
+          }
+        ],
+        [
+          "path",
+          {
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+            "d": "m 238.06836,211.76693 c -35.39103,1.5e-4 -64.0834,26.66385 -64.08203,68.55296 3.9e-4,12.00781 5.65685,31.69948 10.03515,41.82659 l 13.23438,0 0,-27.46534 81.625,0 0,27.46534 13.17383,0 c 4.39819,-10.12128 10.09113,-29.81293 10.0957,-41.82659 0.0159,-41.88911 -28.691,-68.55281 -64.08203,-68.55296 z",
+            "id": "path4160",
+            "inkscape:connector-curvature": "0",
+            "sodipodi:nodetypes": "ssccccccss"
+          }
+        ],
+        [
+          "g",
+          {
+            "id": "g4200",
+            "transform": "translate(0.11853942,-1)"
+          },
+          [
+            "g",
+            {
+              "transform": "matrix(4.3495013,0,0,3.7737409,-628.55774,-2298.2374)",
+              "id": "g4190"
+            },
+            [
+              "path",
+              {
+                "style": "fill:#000000;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1",
+                "d": "m 193.1509,687.51367 c -0.0563,-0.0224 -0.0822,1.35588 1.24609,2.93945 a 1.5245095,1.5245095 0 0 1 0.44336,-0.0644 1.5245095,1.5245095 0 0 1 1.52344,1.52344 1.5245095,1.5245095 0 0 1 -1.52344,1.52539 1.5245095,1.5245095 0 0 1 -1.19726,-0.58203 c -3.12448,-0.36155 -3.62226,-2.5909 -3.63477,-2.58594 -0.0545,0.0216 0.79673,0.98157 2.70703,1.26367 -1.9291,-1.43291 -1.66178,-3.23836 -1.67382,-3.23828 -0.0589,3.6e-4 0.39622,1.21796 2.09765,2.17578 -0.70828,-1.71352 0.0217,-2.95307 0.0117,-2.95703 z",
+                "id": "path4167",
+                "inkscape:connector-curvature": "0"
+              }
+            ],
+            [
+              "ellipse",
+              {
+                "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                "id": "path4180",
+                "cx": "194.4877",
+                "cy": "691.91229",
+                "rx": "0.41333535",
+                "ry": "0.73388112"
+              }
+            ],
+            [
+              "ellipse",
+              {
+                "ry": "0.43020618",
+                "rx": "0.25229558",
+                "cy": "691.44067",
+                "cx": "195.43246",
+                "id": "ellipse4182",
+                "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+              }
+            ]
+          ],
+          [
+            "g",
+            {
+              "transform": "matrix(4.3495013,0,0,3.7737409,-626.07718,-2298.2374)",
+              "id": "g4195"
+            },
+            [
+              "path",
+              {
+                "id": "path4184",
+                "d": "m 204.71875,687.51367 c 0.0563,-0.0224 0.0822,1.35588 -1.24609,2.93945 a 1.5245095,1.5245095 0 0 0 -0.44336,-0.0644 1.5245095,1.5245095 0 0 0 -1.52344,1.52344 1.5245095,1.5245095 0 0 0 1.52344,1.52539 1.5245095,1.5245095 0 0 0 1.19726,-0.58203 c 3.12448,-0.36155 3.62226,-2.5909 3.63477,-2.58594 0.0545,0.0216 -0.79673,0.98157 -2.70703,1.26367 1.9291,-1.43291 1.66178,-3.23836 1.67382,-3.23828 0.0589,3.6e-4 -0.39622,1.21796 -2.09765,2.17578 0.70828,-1.71352 -0.0217,-2.95307 -0.0117,-2.95703 z",
+                "style": "fill:#000000;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1",
+                "inkscape:connector-curvature": "0"
+              }
+            ],
+            [
+              "ellipse",
+              {
+                "ry": "0.73388112",
+                "rx": "0.41333535",
+                "cy": "691.91229",
+                "cx": "202.4877",
+                "id": "ellipse4186",
+                "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+              }
+            ],
+            [
+              "ellipse",
+              {
+                "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                "id": "ellipse4188",
+                "cx": "203.43246",
+                "cy": "691.44067",
+                "rx": "0.25229558",
+                "ry": "0.43020618"
+              }
+            ]
+          ]
+        ],
+        [
+          "path",
+          {
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+            "d": "m 228.68457,323.64014 -1.33398,1.33399 a 15.158386,15.158386 0 0 0 10.71679,4.44141 15.158386,15.158386 0 0 0 10.71875,-4.44141 l -1.33007,-1.33008 a 15.158386,15.158386 0 0 1 -9.38868,3.27149 15.158386,15.158386 0 0 1 -9.38281,-3.2754 z",
+            "id": "path4210",
+            "inkscape:connector-curvature": "0"
+          }
+        ],
+        [
+          "g",
+          {
+            "id": "g4219",
+            "transform": "matrix(1,0,0,0.89361699,0.13079071,33.83167)",
+            "style": "filter:url(#filter4259)"
+          },
+          [
+            "ellipse",
+            {
+              "ry": "3.6914206",
+              "rx": "6.5188913",
+              "cy": "326.40903",
+              "cx": "215.43758",
+              "id": "path4215",
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffaaaa;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+            }
+          ],
+          [
+            "ellipse",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffaaaa;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "id": "ellipse4217",
+              "cx": "260.43756",
+              "cy": "326.40903",
+              "rx": "6.5188913",
+              "ry": "3.6914206"
+            }
+          ]
+        ],
+        [
+          "path",
+          {
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+            "d": "m 219.28671,334.81294 c -0.53396,0.042 -0.92339,0.21525 -1.15526,0.51377 -1.27826,1.64346 3.6904,8.45358 8.74632,13.59188 3.03433,3.08377 6.45681,5.89575 9.76162,7.78549 -0.81014,1.0581 -1.61841,2.12932 -2.4203,3.20767 -10.85886,14.63094 -18.30611,27.49788 -16.63297,28.7375 1.67266,1.23983 11.36474,-9.78813 22.22205,-24.41736 10.85829,-14.63046 19.65067,-27.94468 17.48849,-29.57862 -2.3421,-1.46835 -9.12355,7.36274 -18.19051,18.87355 -1.73167,-2.5212 -5.43883,-6.62354 -8.64337,-9.88954 -3.91317,-3.98821 -8.84084,-9.00809 -11.17607,-8.82434 z",
+            "id": "path4408",
+            "inkscape:connector-curvature": "0",
+            "sodipodi:nodetypes": "ccscccsccsc"
+          }
+        ],
+        [
+          "g",
+          {
+            "id": "moving-detail"
+          },
+          [
+            "g",
+            {
+              "id": "g4271",
+              "transform": "translate(-0.36185699,0)"
+            },
+            [
+              "path",
+              {
+                "transform": "matrix(0.79016057,-0.61289989,0.61336835,0.78979698,0,0)",
+                "d": "m -59.987671,423.66354 a 63.553772,63.544117 0 0 1 -63.553769,63.54412 l 0,-63.54412 z",
+                "sodipodi:end": "1.5707963",
+                "sodipodi:start": "0",
+                "sodipodi:ry": "63.544117",
+                "sodipodi:rx": "63.553772",
+                "sodipodi:cy": "423.66354",
+                "sodipodi:cx": "-123.54144",
+                "sodipodi:type": "arc",
+                "id": "path4263",
+                "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffcc00;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00000012;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+              }
+            ],
+            [
+              "path",
+              {
+                "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffcc00;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00000012;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                "id": "path4267",
+                "sodipodi:type": "arc",
+                "sodipodi:cx": "-500.16016",
+                "sodipodi:cy": "131.39764",
+                "sodipodi:rx": "63.553772",
+                "sodipodi:ry": "63.544117",
+                "sodipodi:start": "0",
+                "sodipodi:end": "1.5707963",
+                "d": "m -436.60638,131.39764 a 63.553772,63.544117 0 0 1 -63.55377,63.54412 l -1e-5,-63.54412 z",
+                "transform": "matrix(-0.79016057,-0.61289989,-0.61336835,0.78979698,0,0)"
+              }
+            ]
+          ]
+        ],
+        [
+          "ellipse",
+          {
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+            "id": "path4275",
+            "cx": "238.06836",
+            "cy": "210.2471",
+            "rx": "19.478134",
+            "ry": "13.351946"
+          }
+        ],
+        [
+          "g",
+          {
+            "id": "motion-g4349"
+          },
+          [
+            "g",
+            {
+              "id": "g4349",
+              "transform": "matrix(0.95898615,0,0,0.91568975,9.326937,34.944433)"
+            },
+            [
+              "g",
+              {
+                "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1",
+                "transform": "matrix(0.59206264,-0.09053964,0.12292026,0.80380807,175.89668,133.36667)",
+                "id": "g4318"
+              },
+              [
+                "ellipse",
+                {
+                  "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                  "id": "path4277",
+                  "cx": "106.89036",
+                  "cy": "360.4082",
+                  "rx": "27.646383",
+                  "ry": "6.1261873"
+                }
+              ],
+              [
+                "g",
+                {
+                  "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1",
+                  "id": "g4299",
+                  "transform": "translate(0,0.17108889)"
+                },
+                [
+                  "g",
+                  {
+                    "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1",
+                    "id": "g4291"
+                  },
+                  [
+                    "ellipse",
+                    {
+                      "ry": "6.1261873",
+                      "rx": "20.420622",
+                      "cy": "350.32785",
+                      "cx": "-90.030785",
+                      "id": "ellipse4279",
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                      "transform": "matrix(0.8660254,-0.5,0.5,0.8660254,0,0)"
+                    }
+                  ],
+                  [
+                    "ellipse",
+                    {
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                      "id": "ellipse4283",
+                      "cx": "-255.55307",
+                      "cy": "249.84328",
+                      "rx": "15.394009",
+                      "ry": "6.1261873",
+                      "transform": "matrix(0.5,-0.8660254,0.8660254,0.5,0,0)"
+                    }
+                  ]
+                ],
+                [
+                  "g",
+                  {
+                    "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1",
+                    "id": "g4295"
+                  },
+                  [
+                    "ellipse",
+                    {
+                      "transform": "matrix(0.8660254,0.5,0.5,-0.8660254,0,0)",
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                      "id": "ellipse4285",
+                      "cx": "270.2063",
+                      "cy": "-273.62115",
+                      "rx": "20.420622",
+                      "ry": "6.1261873"
+                    }
+                  ],
+                  [
+                    "ellipse",
+                    {
+                      "transform": "matrix(0.5,0.8660254,0.8660254,-0.5,0,0)",
+                      "ry": "6.1261873",
+                      "rx": "15.394009",
+                      "cy": "-110.39381",
+                      "cx": "368.39594",
+                      "id": "ellipse4287",
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+                    }
+                  ]
+                ]
+              ],
+              [
+                "ellipse",
+                {
+                  "transform": "matrix(0,-1,1,0,0,0)",
+                  "ry": "6.1261873",
+                  "rx": "11.93821",
+                  "cy": "72.44342",
+                  "cx": "-360.4082",
+                  "id": "ellipse4289",
+                  "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+                }
+              ]
+            ],
+            [
+              "g",
+              {
+                "id": "g4329",
+                "transform": "matrix(-0.59206264,-0.09053964,-0.12292026,0.80380807,301.14704,133.36667)",
+                "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1"
+              },
+              [
+                "ellipse",
+                {
+                  "ry": "6.1261873",
+                  "rx": "27.646383",
+                  "cy": "360.4082",
+                  "cx": "106.89036",
+                  "id": "ellipse4331",
+                  "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+                }
+              ],
+              [
+                "g",
+                {
+                  "transform": "translate(0,0.17108889)",
+                  "id": "g4333",
+                  "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1"
+                },
+                [
+                  "g",
+                  {
+                    "id": "g4335",
+                    "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1"
+                  },
+                  [
+                    "ellipse",
+                    {
+                      "transform": "matrix(0.8660254,-0.5,0.5,0.8660254,0,0)",
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                      "id": "ellipse4337",
+                      "cx": "-90.030785",
+                      "cy": "350.32785",
+                      "rx": "20.420622",
+                      "ry": "6.1261873"
+                    }
+                  ],
+                  [
+                    "ellipse",
+                    {
+                      "transform": "matrix(0.5,-0.8660254,0.8660254,0.5,0,0)",
+                      "ry": "6.1261873",
+                      "rx": "15.394009",
+                      "cy": "249.84328",
+                      "cx": "-255.55307",
+                      "id": "ellipse4339",
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+                    }
+                  ]
+                ],
+                [
+                  "g",
+                  {
+                    "id": "g4341",
+                    "style": "stroke:#d40000;stroke-width:1.06713581;stroke-opacity:1"
+                  },
+                  [
+                    "ellipse",
+                    {
+                      "ry": "6.1261873",
+                      "rx": "20.420622",
+                      "cy": "-273.62115",
+                      "cx": "270.2063",
+                      "id": "ellipse4343",
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                      "transform": "matrix(0.8660254,0.5,0.5,-0.8660254,0,0)"
+                    }
+                  ],
+                  [
+                    "ellipse",
+                    {
+                      "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                      "id": "ellipse4345",
+                      "cx": "368.39594",
+                      "cy": "-110.39381",
+                      "rx": "15.394009",
+                      "ry": "6.1261873",
+                      "transform": "matrix(0.5,0.8660254,0.8660254,-0.5,0,0)"
+                    }
+                  ]
+                ]
+              ],
+              [
+                "ellipse",
+                {
+                  "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.52911484;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+                  "id": "ellipse4347",
+                  "cx": "-360.4082",
+                  "cy": "72.44342",
+                  "rx": "11.93821",
+                  "ry": "6.1261873",
+                  "transform": "matrix(0,-1,1,0,0,0)"
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "g",
+          {
+            "id": "g4381"
+          },
+          [
+            "circle",
+            {
+              "r": "9.4249029",
+              "cy": "216.68745",
+              "cx": "245.30414",
+              "id": "path4371",
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+            }
+          ],
+          [
+            "circle",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "id": "circle4373",
+              "cx": "258.34192",
+              "cy": "225.32695",
+              "r": "4.2412062"
+            }
+          ],
+          [
+            "circle",
+            {
+              "r": "4.2412062",
+              "cy": "234.43768",
+              "cx": "251.74449",
+              "id": "circle4375",
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+            }
+          ],
+          [
+            "circle",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "id": "circle4377",
+              "cx": "261.1694",
+              "cy": "235.38017",
+              "r": "2.9845524"
+            }
+          ],
+          [
+            "circle",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "id": "circle4379",
+              "cx": "245.30414",
+              "cy": "216.68745",
+              "r": "5.9691052"
+            }
+          ]
+        ],
+        [
+          "g",
+          {
+            "id": "g4388",
+            "transform": "matrix(0.8444445,0,0,0.84497586,53.657138,292.88635)"
+          },
+          [
+            "circle",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.18383801;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "id": "circle4390",
+              "cx": "245.30414",
+              "cy": "216.68745",
+              "r": "9.4249029"
+            }
+          ],
+          [
+            "circle",
+            {
+              "r": "4.2412062",
+              "cy": "225.32695",
+              "cx": "258.34192",
+              "id": "circle4392",
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.18383801;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+            }
+          ],
+          [
+            "circle",
+            {
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.18383801;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+              "id": "circle4394",
+              "cx": "251.74449",
+              "cy": "234.43768",
+              "r": "4.2412062"
+            }
+          ],
+          [
+            "circle",
+            {
+              "r": "2.9845524",
+              "cy": "235.38017",
+              "cx": "261.1694",
+              "id": "circle4396",
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke:#d40000;stroke-width:1.18383801;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+            }
+          ],
+          [
+            "circle",
+            {
+              "r": "5.9691052",
+              "cy": "216.68745",
+              "cx": "245.30414",
+              "id": "circle4398",
+              "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+            }
+          ]
+        ],
+        [
+          "path",
+          {
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate",
+            "d": "m 198.05212,249.3511 c -4.65862,8.82289 -5.71818,17.40987 -9.34402,15.49537 -3.62584,-1.91451 -2.7886,-10.61888 1.87002,-19.44175 4.65861,-8.82288 11.37448,-14.42323 15.00033,-12.50874 3.62584,1.9145 -2.86771,7.63224 -7.52633,16.45512 z",
+            "id": "path4413",
+            "inkscape:connector-curvature": "0",
+            "sodipodi:nodetypes": "sssss"
+          }
+        ],
+        [
+          "path",
+          {
+            "sodipodi:nodetypes": "sssss",
+            "inkscape:connector-curvature": "0",
+            "id": "path4416",
+            "d": "m 212.55975,359.88759 c -4.06482,6.32632 -5.0199,12.65267 -9.89426,11.05413 -4.87438,-1.59854 -0.74957,-8.67913 3.31526,-15.00544 4.06481,-6.32632 6.92783,-11.62728 11.40475,-9.12288 4.03065,2.25476 -0.76094,6.74788 -4.82575,13.07419 z",
+            "style": "color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+          }
+        ]
+      ]
+    ]
+  },
+  "view": [
+    0,
+    0,
+    153.77098,
+    314.25329
+  ],
+  "rig": {
+    "bone": null,
+    "surfaces": [],
+    "eyes": [],
+    "strands": [],
+    "occlusion": [],
+    "physics": [],
+    "parameters": {
+      "slide": {
+        "min": 0,
+        "max": 1,
+        "default": 0
+      }
+    },
+    "forms": [
+      {
+        "id": "reviewed-garment-motion",
+        "target": "reviewed-garment",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "moving-detail-motion",
+        "target": "moving-detail",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                10,
+                -4
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "motion-g4349-motion",
+        "target": "motion-g4349",
+        "axes": [
+          {
+            "parameter": "slide",
+            "keys": [
+              0,
+              1
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "at": [
+              1
+            ],
+            "value": {
+              "move": [
+                10,
+                -4
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "animation": {
+    "duration": 2,
+    "tracks": {
+      "slide": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "pose": {
+    "slide": 0
+  },
+  "revision": 0,
+  "history": {
+    "cursor": 0,
+    "entries": []
+  },
+  "provenance": {
+    "source": "imported-svg",
+    "garmentStudy": {
+      "author": "Tomas Sobek",
+      "license": "Openclipart CC0",
+      "url": "https://openclipart.org/detail/244991/kokeshi-doll",
+      "originalSha256": "6aafacb4171d0421a0e753e054ed38475b8725fd29fa95e6c4cabea2e5a15f6f",
+      "condition": "held-out region",
+      "confirmed": "原服身 path3336 和同一路径黑色衣边延伸到袖片下方。两只袖同原作者的两组白瓣、红色花芯随动，保留中间静止发髻与其他绘序。"
+    }
+  },
+  "workspace": {
+    "time": 0,
+    "mode": "pose",
+    "playing": false,
+    "selected": "path3336",
+    "selection": [
+      "path3336"
+    ],
+    "point": 0
+  }
+}

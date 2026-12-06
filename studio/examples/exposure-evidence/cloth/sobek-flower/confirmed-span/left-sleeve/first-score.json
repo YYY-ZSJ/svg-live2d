@@ -1,0 +1,92 @@
+{
+  "protocol": "H06 第二位独立作者的花纹双袖，未参与本轮描边规则开发。",
+  "solverHashes": {
+    "exposure-contour.mjs": "28170f9919b71cbcb627bd725e428208db4e868a0ece15c0cb40378c26631066",
+    "exposure-contour-dom.mjs": "1bdabfaf90e04d6f16d7a56b8df9889f1e6cd952672447eb34d8ac3360eb52b5",
+    "exposure.mjs": "8f715f79ed1d3e276c5223e7ee50ab4dc1666a97f4f50cfcafa0e9c68a50ced4",
+    "exposure-commands.mjs": "2c59995d3cbb6810424972e29915310511e04b3319d531041c1d1811a964d8e7",
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "exposure-render.mjs": "c911ae288422f29d98b90e330fd88ef0f54c15b7c84179308c2fb2f5481a41c9",
+    "exposure-composition.mjs": "b9ccecadc93a2a504d5d7a2bea9c55411d6d8166e53853f719d5cd0d1d95dbae",
+    "exposure-input.mjs": "10fb9d27ab7c9d10e5e7eb1f4e5455aec472cf9856f815227f7184685109665b",
+    "exposure-transmission.mjs": "933320cbde832a1069525af24011909fa79f4f9b5a52dfb6be230eeaecf99bfa",
+    "exposure-verification.mjs": "b924f607ea696fba44cf42eb9605c7263afc782d3439f06538e629e1ed15d8ee",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": false,
+  "materialDependencies": {
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967"
+  },
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex selected source IDs, contact and local motion range from original artwork before first scoring. 原服身 path3336 和同一路径黑色衣边延伸到袖片下方。两只袖同原作者的两组白瓣、红色花芯随动，保留中间静止发髻与其他绘序。",
+  "candidate": null,
+  "reason": "候选超出原前件覆盖或缺少实际显露证据",
+  "intactCandidate": null,
+  "intactReason": "两侧相邻段与缺口不能在采样误差内还原为同一条三次曲线",
+  "missingUnion": 10115,
+  "condition": "confirmed common cubic span",
+  "pairedOutline": null,
+  "accepted": false,
+  "acceptedInEditor": false,
+  "saveReopenRemoveUndo": false,
+  "sourceVsDamagedNeutral": {
+    "max": 51,
+    "over2": 315,
+    "over8": 125,
+    "mean": 0.06607246256927786
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": null,
+  "isolatedPeak": {
+    "pixelsOver8": 1447,
+    "meanPremultipliedRgba": 1.9337921142578125,
+    "alphaMae": 2.310943603515625,
+    "underdrawn": 792,
+    "overdrawn": 25,
+    "partialAlphaPixelsInReference": 241,
+    "edgePositions": [
+      {
+        "row": 118,
+        "expectedX": 66.5,
+        "observedX": 84.5,
+        "absoluteError": 18.0
+      },
+      {
+        "row": 126,
+        "expectedX": 64.5,
+        "observedX": 85.5,
+        "absoluteError": 21.0
+      },
+      {
+        "row": 134,
+        "expectedX": 62.5,
+        "observedX": 83.5,
+        "absoluteError": 21.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.21010736764161422,
+      "time": 1.0
+    },
+    "largestConnectedHole": {
+      "value": 670,
+      "time": 1.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 646,
+      "time": 0.875
+    },
+    "withinAreaAndBinaryHole": false,
+    "withinAreaAndSoftAlphaDeficit": false
+  }
+}
