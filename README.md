@@ -6,6 +6,8 @@ svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画�
 
 **多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
 
+**四角色创作流程验证版**包含双层网格下可实拖节点的 Chibi Neko、带串珠遮挡的和服角色、墨线与填色共用曲面的马尾，以及从透明 PNG 重建的 Tux。解压后打开 `index.html` 即可编辑和播放。四个工程均已验证断网重开，可在各样例中核对保留的轮廓误差。[下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-1ff7257/svg-live2d-studio-creator-1ff7257.zip) · [版本与范围](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [701 个文件及编辑器、播放器核验](studio/examples/export-evidence/creator-release.json)
+
 历史鼠耳头部演示保留了首次改稿、转头和眨眼的对照。[鼠耳首版离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [首版验收](examples/mouse-head-studio/README.md)
 
 既有 Windows x64 便携包可独立制作拆分图、审核 SVG、校色并导出 MP4 或 GIF。使用 Codex 技能时，先审六张拆分图，再选择是否辅助补画、审核 SVG 和确定动作。

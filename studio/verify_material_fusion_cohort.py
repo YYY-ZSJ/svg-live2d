@@ -12,7 +12,7 @@ from import_svg import import_project
 from observe import HERE
 from verify_cohort_motion import compare_motion
 from verify_structure import visible_scores,write
-from verify_structure_cohort import corrected,counts,junction_scores,labels_only,sha
+from verify_structure_cohort import code_sha,corrected,counts,junction_scores,labels_only,sha
 from vision_anime_refine import review
 from vision_anime_structure import SPEC,infer_files,proposal,visible_labels
 from vision_capture import grab
@@ -94,6 +94,10 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('cohort',type=Path);ap.add_argument('out',type=Path)
     ap.add_argument('--points-only',action='store_true');ap.add_argument('--case',action='append');args=ap.parse_args()
     reg=json.loads((args.cohort/'freeze.json').read_bytes());selected=args.case or list(reg['cases'])
+    for filename,expected in reg['codeSha256'].items():
+        if code_sha(HERE/filename)!=expected:raise ValueError('请在该次登记的源码版本运行 · '+filename)
+    if sha(WEIGHTS)!=reg['weightsSha256'][WEIGHTS.name] or json.loads(WEIGHTS.read_bytes())['minimumScore']!=reg['autoThreshold']:
+        raise ValueError('权重或判定阈值与登记版本不符')
     model=Models(portrait=True,depth=False,offline=True);reports={}
     for name in selected:
         reports[name]=evaluate(args.cohort/name,reg['cases'][name],args.out/name,model,not args.points_only)
