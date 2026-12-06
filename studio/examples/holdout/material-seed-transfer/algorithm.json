@@ -1,0 +1,62 @@
+{
+  "protocol": "confirmed-native-paint-transfer-v1",
+  "dataCommit": "9756dc0b4d3474ab5900dca918cfd180e52cbdbc",
+  "dataSha256": "89fbf14fee33a597bf5f6d53ba91b3d8f59ab7c61b59e0e626bcb8adc792a2ee",
+  "algorithmCommit": "e471508ba303eca02f4f8f5f28747fd52a271611",
+  "codeSha256": {
+    "import_svg.py": "1c7afc550f9fc3dda34a9c12cc0c7e6345d4f8dc02dce72ac3cc015ffe8d94ec",
+    "modeling-structure-bind.mjs": "c39dfd8623728caa8525411371956ae9012e7bf967dd6e2d03468125f611a2eb",
+    "paint-suggestions.mjs": "49d840cf3983e44ee8c4737ff9ffefd92665c78b1d0fc5610c17484f220f649f",
+    "structure-commands.mjs": "34b1967074d7d1ada7e81106e03ba9c80d4f2a94b1b32f0c41b7cb0c3a629847",
+    "train_material_contacts.py": "dc742b41c8be888c1804ce2c50e767ec8524653ab4b6a7c15b8ab8d04f56ccd5",
+    "train_material_fusion.py": "2a651033a31a48de2c6731655b602c4b87f9903242f903b72a999c019f9a0b0a",
+    "verify_cohort_motion.py": "e4ccfdfd66146b8c33ff8e769a1b60d512b158b06c1d8b09b6d89f5e14f73e5f",
+    "verify_material_fusion_cohort.py": "d36e4d458ce607deca0f5b987539dba0ffdc7479070fab1a69c3dec47d168e23",
+    "verify_seed_transfer.py": "c3878d710bf5540976a8cd89423dde3e06550de350c3515768fbc31145bade9a",
+    "verify_structure.py": "a4d89938ab580126b18b5c39a8ce97e9d298abe831a69edb1962aae2fe76101e",
+    "verify_structure_cohort.py": "254b1184542651624dc0a5f8a165915f620b3db7aa6dfca04049fdf6c945d3f7",
+    "vision/analyze.py": "b108587c3d1acce4d7407dd2eefc403d0e4e0203c3d9d7cb3b50066407996316",
+    "vision/anime-see-through.json": "ac84a30a1c49ea78c58d94ffce0d0cb587ce73d6cd770b792f91c8116e5c93ec",
+    "vision/hair_links.py": "a502ca06a67f4a3e8b360a691a4a0aadc6c474812ff38c1fc965fc6027113473",
+    "vision/models.py": "e148af0395b937317b97c0352459a110f2ab03614b5d6142bf3825ad10245639",
+    "vision/weights.py": "d4db81ac274adcd6072f4c3bc47d455dc4a5d0c7fb74c876843cff1994223daa",
+    "vision_anime_assets.py": "dc0818b44aa45992ec99f687ed70802411aa1c4d4af834c20334e82a111cac39",
+    "vision_anime_axis.py": "8a1fa7c0f764b447c413414a1878759cab0aa9e811c96eaa6a58f6b39ab4f7b2",
+    "vision_anime_limb.py": "c0e6585ce08b6b134d803b71e306cbc4d3456d44a22c55ae9c1e9cdae5def0af",
+    "vision_anime_refine.py": "9a0961f0236cd15e57375e6889e9fc2b4c6f5516ea2de573bec7780210931454",
+    "vision_anime_structure.py": "7ddd8a0e6a5aeb4a2aaee1313f1b6039f1cde6cf55211b553a1170e450397ca1",
+    "vision_anime_worker.py": "996c6b0bdc7c2b5e543d115271a3ace1253b97870184dd11eff4a36d04466f93",
+    "vision_capture.py": "ce3c88e5c563156f098c547e3d860907e4c54e1e2dae6f40b21394010b65ce08",
+    "vision_evidence.py": "85ae4ace934a7109514c28c7796e5eb057b9153ba7a5c37f0f6ad67f3d005ef1",
+    "vision_material_fusion.py": "11354be710aebfd1628ae276a844fc42613e9821ef63ff44c40a222d7cdcefc2",
+    "vision_paint_contacts.py": "623280495924b813551c4f84c17c3474e49678c5bc0a4aa12abc6574d1f2434e",
+    "vision_raster_observation.py": "85929a01a3ae864c94986b2dee5c1f02b64d79b53f0bb304fcb60d01f8698854",
+    "vision_review.py": "27e9d2a2418b6b8d8b933202084586b5d0ec7b86b4bf7d4b8fb3419a6c8d8b17",
+    "vision_seed_features.py": "04e648b88e7e11fe3d82d244e91e9f4db713614fa7999a4d2fbe00d386cfbe7b",
+    "vision_structure.py": "5d217563f564d29b7a9b59128186f00cfd7ebd32b230f4f23064777edcf7b824",
+    "vision_vectorize.py": "20bfccc139d9280c7bac6a3b0d26d059117c12e46cb8750266bcfc71c9132d8b"
+  },
+  "weights": {
+    "descriptor": "f22797eabf810a75e41de68d378541ebea372122b25c4ce3ef25ff618250c20a",
+    "fusion": "dd48339f1a26bd652d001ada34ed12d76ca18ce7edee66e2bda1d243db72da10",
+    "seeThrough": "dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f",
+    "upstreamSource": "vision/weights.py and vision_anime_assets.py in algorithm commit"
+  },
+  "input": "native source SVG, 640px white rest RGB and visible paint IDs; no semantic names in material descriptors; two new authors. Source segmentation is provided by the illustrator.",
+  "conditions": {
+    "initial": "automatic adjacent paint posterior; full and outside-seed counts",
+    "seedsOnly": "at most 4 predetermined visible-paint confirmations, no transfer",
+    "color": "same local confirmations plus nearby Lab propagation, all supplied suggestions scored",
+    "context": "same seeds plus fixed visible context and Lab. All proposals scored, including false transfers; no cherry-picking.",
+    "motion": "same 1024px long side, 49 samples at 24fps, +/-6 degrees, fixed ROI. A automatic, B registered manual native object and axis, L all color suggestions, C all context suggestions, all use same runtime and largest visible eligible paint selector."
+  },
+  "thresholds": {
+    "minimumColorAgreedCosine": 0.55,
+    "minimumUnknownOnlyCosine": 0.7,
+    "minimumCompetingKindMargin": 0.12,
+    "maximumSeedObjects": 4,
+    "requiredMeanOutsideCorrect": 0.85,
+    "maximumMeanOutsideWrong": 0.05
+  },
+  "limits": "Two-author pilot for native visible paint, no independent full-hand timing, no claim about hidden truth or all inputs."
+}
