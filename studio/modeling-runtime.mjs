@@ -172,13 +172,17 @@ export function mountModeling(svg,model,pixelRatio) {
   const orderRows=rig.orders??[],orders=bindOrders(orderRows,get),slotPose=bindSlots(rig),attachments=bindAttachments(rig,get);
   const propertiesAt=propertySampler(model);
   let defs,nextId=0;
+  const pixelPaths=new Map();
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
-    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,Boolean(r.curveSheet),pixelRatio);
+    const frame=(r.link?.master??r).skin?.regionBinding?.frame;
+    const commonPixels=Boolean(r.curveSheet||frame&&(r.link||r.hasLinks));
+    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,commonPixels,pixelRatio,frame?pixelPaths:null);
     return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample):sample();
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {
+    pixelPaths.clear();
     guides.reset();
     const properties=propertiesAt(animation?time:undefined);
     const skeleton=solve(pose,properties.bones),curvePose=curves.solve(pose),screens=new Map(),absolute=new Map(),folded={},foldDetails={},meshes={},seams={};

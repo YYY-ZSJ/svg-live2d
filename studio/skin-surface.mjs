@@ -85,7 +85,7 @@ export function cageMotion(mesh,posed) {
 
 // Each triangle samples the entire styled SVG object in its bind-space window.
 // The authoring subtree and its paint servers remain live and unique in the DOM.
-export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,continuousMaterial=false,pixelRatio) {
+export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,continuousMaterial=false,pixelRatio,pixelPaths) {
   const holder=element('g',{id:fresh(),'data-model-surface':node.id}), tiles=element('g',{style:'isolation:isolate'});
   const hiddenSource=element('g',{display:'none'}), pieces=[];
   const localInverse=invert(local),perimeter=meshPerimeter(mesh.triangles);
@@ -101,6 +101,7 @@ export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,
     piece.append(mapping);tiles.append(piece);pieces.push({mapping,polygon,mask,t,outer});
   }
   holder.append(hiddenSource,tiles);
+  let lastMaskSpace;
   return {
     apply(matrices,vertices) {
       if (!holder.parentNode) {
@@ -113,15 +114,26 @@ export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,
       const pixels=continuousMaterial?mul([ratio,0,0,ratio,0,0],screen):null,fromPixels=pixels?invert(pixels):null;
       const rect=continuousMaterial?defs.ownerSVGElement.getBoundingClientRect():null;
       const viewport=rect&&{left:Math.floor(rect.left*ratio),top:Math.floor(rect.top*ratio),right:Math.ceil(rect.right*ratio),bottom:Math.ceil(rect.bottom*ratio)};
-      pieces.forEach(({mapping,polygon,mask,t,outer},i)=>{
+      const maskSpace=fromPixels?.join(',');
+      pieces.forEach((piece,i)=>{
+        const {mapping,polygon,mask,t,outer}=piece;
         const boundary=coverageTriangle(t.map(j=>coords[j]),outer,screen,back,ratio);
-        polygon.setAttribute('points',boundary.map(p=>p.join(',')).join(' '));
+        const outline=boundary.map(p=>p.join(',')).join(' ');
+        if(outline!==piece.outline){polygon.setAttribute('points',outline);piece.outline=outline;}
         if(continuousMaterial){
-          mask.setAttribute('d',runPath(trianglePixelRuns(boundary.map(p=>at(pixels,p)),viewport)));
-          transform(mask,fromPixels);
+          const device=boundary.map(p=>at(pixels,p));
+          const key=[viewport.left,viewport.top,viewport.right,viewport.bottom,...device.flat()].join(',');
+          if(key!==piece.device){
+            let path=pixelPaths?.get(key);
+            if(path===undefined){path=runPath(trianglePixelRuns(device,viewport));pixelPaths?.set(key,path);}
+            if(path!==piece.path){mask.setAttribute('d',path);piece.path=path;}
+            piece.device=key;
+          }
+          if(maskSpace!==lastMaskSpace)transform(mask,fromPixels);
         }
         transform(mapping,mul(local,mul(matrices[i],localInverse)));
       });
+      lastMaskSpace=maskSpace;
     },
     clear() {
       if (!holder.parentNode) return;
