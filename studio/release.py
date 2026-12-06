@@ -89,7 +89,7 @@ def copy_source(root):
             if not path.is_file() or '__pycache__' in path.parts:continue
             evidence=path.parent.name in {'exposure-evidence','motion-event-evidence','export-evidence'}
             if path.parent.name=='contact-evidence' and path.name in {'protocol.json','sewing-study.svg'}:evidence=True
-            if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json','anime-see-through.json','material-fusion-v1.json'}:continue
+            if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json','anime-see-through.json','material-fusion-v1.json','material-fusion-adjacent-v2.json'}:continue
             dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
 
 
@@ -104,7 +104,7 @@ def dependencies(root):
                               'weightURLsAndHashes':weights,'cacheEnvironment':'PUPPET_MODEL_DIR','weightsBundled':False},
             'optionalAnimeParsing':{'sourceAndWeights':'source/studio/vision/anime-see-through.json','assetVerifier':'source/studio/vision_anime_assets.py',
                                     'cacheEnvironment':'PUPPET_ANIME_DIR','pythonEnvironment':'SVG_STUDIO_ANIME_PYTHON','weightsBundled':False},
-            'materialFusion':{'coefficients':'source/studio/vision/material-fusion-v1.json','requires':['optionalVision','optionalAnimeParsing']},
+            'materialFusion':{'coefficients':'source/studio/vision/material-fusion-v1.json','adjacentCoefficients':'source/studio/vision/material-fusion-adjacent-v2.json','requires':['optionalVision','optionalAnimeParsing']},
             'optionalExternalReaders':{'compatibilityDocument':'source/studio/interop.md','redistributedSDK':False}}
 
 

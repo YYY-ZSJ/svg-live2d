@@ -85,8 +85,11 @@ def run(out,adjacent=False):
             saved=folder/'wuhon-fusion.svgrig.json';d.value.save_as(saved);page.close()
             assert read(saved)['source']==original
             result['frames']=playback(browser,saved,folder,out,'fusion');result['browser']=browser.version
-        with zipfile.ZipFile(out/'editable-project.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
-            z.write(saved,saved.name);z.writestr('CREDITS.txt','570711 by wuhon, CC0: https://openclipart.org/detail/218284/570711\n')
+        if adjacent:
+            (out/'character.svgrig.json').write_bytes(saved.read_bytes())
+        else:
+            with zipfile.ZipFile(out/'editable-project.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+                z.write(saved,saved.name);z.writestr('CREDITS.txt','570711 by wuhon, CC0: https://openclipart.org/detail/218284/570711\n')
         result.update(weights=expected['materialFusion']['weightsSha256'],review=expected['materialFusion']['counts'],
                       cliAndLiveCandidatesEqual=True,originalPreserved=True,confirmedPreserved=True,undoRedo=True,
                       sourceMismatchRejected=True,expertConflictRejected=True,previewBeforeCommit=True,humanOperationSeconds=None)

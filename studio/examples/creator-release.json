@@ -12,10 +12,10 @@
     {
       "id": "kimono",
       "title": "Girl in Kimono · 串珠、鬓发与遮挡",
-      "project": "holdout/kimono-workflow/backing-repair/character.svgrig.json",
-      "source": "oksmith 改绘 publicdomainq.net 原作。发饰归属及发侧补形经过局部编辑，登记的中性轮廓仍有十个像素超差。",
+      "project": "holdout/kimono-workflow/sampled-paint/character.svgrig.json",
+      "source": "oksmith 改绘 publicdomainq.net 原作。发饰与遮挡分别复核。中性轮廓最大通道差 1/255，正向 0.0001° 仍有一个像素差 3/255。",
       "license": "CC0 1.0, https://openclipart.org/detail/284157/girl-in-kimono",
-      "assets": ["holdout/kimono-workflow/original.svg","holdout/kimono-workflow/backing-repair/comparison.png","holdout/kimono-workflow/backing-repair/checks.json"]
+      "assets": ["holdout/kimono-workflow/original.svg","holdout/kimono-workflow/sampled-paint/comparison.png","holdout/kimono-workflow/sampled-paint/checks.json","holdout/kimono-workflow/sampled-paint/range-and-edits.json"]
     },
     {
       "id": "ponytail",
@@ -24,6 +24,14 @@
       "source": "ftolosa 的原画。发束分片、前件与驱动轴来源随工程记录，仍有越过填色的墨迹。",
       "license": "CC0 1.0, https://openclipart.org/detail/265898/anime-curso-inkscape",
       "assets": ["continuation-evidence/paired-material/ftolosa.svg","continuation-evidence/paired-material/results/ftolosa/poses.png","continuation-evidence/paired-material/results/ftolosa/playback.json"]
+    },
+    {
+      "id": "wuhon",
+      "title": "570711 · 复核饰品、确认并建立摆动",
+      "project": "../structure-evidence/anime-see-through/material-contacts/editor/character.svgrig.json",
+      "source": "wuhon 的原生 SVG。邻接材质模型给出候选，制作流程另行确认饰品并绑定；九个姿态已对照编辑器与独立播放器。",
+      "license": "CC0 1.0, https://openclipart.org/detail/218284/570711",
+      "assets": ["holdout/anime-parser-2/wuhon/source.svg","../structure-evidence/anime-see-through/material-contacts/editor/editor.json"]
     },
     {
       "id": "tux",
