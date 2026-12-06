@@ -55,11 +55,45 @@ def propose(observation):
             'eligibleEnds':eligible,'endsWithDirections':directional,'maxGapPx':max_gap}
 
 
-def analyze(project,output,foreground,side,view=None):
-    query={'foreground':foreground,'endpoints':True,'pixelSize':side}
+def propose_whole(observation):
+    reports=[propose(row) for row in observation['observations']]
+    rows={r['foreground']:r for r in observation['rankedFronts']}
+    def rank(r):
+        accepted=sum(c['hypothesis']=='inferred' for c in r['connections'])
+        return accepted,r['endsWithDirections'],rows[r['foreground']]['distinctStrokes']
+    reports.sort(key=rank,reverse=True)
+    unmeasured=[f['foreground'] for f in observation['rankedFronts'] if f['foreground'] not in observation['inspectedFronts']
+                and (not reports or len(f['sourceEnds'])//2>=rank(reports[0])[0])]
+    suggested=None
+    if reports and not unmeasured and rank(reports[0])[0] and (len(reports)==1 or rank(reports[0])!=rank(reports[1])):
+        suggested=reports[0]['foreground']
+    for r in reports:
+        front=rows[r['foreground']]
+        r['frontDiscovery']={'source':'whole-native-svg','maskSha256':front['maskHash'],
+                             'equivalentPaint':front['equivalentPaint'],'supportingEnds':front['sourceEnds']}
+    automatic=None
+    if reports and not unmeasured and rank(reports[0])[0]:
+        tied=[r for r in reports if rank(r)==rank(reports[0])]
+        def identity(c):return tuple(sorted(zip([c['part'],c['owner']],[x[1] for x in c['ends']])))
+        accepted=[{identity(c) for c in r['connections'] if c['hypothesis']=='inferred'} for r in tied]
+        shared=set.intersection(*accepted)
+        if shared:
+            representative=tied[0];hypotheses=[r['foreground'] for r in tied]
+            automatic={**representative,'connections':[{**c,'possibleForegrounds':hypotheses} for c in representative['connections']
+                         if c['hypothesis']=='inferred' and identity(c) in shared],
+                       'frontDiscovery':{**representative['frontDiscovery'],'possibleForegrounds':hypotheses,
+                                         'representativeOnly':len(tied)>1}}
+    base={k:v for k,v in observation.items() if k!='observations'}
+    return {**base,'reports':reports,'automatic':automatic,'unmeasuredCompetitors':unmeasured,
+            'suggestedForeground':suggested,'automaticSemanticHair':False}
+
+
+def analyze(project,output,foreground,side,view=None,*,whole=False):
+    query={'discoverForegrounds':True,'pixelSize':side} if whole else {'foreground':foreground,'endpoints':True,'pixelSize':side}
     if view is not None:query['view']=view
     with tempfile.TemporaryDirectory() as tmp:
-        report=propose(measure(project,query,Path(tmp)/'source.json'))
+        observed=measure(project,query,Path(tmp)/'source.json')
+        report=propose_whole(observed) if whole else propose(observed)
     with output.open('x',encoding='utf8',newline='\n') as file:
         json.dump(report,file,ensure_ascii=False,indent=2);file.write('\n')
     return report
@@ -68,8 +102,10 @@ def analyze(project,output,foreground,side,view=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('project',type=Path);parser.add_argument('output',type=Path)
-    parser.add_argument('--foreground',required=True);parser.add_argument('--pixel-size',type=int,default=768)
+    group=parser.add_mutually_exclusive_group(required=True);group.add_argument('--foreground');group.add_argument('--whole',action='store_true')
+    parser.add_argument('--pixel-size',type=int,default=768)
     parser.add_argument('--view',nargs=4,type=float)
     args=parser.parse_args()
-    report=analyze(args.project,args.output,args.foreground,args.pixel_size,args.view)
-    print(len(report['visible']),'painted source strokes;',len(report['connections']),'candidate connections')
+    report=analyze(args.project,args.output,args.foreground,args.pixel_size,args.view,whole=args.whole)
+    if args.whole:print(len(report['reports']),'measured foregrounds;',report['suggestedForeground'])
+    else:print(len(report['visible']),'painted source strokes;',len(report['connections']),'candidate connections')

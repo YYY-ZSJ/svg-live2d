@@ -6,6 +6,7 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {digestText} from './resource-digest.mjs';
 import {nativeStrokeSampling} from './source-stroke-record.mjs';
 import {endpointClearancePx,measureSourceEnds} from './source-stroke-ends.mjs';
+import {discoverStrokeFronts} from './source-stroke-fronts.mjs';
 
 const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
 const maxSamples=48000,maxSide=2048,maxTargets=64;
@@ -144,24 +145,36 @@ async function inspectPath(svg,node,foreground,grid,front){
 export async function inspectSourceStrokes(model,query){
   let requested=query?.targets??(query?.target?[query.target]:null),frontId=query?.foreground;
   const view=query?.view??model.view,fingerprint=sourceFingerprint(model),orderId=query?.localOrder;
+  const whole=query?.discoverForegrounds===true;
+  if(whole&&(frontId||requested||orderId||query.view))throw Error('整图检索只接受原稿和测量分辨率');
   if(orderId){
     const cache=model.structure?.nativeOrders,region=cache?.candidates.find(c=>c.id===orderId);
     if(!region||region.status==='rejected'||cache.sourceFingerprint!==fingerprint)throw Error('请使用当前源稿已测量且未拒绝的局部前后关系');
     if(frontId||requested)throw Error('使用原生局部关系时请单独传 localOrder');
     requested=[region.behind];frontId=region.front;
   }
-  if(!frontId||requested!==null&&(!Array.isArray(requested)||!requested.length||requested.length>maxTargets||
+  if(!whole&&!frontId||requested!==null&&(!Array.isArray(requested)||!requested.length||requested.length>maxTargets||
     requested.some(s=>typeof s!=='string'||!s)||new Set(requested).size!==requested.length))throw Error('请指定前件，可另选至多 64 条不同的源笔触');
   const grid=sampling(view,query.pixelSize),raw={...model,rig:{surfaces:[],strands:[],eyes:[],occlusion:[],parameters:{}},animation:{duration:1,tracks:{}},pose:{}};
   const frame=await openExportFrame(raw,{view:model.view,width:grid.w,height:grid.h});
   try{
-    const {svg}=frame,fore=svg.getElementById(frontId);if(!fore)throw Error('前件不存在 '+frontId);
-    if(fore.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(fore,svg))throw Error('请选取独立显示的前件');
+    const {svg}=frame;
     const blocked=Array.from(svg.querySelectorAll('*')).some(n=>{
       if(n.closest('defs,mask,clipPath,pattern,marker,symbol'))return false;
       const s=getComputedStyle(n);return s.mixBlendMode!=='normal'||s.filter!=='none';
     });
     if(blocked)throw Error('此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件');
+    if(whole){
+      const result=await discoverStrokeFronts(svg,grid,{boxInSvg,reused}),observations=[];
+      for(const foreground of result.inspectedFronts){
+        const item=await inspectSourceStrokes(model,{foreground,pixelSize:query.pixelSize,endpoints:true});
+        observations.push({...item,selection:'whole-svg-source-ends-and-foreground-alpha'});
+      }
+      return {id:'whole-source-ends/'+fingerprint,sourceRevision:model.revision,sourceFingerprint:fingerprint,
+        basis:'whole-svg-source-ends-and-foreground-alpha',grid,...result,observations};
+    }
+    const fore=svg.getElementById(frontId);if(!fore)throw Error('前件不存在 '+frontId);
+    if(fore.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(fore,svg))throw Error('请选取独立显示的前件');
     const front=await sampleAlpha(svg,svg,grid,[fore]),strokes=[];
     let ids=requested;
     if(!ids){

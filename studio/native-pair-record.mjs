@@ -40,10 +40,21 @@ export function importNativePairs(model,index,report){
     for(const [id,end] of c.ends)if(!traces.find(t=>t.id===id)?.endpointPaint[end])throw Error('所引端点没有观察到原画贡献');
   }
   const prior=s.connections??[],byId=new Map(prior.map(v=>[v.id,v])),fresh=new Set(connections.map(c=>c.id));
-  const kept=prior.filter(c=>c.nativePairScope!==scope||c.review&&!fresh.has(c.id));
+  const kept=prior.filter(c=>!fresh.has(c.id)&&(c.nativePairScope!==scope||c.review));
   const next=connections.map(c=>{
     const old=byId.get(c.id);
-    return old?.review?{...structuredClone(c),status:old.status,review:old.review}:structuredClone(c);
+    if(old&&old.nativePairScope!==scope){
+      if(!old.nativePairScope||old.part!==c.part||old.owner!==c.owner||JSON.stringify(old.cubic)!==JSON.stringify(c.cubic))
+        throw Error('连接 ID 已用于另一种源几何 '+c.id);
+      // The same source endpoints and hidden arc can be witnessed through nested foregrounds.
+      // Preserve the original connection, traces and any reviewed binding.
+      const currentFront=s.hairTracks?.nativePairScopes?.[old.nativePairScope]?.foreground;
+      return {...old,possibleForegrounds:[...new Set([currentFront,...(old.possibleForegrounds??[]),
+        foreground,...(c.possibleForegrounds??[])].filter(Boolean))]};
+    }
+    const entry=structuredClone(c);
+    if(old?.possibleForegrounds)entry.possibleForegrounds=[...new Set([...old.possibleForegrounds,...(c.possibleForegrounds??[])])];
+    return old?.review?{...entry,status:old.status,review:old.review}:entry;
   });
   const tracks=s.hairTracks??{},scopes=tracks.nativePairScopes??{};
   const {visible:_traces,connections:_links,...observation}=report;

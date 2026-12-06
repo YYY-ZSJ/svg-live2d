@@ -9,6 +9,29 @@ export function mountSourceStrokePanel({host,model,selected,dispatch,preview,res
   if(document.body.dataset.live==='true'){
     const pairs=document.createElement('button');pairs.textContent='从前件两侧的原稿端点寻找配对';
     el('measure').after(pairs);
+    const scan=document.createElement('button'),choice=document.createElement('select'),record=document.createElement('button');
+    scan.textContent='从整幅原稿寻找遮挡与端点';record.textContent='记录所选前件的配对';
+    choice.setAttribute('aria-label','整图查到的前件');choice.hidden=record.hidden=true;pairs.after(scan,choice,record);
+    let found=null;
+    scan.onclick=async()=>{
+      scan.disabled=true;choice.hidden=record.hidden=true;found=null;
+      try{
+        found=await service({op:'structure.nativePairs',whole:true,pixelSize:el('size').valueAsNumber});
+        choice.replaceChildren(new Option('选择一组测量',''),...(found.automatic?[new Option('各领先前件一致支持的配对','/auto')]:[]),
+          ...found.reports.map(r=>new Option(r.foreground+' · '+r.connections.length+' 对',r.foreground)));
+        choice.value=found.automatic?'/auto':'';choice.hidden=record.hidden=!found.reports.length;
+        notify('检查了 '+found.checkedMasks+' 个前件，'+found.rankedFronts.length+' 个有双侧端点，已测量 '+found.reports.length+' 组。'+
+          (found.suggestedForeground?'当前建议 '+found.suggestedForeground:'没有唯一的自动建议。'));
+      }catch(e){notify(e.message);}finally{scan.disabled=false;}
+    };
+    record.onclick=async()=>{
+      try{
+        const value=choice.value==='/auto'?found?.automatic:found?.reports.find(r=>r.foreground===choice.value);
+        if(!value)throw Error('请先选择一条已测量的前件记录');
+        await dispatch({op:'structure.nativePairImport',value});choice.hidden=record.hidden=true;found=null;
+        notify('已记录整图候选，可在结构面板复核发纹归属与连接。');
+      }catch(e){notify(e.message);}
+    };
     pairs.onclick=async()=>{
       pairs.disabled=true;
       try{

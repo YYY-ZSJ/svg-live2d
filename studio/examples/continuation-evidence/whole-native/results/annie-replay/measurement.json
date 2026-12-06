@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "basis": "native-two-sided-fill-contribution",
+  "connection": "hair/9e28c7a7ded065a41068d29f",
+  "ink": [
+    "ink-1",
+    "ink-2"
+  ],
+  "sourceFingerprint": "e2c01e6a64fb466dc1a52e4a98ec22a9ff105f14d08625bada013a64f744ba0f",
+  "sourceRevision": 5,
+  "pixelSize": [
+    611,
+    864
+  ],
+  "inkBounds": [
+    236.25770867430444,
+    168.09166666666667,
+    545.5848117839607,
+    426.31944444444446
+  ],
+  "gridCells": 14,
+  "suggested": null,
+  "candidates": [
+    {
+      "target": "path3768-4",
+      "support": [
+        {
+          "eligible": 44,
+          "edgeAndVisibleFill": 27,
+          "fraction": 0.61364
+        },
+        {
+          "eligible": 620,
+          "edgeAndVisibleFill": 405,
+          "fraction": 0.65323
+        }
+      ],
+      "minimumShare": 0.61364,
+      "bounds": [
+        236.25770867430444,
+        169.30972222222223,
+        545.5848117839607,
+        426.31944444444446
+      ],
+      "pins": []
+    },
+    {
+      "target": "path2997",
+      "support": [
+        {
+          "eligible": 44,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0
+        },
+        {
+          "eligible": 620,
+          "edgeAndVisibleFill": 8,
+          "fraction": 0.0129
+        }
+      ],
+      "minimumShare": 0,
+      "bounds": [
+        264.267643207856,
+        227.7763888888889,
+        528.535286415712,
+        526.2
+      ],
+      "pins": [
+        [
+          288.0152,
+          476.86875
+        ],
+        [
+          297.75778,
+          497.57569
+        ],
+        [
+          350.12418,
+          431.80069
+        ],
+        [
+          345.25289,
+          456.16181
+        ],
+        [
+          330.63901,
+          514.62847
+        ],
+        [
+          380.56976,
+          434.23681
+        ],
+        [
+          365.95588,
+          480.52292
+        ],
+        [
+          379.35194,
+          495.13958
+        ],
+        [
+          406.14405,
+          385.51458
+        ],
+        [
+          417.10446,
+          415.96597
+        ],
+        [
+          411.01534,
+          456.16181
+        ],
+        [
+          417.10446,
+          497.57569
+        ],
+        [
+          447.55004,
+          429.36458
+        ],
+        [
+          456.0748,
+          469.56042
+        ],
+        [
+          464.59957,
+          506.10208
+        ],
+        [
+          497.48079,
+          478.08681
+        ],
+        [
+          488.95603,
+          490.26736
+        ]
+      ]
+    },
+    {
+      "target": "path3829",
+      "support": [
+        {
+          "eligible": 44,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0
+        },
+        {
+          "eligible": 620,
+          "edgeAndVisibleFill": 13,
+          "fraction": 0.02097
+        }
+      ],
+      "minimumShare": 0,
+      "bounds": [
+        232.60423895253683,
+        187.58055555555555,
+        327.59445171849427,
+        277.7166666666667
+      ],
+      "pins": [
+        [
+          256.35179,
+          211.33264
+        ],
+        [
+          241.73791,
+          227.16736
+        ],
+        [
+          280.70826,
+          195.49792
+        ]
+      ]
+    },
+    {
+      "target": "path3833",
+      "support": [
+        {
+          "eligible": 44,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0
+        },
+        {
+          "eligible": 620,
+          "edgeAndVisibleFill": 140,
+          "fraction": 0.22581
+        }
+      ],
+      "minimumShare": 0,
+      "bounds": [
+        454.2480687397709,
+        179.05416666666667,
+        545.5848117839607,
+        423.8833333333333
+      ],
+      "pins": []
+    },
+    {
+      "target": "path3835",
+      "support": [
+        {
+          "eligible": 44,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0
+        },
+        {
+          "eligible": 620,
+          "edgeAndVisibleFill": 66,
+          "fraction": 0.10645
+        }
+      ],
+      "minimumShare": 0,
+      "bounds": [
+        276.44587561374794,
+        281.37083333333334,
+        327.59445171849427,
+        427.5375
+      ],
+      "pins": []
+    },
+    {
+      "target": "path3850-1-4-4",
+      "support": [
+        {
+          "eligible": 44,
+          "edgeAndVisibleFill": 0,
+          "fraction": 0
+        },
+        {
+          "eligible": 620,
+          "edgeAndVisibleFill": 10,
+          "fraction": 0.01613
+        }
+      ],
+      "minimumShare": 0,
+      "bounds": [
+        409.18860883797055,
+        339.83750000000003,
+        472.5154173486089,
+        431.19166666666666
+      ],
+      "pins": [
+        [
+          409.79752,
+          390.38681
+        ],
+        [
+          423.19358,
+          417.18403
+        ],
+        [
+          447.55004,
+          429.36458
+        ]
+      ]
+    }
+  ]
+}

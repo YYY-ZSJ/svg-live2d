@@ -53,9 +53,14 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     }
     if(operation==='structure.nativePairs'){
       const size=options.pixelSize??768;
-      if(typeof options.foreground!=='string'||!options.foreground||!Number.isInteger(size)||size<16||size>2048)
+      if(!Number.isInteger(size)||size<16||size>2048)throw Error('原稿测量长边应为 16 至 2048 像素');
+      if(options.whole===true){
+        if(options.foreground!=null||options.view!=null)throw Error('整图检索不接受指定前件或裁切范围');
+        args.push('--whole');
+      }else if(typeof options.foreground==='string'&&options.foreground)args.push('--foreground='+options.foreground);
+      else
         throw Error('请选择原稿前件并指定 16–2048 的测量长边');
-      args.push('--foreground='+options.foreground,'--pixel-size',String(size));
+      args.push('--pixel-size',String(size));
       if(options.view!==undefined){
         const v=options.view;
         if(!Array.isArray(v)||v.length!==4||!v.every(Number.isFinite)||v[2]<=0||v[3]<=0)throw Error('原稿取景框无效');

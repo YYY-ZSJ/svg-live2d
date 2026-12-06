@@ -1,0 +1,191 @@
+{
+  "editor": {
+    "measurementSuggested": null,
+    "prechecked": [],
+    "operatorConfirmed": [
+      "path3768-4"
+    ],
+    "sourcePrerequisites": {
+      "automaticForegrounds": [
+        "front"
+      ],
+      "noInputFront": true,
+      "selectedAfterViewingAuthorReference": "hair/9e28c7a7ded065a41068d29f",
+      "candidateCount": 2,
+      "savedAutomaticScanAndUndoRedo": true,
+      "initialBindResponse": "中线回折使边缘截面交叉，请分段绑定或手动给出截面",
+      "operatorAxis": [
+        [
+          412.7348937988281,
+          323.29272460937494
+        ],
+        [
+          237.20753479003906,
+          307.33593749999994
+        ]
+      ]
+    },
+    "unchangedCurveDriversAndGain": true,
+    "draftUndoRedoReopen": true,
+    "staleEvidence": "工程版本有变，请重新测量填色",
+    "invalidOwner": "填色缺少独立的原画边缘证据 ink-1",
+    "conflictingBindingRollback": "绘片已有独立材质绑定 path3768-4",
+    "svgUnchanged": true
+  },
+  "before": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 5.099019527435303,
+        "maxInteriorPx": 1.0,
+        "outside": 378,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 1058,
+        "opaqueFillPixels": 30224,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-1": 0,
+          "ink-2": 0,
+          "path3768-4": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 9.05538558959961,
+        "maxInteriorPx": 6.4031243324279785,
+        "outside": 452,
+        "newOutside": 254,
+        "newInside": 145,
+        "inkPixels": 1005,
+        "opaqueFillPixels": 30224,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-1": 83,
+          "ink-2": 971,
+          "path3768-4": 450
+        }
+      },
+      "36": {
+        "maxExteriorPx": 16.124515533447266,
+        "maxInteriorPx": 7.8102498054504395,
+        "outside": 644,
+        "newOutside": 431,
+        "newInside": 138,
+        "inkPixels": 1148,
+        "opaqueFillPixels": 30224,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-1": 88,
+          "ink-2": 1129,
+          "path3768-4": 382
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 1.1368683772161603e-13,
+    "maxTravelSvg": 28.253680925464415,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "after": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 5.099019527435303,
+        "maxInteriorPx": 1.0,
+        "outside": 378,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 1058,
+        "opaqueFillPixels": 30224,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-1": 0,
+          "ink-2": 0,
+          "path3768-4": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 4.123105525970459,
+        "maxInteriorPx": 1.0,
+        "outside": 320,
+        "newOutside": 284,
+        "newInside": 0,
+        "inkPixels": 1010,
+        "opaqueFillPixels": 29502,
+        "changedFillSilhouettePixels": 2696,
+        "changedContributionsOver8": {
+          "ink-1": 53,
+          "ink-2": 1645,
+          "path3768-4": 2567
+        }
+      },
+      "36": {
+        "maxExteriorPx": 4.0,
+        "maxInteriorPx": 1.0,
+        "outside": 334,
+        "newOutside": 310,
+        "newInside": 0,
+        "inkPixels": 1010,
+        "opaqueFillPixels": 30844,
+        "changedFillSilhouettePixels": 2632,
+        "changedContributionsOver8": {
+          "ink-1": 57,
+          "ink-2": 1754,
+          "path3768-4": 2913
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 1.1368683772161603e-13,
+    "maxTravelSvg": 31.78070624042976,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "gates": {
+    "worstBaselineFrame": 36,
+    "before": 431,
+    "after": 310,
+    "outsideReduction": 0.2807424593967517,
+    "sameRegisteredRange": [
+      -14,
+      14
+    ],
+    "outerEdgeGate": false,
+    "playbackGate": true
+  }
+}

@@ -1,0 +1,1906 @@
+{
+  "jza": {
+    "cases": {
+      "hand-left": {
+        "knownFront": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ],
+          "missed": []
+        },
+        "uniqueForeground": null,
+        "samePairsAcrossDifferentFronts": true,
+        "rankedFronts": [
+          {
+            "foreground": "screen",
+            "equivalentPaint": [
+              "hand_right"
+            ],
+            "maskHash": "6eb3c7864d01a093776ab3e70d6adc082d799df05b569eb34056f10c16ccdf35",
+            "sourceEnds": [
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            "distinctStrokes": 9,
+            "maskPixels": 16733
+          },
+          {
+            "foreground": "front_hand_skin",
+            "equivalentPaint": [],
+            "maskHash": "3cd21e0aff0380999000878a124764a3bb43c05af99a2bed440eb9b3985d5b55",
+            "sourceEnds": [
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            "distinctStrokes": 9,
+            "maskPixels": 16210
+          },
+          {
+            "foreground": "path3904",
+            "equivalentPaint": [],
+            "maskHash": "8974b19aa237c6677a640d4067323f729084727eb35e52cfb87e12d4c4a61b13",
+            "sourceEnds": [
+              [
+                "path3065",
+                1
+              ],
+              [
+                "path3069",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 64575
+          },
+          {
+            "foreground": "native-path-2",
+            "equivalentPaint": [],
+            "maskHash": "4251e37b82a0095225a47d238089ccebce0e6f36fa64a0c6e4edc01c9a8fb039",
+            "sourceEnds": [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 436
+          },
+          {
+            "foreground": "native-path-3",
+            "equivalentPaint": [],
+            "maskHash": "9fac16af66f249f8df56a229205abdc8a70c838cc899ad77682472fb0786b185",
+            "sourceEnds": [
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-10",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 1129
+          }
+        ],
+        "checkedMasks": 26,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-0",
+              1
+            ],
+            [
+              "ink-2",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-1",
+              0
+            ],
+            [
+              "ink-3",
+              1
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": []
+      },
+      "hand-lower": {
+        "knownFront": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 2,
+          "wrong": 2,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "missed": []
+        },
+        "uniqueForeground": "front_hand_skin",
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "screen",
+            "equivalentPaint": [
+              "hand_right"
+            ],
+            "maskHash": "3a9d51a456046d6959bcf40db8ee70458bb68d860ec723d4f2c7165e93887086",
+            "sourceEnds": [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ],
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-6",
+                0
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ],
+            "distinctStrokes": 10,
+            "maskPixels": 17861
+          },
+          {
+            "foreground": "front_hand_skin",
+            "equivalentPaint": [],
+            "maskHash": "6cd98508dbe2199fd580ed64ffd4e7bdf587126d0ea76b33027dead8630c5361",
+            "sourceEnds": [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ],
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-6",
+                0
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ],
+            "distinctStrokes": 10,
+            "maskPixels": 17298
+          },
+          {
+            "foreground": "path3904",
+            "equivalentPaint": [],
+            "maskHash": "8974b19aa237c6677a640d4067323f729084727eb35e52cfb87e12d4c4a61b13",
+            "sourceEnds": [
+              [
+                "path3065",
+                1
+              ],
+              [
+                "path3069",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 64575
+          }
+        ],
+        "checkedMasks": 28,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-0",
+              1
+            ],
+            [
+              "ink-5",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-1",
+              0
+            ],
+            [
+              "ink-8",
+              1
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": []
+      },
+      "hand-right": {
+        "knownFront": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 2,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 2,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 2,
+          "wrong": 3,
+          "missing": 2,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "uniqueForeground": null,
+        "samePairsAcrossDifferentFronts": true,
+        "rankedFronts": [
+          {
+            "foreground": "screen",
+            "equivalentPaint": [
+              "hand_right"
+            ],
+            "maskHash": "0d1434e9f1bc0b3905262736d3b7099bfed3af4e490832106ada01df82387b6d",
+            "sourceEnds": [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-10",
+                0
+              ],
+              [
+                "ink-5",
+                1
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            "distinctStrokes": 11,
+            "maskPixels": 16736
+          },
+          {
+            "foreground": "front_hand_skin",
+            "equivalentPaint": [],
+            "maskHash": "6d1a6d5ad6b8105d4323255250a129e54bba2ebbb36a415070b268a6b60c7e8c",
+            "sourceEnds": [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-10",
+                0
+              ],
+              [
+                "ink-5",
+                1
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            "distinctStrokes": 11,
+            "maskPixels": 16208
+          },
+          {
+            "foreground": "path3904",
+            "equivalentPaint": [],
+            "maskHash": "8974b19aa237c6677a640d4067323f729084727eb35e52cfb87e12d4c4a61b13",
+            "sourceEnds": [
+              [
+                "path3065",
+                1
+              ],
+              [
+                "path3069",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 64575
+          }
+        ],
+        "checkedMasks": 27,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-1",
+              1
+            ],
+            [
+              "ink-6",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-2",
+              0
+            ],
+            [
+              "ink-8",
+              1
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": [],
+        "nestedImport": {
+          "repeatedConnections": 5,
+          "onlyOneEntryPerId": true,
+          "preservedLocalReview": true,
+          "witnesses": [
+            "screen",
+            "front_hand_skin"
+          ]
+        }
+      },
+      "narrow-band": {
+        "knownFront": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ]
+        },
+        "uniqueForeground": "screen",
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "screen",
+            "equivalentPaint": [],
+            "maskHash": "3103ecb05b5bcfab36c4bbc6edf6f6ddd03ac19d2a3efbabbaee6d31bd05ae67",
+            "sourceEnds": [
+              [
+                "ink-9",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ],
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ],
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ],
+            "distinctStrokes": 11,
+            "maskPixels": 12000
+          },
+          {
+            "foreground": "path3904",
+            "equivalentPaint": [],
+            "maskHash": "8974b19aa237c6677a640d4067323f729084727eb35e52cfb87e12d4c4a61b13",
+            "sourceEnds": [
+              [
+                "path3065",
+                1
+              ],
+              [
+                "path3069",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 64575
+          }
+        ],
+        "checkedMasks": 22,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-10",
+              1
+            ],
+            [
+              "ink-5",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-2",
+              0
+            ],
+            [
+              "ink-4",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-3",
+              1
+            ],
+            [
+              "ink-7",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-6",
+              1
+            ],
+            [
+              "ink-8",
+              0
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": []
+      }
+    },
+    "total": {
+      "knownFront": {
+        "right": 8,
+        "wrong": 1,
+        "missing": 5
+      },
+      "wholeNative": {
+        "right": 8,
+        "wrong": 2,
+        "missing": 5
+      },
+      "pooledAlternatives": {
+        "right": 10,
+        "wrong": 7,
+        "missing": 3
+      }
+    }
+  },
+  "openmoji": {
+    "cases": {
+      "arc-1": {
+        "knownFront": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ]
+        },
+        "uniqueForeground": null,
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "front",
+            "equivalentPaint": [],
+            "maskHash": "6920f01a41dfc04cded54b55d5a05df2a92f73e9f2db20fe15e9e77a65a8ed94",
+            "sourceEnds": [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 968
+          }
+        ],
+        "checkedMasks": 1,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [],
+        "sourcesSuppliedToInference": []
+      },
+      "arc-2": {
+        "knownFront": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": []
+        },
+        "wholeNative": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": []
+        },
+        "pooledAlternatives": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": []
+        },
+        "uniqueForeground": "front",
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "front",
+            "equivalentPaint": [],
+            "maskHash": "99393653f07833025254fa9a3a3fbe34141ffd15e39a03f364d211d8e5ce2a72",
+            "sourceEnds": [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 971
+          }
+        ],
+        "checkedMasks": 1,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-0",
+              1
+            ],
+            [
+              "ink-1",
+              0
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": []
+      },
+      "arc-3": {
+        "knownFront": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "uniqueForeground": null,
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "front",
+            "equivalentPaint": [],
+            "maskHash": "ad966d22cb1186a529e932f4622678245ce9b0e446d2649dc14c85abee275b64",
+            "sourceEnds": [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 969
+          }
+        ],
+        "checkedMasks": 1,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [],
+        "sourcesSuppliedToInference": []
+      }
+    },
+    "total": {
+      "knownFront": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 2
+      },
+      "wholeNative": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 2
+      },
+      "pooledAlternatives": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 2
+      }
+    }
+  },
+  "annie": {
+    "cases": {
+      "arc-1": {
+        "knownFront": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "missed": []
+        },
+        "wholeNative": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "missed": []
+        },
+        "pooledAlternatives": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "missed": []
+        },
+        "uniqueForeground": "front",
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "front",
+            "equivalentPaint": [],
+            "maskHash": "64fa6423c332197353fa8f14183ddc441579b190ce4ab5d73ba36f185a746ad8",
+            "sourceEnds": [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            "distinctStrokes": 3,
+            "maskPixels": 163
+          }
+        ],
+        "checkedMasks": 2,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-0",
+              1
+            ],
+            [
+              "ink-1",
+              0
+            ]
+          ],
+          [
+            [
+              "ink-1",
+              1
+            ],
+            [
+              "ink-2",
+              0
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": [],
+        "renamed": {
+          "renamedSourceShapes": 4,
+          "verifiedPairs": 2,
+          "sameAutomaticPairs": true
+        }
+      },
+      "arc-2": {
+        "knownFront": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "wholeNative": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "pooledAlternatives": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "uniqueForeground": null,
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "front",
+            "equivalentPaint": [],
+            "maskHash": "8cf348705a57ff8aa8668fca40d9b85df43ca6417c1b9cd36617a25608f5c836",
+            "sourceEnds": [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 168
+          }
+        ],
+        "checkedMasks": 3,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [],
+        "sourcesSuppliedToInference": [],
+        "renamed": {
+          "renamedSourceShapes": 3,
+          "verifiedPairs": 0,
+          "sameAutomaticPairs": true
+        }
+      },
+      "arc-3": {
+        "knownFront": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": []
+        },
+        "wholeNative": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": []
+        },
+        "pooledAlternatives": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": []
+        },
+        "uniqueForeground": "front",
+        "samePairsAcrossDifferentFronts": false,
+        "rankedFronts": [
+          {
+            "foreground": "front",
+            "equivalentPaint": [],
+            "maskHash": "1f23cf92142c5f21c8d154cc09a67758788b8ffd2e18bdfc473e925ce5db3372",
+            "sourceEnds": [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ],
+            "distinctStrokes": 2,
+            "maskPixels": 170
+          }
+        ],
+        "checkedMasks": 2,
+        "unmeasuredCompetitors": [],
+        "automaticPairs": [
+          [
+            [
+              "ink-0",
+              0
+            ],
+            [
+              "ink-1",
+              1
+            ]
+          ]
+        ],
+        "sourcesSuppliedToInference": []
+      }
+    },
+    "total": {
+      "knownFront": {
+        "right": 2,
+        "wrong": 1,
+        "missing": 1
+      },
+      "wholeNative": {
+        "right": 2,
+        "wrong": 1,
+        "missing": 1
+      },
+      "pooledAlternatives": {
+        "right": 2,
+        "wrong": 1,
+        "missing": 1
+      }
+    }
+  },
+  "intactAnnie": {
+    "predictionsWithoutNewCut": [],
+    "registeredHairPaired": false
+  }
+}
