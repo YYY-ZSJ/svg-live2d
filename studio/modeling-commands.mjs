@@ -5,16 +5,13 @@ import {checkOutfits} from './modeling-outfits.mjs';
 import {editTopology} from './skin-topology.mjs';
 import {offsetChanges,releaseChanged} from './skin-refinement.mjs';
 import {at,unit} from './geometry.mjs';
-import {regularCage} from './keyforms.mjs';
+import {checkCageBounds,regularCage} from './keyforms.mjs';
 import {modelingCollections,validateModeling} from './modeling-check.mjs';
 import {prepareCurve} from './modeling-curve-fit.mjs';
 import {reparentDeformer} from './modeling-deformers.mjs';
 import {chainFromRest} from './modeling-chain.mjs';
 import {regionSkin} from './skin-regions.mjs';
 
-function checkBounds(bounds) {
-  if (!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||bounds[2]<=0||bounds[3]<=0) throw Error('自动权重需要源局部边界 [x,y,w,h]');
-}
 function weightsFor(model,vertices,cmd) {
   const {localToRoot=unit,bones,influences=4,falloff=2}=cmd;
   if (!Array.isArray(localToRoot)||localToRoot.length!==6||!localToRoot.every(Number.isFinite)||Math.abs(localToRoot[0]*localToRoot[3]-localToRoot[1]*localToRoot[2])<1e-9) throw Error('局部到静止 SVG 的矩阵无效');
@@ -23,7 +20,7 @@ function weightsFor(model,vertices,cmd) {
   return automaticWeights(model.rig.bones??[],vertices.map(p=>at(localToRoot,p)),{bones,influences,falloff});
 }
 function makeAutoSkin(model,value,cmd) {
-  const {bounds,cols=2,rows=2}=cmd;checkBounds(bounds);
+  const {bounds,cols=2,rows=2}=cmd;checkCageBounds(bounds);
   if (![cols,rows].every(n=>Number.isInteger(n)&&n>=1&&n<=32)) throw Error('网格每轴支持 1 到 32 个单元');
   const mesh=regularCage(...bounds,cols,rows);
   return {...value,mesh,vertexWeights:weightsFor(model,mesh.vertices,cmd)};
@@ -32,7 +29,7 @@ function rebindSkin(model,skin,cmd) {
   if (!skin.mesh) throw Error('只有已有网格可重新绑定');
   let mesh=skin.mesh;
   if (cmd.bounds) {
-    checkBounds(cmd.bounds);
+    checkCageBounds(cmd.bounds);
     const xs=mesh.vertices.map(p=>p[0]),ys=mesh.vertices.map(p=>p[1]);
     const left=Math.min(...xs),top=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-top;
     const [x,y,width,height]=cmd.bounds;

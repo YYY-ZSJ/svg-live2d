@@ -309,3 +309,5 @@ studio.discardPreview()
 ```
 
 画幅中的左、上、右、下坐标与过渡宽度使用静止 SVG 用户单位。生成器按源节点的完整父变换转到材料局部坐标，并处理镜像。已有的逐顶点修正、锁定权重或共享边需要先迁移。实色路径可直接分段导出，不适用的材质和翻折会报告采样原因。[双鞋可编辑工程、回放和验证命令](examples/holdout/footwear-context/post-hoc-two-shoes/README.md)
+
+在“编辑网格拓扑与诊断翻折”中，填写新的局部范围并点击“保留原顶点并扩展网格”，可以让原来超出材质范围的描边或阴影使用同一张网格。命令为 `{"op":"skin.topology","id":"你的蒙皮ID","action":"extend","bounds":[x,y,width,height]}`。范围使用主网格的静止局部坐标，须容纳已有网格。当前支持完整的矩形外缘，包括已经有内部细分点的网格。旧顶点和三角形保持原编号，新外缘继承对应位置的权重、权重锁和关键形偏移。归属、补全和扩边各自记录并可撤销。[盘腿与全身鞋面验证](examples/limb-ownership/span/surface-extension/README.md)

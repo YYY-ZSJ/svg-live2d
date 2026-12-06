@@ -58,6 +58,11 @@ export function signedArea([a,b,c]) {
   return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 }
 
+export function checkCageBounds(bounds){
+  if(!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||bounds[2]<=0||bounds[3]<=0)
+    throw Error('网格需要源局部边界 [x,y,w,h]');
+}
+
 export function regularCage(x,y,width,height,cols=2,rows=2) {
   const vertices=[],triangles=[];
   for (let j=0;j<=rows;j++) for (let i=0;i<=cols;i++) {

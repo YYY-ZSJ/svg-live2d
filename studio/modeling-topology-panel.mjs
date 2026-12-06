@@ -1,3 +1,5 @@
+import {cageBounds} from './skin-extend.mjs';
+
 const tag=(kind,text)=>{const el=document.createElement(kind);if(text)el.textContent=text;return el;};
 function field(host,title,el){const label=tag('label',title);el.setAttribute('aria-label',title);label.append(el);host.append(label);return el;}
 
@@ -22,6 +24,8 @@ export function mountTopologyPanel(host,{dispatch,notify,inspectGeometry,observe
   action('更换网格对角线',()=>({action:'flip',edge:pair()}));
   action('三角形绘制提前',()=>({action:'moveFace',triangle:index(),to:index()-1}));
   action('三角形绘制推后',()=>({action:'moveFace',triangle:index(),to:index()+1}));
+  const bounds=field(panel,'扩边后的局部范围（x y 宽 高）',tag('input'));
+  action('保留原顶点并扩展网格',()=>({action:'extend',bounds:bounds.value.trim().split(/[\s,]+/).map(Number)}));
   const release=action('独立编辑此细分点',()=>({action:'release',vertex:Number(v.value)}));
   action('按当前姿态修复可翻边的折叠',()=>{
     const values=inspectGeometry?.().modeling?.meshes?.[item.target]?.vertices;
@@ -42,6 +46,7 @@ export function mountTopologyPanel(host,{dispatch,notify,inspectGeometry,observe
     if(item===next){status(observe());return;}item=next;
     const prev=Number(face.value);face.replaceChildren(...item.mesh.triangles.map((t,i)=>new Option(i+' · '+t.join(', '),String(i))));
     face.value=String(Math.min(prev,item.mesh.triangles.length-1));edges();
+    bounds.value=cageBounds(item.mesh.vertices).join(' ');
     v.replaceChildren(...(item.mesh.refinements??[]).map(r=>new Option(String(r.vertex),String(r.vertex))));release.disabled=!v.options.length;status(observe());
   },observe:status};
 }

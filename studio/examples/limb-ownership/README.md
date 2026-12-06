@@ -76,6 +76,8 @@ Studio 可对单人原画中的上臂、前臂、大腿和小腿分别提出人�
 
 CLI 使用 `limb-ownership ... --terminals --local-span --points points.json`，HTTP 测量传 `localSpan:true`。导入后可向 `structure.bindLimb` 传 `pin:{"point":[71,111]}`。这个位置来自同一工程的局部材料观测。若既有网格缺少对应的材料顶点，界面会提示应补的顶点。
 
+对同一原动作重新检查后，扩展主网格以容纳完整阴影，单独确认了交叉线和后件的推测材质。修正工程的 49 帧中，封闭缺口由最多 73 像素降至 0；随阴影运动的外轮廓最多使 278 个原来不透明的像素通向外部。各条件的原总指标及独立 Firkin 全身工程另有记录。[局部修正、工程和对照](span/surface-extension/README.md)
+
 ## 独立手球原稿首测
 
 第四个创作来源是 Microsoft Fluent Emoji 的单人手球原稿。提交 `234fa4b` 先冻结 18 个局部、2 个鞋面、4 个整件负例以及用于评分的空间参考轴，再从该提交的独立归档运行 `78e0b29` 的算法。源文件中的多块肤色共享一个 path，另一个 path 把躯干色块、护腕和护膝合在一起。没有给分析器提供人工标记、原骨或作者部件名。参考轴只用于将侧视图的投球、伸手、前腿和后腿与模型预测配对。[原始 SVG](handball/handball.svg) · [作者上游](https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20playing%20handball/Default/Flat/person_playing_handball_flat_default.svg) · [MIT 授权](handball/LICENSE.txt) · [首测登记](handball/protocol.json)

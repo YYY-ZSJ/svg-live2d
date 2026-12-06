@@ -1,6 +1,7 @@
 import {signedArea} from './keyforms.mjs';
 import {foldAreaTolerance} from './skin-surface.mjs';
 import {interpolate,splitData,splitForm} from './skin-refinement.mjs';
+import {extendSkin} from './skin-extend.mjs';
 
 const centroid=[1/3,1/3,1/3];
 const area=(vertices,t)=>signedArea(t.map(i=>vertices[i]));
@@ -60,6 +61,7 @@ function repair(mesh,posed){
 
 export function editTopology(skin,cmd,forms){
   const mesh=skin?.mesh;if(!mesh)throw Error('拓扑编辑需要主网格蒙皮');
+  if(cmd.action==='extend')return extendSkin(skin,cmd.bounds,facesFor(mesh.triangles),forms);
   let triangles=mesh.triangles,from,weights;
   if(cmd.action==='splitFace'){
     requireFace(mesh,cmd.triangle);from=triangles[cmd.triangle];weights=cmd.weights??centroid;
