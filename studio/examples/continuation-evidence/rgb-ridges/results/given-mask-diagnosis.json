@@ -1,0 +1,185 @@
+{
+  "narrow-band": {
+    "allEligibleEnds": 34,
+    "targets": [
+      {
+        "registered": "0/path3023",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 1,
+        "alsoSamePaint": 1
+      },
+      {
+        "registered": "1/path3027",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 1,
+        "alsoSamePaint": 1
+      },
+      {
+        "registered": "2/path3946",
+        "eligibleNearEachSide": [
+          0,
+          0
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "3/path3948",
+        "eligibleNearEachSide": [
+          0,
+          0
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      }
+    ]
+  },
+  "hand-left": {
+    "allEligibleEnds": 29,
+    "targets": [
+      {
+        "registered": "0/path3025",
+        "eligibleNearEachSide": [
+          0,
+          0
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "1/path3948",
+        "eligibleNearEachSide": [
+          1,
+          2
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "2/path3948",
+        "eligibleNearEachSide": [
+          2,
+          2
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      }
+    ]
+  },
+  "hand-right": {
+    "allEligibleEnds": 28,
+    "targets": [
+      {
+        "registered": "0/path3021",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 1,
+        "alsoSamePaint": 1
+      },
+      {
+        "registered": "1/path3023",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 1,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "2/path3948",
+        "eligibleNearEachSide": [
+          0,
+          1
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "3/path3950",
+        "eligibleNearEachSide": [
+          1,
+          2
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      }
+    ]
+  },
+  "hand-lower": {
+    "allEligibleEnds": 32,
+    "targets": [
+      {
+        "registered": "0/path3023",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 1,
+        "alsoSamePaint": 1
+      },
+      {
+        "registered": "1/path3948",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 1,
+        "alsoSamePaint": 1
+      }
+    ]
+  },
+  "fen-1": {
+    "allEligibleEnds": 3,
+    "targets": [
+      {
+        "registered": "highlight-0",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "highlight-1",
+        "eligibleNearEachSide": [
+          1,
+          0
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      }
+    ]
+  },
+  "fen-2": {
+    "allEligibleEnds": 5,
+    "targets": [
+      {
+        "registered": "highlight-1",
+        "eligibleNearEachSide": [
+          0,
+          1
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      },
+      {
+        "registered": "highlight-2",
+        "eligibleNearEachSide": [
+          1,
+          1
+        ],
+        "directionAndIntervalCandidates": 0,
+        "alsoSamePaint": 0
+      }
+    ]
+  }
+}

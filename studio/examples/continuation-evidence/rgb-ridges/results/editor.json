@@ -1,0 +1,45 @@
+{
+  "work": "JZA/narrow-band",
+  "autoProposedPairs": 4,
+  "locallySelectedForegroundPoint": true,
+  "operatorSelectedAndConfirmed": [
+    "ink-10",
+    "ink-5"
+  ],
+  "nativePair": "hair/450c7f0adb9cca64dbf5e888",
+  "undoRedoReopen": true,
+  "retainedReviewAfterNewAnalysis": true,
+  "staleSnapshot": [
+    400,
+    "画稿或版本已经改变，请重新测量 RGB"
+  ],
+  "boundParameter": "swing",
+  "rangeDegrees": [
+    -14,
+    14
+  ],
+  "frames": 49,
+  "backwardRepeatFrames": 3,
+  "loopMax": 0,
+  "neutralVsSource": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "changedPeakPixels": [
+    {
+      "max": 39,
+      "over2": 850,
+      "over8": 621,
+      "mean": 0.029256484402383456
+    },
+    {
+      "max": 40,
+      "over2": 868,
+      "over8": 664,
+      "mean": 0.032403756279939244
+    }
+  ],
+  "humanSeconds": null
+}
