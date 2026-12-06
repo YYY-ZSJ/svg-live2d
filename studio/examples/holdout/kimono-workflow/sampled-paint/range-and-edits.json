@@ -1,0 +1,666 @@
+{
+  "originalControls": {
+    "clipPath": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "mask": {
+      "max": 7,
+      "over2": 78,
+      "over8": 0,
+      "mean": 0.005419580419580419
+    }
+  },
+  "smallAngleProbes": [
+    {
+      "degrees": -0.25,
+      "tipDelta": [
+        0.2790190763771534,
+        -0.10533120576292276
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 107,
+        "over2": 205,
+        "over8": 158,
+        "mean": 0.033758177306564406
+      },
+      "changeVsOriginalNeutral": {
+        "max": 88,
+        "over2": 264,
+        "over8": 178,
+        "mean": 0.0317956237311076
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 107,
+        "over2": 423,
+        "over8": 302,
+        "mean": 0.058149108955560566
+      }
+    },
+    {
+      "degrees": -0.05,
+      "tipDelta": [
+        0.05583283118903637,
+        -0.020974022801965475
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 54,
+        "over2": 134,
+        "over8": 59,
+        "mean": 0.009756372659598465
+      },
+      "changeVsOriginalNeutral": {
+        "max": 51,
+        "over2": 137,
+        "over8": 39,
+        "mean": 0.008194225129709
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 54,
+        "over2": 229,
+        "over8": 68,
+        "mean": 0.011899390931648997
+      }
+    },
+    {
+      "degrees": -0.01,
+      "tipDelta": [
+        0.01115931454114616,
+        -0.004196687077637762
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 39,
+        "over2": 43,
+        "over8": 9,
+        "mean": 0.0032088878863072413
+      },
+      "changeVsOriginalNeutral": {
+        "max": 40,
+        "over2": 34,
+        "over8": 9,
+        "mean": 0.0028705165801939997
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 8,
+        "over2": 48,
+        "over8": 0,
+        "mean": 0.002735168057748703
+      }
+    },
+    {
+      "degrees": -0.0001,
+      "tipDelta": [
+        0.00011170141078764573,
+        -4.188779530522879e-05
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 39,
+        "over2": 13,
+        "over8": 9,
+        "mean": 0.0020245883149108954
+      },
+      "changeVsOriginalNeutral": {
+        "max": 39,
+        "over2": 13,
+        "over8": 9,
+        "mean": 0.0013140085720730883
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      }
+    },
+    {
+      "degrees": -1e-05,
+      "tipDelta": [
+        1.117010975804078e-05,
+        -4.188786363101826e-06
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 39,
+        "over2": 12,
+        "over8": 9,
+        "mean": 0.0019907511842995715
+      },
+      "changeVsOriginalNeutral": {
+        "max": 39,
+        "over2": 13,
+        "over8": 9,
+        "mean": 0.001263252876156102
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      }
+    },
+    {
+      "degrees": 0,
+      "tipDelta": [
+        0,
+        0
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.000851567787051658
+      },
+      "changeVsOriginalNeutral": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "degrees": 1e-05,
+      "tipDelta": [
+        -1.117010430107257e-05,
+        4.188790001080633e-06
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.000851567787051658
+      },
+      "changeVsOriginalNeutral": {
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      }
+    },
+    {
+      "degrees": 0.0001,
+      "tipDelta": [
+        -0.00011170077050337568,
+        4.188808634353336e-05
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 3,
+        "over2": 2,
+        "over8": 0,
+        "mean": 0.0009361606135799684
+      },
+      "changeVsOriginalNeutral": {
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 0.00012406947890818859
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 0.00012406947890818859
+      }
+    },
+    {
+      "degrees": 0.01,
+      "tipDelta": [
+        -0.011180904461070895,
+        0.004180895572062582
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 7,
+        "over2": 16,
+        "over8": 0,
+        "mean": 0.00165237987818633
+      },
+      "changeVsOriginalNeutral": {
+        "max": 8,
+        "over2": 30,
+        "over8": 0,
+        "mean": 0.001917437401308369
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 9,
+        "over2": 38,
+        "over8": 1,
+        "mean": 0.0024813895781637717
+      }
+    },
+    {
+      "degrees": 0.05,
+      "tipDelta": [
+        -0.055868251249194145,
+        0.020913911517709494
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 64,
+        "over2": 122,
+        "over8": 54,
+        "mean": 0.009214978569817279
+      },
+      "changeVsOriginalNeutral": {
+        "max": 14,
+        "over2": 145,
+        "over8": 28,
+        "mean": 0.006293706293706294
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 64,
+        "over2": 229,
+        "over8": 75,
+        "mean": 0.013613805549289421
+      }
+    },
+    {
+      "degrees": 0.25,
+      "tipDelta": [
+        -0.27948423102498055,
+        0.10410728398710489
+      ],
+      "materialToBone": 0.0,
+      "originalToCorrectedTip": 0.0,
+      "changeVsSameAngle": {
+        "max": 104,
+        "over2": 186,
+        "over8": 136,
+        "mean": 0.027847958493119784
+      },
+      "changeVsOriginalNeutral": {
+        "max": 67,
+        "over2": 280,
+        "over8": 204,
+        "mean": 0.03285585382359576
+      },
+      "changeVsCorrectedNeutral": {
+        "max": 104,
+        "over2": 415,
+        "over8": 301,
+        "mean": 0.055024813895781635
+      }
+    }
+  ],
+  "smallAngleAblations": {
+    "painted-beads": [
+      {
+        "degrees": -0.0001,
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "degrees": 0.0001,
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      }
+    ],
+    "blue-bead": [
+      {
+        "degrees": -0.0001,
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      },
+      {
+        "degrees": 0.0001,
+        "max": 4,
+        "over2": 3,
+        "over8": 0,
+        "mean": 0.00015226708775095872
+      }
+    ],
+    "endpoint-ring": [
+      {
+        "degrees": -0.0001,
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 5.075569591698624e-05
+      },
+      {
+        "degrees": 0.0001,
+        "max": 3,
+        "over2": 1,
+        "over8": 0,
+        "mean": 0.00012406947890818859
+      }
+    ]
+  },
+  "sampledPathEdit": {
+    "command": {
+      "op": "point",
+      "id": "native-path-995",
+      "segment": 1,
+      "role": "end",
+      "x": 229.33697991239592,
+      "y": 154.17499766064378
+    },
+    "peakChange": {
+      "max": 126,
+      "over2": 26,
+      "over8": 21,
+      "mean": 0.00677870516580194
+    },
+    "undoSource": true,
+    "redoSource": true
+  },
+  "sourceEdits": {
+    "commands": {
+      "drag": {
+        "op": "point",
+        "id": "native-path-994",
+        "segment": 1,
+        "role": "end",
+        "x": 240.07203739396323,
+        "y": 165.73299376658366
+      },
+      "surfaceColor": {
+        "op": "style",
+        "id": "native-path-25",
+        "name": "fill",
+        "value": "#234f54"
+      },
+      "sourceBezier": {
+        "op": "point",
+        "id": "native-path-25",
+        "segment": 107,
+        "role": "c2",
+        "x": 248.239,
+        "y": 155.471
+      },
+      "editableBezier": {
+        "op": "point",
+        "id": "tassel-backing",
+        "segment": 6,
+        "role": "c2",
+        "x": 248.239,
+        "y": 155.471
+      }
+    },
+    "neutralVsEditedOriginal": {
+      "max": 2,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0008684863523573201
+    },
+    "dragPeak": {
+      "max": 200,
+      "over2": 17,
+      "over8": 14,
+      "mean": 0.006445973381457253
+    },
+    "changedPaintAndEdgePeak": {
+      "max": 182,
+      "over2": 20243,
+      "over8": 17049,
+      "mean": 2.8390818858560793
+    },
+    "history": [
+      {
+        "action": "undo",
+        "source": true,
+        "peak": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        }
+      },
+      {
+        "action": "undo",
+        "source": true,
+        "peak": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        }
+      },
+      {
+        "action": "redo",
+        "source": true,
+        "peak": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        }
+      },
+      {
+        "action": "redo",
+        "source": true,
+        "peak": {
+          "max": 0,
+          "over2": 0,
+          "over8": 0,
+          "mean": 0.0
+        }
+      }
+    ],
+    "frames": [
+      {
+        "t": 0.0,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.08333333333333333,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 583,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.16666666666666666,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 553,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.25,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 523,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.3333333333333333,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 464,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.4166666666666667,
+        "knownVacated": 3,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 402,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.5,
+        "knownVacated": 16,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 346,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.5833333333333334,
+        "knownVacated": 33,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 305,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.6666666666666666,
+        "knownVacated": 29,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 310,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.75,
+        "knownVacated": 12,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 354,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.8333333333333334,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 427,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 0.9166666666666666,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 500,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.0,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 567,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.0833333333333333,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.1666666666666667,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.25,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.3333333333333333,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.4166666666666667,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 598,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.5,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 594,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.5833333333333333,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 598,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.6666666666666667,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 596,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.75,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 597,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.8333333333333333,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 592,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 1.9166666666666667,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 591,
+        "holesInMovingInterior": 0
+      },
+      {
+        "t": 2.0,
+        "knownVacated": 0,
+        "opaqueAtVacated": 0,
+        "knownMovingInterior": 593,
+        "holesInMovingInterior": 0
+      }
+    ],
+    "savedPlayerMax": 0
+  },
+  "gates": {
+    "nativeClipControl": true,
+    "tinyAngles": false,
+    "sameDrivingTransform": true,
+    "bothSignsActuallyMove": true,
+    "editedNeutral": true,
+    "editedStage": true,
+    "editedVacanciesAndInteriors": true,
+    "editedHistoryAndReopen": true,
+    "sampledPathRemainsEditable": true
+  }
+}

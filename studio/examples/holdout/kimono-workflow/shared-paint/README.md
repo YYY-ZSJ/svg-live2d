@@ -19,6 +19,8 @@
 
 从仓库根目录复现。输出目录必须是新的。命令会保存完整报告和发行包，极小角门未通过时退出码为 1。
 
+另存的两处原生图案采样对照，把极小摆角的峰值由 39/255 降至 3/255。两种工程、命令和实测记录均可单独打开。[图案采样对照与保留的 3/255 反例](../sampled-paint/README.md)
+
 ```powershell
 python -B -X utf8 studio/examples/holdout/kimono-workflow/verify_shared_paint.py results/kimono-shared-paint
 ```

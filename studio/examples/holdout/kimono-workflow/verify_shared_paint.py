@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from repair_backing import BACK, CASE, DONOR, backing_bindings, create, run
+from sample_native_ink import sampled_path
 from verify_shared_paint_range import verify
 
 
@@ -22,11 +23,18 @@ def single_coat(model,geometry,design,page):
     return {'op':'batch','commands':steps}
 
 
+def sample_rim(model,geometry,design,page):
+    batch=single_coat(model,geometry,design,page)
+    for path,parent in [('native-path-995',design['target']),('native-path-1002',design['target']+'-lights')]:
+        batch['commands'].extend(sampled_path(path,parent,model['view']))
+    return batch
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('output',type=Path)
-    parser.add_argument('--skip-delivery',action='store_true');args=parser.parse_args()
+    parser.add_argument('--skip-delivery',action='store_true');parser.add_argument('--sample-rim',action='store_true');args=parser.parse_args()
     if (args.output/'checks.json').exists():
         parser.error('请选择新的输出目录，以保留已经记录的测量')
-    gates=run(args.output.resolve(),not args.skip_delivery,single_coat)
-    gates.update(verify(args.output.resolve()))
+    gates=run(args.output.resolve(),not args.skip_delivery,sample_rim if args.sample_rim else single_coat)
+    gates.update(verify(args.output.resolve(),test_sampled_rim=args.sample_rim))
     print(json.dumps(gates));raise SystemExit(0 if all(gates.values()) else 1)

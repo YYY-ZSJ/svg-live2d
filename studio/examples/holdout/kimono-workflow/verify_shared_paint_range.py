@@ -113,7 +113,18 @@ def edit_sources(old,new,work,out,reg):
         'frames':[{'t':t,**measure(ref[0],stationary[0],matrix,actual)} for t,matrix,actual in zip(TIMES,matrices,after,strict=True)]}
 
 
-def verify(out):
+def sampled_edit(page,work,view,design):
+    before=page.evaluate('studio.source()')
+    _,prior=capture(page,work/'sample-before.zip',view,[.5])
+    command=stage_edit(page,{**design,'editPath':'native-path-995','editPoint':3,'editDeltaLocal':[1.3,-1.2]})
+    _,changed=capture(page,work/'sample-after.zip',view,[.5]);after=page.evaluate('studio.source()')
+    page.locator('#undo').click();undo=page.evaluate('studio.source()')==before
+    page.locator('#redo').click();redo=page.evaluate('studio.source()')==after
+    page.locator('#undo').click();page.locator('#editMode').click()
+    return {'command':command,'peakChange':difference(prior[0],changed[0]),'undoSource':undo,'redoSource':redo}
+
+
+def verify(out,test_sampled_rim=False):
     reg=json.loads((CASE/'registration.json').read_bytes());v=reg['view'];c=reg['design']
     compare_saved(out)
     with tempfile.TemporaryDirectory() as temp,sync_playwright() as api,browser_for(api) as browser:
@@ -122,6 +133,7 @@ def verify(out):
             html=work/(name+'.html');command(cli,'pack',source,html,'editor');tabs.append(open_page(browser,html,(1480,900),False))
         old,new=tabs;_,neutral=capture(old,work/'neutral.zip',v,[0]);reference=controls(old,work,v,neutral[0]);
         angles=compare_angles(fine_angles(old,v,c,False),fine_angles(new,v,c,True));isolated=isolate_small_angle(new,v,c)
+        interaction=sampled_edit(new,work,v,c) if test_sampled_rim else None
         saved,images,edits=edit_sources(old,new,work,out,reg)
         old.close();new.close();player=work/'edited-player.html';command(cli,'pack',saved,player,'player');tab=open_page(browser,player,(900,700),False)
         _,reopened=capture(tab,work/'reloaded.zip',v,TIMES);tab.close();edits['savedPlayerMax']=max(difference(a,b)['max'] for a,b in zip(images,reopened,strict=True))
@@ -131,5 +143,6 @@ def verify(out):
            'editedNeutral':edits['neutralVsEditedOriginal']['max']<=2,'editedStage':edits['dragPeak']['over2']>0 and edits['changedPaintAndEdgePeak']['over8']>0,
            'editedVacanciesAndInteriors':all(f['opaqueAtVacated']==f['holesInMovingInterior']==0 for f in edits['frames']),
            'editedHistoryAndReopen':all(s['source'] and s['peak']['max']==0 for s in edits['history']) and edits['savedPlayerMax']==0}
-    write(out/'range-and-edits.json',{'originalControls':reference,'smallAngleProbes':angles,'smallAngleAblations':isolated,'sourceEdits':edits,'gates':gates})
+    if interaction:gates['sampledPathRemainsEditable']=interaction['undoSource'] and interaction['redoSource'] and interaction['peakChange']['over8']>0
+    write(out/'range-and-edits.json',{'originalControls':reference,'smallAngleProbes':angles,'smallAngleAblations':isolated,'sampledPathEdit':interaction,'sourceEdits':edits,'gates':gates})
     return gates
