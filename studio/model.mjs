@@ -14,6 +14,7 @@ import {planContactBinding} from './contact-binding.mjs';
 import {bindSourceStroke} from './source-stroke-record.mjs';
 import {limbContact} from './limb-binding.mjs';
 import {bindFootRegions} from './footwear-region-binding.mjs';
+import {bindFootStack} from './footwear-stack.mjs';
 import {planInterop} from './interop-data.mjs';
 import {planResources,validateResources} from './resource-commands.mjs';
 import {planViewKey,validateViewShapes} from './view-shape.mjs';
@@ -136,6 +137,7 @@ export function documentSession(model) {
           if(command.op==='structure.bindSourceStroke'){syncIndex();expanded=bindSourceStroke(model,index,command);}
           if(command.op==='structure.bindLimb')expanded=limbContact(model,command);
           if(command.op==='structure.bindFootRegions')expanded=bindFootRegions(model,command);
+          if(command.op==='structure.bindFootStack'){syncIndex();expanded=bindFootStack(model,index,command);}
           if(command.op==='structure.connection'&&command.status!=='confirmed'){
             const id=command.id??model.structure?.connections?.[command.index]?.id;
             if(id)expanded=[...detachContinuation(model.rig,id),command];

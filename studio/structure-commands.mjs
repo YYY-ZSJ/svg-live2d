@@ -145,8 +145,7 @@ export function boundsAxis(bounds){
   return {root:[x,top],tip:[x,bottom],basis:'extent-hypothesis'};
 }
 // Generated proposals are ordinary document commands. Preview, batch commit and undo use the same path.
-export function bindingProposal(model,cmd) {
-  const part=model.structure?.parts.find(p=>p.id===cmd.id);
+export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.id===cmd.id)) {
   if(!part||part.status==='rejected'||part.kind==='unknown'||part.kind==='background')throw Error('请先确认该部件的可动归属');
   if(reviewFingerprint(part.confirmation,model.structure)!==sourceFingerprint(model))throw Error('部件的几何、画幅或资源依据已变更或缺失，请重新分析或局部确认此部件');
   const control=cmd.control??'rigid',id='auto/'+part.id,param=cmd.parameter??'motion',commands=[];

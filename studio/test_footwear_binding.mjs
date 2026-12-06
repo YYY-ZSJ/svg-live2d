@@ -55,3 +55,25 @@ test('changing an ankle retires its uncommitted measurements and undo restores t
   assert.throws(()=>s.preview(cmd),/缺少/);s.dispatch({op:'undo'});
   assert.deepEqual(m.structure.parts.find(p=>p.id===cmd.id).footwearReview,record.parts.find(p=>p.id===cmd.id).footwearReview);
 });
+
+test('explicit same-side source paints share one editable ankle bone; other materials, stale axes and existing skins are refused',()=>{
+  const m=modelingFixture(),root=[40,90];
+  for(const [i,target] of ['paint-a','paint-b','other-foot'].entries())m.source.svg.push(['path',{id:target,d:'M'+(34+i*4)+' 90h12v9h-12z'}]);
+  const s=documentSession(m);s.dispatch({op:'structure.limbJoint',name:'right_ankle',xy:root,note:'踝点来自原画'});
+  const inference=structuredClone(m.structure);inference.sourceRevision=m.revision;inference.footwearReview={};
+  for(const target of ['paint-a','paint-b','other-foot']){
+    const p=inference.parts.find(v=>v.id===target);p.kind='accessory';p.status='candidate';
+    p.footwearReview={decision:'shoe',sideHypothesis:target==='other-foot'?'left':'right',visiblePixels:40};
+    p.anchorCandidates=[{basis:'reviewed-foot-ankle',root,tip:[42,98]}];
+  }
+  s.dispatch({op:'structure.import',value:inference});
+  const cmd={op:'structure.bindFootStack',side:'right',parts:['paint-a','paint-b'],note:'核对鞋面和底边'},old=structuredClone(m.rig);
+  for(const parts of [['paint-a','other-foot'],['paint-a','paint-a'],[]])assert.throws(()=>s.preview({...cmd,parts}),/绘片/);
+  s.dispatch({op:'skin.set',value:{id:'earlier',target:'paint-b',weights:{lower:1}}});
+  assert.throws(()=>s.preview(cmd),/已有蒙皮/);s.dispatch({op:'undo'});assert.deepEqual(m.rig,old);
+  const draft=s.preview(cmd).model;s.dispatch(cmd);assert.deepEqual(m.rig,draft.rig);assert.equal(m.rig.bones.length,old.bones.length+1);
+  const bone=m.rig.bones.at(-1);assert.deepEqual(bone.evidence.joint.xy,root);assert.deepEqual(bone.evidence.selected.map(r=>r.target),cmd.parts);
+  assert.deepEqual(m.rig.skins.slice(-2).map(v=>v.weights),cmd.parts.map(()=>({[bone.id]:1})));
+  assert.throws(()=>s.dispatch(cmd),/已有叠绘控制/);s.dispatch({op:'undo'});assert.deepEqual(m.rig,old);s.dispatch({op:'redo'});assert.deepEqual(m.rig,draft.rig);
+  s.dispatch({op:'undo'});s.dispatch({op:'style',id:'paint-b',name:'fill',value:'#a96670'});assert.throws(()=>s.preview(cmd),/过期/);
+});
