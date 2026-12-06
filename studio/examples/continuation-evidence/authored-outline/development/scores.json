@@ -1,0 +1,2506 @@
+{
+  "cases": {
+    "openmoji/arc-1": {
+      "sourceSha256": "865ff6d0a46ac7e475b7259ebcabb80dd1eb439ce067152300c0103c0f091b78",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "curves": [],
+          "checkedMasks": 1,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.1115,
+                  "arcLengthPx": 35.0223,
+                  "endOffsetsPx": [
+                    -3.0035,
+                    -0.2867
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    3.2283,
+                    0.35
+                  ],
+                  "source": "native-path-1",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2499
+            }
+          ],
+          "checkedMasks": 1,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.1115,
+                  "arcLengthPx": 35.0223,
+                  "endOffsetsPx": [
+                    -3.0035,
+                    -0.2867
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    3.2283,
+                    0.35
+                  ],
+                  "source": "native-path-1",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2499
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "openmoji/arc-2": {
+      "sourceSha256": "7e90b3c768527fe06611fa2da531306f1379e94306b1c17adb453eef0f85d4c0",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 7.0708
+            }
+          ],
+          "checkedMasks": 1,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 2.5761,
+                  "arcLengthPx": 42.6252,
+                  "endOffsetsPx": [
+                    -4.4516,
+                    -3.596
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    4.4521,
+                    4.1397
+                  ],
+                  "source": "native-path-1",
+                  "subpath": 0
+                }
+              ],
+              "guidedPolylineKnots": 9,
+              "hiddenSymmetricMaxPx": 3.99
+            }
+          ],
+          "checkedMasks": 1,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 2.5761,
+                  "arcLengthPx": 42.6252,
+                  "endOffsetsPx": [
+                    -4.4516,
+                    -3.596
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    4.4521,
+                    4.1397
+                  ],
+                  "source": "native-path-1",
+                  "subpath": 0
+                }
+              ],
+              "guidedPolylineKnots": 9,
+              "hiddenSymmetricMaxPx": 3.99
+            }
+          ],
+          "available": true
+        }
+      },
+      "removeVisibleWitness": {
+        "removedFromDrawing": "native-path-1",
+        "sameSourceStrokeIdsAndGeometry": true,
+        "right": 1,
+        "wrong": 0,
+        "missing": 0,
+        "matched": [
+          [
+            [
+              "ink-0",
+              1
+            ],
+            [
+              "ink-1",
+              0
+            ]
+          ]
+        ],
+        "offTask": [],
+        "missed": [],
+        "curves": [
+          {
+            "pair": [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ],
+            "witnesses": [],
+            "hiddenSymmetricMaxPx": 7.0708
+          }
+        ],
+        "checkedMasks": 1,
+        "frontsMeasured": [
+          "front"
+        ],
+        "unmeasured": [],
+        "available": true
+      }
+    },
+    "openmoji/arc-3": {
+      "sourceSha256": "1b1534f1b2d31f4bded71a2eee192e48388ac4935f426bf2315d07c99fa44375",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "curves": [],
+          "checkedMasks": 1,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 1.0925,
+                  "arcLengthPx": 36.3371,
+                  "endOffsetsPx": [
+                    0.7569,
+                    0.5657
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.9007,
+                    0.9252
+                  ],
+                  "source": "native-path-1",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 1.2435
+            }
+          ],
+          "checkedMasks": 1,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 1.0925,
+                  "arcLengthPx": 36.3371,
+                  "endOffsetsPx": [
+                    0.7569,
+                    0.5657
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.9007,
+                    0.9252
+                  ],
+                  "source": "native-path-1",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 1.2435
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "annie/arc-1": {
+      "sourceSha256": "290cfe15a4dff9d95f497219b546ef0fcf29e8001fe47d61589024852e02e909",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": []
+            },
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  1
+                ],
+                [
+                  "ink-2",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 0.2685
+            }
+          ],
+          "checkedMasks": 2,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.0207,
+                  "arcLengthPx": 7.9972,
+                  "endOffsetsPx": [
+                    -0.0943,
+                    -0.0254
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.2318,
+                    0.2519
+                  ],
+                  "source": "path3768-4",
+                  "subpath": 0
+                }
+              ]
+            },
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  1
+                ],
+                [
+                  "ink-2",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.0258,
+                  "arcLengthPx": 14.9975,
+                  "endOffsetsPx": [
+                    0.077,
+                    0.0941
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.2591,
+                    0.2656
+                  ],
+                  "source": "path3768-4",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2696
+            }
+          ],
+          "checkedMasks": 2,
+          "frontsMeasured": [
+            "front",
+            "path3835"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.0207,
+                  "arcLengthPx": 7.9972,
+                  "endOffsetsPx": [
+                    -0.0943,
+                    -0.0254
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.2318,
+                    0.2519
+                  ],
+                  "source": "path3768-4",
+                  "subpath": 0
+                }
+              ]
+            },
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  1
+                ],
+                [
+                  "ink-2",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.0258,
+                  "arcLengthPx": 14.9975,
+                  "endOffsetsPx": [
+                    0.077,
+                    0.0941
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.2591,
+                    0.2656
+                  ],
+                  "source": "path3768-4",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2696
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "annie/arc-2": {
+      "sourceSha256": "34ea27ff4eb37d76d09a79d44353a1db71e44841a004f82d66ffca9f59de889f",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "curves": [],
+          "checkedMasks": 3,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "curves": [],
+          "checkedMasks": 3,
+          "frontsMeasured": [
+            "path3833",
+            "path3835",
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "curves": [],
+          "available": true
+        }
+      }
+    },
+    "annie/arc-3": {
+      "sourceSha256": "5b1326ea501d4a47b39654f56a24969caa2a87d8da054578af4846662e5779f0",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 0.3109
+            }
+          ],
+          "checkedMasks": 2,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.0482,
+                  "arcLengthPx": 14.5021,
+                  "endOffsetsPx": [
+                    0.0676,
+                    0.08
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1825,
+                    0.194
+                  ],
+                  "source": "path3768-4",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2509
+            }
+          ],
+          "checkedMasks": 2,
+          "frontsMeasured": [
+            "path3835",
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.0482,
+                  "arcLengthPx": 14.5021,
+                  "endOffsetsPx": [
+                    0.0676,
+                    0.08
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1825,
+                    0.194
+                  ],
+                  "source": "path3768-4",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2509
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "ftolosa/input": {
+      "sourceSha256": "dc71a6fa3471f5bb03642e5e5acbb092d6f649471de8d1b0d5d8c0db77619f9e",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 0.2412
+            }
+          ],
+          "checkedMasks": 5,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.039,
+                  "arcLengthPx": 8.7675,
+                  "endOffsetsPx": [
+                    -0.0939,
+                    -0.0809
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1222,
+                    0.2259
+                  ],
+                  "source": "path180",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2405
+            }
+          ],
+          "checkedMasks": 5,
+          "frontsMeasured": [
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.039,
+                  "arcLengthPx": 8.7675,
+                  "endOffsetsPx": [
+                    -0.0939,
+                    -0.0809
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1222,
+                    0.2259
+                  ],
+                  "source": "path180",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.2405
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "jza/hand-left": {
+      "sourceSha256": "51da08b2c5d34043b0f7a4f525c7cd9d16be4d87281fdffcc2938c0c105b3e16",
+      "registered": 3,
+      "conditions": {
+        "native-tangent": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  0
+                ],
+                [
+                  "ink-3",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.416
+            },
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-2",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4123
+            }
+          ],
+          "checkedMasks": 26,
+          "frontsMeasured": [
+            "screen",
+            "front_hand_skin",
+            "path3904",
+            "native-path-2",
+            "native-path-3"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  0
+                ],
+                [
+                  "ink-3",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.416
+            },
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-2",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4123
+            }
+          ],
+          "checkedMasks": 26,
+          "frontsMeasured": [
+            "screen",
+            "front_hand_skin",
+            "path3997",
+            "native-path-3",
+            "path3904",
+            "path3017"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-2",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-3",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  0
+                ],
+                [
+                  "ink-3",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.416
+            },
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-2",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4123
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "jza/hand-lower": {
+      "sourceSha256": "37e5045253aeda8aedf43d230924a2d118b7af87440ef3645407b826af6f73a2",
+      "registered": 2,
+      "conditions": {
+        "native-tangent": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  0
+                ],
+                [
+                  "ink-8",
+                  1
+                ]
+              ],
+              "witnesses": []
+            },
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-5",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4046
+            }
+          ],
+          "checkedMasks": 28,
+          "frontsMeasured": [
+            "screen",
+            "front_hand_skin",
+            "path3904"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  0
+                ],
+                [
+                  "ink-8",
+                  1
+                ]
+              ],
+              "witnesses": []
+            },
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-5",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4046
+            }
+          ],
+          "checkedMasks": 28,
+          "frontsMeasured": [
+            "screen",
+            "front_hand_skin",
+            "path3997",
+            "path3904",
+            "path3017",
+            "path3963"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-5",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4046
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "jza/hand-right": {
+      "sourceSha256": "94faad6a7ba3fd1d5b33fe7442367a78372be7dfd69569921a5afea2c80c739e",
+      "registered": 4,
+      "conditions": {
+        "native-tangent": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 2,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-2",
+                  0
+                ],
+                [
+                  "ink-8",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3632
+            },
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  1
+                ],
+                [
+                  "ink-6",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3716
+            }
+          ],
+          "checkedMasks": 27,
+          "frontsMeasured": [
+            "screen",
+            "front_hand_skin",
+            "path3904"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 2,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-2",
+                  0
+                ],
+                [
+                  "ink-8",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3632
+            },
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  1
+                ],
+                [
+                  "ink-6",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3716
+            }
+          ],
+          "checkedMasks": 27,
+          "frontsMeasured": [
+            "screen",
+            "front_hand_skin",
+            "path3997",
+            "path3904",
+            "path3017",
+            "path3963"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 2,
+          "matched": [
+            [
+              [
+                "ink-1",
+                1
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-8",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-2",
+                  0
+                ],
+                [
+                  "ink-8",
+                  1
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3632
+            },
+            {
+              "pair": [
+                [
+                  "ink-1",
+                  1
+                ],
+                [
+                  "ink-6",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3716
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "jza/narrow-band": {
+      "sourceSha256": "ed99def70af7cef948b0def001fca4a71200cd322210bc310c3be7068dc5dc35",
+      "registered": 4,
+      "conditions": {
+        "native-tangent": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-10",
+                  1
+                ],
+                [
+                  "ink-5",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3949
+            },
+            {
+              "pair": [
+                [
+                  "ink-2",
+                  0
+                ],
+                [
+                  "ink-4",
+                  0
+                ]
+              ],
+              "witnesses": []
+            },
+            {
+              "pair": [
+                [
+                  "ink-6",
+                  1
+                ],
+                [
+                  "ink-8",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4044
+            },
+            {
+              "pair": [
+                [
+                  "ink-3",
+                  1
+                ],
+                [
+                  "ink-7",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4002
+            }
+          ],
+          "checkedMasks": 22,
+          "frontsMeasured": [
+            "screen",
+            "path3904"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-10",
+                  1
+                ],
+                [
+                  "ink-5",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3949
+            },
+            {
+              "pair": [
+                [
+                  "ink-2",
+                  0
+                ],
+                [
+                  "ink-4",
+                  0
+                ]
+              ],
+              "witnesses": []
+            },
+            {
+              "pair": [
+                [
+                  "ink-6",
+                  1
+                ],
+                [
+                  "ink-8",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4044
+            },
+            {
+              "pair": [
+                [
+                  "ink-3",
+                  1
+                ],
+                [
+                  "ink-7",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4002
+            }
+          ],
+          "checkedMasks": 22,
+          "frontsMeasured": [
+            "screen",
+            "path3997",
+            "path3904",
+            "path3017",
+            "path3963",
+            "path3967"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "matched": [
+            [
+              [
+                "ink-10",
+                1
+              ],
+              [
+                "ink-5",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-6",
+                1
+              ],
+              [
+                "ink-8",
+                0
+              ]
+            ]
+          ],
+          "offTask": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-10",
+                  1
+                ],
+                [
+                  "ink-5",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.3949
+            },
+            {
+              "pair": [
+                [
+                  "ink-2",
+                  0
+                ],
+                [
+                  "ink-4",
+                  0
+                ]
+              ],
+              "witnesses": []
+            },
+            {
+              "pair": [
+                [
+                  "ink-6",
+                  1
+                ],
+                [
+                  "ink-8",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4044
+            },
+            {
+              "pair": [
+                [
+                  "ink-3",
+                  1
+                ],
+                [
+                  "ink-7",
+                  0
+                ]
+              ],
+              "witnesses": [],
+              "hiddenSymmetricMaxPx": 205.4002
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "openmoji/intact": {
+      "sourceSha256": "8d11a5c68713c0dbdbbf928b7a097b0a69691fd3bace045366087d9ad06a2da5",
+      "registered": 0,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 0,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 0,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        }
+      }
+    },
+    "annie/intact": {
+      "sourceSha256": "11b26e416d0dbdb93e925f01de984df376100825a6e5a56b7e1540b2960a6696",
+      "registered": 0,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 0,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 0,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        }
+      }
+    },
+    "ftolosa/intact": {
+      "sourceSha256": "42a64f12ce5fd2c04ec488fb2f287dfb6341a81639483e77ecb4b5948869b760",
+      "registered": 0,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 0,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 0,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        }
+      }
+    },
+    "jza/intact": {
+      "sourceSha256": "0b61f7c3e3b4983bbab6dd2d3d42e293233109218a3ab7e4791bba812eb7ca6c",
+      "registered": 0,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 19,
+          "frontsMeasured": [
+            "path3904"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "native-authored": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 19,
+          "frontsMeasured": [
+            "path3997",
+            "path3904",
+            "path3017",
+            "path3963",
+            "path3967",
+            "path3973-2"
+          ],
+          "unmeasured": [],
+          "available": true
+        }
+      }
+    }
+  },
+  "totals": {
+    "annie": {
+      "native-tangent": {
+        "right": 2,
+        "wrong": 1,
+        "missing": 1,
+        "available": 4,
+        "attempted": 4,
+        "recall": 0.6666666666666666,
+        "wrongAmongAccepted": 0.3333333333333333,
+        "pass": false
+      },
+      "native-authored": {
+        "right": 2,
+        "wrong": 1,
+        "missing": 1,
+        "available": 4,
+        "attempted": 4,
+        "recall": 0.6666666666666666,
+        "wrongAmongAccepted": 0.3333333333333333,
+        "pass": false
+      }
+    },
+    "ftolosa": {
+      "native-tangent": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 0,
+        "available": 2,
+        "attempted": 2,
+        "recall": 1.0,
+        "wrongAmongAccepted": 0.0,
+        "pass": true
+      },
+      "native-authored": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 0,
+        "available": 2,
+        "attempted": 2,
+        "recall": 1.0,
+        "wrongAmongAccepted": 0.0,
+        "pass": true
+      }
+    },
+    "jza": {
+      "native-tangent": {
+        "right": 8,
+        "wrong": 2,
+        "missing": 5,
+        "available": 5,
+        "attempted": 5,
+        "recall": 0.6153846153846154,
+        "wrongAmongAccepted": 0.2,
+        "pass": false
+      },
+      "native-authored": {
+        "right": 8,
+        "wrong": 2,
+        "missing": 5,
+        "available": 5,
+        "attempted": 5,
+        "recall": 0.6153846153846154,
+        "wrongAmongAccepted": 0.2,
+        "pass": false
+      }
+    },
+    "openmoji": {
+      "native-tangent": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 2,
+        "available": 4,
+        "attempted": 4,
+        "recall": 0.3333333333333333,
+        "wrongAmongAccepted": 0.0,
+        "pass": false
+      },
+      "native-authored": {
+        "right": 3,
+        "wrong": 0,
+        "missing": 0,
+        "available": 4,
+        "attempted": 4,
+        "recall": 1.0,
+        "wrongAmongAccepted": 0.0,
+        "pass": true
+      }
+    }
+  }
+}

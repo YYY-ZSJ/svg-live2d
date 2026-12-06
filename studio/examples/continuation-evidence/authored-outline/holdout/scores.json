@@ -1,0 +1,492 @@
+{
+  "cases": {
+    "julio/intact": {
+      "sourceSha256": "779649decb97391fb7737d70b4efecc6d4c8766b706da9e04d2ed64d11fe02a8",
+      "registered": 0,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "available": false,
+          "reason": "Page.evaluate: Error: 此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件"
+        },
+        "native-authored": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [],
+          "offTask": [],
+          "missed": [],
+          "curves": [],
+          "checkedMasks": 2,
+          "frontsMeasured": [],
+          "unmeasured": [],
+          "available": true
+        }
+      }
+    },
+    "julio/cut-1": {
+      "sourceSha256": "4863efac070f5404ec833e6657c9503bb95b091e6d42bb8e306eb61cb7160e6c",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "curves": [],
+          "available": false,
+          "reason": "Page.evaluate: Error: 此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件"
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.1661,
+                  "arcLengthPx": 38.4904,
+                  "endOffsetsPx": [
+                    0.0425,
+                    0.076
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.2244,
+                    0.2126
+                  ],
+                  "source": "path618",
+                  "subpath": 12
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.3013
+            }
+          ],
+          "checkedMasks": 3,
+          "frontsMeasured": [
+            "path618",
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  0
+                ],
+                [
+                  "ink-1",
+                  1
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.1661,
+                  "arcLengthPx": 38.4904,
+                  "endOffsetsPx": [
+                    0.0425,
+                    0.076
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.2244,
+                    0.2126
+                  ],
+                  "source": "path618",
+                  "subpath": 12
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.3013
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "julio/cut-2": {
+      "sourceSha256": "185deb59d76354c8487f027125861042a2c1ab8a3b4d0458749a7c4ebb52c42a",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "curves": [],
+          "available": false,
+          "reason": "Page.evaluate: Error: 此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件"
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.3825,
+                  "arcLengthPx": 39.0309,
+                  "endOffsetsPx": [
+                    0.1252,
+                    0.0
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1497,
+                    0.0986
+                  ],
+                  "source": "path612",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.3723
+            }
+          ],
+          "checkedMasks": 3,
+          "frontsMeasured": [
+            "path618",
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 0.3825,
+                  "arcLengthPx": 39.0309,
+                  "endOffsetsPx": [
+                    0.1252,
+                    0.0
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1497,
+                    0.0986
+                  ],
+                  "source": "path612",
+                  "subpath": 0
+                }
+              ],
+              "hiddenSymmetricMaxPx": 0.3723
+            }
+          ],
+          "available": true
+        }
+      }
+    },
+    "julio/cut-3": {
+      "sourceSha256": "6ff1ed6428eb5323624b8c3be11fa93acc8ef649c59896f2726c17eb16b8fe1a",
+      "registered": 1,
+      "conditions": {
+        "native-tangent": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "matched": [],
+          "offTask": [],
+          "missed": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "curves": [],
+          "available": false,
+          "reason": "Page.evaluate: Error: 此画面含会改变局部贡献的滤镜或混合模式，请先隔离相关源件"
+        },
+        "native-authored": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 2.5576,
+                  "arcLengthPx": 43.0815,
+                  "endOffsetsPx": [
+                    0.0198,
+                    0.0842
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1715,
+                    0.2959
+                  ],
+                  "source": "path618",
+                  "subpath": 7
+                }
+              ],
+              "guidedPolylineKnots": 10,
+              "hiddenSymmetricMaxPx": 0.3588
+            }
+          ],
+          "checkedMasks": 3,
+          "frontsMeasured": [
+            "path618",
+            "front"
+          ],
+          "unmeasured": [],
+          "available": true
+        },
+        "given-front": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "matched": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ],
+          "offTask": [],
+          "missed": [],
+          "curves": [
+            {
+              "pair": [
+                [
+                  "ink-0",
+                  1
+                ],
+                [
+                  "ink-1",
+                  0
+                ]
+              ],
+              "witnesses": [
+                {
+                  "fitMaxPx": 2.5576,
+                  "arcLengthPx": 43.0815,
+                  "endOffsetsPx": [
+                    0.0198,
+                    0.0842
+                  ],
+                  "visibleRunPx": [
+                    12.0,
+                    12.0
+                  ],
+                  "visibleMaximumBorderDistancePx": [
+                    0.1715,
+                    0.2959
+                  ],
+                  "source": "path618",
+                  "subpath": 7
+                }
+              ],
+              "guidedPolylineKnots": 10,
+              "hiddenSymmetricMaxPx": 0.3588
+            }
+          ],
+          "available": true
+        }
+      }
+    }
+  },
+  "totals": {
+    "julio": {
+      "native-tangent": {
+        "right": 0,
+        "wrong": 0,
+        "missing": 3,
+        "available": 0,
+        "attempted": 4,
+        "recall": 0.0,
+        "wrongAmongAccepted": null,
+        "pass": false
+      },
+      "native-authored": {
+        "right": 3,
+        "wrong": 0,
+        "missing": 0,
+        "available": 4,
+        "attempted": 4,
+        "recall": 1.0,
+        "wrongAmongAccepted": 0.0,
+        "pass": true
+      }
+    }
+  }
+}
