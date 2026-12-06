@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "baselineCommit": "19a3b06",
+  "role": "GDJ was previously inspected. The bc78 artwork was selected from its original picture; no inference was run on bc78 before registering these values. Both contain a single character and two visible feet. Datasets may share providers; authors and drawings are distinct.",
+  "measure": "Fix native artwork, unposed camera, longest side 640, fixed ATR/RTMPose weights. At less than or equal to one capture pixel between left/right proposed ankles, do not issue unique-side shoe axes or bilateral skinning. Preserve automatic positions through local manual corrections. Compare to original SVG-space coordinates after undo, redo, save and independent reopen. Human points are approximate visible construction/pivots; no imaging ground truth for hidden ankle joints.",
+  "score": "Report raw coordinates and distances to both registered labels, the count within 4% of original raster diagonal, confused/collapsed or missing pairs, reviewed vs unreviewed decisions and wrong positives. Coincident true projected ankles could also occur; measure a diagnostic, not anatomical truth.",
+  "cases": [
+    {
+      "name": "gdj",
+      "source": "../barefoot-holdout/gdj/source.svg",
+      "sourceSha256": "715c007c9fd029b88cb1b2db6716f8a48f18be3e03188eda21ecbc7127bc818e",
+      "rgbSha256": "abc3c4295add7a6dc798da5175ab6c2a760ce7daea9aa6e7a1ee16e83c38b5b4",
+      "raster": [
+        426,
+        640
+      ],
+      "anklesInOriginalPixels": {
+        "right_ankle": [
+          177,
+          594
+        ],
+        "left_ankle": [
+          260,
+          594
+        ]
+      },
+      "note": "Artist-estimated lower-leg to bare-foot junction, after inspecting the previous misplaced ankle predictions."
+    },
+    {
+      "name": "bc78",
+      "source": "bc78/source.svg",
+      "sourceSha256": "220987652ba9583eda111494b3f55da4ae5de3ff79ffbd9571b617445b25f0a0",
+      "rgbSha256": "38ee495da444385fbfb643419d334e430592b46bb3586e651a9c7885c9c04ef2",
+      "raster": [
+        640,
+        634
+      ],
+      "anklesInOriginalPixels": {
+        "right_ankle": [
+          150,
+          409
+        ],
+        "left_ankle": [
+          298,
+          460
+        ]
+      },
+      "note": "Approximate pivots within the black boots, judged only from corners where the boot shaft meets the outward-pointing foot. Tilted character, full figure as delivered including top-of-hair crop.",
+      "credit": "bc78, Boy, Openclipart, CC0",
+      "sourceUrl": "https://openclipart.org/detail/182844/boy",
+      "download": "https://openclipart.org/download/182844",
+      "licenseUrl": "https://openclipart.org/share"
+    }
+  ],
+  "humanPerformanceSeconds": null
+}
