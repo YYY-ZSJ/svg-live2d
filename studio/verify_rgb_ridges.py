@@ -25,11 +25,16 @@ from vision_capture import grab
 STUDY = HERE/'examples/continuation-evidence/rgb-ridges'
 
 
-def capture(scene, side, folder, name):
+def capture_native(scene, side, folder, name):
     model = import_project(scene); project = folder/(name+'.json')
     write_json(project, model)
     rgb, codes, ids = grab(project, model['view'], side, offline=True)
     Image.fromarray(rgb).save(folder/(name+'.png'))
+    return rgb, codes, ids
+
+
+def capture(scene, side, folder, name):
+    rgb, codes, ids = capture_native(scene,side,folder,name)
     return rgb, lambda p: observed_source(p,codes,ids)
 
 

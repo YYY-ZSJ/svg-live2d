@@ -61,7 +61,7 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
       if(!Number.isInteger(side)||side<128||side>1536)throw Error('整图像素长边须在 128 至 1536 内');
       args.push('--pixel-size',String(side));
       if(options.method!==undefined){
-        if(!['ridges','contour-contacts'].includes(options.method))throw Error('未知的可见色线测量方式');
+        if(!['ridges','contour-contacts','semantic-contacts'].includes(options.method))throw Error('未知的可见色线测量方式');
         args.push('--method',options.method);
       }
       if(options.point!==undefined){

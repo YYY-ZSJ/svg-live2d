@@ -13,7 +13,7 @@ from observe import HERE
 from vision_capture import grab
 
 sys.path.insert(0, str(HERE / 'vision'))
-from color_ridges import marks, matching_paint, trace_at_front
+from color_ridges import marks, matching_paint, trace_at_front, trace_pixels
 from hair_links import END_CLEARANCE_PX, match_candidates
 from ridge_fronts import flat_fronts, full_mask
 from ridge_contacts import contact_traces,visibly_connected
@@ -78,14 +78,10 @@ def detect(rgb, *, method='ridges', point=None, given_mask=None):
 
 
 def observed_source(points, codes, ids):
-    # Vote along the pixel centerline. Uncertain edges are already withheld by the renderer's ID pass.
-    samples = []
-    for a, b in zip(points, points[1:]):
-        count = max(1, int(np.ceil(np.linalg.norm(np.subtract(a, b)))))
-        samples.extend(np.linspace(a, b, count, endpoint=False))
-    if not samples:
+    # Uncertain edges are withheld by the renderer's ID pass.
+    xy = trace_pixels(points)
+    if not len(xy):
         return None, 0.
-    xy = np.rint(samples).astype(int)
     labels, counts = np.unique(codes[xy[:, 1], xy[:, 0]], return_counts=True)
     best = counts.argmax()
     return ids.get(int(labels[best])), round(float(counts[best] / len(xy)), 4)
@@ -103,7 +99,11 @@ def source_report(project, side, point=None,method='ridges'):
         point = np.floor((np.array(point) - view[:2]) / step).astype(int)
         if not (0 <= point[0] < w and 0 <= point[1] < h):
             raise ValueError('指定的局部前件点超出 SVG 画幅')
-    report = detect(rgb, method=method,point=point)
+    if method=='semantic-contacts':
+        from ridge_semantics import rank_contacts, infer_material
+        report=rank_contacts(detect(rgb,method='contour-contacts',point=point),infer_material(rgb))
+    else:
+        report=detect(rgb,method=method,point=point)
     for front in report['fronts']:
         x, y = front['frontPixel']
         front['visibleFrontId'] = ids.get(int(codes[y, x]))
@@ -130,7 +130,7 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--pixel-size', type=int, default=768)
     parser.add_argument('--point', type=float, nargs=2, metavar=('X', 'Y'))
-    parser.add_argument('--method', choices=['ridges','contour-contacts'], default='ridges')
+    parser.add_argument('--method', choices=['ridges','contour-contacts','semantic-contacts'], default='ridges')
     args = parser.parse_args()
     result = source_report(args.project.resolve(), args.pixel_size, args.point,args.method)
     with args.output.open('x', encoding='utf8', newline='\n') as stream:

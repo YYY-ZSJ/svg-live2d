@@ -10,6 +10,7 @@ export function mountRidgePanel({host,model,select,dispatch,service,notify,size}
   const el=k=>box.querySelector('[data-r="'+k+'"]');
   const method=document.createElement('select'),label=document.createElement('label');label.textContent='切口观察方式';
   method.add(new Option('细线中心与切向','ridges'));method.add(new Option('沿遮挡边缘追踪色纹','contour-contacts'));
+  method.add(new Option('遮挡边缘与可见发材质（需本机动漫模型）','semantic-contacts'));
   label.append(method);el('whole').before(label);
   const live=document.body.dataset.live==='true',rows=el('rows');
   label.hidden=!live;
@@ -52,6 +53,11 @@ export function mountRidgePanel({host,model,select,dispatch,service,notify,size}
     const row=current(),v=row?.value;buttons();
     el('info').textContent=v?'两侧可见表面 '+v.pieces.map(p=>(p.visibleOwner??'未知')+' '+Math.round(100*p.visibleOwnerShare)+'%').join(' / ')+
       (v.otherVisibleRoute?'。另有一条可见的同色连接，隐藏桥仍有歧义。':'。蓝线来自像素，橙虚线是待复核的隐藏曲线。'):(report?'当前检查未提出配对。':'选择整图扫描，或在图上点选遮挡物。');
+    if(v?.semanticEvidence){
+      const e=v.semanticEvidence,labels={hair:'头发',accessory:'饰品',face:'面部',skin:'皮肤',clothing:'衣物',body:'躯体',unknown:'未知'};
+      el('info').textContent+=' 模型对两侧可见线段的判断为'+e.sides.map(s=>labels[s.supported]).join('／')+'。';
+      if(v.demotedByVisibleMaterial)el('info').textContent+='两端都支持其他材质，已列在备选中。';
+    }
     const observed=row?.nativeObservation;
     if(observed)el('info').textContent+=' '+observed.reason+'。'+(observed.nativePixelRoute?
       '绿线是实际揭开的连续像素。橙色预测曲线符合原画的采样占 '+Math.round(100*observed.fractionWithExpectedSource)+'%。':'');

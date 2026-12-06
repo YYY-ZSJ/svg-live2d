@@ -17,7 +17,7 @@ export function reviewRidge(model,index,cmd){
   const v=saved?saved.observation:cmd.value,fp=sourceFingerprint(model);
   if(!v||cmd.id&&!saved||!saved&&v.sourceRevision!==model.revision||v.sourceFingerprint!==fp)throw Error('画稿或版本已经改变，请重新测量 RGB');
   if(!['rgb-whole-frame','operator-point'].includes(v.condition)||v.basis!=='rgb-visible-ridges'||
-     !['ridges','contour-contacts'].includes(v.method??'ridges')||
+     !['ridges','contour-contacts','semantic-contacts'].includes(v.method??'ridges')||
      !Array.isArray(v.view)||JSON.stringify(v.view)!==JSON.stringify(model.view)||
      !point(v.pixelSize)||!v.pixelSize.every(n=>Number.isInteger(n)&&n>0&&n<=1536)||
      !Array.isArray(v.region)||v.region.length!==4||!v.region.every(Number.isInteger)||
@@ -33,8 +33,9 @@ export function reviewRidge(model,index,cmd){
        p.visibleOwner!=null&&!index.has(p.visibleOwner)||!Number.isFinite(p.visibleOwnerShare)||
        p.visibleOwnerShare<0||p.visibleOwnerShare>1)throw Error('配对和可见线段没有接在相同端点');
   }
+  if(v.method==='semantic-contacts')validateMaterialSides(v);
   if(!['plausible','uncertain','rejected'].includes(cmd.decision)||!cmd.note?.trim())throw Error('请保存局部判断与依据');
-  const key=[fp,v.rgbSha256,v.condition,v.cubic,v.region];if(v.method==='contour-contacts')key.push(v.method);
+  const key=[fp,v.rgbSha256,v.condition,v.cubic,v.region];if(v.method&&v.method!=='ridges')key.push(v.method);
   const id=digestText(JSON.stringify(key));
   const observation=structuredClone(v);
   const structure=model.structure??svgStructure(model),prior=structure.ridgeReviews??[];
@@ -43,6 +44,23 @@ export function reviewRidge(model,index,cmd){
     semanticHair:'unknown',hiddenPaint:'unknown',reviewedAtRevision:model.revision,
     ...(measured?{nativeObservation:measured}:{})};
   return [setValue(model,['structure'],{...structure,ridgeReviews:[...prior.filter(r=>r.id!==id),row]})];
+}
+
+function validateMaterialSides(v){
+  const e=v.semanticEvidence,kinds=new Set(['unknown','hair','accessory','face','skin','clothing','body']);
+  if(!e||!/^[0-9a-f]{64}$/.test(e.weightsSha256)||!['hair-supported','competing-material','unknown'].includes(e.status)||
+    !Number.isInteger(e.minimumPixels)||e.minimumPixels<1||!Number.isFinite(e.minimumShare)||e.minimumShare<=.5||e.minimumShare>1||
+    !Array.isArray(e.sides)||e.sides.length!==2||e.sides.some(s=>!s||typeof s.votes!=='object'||!s.votes||
+      !kinds.has(s.supported)||!Number.isInteger(s.samples)||s.samples<0||Array.isArray(s.votes)||
+      Object.entries(s.votes).some(([k,n])=>!kinds.has(k)||!Number.isInteger(n)||n<=0)||
+      Object.values(s.votes).reduce((sum,n)=>sum+n,0)!==s.samples))throw Error('两侧可见线段缺少有效的模型票数');
+  for(const s of e.sides){
+    const winner=Object.entries(s.votes).find(([k,n])=>k!=='unknown'&&n>=e.minimumPixels&&n>=s.samples*e.minimumShare);
+    if((winner?.[0]??'unknown')!==s.supported)throw Error('材质结论与该侧记录的票数不一致');
+  }
+  const sides=e.sides.map(s=>s.supported);
+  const status=sides.every(k=>k==='hair')?'hair-supported':sides.every(k=>k!=='hair'&&k!=='unknown')?'competing-material':'unknown';
+  if(e.status!==status||v.demotedByVisibleMaterial&&(status!=='competing-material'||v.status!=='alternative'))throw Error('模型材质和候选状态不一致');
 }
 
 export function recordRidgePaint(model,index,value){

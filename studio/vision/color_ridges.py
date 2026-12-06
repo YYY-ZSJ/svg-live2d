@@ -20,6 +20,15 @@ class PaintedTrace(Fragment):
     polarity: int
 
 
+def trace_pixels(points):
+    """Sample the segments of one visible polyline at roughly one pixel intervals."""
+    samples = []
+    for a, b in zip(points, points[1:]):
+        count = max(1, int(np.ceil(np.linalg.norm(np.subtract(a, b)))))
+        samples.extend(np.linspace(a, b, count, endpoint=False))
+    return np.rint(samples).astype(int).reshape(-1, 2)
+
+
 def matching_paint(a, i, b, j):
     if a.polarity != b.polarity:
         return None
