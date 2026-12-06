@@ -68,6 +68,19 @@ node studio/cli.mjs observe ./绑定练习.json ./绑定极限.png --pose '{}'
 第三位作者的独立原图共 41 个点。没有确认时，材质合并版判对 8 个、错 13 个、拒判 20 个。另做四个对象的局部确认，排除这些对象上的全部点后，剩余 34 点的正确数由 8 升至 17，剩余 5 错和 12 个拒判。这组辅助结果只衡量同图操作。[预登记与两个实验](examples/holdout/third/README.md) · [权重准备](vision/README.md)
 
 
+## 原画上的局部材质标记
+
+点选整图检查材质时，可在「结构分析与局部确认 → 检查原画覆盖」看到该点所属源件的连通可见像素。高亮依据是本次取景中由同一原生绘片主导的八连通像素。一个连通区域可能跨越脸、颈或衣物。选材质、填写原稿依据后，「记录此点材质」只确认所点位置。可在同一个原件上保存多个判断，撤销、撤回或重开后复查。不同点的判断与整件候选冲突时，默认整件绑定会给出局部蒙皮的处理入口提示。整件去层与材质传播也会排除冲突归属。
+
+`坐标.json` 是静止 SVG 用户坐标列表。以下 PowerShell 命令查询原稿并保存首个可见像素的判断。撤回时把 `id` 设为已存标记 ID，`kind` 设为 `null`。查询 `studio.reviewStructure(部件ID)` 可读取相关点的依据，改稿后工程保留旧记录和原图指纹。
+
+```powershell
+node studio/cli.mjs source-samples 角色.json 观测.json --points 坐标.json --islands
+$paintSample = Get-Content -Raw -Encoding utf8 观测.json | ConvertFrom-Json
+@{op="structure.paintWitness"; value=$paintSample; sample=0; kind="skin"; note="原画颈侧可见皮肤"} |
+  ConvertTo-Json -Depth 100 | node studio/cli.mjs apply 角色.json -
+```
+
 ## 发丝连接的可见端与隐藏路径
 
 从可见发丝分析中查看自动配对、其他可行配对和已拒绝配对。确认后可用 `structure.bindConnection` 选择发根侧，各绘片共同沿原稿弧长运动；使用 `structure.connection` 撤回会移走此决定产生的绑定。漏配可以点选或用 `structure.addContinuation` 指定两端，并记录推断依据。原稿编辑后，过期端点需要重新分析和复核。两个绘片保留各自的稳定 ID 和源绘序，控制曲线可编辑。[配对成绩、完整操作和重放](examples/continuation-evidence/README.md)

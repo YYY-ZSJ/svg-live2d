@@ -59,7 +59,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     } finally {vision.disabled=false;}
   });
   if(!vision.hidden){
-    refreshSource=mountSourceSamples(panel,{model,service,select:selectPaint});
+    refreshSource=mountSourceSamples(panel,{model,service,select:selectPaint,dispatch,notify,openLocalSkin:id=>{selectPaint(id);openRegionSkin(id);}});
     refreshTargets=mountMotionTargets(panel,{model,service,choose:row=>{
       select(row.targets[0]);parts.value=row.part;detail();
     }});
@@ -112,7 +112,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const refreshReviewJoints=addReviewForm({panel,model,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
   animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,preview,notify});
   addInkPanel(panel,{model,selected,service,preview,dispatch,notify});
-  addRegionSkinPanel(panel,{model,selected,dispatch,preview,notify});
+  const openRegionSkin=addRegionSkinPanel(panel,{model,selected,dispatch,preview,notify});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});
   continuation=mountContinuationPanel(panel,{model,connection:selectedLink,parameter:()=>field('driver').value.trim()||'hairMotion',note:()=>field('note').value,dispatch,preview,notify,service});
   picker=mountEndpointPicker(panel,{model,dispatch,notify,onChoose:id=>{refresh();field('link').value=id;continuation();}});

@@ -128,6 +128,8 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     }
     if(operation==='structure.sampleSource'){
       const side=options.pixelSize??640;
+      if(options.islands!==undefined&&typeof options.islands!=='boolean')throw Error('islands 应为布尔值');
+      if(options.islands)args.push('--islands');
       if(!Number.isInteger(side)||side<64||side>2048)throw Error('原画采样长边应在 64 至 2048 像素内');
       if(!Array.isArray(options.points)||!options.points.length)throw Error('请选择至少一个原画坐标');
       args.push('--side',String(side));

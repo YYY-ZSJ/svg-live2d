@@ -64,4 +64,9 @@ export function addRegionSkinPanel(host,{model,selected,dispatch,preview,notify}
   };
   q('preview').onclick=async()=>{try{await preview(command());}catch(e){notify(e.message);}};
   q('apply').onclick=async()=>{try{await dispatch(command());load();}catch(e){notify(e.message);}};
+  return id=>{
+    q('target').value=id;
+    if(panel.open)load();else panel.open=true;
+    panel.scrollIntoView({block:'nearest'});
+  };
 }

@@ -10,6 +10,7 @@ import cv2
 import numpy as np
 from observe import HERE
 from vision_capture import PROBE,dominant_ids,pixels,source_page
+from source_components import pixel_region
 
 SIDE=512
 FRONTS=40
@@ -39,17 +40,8 @@ def components(mask,view,w,h):
     """Exact support in raster coordinates; display bounds and samples are also in SVG rest units."""
     n,labels,stats,_=cv2.connectedComponentsWithStats(mask.astype('uint8'),connectivity=8)
     for label in range(1,n):
-        x,y,width,height,area=map(int,stats[label])
-        if area<MIN_SUPPORT:continue
-        xx=view[2]/w; yy=view[3]/h
-        box=labels[y:y+height,x:x+width]==label
-        runs=[]
-        for j,row in enumerate(box):
-            transitions=np.diff(np.r_[False,row,False].astype('int8'))
-            for left,right in zip(np.flatnonzero(transitions==1),np.flatnonzero(transitions==-1)):
-                runs.append([int(j+y),int(left+x),int(right+x)])
-        yield {'supportPixels':area,'runs':runs,
-               'bounds':[view[0]+x*xx,view[1]+y*yy,view[0]+(x+width)*xx,view[1]+(y+height)*yy]}
+        if stats[label,cv2.CC_STAT_AREA]>=MIN_SUPPORT:
+            yield pixel_region(labels,label,stats[label],view,w,h)
 
 
 def neighbor_band(codes,front,back):

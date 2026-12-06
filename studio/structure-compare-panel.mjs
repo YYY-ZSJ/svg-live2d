@@ -60,7 +60,7 @@ export function addStructureComparison(host,{model,part,parameter,control,note,d
       if(c.sourceState==='current')command=reviewCommands(m,report.id,c.id);
       const view=mountReviewView(side.shadow,m,report,c,command,{parameter:key,control:method,frame,tint:tint.checked});
       views.push(view);
-      side.info.textContent=[c.origin+' · '+c.value.kind,...c.evidence,c.displayAxis?'静止轴　'+c.displayAxis.basis:'',
+      side.info.textContent=[c.origin+' · '+c.value.kind,...c.evidence,c.sourceState==='conflicting-visible-points'?'原画中的局部材质标记与整件候选有冲突':'',c.displayAxis?'静止轴　'+c.displayAxis.basis:'',
         view.failure?'未试绑　'+view.failure:'试绑　'+view.edits.join('、')].filter(Boolean).join('\n');
       side.accept.disabled=!command||c.value.kind==='unknown'||(bind.checked&&Boolean(view.failure));
     }

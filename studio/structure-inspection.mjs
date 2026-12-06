@@ -1,8 +1,9 @@
 import {sourceFingerprint} from './source-identity.mjs';
 import {currentPaintSeeds} from './paint-suggestions.mjs';
+import {paintConflict,witnessKinds} from './paint-witness.mjs';
 import {boundsAxis} from './structure-commands.mjs';
 
-function candidates(part,structure,fingerprint){
+function candidates(part,structure,fingerprint,marks){
   const options=[],fallback=boundsAxis(part.bounds);
   const shape=(kind,owner,axis)=>JSON.stringify([kind,owner??null,axis?.root,axis?.tip]);
   function add(id,label,origin,kind,axis,evidence,fp,owner=part.owner){
@@ -13,7 +14,8 @@ function candidates(part,structure,fingerprint){
   const current=part.confirmation?part.confirmation.sourceFingerprint:source;
   const origin=part.confirmation?'local-review':match?'review-guided/'+match.seed:part.origin??structure.method;
   add('current','当前记录',origin,part.kind,part.axis,part.evidence,current);
-  if(match&&!currentPaintSeeds(match,id=>structure.parts.find(p=>p.id===id),fingerprint))options[0].sourceState='stale';
+  if(match&&!currentPaintSeeds(match,id=>structure.parts.find(p=>p.id===id),fingerprint,marks))options[0].sourceState='stale';
+  if(part.status==='candidate'&&paintConflict(marks,part))options[0].sourceState='conflicting-visible-points';
   for(const [i,a] of (part.anchorCandidates??[]).entries()){
     if(!part.axis||JSON.stringify([a.root,a.tip])!==JSON.stringify([part.axis.root,part.axis.tip]))
       add('axis/'+i,'附着候选 '+(i+1),a.basis,part.kind,a,[a.basis],source);
@@ -99,8 +101,10 @@ export function inspectStructure(model,partId){
   const s=model.structure,part=s?.parts.find(p=>p.id===partId);
   if(!part)throw Error('找不到待复核的结构部件 '+partId);
   const fingerprint=sourceFingerprint(model),{ids,fragments}=relatedSource(model.source.svg,new Set(part.targets),model.rig);
+  const marks=witnessKinds(s.paintWitnesses,fingerprint,model.source.svg);
   return structuredClone({id:part.id,status:part.status,kind:part.kind,owner:part.owner??null,targets:part.targets,fragments,
-    bounds:part.bounds??null,visible:part.visible,completion:part.completion,candidates:candidates(part,s,fingerprint),
+    bounds:part.bounds??null,visible:part.visible,completion:part.completion,candidates:candidates(part,s,fingerprint,marks),
+    ...(s.paintWitnesses?.length?{paintWitnesses:s.paintWitnesses.filter(r=>ids.has(r.target))}:{}),
     relatedParts:s.parts.filter(p=>p.id!==part.id&&(p.owner===part.id||p.id===part.owner)).map(p=>p.id),
     connections:(s.connections??[]).filter(c=>c.part===part.id||c.owner===part.id),
     bindings:relatedBindings(model,ids),history:reviewHistory(model,part.id),fingerprint,revision:model.revision});

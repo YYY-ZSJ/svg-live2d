@@ -8,6 +8,7 @@ import {at,invert,mul} from './geometry.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {reviewedPart,reviewedRoot,preserveReviewedParts} from './reviewed-part.mjs';
 import {applyPaintSuggestions,currentPaintSeeds} from './paint-suggestions.mjs';
+import {checkPaintWitnesses,paintConflict,planPaintWitness,witnessKinds} from './paint-witness.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
 import {importNativePairs} from './native-pair-record.mjs';
@@ -23,6 +24,7 @@ const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]
 const reviewFingerprint=(review,structure)=>Object.hasOwn(review??{},'sourceFingerprint')?review.sourceFingerprint:structure?.sourceFingerprint??null;
 export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
+  checkPaintWitnesses(model,index);
   checkSurfaceSpans(model,index);
   checkSourceStrokes(model,index);
   checkLimbOwnership(model,index);
@@ -58,6 +60,7 @@ export function checkStructure(model,index) {
   }
 }
 export function planStructure(model,index,cmd) {
+  if(cmd.op==='structure.paintWitness')return planPaintWitness(model,index,cmd);
   if(cmd.op==='structure.applyPaintSuggestions')return applyPaintSuggestions(model,cmd);
   if(cmd.op==='structure.strokeImport')return importStrokeRecord(model,index,cmd);
   if(cmd.op==='structure.nativePairImport')return importNativePairs(model,index,cmd.value);
@@ -98,7 +101,7 @@ export function planStructure(model,index,cmd) {
     else delete next.limbOwnership;
     if(model.structure?.limbJointReview)next.limbJointReview=model.structure.limbJointReview;
     else delete next.limbJointReview;
-    for(const key of ['nativeOrders','materialOrders','borderDepth','spanReviews']){
+    for(const key of ['nativeOrders','materialOrders','borderDepth','spanReviews','paintWitnesses']){
       if(model.structure?.[key])next[key]=model.structure[key];else delete next[key];
     }
     const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));
@@ -158,12 +161,15 @@ export function boundsAxis(bounds){
 export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.id===cmd.id)) {
   if(!part||part.status==='rejected'||part.kind==='unknown'||part.kind==='background')throw Error('请先确认该部件的可动归属');
   const fingerprint=sourceFingerprint(model);
+  const marks=witnessKinds(model.structure?.paintWitnesses,fingerprint,model.source.svg);
+  if(part.status==='candidate'&&paintConflict(marks,part))
+    throw Error('原画局部材质与整件候选有冲突，请先核对同一运动的部件，或对该绘片使用局部蒙皮');
   if(reviewFingerprint(part.confirmation,model.structure)!==fingerprint)throw Error('部件的几何、画幅或资源依据已变更或缺失，请重新分析或局部确认此部件');
   if(part.axis?.rootJoint){
     const joint=reviewedRoot(model,part.axis.rootJoint,fingerprint);
     if(!joint.xy.every((v,i)=>v===part.axis.root[i]))throw Error('关节位置已修订，请用当前关节更新此部件的轴后重新应用绑定');
   }
-  if(part.status==='candidate'&&part.appearanceSuggestion&&!currentPaintSeeds(part.appearanceSuggestion,id=>model.structure.parts.find(p=>p.id===id),fingerprint))
+  if(part.status==='candidate'&&part.appearanceSuggestion&&!currentPaintSeeds(part.appearanceSuggestion,id=>model.structure.parts.find(p=>p.id===id),fingerprint,marks))
     throw Error('参考部件的确认已变化，请重新检查建议或确认该绘片');
   const control=cmd.control??'rigid',id='auto/'+part.id,param=cmd.parameter??'motion',commands=[];
   if(!['rigid','curve'].includes(control))throw Error('绑定方式应为 rigid 或 curve');

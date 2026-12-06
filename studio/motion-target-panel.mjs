@@ -14,6 +14,7 @@ export function mountMotionTargets(host,{model,service,choose}){
   function detail(){
     const row=rows[el('options').selectedIndex];el('use').disabled=!row;
     output.textContent=row?'范围内 '+row.insidePixels+' 像素 · 范围外 '+row.outsidePixels+' 像素 · '+(
+      row.basis==='conflicting-visible-points'?'该绘片的点标记含 '+row.pointMaterials.join('、')+'，需检查局部归属':
       row.basis==='visible-geometry'?'仅有几何位置，需要核对归属':row.basis==='confirmed'?'已确认归属':'材质候选，需核对'):'范围内没有可选的绘片';
   }
   el('measure').onclick=async()=>{

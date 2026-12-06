@@ -20,6 +20,27 @@ MIN_SEPARATION=3
 MIN_PIXELS=12
 
 
+def part_witness_kinds(model,structure):
+    """A checked point can contradict a whole-paint claim; it cannot establish one."""
+    by_target=collections.defaultdict(set)
+    for mark in structure.get('paintWitnesses',[]):
+        if mark['sourceFingerprint']==structure['sourceFingerprint']:
+            by_target[mark['target']].add(mark['kind'])
+    if not by_target:return {}
+    def collect(node):
+        if not isinstance(node,list):return set()
+        id_=node[1].get('id');kinds=set(by_target.get(id_,()))
+        for child in node[2:]:kinds.update(collect(child))
+        if id_ and kinds:by_target[id_]=kinds
+        return kinds
+    collect(model['source']['svg'])
+    return {p['id']:set().union(*(by_target.get(id_,()) for id_ in p['targets'])) for p in structure['parts']}
+
+
+def paint_conflict(kinds,expected):
+    return bool(kinds and kinds-{'hair' if expected=='strand' else expected})
+
+
 def visible_part_pixels(model,codes,table):
     """Map editable leaves and groups to the original paint pixels they own."""
     members={}
@@ -72,9 +93,11 @@ def propose(model,rgb,codes,table,method="color"):
     if method not in ("color","context"):raise ValueError("未知的绘片复核方法")
     s=copy.deepcopy(model["structure"]);fp=s["sourceFingerprint"]
     pixels=visible_part_pixels(model,codes,table)
+    marks=part_witness_kinds(model,s)
     styles=appearance(model,codes,table,rgb,pixels)
     eligible=[p for p in s["parts"] if p["status"]=="confirmed" and p["id"] in pixels and
-           p.get("confirmation",{}).get("sourceFingerprint")==fp and p["kind"] not in ("unknown","background")]
+           p.get("confirmation",{}).get("sourceFingerprint")==fp and p["kind"] not in ("unknown","background")
+           and not paint_conflict(marks.get(p["id"]),p["kind"])]
     color_seeds=[p for p in eligible if p["id"] in styles]
     seeds=eligible if method=="context" else color_seeds
     if not seeds:
@@ -90,7 +113,7 @@ def propose(model,rgb,codes,table,method="color"):
             part.update(part.pop("appearancePrior"));part.pop("appearanceSuggestion",None)
         sample=styles.get(part["id"]);match=hypothesis(sample,color_seeds,styles) if sample is not None else None
         if method=="context":match=context_match(part["id"],part["kind"],descriptors,seeds,match)
-        if match is None or match["kind"]==part["kind"]:continue
+        if match is None or match["kind"]==part["kind"] or paint_conflict(marks.get(part["id"]),match["kind"]):continue
         prior={k:copy.deepcopy(part[k]) for k in ("kind","status","confidence","evidence")}
         if method=="context":
             score=match["cosine"];basis="visible patch similarity to reviewed "

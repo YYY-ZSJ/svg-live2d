@@ -7,7 +7,7 @@ import subprocess
 import numpy as np
 from observe import HERE
 from vision_capture import grab
-from vision_review import visible_part_pixels
+from vision_review import paint_conflict,part_witness_kinds,visible_part_pixels
 
 KINDS=('hair','strand','face','skin','clothing','accessory','body')
 
@@ -23,22 +23,27 @@ def rank(model,structure,codes,table,region,kind,limit=8):
     x,y,r,b=np.clip(mapped,[0,0,0,0],[w,h,w,h]).astype(int)
     if x>=r or y>=b:raise ValueError('动作范围内没有画幅采样点')
     pixels=visible_part_pixels({**model,'structure':structure},codes,table)
+    marks=part_witness_kinds(model,structure)
     size=(r-x)*(b-y);candidates=[];unknown=[]
     for part in structure['parts']:
         key=part['id'];status=part['status'];actual=part['kind']
-        if key not in pixels or status=='rejected' or (status=='confirmed' and kind!=actual):continue
+        if key not in pixels or status=='rejected':continue
+        conflict=paint_conflict(marks.get(key),kind)
+        if status=='confirmed' and kind!=actual and not conflict:continue
         yy,xx=np.unravel_index(pixels[key],(h,w));total=len(xx)
         inside=int(np.count_nonzero((xx>=x)&(xx<r)&(yy>=y)&(yy<b)))
         if not inside:continue
         share=inside/(total+size-inside)
         votes=part.get('fusionReview',{}).get('scores',{})
-        if status=='confirmed':basis='confirmed';support=1.
+        if conflict:basis='conflicting-visible-points';support=None
+        elif status=='confirmed':basis='confirmed';support=1.
         elif kind in votes:basis='material-vote';support=votes[kind]
         elif kind==actual:basis='candidate-label';support=part['confidence']
         else:basis='visible-geometry';support=None
         item={'part':key,'targets':part['targets'],'material':actual,'status':status,'basis':basis,'support':support,
               'insidePixels':inside,'outsidePixels':total-inside,'areaOverlap':float(share),
               'rankScore':float(share*(support if support is not None else 1.))}
+        if conflict:item['pointMaterials']=sorted(marks[key])
         (unknown if support is None else candidates).append(item)
     def top(rows):return sorted(rows,key=lambda p:-p['rankScore'])[:limit]
     return {'method':'visible-motion-window-paint-v1','kind':kind,'region':list(region),'space':'svg-rest-user',
