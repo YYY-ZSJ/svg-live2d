@@ -27,3 +27,14 @@ python -B -X utf8 studio/verify_hair_intervals.py ./独立续线 --inputs studio
 node studio/cli.mjs pack ./独立续线/reviewed.svgrig.json ./发丝编辑器.html editor
 node studio/cli.mjs analyze-anime ./独立续线/reviewed.svgrig.json ./整图候选.json --hair-mode single-interval
 ```
+
+## 整图识别的断点
+
+在原角色的绘制位置放回匿名可见段，保留脸、发块、服装及其遮挡。固定整幅 864 × 634、同一前件及 13 对真连接。19 类解析器从四个完整画面抽出 185、181、170、174 条轮廓，关联到登记的可编辑发纹源件数均为 0。三种配对模式各得到 0 对正确、0 对已归属的错误和 13 对漏检。将准确的可见发纹交给匹配器、仅换成预测前件后也没有命中。预测前件和真实前件在四个局部的 IoU 分别为 0.0563、0.0002、0.0012、0.1620。给定正确掩膜和匿名轮廓得到的配对成绩见上表，这项差异能定位前件估计与源件关联的问题。[封存条件](full-scene-protocol.json) · [四幅输入与原图像素误差](full-scene/inputs.json) · [三模式逐部件结果](full-result/scores.json) · [完整角色可编辑工程](full-result/character.svgrig.json)
+
+复算整图时输出到新目录。第二条命令在实际本地 Studio 中切换两个解析器，核对保存、撤销、重做、重开和无效参数的错误反馈。[本地编辑器记录](first-pass/service.json)
+
+```powershell
+python -B -X utf8 studio/verify_full_strand_scene.py ./整图续线
+python -B -X utf8 studio/test_hair_interval_service.py ./整图服务.json
+```

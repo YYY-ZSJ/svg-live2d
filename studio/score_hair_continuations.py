@@ -40,9 +40,10 @@ def nearest_ends(fragments,mask,maximum):
     return links
 
 
-def infer(folder,protocol,*,single_interval=False):
+def infer(folder,protocol,*,single_interval=False,mask=None):
     records=json.loads((folder/'visible.json').read_bytes())
-    mask=np.asarray(Image.open(folder/'occluder.png'))>=protocol['maskAlpha']
+    if mask is None:mask=np.asarray(Image.open(folder/'occluder.png'))>=protocol['maskAlpha']
+    if mask.shape!=tuple(reversed(protocol['pixels'])):raise ValueError('遮挡和可见端点须使用同一分析画幅')
     frags=[Fragment(np.array(f['pointsPx'],dtype=np.float32),(True,True),np.full((2,3),128.)) for f in records]
     ordered,alternatives,ends,options=match_candidates(frags,mask,protocol['maxGapPx'],single_interval=single_interval)
     return records,{'nearest':nearest_ends(frags,mask,protocol['maxGapPx']),'ordered':ordered,'alternatives':alternatives,

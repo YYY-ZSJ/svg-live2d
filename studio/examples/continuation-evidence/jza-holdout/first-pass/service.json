@@ -1,0 +1,19 @@
+{
+  "localEditor": {
+    "single-interval": {
+      "actualRangePx": 64.8,
+      "visibleContours": 189,
+      "guesses": 2,
+      "alternatives": 0
+    },
+    "single-interval-wide": {
+      "actualRangePx": 116.39999999999999,
+      "visibleContours": 155,
+      "guesses": 0,
+      "alternatives": 0
+    }
+  },
+  "diskMatches": true,
+  "undoRedoReopen": true,
+  "unknownMode": "未知的发丝配对方式"
+}
