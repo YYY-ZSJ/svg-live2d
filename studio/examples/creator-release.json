@@ -49,11 +49,11 @@
     {
       "id": "julio",
       "title": "Julio · 发纹与复合暗部",
-      "paintCheck": {"id":"ink-0","name":"stroke","value":"#00f1a8"},
-      "project": "continuation-evidence/authored-outline/replay/julio/after.svgrig.json",
-      "source": "juliovivian13 的线稿与色片。在 ±14° 发束动作下可对照墨线、填色和仍有偏移的暗部。角色随附两秒回放。",
+      "paintCheck": {"id":"reviewed-hair-shade","name":"fill","value":"#00f1a8"},
+      "project": "continuation-evidence/authored-outline/compound/after.svgrig.json",
+      "source": "juliovivian13 的完整肖像。由原暗部的第 12 号轮廓建立独立可编辑绘片，跟随原发束摆动 ±14°。部分发色仍越界；随附修复前后与两秒回放。",
       "license": "CC0 1.0, https://openclipart.org/detail/345834/julio-cesar-soares-vivian",
-      "assets": ["continuation-evidence/authored-outline/julio.svg","continuation-evidence/authored-outline/replay/julio/poses.png","continuation-evidence/authored-outline/replay/julio/replay.mp4","continuation-evidence/authored-outline/replay/julio/other-paint.json"]
+      "assets": ["continuation-evidence/authored-outline/julio.svg","continuation-evidence/authored-outline/compound/poses.png","continuation-evidence/authored-outline/compound/replay.mp4","continuation-evidence/authored-outline/compound/canvas-pick.png","continuation-evidence/authored-outline/compound/checks.json"]
     },
     {
       "id": "sobek",

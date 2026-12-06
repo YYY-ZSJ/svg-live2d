@@ -1,0 +1,31 @@
+{
+  "rendererCommit": "11df8ae",
+  "projectSha256": "fef5b2a5a15c5d204ad0048cf702ef08aff2648d5df67f3a94e972c9e77e82dc",
+  "mp4Sha256": "faab8085102226b2fe6f11fd5060bf2b2a3752369d71be9a6f2e60ce9e87bc54",
+  "video": {
+    "codec_name": "h264",
+    "width": 864,
+    "height": 864,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "duration": "2.000000",
+    "nb_read_frames": "48"
+  },
+  "decodedVsDefaultStudioPngOnWhite": {
+    "0": {
+      "meanAbs8bit": 0.838291,
+      "p99Abs8bit": 5.0,
+      "maxAbs8bit": 68
+    },
+    "12": {
+      "meanAbs8bit": 0.841212,
+      "p99Abs8bit": 5.0,
+      "maxAbs8bit": 63
+    },
+    "36": {
+      "meanAbs8bit": 0.856681,
+      "p99Abs8bit": 5.0,
+      "maxAbs8bit": 39
+    }
+  }
+}
