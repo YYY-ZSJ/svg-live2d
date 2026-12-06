@@ -6,6 +6,8 @@ svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画�
 
 **多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
 
+**五角色工作室试用包**收录鼠耳、和服、马尾、Wuhon 服饰复核和透明 PNG 重建的 Tux。解压后打开 `index.html`。五个工程的编辑器和播放器都已在断网浏览器打开，三个时刻画面一致。每个工程均完成改稿、撤销重做、下载和重开。[下载五角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-d892af0/svg-live2d-studio-creator-d892af0.zip) · [748 个文件与逐工程验收](studio/examples/export-evidence/creator-release5.json)
+
 **四角色创作流程验证版**包含双层网格下可实拖节点的 Chibi Neko、带串珠遮挡的和服角色、墨线与填色共用曲面的马尾，以及从透明 PNG 重建的 Tux。解压后打开 `index.html` 即可编辑和播放。四个工程均已验证断网重开，可在各样例中核对保留的轮廓误差。[下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-1ff7257/svg-live2d-studio-creator-1ff7257.zip) · [版本与范围](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [701 个文件及编辑器、播放器核验](studio/examples/export-evidence/creator-release.json)
 
 历史鼠耳头部演示保留了首次改稿、转头和眨眼的对照。[鼠耳首版离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [首版验收](examples/mouse-head-studio/README.md)
