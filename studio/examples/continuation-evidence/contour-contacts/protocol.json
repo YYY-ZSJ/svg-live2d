@@ -1,0 +1,24 @@
+{
+  "id": "flat-rgb-front-surface-contacts-v1",
+  "frozenBeforeImplementationAndHoldout": true,
+  "hypothesis": "Measuring the crossing of a coloured stroke on several offset contours outside a candidate opaque front preserves the physical contact location and line direction, even when thinning a clipped planar stripe shortens or hooks its endpoint.",
+  "baselines": ["6b0873a two-sided RGB ridges, single-interval pairing", "old stored luminance+19-class baseline on JZA and FEN"],
+  "development": "JZA (13 registered pairs) and FEN (4). Retain all published old counts and intact controls. FEN was the preceding independent failure; it is now development.",
+  "independent": {
+    "author": "rygle, outline adaptation of gopher",
+    "title": "Anime Girl Outline",
+    "page": "https://openclipart.org/detail/10470/anime-girl-outline",
+    "license": "Openclipart CC0 public domain, https://openclipart.org/share",
+    "sha256": "727165bc5fbd3d1bdb141f64e862a286ba8e45899dfdcd661b40ce37648e1df8",
+    "sourceWasInspectedOnlyFor": "Choose the complete submitted portrait, labelled hair-shading regions and test eligibility. Neither contact detector nor old geometry detector evaluated on this artist before registration.",
+    "view": [0,0,400,350], "pixels": [520,455], "matte": "white",
+    "groundTruthOnly": "Four components of near-grey paint (abs of each channel minus 153 < 12) in intact RGB, identified by exact [x,y,w,h]. Each side after the cut requires at least 12 actual visible pixels. Score only an exactly two-sided split. At the registered camera rare accidental source touching is recorded explicitly. No author path names or labels enter either detector.",
+    "highlightBoxes": [[39,26,103,145],[86,55,229,244],[345,124,150,231],[313,229,47,120]],
+    "disks": [[48,108,18],[252,163,23],[331,280,28],[443,279,28]],
+    "foregroundRgb": [91,127,133],
+    "expectedEligibleCounts": [1,1,1,0]
+  },
+  "methods": "Report new versus old RGB surface-contact geometry with identical cold input, same automatic front colour budget, manual foreground point, given mask, uncut control and no registered counterpart. Geometry and post-hoc editable source mapping reported separately; a single existing filled compound path is not two detachable pieces.",
+  "grading": "Unchanged 3 px to each actual visible side / 6 px from the cut and one prediction per target. Count duplicates and ALL unregistered accepted proposals as wrong, including natural facial, skin or clothing edges. Gate per author stays >=80% recall and <=8% wrong among accepted; do not discard known failures or expand view thresholds.",
+  "assistance": "Selection of pigment contacts at grading time is manual; selected true foreground or operator point is a separate condition. No live human editing time recorded."
+}
