@@ -9,6 +9,7 @@ import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
 import {mountLimbPanel} from './limb-binding-panel.mjs';
 import {mountSourceSamples} from './source-sample-panel.mjs';
+import {mountMotionTargets} from './motion-target-panel.mjs';
 import {paintMethodField} from './paint-method-field.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs,service}) {
@@ -18,7 +19,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
   const list=()=>model().structure?.parts??[], item=()=>list().find(p=>p.id===parts.value);
-  let comparison,native,continuation,picker,animeReview,axisPart,refreshSource;
+  let comparison,native,continuation,picker,animeReview,axisPart,refreshSource,refreshTargets;
   const entries=()=>model().structure?.connections??[];
   const optionId=(c,i)=>c.id??('index/'+i);
   const selectedLink=()=>entries().find((c,i)=>optionId(c,i)===field('link').value);
@@ -58,6 +59,9 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   });
   if(!vision.hidden){
     refreshSource=mountSourceSamples(panel,{model,service,select:selectPaint});
+    refreshTargets=mountMotionTargets(panel,{model,service,choose:row=>{
+      select(row.targets[0]);parts.value=row.part;detail();
+    }});
     vision.insertAdjacentHTML('beforebegin','<label>遮挡两侧发丝配对<select data-hair-mode><option value="sampled-fraction">方向与覆盖比例</option><option value="single-interval">检查中途是否露出</option><option value="single-interval-wide">检查露出并扩大搜索距离</option></select></label>');
     vision.insertAdjacentHTML('afterend','<button data-anime>用动漫专用模型分析</button>');
     action('anime',async()=>{
@@ -122,5 +126,5 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   field('link').onchange=continuation;
   const limbHost=document.createElement('div');host.append(limbHost);
   const updateLimb=mountLimbPanel({host:limbHost,model,selected,dispatch,preview,restore,notify,service});
-  refresh();return ()=>{refresh();updateLimb();refreshSource?.();};
+  refresh();return ()=>{refresh();updateLimb();refreshSource?.();refreshTargets?.();};
 }

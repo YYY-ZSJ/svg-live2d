@@ -22,6 +22,7 @@ import {indexLayers,queryLayers} from './layer-tree.mjs';
 const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-anime':'vision_anime_refine.py','review-paint':'vision_review.py','review-footwear':'vision_footwear.py',
   'native-pairs':'native_strand_pairs.py',
   'source-samples':'source_samples.py',
+  'motion-targets':'vision_motion_targets.py',
   'rgb-pairs':'rgb_strand_pairs.py',
   'ridge-paint':'ridge_paint.py',
   'pair-materials':'native_pair_materials.py',

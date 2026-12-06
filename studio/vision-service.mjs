@@ -10,6 +10,7 @@ const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
   'structure.sampleSource':fileURLToPath(new URL('./source_samples.py',import.meta.url)),
+  'structure.motionTargets':fileURLToPath(new URL('./vision_motion_targets.py',import.meta.url)),
   'crossing.measureCoverage':fileURLToPath(new URL('./crossing_coverage.py',import.meta.url)),
   'structure.footwearReview':fileURLToPath(new URL('./vision_footwear.py',import.meta.url)),
   'structure.nativePairs':fileURLToPath(new URL('./native_strand_pairs.py',import.meta.url)),
@@ -57,6 +58,12 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.motionTargets'){
+      const {region,kind,limit=8}=options;
+      if(typeof kind!=='string'||!Array.isArray(region)||region.length!==4||!region.every(Number.isFinite)||
+          !Number.isInteger(limit)||limit<1||limit>64)throw Error('需要材质、四个静止 SVG 坐标和 1–64 个候选');
+      args.push('--kind='+kind,'--region',...region.map(String),'--limit',String(limit));
+    }
     if(operation==='structure.ridgePaint'){
       const saved=model.structure?.ridgeReviews?.find(r=>r.id===options.review);
       if(!saved)throw Error('请选择已经保存的像素判断');

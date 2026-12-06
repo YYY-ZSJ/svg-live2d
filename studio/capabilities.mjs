@@ -29,7 +29,7 @@ const groups=[
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
 const visionOps={'structure.ridgePaint':'review','structure.rgbPairs':'pixelSize? point? method?','structure.measurePairMaterials':'connection pixelSize?', 'structure.nativePairs':'foreground? whole? pixelSize? view?',
-  'structure.sampleSource':'points pixelSize?','crossing.measureCoverage':'rule width height','structure.footwearReview':'','structure.limbMeasure':'terminals? points? localSpan? visibleOverlap?','structure.vision':'hairMode?','structure.animeVision':'hairMode?','structure.animeRefine':'withoutExpert? fusion? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide? fusion?','structure.reviewPaint':'','structure.nativeMeasure':'materials? borderDepth? side?'};
+  'structure.motionTargets':'kind region limit?','structure.sampleSource':'points pixelSize?','crossing.measureCoverage':'rule width height','structure.footwearReview':'','structure.limbMeasure':'terminals? points? localSpan? visibleOverlap?','structure.vision':'hairMode?','structure.animeVision':'hairMode?','structure.animeRefine':'withoutExpert? fusion? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide? fusion?','structure.reviewPaint':'','structure.nativeMeasure':'materials? borderDepth? side?'};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','resources','replay','replayIdentity','auditMotion','reviewStructure','sourceStroke','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];
 const fileQueries=['info','inspect','layers','selection','box-selection','points','resources','sample','properties','physics','events','fingerprint','review-identity','material-input','crossing-coverage',
@@ -71,7 +71,7 @@ export function capabilities(mode='file',op) {
     commands.push({op:name,group:'工作区',fields:args.split(' '),scope:'workspace',entry,preview:null,history:'none',batchable:false});
   }
   if(live)for(const [name,args] of Object.entries(visionOps))commands.push({op:name,group:'视觉候选',fields:args?args.split(' '):[],scope:'analysis',
-    entry,preview:null,history:'none',batchable:false,requires:name==='structure.footwearReview'?'当前 SVG 的结构候选、Chrome 及本地 ATR、RTMPose 研究权重':name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.animeRefine'?'当前 SVG 的动漫候选、Python 与 Chrome，可选本机独立解析器':name==='structure.nativeMeasure'?'Python 与 Chrome，深度选项另需本机 depth.onnx 权重':['structure.sampleSource','structure.inkMeasure','structure.reviewPaint','structure.rgbPairs','structure.ridgePaint','structure.nativePairs','structure.measurePairMaterials','crossing.measureCoverage'].includes(name)?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
+    entry,preview:null,history:'none',batchable:false,requires:name==='structure.footwearReview'?'当前 SVG 的结构候选、Chrome 及本地 ATR、RTMPose 研究权重':name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.animeRefine'?'当前 SVG 的动漫候选、Python 与 Chrome，可选本机独立解析器':name==='structure.nativeMeasure'?'Python 与 Chrome，深度选项另需本机 depth.onnx 权重':['structure.motionTargets','structure.sampleSource','structure.inkMeasure','structure.reviewPaint','structure.rgbPairs','structure.ridgePaint','structure.nativePairs','structure.measurePairMaterials','crossing.measureCoverage'].includes(name)?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
   if(op!==undefined){
     const match=commands.find(c=>c.op===op);
     if(!match)throw Error('当前模式未提供命令 '+op);
@@ -79,7 +79,7 @@ export function capabilities(mode='file',op) {
   }
   const catalog={apiVersion:1,projectVersions:[1,2],mode,commands,queries:file?fileQueries:live?httpQueries:browserQueries,
     guards:{revision:live?'required':'optional',sourceFingerprint:'expectSourceFingerprint',selectionRevision:'expectSelectionSequence'}};
-  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-footwear','review-paint','native-orders','native-pairs','rgb-pairs','ridge-paint','pair-materials','limb-ownership','source-stroke','source-samples','ink-companions','serve','live']};
+  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-footwear','review-paint','native-orders','native-pairs','rgb-pairs','ridge-paint','pair-materials','limb-ownership','source-stroke','source-samples','motion-targets','ink-companions','serve','live']};
   if(live)return {...catalog,post:['/api/command','/api/preview'],browserQueries};
   return {...catalog,actions:['dispatch','previewCommand','discardPreview','preview','select','setSelection','load','seek','play','pause']};
 }

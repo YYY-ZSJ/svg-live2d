@@ -12,18 +12,18 @@ export function mountSourceSamples(host,{model,service,select}){
   stage.style.cursor='crosshair';stage.append(art,marker);panel.querySelector('label').before(stage);
   const input=panel.querySelector('input'),output=panel.querySelector('output');
   const pick=panel.querySelector('[data-pick-paint]');
-  let lastRevision,target,request=0;
-  pick.onclick=()=>{if(target&&lastRevision===model().revision)select(target);};
+  let current,lastRevision,target,request=0;
+  pick.onclick=()=>{if(target&&model()===current&&lastRevision===current.revision)select(target);};
   function refresh(){
     const m=model();
-    if(!panel.open||lastRevision===m.revision)return;
-    lastRevision=m.revision;request++;target=null;pick.disabled=true;output.textContent='';marker.style.display='none';
+    if(!panel.open||(current===m&&lastRevision===m.revision))return;
+    current=m;lastRevision=m.revision;request++;target=null;pick.disabled=true;output.textContent='';marker.style.display='none';
     const [x,y,width,height]=m.view;
     stage.setAttribute('viewBox',m.view.join(' '));art.setAttribute('href',restImage(m));
     for(const [key,value] of Object.entries({x,y,width,height}))art.setAttribute(key,value);
   }
   async function inspect(point){
-    const serial=++request,revision=model().revision;
+    const serial=++request,doc=model(),revision=doc.revision;
     target=null;pick.disabled=true;
     if(point.length!==2||!point.every(Number.isFinite)){output.textContent='请输入两个有限的 SVG 坐标';return;}
     marker.setAttribute('cx',point[0]);marker.setAttribute('cy',point[1]);
@@ -31,7 +31,7 @@ export function mountSourceSamples(host,{model,service,select}){
     output.textContent='正在读取原画…';
     try{
       const result=await service({op:'structure.sampleSource',points:[point]});
-      if(serial!==request||revision!==model().revision)return;
+      if(serial!==request||doc!==model()||revision!==doc.revision)return;
       const row=result.samples[0],coverage=row.alpha===null?'':' · 覆盖 '+row.alpha+'/255';
       target=row.target;pick.disabled=!target;
       output.textContent=labels[row.state]+coverage+(row.target?' · '+row.target:'');

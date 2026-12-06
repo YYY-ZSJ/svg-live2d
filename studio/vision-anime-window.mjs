@@ -15,7 +15,8 @@ export function mountMotionWindow(host,{model,part,region,direction}){
   stage.append(art,box,line);
   const mode=panel.querySelector('select'),focus=panel.querySelector('[data-focus]');
   if(!direction)mode.closest('label').remove();
-  let lastRevision=-1,drag=null;
+  if(!part)focus.closest('label').remove();
+  let current,lastRevision=-1,drag=null;
   function screenPoint(e){
     const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse());
     const [x,y,w,h]=model().view;
@@ -29,10 +30,10 @@ export function mountMotionWindow(host,{model,part,region,direction}){
   }
   function refresh(){
     if(!panel.open)return;
-    const m=model(),[x,y,w,h]=m.view,source=part(),bounds=source?.bounds;
-    if(m.revision!==lastRevision){
+    const m=model(),[x,y,w,h]=m.view,bounds=part?.()?.bounds;
+    if(m!==current||m.revision!==lastRevision){
       art.setAttribute('href',restImage(m));for(const [k,v] of Object.entries({x,y,width:w,height:h}))art.setAttribute(k,v);
-      lastRevision=m.revision;drag=null;
+      current=m;lastRevision=m.revision;drag=null;
     }
     let view=m.view;
     if(focus.checked&&bounds){
@@ -43,8 +44,8 @@ export function mountMotionWindow(host,{model,part,region,direction}){
   }
   const ordered=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
   stage.onpointerdown=e=>{
-    if(e.button!==0||!e.isPrimary||!part())return;
-    drag={start:screenPoint(e),id:e.pointerId,source:part().id,mode:mode.value};
+    if(e.button!==0||!e.isPrimary||(part&&!part()))return;
+    drag={start:screenPoint(e),id:e.pointerId,source:part?.()?.id,mode:mode.value};
     stage.setPointerCapture(e.pointerId);e.preventDefault();
   };
   stage.onpointermove=e=>{
@@ -54,9 +55,9 @@ export function mountMotionWindow(host,{model,part,region,direction}){
   stage.onpointerup=e=>{
     if(drag?.id!==e.pointerId)return;
     const {start,source,mode:which}=drag,end=screenPoint(e);drag=null;stage.releasePointerCapture(e.pointerId);
-    if(source!==part()?.id){paint();return;}
+    if(source!==part?.()?.id){paint();return;}
     if(which==='region'){
-      const v=ordered(start,end);if(v[2]>v[0]&&v[3]>v[1])region.value=show(v);paint();
+      const v=ordered(start,end);if(v[2]>v[0]&&v[3]>v[1]){region.value=show(v);region.dispatchEvent(new Event('input'));}paint();
     }else{
       const dx=end[0]-start[0],dy=end[1]-start[1],size=Math.hypot(dx,dy);
       if(size){direction.value=show([dx/size,dy/size]);paint(undefined,[start,end]);}
