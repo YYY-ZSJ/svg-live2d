@@ -1,0 +1,202 @@
+{
+  "operatorClicks": 3,
+  "newSourceMaterialOrHairSemanticsInferred": false,
+  "measured": {
+    "basis": "operator-three-points",
+    "space": "svg-rest-user",
+    "sourceRevision": 0,
+    "sourceFingerprint": "878582645c22ba85e8493336356a7008e600c59d369f36b2d39bbeb8c16c3be1",
+    "view": [
+      0,
+      0,
+      296,
+      283
+    ],
+    "pixelSize": [
+      592,
+      566
+    ],
+    "alphaSha256": "e6ac9651fc2448398c15ff43915c668b62e64ec753d4a04561559cc4b2f6149c",
+    "samples": [
+      {
+        "point": [
+          96.49339207048479,
+          85.42951541850232
+        ],
+        "pixel": [
+          192,
+          170
+        ],
+        "state": "paint-observed",
+        "alpha": 255,
+        "target": "test-front",
+        "whiteCompositeRGB": [
+          91,
+          127,
+          133
+        ]
+      },
+      {
+        "point": [
+          87.77312862715534,
+          87.71145034991697
+        ],
+        "pixel": [
+          175,
+          175
+        ],
+        "state": "source-empty",
+        "alpha": 0,
+        "target": null,
+        "whiteCompositeRGB": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "point": [
+          92.82599206327869,
+          77.27973228824295
+        ],
+        "pixel": [
+          185,
+          154
+        ],
+        "state": "source-empty",
+        "alpha": 0,
+        "target": null,
+        "whiteCompositeRGB": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "front": "test-front",
+    "target": null,
+    "status": "transparent-opening",
+    "nativePixelRoute": {
+      "points": [
+        [
+          88.25,
+          87.75
+        ],
+        [
+          88.75,
+          87.25
+        ],
+        [
+          88.75,
+          86.75
+        ],
+        [
+          89.25,
+          86.25
+        ],
+        [
+          89.25,
+          85.75
+        ],
+        [
+          89.75,
+          85.25
+        ],
+        [
+          89.75,
+          84.75
+        ],
+        [
+          90.25,
+          84.25
+        ],
+        [
+          90.25,
+          83.25
+        ],
+        [
+          90.75,
+          82.75
+        ],
+        [
+          90.75,
+          82.25
+        ],
+        [
+          91.25,
+          81.75
+        ],
+        [
+          91.25,
+          81.25
+        ],
+        [
+          91.75,
+          80.75
+        ],
+        [
+          91.75,
+          80.25
+        ],
+        [
+          92.25,
+          79.75
+        ],
+        [
+          92.25,
+          78.75
+        ],
+        [
+          92.75,
+          78.25
+        ]
+      ],
+      "samples": 20,
+      "connectedPaintPixels": 207,
+      "lengthPx": 22.728,
+      "maximumTipClearancePx": 2,
+      "basis": "8-connected measured source pixels inside the removed front"
+    },
+    "semanticHair": "unknown",
+    "measurement": "original-composition-differences",
+    "routeSearchLimitReached": false,
+    "reason": "实际显露的透明区域连接两端"
+  },
+  "negativeRecorded": null,
+  "operatorTime": null,
+  "undoRedoReopenAndRescan": true,
+  "oldRevisionRejected": [
+    400,
+    "原画或版本已变化，请重新核对三个点"
+  ],
+  "changedSourceRejected": null,
+  "restSvgPreserved": true,
+  "replay": {
+    "sampleCount": 49,
+    "reverseSeeks": 3,
+    "frontTravelSvgUnits": 21.6,
+    "originalDiskPx": 812,
+    "neutralComparedWithInput": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "peakDiskComparedWithUnoccludedAuthorSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loopMax": 0
+  },
+  "sourceEdit": null,
+  "video": {
+    "codec_name": "h264",
+    "width": 592,
+    "height": 566,
+    "r_frame_rate": "24/1",
+    "duration": "2.000000",
+    "nb_frames": "48"
+  }
+}

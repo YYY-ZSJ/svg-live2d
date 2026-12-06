@@ -16,6 +16,7 @@ const analyzers={
   'structure.nativePairs':fileURLToPath(new URL('./native_strand_pairs.py',import.meta.url)),
   'structure.rgbPairs':fileURLToPath(new URL('./rgb_strand_pairs.py',import.meta.url)),
   'structure.ridgePaint':fileURLToPath(new URL('./ridge_paint.py',import.meta.url)),
+  'structure.surfaceSpan':fileURLToPath(new URL('./native_surface_span.py',import.meta.url)),
   'structure.measurePairMaterials':fileURLToPath(new URL('./native_pair_materials.py',import.meta.url)),
   'structure.limbMeasure':fileURLToPath(new URL('./limb_ownership.py',import.meta.url)),
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
@@ -125,7 +126,12 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
       if(!Array.isArray(options.points)||!options.points.length)throw Error('请选择至少一个原画坐标');
       args.push('--side',String(side));
     }
-    if(['structure.sampleSource','structure.limbMeasure'].includes(operation)&&options.points!==undefined){
+    if(operation==='structure.surfaceSpan'){
+      const side=options.pixelSize??768;
+      if(!Number.isInteger(side)||side<128||side>1536||options.points?.length!==3)throw Error('请选择恰好三个原画点，长边为 128 至 1536 像素');
+      args.push('--pixel-size',String(side));
+    }
+    if(['structure.sampleSource','structure.limbMeasure','structure.surfaceSpan'].includes(operation)&&options.points!==undefined){
       const points=options.points;
       const limit=operation==='structure.limbMeasure'?64:2048;
       if(!Array.isArray(points)||points.length>limit||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('局部观察最多接受 '+limit+' 个有效的 SVG 坐标');

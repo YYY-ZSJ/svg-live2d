@@ -54,13 +54,31 @@
     const update=solid?bits=>{
       for(const [key,a] of paints)style.setProperty(key,'rgba('+colors[bits].join(',')+','+a+')','important');
     }:bits=>style.setProperty('filter',(filter==='none'?'':filter+' ')+urls[bits],'important');
-    return {el,code,id:el.id,reason,update,baseDisplay};
+    return {el,code,id:el.id,reason,update,solid,baseDisplay};
   });
   svg.style.setProperty('background','black','important');
   const byId=new Map(items.map(a=>[a.id,a]));
   let hidden=[];
+  function tint(id,bits){
+    const a=byId.get(id);
+    if(!a||a.reason)throw Error('绘片无法单独着色');
+    if(a.solid){a.update(bits);return;}
+    if(!a.localFilter){
+      // These filter bounds live in the path's user coordinates. The SVG viewport can be
+      // thousands of local units away after the author's nested translations or rotations.
+      const box=svg.getBoundingClientRect(),toLocal=a.el.getScreenCTM().inverse();
+      const corners=[box.left,box.right].flatMap(x=>[box.top,box.bottom].map(y=>new DOMPoint(x,y).matrixTransform(toLocal)));
+      const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);
+      const filter=defs.firstElementChild.cloneNode(true);
+      filter.id+='-local-'+a.code;while(document.getElementById(filter.id))filter.id+='-';
+      for(const [key,n] of Object.entries({x,y,width:Math.max(...xs)-x,height:Math.max(...ys)-y}))filter.setAttribute(key,n);
+      defs.append(filter);a.localFilter=filter;
+      a.el.style.setProperty('filter','url(#'+filter.id+')','important');
+    }
+    a.localFilter.firstElementChild.setAttribute('flood-color','rgb('+colors[bits].join(',')+')');
+  }
   window.nativePaint={
-    tint(id,bits){const a=byId.get(id);if(!a||a.reason)throw Error('绘片无法单独着色');a.update(bits);},
+    tint,
     plane(shift){for(const a of items)a.update((a.code>>>shift)&7);},
     contributors(groups){
       const map=new Map();

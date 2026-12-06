@@ -3,11 +3,13 @@ import {restImage} from './structure-rest-image.mjs';
 import {element} from './svg-dom.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {mountRidgePanel} from './ridge-pair-panel.mjs';
+import {mountSurfaceSpanPanel} from './surface-span-panel.mjs';
 
 export function mountSourceStrokePanel({host,model,selected,select,dispatch,preview,restore,notify,service}){
   host.innerHTML='<details><summary>检查遮挡下的原生笔触</summary><label>后方描边路径<input data-ss="back" placeholder="留空检索前件下的路径"></label><button data-ss="pickBack">取画布所选路径</button><label>前件或前件组<input data-ss="front"></label><button data-ss="pickFront">取画布所选前件</button><label>测量长边像素<input data-ss="size" type="number" min="16" max="2048" value="768"></label><button data-ss="measure">测量并记录原生弧段</button><label>已存检查<select data-ss="records"></select></label><label>查看笔触<select data-ss="stroke"></select></label><output data-ss="stats"></output><div data-ss="view"></div><label>发根端<select data-ss="root"><option value="start">路径起点</option><option value="end">路径终点</option></select></label><label>角度参数<input data-ss="parameter" value="hairMotion"></label><button data-ss="preview">预览整笔绑定</button> <button data-ss="cancel">退出预览</button> <button data-ss="bind">应用整笔绑定</button></details>';
   const el=k=>host.querySelector('[data-ss="'+k+'"]'),box=host.firstElementChild;
   const refreshRidges=mountRidgePanel({host,model,select,dispatch,service,notify,size:()=>el('size').valueAsNumber});
+  const refreshSpans=mountSurfaceSpanPanel({host,model,select,dispatch,service,notify});
   if(document.body.dataset.live==='true'){
     const pairs=document.createElement('button');pairs.textContent='从前件两侧的原稿端点寻找配对';
     el('measure').after(pairs);
@@ -76,6 +78,7 @@ export function mountSourceStrokePanel({host,model,selected,select,dispatch,prev
   }
   function refresh(){
     refreshRidges();
+    refreshSpans();
     const doc=model(),available=doc.structure?.nativeOrders;
     if(orders!==available||available&&ordersRev!==doc.revision){
       orders=available;ordersRev=doc.revision;const old=order.value;order.replaceChildren(new Option('使用上方路径和前件',''));

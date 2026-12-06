@@ -11,6 +11,7 @@ import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs'
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
 import {importNativePairs} from './native-pair-record.mjs';
 import {reviewRidge,recordRidgePaint} from './ridge-pair-review.mjs';
+import {checkSurfaceSpans,reviewSurfaceSpan} from './surface-span-record.mjs';
 import {reviewHairMaterials} from './hair-material-review.mjs';
 import {checkLimbOwnership,importLimbOwnership} from './limb-binding.mjs';
 import {checkJointReviews,planJointReview} from './limb-joint-review.mjs';
@@ -21,6 +22,7 @@ const interval=a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)&&a[0]
 const reviewFingerprint=(review,structure)=>Object.hasOwn(review??{},'sourceFingerprint')?review.sourceFingerprint:structure?.sourceFingerprint??null;
 export function checkStructure(model,index) {
   const s=model.structure;if(!s)return;
+  checkSurfaceSpans(model,index);
   checkSourceStrokes(model,index);
   checkLimbOwnership(model,index);
   if(s.limbJointReview)checkJointReviews(model);
@@ -59,6 +61,7 @@ export function planStructure(model,index,cmd) {
   if(cmd.op==='structure.nativePairImport')return importNativePairs(model,index,cmd.value);
   if(cmd.op==='structure.ridgeReview')return reviewRidge(model,index,cmd);
   if(cmd.op==='structure.ridgePaintImport')return recordRidgePaint(model,index,cmd.value);
+  if(cmd.op==='structure.spanReview')return reviewSurfaceSpan(model,index,cmd);
   if(cmd.op==='structure.pairMaterials')return reviewHairMaterials(model,index,cmd);
   if(cmd.op==='structure.limbImport')return importLimbOwnership(model,index,cmd);
   if(cmd.op==='structure.limbJoint')return planJointReview(model,cmd);
@@ -93,7 +96,7 @@ export function planStructure(model,index,cmd) {
     else delete next.limbOwnership;
     if(model.structure?.limbJointReview)next.limbJointReview=model.structure.limbJointReview;
     else delete next.limbJointReview;
-    for(const key of ['nativeOrders','materialOrders','borderDepth']){
+    for(const key of ['nativeOrders','materialOrders','borderDepth','spanReviews']){
       if(model.structure?.[key])next[key]=model.structure[key];else delete next[key];
     }
     const reviewed=new Map((model.structure?.connections??[]).filter(c=>c.id&&c.review).map(c=>[c.id,c]));

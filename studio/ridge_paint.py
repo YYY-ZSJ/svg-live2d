@@ -49,7 +49,7 @@ def opened_surface(project,view,side,front,target,paint,pixel_size,*,require_dom
             return None,'所选前件或绘片具有共享实例、滤镜、混合、标记或无法隔离'
         opened_rgb=opened[:,:,:3]+255-opened[:,:,3:]
         pigment=True if paint is None else np.max(np.abs(opened_rgb-paint),axis=2)<=PAINT_TOLERANCE
-        if any(i['reason'] for i in items.values()):
+        if require_dominant or any(i['reason'] for i in items.values()):
             # Miscellaneous filters elsewhere in a character can make a global false-colour pass invalid.
             # Keep the author composition and accept only pixels that actually change when hiding each selected object.
             coverage=np.max(np.abs(initial-opened),axis=2)>=MIN_COMPOSITED_CHANGE

@@ -1,0 +1,211 @@
+{
+  "operatorClicks": 3,
+  "newSourceMaterialOrHairSemanticsInferred": false,
+  "measured": {
+    "basis": "operator-three-points",
+    "space": "svg-rest-user",
+    "sourceRevision": 0,
+    "sourceFingerprint": "71944982b1c5059b35d98d9e7408f391c812adc864aeb73d4f743bd4d5c51adf",
+    "view": [
+      0,
+      0,
+      599.99,
+      841.93
+    ],
+    "pixelSize": [
+      456,
+      640
+    ],
+    "alphaSha256": "11289c731cde7f5adbec4712dfe6258874e349288003e8e21dc973c47fa61537",
+    "samples": [
+      {
+        "point": [
+          230.46059840066164,
+          184.17218589782715
+        ],
+        "pixel": [
+          175,
+          139
+        ],
+        "state": "paint-observed",
+        "alpha": 255,
+        "target": "test-front",
+        "whiteCompositeRGB": [
+          91,
+          127,
+          133
+        ]
+      },
+      {
+        "point": [
+          225.52741825580603,
+          200.61612915992737
+        ],
+        "pixel": [
+          171,
+          152
+        ],
+        "state": "paint-observed",
+        "alpha": 255,
+        "target": "path12691",
+        "whiteCompositeRGB": [
+          0,
+          81,
+          217
+        ]
+      },
+      {
+        "point": [
+          237.2730933768409,
+          164.9092767919813
+        ],
+        "pixel": [
+          180,
+          125
+        ],
+        "state": "paint-observed",
+        "alpha": 255,
+        "target": "path12691",
+        "whiteCompositeRGB": [
+          0,
+          79,
+          194
+        ]
+      }
+    ],
+    "front": "test-front",
+    "target": "path12691",
+    "status": "existing-paint",
+    "nativePixelRoute": {
+      "points": [
+        [
+          225.654134,
+          197.985102
+        ],
+        [
+          225.654134,
+          194.038555
+        ],
+        [
+          229.601436,
+          190.092008
+        ],
+        [
+          229.601436,
+          180.883398
+        ],
+        [
+          230.917204,
+          179.567883
+        ],
+        [
+          230.917204,
+          178.252367
+        ],
+        [
+          232.232971,
+          176.936852
+        ],
+        [
+          232.232971,
+          175.621336
+        ],
+        [
+          233.548739,
+          174.30582
+        ],
+        [
+          233.548739,
+          172.990305
+        ],
+        [
+          234.864507,
+          171.674789
+        ],
+        [
+          234.864507,
+          169.043758
+        ],
+        [
+          236.180274,
+          167.728242
+        ]
+      ],
+      "samples": 24,
+      "connectedPaintPixels": 135,
+      "lengthPx": 26.314,
+      "maximumTipClearancePx": 2.236,
+      "basis": "8-connected measured source pixels inside the removed front"
+    },
+    "semanticHair": "unknown",
+    "measurement": "single-source-colour-response",
+    "routeSearchLimitReached": false,
+    "reason": "实际显露的同一绘片连接两端"
+  },
+  "negativeRecorded": null,
+  "operatorTime": null,
+  "undoRedoReopenAndRescan": true,
+  "oldRevisionRejected": [
+    400,
+    "原画或版本已变化，请重新核对三个点"
+  ],
+  "changedSourceRejected": [
+    400,
+    "原画或版本已变化，请重新核对三个点"
+  ],
+  "restSvgPreserved": true,
+  "replay": {
+    "sampleCount": 49,
+    "reverseSeeks": 3,
+    "frontTravelSvgUnits": 42.63086842105264,
+    "originalDiskPx": 448,
+    "neutralComparedWithInput": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "peakDiskComparedWithUnoccludedAuthorSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loopMax": 0
+  },
+  "sourceEdit": {
+    "command": {
+      "op": "style",
+      "id": "path12691",
+      "name": "fill",
+      "value": "#8055b9"
+    },
+    "editedNeutralVsNativeSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "editedPeakVsNativeSvgInDisk": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "changedRestPixels": {
+      "max": 128,
+      "over2": 575,
+      "over8": 480,
+      "mean": 0.15665090460526315
+    },
+    "loopMax": 0
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 456,
+    "height": 640,
+    "r_frame_rate": "24/1",
+    "duration": "2.000000",
+    "nb_frames": "48"
+  }
+}

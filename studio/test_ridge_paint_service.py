@@ -50,7 +50,7 @@ def edited_take(browser,work,original,scene,project,dest,disk,size,command):
     view={'id':'original','view':json.loads(variant.read_bytes())['view'],'width':size[0],'height':size[1]}
     def oracle(svg):
         root=ET.parse(svg).getroot();obj=next(x for x in root.iter() if x.get('id')==command['id'])
-        obj.set('style',obj.get('style','')+';stroke:'+command['value']+'!important')
+        obj.set('style',obj.get('style','')+';'+command['name']+':'+command['value']+'!important')
         path=work/(svg.stem+'-edited.svg');path.write_bytes(ET.tostring(root,encoding='utf-8'))
         return native_frame(browser,path,view)
     html=work/'edited-player.html';pack(variant,html);player=open_page(browser,html,tuple(size),False)
@@ -64,7 +64,7 @@ def edited_take(browser,work,original,scene,project,dest,disk,size,command):
         rgba=Image.fromarray(cut.astype('uint8'));base=Image.new('RGB',rgba.size,'white')
         base.paste(rgba,mask=rgba.getchannel('A'));return base
     sheet(dest/'edited-reveal.png',[(label,plate(frame)) for label,frame in [
-        ('初始遮挡',native_frame(browser,scene,view)),('原画移开前件',native_frame(browser,original,view)),('修改描边后播放',frames[1])]],230)
+        ('初始遮挡',native_frame(browser,scene,view)),('原画移开前件',native_frame(browser,original,view)),('修改原稿后播放',frames[1])]],230)
     return {'command':command,'editedNeutralVsNativeSvg':rest,'editedPeakVsNativeSvgInDisk':release,
             'changedRestPixels':changed,'loopMax':loop['max']}
 
