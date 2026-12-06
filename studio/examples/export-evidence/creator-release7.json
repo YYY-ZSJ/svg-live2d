@@ -1,0 +1,259 @@
+{
+  "archiveSha256": "8e817701526bddc97559e5494d27e43012912c7de073692c18eaa6296fb0cfcd",
+  "files": 811,
+  "hashes": "passed",
+  "browser": "158.0.8127.108",
+  "networkRequests": 0,
+  "projects": [
+    {
+      "id": "neko",
+      "sourceSvg": "e26c13e3116147546473ff93ea2b8d9abeceb681b19b95a5cf918dfd5eac20fb",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "paintCheck": {
+        "id": "path3916",
+        "name": "fill",
+        "value": "#00f1a8",
+        "sourceSha256": "1ba761e2fcd5f00d3f2993be58f1cc3537164ecfd7120ac1e6b37b5cea389e02",
+        "editedRgbSha256": [
+          "6843bd414f4bf15044d4bce6a951d00c8b425f8bbe8ad7b5426491c4d9400cd8",
+          "6c97f7d2b96d2d1dfe6a996a454ccbbf400181aa44a63b1420540b98bde3cfbf",
+          "6843bd414f4bf15044d4bce6a951d00c8b425f8bbe8ad7b5426491c4d9400cd8"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 18,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 346,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "290c6b775650d537ca19b5fece8d4f0a22f760c52dd244f658ac2dfab51eed7c",
+        "426b0bd035c00d5782bd0db41651cfdc8c48f196657a7fa244c6e89b546d32b7",
+        "290c6b775650d537ca19b5fece8d4f0a22f760c52dd244f658ac2dfab51eed7c"
+      ],
+      "reopenedRgbSha256": "6c97f7d2b96d2d1dfe6a996a454ccbbf400181aa44a63b1420540b98bde3cfbf"
+    },
+    {
+      "id": "kimono",
+      "sourceSvg": "a77a5a4e6e68ea85540d24966e1aa9b2d344e790d230217e02f00b48d4f854df",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "paintCheck": {
+        "id": "native-path-984",
+        "name": "fill",
+        "value": "#00f1a8",
+        "sourceSha256": "a32462ca5c4ae8d1857383000366e57a229f8a35114595aa7a760be924c0a1c9",
+        "editedRgbSha256": [
+          "8997121f2ce93b33cd4a7b3b52ffa4d36553efbc11c8465a905d3a6ffa60fb48",
+          "e3034e523d35b71233f079f0164e1bf98d3daeee376cb0a6609c2da0448f5c92",
+          "8997121f2ce93b33cd4a7b3b52ffa4d36553efbc11c8465a905d3a6ffa60fb48"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 15,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 146,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "bf57ef15682a661e532c4270950ad37b6a82f43c4d17a7f1c39cae3c940d94fc",
+        "a8a057ab32657b45a6b57e80c148eb5d1a066ff3a1c3a940f6db37c433afe8b5",
+        "bf57ef15682a661e532c4270950ad37b6a82f43c4d17a7f1c39cae3c940d94fc"
+      ],
+      "reopenedRgbSha256": "e3034e523d35b71233f079f0164e1bf98d3daeee376cb0a6609c2da0448f5c92"
+    },
+    {
+      "id": "ponytail",
+      "sourceSvg": "c6d37e8f24207e7527816445ec49512e1a85f47574c11332c5870db966c4ba37",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "paintCheck": {
+        "id": "ink-0",
+        "name": "stroke",
+        "value": "#00f1a8",
+        "sourceSha256": "15ab60543ac857d46bef84bec797f0cd95950c70e70457e56b293b87aac00e84",
+        "editedRgbSha256": [
+          "f75ee4ea7e6e28217441a1d51c844c208bfe42ab3e956addc929a63d895092c0",
+          "3f45468826e1b66c3a72aa9fe30ce83259e031ca353a6b044455185e173856e7",
+          "f75ee4ea7e6e28217441a1d51c844c208bfe42ab3e956addc929a63d895092c0"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 12,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 272,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "b3e102ec8a60fa6eb4c0931d56058c8819135304ac4d7fd3fb3dcf51e44e5b24",
+        "805b2d97ab61a53b76f4452bb1aee180f7a51b86490afe58711ca8704c85060d",
+        "b3e102ec8a60fa6eb4c0931d56058c8819135304ac4d7fd3fb3dcf51e44e5b24"
+      ],
+      "reopenedRgbSha256": "3f45468826e1b66c3a72aa9fe30ce83259e031ca353a6b044455185e173856e7"
+    },
+    {
+      "id": "wuhon",
+      "sourceSvg": "b454bd7d71f98b04be203b62e933340aa981b1d9ba449b45dcbb439032a454a7",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "paintCheck": {
+        "id": "path4481",
+        "name": "fill",
+        "value": "#00f1a8",
+        "sourceSha256": "d8f1fc018dd3df127b31bc307d093db80af7a50e8f14c08584635cb11dbbd569",
+        "editedRgbSha256": [
+          "1b83ac35926204d4d9fa021cf3bb0f2d1bbe5bbf9a7e0271fac83de1632f9f6a",
+          "fa094cb71d6d1cbe5051bef3e9f883971050ad62774a3d6fe46dc3dc4612d746",
+          "1b83ac35926204d4d9fa021cf3bb0f2d1bbe5bbf9a7e0271fac83de1632f9f6a"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 13,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 272,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "1e453c0f04a9ff001e95c19d4a9518976ea9565be89df902e307bb6a7410f373",
+        "48b48758a3d8a9ca2f42ab60aacbce71747e0dac5f73ce5ec4c48558db192ee6",
+        "1e453c0f04a9ff001e95c19d4a9518976ea9565be89df902e307bb6a7410f373"
+      ],
+      "reopenedRgbSha256": "fa094cb71d6d1cbe5051bef3e9f883971050ad62774a3d6fe46dc3dc4612d746"
+    },
+    {
+      "id": "tux",
+      "sourceSvg": "8046ebec3e576d184f87f454f12a83815e0ae756359ff2336ea3d0809255f660",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        1.484,
+        4
+      ],
+      "paintCheck": {
+        "id": "native-path-202",
+        "name": "fill",
+        "value": "#00f1a8",
+        "sourceSha256": "49a88c111c6e67a3782cff762b9b8301d385079828612dadd5ebf9d79226fdbe",
+        "editedRgbSha256": [
+          "ce1588531d3cf4f2b0d1d317de222ea274efbd23312f8b523a3df0fdfdc1b194",
+          "ce1588531d3cf4f2b0d1d317de222ea274efbd23312f8b523a3df0fdfdc1b194",
+          "ce1588531d3cf4f2b0d1d317de222ea274efbd23312f8b523a3df0fdfdc1b194"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 7,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 324,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "c85ae873be6b795fa82ebbe0e75ed29f83a8664f74a64a9e5a050a6ed6885d68",
+        "c85ae873be6b795fa82ebbe0e75ed29f83a8664f74a64a9e5a050a6ed6885d68",
+        "c85ae873be6b795fa82ebbe0e75ed29f83a8664f74a64a9e5a050a6ed6885d68"
+      ],
+      "reopenedRgbSha256": "ce1588531d3cf4f2b0d1d317de222ea274efbd23312f8b523a3df0fdfdc1b194"
+    },
+    {
+      "id": "julio",
+      "sourceSvg": "1bad765c21db55dee76f8d0dff031fa006a32ecec7c6849770ca04153340cde6",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "paintCheck": {
+        "id": "ink-0",
+        "name": "stroke",
+        "value": "#00f1a8",
+        "sourceSha256": "68e52cd54c9ae284a9a7c3f4c72deb0ffc634c47e4edf301e7028e6843f13523",
+        "editedRgbSha256": [
+          "9f01fe71f2f2bf2905c0c3b816161f649079d49f474305ce86c34cc43cfcbf16",
+          "0af71210ed31cc53e5961c8adc83c8329f24115a6a4a6246bb193f5da2b0f407",
+          "9f01fe71f2f2bf2905c0c3b816161f649079d49f474305ce86c34cc43cfcbf16"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 14,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 384,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "7279ca7fa65bcfe43c2c3811761554d2c4e155f9783e494434696c47e73eaf10",
+        "a3d6ae9b347d5c70f9692ca6077774e46bc077cf773ecf52975d31245d194af0",
+        "7279ca7fa65bcfe43c2c3811761554d2c4e155f9783e494434696c47e73eaf10"
+      ],
+      "reopenedRgbSha256": "0af71210ed31cc53e5961c8adc83c8329f24115a6a4a6246bb193f5da2b0f407"
+    },
+    {
+      "id": "sobek",
+      "sourceSvg": "df54d8416bca63d44f9e690268d88a62702265f2f4cb9d44a0c252169fac0e8e",
+      "repackedEditorPlayer": "byte-identical",
+      "poseSamplesSeconds": [
+        0,
+        0.742,
+        2
+      ],
+      "paintCheck": {
+        "id": "path3336",
+        "name": "fill",
+        "value": "#00f1a8",
+        "sourceSha256": "799d1578775bc9fa57207511921a7cc1f4e77c857600ff4a4b5744bfb09ca072",
+        "editedRgbSha256": [
+          "c86d4d827776ebdd6f8a98f3ffc0e12126822423d3c399228ac26930942962f8",
+          "c59ceaa947362d29c0a9c153a7cda585a08eafbca5b3a26a056ebd57159c6479",
+          "c86d4d827776ebdd6f8a98f3ffc0e12126822423d3c399228ac26930942962f8"
+        ]
+      },
+      "resources": 0,
+      "editedRevision": 9,
+      "undoRedo": true,
+      "downloadReopen": true,
+      "captureSize": {
+        "width": 188,
+        "height": 384
+      },
+      "editorPlayerRgbSha256": [
+        "f97f38fffcf80c8e04361aa5536d6f4726f2226814ff582bf5148842d2c9ce7e",
+        "e505a001b775419e4d20f12e7b3875340e3633778731b4f25697c8374fb82306",
+        "f97f38fffcf80c8e04361aa5536d6f4726f2226814ff582bf5148842d2c9ce7e"
+      ],
+      "reopenedRgbSha256": "c59ceaa947362d29c0a9c153a7cda585a08eafbca5b3a26a056ebd57159c6479"
+    }
+  ],
+  "sourceCommit": "9d95d8f3ad3a3aa3e291d215d7f1018e850867d6",
+  "releaseTag": "studio-creator-9d95d8f",
+  "publicAsset": "https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-9d95d8f/svg-live2d-studio-creator-9d95d8f.zip",
+  "downloadedSha256": "8e817701526bddc97559e5494d27e43012912c7de073692c18eaa6296fb0cfcd",
+  "archiveBytes": 14971337
+}

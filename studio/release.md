@@ -2,7 +2,7 @@
 
 用 Python 3.11+ 和 Node.js 22+ 将一个或多个工程打进同一份 ZIP。解压后双击 `index.html` 可以选择不同角色的编辑器或播放器。离线页面使用原生 ES 模块，已在 Chrome 验证。保存的 JSON 工程可再次编辑。
 
-已有五角色预发行，解压打开 `index.html` 即可选工程。构建提交为 `d892af0`，配方在 `studio/examples/creator-release.json`。[下载](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-d892af0/svg-live2d-studio-creator-d892af0.zip) · [离线验收及公开下载校验](examples/export-evidence/creator-release5.json)
+当前试用包基于 `9d95d8f` 的独立快照。解压后打开 `index.html`。七份工程的填充或描边编辑、三个时刻的成品、编辑器撤销重做、下载重开和独立播放器均在断网条件下核验。随包源码可逐字节重建十四个入口。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-9d95d8f/svg-live2d-studio-creator-9d95d8f.zip) · [离线核验、公开下载摘要和版本](examples/export-evidence/creator-release7.json) · [前版五角色验收](examples/export-evidence/creator-release5.json)
 
 `profile.json` 中的文件路径相对清单所在目录解析，也可写绝对路径。每个工程给出在发行包内部使用的独立 ID、素材来源与已有许可说明。`assets` 可选，列出的文件随包提供。
 
