@@ -1,0 +1,10 @@
+{
+  "foreground": "front",
+  "selection": "foreground-alpha-and-source-bounds",
+  "measuredPairs": 1,
+  "undoRedoReopen": true,
+  "staleReplay": [
+    400,
+    "配对依据已过期，请重新测量当前原稿"
+  ]
+}

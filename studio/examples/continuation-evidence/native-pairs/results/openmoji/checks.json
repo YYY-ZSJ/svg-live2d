@@ -1,0 +1,109 @@
+{
+  "choice": {
+    "fixture": "arc-2",
+    "connection": "hair/724a13267299d5b63b703040",
+    "parts": [
+      "ink-0",
+      "ink-1"
+    ],
+    "hypothesis": "inferred"
+  },
+  "localReview": "reference-assisted test operator; no timed human decision",
+  "editorPreviewUndoRedoSaveReopen": true,
+  "size": [
+    576,
+    576
+  ],
+  "sampledFrames": 49,
+  "extraSeeks": [
+    1.5,
+    0.5,
+    0
+  ],
+  "seeksIdentical": true,
+  "rangeDegrees": [
+    -14,
+    14
+  ],
+  "actualPaintEffectChangePixelsOver8": {
+    "ink-0": [
+      1993,
+      2101
+    ],
+    "ink-1": [
+      12053,
+      13068
+    ]
+  },
+  "neutralVersusSource": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "loop": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "fullyOpaqueFrontMaxDelta": 0,
+  "foldedFrames": [],
+  "sharedMeshMaxAbsSvg": 0.0,
+  "maxTravelSvg": 7.11883140945352,
+  "missingPaintPixelsOver8": [
+    19,
+    115,
+    96,
+    84,
+    80,
+    65,
+    47,
+    41,
+    40,
+    40,
+    50,
+    59,
+    81,
+    59,
+    50,
+    40,
+    40,
+    41,
+    47,
+    65,
+    80,
+    84,
+    96,
+    115,
+    19,
+    97,
+    109,
+    95,
+    84,
+    88,
+    78,
+    74,
+    80,
+    86,
+    108,
+    128,
+    153,
+    128,
+    108,
+    86,
+    80,
+    74,
+    78,
+    88,
+    84,
+    95,
+    109,
+    97,
+    19,
+    153,
+    81,
+    19
+  ],
+  "passesStrokePlayback": true
+}

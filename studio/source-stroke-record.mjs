@@ -5,7 +5,7 @@ import {digestText} from './resource-digest.mjs';
 import {sourceSpaces} from './binding-anchors.mjs';
 import {pathSegments} from './path-data.mjs';
 import {segmentPolyline} from './eye-fit.mjs';
-import {simplifyTrace} from './hair-continuation.mjs';
+import {sameStrokeSpace,simplifyTrace} from './hair-continuation.mjs';
 import {at} from './geometry.mjs';
 
 const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
@@ -60,7 +60,7 @@ function originalSpine(index,model,stroke,tolerance){
   const d=index.get(stroke.target)?.[1].d;
   if(!d||digestText(d)!==stroke.pathHash)throw Error('原生笔触的 d 已变更');
   const matrix=sourceSpaces(model.source.svg).get(stroke.target).local;
-  if(matrix.some((v,i)=>Math.abs(v-stroke.localToRoot[i])>1e-6))throw Error('现有曲线绑定器无法重现此 CSS 或 viewport 的坐标，请先将变换写入独立组');
+  if(!sameStrokeSpace(matrix,stroke.localToRoot))throw Error('现有曲线绑定器无法重现此 CSS 或 viewport 的坐标，请先将变换写入独立组');
   const segments=pathSegments(d);
   if(segments.filter(s=>s.type==='M').length!==1||segments.some(s=>s.type==='Z'))throw Error('整笔绑定需要单条开放的原生路径');
   const scale=Math.hypot(...matrix.slice(0,4)),points=[at(matrix,segments[0].end)];

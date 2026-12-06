@@ -22,12 +22,14 @@ const groups=[
   ['材质动画','material-set: id owner value clip?','material-key: id owner at value clip?','material-remove: id owner clip?'],
   ['骨与附件属性帧','property-set: id value clip?','property-key: id time value? curve? remove? clip?','property-remove: id clip?'],
   ['结构和显露','structure.analyze','structure.strokeImport: value','structure.bindSourceStroke: id target root parameter? gain?','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note? basis?','structure.bindOrder: id basis value','crossing.coverage: id value','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?','structure.bindContact: id target replace binding note owner?',
+    'structure.nativePairImport: value',
     'structure.limbImport: value','structure.limbJoint: name xy note?','structure.bindLimb: target replace note segment? kind? bone? parameter? part? reviewAlternative? pin?','structure.bindFootRegions: id note target? roots?',
     'structure.bind: id parameter? control?','structure.bindInk: evidence selections note','structure.unbindInk: id','structure.bindConnection: id root parameter? tolerance? gain?','structure.addContinuation: ends note handles?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
-const visionOps={'crossing.measureCoverage':'rule width height','structure.footwearReview':'','structure.limbMeasure':'terminals? points? localSpan? visibleOverlap?','structure.vision':'hairMode?','structure.animeVision':'hairMode?','structure.animeRefine':'withoutExpert? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':'materials? borderDepth? side?'};
+const visionOps={'structure.nativePairs':'foreground pixelSize? view?',
+  'crossing.measureCoverage':'rule width height','structure.footwearReview':'','structure.limbMeasure':'terminals? points? localSpan? visibleOverlap?','structure.vision':'hairMode?','structure.animeVision':'hairMode?','structure.animeRefine':'withoutExpert? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide?','structure.reviewPaint':'','structure.nativeMeasure':'materials? borderDepth? side?'};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','resources','replay','replayIdentity','auditMotion','reviewStructure','sourceStroke','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];
 const fileQueries=['info','inspect','layers','selection','box-selection','points','resources','sample','properties','physics','events','fingerprint','review-identity','material-input','crossing-coverage',
@@ -75,7 +77,7 @@ export function capabilities(mode='file',op) {
   }
   const catalog={apiVersion:1,projectVersions:[1,2],mode,commands,queries:file?fileQueries:live?httpQueries:browserQueries,
     guards:{revision:live?'required':'optional',sourceFingerprint:'expectSourceFingerprint',selectionRevision:'expectSelectionSequence'}};
-  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-footwear','review-paint','native-orders','limb-ownership','source-stroke','ink-companions','serve','live']};
+  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-footwear','review-paint','native-orders','native-pairs','limb-ownership','source-stroke','ink-companions','serve','live']};
   if(live)return {...catalog,post:['/api/command','/api/preview'],browserQueries};
   return {...catalog,actions:['dispatch','previewCommand','discardPreview','preview','select','setSelection','load','seek','play','pause']};
 }

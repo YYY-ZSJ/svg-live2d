@@ -14,6 +14,7 @@ export function mountContinuationPanel(host,{model,connection,parameter,note,dis
     const traces=c.review?.visibleContours??visibleConnectionEnds(m.structure,c)??[];
     const candidates=m.structure.connections.filter(v=>v!==c&&exclusiveContinuation(v,c));
     const configured=m.rig.curves?.find(v=>v.evidence?.continuation===c.id);
+    box.querySelector('[data-hair-bind]').textContent=c.nativePairScope?'确认两片为发纹并绑定':'确认并绑定两段';
     const state=c.hypothesis==='local-proposal'?'局部指定的续线':c.hypothesis==='alternative'?'其他可行配对':'推测续线';
     status.textContent=state+' · '+c.status+' · 共用端点的其他配对 '+candidates.length+(configured?' · 已绑定':'');
     if(configured)orient.value=configured.evidence.root;
@@ -35,7 +36,15 @@ export function mountContinuationPanel(host,{model,connection,parameter,note,dis
     const c=connection(),m=model();
     const bind={op:'structure.bindConnection',id:c.id,root:orient.value,parameter:parameter()};
     const confirm={op:'structure.connection',id:c.id,status:'confirmed',note:note()};
-    return {op:'batch',expectRevision:m.revision,commands:c.status==='confirmed'&&c.review?.sourceFingerprint===sourceFingerprint(m)?[bind]:[confirm,bind]};
+    const commands=[];
+    if(c.nativePairScope)for(const id of [c.part,c.owner]){
+      const p=m.structure.parts.find(part=>part.id===id);
+      if(p?.status==='rejected'||p?.kind!=='unknown'&&!['strand','hair'].includes(p?.kind))
+        throw Error('此绘片已有其他部件归属，请先在部件面板单独复核 '+id);
+      if(p.kind==='unknown'||p.status!=='confirmed')commands.push({op:'structure.confirm',id,value:{kind:'hair'},note:note()||'局部选中这组原生描边并确认为发纹'});
+    }
+    if(c.status!=='confirmed'||c.review?.sourceFingerprint!==sourceFingerprint(m))commands.push(confirm);
+    commands.push(bind);return {op:'batch',expectRevision:m.revision,commands};
   }
   for(const [key,action] of [['preview',()=>preview(command())],['bind',()=>dispatch(command())],
     ['withdraw',()=>dispatch({op:'structure.connection',id:connection().id,status:'candidate',note:note()})]]){

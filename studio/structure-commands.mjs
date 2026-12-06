@@ -9,6 +9,7 @@ import {sourceFingerprint} from './source-identity.mjs';
 import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
+import {importNativePairs} from './native-pair-record.mjs';
 import {checkLimbOwnership,importLimbOwnership} from './limb-binding.mjs';
 import {checkJointReviews,planJointReview} from './limb-joint-review.mjs';
 
@@ -53,6 +54,7 @@ export function checkStructure(model,index) {
 }
 export function planStructure(model,index,cmd) {
   if(cmd.op==='structure.strokeImport')return importStrokeRecord(model,index,cmd);
+  if(cmd.op==='structure.nativePairImport')return importNativePairs(model,index,cmd.value);
   if(cmd.op==='structure.limbImport')return importLimbOwnership(model,index,cmd);
   if(cmd.op==='structure.limbJoint')return planJointReview(model,cmd);
   const native=planNativeOrders(model,index,cmd);if(native)return native;
@@ -118,7 +120,8 @@ export function planStructure(model,index,cmd) {
         if(review.sourceFingerprint!==current)throw Error('续线的可见端点依据已过期，请重新分析当前原图');
         const traces=recent?visibleConnectionEnds(s,connection):prior?.visibleContours;
         if(traces?.length!==2||!traces.every(Boolean))throw Error('缺少原图可见端点，请重新分析');
-        review.visibleContours=traces.map(t=>({id:t.id,points:structuredClone(t.points)}));
+        review.visibleContours=traces.map(t=>({id:t.id,points:structuredClone(t.points),
+          ...(connection.nativePairScope?{localToRoot:structuredClone(t.localToRoot)}:{})}));
       }
     }
     const next={...connection,status:cmd.status,review};

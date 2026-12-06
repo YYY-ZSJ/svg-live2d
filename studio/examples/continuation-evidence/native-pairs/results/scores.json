@@ -1,0 +1,416 @@
+{
+  "jza": {
+    "cases": {
+      "narrow-band": {
+        "accepted": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "falsePairs": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "misses": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ]
+        },
+        "withAlternatives": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 1,
+          "falsePairs": [
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "misses": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ]
+        },
+        "visibleSourcePaths": 12,
+        "eligibleEnds": 11,
+        "withheld": [],
+        "foregroundPixels": 12000,
+        "maxGapPx": 192.0
+      },
+      "hand-left": {
+        "accepted": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 1,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-2",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ]
+        },
+        "withAlternatives": {
+          "right": 3,
+          "wrong": 1,
+          "missing": 0,
+          "falsePairs": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ]
+          ],
+          "misses": []
+        },
+        "visibleSourcePaths": 10,
+        "eligibleEnds": 11,
+        "withheld": [],
+        "foregroundPixels": 16733,
+        "maxGapPx": 192.0
+      },
+      "hand-right": {
+        "accepted": {
+          "right": 2,
+          "wrong": 0,
+          "missing": 2,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "withAlternatives": {
+          "right": 2,
+          "wrong": 3,
+          "missing": 2,
+          "falsePairs": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ],
+            [
+              [
+                "ink-2",
+                0
+              ],
+              [
+                "ink-6",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ],
+          "misses": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-7",
+                0
+              ]
+            ],
+            [
+              [
+                "ink-4",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "visibleSourcePaths": 14,
+        "eligibleEnds": 11,
+        "withheld": [
+          {
+            "target": "path3065",
+            "reason": "两端均缺少可测的连续原画贡献"
+          }
+        ],
+        "foregroundPixels": 16736,
+        "maxGapPx": 192.0
+      },
+      "hand-lower": {
+        "accepted": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 1,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-3",
+                0
+              ],
+              [
+                "ink-9",
+                1
+              ]
+            ]
+          ]
+        },
+        "withAlternatives": {
+          "right": 2,
+          "wrong": 1,
+          "missing": 0,
+          "falsePairs": [
+            [
+              [
+                "ink-1",
+                0
+              ],
+              [
+                "ink-4",
+                0
+              ]
+            ]
+          ],
+          "misses": []
+        },
+        "visibleSourcePaths": 15,
+        "eligibleEnds": 10,
+        "withheld": [],
+        "foregroundPixels": 17861,
+        "maxGapPx": 192.0
+      }
+    },
+    "selectedForLocalReview": {
+      "fixture": "narrow-band",
+      "connection": "hair/450c7f0adb9cca64dbf5e888",
+      "parts": [
+        "ink-5",
+        "ink-10"
+      ],
+      "hypothesis": "inferred"
+    },
+    "total": {
+      "accepted": {
+        "right": 8,
+        "wrong": 1,
+        "missing": 5
+      },
+      "withAlternatives": {
+        "right": 10,
+        "wrong": 6,
+        "missing": 3
+      }
+    }
+  },
+  "openmoji": {
+    "cases": {
+      "arc-1": {
+        "accepted": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ]
+        },
+        "withAlternatives": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-0",
+                0
+              ],
+              [
+                "ink-1",
+                1
+              ]
+            ]
+          ]
+        },
+        "visibleSourcePaths": 2,
+        "eligibleEnds": 2,
+        "withheld": [],
+        "foregroundPixels": 968,
+        "maxGapPx": 61.49747468305833
+      },
+      "arc-2": {
+        "accepted": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "falsePairs": [],
+          "misses": []
+        },
+        "withAlternatives": {
+          "right": 1,
+          "wrong": 0,
+          "missing": 0,
+          "falsePairs": [],
+          "misses": []
+        },
+        "visibleSourcePaths": 2,
+        "eligibleEnds": 2,
+        "withheld": [],
+        "foregroundPixels": 971,
+        "maxGapPx": 62.20956084253277
+      },
+      "arc-3": {
+        "accepted": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "withAlternatives": {
+          "right": 0,
+          "wrong": 0,
+          "missing": 1,
+          "falsePairs": [],
+          "misses": [
+            [
+              [
+                "ink-0",
+                1
+              ],
+              [
+                "ink-1",
+                0
+              ]
+            ]
+          ]
+        },
+        "visibleSourcePaths": 2,
+        "eligibleEnds": 2,
+        "withheld": [],
+        "foregroundPixels": 969,
+        "maxGapPx": 61.49747468305833
+      }
+    },
+    "selectedForLocalReview": {
+      "fixture": "arc-2",
+      "connection": "hair/724a13267299d5b63b703040",
+      "parts": [
+        "ink-0",
+        "ink-1"
+      ],
+      "hypothesis": "inferred"
+    },
+    "total": {
+      "accepted": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 2
+      },
+      "withAlternatives": {
+        "right": 1,
+        "wrong": 0,
+        "missing": 2
+      }
+    }
+  },
+  "negative": {
+    "sourceStrokesWithZeroPaint": [
+      "no-change-0",
+      "no-change-1"
+    ],
+    "usedAsEndpoints": 0
+  }
+}

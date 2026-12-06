@@ -9,6 +9,7 @@ const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
   'crossing.measureCoverage':fileURLToPath(new URL('./crossing_coverage.py',import.meta.url)),
   'structure.footwearReview':fileURLToPath(new URL('./vision_footwear.py',import.meta.url)),
+  'structure.nativePairs':fileURLToPath(new URL('./native_strand_pairs.py',import.meta.url)),
   'structure.limbMeasure':fileURLToPath(new URL('./limb_ownership.py',import.meta.url)),
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
   'structure.animeRefine':fileURLToPath(new URL('./vision_anime_refine.py',import.meta.url)),
@@ -43,6 +44,17 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.nativePairs'){
+      const size=options.pixelSize??768;
+      if(typeof options.foreground!=='string'||!options.foreground||!Number.isInteger(size)||size<16||size>2048)
+        throw Error('请选择原稿前件并指定 16–2048 的测量长边');
+      args.push('--foreground='+options.foreground,'--pixel-size',String(size));
+      if(options.view!==undefined){
+        const v=options.view;
+        if(!Array.isArray(v)||v.length!==4||!v.every(Number.isFinite)||v[2]<=0||v[3]<=0)throw Error('原稿取景框无效');
+        args.push('--view',...v.map(String));
+      }
+    }
     if(['structure.vision','structure.animeVision'].includes(operation)&&options.hairMode!==undefined){
       if(!['sampled-fraction','single-interval','single-interval-wide'].includes(options.hairMode))throw Error('未知的发丝配对方式');
       args.push('--hair-mode',options.hairMode);

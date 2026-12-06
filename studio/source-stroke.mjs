@@ -5,6 +5,7 @@ import {foregroundNeighbors,relativeSpace,sampleAlpha} from './exposure-render.m
 import {sourceFingerprint} from './source-identity.mjs';
 import {digestText} from './resource-digest.mjs';
 import {nativeStrokeSampling} from './source-stroke-record.mjs';
+import {endpointClearancePx,measureSourceEnds} from './source-stroke-ends.mjs';
 
 const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
 const maxSamples=48000,maxSide=2048,maxTargets=64;
@@ -97,7 +98,7 @@ function boxInSvg(svg,n){
   return [Math.min(...corner.map(p=>p[0])),Math.min(...corner.map(p=>p[1])),Math.max(...corner.map(p=>p[0])),Math.max(...corner.map(p=>p[1]))];
 }
 const intersects=(a,b,pad)=>a[0]<=b[2]+pad&&a[2]+pad>=b[0]&&a[1]<=b[3]+pad&&a[3]+pad>=b[1];
-function candidates(svg,foreground,grid){
+function candidates(svg,foreground,grid,padding=1){
   const roi=[grid.x,grid.y,grid.x+grid.w*grid.step,grid.y+grid.h*grid.step];
   // Rendered front alpha, including its stroke or clipping, bounds the query in the caller.
   const ids=[];
@@ -105,18 +106,22 @@ function candidates(svg,foreground,grid){
     if(node.closest('defs,mask,clipPath,symbol,pattern,marker')||foreground.contains(node)||
       !(node.compareDocumentPosition(foreground)&Node.DOCUMENT_POSITION_FOLLOWING))continue;
     const css=getComputedStyle(node);if(css.fill!=='none'||css.stroke==='none')continue;
-    if(intersects(roi,boxInSvg(svg,node),grid.step))ids.push(node.id);
+    if(intersects(roi,boxInSvg(svg,node),grid.step*padding))ids.push(node.id);
     if(ids.length>maxTargets)throw Error('该范围内待查笔触超过 64 条，请缩小取景或指定一批源路径');
   }
   return ids;
 }
 
-async function inspectPath(svg,node,foreground,grid,front){
-  const base={target:node.id,subpaths:[]};
-  if(node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))return {...base,withheld:'请选取独立显示的源笔触，定义区或多个 use 实例需按实例检查'};
+function exclusion(svg,node,foreground){
+  if(node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))return '请选取独立显示的源笔触，定义区或多个 use 实例需按实例检查';
   if(node.contains(foreground)||foreground.contains(node)||!(node.compareDocumentPosition(foreground)&Node.DOCUMENT_POSITION_FOLLOWING))
-    return {...base,withheld:'指定对象没有在此源笔触前方独立绘制'};
-  const reason=unsupported(node,svg);if(reason)return {...base,withheld:reason};
+    return '指定对象没有在此源笔触前方独立绘制';
+  return unsupported(node,svg);
+}
+
+async function inspectPath(svg,node,foreground,grid,front){
+  const base={target:node.id,subpaths:[]},reason=exclusion(svg,node,foreground);
+  if(reason)return {...base,withheld:reason};
   const d=node.getAttribute('d'),groups=subpaths(d);base.pathHash=digestText(d);base.localToRoot=relativeSpace(svg,node);
   const other=await sampleAlpha(svg,svg,grid,foregroundNeighbors(svg,node),[foreground]);
   const all=await sampleAlpha(svg,svg,grid,[node]);
@@ -164,7 +169,18 @@ export async function inspectSourceStrokes(model,query){
       for(let i=0;i<front.length;i++)if(front[i]>=coveredAlpha){
         const col=i%grid.w,row=Math.floor(i/grid.w);x=Math.min(x,col);y=Math.min(y,row);xx=Math.max(xx,col);yy=Math.max(yy,row);
       }
-      ids=xx<x?[]:candidates(svg,fore,{x:grid.x+x*grid.step,y:grid.y+y*grid.step,w:xx-x+1,h:yy-y+1,step:grid.step});
+      ids=xx<x?[]:candidates(svg,fore,{x:grid.x+x*grid.step,y:grid.y+y*grid.step,w:xx-x+1,h:yy-y+1,step:grid.step},query.endpoints?endpointClearancePx:1);
+    }
+    if(query.endpoints){
+      const result=await measureSourceEnds(svg,fore,ids,grid,front,node=>{
+        const reason=exclusion(svg,node,fore);if(reason)return {reason};
+        const groups=subpaths(node.getAttribute('d'));
+        if(groups.length!==1||groups[0].some(s=>s.type==='Z'))return {reason:'跨件配对须先取得一条独立的开放子路径'};
+        return {...flatten(svg,node,groups[0],grid),localToRoot:relativeSpace(svg,node)};
+      });
+      const id='endpoints/'+digestText(JSON.stringify([frontId,ids,view,grid.w,grid.h]));
+      return {...result,id,sourceRevision:model.revision,sourceFingerprint:fingerprint,basis:'native-endpoint-paint-removal',
+        selection:orderId?'native-paint-removal-pair':requested?'specified-source-paths':'foreground-alpha-and-source-bounds'};
     }
     for(const id of ids){const node=svg.getElementById(id);if(!node)throw Error('源笔触不存在 '+id);
       strokes.push(await inspectPath(svg,node,fore,grid,front));}

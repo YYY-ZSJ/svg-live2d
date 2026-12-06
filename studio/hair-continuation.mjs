@@ -1,12 +1,17 @@
 import {segmentPolyline,distanceToChord} from './eye-fit.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
+import {sourceSpaces} from './binding-anchors.mjs';
 
 const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+// Rendered SVG CTMs round source transforms to float32, including large translations.
+export const sameStrokeSpace=(a,b)=>a?.length===6&&b?.length===6&&a.every((v,i)=>
+  Number.isFinite(v)&&Math.abs(v-b[i])<=4*2**-23*Math.max(1,Math.abs(v),Math.abs(b[i])));
 // Trace indices are local to one inference. A re-analysis can assign the same index to a different stroke.
 const endPosition=(c,i)=>c.cubic?.[i===0?0:3];
 function sameObservation(a,i,b,j){
   const x=a.ends[i],y=b.ends[j],p=endPosition(a,i),q=endPosition(b,j);
+  if(a.nativePairScope&&b.nativePairScope)return (i?a.owner:a.part)===(j?b.owner:b.part)&&x[1]===y[1];
   return String(x[0])===String(y[0])&&x[1]===y[1]&&validPoint(p)&&validPoint(q)&&distance(p,q)<1e-5;
 }
 export function validContinuation(c){
@@ -70,6 +75,14 @@ export function bindContinuation(model,cmd){
   if(!['part','owner'].includes(cmd.root))throw Error('请选择第一段或第二段作为发根一侧');
   const parts=[c.part,c.owner].map(id=>s.parts.find(p=>p.id===id));
   if(parts.some(p=>!p||p.status==='rejected'||!['hair','strand'].includes(p.kind)))throw Error('请先将两个绘图片段复核为发束');
+  if(c.nativePairScope){
+    const spaces=sourceSpaces(model.source.svg),live=visibleConnectionEnds(s,c);
+    for(const [i,p] of parts.entries()){
+      const matrix=c.review?.visibleContours?.[i]?.localToRoot??live?.[i]?.localToRoot;
+      if(!sameStrokeSpace(matrix,spaces.get(p.targets[0]).local))
+        throw Error('无法重现该源笔触的材料坐标，请将变换写入独立 SVG 组并重新测量 '+p.id);
+    }
+  }
   if(cmd.root==='owner')parts.reverse();
   const targets=parts.flatMap(p=>p.targets);
   if(new Set(targets).size!==targets.length)throw Error('连接两端引用了同一绘图，请先将需要独立运动的可见表面分片');

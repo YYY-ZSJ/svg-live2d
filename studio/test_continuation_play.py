@@ -35,8 +35,9 @@ def editor(browser,work,model,name):
     return pg
 
 
-def exercise(browser,work,doc,out):
-    pg=editor(browser,work,doc,'make');candidate=pg.evaluate('studio.snapshot().structure.connections[0]')
+def exercise(browser,work,doc,out,candidate_id=None):
+    pg=editor(browser,work,doc,'make')
+    candidate=pg.evaluate("id=>{const c=studio.snapshot().structure.connections;return id?c.find(x=>x.id===id):c[0];}",candidate_id)
     pg.locator('[data-link]').select_option(candidate['id']);pg.locator('[data-driver]').fill('swing')
     pg.get_by_role('textbox',name='确认依据',exact=True).first.fill('两段可见线的端点已核对，隐藏段为推测')
     assert pg.locator('[data-hair-picture] svg polyline').count()==2

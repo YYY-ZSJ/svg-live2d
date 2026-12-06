@@ -1,0 +1,2 @@
+openmoji.svg -text
+results/independent/**/*.svg -text whitespace=cr-at-eol

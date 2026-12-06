@@ -76,9 +76,12 @@ def measure_case(name, layout, project, fp, rgb, codes, table, logits, protocols
                            i:{'kind':sources[i]['kind'],'visibleIdPixels':sources[i]['observations']['pixels']} for i in sorted(known)},
                        **source_pairs(report,known,truth)}
         if name=='hand-right' and mode=='single-interval-wide':
-            working=out/'character.svgrig.json';write_json(working,project)
+            input_file=out/'input.svgrig.json';write_json(input_file,project)
             cmd={'op':'structure.import','expectRevision':project['revision'],'value':report}
-            subprocess.run(['node',str(HERE/'cli.mjs'),'apply',str(working),'-'],input=json.dumps(cmd).encode(),check=True,stdout=subprocess.DEVNULL)
+            with tempfile.TemporaryDirectory() as tmp:
+                working=Path(tmp)/'model.json';working.write_bytes(input_file.read_bytes())
+                subprocess.run(['node',str(HERE/'cli.mjs'),'apply',str(working),'-'],input=json.dumps(cmd).encode(),check=True,stdout=subprocess.DEVNULL)
+                (out/'character.svgrig.json').write_bytes(working.read_bytes())
     original=np.asarray(Image.open(STUDY/'full-scene'/name/'screen-alpha.png'))>=source['maskAlpha']
     overlay=rgb.copy()
     for m,color in [(original&predicted,(0,150,110)),(original&~predicted,(245,60,45))]:

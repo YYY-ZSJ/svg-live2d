@@ -1,0 +1,30 @@
+{
+  "basis": "post-hoc: separate source fill group hair, author paint #F4AA41, open black contour",
+  "size": [
+    576,
+    576
+  ],
+  "originalStrokeWidthPx": 16,
+  "outsideAllowancePx": 9,
+  "poses": [
+    {
+      "time": 0,
+      "maxDistanceFromOriginalFillPx": 13.416407585144043,
+      "outsideStrokeAllowance": 566,
+      "newOutsideAtPose": 0
+    },
+    {
+      "time": 0.5,
+      "maxDistanceFromOriginalFillPx": 10.770329475402832,
+      "outsideStrokeAllowance": 72,
+      "newOutsideAtPose": 2
+    },
+    {
+      "time": 1.5,
+      "maxDistanceFromOriginalFillPx": 43.011627197265625,
+      "outsideStrokeAllowance": 7488,
+      "newOutsideAtPose": 6950
+    }
+  ],
+  "status": "separated"
+}
