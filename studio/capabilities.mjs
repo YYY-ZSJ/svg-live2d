@@ -4,7 +4,7 @@ import {modelingCollections} from './modeling-check.mjs';
 // The catalog describes the public operation and its input, not the document's current selection.
 const groups=[
   ['工程','project.set: title?, view?','batch: commands[]','undo','redo','pose: values','surface-depth: id value','track: name keys'],
-  ['矢量','create: tag id parent? attrs? text? before?','delete: id','duplicate: id newId?','group: members id','ungroup: id','reorder: id before?','reparent: id parent before? keepLocal?',
+  ['矢量','create: tag id parent? attrs? text? before?','delete: id','duplicate: id newId?','group: members id splitRuns?','ungroup: id','reorder: id before?','reparent: id parent before? keepLocal?',
     'point: id index x y','arc: id segment rx ry rotation large sweep','attr: id name value','transform: id value','text: id value','style: id name value','stylesheet: id value','gradient.set: id type units? spread? coords? transform? href? stops? target? paint?','gradient-stop: id index action offset? color? opacity?'],
   ['布局','selection.move: ids dx dy','selection.align: ids edge relativeTo?','selection.distribute: ids axis','transform.pivot: id x? y? space? clear?','transform.around: id angle? scaleX? scaleY? dx? dy? space?'],
   ['裁剪与蒙版','stencil.set: id kind units? maskType? region? clip? shape? target?','stencil.apply: id target'],
