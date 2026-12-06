@@ -85,7 +85,7 @@ def bridge_candidate(first, second, occluders, max_gap, single_interval=False):
     return float(fit), control
 
 
-def match_candidates(fragments, occluders, max_gap, *, single_interval=False):
+def match_candidates(fragments, occluders, max_gap, *, single_interval=False, paint_cost=None):
     """Compare complete assignments as well as the option of leaving endpoints unmatched."""
     distance = cv2.distanceTransform(np.uint8(~occluders.astype(bool)), cv2.DIST_L2, 5)
     ends, cells, options = {}, defaultdict(list), defaultdict(list)
@@ -106,6 +106,11 @@ def match_candidates(fragments, occluders, max_gap, *, single_interval=False):
                     candidate = bridge_candidate(ends[other], ends[key], occluders, max_gap, single_interval)
                     if candidate:
                         cost, ctrl = candidate
+                        if paint_cost is not None:
+                            penalty = paint_cost(fragments[other[0]], other[1], fragment, j)
+                            if penalty is None or cost + penalty > MAX_COST:
+                                continue
+                            cost += penalty
                         options[other].append((cost, key, ctrl))
                         options[key].append((cost, other, ctrl[::-1]))
             cells[cell].append(key)

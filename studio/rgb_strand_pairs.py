@@ -1,0 +1,122 @@
+"""Propose continuation geometry from a complete flat RGB frame; link native IDs only after detection."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+import cv2
+import numpy as np
+
+from observe import HERE
+from vision_capture import grab
+
+sys.path.insert(0, str(HERE / 'vision'))
+from color_ridges import marks, matching_paint, trace_at_front
+from hair_links import END_CLEARANCE_PX, match_candidates
+from ridge_fronts import flat_fronts, full_mask
+
+MAX_GAP_PX = 192.
+
+
+def at_front(rgb, marked, mask):
+    _, _, w, h = cv2.boundingRect(np.uint8(mask))
+    gap = min(MAX_GAP_PX, np.hypot(w, h) + 2 * END_CLEARANCE_PX)
+    traces = trace_at_front(rgb, marked, mask)
+    accepted, alt, eligible, _ = match_candidates(traces, mask, gap, single_interval=True, paint_cost=matching_paint)
+    def proposal(row):
+        pieces = []
+        for i, e in row['ends']:
+            f = traces[i]
+            path = cv2.approxPolyDP(f.points, .60, False).reshape(-1, 2)
+            pieces.append({'end': e, 'points': path.tolist(), 'paint': f.colors[e].tolist(),
+                           'contrast': 'dark' if f.polarity == 0 else 'light'})
+        return {'cubic': row['cubic'], 'pieces': pieces, 'cost': row['cost'], 'status': row['status']}
+    return {'eligibleEnds': eligible, 'visibleTraces': len(traces), 'accepted': list(map(proposal, accepted)),
+            'alternatives': list(map(proposal, alt))}
+
+
+def detect(rgb, *, point=None, given_mask=None):
+    if point is not None and given_mask is not None:
+        raise ValueError('请选择一种前件来源')
+    marked = marks(rgb)
+    if given_mask is not None:
+        if given_mask.shape != rgb.shape[:2]:
+            raise ValueError('给定前件与当前画幅不同')
+        return {'condition': 'given-mask', 'fronts': [{'region': list(cv2.boundingRect(np.uint8(given_mask))),
+                **at_front(rgb, marked, given_mask)}]}
+    fronts, stats = flat_fronts(rgb)
+    reports = []
+    for f in fronts:
+        x, y, w, h = f['region']
+        if point is not None:
+            px, py = point
+            if not (x <= px < x+w and y <= py < y+h and f['mask'][py-y, px-x]):
+                continue
+        mask = full_mask(rgb.shape[:2], f)
+        value = at_front(rgb, marked, mask)
+        if value['accepted'] or value['alternatives'] or point is not None:
+            # Use a plateau pixel for the post-detection source lookup, including concave and hollow regions.
+            sample = np.argmax(cv2.distanceTransform(np.pad(f['mask'], 1), cv2.DIST_L2, 5))
+            sy, sx = np.unravel_index(sample, (h+2, w+2))
+            reports.append({**value, 'region': f['region'], 'areaPx': f['pixels'], 'frontPixel': [int(x+sx-1), int(y+sy-1)]})
+    return {'condition': 'operator-point' if point is not None else 'rgb-whole-frame', **stats, 'fronts': reports}
+
+
+def observed_source(points, codes, ids):
+    # Vote along the pixel centerline. Uncertain edges are already withheld by the renderer's ID pass.
+    samples = []
+    for a, b in zip(points, points[1:]):
+        count = max(1, int(np.ceil(np.linalg.norm(np.subtract(a, b)))))
+        samples.extend(np.linspace(a, b, count, endpoint=False))
+    if not samples:
+        return None, 0.
+    xy = np.rint(samples).astype(int)
+    labels, counts = np.unique(codes[xy[:, 1], xy[:, 0]], return_counts=True)
+    best = counts.argmax()
+    return ids.get(int(labels[best])), round(float(counts[best] / len(xy)), 4)
+
+
+def source_report(project, side, point=None):
+    if not 128 <= side <= 1536:
+        raise ValueError('整图像素长边须在 128 至 1536 内')
+    model = json.loads(project.read_bytes())
+    view = model['view']
+    rgb, codes, ids = grab(project, view, side, offline=True)
+    h, w = rgb.shape[:2]
+    step = np.array(view[2:]) / [w, h]
+    if point is not None:
+        point = np.floor((np.array(point) - view[:2]) / step).astype(int)
+        if not (0 <= point[0] < w and 0 <= point[1] < h):
+            raise ValueError('指定的局部前件点超出 SVG 画幅')
+    report = detect(rgb, point=point)
+    for front in report['fronts']:
+        x, y = front['frontPixel']
+        front['visibleFrontId'] = ids.get(int(codes[y, x]))
+        for pair in front['accepted'] + front['alternatives']:
+            pair['cubic'] = ((np.array(pair['cubic']) + .5) * step + view[:2]).round(6).tolist()
+            for piece in pair['pieces']:
+                owner, share = observed_source(piece['points'], codes, ids)
+                piece['visibleOwner'] = owner
+                piece['visibleOwnerShare'] = share
+                piece['points'] = ((np.array(piece['points']) + .5) * step + view[:2]).round(6).tolist()
+    fp = json.loads(subprocess.check_output(['node', str(HERE/'cli.mjs'), 'fingerprint', str(project)]))['sha256']
+    return {**report, 'basis': 'rgb-visible-ridges', 'schema': 1, 'sourceRevision': model['revision'],
+            'sourceFingerprint': fp, 'pixelSize': [w, h], 'view': view, 'pointSpace': 'svg-rest-user',
+            'rgbSha256': hashlib.sha256(rgb.tobytes()).hexdigest(), 'semanticHair': 'unknown',
+            'hiddenPaint': 'unknown', 'sourceLookup': 'post-detection visible owner vote, not a detachable stroke'}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('project', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--pixel-size', type=int, default=768)
+    parser.add_argument('--point', type=float, nargs=2, metavar=('X', 'Y'))
+    args = parser.parse_args()
+    result = source_report(args.project.resolve(), args.pixel_size, args.point)
+    with args.output.open('x', encoding='utf8', newline='\n') as stream:
+        json.dump(result, stream, ensure_ascii=False, separators=(',', ':'))
+        stream.write('\n')
+    print(len(result['fronts']), 'visible regions with observations')
