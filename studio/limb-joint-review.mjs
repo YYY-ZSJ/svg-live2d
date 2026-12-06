@@ -5,6 +5,28 @@ import {svgStructure} from './structure-svg.mjs';
 export const limbJoints=['left','right'].flatMap(side=>['shoulder','elbow','wrist','hip','knee','ankle'].map(end=>side+'_'+end));
 const position=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const inside=(p,[x,y,w,h])=>p[0]>=x&&p[0]<=x+w&&p[1]>=y&&p[1]<=y+h;
+export function footwearLandmarks(model,fp){
+  const structure=model.structure;
+  if(!structure||structure.sourceFingerprint!==fp)return null;
+  const report=structure.footwearReview;
+  if(!report){
+    const old=structure.lastFootwearLandmarks;
+    return old?.sourceFingerprint===fp&&old.space==='svg-rest-user'&&old.joints&&
+      Object.values(old.joints).every(j=>position(j?.xy))?old:null;
+  }
+  const context=report.context,size=context?.captureSize??structure.reference?.pixelSize;
+  if(!position(size)||size.some(v=>v<=0))return null;
+  const [x,y,w,h]=model.view,joints={};
+  for(const side of ['left','right']){
+    const entry=context.ankles?.[side],raw=entry?.review?entry.modelObservation:entry;
+    if(position(raw?.xy))joints[side+'_ankle']={xy:[x+raw.xy[0]*w/size[0],y+raw.xy[1]*h/size[1]],
+      captureXY:[...raw.xy],response:raw.response};
+  }
+  const both=joints.left_ankle&&joints.right_ankle;
+  const separationPixels=both?Math.hypot(...joints.left_ankle.captureXY.map((v,i)=>v-joints.right_ankle.captureXY[i])):null;
+  return {sourceFingerprint:fp,space:'svg-rest-user',captureSize:size,joints,separationPixels,
+    weightsSha256:report.weightsSha256};
+}
 export function checkJointReviews(model){
   const rows=model.structure?.limbJointReview??[],seen=new Set(),fingerprint=sourceFingerprint(model);
   if(!Array.isArray(rows))throw Error('肢体关节确认应为数组');
@@ -24,8 +46,13 @@ export function sameJointInputs(model,report){
     JSON.stringify(positions(report.jointReviews??[]));
 }
 
-function clearFootwearCandidates(model){
+function clearFootwearCandidates(model,fp){
   const changes=[];
+  const structure=model.structure;
+  if(structure.footwearReview){
+    const observation=footwearLandmarks(model,fp);
+    if(observation)changes.push(setValue(model,['structure','lastFootwearLandmarks'],observation));
+  }
   for(const [i,p] of model.structure.parts.entries()){
     if(!p.footwearReview||['confirmed','rejected'].includes(p.status))continue;
     const {footwearReview,...rest}=p,next={...rest,...footwearReview.original};
@@ -48,6 +75,6 @@ export function planJointReview(model,cmd){
   }
   if(!model.structure)return [setValue(model,['structure'],{...svgStructure(model),limbJointReview:rows})];
   const changes=[setValue(model,['structure','limbJointReview'],rows)];
-  if(name.endsWith('_ankle'))changes.push(...clearFootwearCandidates(model));
+  if(name.endsWith('_ankle'))changes.push(...clearFootwearCandidates(model,fp));
   return changes;
 }

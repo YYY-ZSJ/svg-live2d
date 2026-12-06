@@ -32,6 +32,7 @@ MIN_CROP_COVERAGE = .90
 MAX_CAPTURE_ATTEMPTS = 4
 MAX_UPPER_PAINT_DISTANCE = 1.0
 MAX_REFERENCE_ANKLE_SHARE = .10
+DISTINGUISHABLE_ANKLE_PIXELS = 1.
 SIDES = ('left', 'right')
 MODEL_AXIS = 'predicted-foot-ankle'
 REVIEWED_AXIS = 'reviewed-foot-ankle'
@@ -78,7 +79,7 @@ def observe_views(rgb, models):
         i = JOINTS.index(side+'_ankle')
         if scores[i] >= SCORE_FLOOR:
             ankles[side] = {'xy':points[i].tolist(),'response':round(float(scores[i]),4)}
-    settings = {'subjectBox':box.tolist(),'cropSourceToNetwork':matrix.tolist(),'poseQuarterTurns':int(turn),
+    settings = {'captureSize':[w,h],'subjectBox':box.tolist(),'cropSourceToNetwork':matrix.tolist(),'poseQuarterTurns':int(turn),
                 'ankles':ankles,'ankleRadius':DISTAL_RADIUS*float(np.linalg.norm(box[2:]-box[:2]))}
     return views, settings
 
@@ -191,7 +192,10 @@ def evaluate_paint(pixels, shape, views, context, face_match):
             reason = 'source-paint-matches-face'
         else:
             decision, reason = 'shoe','paired-context-and-visible-ankle'
-            side,side_reason = infer_side(samples,scores,distance,radius)
+            if context.get('anklePair',{}).get('distinguishable') is False:
+                side_reason = 'ankles-unresolved-in-capture'
+            else:
+                side,side_reason = infer_side(samples,scores,distance,radius)
     local=reviewed_local_side(scores,distance,context) if decision=='shoe' and side_reason=='side-or-ankle-ambiguous' else None
     if local:side,side_reason=local['side'],'two-reviewed-ankles-separated-paint'
     return {'decision':decision,'reason':reason,'sideHypothesis':side,'sideReason':side_reason,'facePaintMatch':face_match,
@@ -207,11 +211,16 @@ def reviewed_context(context,structure,origin,scale):
         if mark:
             ankles[side]={'xy':((np.array(mark['xy'])-origin)/scale).tolist(),'basis':REVIEWED_AXIS,
                           'review':mark,'modelObservation':ankles.get(side)}
-    return {**context,'ankles':ankles}
+    pair = {}
+    if all(s in ankles for s in SIDES):
+        separation=float(np.linalg.norm(np.subtract(ankles['left']['xy'],ankles['right']['xy'])))
+        pair={'separationPixels':separation,'distinguishable':separation>DISTINGUISHABLE_ANKLE_PIXELS}
+    return {**context,'ankles':ankles,'anklePair':pair}
 
 
 def review(model, rgb, codes, table, models):
     structure = copy.deepcopy(model['structure'])
+    structure.pop('lastFootwearLandmarks',None)
     pixels = visible_part_pixels(model,codes,table)
     styles = appearance(model,codes,table,rgb,by_part=pixels)
     skin = face_paints(structure['parts'],styles)

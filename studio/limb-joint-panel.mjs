@@ -1,6 +1,6 @@
 import {restImage} from './structure-rest-image.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
-import {currentJointReviews,limbJoints} from './limb-joint-review.mjs';
+import {currentJointReviews,footwearLandmarks,limbJoints} from './limb-joint-review.mjs';
 
 const labels={shoulder:'肩',elbow:'肘',wrist:'腕',hip:'髋',knee:'膝',ankle:'踝'};
 export function mountLimbJointPanel(host,{model,dispatch,notify}){
@@ -41,12 +41,17 @@ export function mountLimbJointPanel(host,{model,dispatch,notify}){
     }
     const manual=currentJointReviews(m,fp),review=manual.find(j=>j.name===name.value);
     const automatic=r?.sourceFingerprint===fp?r.joints.find(j=>j.name===name.value):null;
-    const p=review?.xy??(automatic?.support==='local-confirmation'?automatic.modelXY:automatic?.xy);
+    const feet=name.value.endsWith('_ankle')?footwearLandmarks(m,fp):null,foot=feet?.joints[name.value];
+    const original=automatic?.support==='local-confirmation'?automatic.modelXY:automatic?.xy;
+    const p=review?.xy??original??foot?.xy;
     get('x').value=p?.[0]??'';get('y').value=p?.[1]??'';get('note').value=review?.note??'';
     get('remove').disabled=!review;
-    const original=automatic?.support==='local-confirmation'?automatic.modelXY:automatic?.xy;
-    get('status').textContent='模型原值 '+(original?original.join(', '):'未定位')+' · 本图已确认 '+manual.length+' 个关节';
-    dots.replaceChildren();if(original)dot(original,'#466eae');if(review)dot(review.xy,'#a23930');showPoints(fp);
+    const separation=feet?.separationPixels;
+    get('status').textContent=['肢体模型原值 '+(original?original.join(', '):'未定位'),
+      foot?'鞋面复核的原始踝点 '+foot.xy.map(v=>v.toFixed(2)).join(', '):'',
+      Number.isFinite(separation)&&separation<=1?'两个模型踝点相距不足或等于一个取景像素，请对照左右脚':'',
+      '本图已确认 '+manual.length+' 个关节'].filter(Boolean).join(' · ');
+    dots.replaceChildren();if(foot)dot(foot.xy,'#7557a1');if(original)dot(original,'#466eae');if(review)dot(review.xy,'#a23930');showPoints(fp);
   }
   board.addEventListener('click',e=>{
     const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse()),[x,y,w,h]=model().view;

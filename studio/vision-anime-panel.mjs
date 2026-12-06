@@ -21,6 +21,7 @@ function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
         r.sideReason==='both-sides-in-source-paint'?'同一绘片包含双脚证据，可查看局部候选':r.decision==='shoe'?'请局部确认所属脚及转轴':'',
       r.axisSource==='reviewed-foot-ankle'?'轴根采用已保存的踝点':'',
       r.sideDistanceEvidence?'该绘片的全部可见像素均处于已确认踝点的独立近区':'',
+      s?.context?.anklePair?.distinguishable===false?'两踝落在同一像素范围，请在肢体面板核对原画中的位置':'',
       r.reason==='insufficient-ankle-support'?'可在肢体面板确认踝点，再复核鞋面':'',
       '原归属 '+r.original.kind,p.status==='confirmed'?'当前已确认 '+p.kind:''].filter(Boolean).join(' · ')):s?'本次鞋面候选 '+(s.counts.shoe??0)+' 件':'';
     pair();stack();

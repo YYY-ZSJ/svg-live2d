@@ -26,6 +26,15 @@ class FootwearOwnership(unittest.TestCase):
         self.channels[:,:3,3]=0
         self.assertEqual(self.decision()['reason'],'outside-parser-view')
 
+    def test_coincident_ankles_cannot_drive_visible_side_islands(self):
+        self.context['ankles']['right']['xy']=self.context['ankles']['left']['xy']
+        self.context['anklePair']={'separationPixels':0,'distinguishable':False}
+        self.channels[:,8:,:2]=[.01,.85]
+        review=self.decision()
+        self.assertEqual(review['decision'],'shoe')
+        self.assertEqual(review['sideReason'],'ankles-unresolved-in-capture')
+        self.assertIsNone(review['sideHypothesis'])
+
     def test_face_color_and_missing_ankle_abstain(self):
         self.assertEqual(self.decision('source-face')['reason'],'source-paint-matches-face')
         self.context['ankles']={}
