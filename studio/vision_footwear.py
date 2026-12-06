@@ -31,6 +31,8 @@ MAX_NONSHOE_MEAN = .15
 MIN_CROP_COVERAGE = .90
 MAX_CAPTURE_ATTEMPTS = 4
 SIDES = ('left', 'right')
+MODEL_AXIS = 'predicted-foot-ankle'
+REVIEWED_AXIS = 'reviewed-foot-ankle'
 
 
 def shoe_channels(probabilities):
@@ -137,6 +139,17 @@ def evaluate_paint(pixels, shape, views, context, face_match):
             'visiblePixels':len(pixels),'ankleCoverage':round(coverage,4),'views':scores}
 
 
+def reviewed_context(context,structure,origin,scale):
+    ankles=dict(context['ankles']);reviews={r['name']:r for r in structure.get('limbJointReview',[])
+                                        if r['sourceFingerprint']==structure['sourceFingerprint']}
+    for side in SIDES:
+        mark=reviews.get(side+'_ankle')
+        if mark:
+            ankles[side]={'xy':((np.array(mark['xy'])-origin)/scale).tolist(),'basis':REVIEWED_AXIS,
+                          'review':mark,'modelObservation':ankles.get(side)}
+    return {**context,'ankles':ankles}
+
+
 def review(model, rgb, codes, table, models):
     structure = copy.deepcopy(model['structure'])
     pixels = visible_part_pixels(model,codes,table)
@@ -147,6 +160,8 @@ def review(model, rgb, codes, table, models):
     skin.update({key:styles[key][0] for key in confirmed})
     started = perf_counter()
     views, context = observe_views(rgb,models)
+    origin,scale=np.array(model['view'][:2]),np.array(model['view'][2:])/np.array(codes.shape[::-1])
+    context=reviewed_context(context,structure,origin,scale)
     fields = None
     counts = {}
     for part in structure['parts']:
@@ -156,7 +171,7 @@ def review(model, rgb, codes, table, models):
         if previous:
             part.update(previous['original'])
         if 'anchorCandidates' in part:
-            part['anchorCandidates'] = [a for a in part['anchorCandidates'] if a.get('basis')!='predicted-foot-ankle']
+            part['anchorCandidates'] = [a for a in part['anchorCandidates'] if a.get('basis') not in (MODEL_AXIS,REVIEWED_AXIS)]
         skin_evidence = closest_skin(styles.get(part['id']),skin,confirmed)
         match = skin_evidence['id'] if skin_evidence else None
         result = evaluate_paint(pixels[part['id']],codes.shape,views,context,match)
@@ -177,13 +192,17 @@ def review(model, rgb, codes, table, models):
                 result['bilateral'] = propose_regions(pixels[part['id']],fields,context['ankles'],context['ankleRadius'],
                                                      model['view'],MIN_VISIBLE,MIN_DOMINANT_SHARE,MIN_BILATERAL_SHARE)
                 result['bilateral']['sourceFingerprint'] = structure['sourceFingerprint']
+                for region in result['bilateral'].get('regions',[]):
+                    mark=context['ankles'][region['side']].get('review')
+                    if mark:region['rootReview']=mark
             if side:
-                root = np.asarray(context['ankles'][side]['xy'])
+                ankle=context['ankles'][side];root = np.asarray(ankle['xy'])
                 yy,xx = np.unravel_index(pixels[part['id']],codes.shape)
                 tip = np.array([np.mean(xx),np.mean(yy)])
-                origin, scale = np.array(model['view'][:2]), np.array(model['view'][2:])/np.array(codes.shape[::-1])
                 if np.linalg.norm(tip-root)>1:
-                    axis = {'root':(origin+root*scale).tolist(),'tip':(origin+tip*scale).tolist(),'basis':'predicted-foot-ankle'}
+                    axis = {'root':(origin+root*scale).tolist(),'tip':(origin+tip*scale).tolist(),'basis':ankle.get('basis',MODEL_AXIS)}
+                    if 'review' in ankle:
+                        result['axisSource']=REVIEWED_AXIS;axis['root']=ankle['review']['xy']
                     part.setdefault('anchorCandidates',[]).append(axis)
     structure['sourceRevision'] = model['revision']
     structure['footwearReview'] = {'method':'atr-paired-shoes-context-v1','coordinates':'source-raster-pixels',

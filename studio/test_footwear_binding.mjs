@@ -45,3 +45,13 @@ test('correct one ankle in source space while retaining the model evidence and t
   assert.deepEqual([l.x,l.y],root);assert.deepEqual(l.evidence.predictedRoot,pair.regions[0].root);
   assert.equal(l.evidence.axisBasis,'reviewed-ankle');assert.deepEqual([r.x,r.y],right.root);assert.deepEqual(pair,record);
 });
+
+test('changing an ankle retires its uncommitted measurements and undo restores them; authored skins survive',()=>{
+  const s=setup(),m=s.model,record=structuredClone(m.structure);s.dispatch(cmd);const saved=structuredClone(m.rig);
+  s.dispatch({op:'structure.limbJoint',name:'left_elbow',xy:[42,40],note:'已观察手肘'});
+  assert.deepEqual(m.structure.parts.find(p=>p.id===cmd.id).footwearReview,record.parts.find(p=>p.id===cmd.id).footwearReview);
+  s.dispatch({op:'structure.limbJoint',name:'left_ankle',xy:[31,92],note:'在原画辨认踝点'});
+  assert(!m.structure.parts.find(p=>p.id===cmd.id).footwearReview);assert.deepEqual(m.rig,saved);
+  assert.throws(()=>s.preview(cmd),/缺少/);s.dispatch({op:'undo'});
+  assert.deepEqual(m.structure.parts.find(p=>p.id===cmd.id).footwearReview,record.parts.find(p=>p.id===cmd.id).footwearReview);
+});

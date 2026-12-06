@@ -44,7 +44,8 @@ export function bindFootRegions(model,cmd){
     if(!length)throw Error('踝点与鞋面中心重合');
     const evidence={basis:method,sourceFingerprint:fingerprint,part:part.id,source,target,side,axis:[root,r.tip],
       sourcePixels:r.sourcePixels,viewAgreement:r.viewAgreement,scope:target===source?'source-paint':'reviewed-ancestor-group',note:cmd.note.trim()};
-    if(roots[side])Object.assign(evidence,{axisBasis:'reviewed-ankle',predictedRoot:r.root});
+    if(r.rootReview)Object.assign(evidence,{axisBasis:'reviewed-rest-joint',jointReview:structuredClone(r.rootReview)});
+    if(roots[side])Object.assign(evidence,{axisBasis:'reviewed-ankle',[r.rootReview?'priorReviewedRoot':'predictedRoot']:r.root});
     commands.push({op:'param.set',id:bone,value:{label:side==='left'?'左脚':'右脚',min:-6,max:6,unit:'°'},initial:0},
       {op:'skeleton.set',value:{id:bone,parent:fixedBone,x,y,length:authored(length),angle:authored(Math.atan2(dy,dx)*180/Math.PI),drivers:{angle:[{parameter:bone,gain:1}]},evidence}});
     regions.push({bone,box:r.box,margin:r.margin});

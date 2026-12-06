@@ -1,4 +1,4 @@
-import {setValue} from './change-data.mjs';
+import {setValue,removeValue} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {svgStructure} from './structure-svg.mjs';
 
@@ -23,6 +23,19 @@ export function sameJointInputs(model,report){
   return JSON.stringify(positions(currentJointReviews(model,report.sourceFingerprint)))===
     JSON.stringify(positions(report.jointReviews??[]));
 }
+
+function clearFootwearCandidates(model){
+  const changes=[];
+  for(const [i,p] of model.structure.parts.entries()){
+    if(!p.footwearReview||['confirmed','rejected'].includes(p.status))continue;
+    const {footwearReview,...rest}=p,next={...rest,...footwearReview.original};
+    if(next.anchorCandidates)next.anchorCandidates=next.anchorCandidates.filter(a=>!['predicted-foot-ankle','reviewed-foot-ankle'].includes(a.basis));
+    changes.push(setValue(model,['structure','parts',i],next));
+  }
+  if(model.structure.footwearReview)changes.push(removeValue(model,['structure','footwearReview']));
+  return changes;
+}
+
 export function planJointReview(model,cmd){
   const {name,xy,note}=cmd;
   if(!limbJoints.includes(name))throw Error('请选择人物自身左或右的肢体关节');
@@ -33,6 +46,8 @@ export function planJointReview(model,cmd){
     if(!position(xy)||!inside(xy,model.view)||typeof note!=='string'||!note.trim())throw Error('请选择原画内的关节位置并填写依据');
     rows.push({name,xy:[...xy],note:note.trim(),sourceFingerprint:fp,revision:model.revision});
   }
-  return [model.structure?setValue(model,['structure','limbJointReview'],rows):
-    setValue(model,['structure'],{...svgStructure(model),limbJointReview:rows})];
+  if(!model.structure)return [setValue(model,['structure'],{...svgStructure(model),limbJointReview:rows})];
+  const changes=[setValue(model,['structure','limbJointReview'],rows)];
+  if(name.endsWith('_ankle'))changes.push(...clearFootwearCandidates(model));
+  return changes;
 }
