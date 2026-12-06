@@ -9,6 +9,7 @@ import {endpointClearancePx,measureSourceEnds} from './source-stroke-ends.mjs';
 import {discoverStrokeFronts} from './source-stroke-fronts.mjs';
 import {sourceFillOutlines,sourceEffect} from './source-fill-outlines.mjs';
 import {measureContourPaint} from './source-contour-paint.mjs';
+import {locateSourceContours} from './source-contour-pick.mjs';
 
 const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
 const maxSamples=48000,maxSide=2048,maxTargets=64;
@@ -20,9 +21,9 @@ function sampling(view,pixelSize){
   return {x:view[0],y:view[1],w:Math.ceil(view[2]/step),h:Math.ceil(view[3]/step),step};
 }
 
-function subpaths(d,sourceCommands=false){
+function subpaths(d){
   const groups=[];
-  for(const s of pathSegments(d,{sourceCommands})){
+  for(const s of pathSegments(d)){
     if(s.type==='M')groups.push([]);
     groups.at(-1).push({...s,command:s.type});
   }
@@ -173,7 +174,13 @@ export async function inspectSourceStrokes(model,query){
       if(node?.localName!=='path'||!node.getAttribute('d')||node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))
         throw Error('请选择有独立显示实例的原稿路径');
       if(cssOwnsGeometry(node))throw Error('CSS 接管了源几何，请先分离实际 d');
-      const result=await measureContourPaint(svg,node,subpaths(node.getAttribute('d'),true),query.subpath,grid,
+      if(query.point!==undefined){
+        if(query.subpath!==undefined||newId!==undefined)throw Error('定位子轮廓时只需原稿路径和点击坐标');
+        const result=locateSourceContours(svg,node,query.point,grid);
+        return {...result,id:'contour-point/'+digestText(JSON.stringify([fingerprint,contour,query.point,view,grid.step])),
+          basis:'rest-svg-contour-geometry',sourceRevision:model.revision,sourceFingerprint:fingerprint,grid};
+      }
+      const result=await measureContourPaint(svg,node,query.subpath,grid,
         newId===undefined?null:{model,raw,newId,fingerprint});
       return {...result,id:'contour/'+digestText(JSON.stringify([fingerprint,contour,query.subpath,view,grid.w,grid.h,newId??null])),
         basis:'rest-svg-contour-removal',sourceRevision:model.revision,sourceFingerprint:fingerprint,grid};

@@ -2,12 +2,10 @@ import {sampleRgba} from './exposure-render.mjs';
 import {minPaintDelta,paintDelta} from './source-stroke-ends.mjs';
 import {documentSession} from './model.mjs';
 import {openExportFrame} from './export-frame.mjs';
+import {separateSourceContour} from './path-subpaths.mjs';
 
 const restTolerance=2;
 const overlayColors={lost:[0,132,238,230],added:[245,95,28,230],changed:[189,54,196,230]};
-
-// A relative moveto depends on the previous contour. Preserve every subsequent authored command.
-const standalone=group=>['M'+group[0].end.join(' '),...group.slice(1).map(s=>s.raw)].join(' ');
 
 async function checkSeparation(spec,target,selected,remaining,grid,full){
   if(!remaining)return {reason:'原稿只有一条子路径'};
@@ -30,11 +28,10 @@ async function checkSeparation(spec,target,selected,remaining,grid,full){
 
 // A subpath may add paint, cut a hole, or change an object-bounding-box paint server.
 // The three renders preserve other source objects, their compositing and their order.
-export async function measureContourPaint(svg,node,groups,index,grid,separation){
-  if(!Number.isInteger(index)||index<0||index>=groups.length)throw Error('子路径序号应在 0 到 '+(groups.length-1)+' 之间');
+export async function measureContourPaint(svg,node,index,grid,separation){
   const original=node.getAttribute('d'),render=()=>sampleRgba(svg,svg,grid,[svg]);
+  const {selected,remaining,count}=separateSourceContour(original,index);
   const full=await render(),absent=await sampleRgba(svg,svg,grid,[svg],[node]);
-  const remaining=groups.filter((_,i)=>i!==index).map(standalone).join(' ');
   let reduced;
   try{
     node.setAttribute('d',remaining);
@@ -51,7 +48,7 @@ export async function measureContourPaint(svg,node,groups,index,grid,separation)
     image.data.set(overlayColors[role],i*4);
   }
   context.putImageData(image,0,0);
-  const result={target:node.id,subpath:index,subpathCount:groups.length,threshold:minPaintDelta,counts,overlay:canvas.toDataURL('image/png')};
-  if(separation)result.separation=await checkSeparation(separation,node.id,standalone(groups[index]),remaining,grid,full);
+  const result={target:node.id,subpath:index,subpathCount:count,threshold:minPaintDelta,counts,overlay:canvas.toDataURL('image/png')};
+  if(separation)result.separation=await checkSeparation(separation,node.id,selected,remaining,grid,full);
   return result;
 }

@@ -23,6 +23,7 @@ export function pathSegments(d,{sourceCommands=false}={}) {
   }
   while (true) {
     skip(); if (i>=d.length) break;
+    const commandStart=i;
     if (Object.hasOwn(sizes,d[i].toUpperCase())) command=d[i++];
     const valuesStart=i;
     if (!command) throw Error('路径缺少命令，位置 '+i);
@@ -34,6 +35,7 @@ export function pathSegments(d,{sourceCommands=false}={}) {
     const previous=segments.at(-1);
     const s={command,type,from:pen,end:null};
     if(sourceCommands)s.raw=command+d.slice(valuesStart,i);
+    if(sourceCommands&&type==='M'){s.sourceStart=commandStart;s.sourceEnd=i;}
     switch(type) {
       case 'Z': s.end=start; break;
       case 'H': s.end=[values[0]+(rel?pen[0]:0),pen[1]]; break;

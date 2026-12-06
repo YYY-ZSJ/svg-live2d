@@ -1,8 +1,28 @@
-import {serializeSegments} from './path-data.mjs';
+import {pathSegments,serializeSegments} from './path-data.mjs';
 
 const move=p=>({type:'M',command:'M',end:p});
 const line=(a,b)=>({type:'L',command:'L',from:a,end:b});
 const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+
+// Only the first relative moveto after a cut can inherit a different current point.
+// Keep its lowercase command so implicit lineto pairs retain their original meaning.
+function contourMoves(d){return pathSegments(d,{sourceCommands:true}).filter(s=>s.type==='M');}
+function carry(d,move,pen,stop){
+  if(move.command==='M'||equal(move.from,pen))return d.slice(move.sourceStart,stop);
+  return 'm'+move.end.map((n,i)=>n-pen[i]).join(' ')+d.slice(move.sourceEnd,stop);
+}
+export function standaloneSourceContours(d){
+  const moves=contourMoves(d);
+  return moves.map((m,i)=>carry(d,m,[0,0],moves[i+1]?.sourceStart??d.length));
+}
+export function separateSourceContour(d,index){
+  const moves=contourMoves(d);
+  if(!Number.isInteger(index)||index<0||index>=moves.length)throw Error('子路径序号应在 0 到 '+(moves.length-1)+' 之间');
+  const m=moves[index],next=moves[index+1],end=next?.sourceStart??d.length;
+  const selected=carry(d,m,[0,0],end);
+  const remaining=moves.length===1?'':d.slice(0,m.sourceStart)+(next?carry(d,next,m.from,d.length):'');
+  return {selected,remaining,count:moves.length};
+}
 
 function subpaths(segments){
   const parts=[];

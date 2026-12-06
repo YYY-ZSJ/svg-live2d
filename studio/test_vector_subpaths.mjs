@@ -4,9 +4,23 @@ import {blankProject} from './project-settings.mjs';
 import {documentSession,svgXml} from './model.mjs';
 import {pathSegments} from './path-data.mjs';
 import {editTopology,segmentPoint} from './path-topology.mjs';
-import {openEndpoints} from './path-subpaths.mjs';
+import {openEndpoints,separateSourceContour} from './path-subpaths.mjs';
 
 const source='m5 6 c7 -5 10 8 18 9 s12 4 16 10 q-4 7 9 9 t6 9 a17 12 33 0 0 18 -5 M110 13 q3 9 11 4 t16 6 M160 6 v14';
+
+test('separating one moveto preserves authored tokens and subsequent relative and implicit coordinates',()=>{
+  const prefix='  M 4,7 l 5,2  ',selected='m 3,1 6,0 h8  ',adjacent='m-2,9 4,2z  ',suffix='m 0.50,3 C2 3,5 7,11 9 ';
+  const d=prefix+selected+adjacent+suffix;
+  const coords=s=>pathSegments(s).map(v=>v.end);
+  const original=coords(d);
+  for(const [i,from,to] of [[0,0,2],[1,2,5],[2,5,8],[3,8,10]]){
+    const cut=separateSourceContour(d,i);
+    assert.deepEqual(coords(cut.selected),original.slice(from,to));
+    assert.deepEqual(coords(cut.remaining),[...original.slice(0,from),...original.slice(to)]);
+    if(i===1){assert.ok(cut.remaining.startsWith(prefix));assert.ok(cut.remaining.endsWith(suffix));}
+  }
+  assert.equal(separateSourceContour(prefix,0).remaining,'');
+});
 const close=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-7;
 function sameEdge(before,after,reverse=false){
   for(let j=0;j<=32;j++)assert.ok(close(segmentPoint(before,j/32),segmentPoint(after,reverse?1-j/32:j/32)));

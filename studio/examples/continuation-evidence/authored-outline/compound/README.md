@@ -16,3 +16,5 @@ Julio 的发际线暗部来自同一条路径里的 18 个子轮廓。按原先�
 从仓库根目录运行 `python -B -X utf8 studio/test_compound_paint.py 新输出目录` 可重新制作两份回放的对照。用 `node studio/cli.mjs serve studio/examples/continuation-evidence/authored-outline/compound/after.svgrig.json 0` 可打开完整工程。
 
 另一位事前登记的作者在 647 条子路径中按固定规则抽取三条，三次直接分离均会损坏原图。Studio 三次拒绝，另行渲染 640、1024 像素核实。该组只有负例。[独立作者的首次试验](mermaid/README.md)
+
+可直接点击原画获取候选子路径。Julio 暗部实点命中第 12 号轮廓，再测量得到相同的 39,860 个失去贡献的像素。带孔原稿的同一次点击返回外环、内环两个候选，保留空选择，创作者可手动核对；独立实心块只命中一条。命令端与三个实际画布点击一致。[点击位置](canvas-pick.png) · [坐标与选项](canvas-pick.json)

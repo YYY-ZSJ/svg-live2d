@@ -19,12 +19,8 @@ CASES=HERE/'examples/continuation-evidence/authored-outline/compound/mermaid'
 SIZES=(640,1024)
 DEFINITIONS={'defs','clipPath','mask','pattern','marker','symbol'}
 SEGMENTS="""async ([d,index])=>{
-  const {pathSegments}=await import('studio/path-data.mjs'),groups=[];
-  for(const s of pathSegments(d,{sourceCommands:true})){
-    if(s.type==='M')groups.push(['M'+s.end.join(' ')]);
-    else groups.at(-1).push(s.raw);
-  }
-  return [groups.filter((_,i)=>i!==index).flat().join(' '),groups[index].join(' ')];
+  const {separateSourceContour}=await import('studio/path-subpaths.mjs');
+  const {remaining,selected}=separateSourceContour(d,index);return [remaining,selected];
 }"""
 
 
@@ -66,6 +62,14 @@ def verify(out):
         count,target,d=max(candidate_paths(model['source']['svg']),key=lambda e:e[0]);assert count>=2
         before=raw_frames(browser,work,base,'original',model['view'])
         entry=work/'editor.html';pack(base,entry,'editor');page=open_page(browser,entry,(1050,790),False)
+        # A representation-only control: every contour stays in place, as authored.
+        old_d=page.evaluate("""async d=>{const {pathSegments}=await import('studio/path-data.mjs');
+          return pathSegments(d,{sourceCommands:true}).map(s=>s.type==='M'?'M'+s.end.join(' '):s.raw).join(' ');}""",d)
+        control=work/'all-canonical.json';control.write_bytes(base.read_bytes())
+        subprocess.run(['node',str(HERE/'cli.mjs'),'apply',str(control),'-'],
+                       input=json.dumps({'op':'attr','id':target,'name':'d','value':old_d}).encode(),stdout=subprocess.DEVNULL,check=True)
+        canonical=raw_frames(browser,work,control,'all-canonical',model['view'])
+        rewrite={str(n):matte_score(before[n],canonical[n]) for n in SIZES}
         marked=[]
         for index in dict.fromkeys([0,(count-1)//2,count-1]):
             new_id='reviewed-contour-'+str(index)
@@ -83,7 +87,7 @@ def verify(out):
                            'predictedPeak':rec['peak'],'predictedOver2':rec['overTolerance'],'raw':scores})
         page.close()
     result={'source':spec['sha256'],'target':target,'numberOfSubpaths':count,'camera':model['view'],'measureLongSide':640,
-            'rawLongSides':SIZES,'results':marked,'falseAcceptA':[r['subpath'] for r in marked if r['raw']['1024']['over2']],
+            'rawLongSides':SIZES,'allMovesReencodedWithNoSeparation':rewrite,'results':marked,'falseAcceptA':[r['subpath'] for r in marked if r['raw']['1024']['over2']],
             'falseAcceptB':[r['subpath'] for r in marked if r['B'] and r['raw']['1024']['over2']],
             'falseRejectB':[r['subpath'] for r in marked if not r['B'] and not r['raw']['1024']['over2']]}
     write_json(out/'checks.json',result);print(json.dumps(result,ensure_ascii=False))

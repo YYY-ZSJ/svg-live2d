@@ -1,0 +1,97 @@
+{
+  "fixtureHole": {
+    "target": "compound",
+    "point": [
+      27,
+      26
+    ],
+    "subpathCount": 4,
+    "candidates": [
+      {
+        "subpath": 0,
+        "inside": true,
+        "boundaryWithinPx": null
+      },
+      {
+        "subpath": 1,
+        "inside": true,
+        "boundaryWithinPx": null
+      }
+    ],
+    "insideCompoundFill": false,
+    "maxBoundaryDistancePx": 4,
+    "id": "contour-point/09b0a63343c4f0fc4992e2ed60ce6683bcb413be5df38ec24572f4addd7315b9",
+    "basis": "rest-svg-contour-geometry",
+    "sourceRevision": 0,
+    "sourceFingerprint": "33ac8d79165e81ae9ce072ae9513cb3983dea9eb88b8092b2b3135489105d280",
+    "grid": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 64,
+      "step": 1
+    }
+  },
+  "fixtureSolid": {
+    "target": "compound",
+    "point": [
+      64,
+      14
+    ],
+    "subpathCount": 4,
+    "candidates": [
+      {
+        "subpath": 2,
+        "inside": true,
+        "boundaryWithinPx": null
+      }
+    ],
+    "insideCompoundFill": true,
+    "maxBoundaryDistancePx": 4,
+    "id": "contour-point/a73db7fe168a8ab6e8d34af54af7ea9ca69fe0650ec949e06136bda584e8015f",
+    "basis": "rest-svg-contour-geometry",
+    "sourceRevision": 0,
+    "sourceFingerprint": "33ac8d79165e81ae9ce072ae9513cb3983dea9eb88b8092b2b3135489105d280",
+    "grid": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 64,
+      "step": 1
+    }
+  },
+  "fullJulio": {
+    "target": "path618",
+    "point": [
+      39.18518518518518,
+      40.07407407407407
+    ],
+    "subpathCount": 18,
+    "candidates": [
+      {
+        "subpath": 12,
+        "inside": true,
+        "boundaryWithinPx": null
+      }
+    ],
+    "insideCompoundFill": true,
+    "maxBoundaryDistancePx": 4,
+    "id": "contour-point/fbbcb851cdbed487734d920d7895aef02d6d4401d0bc055bc5b0646c1083ea34",
+    "basis": "rest-svg-contour-geometry",
+    "sourceRevision": 8,
+    "sourceFingerprint": "fc243b9a449e172c7380f6e9e532782e8ef39009bc6557ea142a1e9eb5d28f7d",
+    "grid": {
+      "x": 0,
+      "y": 0,
+      "w": 864,
+      "h": 864,
+      "step": 0.14814814814814814
+    }
+  },
+  "selected": 12,
+  "recheckedContribution": {
+    "lost": 39860,
+    "added": 0,
+    "changed": 0
+  }
+}
