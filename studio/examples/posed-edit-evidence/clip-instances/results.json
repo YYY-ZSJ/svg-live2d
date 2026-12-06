@@ -1,0 +1,410 @@
+[
+  {
+    "paint": "native-path-25",
+    "plainClick": [
+      "native-path-25"
+    ],
+    "clipPick": {
+      "id": "tassel-backing",
+      "instance": {
+        "owner": "native-path-25",
+        "member": "articulated-contour"
+      },
+      "point": 178,
+      "node": {
+        "x": 243.131591796875,
+        "y": 150.9595947265625,
+        "cmd": "L",
+        "kind": "point",
+        "segment": 147,
+        "role": "end"
+      }
+    },
+    "drag": {
+      "selection": {
+        "id": "tassel-backing",
+        "instance": {
+          "owner": "native-path-25",
+          "member": "articulated-contour"
+        },
+        "point": 178,
+        "node": {
+          "x": 243.131591796875,
+          "y": 150.9595947265625,
+          "cmd": "L",
+          "kind": "point",
+          "segment": 147,
+          "role": "end"
+        }
+      },
+      "screenErrorPx": 5.160928542384034e-06,
+      "writtenErrorPx": 5.160928542384034e-06,
+      "before": [
+        243.131591796875,
+        150.9595947265625
+      ],
+      "after": [
+        248.77636186866317,
+        148.6496307816304
+      ]
+    },
+    "times": [
+      0,
+      0.375,
+      1.5,
+      2
+    ],
+    "sameCameraChanges": [
+      {
+        "max": 242,
+        "over2": 20,
+        "over8": 16,
+        "mean": 0.007455447778028423
+      },
+      {
+        "max": 229,
+        "over2": 20,
+        "over8": 16,
+        "mean": 0.006682833295736521
+      },
+      {
+        "max": 255,
+        "over2": 21,
+        "over8": 16,
+        "mean": 0.007540040604556733
+      },
+      {
+        "max": 242,
+        "over2": 20,
+        "over8": 16,
+        "mean": 0.007455447778028423
+      }
+    ],
+    "reopenedMax": {
+      "editor": 0,
+      "player": 0
+    }
+  },
+  {
+    "paint": "g4650",
+    "plainClick": [
+      "path4644"
+    ],
+    "clipPick": {
+      "id": "path4618",
+      "instance": {
+        "owner": "g4650",
+        "member": "path4618"
+      },
+      "point": 3,
+      "node": {
+        "x": 0.06,
+        "y": 276.94,
+        "cmd": "H",
+        "kind": "point",
+        "segment": 3,
+        "role": "end"
+      }
+    },
+    "drag": {
+      "selection": {
+        "id": "path4618",
+        "instance": {
+          "owner": "g4650",
+          "member": "path4618"
+        },
+        "point": 3,
+        "node": {
+          "x": 0.06,
+          "y": 276.94,
+          "cmd": "H",
+          "kind": "point",
+          "segment": 3,
+          "role": "end"
+        }
+      },
+      "screenErrorPx": 3.5732888589589546e-05,
+      "writtenErrorPx": 3.5732888599155625e-05,
+      "before": [
+        0.06,
+        276.94
+      ],
+      "after": [
+        65.96842207859157,
+        262.4082257196005
+      ]
+    },
+    "times": [
+      0,
+      0.375,
+      1.5,
+      4
+    ],
+    "sameCameraChanges": [
+      {
+        "max": 255,
+        "over2": 1922,
+        "over8": 1919,
+        "mean": 1.7816934520368444
+      },
+      {
+        "max": 255,
+        "over2": 1922,
+        "over8": 1919,
+        "mean": 1.7816934520368444
+      },
+      {
+        "max": 255,
+        "over2": 1922,
+        "over8": 1919,
+        "mean": 1.7816934520368444
+      },
+      {
+        "max": 255,
+        "over2": 1922,
+        "over8": 1919,
+        "mean": 1.7816934520368444
+      }
+    ],
+    "reopenedMax": {
+      "editor": 0,
+      "player": 0
+    }
+  },
+  {
+    "paint": "second",
+    "plainClick": [
+      "second"
+    ],
+    "clipPick": {
+      "id": "source",
+      "instance": {
+        "owner": "second",
+        "member": "member"
+      },
+      "point": 0,
+      "node": {
+        "x": 0,
+        "y": 0,
+        "cmd": "M",
+        "kind": "point",
+        "segment": 0,
+        "role": "end"
+      }
+    },
+    "drag": {
+      "selection": {
+        "id": "source",
+        "instance": {
+          "owner": "second",
+          "member": "member"
+        },
+        "point": 0,
+        "node": {
+          "x": 0,
+          "y": 0,
+          "cmd": "M",
+          "kind": "point",
+          "segment": 0,
+          "role": "end"
+        }
+      },
+      "screenErrorPx": 7.60144571841829e-06,
+      "writtenErrorPx": 7.601445656292479e-06,
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0.03410297088203307,
+        0.020254055898175805
+      ]
+    },
+    "times": [
+      0,
+      0.375,
+      1.5,
+      4
+    ],
+    "sameCameraChanges": [
+      {
+        "max": 255,
+        "over2": 370,
+        "over8": 345,
+        "mean": 1.3633333333333333
+      },
+      {
+        "max": 255,
+        "over2": 370,
+        "over8": 345,
+        "mean": 1.3633333333333333
+      },
+      {
+        "max": 255,
+        "over2": 370,
+        "over8": 345,
+        "mean": 1.3633333333333333
+      },
+      {
+        "max": 255,
+        "over2": 370,
+        "over8": 345,
+        "mean": 1.3633333333333333
+      }
+    ],
+    "reopenedMax": {
+      "editor": 0,
+      "player": 0
+    },
+    "nativeEdges": {
+      "first": [
+        {
+          "hits": [
+            "first",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              146,
+              166,
+              188
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "hits": [
+            "first",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              146,
+              166,
+              188
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "hits": [
+            "first",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              146,
+              166,
+              188
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "hits": [
+            "first",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              146,
+              166,
+              188
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "second": [
+        {
+          "hits": [
+            "second",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              252,
+              149,
+              48
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "hits": [
+            "second",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              252,
+              149,
+              48
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "hits": [
+            "second",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              252,
+              149,
+              48
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "hits": [
+            "second",
+            "native-svg-1"
+          ],
+          "pixels": [
+            [
+              252,
+              149,
+              48
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

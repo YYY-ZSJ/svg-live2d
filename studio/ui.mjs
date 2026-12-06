@@ -26,7 +26,8 @@ import {mountTransferPanel} from './keyform-transfer-panel.mjs';
 import {mountCrossingPanel} from './crossing-panel.mjs';
 import {effectiveStyle} from './vector-style.mjs';
 import {mountVectorPanel} from './vector-panel.mjs';
-import {mountPosedPathHandle,nearestPosedEndpoint} from './posed-path-handle.mjs';
+import {mountPosedPathHandle,nearestPosedEndpoint,pointSpace} from './posed-path-handle.mjs';
+import {clipContourCandidates,clipLocalMap} from './clip-instance.mjs';
 import {mountModelingPanel} from './modeling-panel.mjs';
 import {pickedSource} from './skin-surface.mjs';
 import {mountMotionPanel} from './motion-panel.mjs';
@@ -58,7 +59,7 @@ const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
 const notify=text=>{$('msg').textContent=text;};
 const indicator=workspaceIndicator($('viewLabel'));
-const stageHandle=editor&&mountPosedPathHandle({handle:$('handle'),button:$('editMode'),commit:dispatch,select:selectPath,notify,
+const stageHandle=editor&&mountPosedPathHandle({handle:$('handle'),button:$('editMode'),commit:dispatch,select:(id,i)=>setSelection([id],i),notify,
   fields:([x,y])=>{$('px').value=+x.toFixed(4);$('py').value=+y.toFixed(4);}});
 const voice=performanceAudio(notify);
 const review=reviewClock();
@@ -176,13 +177,14 @@ function showSelection(state){
 }
 function setSelection(ids,point=0,guard={}) {
   const command={...guard,op:'selection.set',ids,point};
+  if(command.clipInstance)clipLocalMap(drawing.svg,ids.at(-1),command.clipInstance);
   if(sendLive)return sendLive(command);
   if(command.expectRevision!==undefined&&command.expectRevision!==session.model.revision)throw Error('工程版本冲突');
   const state=writeSelection(session.model,session.index,command);
   showSelection(state);return state;
 }
 function selectPath(id,index=0) {
-  return setSelection([id],index);
+  return setSelection([id],index,{clipInstance:null});
 }
 function pick(id,extend){
   if(!extend)return selectPath(id);
@@ -193,11 +195,16 @@ function stageGeometry(){
     report=drawing.draw(report.pose,{...displayOptions,inspectGeometry:true});
   return report;
 }
+function clipContours(paint,point){
+  const pose=stageGeometry();
+  return clipContourCandidates(drawing.svg,session.index,paint,point,(id,instance)=>pointSpace(drawing.svg,id,pose,instance));
+}
 function updateHandle(){
   if(!stageHandle)return;
+  if(document.getElementById('pickClipContour')?.getAttribute('aria-pressed')==='true'){stageHandle.refresh(null);return;}
   const path=showHandle&&!playing&&!draftModel&&activePath(),d=path&&path[1].d,point=d&&pointsOf(d)[pointIndex];
   if(!point||!report){stageHandle.refresh(null);return;}
-  stageHandle.refresh({svg:drawing.svg,id:selected,index:pointIndex,d,point,revision:session.model.revision,frame:stageGeometry()});
+  stageHandle.refresh({svg:drawing.svg,id:selected,index:pointIndex,d,point,revision:session.model.revision,frame:stageGeometry(),clipInstance:readSelection(session.model,session.index).clipInstance});
 }
 function inspector(){
   const path=activePath(),pts=path?pointsOf(path[1].d):[];
@@ -301,7 +308,11 @@ $('export').onclick=()=>saveAs(session.model.title+'.svg',svgXml(session.model.s
 $('undo').onclick=safe(()=>dispatch({op:'undo'}));$('redo').onclick=safe(()=>dispatch({op:'redo'}));
 $('surface').onchange=refreshDepth;
 $('applyDepth').onclick=safe(()=>dispatch({op:'surface-depth',id:$('surface').value,value:$('depth').valueAsNumber}));
-$('editMode').onclick=()=>{showHandle=!showHandle;$('editMode').setAttribute('aria-pressed',showHandle);$('editMode').textContent=showHandle?'隐藏控制点':'显示控制点';updateHandle();};
+const clipPick=document.createElement('button');clipPick.id='pickClipContour';clipPick.textContent='定位裁剪边界';clipPick.hidden=true;
+clipPick.title='点击角色上的着色区域，选取最近的原生裁剪路径';clipPick.setAttribute('aria-pressed','false');
+if(editor)$('editMode').after(clipPick);
+clipPick.onclick=()=>{clipPick.setAttribute('aria-pressed',clipPick.getAttribute('aria-pressed')!=='true');updateHandle();};
+$('editMode').onclick=()=>{showHandle=!showHandle;$('editMode').setAttribute('aria-pressed',showHandle);$('editMode').textContent=showHandle?'隐藏控制点':'显示控制点';clipPick.hidden=!showHandle;clipPick.setAttribute('aria-pressed','false');updateHandle();};
 $('point').onchange=safe(()=>setSelection(getSelection(),parseInt($('point').value)||0));
 $('applyPoint').onclick=safe(()=>dispatch({op:'point',id:selected,index:pointIndex,x:$('px').valueAsNumber,y:$('py').valueAsNumber}));
 $('applyStyle').onclick=safe(()=>dispatch({op:'style',id:selected,name:'fill',value:$('fill').value.trim()}));
@@ -312,6 +323,14 @@ $('drawing').onclick=safe(e=>{
   const id=pickedSource(drawing.svg,e,session.index,showHandle&&!draftModel&&!multi);
   if(!id)return;
   const path=session.index.get(id);
+  if(showHandle&&!draftModel&&!multi&&(e.altKey||clipPick.getAttribute('aria-pressed')==='true')){
+    const point=[e.clientX,e.clientY],candidate=clipContours(id,point)[0];
+    if(!candidate||candidate.issue){notify(candidate?.issue??'此着色区域没有可定位的原生路径裁剪');return;}
+    clipPick.setAttribute('aria-pressed','false');
+    const {owner,member,source}=candidate,clipInstance={owner,member},d=session.index.get(source)[1].d;
+    const endpoint=nearestPosedEndpoint(drawing.svg,source,d,stageGeometry(),point,clipInstance);
+    return setSelection([source],endpoint,{clipInstance});
+  }
   if(showHandle&&!draftModel&&!multi&&path?.[0]==='path')
     return selectPath(id,nearestPosedEndpoint(drawing.svg,id,path[1].d,stageGeometry(),[e.clientX,e.clientY]));
   return pick(id,multi);
@@ -366,7 +385,7 @@ window.studio={dispatch,reviewStructure:id=>inspectStructure(session.model,id),i
   sourceStroke:query=>inspectSourceStrokes(draftModel??session.model,query),
   recovery:recovery?{list:recovery.list,flush:recovery.flush,restore:async id=>loadProject(await recovery.open(id)),remove:recovery.remove}:document.body.dataset.live==='true'?{previous:previousLiveProject}:null,
   preview:(values,options={})=>{pause();return display({...session.model.pose,...checkedPose(session.model.rig,values)},{...options,previewPose:true});},
-  select:selectPath,getSelection,setSelection,boxSelection:(rect,options)=>boxSelection(session.model,session.index,rect,options),
+  select:selectPath,getSelection,setSelection,clipContours,boxSelection:(rect,options)=>boxSelection(session.model,session.index,rect,options),
   propertiesAt:seconds=>propertiesAt(draftModel??session.model,seconds),
   physicsAt:seconds=>physicsAt(draftModel??session.model,seconds),
   eventsBetween:(a,b,options)=>motionEventsBetween(draftModel??session.model,a,b,options),source:()=>svgXml(session.model.source.svg)};
@@ -382,6 +401,7 @@ if(document.body.dataset.live==='true'){
     },
     selection:state=>{
       session.model.workspace={...session.model.workspace,selection:state.ids,selected:state.ids.at(-1)??null,selectionRevision:state.sequence,point:state.point};
+      if(state.clipInstance)session.model.workspace.clipInstance=state.clipInstance;else delete session.model.workspace.clipInstance;
       showSelection(state);
     },
     transport:(c,initial)=>{

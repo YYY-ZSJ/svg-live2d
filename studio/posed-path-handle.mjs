@@ -1,5 +1,6 @@
 import {inverseSurfaceMap,materialPoint,posedSurfacePoint} from './exposure-mesh.mjs';
 import {pointsOf} from './path-data.mjs';
+import {clipLocalMap} from './clip-instance.mjs';
 
 const project=(matrix,[x,y])=>{
   const p=new DOMPoint(x,y).matrixTransform(matrix);
@@ -9,7 +10,13 @@ const project=(matrix,[x,y])=>{
 
 // Each mesh observation maps its material into the root SVG coordinates of its source
 // instance. A surrounding mesh then samples that posed result in its own bind space.
-function pointSpace(svg,id,observation) {
+export function pointSpace(svg,id,observation,instance) {
+  if(instance){
+    const local=clipLocalMap(svg,id,instance),owner=pointSpace(svg,instance.owner,observation);
+    return {screen:p=>owner.screen(project(local,p)),inverse(){
+      const fromScreen=owner.inverse(),inverse=local.inverse();return p=>project(inverse,fromScreen(p));
+    }};
+  }
   const node=svg.getElementById(id);
   if(!node||node.closest('defs,symbol,pattern,marker,mask,clipPath'))throw Error('此源对象需要选择绘制实例');
   const {meshes,folded}=observation.modeling,screen=svg.getScreenCTM(),stack=[];
@@ -44,9 +51,9 @@ function pointSpace(svg,id,observation) {
 }
 
 // The pointer is compared to projected authored endpoints, including paths with relative SVG commands.
-export function nearestPosedEndpoint(svg,id,d,frame,client) {
+export function nearestPosedEndpoint(svg,id,d,frame,client,instance) {
   let space;
-  try{space=pointSpace(svg,id,frame);}catch{return 0;}
+  try{space=pointSpace(svg,id,frame,instance);}catch{return 0;}
   let best=Infinity,index=0;
   pointsOf(d).forEach((p,i)=>{
     if(p.role!=='end')return;
@@ -62,7 +69,7 @@ export function mountPosedPathHandle({handle,button,fields,commit,select,notify}
   const hint=document.createElement('output');
   hint.hidden=true;hint.setAttribute('aria-live','polite');button.parentElement.after(hint);
   handle.setAttribute('vector-effect','non-scaling-stroke');
-  button.title='暂停后点击角色路径可选最近的端点，再拖动控制点修改原稿';
+  button.title='暂停后点击角色路径选取端点。按 Alt 点击着色对象可定位其裁剪边界';
   const sourceTip=reason=>{hint.hidden=false;hint.textContent=reason+'。可在「路径节点与分段」编辑原稿。';};
   let state,drag,space,displayed;
   function show(screen){
@@ -74,7 +81,7 @@ export function mountPosedPathHandle({handle,button,fields,commit,select,notify}
     state=next;space=null;hint.hidden=true;handle.style.display='none';
     if(!next)return;
     try{
-      space=pointSpace(next.svg,next.id,next.frame);
+      space=pointSpace(next.svg,next.id,next.frame,next.clipInstance);
       displayed=space.screen([next.point.x,next.point.y]);show(displayed);
     }catch(e){space=null;sourceTip(e.message);}
   }
@@ -83,12 +90,13 @@ export function mountPosedPathHandle({handle,button,fields,commit,select,notify}
     e.preventDefault();
     try{
       const {id,index,revision,frame,point}=state;
-      drag={id,index,revision,frame,point,pointer:e.pointerId,screen:displayed,client:[e.clientX,e.clientY],source:space.inverse()};
+      drag={id,index,revision,frame,point,instance:state.clipInstance,pointer:e.pointerId,screen:displayed,client:[e.clientX,e.clientY],source:space.inverse()};
       handle.setPointerCapture(e.pointerId);
     }catch(err){drag=null;sourceTip(err.message);}
   };
   function current(d) {
-    return state&&state.id===d.id&&state.index===d.index&&state.revision===d.revision&&state.frame===d.frame;
+    return state&&state.id===d.id&&state.index===d.index&&state.revision===d.revision&&state.frame===d.frame&&
+      state.clipInstance?.owner===d.instance?.owner&&state.clipInstance?.member===d.instance?.member;
   }
   function position(e,d){
     if(!current(d))throw Error('姿态、选区或源路径已变化，请重新拖动');
