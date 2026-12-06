@@ -1,6 +1,7 @@
 import {pathSegments,serializeSegments} from './path-data.mjs';
 import {at,invert} from './geometry.mjs';
 import {cutBezier} from './path-topology.mjs';
+import {combinedCubic} from './exposure-cubic-span.mjs';
 
 const sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const add=(a,b,t)=>a.map((x,i)=>x+t*b[i]);
@@ -117,16 +118,25 @@ export function contourCandidates(d,roi,backToMaterial,pitch,mode='adaptive'){
   const inside=polygonContainsAll(roi.map(p=>at(backToMaterial,p)));
   const tol=pitch*.2*Math.max(Math.hypot(...backToMaterial.slice(0,2)),Math.hypot(...backToMaterial.slice(2,4)));
   const candidates=[];
+  const sourceSpan=mode==='source-span';
   for(const [ri,ring] of rings.entries()){
     const within=ring.map(s=>s.type!=='A'&&hull(s).every(inside));
     if(within.every(Boolean)){
-      if(!corner&&rings.length>1)candidates.push({method:'enclosed-void',d:dropRing(d,rings,ri),ring:ri});
+      if(!corner&&!sourceSpan&&rings.length>1)candidates.push({method:'enclosed-void',d:dropRing(d,rings,ri),ring:ri});
       continue;
     }
     for(let i=0;i<ring.length;i++){
       if(!within[i]||within[(i+ring.length-1)%ring.length])continue;
       let n=1;while(within[(i+n)%ring.length])n++;
       const result=notch(ring,i,n,tol,corner,toBack);if(!result)continue;
+      if(sourceSpan){
+        const rest=result.remaining,joined=combinedCubic(rest.at(-1),result.d,rest[0],toBack,pitch);
+        if(!joined||rest.length<2||!hull(result.d).every(inside))continue;
+        const {curve,...proof}=joined,replacement=[curve,...rest.slice(1,-1)];
+        candidates.push({method:'two-sided-polynomial',representation:'source-span',agreement:result.error,...proof,
+          d:pathOf(rings.map((r,j)=>j===ri?replacement:r)),ring:ri,start:i,removed:n,extensions:result.extensions,newSpans:1});
+        continue;
+      }
       const gap=corner?{pieces:result.pieces,worst:0}:refine?refinedGap(result.d,toBack,pitch):{pieces:[result.d],worst:null};
       if(!gap||!gap.pieces.every(piece=>hull(piece).every(inside)))continue;
       const replacement=[...gap.pieces,...result.remaining];
@@ -137,6 +147,11 @@ export function contourCandidates(d,roi,backToMaterial,pitch,mode='adaptive'){
     }
   }
   return candidates;
+}
+
+export function contourModeFor(rule,refine){
+  if(rule.contourMode==='corner'||rule.contourMode==='source-span')return rule.contourMode;
+  return refine?'adaptive':'unsplit';
 }
 export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial,otherVisibility=null,strokeChanged=null){
   let added=0,witnessed=0,alwaysOtherForeground=0,strokeCells=0;

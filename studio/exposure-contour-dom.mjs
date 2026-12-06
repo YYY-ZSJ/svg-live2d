@@ -1,4 +1,4 @@
-import {contourCandidates,witnessedAdditions} from './exposure-contour.mjs';
+import {contourCandidates,contourModeFor,witnessedAdditions} from './exposure-contour.mjs';
 import {nativePaintFrame} from './exposure-paint.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 
@@ -17,8 +17,8 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   const ctx=svg.ownerDocument.createElement('canvas').getContext('2d'),stroked=css.stroke!=='none'&&css.strokeWidth!=='0px';
   if(stroked&&!setSourceStroke(ctx,css))return {withheld:'此衣纹的描边材质、虚线或变换需单独确认，当前可核对同一路径上的实色实线'};
   const outline=rule.outline?svg.getElementById(rule.outline):null;
-  const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,rule.contourMode==='corner'?'corner':refine?'adaptive':'unsplit');
-  if(!choices.length)return {withheld:'缺口两端没有相互吻合的曲线证据，或没有完整的内孔'};
+  const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,contourModeFor(rule,refine));
+  if(!choices.length)return {withheld:rule.contourMode==='source-span'?'两侧相邻段与缺口不能在采样误差内还原为同一条三次曲线':'缺口两端没有相互吻合的曲线证据，或没有完整的内孔'};
   if(choices.length>16)return {withheld:'局部候选过多，请收紧接触多边形'};
   const fill=css.fillRule,original=new Path2D(prior);
   const accepts=path=>(x,y)=>ctx.isPointInPath(path,x,y,fill);

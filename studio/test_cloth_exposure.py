@@ -38,9 +38,16 @@ def confirm_in_panel(page,spec):
     if spec.get('outline'):page.locator('[data-e="outline"]').fill(spec['outline'])
     page.locator('[data-e="contour"]' if spec['coverage']=='material-contour' else '[data-e="bridge"]').check()
     if spec.get('contourMode')=='corner':page.locator('[data-e="corner"]').check()
+    if spec.get('contourMode')=='source-span':page.locator('[data-e="source-span"]').check()
     if spec.get('paintFrame')=='keep-visible':page.locator('[data-e="paint-frame"]').check()
     page.locator('[data-e="analyze"]').click();page.locator('[data-e="apply"]:enabled').wait_for()
     preview=page.locator('[data-e="result"]').inner_text()
+    if spec.get('contourMode')=='source-span':
+        before=page.evaluate('studio.source()')
+        page.locator('[data-e="source-span"]').uncheck();page.locator('[data-e="apply"]').click()
+        page.wait_for_function("document.querySelector('#msg').textContent.includes('接触条件已修改')")
+        assert before==page.evaluate('studio.source()')
+        page.locator('[data-e="source-span"]').check()
     page.locator('[data-e="apply"]').click();page.wait_for_function('studio.snapshot().exposures?.length===1')
     assert page.evaluate('studio.snapshot().exposures[0].rule.coverage')==spec['coverage']
     return preview

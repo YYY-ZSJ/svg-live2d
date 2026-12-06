@@ -55,6 +55,8 @@ Niabot 的渐透明袖褶和 stilg4r 的围巾色带都保留了作者的完整�
 
 当两条原生直边之间存在已确认的单一折角，可在同一面板勾选折角，或传入 `contourMode:"corner"`。顶点由两侧的前向射线求交得到。程序核对原有接触区域、动作证据及默认画面；五度以内的近似平行方向、反向求交和曲边均会拒判。[第四作者披风的首测与局部确认](examples/exposure-evidence/cloth/cape/README.md)
 
+原生轮廓能在同一条源路径上延续填色和实色实线，检查描边两侧是否也落在确认过的遮挡内。若作者能确认缺口两侧原属同一条三次贝塞尔曲线，可在面板勾选该项，或向 `studio.exposure` 传入 `coverage:"material-contour"` 和 `contourMode:"source-span"`。该选项会复核相邻段的全部控制点并检查默认成品。预览报告含后件坐标下的几何误差，确认后可撤销并恢复原来的源分段。[复杂衣料的三个条件与操作实例](examples/exposure-evidence/cloth/patterned-kimono/README.md)
+
 原生轮廓补全直接使用原填色路径的图案或渐变。面板显示材质 ID 以及是否依赖对象包围框，确认记录保存有效的平铺单位、图案内容单位和视口依据。对使用对象包围框且修后包围框改变的材质，检查会提示先固定材质坐标；使用用户单位或补全后包围框相同的材质继续作运动与静止像素检查。图案可通过局部 `href` 继承。当源缺口之后还有以相对 `m` 开头的子路径，内孔补全也会保留下一子路径原来的位置。[五种半透明材质、旋转反例和逐帧回放](examples/exposure-evidence/cloth/paint-frames/README.md)
 
 当轮廓包围框变化、并希望保留修前的纹样位置时，勾选「固定可见材质坐标」或给显露规则传入 `paintFrame:"keep-visible"`。补全会为这条路径生成引用原材质的独立渐变或图案，保存用于换算的源框。撤销和移除修正会恢复原始路径及填色样式。全图静止像素检查与姿态采样继续生效。[可运行命令、可编辑样例及两种完整轮廓的实测差异](examples/exposure-evidence/cloth/paint-frames/fixed/README.md)

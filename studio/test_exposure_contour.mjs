@@ -10,6 +10,7 @@ import {blankProject} from './project-settings.mjs';
 import {exposureFingerprint} from './exposure-input.mjs';
 import {classifyExposure} from './exposure-grid.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
+import {combinedCubic} from './exposure-cubic-span.mjs';
 
 const cubic=p=>({type:'C',command:'C',from:p[0],c1:p[1],c2:p[2],end:p[3]});
 const format=p=>p.join(' ');
@@ -52,6 +53,25 @@ test('adaptive pieces use the registered material pitch, keep prior curves and d
   assert.deepEqual(contourCandidates(d,[[3,1],[9,1],[6,3],[9,7],[3,7]],unit,.05),[]);
   assert.deepEqual(contourCandidates('M0 0L4 0L7 4',roi,unit,.2),[]);
   assert.equal(contourCandidates(d,roi,unit,.05,'unsplit')[0].newSpans,1);
+});
+
+test('a confirmed original cubic must explain every retained control in the material sampling space',()=>{
+  const {d,roi,parent}=damagedCurve();
+  const [left,tail]=cutBezier(parent,.3),[gap,right]=cutBezier(tail,.3/.7);
+  for(const local of [unit,[0,-2,.5,0,8,-7]]){
+    const s=[left,gap,right].map(p=>cubic(p.map(q=>at(local,q))));
+    const joined=combinedCubic(...s,invert(local),.05);
+    assert.ok(joined.maxControlDeviationInBack<1e-10);
+    const bad=structuredClone(s);bad[2].c2[1]+=.12;
+    assert.equal(combinedCubic(...bad,invert(local),.05),null);
+    const cusp=structuredClone(s);cusp[0].c2=cusp[0].end;
+    assert.equal(combinedCubic(...cusp,invert(local),.05),null);
+  }
+  const [candidate]=contourCandidates(d,roi,unit,.05,'source-span');
+  assert.equal(candidate.representation,'source-span');
+  const reconstructed=pathSegments(candidate.d)[1];
+  for(const t of [0,.21,.65,.96,1])
+    assert.ok(Math.hypot(...segmentPoint(reconstructed,t).map((v,i)=>v-segmentPoint(cubic(parent),t)[i]))<1e-7);
 });
 
 test('a locally confirmed corner uses forward intersections of stable straight sides',()=>{

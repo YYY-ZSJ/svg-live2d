@@ -2,7 +2,7 @@ import {nodePath,setValue,listSplice} from './change-data.mjs';
 import {validNewId,assertCanRemove} from './vector-references.mjs';
 import {pointsOf} from './path-data.mjs';
 import {exposureFingerprint} from './exposure-input.mjs';
-import {contourCandidates} from './exposure-contour.mjs';
+import {contourCandidates,contourModeFor} from './exposure-contour.mjs';
 import {topologyRebinds} from './vector-topology-binding.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 import {pinContourPaint,releaseContourPaint} from './exposure-paint-change.mjs';
@@ -42,6 +42,7 @@ export function validateExposure(model,index) {
     if(record.contour&&(!['enclosed-void','two-sided-polynomial','confirmed-line-corner'].includes(record.contour.evidence?.method)||
         typeof record.contour.beforeD!=='string'||typeof record.contour.d!=='string'||r.coverage!=='material-contour'))throw Error('源材质轮廓记录无效');
     if(record.contour?.evidence.method==='confirmed-line-corner'&&r.contourMode!=='corner')throw Error('此折角缺少局部结构确认');
+    if(record.contour&&(record.contour.evidence.representation==='source-span')!==(r.contourMode==='source-span'))throw Error('此合并曲段与同一来源曲线的确认不符');
     const pin=record.contour?.fixedPaint;
     if(pin&&(r.paintFrame!=='keep-visible'||pin.node?.[1]?.id!==r.id+'-completion-paint'||!record.objects.includes(pin.node[1].id)||
        !['fill','style'].includes(pin.attribute)||typeof pin.after!=='string'||pin.before!==null&&typeof pin.before!=='string'))throw Error('原材质参考记录不完整');
@@ -106,10 +107,13 @@ export function planExposure(model,index,cmd) {
     if(r.coverage!=='material-contour'||target!==r.material||beforeD!==index.get(target)[1].d||
        !Array.isArray(backToMaterial)||backToMaterial.length!==6||!backToMaterial.every(Number.isFinite)||
        !Number.isFinite(c.grid?.unitsPerPixel)||c.grid.unitsPerPixel<=0)throw Error('源材质轮廓与候选不一致');
-    const mode=r.contourMode==='corner'?'corner':evidence?.representation==='gap-only'?'unsplit':'adaptive';
+    const mode=contourModeFor(r,evidence?.representation!=='gap-only');
+    if((evidence?.representation==='source-span')!==(mode==='source-span'))throw Error('请确认缺口两侧来自同一条三次曲线');
     const match=contourCandidates(beforeD,r.roi,backToMaterial,c.grid.unitsPerPixel,mode).find(row=>row.d===d&&row.method===evidence?.method);
     if(!match)throw Error('候选轮廓无法由当前源路径的两侧证据复算');
-    record.contour={beforeD,d,evidence,...(c.proposal.paintBinding?{paintBinding:c.proposal.paintBinding}:{})};
+    const verified=mode==='source-span'?{...evidence,maxControlDeviationInBack:match.maxControlDeviationInBack,
+      controlToleranceInBack:match.controlToleranceInBack}:evidence;
+    record.contour={beforeD,d,evidence:verified,...(c.proposal.paintBinding?{paintBinding:c.proposal.paintBinding}:{})};
     changes.push(changePath(model,index,target,beforeD,d));
     if(c.proposal.paintBox){
       const pin=pinContourPaint(model,index,r,c.proposal);

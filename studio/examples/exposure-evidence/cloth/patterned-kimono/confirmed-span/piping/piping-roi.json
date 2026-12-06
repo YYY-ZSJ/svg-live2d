@@ -1,0 +1,1810 @@
+{
+  "rule": {
+    "id": "cloth-contact",
+    "back": "reviewed-garment",
+    "front": "moving-detail",
+    "material": "path3054",
+    "roi": [
+      [
+        797.99,
+        711.0
+      ],
+      [
+        819.99,
+        711.0
+      ],
+      [
+        819.99,
+        733.0
+      ],
+      [
+        797.99,
+        733.0
+      ]
+    ],
+    "resolution": 120,
+    "times": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0,
+      1.125,
+      1.25,
+      1.375,
+      1.5,
+      1.625,
+      1.75,
+      1.875,
+      2.0
+    ],
+    "evidence": "原作者黑衣 path3021 的雕空图案位于白色嵌片 path3054 之前，后方有青色布底 path3037；固定黑衣，白嵌片向右18、向上6个原图单位再返回。沿真实黑衣覆盖区留出嵌片的外轮廓。",
+    "coverage": "material-bridge"
+  },
+  "view": {
+    "id": "roi",
+    "view": [
+      90.88,
+      824.03,
+      64,
+      64
+    ],
+    "width": 256,
+    "height": 256
+  },
+  "summary": {
+    "Missing": {
+      "displayMismatchFraction": {
+        "value": 0.11195764462809918,
+        "time": 0.875
+      },
+      "largestConnectedHole": {
+        "value": 655,
+        "time": 0.875
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 667,
+        "time": 0.875
+      },
+      "withinAreaAndBinaryHole": false,
+      "withinAreaAndSoftAlphaDeficit": false
+    },
+    "Previous": {
+      "displayMismatchFraction": {
+        "value": 0.06740702479338843,
+        "time": 1.0
+      },
+      "largestConnectedHole": {
+        "value": 54,
+        "time": 0.625
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 11,
+        "time": 0.75
+      },
+      "withinAreaAndBinaryHole": false,
+      "withinAreaAndSoftAlphaDeficit": false
+    },
+    "Inferred": {
+      "displayMismatchFraction": {
+        "value": 0.04519628099173554,
+        "time": 1.0
+      },
+      "largestConnectedHole": {
+        "value": 1,
+        "time": 1.0
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 106,
+        "time": 1.0
+      },
+      "withinAreaAndBinaryHole": false,
+      "withinAreaAndSoftAlphaDeficit": false
+    },
+    "NativeContour": {
+      "displayMismatchFraction": {
+        "value": 0.0,
+        "time": 0.0
+      },
+      "largestConnectedHole": {
+        "value": 0,
+        "time": 0.0
+      },
+      "largestConnectedAlphaDeficit": {
+        "value": 0,
+        "time": 0.0
+      },
+      "withinAreaAndBinaryHole": true,
+      "withinAreaAndSoftAlphaDeficit": true
+    }
+  },
+  "frames": [
+    {
+      "time": 0.0,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.125,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.375,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.625,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 251,
+        "displayMismatchFraction": 0.03241219008264463,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 121,
+        "largestConnectedHole": 121,
+        "opaqueReferenceMissing": 121,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 75,
+        "largestConnectedAlphaDeficit": 75,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 34,
+        "displayMismatchByCause": {
+          "shapeEdge": 140,
+          "paintAlpha": 0,
+          "colorOnly": 74,
+          "outsideNewExposure": 37
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 177,
+        "displayMismatchFraction": 0.022856404958677686,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 54,
+        "largestConnectedHole": 54,
+        "opaqueReferenceMissing": 54,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 15,
+        "largestConnectedAlphaDeficit": 4,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 64,
+        "displayMismatchByCause": {
+          "shapeEdge": 84,
+          "paintAlpha": 0,
+          "colorOnly": 81,
+          "outsideNewExposure": 12
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 177,
+        "displayMismatchFraction": 0.022856404958677686,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 23,
+        "displayMismatchByCause": {
+          "shapeEdge": 23,
+          "paintAlpha": 0,
+          "colorOnly": 142,
+          "outsideNewExposure": 12
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 731,
+        "displayMismatchFraction": 0.09439566115702479,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 554,
+        "largestConnectedHole": 554,
+        "opaqueReferenceMissing": 554,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 491,
+        "largestConnectedAlphaDeficit": 491,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 38,
+        "displayMismatchByCause": {
+          "shapeEdge": 572,
+          "paintAlpha": 0,
+          "colorOnly": 79,
+          "outsideNewExposure": 80
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 242,
+        "displayMismatchFraction": 0.03125,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 70,
+        "largestConnectedHole": 36,
+        "opaqueReferenceMissing": 70,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 32,
+        "largestConnectedAlphaDeficit": 11,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 86,
+        "displayMismatchByCause": {
+          "shapeEdge": 116,
+          "paintAlpha": 0,
+          "colorOnly": 88,
+          "outsideNewExposure": 38
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 241,
+        "displayMismatchFraction": 0.031120867768595042,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 28,
+        "displayMismatchByCause": {
+          "shapeEdge": 28,
+          "paintAlpha": 0,
+          "colorOnly": 175,
+          "outsideNewExposure": 38
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 0.875,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 867,
+        "displayMismatchFraction": 0.11195764462809918,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 655,
+        "largestConnectedHole": 655,
+        "opaqueReferenceMissing": 655,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 667,
+        "largestConnectedAlphaDeficit": 667,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 43,
+        "displayMismatchByCause": {
+          "shapeEdge": 671,
+          "paintAlpha": 46,
+          "colorOnly": 67,
+          "outsideNewExposure": 83
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 366,
+        "displayMismatchFraction": 0.04726239669421488,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 49,
+        "largestConnectedHole": 29,
+        "opaqueReferenceMissing": 49,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 21,
+        "largestConnectedAlphaDeficit": 6,
+        "extraFootprint": 98,
+        "softBoundaryMismatch": 95,
+        "displayMismatchByCause": {
+          "shapeEdge": 176,
+          "paintAlpha": 0,
+          "colorOnly": 125,
+          "outsideNewExposure": 65
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 291,
+        "displayMismatchFraction": 0.03757747933884298,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 59,
+        "largestConnectedAlphaDeficit": 59,
+        "extraFootprint": 5,
+        "softBoundaryMismatch": 32,
+        "displayMismatchByCause": {
+          "shapeEdge": 25,
+          "paintAlpha": 46,
+          "colorOnly": 183,
+          "outsideNewExposure": 37
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 830,
+        "displayMismatchFraction": 0.1071797520661157,
+        "newlyExposed": 1256,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1072,
+        "softReferenceMaterial": 41,
+        "missingFootprint": 598,
+        "largestConnectedHole": 597,
+        "opaqueReferenceMissing": 598,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 653,
+        "largestConnectedAlphaDeficit": 653,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 62,
+        "displayMismatchByCause": {
+          "shapeEdge": 616,
+          "paintAlpha": 79,
+          "colorOnly": 60,
+          "outsideNewExposure": 75
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 522,
+        "displayMismatchFraction": 0.06740702479338843,
+        "newlyExposed": 1256,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1072,
+        "softReferenceMaterial": 41,
+        "missingFootprint": 42,
+        "largestConnectedHole": 27,
+        "opaqueReferenceMissing": 42,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 22,
+        "largestConnectedAlphaDeficit": 6,
+        "extraFootprint": 234,
+        "softBoundaryMismatch": 125,
+        "displayMismatchByCause": {
+          "shapeEdge": 313,
+          "paintAlpha": 0,
+          "colorOnly": 142,
+          "outsideNewExposure": 67
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 350,
+        "displayMismatchFraction": 0.04519628099173554,
+        "newlyExposed": 1256,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1072,
+        "softReferenceMaterial": 41,
+        "missingFootprint": 2,
+        "largestConnectedHole": 1,
+        "opaqueReferenceMissing": 2,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 112,
+        "largestConnectedAlphaDeficit": 106,
+        "extraFootprint": 6,
+        "softBoundaryMismatch": 62,
+        "displayMismatchByCause": {
+          "shapeEdge": 48,
+          "paintAlpha": 74,
+          "colorOnly": 190,
+          "outsideNewExposure": 38
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1256,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1072,
+        "softReferenceMaterial": 41,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.125,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 867,
+        "displayMismatchFraction": 0.11195764462809918,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 655,
+        "largestConnectedHole": 655,
+        "opaqueReferenceMissing": 655,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 667,
+        "largestConnectedAlphaDeficit": 667,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 43,
+        "displayMismatchByCause": {
+          "shapeEdge": 671,
+          "paintAlpha": 46,
+          "colorOnly": 67,
+          "outsideNewExposure": 83
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 366,
+        "displayMismatchFraction": 0.04726239669421488,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 49,
+        "largestConnectedHole": 29,
+        "opaqueReferenceMissing": 49,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 21,
+        "largestConnectedAlphaDeficit": 6,
+        "extraFootprint": 98,
+        "softBoundaryMismatch": 95,
+        "displayMismatchByCause": {
+          "shapeEdge": 176,
+          "paintAlpha": 0,
+          "colorOnly": 125,
+          "outsideNewExposure": 65
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 291,
+        "displayMismatchFraction": 0.03757747933884298,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 59,
+        "largestConnectedAlphaDeficit": 59,
+        "extraFootprint": 5,
+        "softBoundaryMismatch": 32,
+        "displayMismatchByCause": {
+          "shapeEdge": 25,
+          "paintAlpha": 46,
+          "colorOnly": 183,
+          "outsideNewExposure": 37
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1255,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1184,
+        "softReferenceMaterial": 26,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.25,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 731,
+        "displayMismatchFraction": 0.09439566115702479,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 554,
+        "largestConnectedHole": 554,
+        "opaqueReferenceMissing": 554,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 491,
+        "largestConnectedAlphaDeficit": 491,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 38,
+        "displayMismatchByCause": {
+          "shapeEdge": 572,
+          "paintAlpha": 0,
+          "colorOnly": 79,
+          "outsideNewExposure": 80
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 242,
+        "displayMismatchFraction": 0.03125,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 70,
+        "largestConnectedHole": 36,
+        "opaqueReferenceMissing": 70,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 32,
+        "largestConnectedAlphaDeficit": 11,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 86,
+        "displayMismatchByCause": {
+          "shapeEdge": 116,
+          "paintAlpha": 0,
+          "colorOnly": 88,
+          "outsideNewExposure": 38
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 241,
+        "displayMismatchFraction": 0.031120867768595042,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 28,
+        "displayMismatchByCause": {
+          "shapeEdge": 28,
+          "paintAlpha": 0,
+          "colorOnly": 175,
+          "outsideNewExposure": 38
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1252,
+        "uncertainTranslucentForeground": 167,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1252,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.375,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 251,
+        "displayMismatchFraction": 0.03241219008264463,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 121,
+        "largestConnectedHole": 121,
+        "opaqueReferenceMissing": 121,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 75,
+        "largestConnectedAlphaDeficit": 75,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 34,
+        "displayMismatchByCause": {
+          "shapeEdge": 140,
+          "paintAlpha": 0,
+          "colorOnly": 74,
+          "outsideNewExposure": 37
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 177,
+        "displayMismatchFraction": 0.022856404958677686,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 54,
+        "largestConnectedHole": 54,
+        "opaqueReferenceMissing": 54,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 15,
+        "largestConnectedAlphaDeficit": 4,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 64,
+        "displayMismatchByCause": {
+          "shapeEdge": 84,
+          "paintAlpha": 0,
+          "colorOnly": 81,
+          "outsideNewExposure": 12
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 177,
+        "displayMismatchFraction": 0.022856404958677686,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 23,
+        "displayMismatchByCause": {
+          "shapeEdge": 23,
+          "paintAlpha": 0,
+          "colorOnly": 142,
+          "outsideNewExposure": 12
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 1248,
+        "uncertainTranslucentForeground": 166,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 1248,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.5,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 909,
+        "uncertainTranslucentForeground": 83,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 909,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.625,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.75,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 1.875,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    },
+    {
+      "time": 2.0,
+      "Missing": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Previous": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "Inferred": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      },
+      "NativeContour": {
+        "roiPixels": 7744,
+        "displayMismatch": 0,
+        "displayMismatchFraction": 0.0,
+        "newlyExposed": 0,
+        "uncertainTranslucentForeground": 0,
+        "nearTransparentMaterial": 0,
+        "opaqueReferenceMaterial": 0,
+        "softReferenceMaterial": 0,
+        "missingFootprint": 0,
+        "largestConnectedHole": 0,
+        "opaqueReferenceMissing": 0,
+        "softReferenceMissing": 0,
+        "alphaDeficit": 0,
+        "largestConnectedAlphaDeficit": 0,
+        "extraFootprint": 0,
+        "softBoundaryMismatch": 0,
+        "displayMismatchByCause": {
+          "shapeEdge": 0,
+          "paintAlpha": 0,
+          "colorOnly": 0,
+          "outsideNewExposure": 0
+        }
+      }
+    }
+  ]
+}

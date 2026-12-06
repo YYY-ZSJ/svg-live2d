@@ -1,0 +1,115 @@
+{
+  "protocol": "H06 作者三层衣料，首次测试同一路径上的白色嵌片和黑色描边，两个独立显露位置。",
+  "solverHashes": {
+    "exposure-contour.mjs": "28170f9919b71cbcb627bd725e428208db4e868a0ece15c0cb40378c26631066",
+    "exposure-contour-dom.mjs": "1bdabfaf90e04d6f16d7a56b8df9889f1e6cd952672447eb34d8ac3360eb52b5",
+    "exposure.mjs": "8f715f79ed1d3e276c5223e7ee50ab4dc1666a97f4f50cfcafa0e9c68a50ced4",
+    "exposure-commands.mjs": "2c59995d3cbb6810424972e29915310511e04b3319d531041c1d1811a964d8e7",
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967",
+    "exposure-render.mjs": "c911ae288422f29d98b90e330fd88ef0f54c15b7c84179308c2fb2f5481a41c9",
+    "exposure-composition.mjs": "b9ccecadc93a2a504d5d7a2bea9c55411d6d8166e53853f719d5cd0d1d95dbae",
+    "exposure-input.mjs": "10fb9d27ab7c9d10e5e7eb1f4e5455aec472cf9856f815227f7184685109665b",
+    "exposure-transmission.mjs": "933320cbde832a1069525af24011909fa79f4f9b5a52dfb6be230eeaecf99bfa",
+    "exposure-verification.mjs": "b924f607ea696fba44cf42eb9605c7263afc782d3439f06538e629e1ed15d8ee",
+    "path-topology.mjs": "f699a374f961cc0d8e2fd7a24e3d7d5b493ba7bcf13777f98f7d3abe6080d8a7"
+  },
+  "matchesFrozenSolver": false,
+  "materialDependencies": {
+    "exposure-grid.mjs": "eaad8a5f71b5b853029bb212d9034a69e55adb6ba7fa55f40f146f919c7c9b6d",
+    "exposure-outline.mjs": "6623b38d5d922176e56362cf2b4c7ef824f9b1a35298bb533f526581fa9f8967"
+  },
+  "damageIncludesAllPairedOutlines": true,
+  "sourceContainsFullFillOrFullOutline": false,
+  "reviewedBy": "Codex selected source IDs, contact and local motion range from original artwork before first scoring. 原作者黑衣 path3021 的雕空图案位于白色嵌片 path3054 之前，后方有青色布底 path3037；固定黑衣，白嵌片向右18、向上6个原图单位再返回。沿真实黑衣覆盖区留出嵌片的外轮廓。",
+  "candidate": {
+    "method": "two-sided-polynomial",
+    "representation": "source-span",
+    "agreement": 0.0002486944574606769,
+    "maxControlDeviationInBack": 0.00031355428241989364,
+    "controlToleranceInBack": 0.0018333333333333333,
+    "ring": 0,
+    "start": 16,
+    "removed": 3,
+    "extensions": [
+      0.06394968820915102,
+      0.7207927577988165
+    ],
+    "newSpans": 1,
+    "added": 1972,
+    "witnessed": 1877,
+    "alwaysOtherForeground": 0,
+    "changedStrokeCells": 908
+  },
+  "reason": null,
+  "intactCandidate": null,
+  "intactReason": "两侧相邻段与缺口不能在采样误差内还原为同一条三次曲线",
+  "missingUnion": 2380,
+  "condition": "confirmed common cubic span",
+  "pairedOutline": null,
+  "accepted": true,
+  "acceptedInEditor": true,
+  "saveReopenRemoveUndo": true,
+  "sourceVsDamagedNeutral": {
+    "max": 1,
+    "over2": 0,
+    "over8": 0,
+    "mean": 3.6248038074939193e-06
+  },
+  "sourceEditVsDamagedNeutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "wholeRestFromSolver": {
+    "width": 381,
+    "height": 1024,
+    "changedPixels": 0,
+    "maxError": 0
+  },
+  "isolatedPeak": {
+    "pixelsOver8": 0,
+    "meanPremultipliedRgba": 0.000286102294921875,
+    "alphaMae": 0.0,
+    "underdrawn": 0,
+    "overdrawn": 0,
+    "partialAlphaPixelsInReference": 234,
+    "edgePositions": [
+      {
+        "row": 64,
+        "expectedX": 155.5,
+        "observedX": 155.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 76,
+        "expectedX": 157.5,
+        "observedX": 157.5,
+        "absoluteError": 0.0
+      },
+      {
+        "row": 88,
+        "expectedX": 159.5,
+        "observedX": 159.5,
+        "absoluteError": 0.0
+      }
+    ]
+  },
+  "thresholds": {
+    "displayMismatchFraction": {
+      "value": 0.0,
+      "time": 0.0
+    },
+    "largestConnectedHole": {
+      "value": 0,
+      "time": 0.0
+    },
+    "largestConnectedAlphaDeficit": {
+      "value": 0,
+      "time": 0.0
+    },
+    "withinAreaAndBinaryHole": true,
+    "withinAreaAndSoftAlphaDeficit": true
+  }
+}
