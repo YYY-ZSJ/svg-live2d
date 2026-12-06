@@ -1,0 +1,128 @@
+{
+  "operatorSelectedOneRgbCandidate": true,
+  "callerSuppliedFrontDuringWholeRgbSearch": false,
+  "nativeEvidence": {
+    "basis": "native-front-removal",
+    "sourceRevision": 1,
+    "sourceFingerprint": "cd777b4f597df41f3fdb408292a7e5f14587aca7c6fba50df62bb7e4cc4beae7",
+    "reviewId": "8c7a5f75b8e80373e853b18b625902885110dce628e0c3a3de4227316ce5e74c",
+    "front": "test-front",
+    "target": "path12553",
+    "status": "existing-paint",
+    "pixelSize": [
+      520,
+      455
+    ],
+    "bothEndsConnectedAfterLift": true,
+    "connectedAreaInsideFrontPx": 145,
+    "testedCubicSamplesInsideFront": 70,
+    "fractionWithExpectedSource": 0.68571,
+    "inferredCubicPass": false,
+    "nativePixelRoute": {
+      "points": [
+        [
+          29.615385,
+          94.230769
+        ],
+        [
+          29.615385,
+          82.692308
+        ],
+        [
+          30.384615,
+          81.923077
+        ],
+        [
+          30.384615,
+          81.153846
+        ],
+        [
+          31.153846,
+          80.384615
+        ],
+        [
+          31.153846,
+          79.615385
+        ],
+        [
+          31.923077,
+          78.846154
+        ],
+        [
+          31.923077,
+          77.307692
+        ],
+        [
+          32.692308,
+          76.538462
+        ],
+        [
+          32.692308,
+          75.769231
+        ],
+        [
+          33.461538,
+          75
+        ],
+        [
+          33.461538,
+          74.230769
+        ],
+        [
+          34.230769,
+          73.461538
+        ],
+        [
+          34.230769,
+          71.923077
+        ],
+        [
+          35,
+          71.153846
+        ],
+        [
+          35,
+          70.384615
+        ],
+        [
+          35.769231,
+          69.615385
+        ]
+      ],
+      "samples": 33,
+      "connectedPaintPixels": 145,
+      "lengthPx": 35.314,
+      "maximumTipClearancePx": 1.722,
+      "basis": "8-connected measured source pixels inside the removed front"
+    },
+    "routeSearchLimitReached": false,
+    "reason": "移开前件后，原稿同一绘片连续穿过此处"
+  },
+  "undoRedoReopen": true,
+  "sourceSvgPreserved": true,
+  "selectedExistingLayer": "path12553",
+  "rescanPreservesProofChecked": true,
+  "staleObservationRejected": [
+    400,
+    "材质核对已过期或对应像素判断丢失"
+  ],
+  "replay": {
+    "sampleCount": 49,
+    "reverseSeeks": 3,
+    "frontTravelSvgUnits": 37.38461538461539,
+    "originalDiskPx": 1020,
+    "neutralComparedWithInput": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "peakDiskComparedWithUnoccludedAuthorSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loopMax": 0
+  }
+}

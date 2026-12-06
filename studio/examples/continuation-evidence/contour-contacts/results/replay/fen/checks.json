@@ -1,0 +1,124 @@
+{
+  "operatorSelectedOneRgbCandidate": true,
+  "callerSuppliedFrontDuringWholeRgbSearch": false,
+  "nativeEvidence": {
+    "basis": "native-front-removal",
+    "sourceRevision": 1,
+    "sourceFingerprint": "878582645c22ba85e8493336356a7008e600c59d369f36b2d39bbeb8c16c3be1",
+    "reviewId": "c55d1c19714cb3e07f6649bc472c419eed8b2771c5d4336accd5ec9801908871",
+    "front": "test-front",
+    "target": null,
+    "status": "transparent-opening",
+    "pixelSize": [
+      592,
+      566
+    ],
+    "bothEndsConnectedAfterLift": true,
+    "connectedAreaInsideFrontPx": 197,
+    "testedCubicSamplesInsideFront": 42,
+    "fractionWithExpectedSource": 1,
+    "inferredCubicPass": true,
+    "nativePixelRoute": {
+      "points": [
+        [
+          88.25,
+          87.25
+        ],
+        [
+          88.75,
+          86.75
+        ],
+        [
+          88.75,
+          86.25
+        ],
+        [
+          89.75,
+          85.25
+        ],
+        [
+          89.75,
+          84.75
+        ],
+        [
+          90.25,
+          84.25
+        ],
+        [
+          90.25,
+          83.25
+        ],
+        [
+          90.75,
+          82.75
+        ],
+        [
+          90.75,
+          82.25
+        ],
+        [
+          91.25,
+          81.75
+        ],
+        [
+          91.25,
+          81.25
+        ],
+        [
+          91.75,
+          80.75
+        ],
+        [
+          91.75,
+          80.25
+        ],
+        [
+          92.25,
+          79.75
+        ],
+        [
+          92.25,
+          78.75
+        ],
+        [
+          92.75,
+          78.25
+        ]
+      ],
+      "samples": 19,
+      "connectedPaintPixels": 197,
+      "lengthPx": 21.728,
+      "maximumTipClearancePx": 0.598,
+      "basis": "8-connected measured source pixels inside the removed front"
+    },
+    "routeSearchLimitReached": false,
+    "reason": "移开前件后，两端之间有连续的原稿透明区域"
+  },
+  "undoRedoReopen": true,
+  "sourceSvgPreserved": true,
+  "selectedExistingLayer": null,
+  "rescanPreservesProofChecked": false,
+  "staleObservationRejected": [
+    400,
+    "材质核对已过期或对应像素判断丢失"
+  ],
+  "replay": {
+    "sampleCount": 49,
+    "reverseSeeks": 3,
+    "frontTravelSvgUnits": 21.6,
+    "originalDiskPx": 812,
+    "neutralComparedWithInput": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "peakDiskComparedWithUnoccludedAuthorSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loopMax": 0
+  }
+}

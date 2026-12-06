@@ -1,0 +1,13 @@
+{
+  "scope": "Post-detection native-source audit on the first registered rygle cut; the blind frozen detector is unchanged.",
+  "proposedCubicGate": "At least 80% of samples covered by the front should reveal the expected original pigment once it is lifted.",
+  "sourceFingerprint": "cd777b4f597df41f3fdb408292a7e5f14587aca7c6fba50df62bb7e4cc4beae7",
+  "front": "test-front",
+  "target": "path12553",
+  "firstStatus": "unresolved",
+  "bothEndsConnectedAfterLift": true,
+  "connectedAreaInsideFrontPx": 145,
+  "testedCubicSamplesInsideFront": 70,
+  "fractionWithExpectedSource": 0.68571,
+  "decisionBeforeSecondAttempt": "Retain the failed 80% cubic geometry check. Separately test whether the actual alpha and actual visible colour behind the hidden front admit a contiguous pixel route confined to the front interior, touching the two measured tips. This can establish existing material while exposing an inaccurate predicted cubic. A measured pixel route is not asserted to be the artist's centerline."
+}
