@@ -1,0 +1,22 @@
+{
+  "id": "raster-visible-strand-ridges-v1",
+  "registeredBeforeHoldoutInference": true,
+  "scope": "Find visible dark, light or chromatic thin strands and candidate bridges in the complete flat RGB work. The detector receives RGB and optionally the unmodified semantic parser prediction. Native source paths, author colors, selected foregrounds and cut references are forbidden in the fully automatic condition.",
+  "development": "All 4 existing full JZA drawings, native long side 864 and fixed previous 13 author pairs. Report the original complete-RGB 0/13, automatic output and the conditional effect of the true foreground separately. Native source masks may score output geometry, but do not enter detection. A mapped SVG ID is a separate binding check.",
+  "independent": {
+    "work": "Bad hair day",
+    "author": "FEN",
+    "source": "https://openclipart.org/detail/1164/bad-hair-day",
+    "license": "Openclipart public domain, https://openclipart.org/share",
+    "sha256": "b9c5eda7bc263f914e5d6d3f2e7f560f1836bf722dddbf6983d3ce7cb4dfafc9",
+    "view": [0, 0, 296, 283],
+    "size": [592, 566],
+    "priorUse": "An untouched complete portrait with negative-space highlights in a single black compound path. Screened only for source and manual grading eligibility, not used to fit a detector.",
+    "groundTruthOnly": "At 592 x 566 on white, label the connected light regions (all RGB channels >=180) of the unoccluded author drawing. The three manually identified hair highlights have bounding boxes [158,114,43,92], [174,132,41,88], [191,167,48,93]. After each test occluder, every such component divided into two pieces of >=12 actual pixels is a target pair. Endpoint support is within 3 analysis pixels of the respective visible piece and 6 px from the cut edge. Other predictions count as unregistered errors. The algorithm cannot read these labels or source geometry.",
+    "placements": [{"centerPx":[192,171],"radiusPx":16},{"centerPx":[209,201],"radiusPx":25}],
+    "foreground": "Solid muted teal RGB(91,127,133) test disks, fully opaque; retain complete camera and the white matte. Separately test original with no disk. The holes in the author's SVG and equivalent white pigment on this white background cannot be distinguished from RGB alone."
+  },
+  "conditions": ["unchanged luminance-Canny + model non-hair mask", "new RGB ridge traces + given true foreground, conditional diagnosis", "new RGB traces + automatically proposed foregrounds, no named layer or crop", "explicit optional local foreground selection, recorded separately from fully automatic"],
+  "gates": "80% correct-pair recall and at most 8% of accepted candidates wrong on EACH author. Also report geometry before any SVG binding, actionable/editable source associations separately, single-region false hypotheses, counterpart duplicates, unchanged-source/no-mask controls and confidence. Do not infer hidden author intent from a plausible curve. No real human correction time has been collected.",
+  "priorArt": "Curvilinear line localization and scale normalization have established prior work including C. Steger, IEEE TPAMI 1998, https://www.computer.org/csdl/journal/tp/1998/02/i0113/13rRUyfbwrN . This evaluation concerns the integration of color-line evidence and occlusion into the artwork pipeline."
+}
