@@ -51,3 +51,5 @@ python -B -X utf8 studio/verify_ankle_binding.py "$env:TEMP\ankle-stack-replay"
 ```
 
 后续用这两个已保存的工程修正共享墨线和鞋口固定边，记录完整鞋底的误差、鞋口透明缺口与未通过的保护区检查。[整鞋修正与回放](contact/README.md)
+
+姿态模型漏掉两踝时，Studio 可用原画上的鞋面投票定位局部，供创作者确认踝点。两份新原稿和 Firkin 的首轮观测、失败样本、原画点选与可重开工程见[漏踝实验](../missing-ankles/README.md)。

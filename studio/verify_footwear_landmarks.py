@@ -33,19 +33,48 @@ def score(m,ref,result,codes,table):
     return rows
 
 
-def check_editor(project,ref,positions,work,out):
+def check_editor(project,ref,positions,work,out,windows=None):
     with live_server(project,os.environ.copy()) as url,sync_playwright() as api,browser_for(api) as b:
         p=b.new_page(viewport={'width':1200,'height':920},accept_downloads=True);p.goto(url);p.wait_for_function('!!window.studio')
         p.get_by_text('肢体归属与随骨绑定',exact=True).click()
         p.get_by_text('在原画上确认关节或取局部观察点',exact=True).click()
         field=lambda k:p.locator('[data-lj="'+k+'"]')
         summary=p.evaluate('studio.snapshot().structure.footwearReview.context')
+        pointed=[]
         for count,(name,xy) in enumerate(positions.items(),1):
             field('name').select_option(name);message=field('status').inner_text()
             side=name.split('_')[0]
             if side in summary['ankles']:assert '鞋面复核的原始踝点' in message
             assert ('两个模型踝点' in message)==(summary['anklePair'].get('distinguishable') is False)
             if count==1:field('board').screenshot(path=str(out/'automatic.png'))
+            if windows is not None:
+                assert not field('x').input_value() and not field('y').input_value()
+                board=field('board');board.scroll_into_view_if_needed()
+                assert not field('window').input_value()
+                on_screen=lambda xy:board.evaluate('(s,v)=>{const p=new DOMPoint(...v).matrixTransform(s.getScreenCTM());return [p.x,p.y]}',xy)
+                source=None
+                if windows:
+                    i=min(range(len(windows)),key=lambda n:np.linalg.norm(np.subtract(windows[n]['point'],xy)))
+                    field('window').select_option(str(i));source=windows[i]['source']
+                else:
+                    previous=board.evaluate('s=>s.viewBox.baseVal.width')
+                    field('zoom').click();p.mouse.click(*on_screen(xy))
+                    assert np.isclose(board.evaluate('s=>s.viewBox.baseVal.width'),previous/2)
+                    assert not field('x').input_value() and not field('y').input_value()
+                box=field('board').evaluate('(s)=>{const v=s.viewBox.baseVal;return [v.x,v.y,v.width,v.height]}')
+                inside=box[0]<=xy[0]<=box[0]+box[2] and box[1]<=xy[1]<=box[1]+box[3]
+                if not inside:field('full').click()
+                if count==1:board.screenshot(path=str(out/('evidence-window.png' if windows else 'manual-zoom.png')))
+                screen=on_screen(xy)
+                p.mouse.click(*screen)
+                observed=[float(field(key).input_value()) for key in ('x','y')]
+                actual=on_screen(observed)
+                click_error=float(np.linalg.norm(np.subtract(screen,actual)))
+                assert click_error<2,click_error
+                field('note').fill('核对原画足踝位置');field('full').click()
+                assert [float(field(k).input_value()) for k in ('x','y')]==observed and field('note').input_value()=='核对原画足踝位置'
+                pointed.append({'joint':name,'windowSource':source,'manuallyZoomed':not windows,'visibleInZoom':inside,'mouseInput':observed,
+                                'screenErrorPx':click_error,'storedReference':xy})
             field('x').fill(str(xy[0]));field('y').fill(str(xy[1]))
             field('note').fill('在完整静止原画上估计靴筒或小腿与足部相接处。');field('save').click()
             p.wait_for_function('n=>studio.snapshot().structure.limbJointReview?.length===n',arg=count)
@@ -62,6 +91,9 @@ def check_editor(project,ref,positions,work,out):
         reopened=p.evaluate('studio.snapshot().structure');p.close()
         assert reopened['lastFootwearLandmarks']==old
         assert {r['name']:r['xy'] for r in reopened['limbJointReview']}==positions
+        if windows is not None:
+            assert old.get('paintWindows',[])==windows
+            write(out/'window-interaction.json',{'points':pointed,'undoRedoSaveReopen':True})
     return saved
 
 
