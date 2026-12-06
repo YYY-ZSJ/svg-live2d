@@ -1,0 +1,410 @@
+{
+  "baseline": "5af5246b29331cf39429e2100c360527da9696c5",
+  "registrationSha256": "ca63ddd3421ec042b9e65144835931f5c3a17536dc1e86a4d82fe83c0b510d36",
+  "operations": [
+    {
+      "op": "structure.analyze",
+      "before": 0,
+      "after": 1,
+      "ok": true,
+      "automationSeconds": 0.12363319999712985
+    },
+    {
+      "op": "group",
+      "before": 1,
+      "after": 1,
+      "ok": false,
+      "reason": "Page.evaluate: Error: 请选择绘制顺序连续的对象，或先调整顺序",
+      "automationSeconds": 0.057466400001430884
+    },
+    {
+      "op": "group",
+      "before": 1,
+      "after": 2,
+      "ok": true,
+      "automationSeconds": 0.08803479999187402
+    },
+    {
+      "op": "group",
+      "before": 2,
+      "after": 3,
+      "ok": true,
+      "automationSeconds": 0.11587080000026617
+    },
+    {
+      "op": "batch",
+      "before": 3,
+      "after": 4,
+      "ok": true,
+      "automationSeconds": 0.15009760000975803
+    },
+    {
+      "op": "point",
+      "input": "stage-pointer",
+      "before": 4,
+      "after": 5,
+      "ok": true,
+      "automationSeconds": 0.33787680001114495
+    },
+    {
+      "op": "structure.confirm",
+      "before": 7,
+      "after": 8,
+      "ok": true,
+      "automationSeconds": 0.12378590001026168
+    }
+  ],
+  "checks": {
+    "browserPythonSourceEqual": true,
+    "rawVsNative": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "boundVsNative": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "motion": {
+      "peakRootDrift": 2.207941104640583e-05,
+      "peakTipTravel": 8.710083254179336,
+      "swayRange": [
+        -6,
+        6
+      ],
+      "maxPhysicsOffset": 2.6151249462011306
+    },
+    "editPixels": {
+      "max": 29,
+      "over2": 5,
+      "over8": 4,
+      "mean": 0.00045680126325287616
+    },
+    "undo": {
+      "sourceEqual": true,
+      "pixels": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    "redo": {
+      "sourceEqual": true,
+      "pixels": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    "ablations": {
+      "bone": {
+        "neutralMax": 0,
+        "peakPixelsOver8": 954
+      },
+      "shape": {
+        "neutralMax": 0,
+        "peakPixelsOver8": 456
+      },
+      "inertia": {
+        "neutralMax": 0,
+        "peakPixelsOver8": 499
+      },
+      "occlusion": {
+        "neutralMax": 0,
+        "peakPixelsOver8": 487,
+        "outsidePixelsOver8": 0
+      }
+    },
+    "portable": {
+      "editor": {
+        "replayRowsEqual": true,
+        "outputMax": 0,
+        "randomAccess": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "defaultVsStage": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          }
+        ]
+      },
+      "player": {
+        "replayRowsEqual": true,
+        "outputMax": 0,
+        "randomAccess": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "defaultVsStage": [
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          }
+        ],
+        "continuousPlayback": [
+          0.45,
+          0.63
+        ]
+      }
+    },
+    "localDefaultVsStage": [
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    ],
+    "media": {
+      "sequenceFrames": 25,
+      "sequenceMax": 0,
+      "standaloneSvg": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "movie": {
+        "codec": "h264",
+        "frames": 24,
+        "seconds": 2.0,
+        "maxMeanRgbError": 1.6874934205579366
+      }
+    }
+  },
+  "humanMinutes": null,
+  "modelApiCalls": 0,
+  "automationWallSeconds": 76.21423630000209,
+  "chrome": "158.0.8127.108",
+  "automatic": [
+    {
+      "id": "native-path-984",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-985",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-986",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-987",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-988",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-989",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-990",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-991",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-992",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-993",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-994",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-995",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-996",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1002",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1003",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1004",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1005",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1006",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1007",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    }
+  ],
+  "confirmationAfterEdit": "stale",
+  "package": {
+    "filesChecked": 596,
+    "entry": "projects/kimono/",
+    "projectHash": "2b3590cc679761140bc1cafc588ac0e51fe870c38e3d298815a8a4007c7608af",
+    "externalRequests": []
+  }
+}

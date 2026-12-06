@@ -1,0 +1,192 @@
+{
+  "baseline": "5af5246b29331cf39429e2100c360527da9696c5",
+  "registrationSha256": "ca63ddd3421ec042b9e65144835931f5c3a17536dc1e86a4d82fe83c0b510d36",
+  "operations": [
+    {
+      "op": "structure.analyze",
+      "before": 0,
+      "after": 1,
+      "ok": true,
+      "automationSeconds": 0.2894205000047805
+    },
+    {
+      "op": "group",
+      "before": 1,
+      "after": 1,
+      "ok": false,
+      "reason": "Page.evaluate: Error: 请选择绘制顺序连续的对象，或先调整顺序",
+      "automationSeconds": 0.11405910000030417
+    },
+    {
+      "op": "group",
+      "before": 1,
+      "after": 2,
+      "ok": true,
+      "automationSeconds": 0.15222319999884348
+    },
+    {
+      "op": "group",
+      "before": 2,
+      "after": 3,
+      "ok": true,
+      "automationSeconds": 0.162114400009159
+    },
+    {
+      "op": "batch",
+      "before": 3,
+      "after": 3,
+      "ok": false,
+      "reason": "Page.evaluate: Error: 绑定无效：遮挡表面",
+      "automationSeconds": 0.20497239999531303
+    }
+  ],
+  "checks": {
+    "browserPythonSourceEqual": true,
+    "rawVsNative": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  },
+  "humanMinutes": null,
+  "modelApiCalls": 0,
+  "automationWallSeconds": 10.485734999994747,
+  "chrome": "158.0.8127.108",
+  "automatic": [
+    {
+      "id": "native-path-984",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-985",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-986",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-987",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-988",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-989",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-990",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-991",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-992",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-993",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-994",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-995",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-996",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1002",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1003",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1004",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1005",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1006",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    },
+    {
+      "id": "native-path-1007",
+      "kind": "unknown",
+      "axis": null,
+      "origin": null,
+      "status": "unknown"
+    }
+  ],
+  "runnerError": "{'op': 'batch', 'before': 3, 'after': 3, 'ok': False, 'reason': 'Page.evaluate: Error: 绑定无效：遮挡表面', 'automationSeconds': 0.20497239999531303}"
+}

@@ -48,7 +48,10 @@ def reference(case, view):
 
 
 def configure(case, data, local_root, local_tip, local_contact, credit):
-    c = CASES[case]
+    return configure_part(CASES[case], data, local_root, local_tip, local_contact, credit)
+
+
+def configure_part(c, data, local_root, local_tip, local_contact, credit):
     param = lambda id, lo, hi: {'op':'param.set','id':id,'value':{'min':lo,'max':hi,'default':0}}
     bind = lambda k, v: {'op':'binding.set','kind':k,'value':v}
     group = 'contact-dynamics'

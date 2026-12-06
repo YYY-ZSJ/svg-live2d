@@ -1,0 +1,468 @@
+[
+  {
+    "op": "structure.analyze"
+  },
+  {
+    "op": "group",
+    "id": "hanging-beads",
+    "members": [
+      "native-path-984",
+      "native-path-985",
+      "native-path-986",
+      "native-path-987",
+      "native-path-988",
+      "native-path-989",
+      "native-path-990",
+      "native-path-991",
+      "native-path-992",
+      "native-path-993",
+      "native-path-994",
+      "native-path-995",
+      "native-path-996"
+    ]
+  },
+  {
+    "op": "group",
+    "id": "hanging-beads-lights",
+    "members": [
+      "native-path-1002",
+      "native-path-1003",
+      "native-path-1004",
+      "native-path-1005",
+      "native-path-1006",
+      "native-path-1007"
+    ]
+  },
+  {
+    "op": "batch",
+    "commands": [
+      {
+        "op": "project.set",
+        "title": "Girl in Kimono · 花簪串珠"
+      },
+      {
+        "op": "structure.part",
+        "id": "tassel",
+        "kind": "accessory",
+        "targets": [
+          "hanging-beads",
+          "hanging-beads-lights"
+        ],
+        "axis": {
+          "root": [
+            211,
+            92
+          ],
+          "tip": [
+            235,
+            156
+          ]
+        },
+        "note": "One compound accessory. Six bead fills with rings, end ink, and six highlights; first bead emerges below the pink flower. During positive swing it passes behind the temple hair inside the contact window. Pose ordering is an authored hypothesis. oksmith (adapted from publicdomainq.net) · CC0 1.0"
+      },
+      {
+        "op": "param.set",
+        "id": "sway",
+        "value": {
+          "min": -6,
+          "max": 6,
+          "default": 0
+        }
+      },
+      {
+        "op": "param.set",
+        "id": "flex",
+        "value": {
+          "min": -1,
+          "max": 1,
+          "default": 0
+        }
+      },
+      {
+        "op": "param.set",
+        "id": "response",
+        "value": {
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      },
+      {
+        "op": "structure.bind",
+        "id": "review/tassel",
+        "parameter": "sway",
+        "control": "rigid"
+      },
+      {
+        "op": "form.set",
+        "value": {
+          "id": "shape-correction",
+          "target": "hanging-beads",
+          "pivot": [
+            211,
+            92
+          ],
+          "axes": [
+            {
+              "parameter": "flex",
+              "keys": [
+                -1,
+                0,
+                1
+              ]
+            }
+          ],
+          "keys": [
+            {
+              "at": [
+                -1
+              ],
+              "value": {
+                "scale": [
+                  1.03,
+                  0.98
+                ]
+              }
+            },
+            {
+              "at": [
+                1
+              ],
+              "value": {
+                "scale": [
+                  0.955,
+                  1.025
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "form.set",
+        "value": {
+          "id": "light-shape",
+          "target": "hanging-beads-lights",
+          "pivot": [
+            211,
+            92
+          ],
+          "axes": [
+            {
+              "parameter": "flex",
+              "keys": [
+                -1,
+                0,
+                1
+              ]
+            }
+          ],
+          "keys": [
+            {
+              "at": [
+                -1
+              ],
+              "value": {
+                "scale": [
+                  1.03,
+                  0.98
+                ]
+              }
+            },
+            {
+              "at": [
+                1
+              ],
+              "value": {
+                "scale": [
+                  0.955,
+                  1.025
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "physics-group",
+        "id": "contact-dynamics",
+        "inputs": [
+          {
+            "parameter": "sway",
+            "gain": 1
+          }
+        ],
+        "strengthParameter": "response"
+      },
+      {
+        "op": "physics-set",
+        "id": "local-response",
+        "target": "hanging-beads",
+        "kind": "rotate",
+        "root": [
+          211,
+          92
+        ],
+        "tip": [
+          235,
+          156
+        ],
+        "group": "contact-dynamics",
+        "gain": 1.2,
+        "frequency": 1.75,
+        "damping": 0.52,
+        "limit": 8,
+        "initial": "cycle"
+      },
+      {
+        "op": "physics-set",
+        "id": "light-response",
+        "target": "hanging-beads-lights",
+        "kind": "rotate",
+        "root": [
+          211,
+          92
+        ],
+        "tip": [
+          235,
+          156
+        ],
+        "group": "contact-dynamics",
+        "gain": 1.2,
+        "frequency": 1.75,
+        "damping": 0.52,
+        "limit": 8,
+        "initial": "cycle"
+      },
+      {
+        "op": "param.set",
+        "id": "cameraYaw",
+        "value": {
+          "min": -8,
+          "max": 8,
+          "default": 0
+        }
+      },
+      {
+        "op": "param.set",
+        "id": "cameraPitch",
+        "value": {
+          "min": -5,
+          "max": 5,
+          "default": 0
+        }
+      },
+      {
+        "op": "binding.set",
+        "kind": "projection",
+        "value": {
+          "origin": [
+            211,
+            92
+          ],
+          "focal": 1800,
+          "yaw": "cameraYaw",
+          "pitch": "cameraPitch"
+        }
+      },
+      {
+        "op": "binding.set",
+        "kind": "surface",
+        "value": {
+          "id": "material",
+          "targets": [
+            "hanging-beads"
+          ],
+          "center": [
+            211,
+            92
+          ],
+          "slope": [
+            0,
+            0
+          ],
+          "depth": 0
+        }
+      },
+      {
+        "op": "binding.set",
+        "kind": "surface",
+        "value": {
+          "id": "light-material",
+          "targets": [
+            "hanging-beads-lights"
+          ],
+          "center": [
+            211,
+            92
+          ],
+          "slope": [
+            0,
+            0
+          ],
+          "depth": 0
+        }
+      },
+      {
+        "op": "binding.set",
+        "kind": "surface",
+        "value": {
+          "id": "adjacent",
+          "targets": [
+            "native-path-92"
+          ],
+          "center": [
+            211,
+            92
+          ],
+          "slope": [
+            0,
+            0
+          ],
+          "depth": 0
+        }
+      },
+      {
+        "op": "binding.set",
+        "kind": "occlusion",
+        "value": {
+          "id": "contact",
+          "subject": "hanging-beads",
+          "regionSurface": "material",
+          "foreground": "native-path-92",
+          "foregroundSurface": "adjacent",
+          "region": [
+            203,
+            90,
+            23,
+            46
+          ],
+          "driver": "sway",
+          "direction": 1,
+          "start": 2,
+          "full": 4
+        }
+      },
+      {
+        "op": "binding.set",
+        "kind": "occlusion",
+        "value": {
+          "id": "light-contact",
+          "subject": "hanging-beads-lights",
+          "regionSurface": "light-material",
+          "foreground": "native-path-92",
+          "foregroundSurface": "adjacent",
+          "region": [
+            203,
+            90,
+            23,
+            46
+          ],
+          "driver": "sway",
+          "direction": 1,
+          "start": 2,
+          "full": 4
+        }
+      },
+      {
+        "op": "motion-settings",
+        "duration": 2,
+        "loop": true
+      },
+      {
+        "op": "track",
+        "name": "sway",
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            6
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1.5,
+            -6
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "track",
+        "name": "flex",
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.375,
+            1
+          ],
+          [
+            0.875,
+            0.3
+          ],
+          [
+            1.375,
+            -1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "track",
+        "name": "response",
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.125,
+            1
+          ],
+          [
+            1.875,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "op": "point",
+    "id": "native-path-994",
+    "segment": 1,
+    "role": "end",
+    "x": 237.27201869698172,
+    "y": 164.3329968832918
+  },
+  {
+    "op": "undo"
+  },
+  {
+    "op": "redo"
+  },
+  {
+    "op": "structure.confirm",
+    "id": "review/tassel",
+    "value": {},
+    "note": "改稿后复核相同 19 条串珠色面、外圈及高光。"
+  }
+]
