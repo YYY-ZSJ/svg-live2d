@@ -8,10 +8,12 @@ import {documentSession} from './model.mjs';
 const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
+  'structure.sampleSource':fileURLToPath(new URL('./source_samples.py',import.meta.url)),
   'crossing.measureCoverage':fileURLToPath(new URL('./crossing_coverage.py',import.meta.url)),
   'structure.footwearReview':fileURLToPath(new URL('./vision_footwear.py',import.meta.url)),
   'structure.nativePairs':fileURLToPath(new URL('./native_strand_pairs.py',import.meta.url)),
   'structure.rgbPairs':fileURLToPath(new URL('./rgb_strand_pairs.py',import.meta.url)),
+  'structure.ridgePaint':fileURLToPath(new URL('./ridge_paint.py',import.meta.url)),
   'structure.measurePairMaterials':fileURLToPath(new URL('./native_pair_materials.py',import.meta.url)),
   'structure.limbMeasure':fileURLToPath(new URL('./limb_ownership.py',import.meta.url)),
   'structure.vision':program,'structure.animeVision':fileURLToPath(new URL('./vision_anime_structure.py',import.meta.url)),
@@ -50,10 +52,18 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     await fs.writeFile(project,JSON.stringify(model),'utf8');
     const python=operation==='structure.animeVision'?process.env.SVG_STUDIO_ANIME_PYTHON:undefined;
     const args=operation==='structure.animeRefine'?animeRefineArgs(options):[];
+    if(operation==='structure.ridgePaint'){
+      if(typeof options.review!=='string'||!options.review)throw Error('请选择已经保存的像素判断');
+      args.push('--review='+options.review);
+    }
     if(operation==='structure.rgbPairs'){
       const side=options.pixelSize??768;
       if(!Number.isInteger(side)||side<128||side>1536)throw Error('整图像素长边须在 128 至 1536 内');
       args.push('--pixel-size',String(side));
+      if(options.method!==undefined){
+        if(!['ridges','contour-contacts'].includes(options.method))throw Error('未知的可见色线测量方式');
+        args.push('--method',options.method);
+      }
       if(options.point!==undefined){
         if(!Array.isArray(options.point)||options.point.length!==2||!options.point.every(Number.isFinite))throw Error('点击的前件位置使用两个 SVG 坐标');
         args.push('--point',...options.point.map(String));
@@ -95,9 +105,16 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
       if(options[key]!==undefined&&typeof options[key]!=='boolean')throw Error(key+' 应为布尔值');
       if(options[key])args.push(flag);
     }
-    if(operation==='structure.limbMeasure'&&options.points!==undefined){
+    if(operation==='structure.sampleSource'){
+      const side=options.pixelSize??640;
+      if(!Number.isInteger(side)||side<64||side>2048)throw Error('原画采样长边应在 64 至 2048 像素内');
+      if(!Array.isArray(options.points)||!options.points.length)throw Error('请选择至少一个原画坐标');
+      args.push('--side',String(side));
+    }
+    if(['structure.sampleSource','structure.limbMeasure'].includes(operation)&&options.points!==undefined){
       const points=options.points;
-      if(!Array.isArray(points)||points.length>64||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('局部观察需要最多 64 个 SVG 坐标');
+      const limit=operation==='structure.limbMeasure'?64:2048;
+      if(!Array.isArray(points)||points.length>limit||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('局部观察最多接受 '+limit+' 个有效的 SVG 坐标');
       const list=path.join(scratch,'points.json');await fs.writeFile(list,JSON.stringify(points));
       args.push('--points',list);
     }

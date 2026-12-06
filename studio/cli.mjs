@@ -21,7 +21,9 @@ import {indexLayers,queryLayers} from './layer-tree.mjs';
 
 const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-anime':'vision_anime_refine.py','review-paint':'vision_review.py','review-footwear':'vision_footwear.py',
   'native-pairs':'native_strand_pairs.py',
+  'source-samples':'source_samples.py',
   'rgb-pairs':'rgb_strand_pairs.py',
+  'ridge-paint':'ridge_paint.py',
   'pair-materials':'native_pair_materials.py',
   'crossing-coverage':'crossing_coverage.py','native-orders':'vision_native_orders.py','ink-companions':'vision_ink_companions.py','limb-ownership':'limb_ownership.py','source-stroke':'source_stroke.py','export-media':'export_media.py',replay:'replay_take.py','audit-motion':'audit_motion.py'};
 const [op,file,arg,...rest]=process.argv.slice(2);

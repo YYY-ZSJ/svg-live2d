@@ -21,8 +21,12 @@ def jza_truth(visible, truth, original, transform):
 
 def fen_truth(intact_rgb, mask):
     white = np.all(intact_rgb >= 180, axis=2)
-    _, labels, stats, _ = cv2.connectedComponentsWithStats(white.astype('uint8'))
     wanted = [(158, 114, 43, 92), (174, 132, 41, 88), (191, 167, 48, 93)]
+    return split_surfaces(white,mask,wanted)
+
+
+def split_surfaces(pigment, mask, wanted):
+    _, labels, stats, _ = cv2.connectedComponentsWithStats(pigment.astype('uint8'))
     items, splits = [], {}
     for n, bbox in enumerate(wanted):
         matching = [i for i, s in enumerate(stats) if tuple(s[:4]) == bbox]

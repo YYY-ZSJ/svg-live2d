@@ -1,14 +1,22 @@
 import {element} from './svg-dom.mjs';
 import {restImage} from './structure-rest-image.mjs';
 import {oneRidgeObservation,matchingNativePair} from './ridge-pair-review.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
 
-export function mountRidgePanel({host,model,dispatch,service,notify,size}){
+export function mountRidgePanel({host,model,select,dispatch,service,notify,size}){
   const box=document.createElement('details');
   box.innerHTML='<summary>从整幅像素检查细线遮挡</summary><div data-r="map"></div><button data-r="whole">扫描整图像素</button> <button data-r="local">检查图中点选的前件</button><label>候选或已存判断<select data-r="rows"></select></label><output data-r="info"></output><label>判断<select data-r="decision"><option value="uncertain">仍有歧义</option><option value="plausible">符合原画线索</option><option value="rejected">排除</option></select></label><label>局部依据<input data-r="note"></label><button data-r="save">保存局部判断</button> <button data-r="native">向原稿核对两个可编辑笔触</button>';
   host.append(box);
   const el=k=>box.querySelector('[data-r="'+k+'"]');
+  const method=document.createElement('select'),label=document.createElement('label');label.textContent='切口观察方式';
+  method.add(new Option('细线中心与切向','ridges'));method.add(new Option('沿遮挡边缘追踪色纹','contour-contacts'));
+  label.append(method);el('whole').before(label);
   const live=document.body.dataset.live==='true',rows=el('rows');
+  label.hidden=!live;
   for(const k of ['whole','local','native'])el(k).hidden=!live;
+  const reveal=document.createElement('button'),pick=document.createElement('button');
+  reveal.textContent='临时移开前件核对原画';pick.textContent='选中已核实的现有绘片';
+  reveal.hidden=!live;pick.hidden=true;box.append(reveal,pick);
   let entries=[],point=null,revision=-1,report=null,base=null,source=null,busy=false;
   const current=()=>entries[rows.selectedIndex];
   function picture(){
@@ -22,6 +30,8 @@ export function mountRidgePanel({host,model,dispatch,service,notify,size}){
         fill:'none',stroke:'#52b7dd','stroke-width':line}));
       const [a,b,c,d]=v.cubic;
       svg.append(element('path',{d:'M'+a+' C'+b+' '+c+' '+d,fill:'none',stroke:'#ed6825','stroke-width':line,'stroke-dasharray':[line*2,line].join(' ')}));
+      const route=current()?.nativeObservation?.nativePixelRoute;
+      if(route)svg.append(element('polyline',{points:route.points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#258d68','stroke-width':line*.7}));
     }
     if(point)svg.append(element('circle',{cx:point[0],cy:point[1],r:line*2,fill:'none',stroke:'#ae397b','stroke-width':line}));
     svg.onclick=e=>{
@@ -35,23 +45,28 @@ export function mountRidgePanel({host,model,dispatch,service,notify,size}){
     const row=current();
     el('whole').disabled=busy;el('local').disabled=busy||!point;el('save').disabled=busy||!row;
     el('native').disabled=busy||!row?.value?.visibleFrontId||!!row.id;
+    reveal.disabled=busy||!row?.id||!row?.value?.visibleFrontId;
+    pick.hidden=row?.nativeObservation?.status!=='existing-paint';
   }
   function show(){
     const row=current(),v=row?.value;buttons();
     el('info').textContent=v?'两侧可见表面 '+v.pieces.map(p=>(p.visibleOwner??'未知')+' '+Math.round(100*p.visibleOwnerShare)+'%').join(' / ')+
-      '。蓝线来自像素，橙虚线是待复核的隐藏曲线。':(report?'当前检查未提出配对。':'选择整图扫描，或在图上点选遮挡物。');
+      (v.otherVisibleRoute?'。另有一条可见的同色连接，隐藏桥仍有歧义。':'。蓝线来自像素，橙虚线是待复核的隐藏曲线。'):(report?'当前检查未提出配对。':'选择整图扫描，或在图上点选遮挡物。');
+    const observed=row?.nativeObservation;
+    if(observed)el('info').textContent+=' '+observed.reason+'。'+(observed.nativePixelRoute?
+      '绿线是实际揭开的连续像素。橙色预测曲线符合原画的采样占 '+Math.round(100*observed.fractionWithExpectedSource)+'%。':'');
     el('decision').value=row?.decision??'uncertain';el('note').value=row?.note??'';
     picture();
   }
   function list(){
-    const saved=(model().structure?.ridgeReviews??[]).map(r=>({id:r.id,value:r.observation,decision:r.decision,note:r.note}));
+    const saved=(model().structure?.ridgeReviews??[]).map(r=>({id:r.id,value:r.observation,decision:r.decision,note:r.note,nativeObservation:r.nativeObservation}));
     const inferred=report?.fronts.flatMap(f=>[...f.accepted,...f.alternatives].map(p=>({value:oneRidgeObservation(report,f,p)})))??[];
     entries=[...inferred,...saved];
     rows.replaceChildren(...entries.map((r,i)=>new Option((r.id?'已存 · ':'')+(r.value.status==='inferred'?'候选':'备选')+' '+(i+1)+' · '+(r.value.visibleFrontId??'像素前件'),String(i))));
     show();
   }
   async function search(local){
-    const op={op:'structure.rgbPairs',pixelSize:size()};
+    const op={op:'structure.rgbPairs',pixelSize:size(),method:method.value};
     if(local){if(!point)throw Error('请点击画中的前件');op.point=point;}
     const value=await service(op);
     if(value.sourceRevision!==model().revision)throw Error('测量期间工程有新修改，请重新检索');
@@ -70,8 +85,17 @@ export function mountRidgePanel({host,model,dispatch,service,notify,size}){
     await dispatch({op:'structure.nativePairImport',value:native});
     notify('已核对可编辑连接 '+match.part+' / '+match.owner+'，可在结构面板复核身份并绑定。');
   }
-  for(const [k,fn] of [['whole',()=>search(false)],['local',()=>search(true)],['save',save],['native',checkSource]])
-    el(k).onclick=async()=>{try{busy=true;buttons();await fn();}catch(e){notify(e.message);}finally{busy=false;buttons();}};
+  async function checkPaint(){
+    const value=await service({op:'structure.ridgePaint',review:current().id});
+    await dispatch({op:'structure.ridgePaintImport',value});notify(value.reason);
+  }
+  pick.onclick=()=>{
+    const v=current()?.nativeObservation;
+    if(v?.sourceFingerprint!==sourceFingerprint(model())){notify('原稿已修改，请重新核对绘片');return;}
+    if(v?.target)select(v.target);
+  };
+  for(const [button,fn] of [[el('whole'),()=>search(false)],[el('local'),()=>search(true)],[el('save'),save],[el('native'),checkSource],[reveal,checkPaint]])
+    button.onclick=async()=>{try{busy=true;buttons();await fn();}catch(e){notify(e.message);}finally{busy=false;buttons();}};
   rows.onchange=show;
   function refresh(){
     if(!box.open||revision===model().revision)return;

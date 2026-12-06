@@ -33,6 +33,14 @@ def capture(scene, side, folder, name):
     return rgb, lambda p: observed_source(p,codes,ids)
 
 
+def insert_disk(original,scene,disk,scale):
+    cx,cy,radius=disk
+    root=ET.parse(original).getroot()
+    ET.SubElement(root,'{http://www.w3.org/2000/svg}circle',{'id':'test-front','cx':str(cx*scale),'cy':str(cy*scale),
+        'r':str(radius*scale),'fill':'#5b7f85'})
+    scene.write_bytes(ET.tostring(root,encoding='utf-8',xml_declaration=True))
+
+
 def sources(work):
     base = json.loads((JZA/'protocol.json').read_bytes())
     result = {}
@@ -55,9 +63,7 @@ def sources(work):
     intact=result['FEN-intact'][1]
     for i, v in enumerate(record['placements']):
         name = 'fen-'+str(i+1);cx,cy = v['centerPx'];radius=v['radiusPx']
-        root=ET.parse(STUDY/'fen.svg').getroot()
-        ET.SubElement(root,'{http://www.w3.org/2000/svg}circle',{'cx':str(cx/2),'cy':str(cy/2),'r':str(radius/2),'fill':'#5b7f85','id':'test-front'})
-        scene = work/(name+'.svg');scene.write_bytes(ET.tostring(root,encoding='utf-8',xml_declaration=True))
+        scene=work/(name+'.svg');insert_disk(STUDY/'fen.svg',scene,[cx,cy,radius],.5)
         rgb,mapper=capture(scene,592,work,name)
         yy,xx=np.indices(rgb.shape[:2]);mask=(xx+.5-cx)**2+(yy+.5-cy)**2<=radius**2
         truth,splits=fen_truth(intact,mask)

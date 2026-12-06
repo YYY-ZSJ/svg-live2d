@@ -22,13 +22,13 @@ const groups=[
   ['材质动画','material-set: id owner value clip?','material-key: id owner at value clip?','material-remove: id owner clip?'],
   ['骨与附件属性帧','property-set: id value clip?','property-key: id time value? curve? remove? clip?','property-remove: id clip?'],
   ['结构和显露','structure.analyze','structure.strokeImport: value','structure.bindSourceStroke: id target root parameter? gain?','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note? basis?','structure.bindOrder: id basis value','crossing.coverage: id value','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?','structure.bindContact: id target replace binding note owner?',
-    'structure.nativePairImport: value','structure.ridgeReview: value? id? decision note','structure.pairMaterials: id evidence targets note',
+    'structure.nativePairImport: value','structure.ridgeReview: value? id? decision note','structure.ridgePaintImport: value','structure.pairMaterials: id evidence targets note',
     'structure.limbImport: value','structure.limbJoint: name xy note?','structure.bindLimb: target replace note segment? kind? bone? parameter? part? reviewAlternative? pin?','structure.bindFootRegions: id note target? roots?','structure.bindFootStack: side parts note parameter?','structure.attachFootStack: side parts seam depth note shared?',
     'structure.bind: id parameter? control?','structure.bindInk: evidence selections note','structure.unbindInk: id','structure.bindConnection: id root? parameter? tolerance? gain? materialsOnly? axis? axisNote?','structure.addContinuation: ends note handles?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
 const sessionOps={'selection.set':'ids point? expectSelectionSequence?','transport':'time playing mode?'};
-const visionOps={'structure.rgbPairs':'pixelSize? point?','structure.measurePairMaterials':'connection pixelSize?', 'structure.nativePairs':'foreground? whole? pixelSize? view?',
+const visionOps={'structure.ridgePaint':'review','structure.rgbPairs':'pixelSize? point? method?','structure.measurePairMaterials':'connection pixelSize?', 'structure.nativePairs':'foreground? whole? pixelSize? view?',
   'crossing.measureCoverage':'rule width height','structure.footwearReview':'','structure.limbMeasure':'terminals? points? localSpan? visibleOverlap?','structure.vision':'hairMode?','structure.animeVision':'hairMode?','structure.animeRefine':'withoutExpert? fusion? part? region? direction?','structure.inkMeasure':'owner polygon? targets? side? useDrawnRegion?','structure.fromRaster':'title data maxSide? fusion?','structure.reviewPaint':'','structure.nativeMeasure':'materials? borderDepth? side?'};
 const browserQueries=['snapshot','inspect','source','layers','getSelection','boxSelection','resources','replay','replayIdentity','auditMotion','reviewStructure','sourceStroke','exposure','forecastView',
   'eventsBetween','propertiesAt','physicsAt','observe','benchmark','exportMedia','audioState','assessment','diagnostics','capabilities'];
@@ -71,7 +71,7 @@ export function capabilities(mode='file',op) {
     commands.push({op:name,group:'工作区',fields:args.split(' '),scope:'workspace',entry,preview:null,history:'none',batchable:false});
   }
   if(live)for(const [name,args] of Object.entries(visionOps))commands.push({op:name,group:'视觉候选',fields:args?args.split(' '):[],scope:'analysis',
-    entry,preview:null,history:'none',batchable:false,requires:name==='structure.footwearReview'?'当前 SVG 的结构候选、Chrome 及本地 ATR、RTMPose 研究权重':name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.animeRefine'?'当前 SVG 的动漫候选、Python 与 Chrome，可选本机独立解析器':name==='structure.nativeMeasure'?'Python 与 Chrome，深度选项另需本机 depth.onnx 权重':['structure.inkMeasure','structure.reviewPaint','structure.rgbPairs','structure.nativePairs','structure.measurePairMaterials','crossing.measureCoverage'].includes(name)?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
+    entry,preview:null,history:'none',batchable:false,requires:name==='structure.footwearReview'?'当前 SVG 的结构候选、Chrome 及本地 ATR、RTMPose 研究权重':name==='structure.animeVision'?'See-through 19 类本地权重及 Python 环境，SVG 输入需 Chrome':name==='structure.animeRefine'?'当前 SVG 的动漫候选、Python 与 Chrome，可选本机独立解析器':name==='structure.nativeMeasure'?'Python 与 Chrome，深度选项另需本机 depth.onnx 权重':['structure.inkMeasure','structure.reviewPaint','structure.rgbPairs','structure.ridgePaint','structure.nativePairs','structure.measurePairMaterials','crossing.measureCoverage'].includes(name)?'Python 与 Chrome 的 SVG 局部观察':'Python 视觉依赖与语义推理权重；SVG 输入还需 Chrome'});
   if(op!==undefined){
     const match=commands.find(c=>c.op===op);
     if(!match)throw Error('当前模式未提供命令 '+op);
@@ -79,7 +79,7 @@ export function capabilities(mode='file',op) {
   }
   const catalog={apiVersion:1,projectVersions:[1,2],mode,commands,queries:file?fileQueries:live?httpQueries:browserQueries,
     guards:{revision:live?'required':'optional',sourceFingerprint:'expectSourceFingerprint',selectionRevision:'expectSelectionSequence'}};
-  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-footwear','review-paint','native-orders','native-pairs','rgb-pairs','pair-materials','limb-ownership','source-stroke','ink-companions','serve','live']};
+  if(file)return {...catalog,tools:['new','apply','undo','redo','preview','svg','pack','render','recover','analyze','analyze-anime','review-anime','review-footwear','review-paint','native-orders','native-pairs','rgb-pairs','ridge-paint','pair-materials','limb-ownership','source-stroke','ink-companions','serve','live']};
   if(live)return {...catalog,post:['/api/command','/api/preview'],browserQueries};
   return {...catalog,actions:['dispatch','previewCommand','discardPreview','preview','select','setSelection','load','seek','play','pause']};
 }

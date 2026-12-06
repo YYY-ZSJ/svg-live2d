@@ -8,7 +8,7 @@ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 
 export function oneRidgeObservation(report,front,pair){
   const {basis,sourceFingerprint,sourceRevision,condition,view,pixelSize,rgbSha256}=report;
-  return {basis,sourceFingerprint,sourceRevision,condition,view,pixelSize,rgbSha256,region:front.region,
+  return {basis,sourceFingerprint,sourceRevision,condition,view,pixelSize,rgbSha256,method:report.method??'ridges',region:front.region,
     visibleFrontId:front.visibleFrontId??null,...pair};
 }
 
@@ -17,6 +17,7 @@ export function reviewRidge(model,index,cmd){
   const v=saved?saved.observation:cmd.value,fp=sourceFingerprint(model);
   if(!v||cmd.id&&!saved||!saved&&v.sourceRevision!==model.revision||v.sourceFingerprint!==fp)throw Error('画稿或版本已经改变，请重新测量 RGB');
   if(!['rgb-whole-frame','operator-point'].includes(v.condition)||v.basis!=='rgb-visible-ridges'||
+     !['ridges','contour-contacts'].includes(v.method??'ridges')||
      !Array.isArray(v.view)||JSON.stringify(v.view)!==JSON.stringify(model.view)||
      !point(v.pixelSize)||!v.pixelSize.every(n=>Number.isInteger(n)&&n>0&&n<=1536)||
      !Array.isArray(v.region)||v.region.length!==4||!v.region.every(Number.isInteger)||
@@ -26,19 +27,43 @@ export function reviewRidge(model,index,cmd){
      !Array.isArray(v.pieces)||v.pieces.length!==2||v.visibleFrontId!=null&&!index.has(v.visibleFrontId))
     throw Error('RGB 观察的取景、证据或配对无效');
   for(const [i,p] of v.pieces.entries()){
-    if(![0,1].includes(p.end)||!['dark','light'].includes(p.contrast)||!Array.isArray(p.points)||p.points.length<2||
+    if(![0,1].includes(p.end)||!['dark','light'].includes(p.contrast)||!Array.isArray(p.paint)||
+       p.paint.length!==3||!p.paint.every(n=>Number.isFinite(n)&&n>=0&&n<=255)||!Array.isArray(p.points)||p.points.length<2||
        !p.points.every(point)||distance(p.points.at(p.end?-1:0),v.cubic[i?3:0])>1e-5||
        p.visibleOwner!=null&&!index.has(p.visibleOwner)||!Number.isFinite(p.visibleOwnerShare)||
        p.visibleOwnerShare<0||p.visibleOwnerShare>1)throw Error('配对和可见线段没有接在相同端点');
   }
   if(!['plausible','uncertain','rejected'].includes(cmd.decision)||!cmd.note?.trim())throw Error('请保存局部判断与依据');
-  const id=digestText(JSON.stringify([fp,v.rgbSha256,v.condition,v.cubic,v.region]));
+  const key=[fp,v.rgbSha256,v.condition,v.cubic,v.region];if(v.method==='contour-contacts')key.push(v.method);
+  const id=digestText(JSON.stringify(key));
   const observation=structuredClone(v);
+  const structure=model.structure??svgStructure(model),prior=structure.ridgeReviews??[];
+  const measured=prior.find(r=>r.id===id)?.nativeObservation;
   const row={id,observation,decision:cmd.decision,note:cmd.note.trim(),source:'operator-review',
-    semanticHair:'unknown',hiddenPaint:'unknown',reviewedAtRevision:model.revision};
-  const structure=model.structure??svgStructure(model);
-  const prior=structure.ridgeReviews??[];
+    semanticHair:'unknown',hiddenPaint:'unknown',reviewedAtRevision:model.revision,
+    ...(measured?{nativeObservation:measured}:{})};
   return [setValue(model,['structure'],{...structure,ridgeReviews:[...prior.filter(r=>r.id!==id),row]})];
+}
+
+export function recordRidgePaint(model,index,value){
+  const rows=model.structure?.ridgeReviews??[],i=rows.findIndex(r=>r.id===value?.reviewId),row=rows[i];
+  if(!row||value.basis!=='native-front-removal'||value.sourceRevision!==model.revision||
+     value.sourceFingerprint!==sourceFingerprint(model)||value.sourceFingerprint!==row.observation.sourceFingerprint)
+    throw Error('材质核对已过期或对应像素判断丢失');
+  const v=row.observation,kind=value.status;
+  if(!['existing-paint','transparent-opening','unresolved'].includes(kind)||value.front!==v.visibleFrontId||
+     !point(value.pixelSize)||value.pixelSize.some((n,j)=>n!==v.pixelSize[j])||typeof value.reason!=='string'||
+     value.target!=null&&!index.has(value.target))throw Error('原稿材质核对记录无效');
+  const route=value.nativePixelRoute;
+  if(kind!=='unresolved'&&(!value.bothEndsConnectedAfterLift||!Number.isInteger(value.connectedAreaInsideFrontPx)||
+     value.connectedAreaInsideFrontPx<1||!Number.isInteger(value.testedCubicSamplesInsideFront)||value.testedCubicSamplesInsideFront<1||
+     !Number.isFinite(value.fractionWithExpectedSource)||value.fractionWithExpectedSource<0||value.fractionWithExpectedSource>1||
+     value.inferredCubicPass!==(value.fractionWithExpectedSource>=.8)||!Array.isArray(route?.points)||route.points.length<2||
+     !route.points.every(point)||!Number.isInteger(route.samples)||route.samples<route.points.length||
+     !Number.isFinite(route.lengthPx)||route.lengthPx<=0||!Number.isFinite(route.maximumTipClearancePx)||route.maximumTipClearancePx>6||
+     (kind==='transparent-opening')!==(value.target===null)||!v.pieces.every(p=>p.visibleOwner===value.target)))
+    throw Error('实际显露区与两端来源不足以支撑该结论');
+  return [setValue(model,['structure','ridgeReviews',i],{...row,nativeObservation:structuredClone(value)})];
 }
 
 export function matchingNativePair(v,native){

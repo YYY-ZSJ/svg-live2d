@@ -91,7 +91,7 @@ def observed_source(points, codes, ids):
     return ids.get(int(labels[best])), round(float(counts[best] / len(xy)), 4)
 
 
-def source_report(project, side, point=None):
+def source_report(project, side, point=None,method='ridges'):
     if not 128 <= side <= 1536:
         raise ValueError('整图像素长边须在 128 至 1536 内')
     model = json.loads(project.read_bytes())
@@ -103,17 +103,20 @@ def source_report(project, side, point=None):
         point = np.floor((np.array(point) - view[:2]) / step).astype(int)
         if not (0 <= point[0] < w and 0 <= point[1] < h):
             raise ValueError('指定的局部前件点超出 SVG 画幅')
-    report = detect(rgb, point=point)
+    report = detect(rgb, method=method,point=point)
     for front in report['fronts']:
         x, y = front['frontPixel']
         front['visibleFrontId'] = ids.get(int(codes[y, x]))
         for pair in front['accepted'] + front['alternatives']:
             pair['cubic'] = ((np.array(pair['cubic']) + .5) * step + view[:2]).round(6).tolist()
-            for piece in pair['pieces']:
+            for i,piece in enumerate(pair['pieces']):
                 owner, share = observed_source(piece['points'], codes, ids)
                 piece['visibleOwner'] = owner
                 piece['visibleOwnerShare'] = share
                 piece['points'] = ((np.array(piece['points']) + .5) * step + view[:2]).round(6).tolist()
+                # Pair scoring stores cubics at 0.001 pixel resolution. The editable join must reuse the
+                # actual measured tip, also for subpixel contact centroids.
+                pair['cubic'][3 if i else 0] = piece['points'][-1 if piece['end'] else 0]
     fp = json.loads(subprocess.check_output(['node', str(HERE/'cli.mjs'), 'fingerprint', str(project)]))['sha256']
     return {**report, 'basis': 'rgb-visible-ridges', 'schema': 1, 'sourceRevision': model['revision'],
             'sourceFingerprint': fp, 'pixelSize': [w, h], 'view': view, 'pointSpace': 'svg-rest-user',
@@ -127,8 +130,9 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--pixel-size', type=int, default=768)
     parser.add_argument('--point', type=float, nargs=2, metavar=('X', 'Y'))
+    parser.add_argument('--method', choices=['ridges','contour-contacts'], default='ridges')
     args = parser.parse_args()
-    result = source_report(args.project.resolve(), args.pixel_size, args.point)
+    result = source_report(args.project.resolve(), args.pixel_size, args.point,args.method)
     with args.output.open('x', encoding='utf8', newline='\n') as stream:
         json.dump(result, stream, ensure_ascii=False, separators=(',', ':'))
         stream.write('\n')

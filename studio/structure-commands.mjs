@@ -10,7 +10,7 @@ import {reviewedPart,preserveReviewedParts} from './reviewed-part.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
 import {checkSourceStrokes,importStrokeRecord} from './source-stroke-record.mjs';
 import {importNativePairs} from './native-pair-record.mjs';
-import {reviewRidge} from './ridge-pair-review.mjs';
+import {reviewRidge,recordRidgePaint} from './ridge-pair-review.mjs';
 import {reviewHairMaterials} from './hair-material-review.mjs';
 import {checkLimbOwnership,importLimbOwnership} from './limb-binding.mjs';
 import {checkJointReviews,planJointReview} from './limb-joint-review.mjs';
@@ -58,6 +58,7 @@ export function planStructure(model,index,cmd) {
   if(cmd.op==='structure.strokeImport')return importStrokeRecord(model,index,cmd);
   if(cmd.op==='structure.nativePairImport')return importNativePairs(model,index,cmd.value);
   if(cmd.op==='structure.ridgeReview')return reviewRidge(model,index,cmd);
+  if(cmd.op==='structure.ridgePaintImport')return recordRidgePaint(model,index,cmd.value);
   if(cmd.op==='structure.pairMaterials')return reviewHairMaterials(model,index,cmd);
   if(cmd.op==='structure.limbImport')return importLimbOwnership(model,index,cmd);
   if(cmd.op==='structure.limbJoint')return planJointReview(model,cmd);
