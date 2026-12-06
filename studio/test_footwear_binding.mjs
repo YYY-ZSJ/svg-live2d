@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {documentSession} from './model.mjs';
+import {sourceFingerprint} from './source-identity.mjs';
+import {modelingFixture} from './test_modeling_fixture.mjs';
+
+function setup(){
+  const m=modelingFixture();m.source.svg.push(['g',{id:'shoe-stack'},['path',{id:'shoe-paint',d:'M20 95h18v12H20z M94 95h18v12H94z'}]]);
+  const s=documentSession(m);s.dispatch({op:'structure.analyze'});
+  const copy=structuredClone(m.structure);copy.sourceRevision=m.revision;
+  const p=copy.parts.find(p=>p.id==='shoe-paint');p.kind='accessory';p.status='candidate';
+  const regions=['left','right'].map((side,i)=>({side,root:[30+74*i,95],tip:[27+74*i,101],box:[20+74*i,95,38+74*i,107],margin:3,sourcePixels:100,viewAgreement:1}));
+  p.footwearReview={decision:'shoe',sideReason:'both-sides-in-source-paint',bilateral:{sourceFingerprint:sourceFingerprint(m),
+    method:'paired-visible-shoe-islands/1',space:'svg-rest-user',status:'candidate',regions}};
+  s.dispatch({op:'structure.import',value:copy});return s;
+}
+
+const cmd={op:'structure.bindFootRegions',id:'shoe-paint',note:'核对原鞋面、踝点和叠绘。'};
+test('sole paint is the default and choosing an ancestor separately records the scope',()=>{
+  for(const target of [undefined,'shoe-stack']){
+    const s=setup(),input={...cmd,target},m=s.model,source=structuredClone(m.source),before=m.rig.bones.length;
+    const future=s.preview(input).model;s.dispatch(input);assert.deepEqual(future.rig,m.rig);assert.deepEqual(source,m.source);
+    assert.equal(m.rig.skins.at(-1).target,target??'shoe-paint');assert.equal(m.rig.bones.length,before+3);
+    assert.deepEqual(m.rig.bones.slice(-2).map(b=>b.evidence.side),['left','right']);
+    assert(m.rig.bones.slice(-2).every(b=>b.evidence.scope===(target?'reviewed-ancestor-group':'source-paint')));
+    assert.throws(()=>s.dispatch(input),/已有蒙皮/);s.dispatch({op:'undo'});assert.equal(m.rig.bones.length,before);
+    s.dispatch({op:'redo'});assert.deepEqual(future.rig,m.rig);
+  }
+});
+
+test('refuse unrelated sources, stale pairs, overlapping transitions and unsupported parts atomically',()=>{
+  const s=setup(),before=structuredClone(s.model.rig);
+  for(const [patch,message] of [[{target:'paper'},/包含/],[{note:''},/复核/],[{id:'paper'},/候选/]])assert.throws(()=>s.dispatch({...cmd,...patch}),message);
+  const record=s.model.structure.parts.find(p=>p.id===cmd.id).footwearReview.bilateral;
+  record.regions[1].box=record.regions[0].box;assert.throws(()=>s.dispatch(cmd),/重叠/);assert.deepEqual(s.model.rig,before);
+  record.sourceFingerprint='a'.repeat(64);assert.throws(()=>s.dispatch(cmd),/重新复核/);
+});
+
+test('correct one ankle in source space while retaining the model evidence and the opposite ankle',()=>{
+  const s=setup(),record=s.model.structure.parts.find(p=>p.id===cmd.id).footwearReview.bilateral;
+  const pair=structuredClone(record),root=[31,92],right=pair.regions.find(r=>r.side==='right');
+  for(const roots of [{left:[1]},{east:root},{left:[Infinity,4]},{left:pair.regions[0].tip}])assert.throws(()=>s.dispatch({...cmd,roots}),/踝点/);
+  s.dispatch({...cmd,roots:{left:root}});
+  const [l,r]=s.model.rig.bones.slice(-2);
+  assert.deepEqual([l.x,l.y],root);assert.deepEqual(l.evidence.predictedRoot,pair.regions[0].root);
+  assert.equal(l.evidence.axisBasis,'reviewed-ankle');assert.deepEqual([r.x,r.y],right.root);assert.deepEqual(pair,record);
+});

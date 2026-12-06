@@ -1,0 +1,1 @@
+{"firkin":{"classificationByLabel":{"shoe":{"abstained":12},"ankle":{"abstained":4},"lowerGarment":{"correct":4},"torsoFabric":{"correct":2},"bareSkin":{"correct":2},"background":{"correct":3}},"sideAtShoePoints":{"abstained":12},"pairedSources":{"expected":[],"matched":[],"missed":[],"unexpected":[]},"axes":{}}}

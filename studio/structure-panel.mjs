@@ -102,7 +102,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
   action('preview',()=>preview(proposal()));action('bind',()=>dispatch(proposal()));action('return',restore);
   panel.ontoggle=()=>{if(panel.open){const current=list().find(p=>p.targets.includes(selected()));if(current)parts.value=current.id;detail();}};
   addReviewForm({panel,kinds:kind,selection:getSelection,dispatch,notify,onSave:id=>{refresh();parts.value=id;detail();}});
-  animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,notify});
+  animeReview=mountAnimeReview(panel,{model,part:item,service,dispatch,preview,notify});
   addInkPanel(panel,{model,selected,service,preview,dispatch,notify});
   addRegionSkinPanel(panel,{model,selected,dispatch,preview,notify});
   native=addNativeOrderPanel(panel,{model,select,dispatch,service,notify});

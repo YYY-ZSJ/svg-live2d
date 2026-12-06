@@ -1,0 +1,4 @@
+{
+  "cases": ["../culturalibre", "../liftarn-latinbooker", "../arousaland", "../rdevries"],
+  "supplement": {"culturalibre": {"bilateralSources":["path3000"],"ankles":{"right":[114,578],"left":[199,576]}}}
+}

@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 
 from vision_anime_limb import face_paints
+from vision_footwear_regions import bilateral_votes, paired_fields, propose_regions
 from vision_capture import grab
 from vision_review import HERE, MAX_COLOR_DISTANCE, appearance, visible_part_pixels
 from vision_structure import Models
@@ -84,8 +85,7 @@ def score_view(values):
 
 
 def infer_side(samples, scores, distance, radius):
-    deltas = [samples[v][:,0]-samples[v][:,1] for v in ('square','mirror')]
-    reliable = [(deltas[0]*sign>=SIDE_MARGIN) & (deltas[1]*sign>=SIDE_MARGIN) for sign in (1,-1)]
+    reliable = bilateral_votes(samples,SIDE_MARGIN)
     if all(mask.mean()>=MIN_BILATERAL_SHARE for mask in reliable):
         return None,'both-sides-in-source-paint'
     for current, opposite in [('left','right'),('right','left')]:
@@ -147,6 +147,7 @@ def review(model, rgb, codes, table, models):
     skin.update({key:styles[key][0] for key in confirmed})
     started = perf_counter()
     views, context = observe_views(rgb,models)
+    fields = None
     counts = {}
     for part in structure['parts']:
         if part['status'] in ('confirmed','rejected') or part['id'] not in pixels:
@@ -170,6 +171,12 @@ def review(model, rgb, codes, table, models):
         if decision=='shoe':
             part.update(kind='accessory',status='candidate',confidence=min(result['views'][v]['shoe'] for v in ('square','mirror')))
             side = result['sideHypothesis']
+            if result['sideReason']=='both-sides-in-source-paint':
+                if fields is None:
+                    fields = paired_fields(views,SIDE_MARGIN)
+                result['bilateral'] = propose_regions(pixels[part['id']],fields,context['ankles'],context['ankleRadius'],
+                                                     model['view'],MIN_VISIBLE,MIN_DOMINANT_SHARE,MIN_BILATERAL_SHARE)
+                result['bilateral']['sourceFingerprint'] = structure['sourceFingerprint']
             if side:
                 root = np.asarray(context['ankles'][side]['xy'])
                 yy,xx = np.unravel_index(pixels[part['id']],codes.shape)

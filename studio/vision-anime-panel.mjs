@@ -1,10 +1,12 @@
 import {mountMotionWindow} from './vision-anime-window.mjs';
+import {mountFootRegions} from './footwear-region-panel.mjs';
 
-function mountFootwear(panel,{model,part,service,dispatch,notify}) {
+function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
   const box=document.createElement('fieldset');
   box.innerHTML='<legend>鞋面与脚部归属</legend><button data-footwear>复核可见鞋面</button><output data-footwear-result></output>';
   panel.append(box);
   const button=box.querySelector('button'),out=box.querySelector('output');
+  const pair=mountFootRegions(box,{model,part,dispatch,preview,notify});
   const reasons={'outside-parser-view':'完整取景未覆盖该绘片','both-context-views-low':'两个视图均缺少鞋面证据','paired-context-and-visible-ankle':'两次取景与脚踝位置一致','insufficient-visible-paint':'可见像素不足','insufficient-ankle-support':'脚踝位置不足以支持整件','mixed-source-paint':'同一绘片的像素投票不一致','score-disagreement':'模型分数不足或相互冲突','source-paint-matches-face':'画色与已辨认的脸部接近'};
   const refresh=()=>{
     box.hidden=!model().structure;
@@ -13,8 +15,9 @@ function mountFootwear(panel,{model,part,service,dispatch,notify}) {
     out.textContent=r?([r.decision==='shoe'?'候选鞋面':r.decision==='other'?'其他表面':'待局部确认',
       r.reason==='matches-confirmed-skin'?'画色与已确认肌肤 '+r.skinPaintEvidence.id+' 接近':reasons[r.reason]??r.reason,
       r.sideHypothesis?('角色'+(r.sideHypothesis==='left'?'左脚':'右脚')+'候选'):
-        r.sideReason==='both-sides-in-source-paint'?'同一绘片包含双脚证据，需圈选一侧':r.decision==='shoe'?'请局部确认所属脚及转轴':'',
+        r.sideReason==='both-sides-in-source-paint'?'同一绘片包含双脚证据，可查看局部候选':r.decision==='shoe'?'请局部确认所属脚及转轴':'',
       '原归属 '+r.original.kind,p.status==='confirmed'?'当前已确认 '+p.kind:''].filter(Boolean).join(' · ')):s?'本次鞋面候选 '+(s.counts.shoe??0)+' 件':'';
+    pair();
   };
   button.onclick=async()=>{
     button.disabled=true;
@@ -28,8 +31,8 @@ function mountFootwear(panel,{model,part,service,dispatch,notify}) {
   return refresh;
 }
 
-export function mountAnimeReview(panel,{model,part,service,dispatch,notify}) {
-  const footwear=mountFootwear(panel,{model,part,service,dispatch,notify});
+export function mountAnimeReview(panel,{model,part,service,dispatch,preview,notify}) {
+  const footwear=mountFootwear(panel,{model,part,service,dispatch,preview,notify});
   const box=document.createElement('fieldset');
   box.innerHTML='<legend>复核肢体材质和局部摆轴</legend><output data-material></output><label>当前部件的动作范围<input data-region placeholder="左 上 右 下，静止 SVG 坐标"></label><label>根至梢方向<input data-direction value="0 1"></label><button data-refine>复核当前动漫候选</button><output data-axis-review></output>';
   panel.append(box);

@@ -22,7 +22,7 @@ const groups=[
   ['材质动画','material-set: id owner value clip?','material-key: id owner at value clip?','material-remove: id owner clip?'],
   ['骨与附件属性帧','property-set: id value clip?','property-key: id time value? curve? remove? clip?','property-remove: id clip?'],
   ['结构和显露','structure.analyze','structure.strokeImport: value','structure.bindSourceStroke: id target root parameter? gain?','structure.import: value','structure.nativeImport: value','structure.nativeReview: id status note? basis?','structure.bindOrder: id basis value','crossing.coverage: id value','structure.part: id targets kind axis? owner? note?','structure.confirm: id value note?','structure.reject: id note?','structure.connection: id status note?','structure.bindContact: id target replace binding note owner?',
-    'structure.limbImport: value','structure.limbJoint: name xy note?','structure.bindLimb: target replace note segment? kind? bone? parameter? part? reviewAlternative? pin?',
+    'structure.limbImport: value','structure.limbJoint: name xy note?','structure.bindLimb: target replace note segment? kind? bone? parameter? part? reviewAlternative? pin?','structure.bindFootRegions: id note target? roots?',
     'structure.bind: id parameter? control?','structure.bindInk: evidence selections note','structure.unbindInk: id','structure.bindConnection: id root parameter? tolerance? gain?','structure.addContinuation: ends note handles?','exposure.apply: candidate note','exposure.remove: id','view.key: id at value surface? axes? pivot?','view.apply: id reference parent parameter limit pairs maxError note mode? before? expectReferenceFingerprint?','view.remove: id keepRange?'],
   ['资源和交换','resource-set: uri mime data sha256?','resource-remove: uri','resource-attach: id uri','interop.meta: format value']
 ];
@@ -36,6 +36,7 @@ const httpQueries=['/api/state','/api/project','/api/object?id=','/api/layers','
   '/api/events','/api/properties?time=','/api/physics?time=','/api/diagnostics','/api/review-structure?id=','/api/capabilities'];
 const bindingKinds=Object.keys(bindingTypes);
 const operationDetails={
+  'structure.bindFootRegions':{requires:'当前源画的独立双侧鞋区与踝点证据，填写复核意见，可指定祖先绘图组或修正的 left/right 静止 SVG 踝点'},
   'binding.set':{kinds:bindingKinds,requires:'value 使用对应种类的结构；引用的源对象及参数须在该事务中存在'},
   'binding.remove':{kinds:bindingKinds,requires:'解除仍依赖该绑定的部件'},
   'binding.rebind':{kinds:['eye','strand'],requires:'已有绑定 ID 和可定位的源静止几何'},
