@@ -22,14 +22,16 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   if(choices.length>16)return {withheld:'局部候选过多，请收紧接触多边形'};
   const fill=css.fillRule,original=new Path2D(prior);
   const accepts=path=>(x,y)=>ctx.isPointInPath(path,x,y,fill);
-  const checked=[];
+  const checked=[],rejectedContours=[];
   for(const choice of choices){
     const hidden=choice.method==='enclosed-void'?null:otherVisibility,candidate=new Path2D(choice.d);
     const strokeChanged=stroked?(x,y)=>ctx.isPointInStroke(original,x,y)!==ctx.isPointInStroke(candidate,x,y):null;
-    const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(candidate),frame.backToMaterial,hidden,strokeChanged);
+    const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(candidate),frame.backToMaterial,hidden,strokeChanged,
+      reason=>rejectedContours.push({method:choice.method,representation:choice.representation,...reason}));
     if(seen)checked.push({...choice,...seen});
   }
-  if(checked.length!==1)return {withheld:checked.length?'存在多处满足的轮廓，请缩小区域分开确认':'候选超出原前件覆盖或缺少实际显露证据'};
+  if(!checked.length)return {withheld:'候选超出原前件覆盖或缺少实际显露证据',rejectedContours};
+  if(checked.length>1)return {withheld:'存在多处满足的轮廓，请缩小区域分开确认'};
   const choice=checked[0];let paintBinding;
   try{paintBinding=nativePaintFrame(svg,material);}catch(error){return {withheld:error.message};}
   const before=material.getBBox(),oldCss=css.d;let paintBox;

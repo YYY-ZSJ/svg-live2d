@@ -128,6 +128,33 @@ test('the fill can qualify while its authored stroke reaches beyond the confirme
   cover[11]=180;assert.equal(inspect(stroke),null);
 });
 
+test('a rejected outline identifies the cell in both material and back coordinates without changing the guard',()=>{
+  const grid={w:5,h:5,x:4,y:3,step:2,inside:new Uint8Array(25).fill(1)},map=[0,2,-3,0,12,9];
+  const cover=new Uint8Array(25).fill(255),support=new Uint8Array(25).fill(1);
+  // Cell (1,2) is (7,8) in the back group and (-12,23) on the authored path.
+  const changed=(x,y)=>x===-12&&y===23;
+  function reason(stroke=changed){
+    let result;
+    assert.equal(witnessedAdditions(grid,cover,support,()=>false,()=>false,map,null,stroke,r=>{result=r;}),null);
+    return result;
+  }
+  cover[11]=180;
+  assert.deepEqual(reason(),{code:'insufficient-cover',field:'stroke',sample:{cell:[1,2],back:[7,8],material:[-12,23],
+    inside:true,restFrontAlpha:180,inSupportMask:true}});
+  grid.inside[11]=0;assert.equal(reason().code,'outside-region');
+  grid.inside[11]=1;cover[11]=255;assert.equal(reason((x,y)=>x===-12&&y===19).code,'grid-edge');
+});
+
+test('a motion coverage deficit distinguishes temporarily unverified paint from permanently hidden material',()=>{
+  const grid={w:5,h:1,x:0,y:0,step:1,inside:[1,1,1,1,1]};
+  let rejected;
+  const run=after=>witnessedAdditions(grid,[255,255,255,255,255],[1,1,0,0,0],()=>false,after,unit,[2,2,1,2,2],null,r=>{rejected=r;});
+  assert.equal(run(()=>true),null);
+  assert.deepEqual(rejected.counts,{added:5,witnessed:2,alwaysOtherForeground:1});
+  assert.equal(rejected.code,'insufficient-motion');assert.deepEqual(rejected.sample.cell,[3,0]);
+  assert.equal(run(()=>false),null);assert.equal(rejected.code,'no-new-fill');assert.equal(rejected.sample,null);
+});
+
 test('confirmed stroke ends need both surviving controls; reversed local paths share the interval across transforms',()=>{
   const {d,roi,first,last}=damagedCurve(),[result]=contourCandidates(d,roi,unit,.05);
   for(const map of [unit,[0,-2.5,3,0,12,9]])for(const reverse of [false,true]){

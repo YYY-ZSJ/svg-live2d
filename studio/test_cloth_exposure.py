@@ -30,7 +30,7 @@ def proposal(page,spec):
     return candidate
 
 
-def confirm_in_panel(page,spec):
+def check_in_panel(page,spec):
     page.locator('details').filter(has=page.locator('[data-e="analyze"]')).locator('summary').click()
     values={**spec,'roi':json.dumps(spec['roi']),'times':','.join(map(str,spec['times'])), 'note':'局部确认，依据已登记的源图层与摆动范围。'+spec['evidence']}
     for k in ['id','front','back','material','evidence','roi','times','resolution','note']:
@@ -40,7 +40,11 @@ def confirm_in_panel(page,spec):
     if spec.get('contourMode')=='corner':page.locator('[data-e="corner"]').check()
     if spec.get('contourMode')=='source-span':page.locator('[data-e="source-span"]').check()
     if spec.get('paintFrame')=='keep-visible':page.locator('[data-e="paint-frame"]').check()
-    page.locator('[data-e="analyze"]').click();page.locator('[data-e="apply"]:enabled').wait_for()
+    page.locator('[data-e="analyze"]').click();page.locator('[data-e="analyze"]:enabled').wait_for()
+
+def confirm_in_panel(page,spec):
+    check_in_panel(page,spec)
+    page.locator('[data-e="apply"]:enabled').wait_for()
     preview=page.locator('[data-e="result"]').inner_text()
     if spec.get('contourMode')=='source-span':
         before=page.evaluate('studio.source()')

@@ -2,6 +2,7 @@ import {analyzeExposure} from './exposure.mjs';
 import {element} from './svg-dom.mjs';
 import {visibleInstance} from './exposure-render.mjs';
 import {inverseSurfaceMap,materialPoint} from './exposure-mesh.mjs';
+import {mountExposureDiagnosis} from './exposure-diagnosis-panel.mjs';
 
 export function mountExposurePanel({host,model,svg,selected,dispatch,preview,restore,notify,saveAs,inspectGeometry}) {
   const selectPart=(id,label)=>`<label>${label}<input data-e="${id}"></label><button data-e="pick-${id}">使用所选对象</button>`;
@@ -15,9 +16,10 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
     selectPart('outline','已确认共用此边的独立描边（可选）')+
     '<label>接触区域 · 后件局部点列<textarea data-e="roi" rows="2"></textarea></label><button data-e="capture">在画布圈选</button>'+
     '<label>接触依据<input data-e="evidence"></label><label>采样秒数（逗号分隔）<input data-e="times"></label><label>采样长边 px<input data-e="resolution" type="number" min="16" max="1024" value="192"></label><button data-e="analyze">检查实际显露</button>'+
-    '<p><output data-e="result"></output></p><label>确认说明<input data-e="note"></label><button data-e="preview">预览补片</button> <button data-e="cancel">返回编辑</button> <button data-e="apply">应用补片</button> <button data-e="report">保存报告</button>'+
+    '<p><output data-e="result"></output></p><div data-e="diagnosis" hidden></div><label>确认说明<input data-e="note"></label><button data-e="preview">预览补片</button> <button data-e="cancel">返回编辑</button> <button data-e="apply">应用补片</button> <button data-e="report">保存报告</button>'+
     '<label>已确认的局部补片<select data-e="applied"></select></label><button data-e="remove">移除补片</button></details>';
-  const el=k=>host.querySelector(`[data-e="${k}"]`), val=k=>el(k).value.trim();let result,stop=null;
+  const el=k=>host.querySelector(`[data-e="${k}"]`), val=k=>el(k).value.trim();let result,checkedModel,stop=null;
+  const diagnosis=mountExposureDiagnosis(el('diagnosis'),{svg,inspectGeometry,verifyRule,notify});
   function action(id,fn){el(id).onclick=async()=>{try{await fn();}catch(e){notify(e.message);}};}
   function resetContour(){for(const id of ['corner','source-span','paint-frame'])el(id).checked=false;}
   el('bridge').onchange=()=>{if(el('bridge').checked){el('contour').checked=false;resetContour();}};
@@ -27,9 +29,12 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   }
   el('paint-frame').onchange=()=>{if(el('paint-frame').checked){el('contour').checked=true;el('bridge').checked=false;}};
   function ready(){for(const id of ['preview','apply'])el(id).disabled=!result?.proposal;el('report').disabled=!result;}
+  const stale=()=>result&&(checkedModel!==model()||result.sourceRevision!==model().revision);
   function refresh(){
     if(stop)stop();
-    if(result && result.sourceRevision!==model().revision){result=null;el('result').textContent='工程已修改，可重新采样';}
+    if(stale()){
+      result=null;diagnosis.set(null);el('result').textContent='工程已修改，可重新采样';
+    }
     ready();el('applied').replaceChildren(...(model().exposures??[]).map(r=>new Option(r.id,r.id)));
     el('remove').disabled=!el('applied').length;
     if(!val('times'))el('times').value=Array.from({length:13},(_,i)=>+(i*model().animation.duration/12).toFixed(6)).join(', ');
@@ -59,15 +64,21 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   function rule(){const mode=['corner','source-span'].find(k=>el(k).checked);return {id:val('id'),front:val('front'),back:val('back'),material:val('material'),roi:JSON.parse(val('roi')),
     evidence:val('evidence'),resolution:el('resolution').valueAsNumber,times:val('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN),
     ...(el('contour').checked?{coverage:'material-contour',...(val('outline')?{outline:val('outline')}:{}),...(mode?{contourMode:mode}:{}),...(el('paint-frame').checked?{paintFrame:'keep-visible'}:{})}:el('bridge').checked?{coverage:'material-bridge'}:{})};}
-  function change(){
+  function verifyRule(){
+    if(stale())throw Error('工程已修改，可重新采样');
     if(JSON.stringify(rule())!==JSON.stringify(result?.rule))throw Error('接触条件已修改，请重新检查');
+  }
+  function change(){
+    verifyRule();
     return {op:'exposure.apply',candidate:result,note:val('note')};
   }
   action('analyze',async()=>{
-    if(stop)stop();el('analyze').disabled=true;result=null;ready();el('result').textContent='正在采样';
+    if(stop)stop();el('analyze').disabled=true;result=null;diagnosis.set(null);ready();el('result').textContent='正在采样';
     try{
-      const checked=await analyzeExposure(model(),rule());if(checked.sourceRevision!==model().revision)throw Error('采样期间工程发生变化，请重新检查');
-      result=checked;const peak=key=>Math.max(...checked.samples.map(s=>s[key]));
+      checkedModel=model();
+      const checked=await analyzeExposure(checkedModel,rule());
+      if(checkedModel!==model()||checked.sourceRevision!==model().revision)throw Error('采样期间工程发生变化，请重新检查');
+      result=checked;diagnosis.set(result);const peak=key=>Math.max(...checked.samples.map(s=>s[key]));
       const evidence=checked.proposal?.evidence,paint=checked.proposal?.paintBinding;
       el('result').textContent=`${checked.samples.length} 个姿态 · 已有后件峰值 ${peak('complete')} px · 其他前件遮挡峰值 ${peak('otherForeground')} px · 已有几何被裁剪峰值 ${peak('maskedGeometry')} px · 缺失并集 ${checked.missingUnion} px · 缺少接触证据 ${checked.unsupported} px`+
         (evidence?' · '+({'enclosed-void':'原路径内孔','two-sided-polynomial':'两侧曲线吻合','confirmed-line-corner':'由两侧直线求得已确认的折角'}[evidence.method])+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
@@ -82,6 +93,7 @@ export function mountExposurePanel({host,model,svg,selected,dispatch,preview,res
   action('preview',()=>preview(change()));action('cancel',()=>restore());action('apply',()=>dispatch(change()));
   action('remove',()=>dispatch({op:'exposure.remove',id:val('applied')}));
   action('report',()=>saveAs('显露-'+result.rule.id+'.json',JSON.stringify(result,null,2),'application/json'));
-  host.firstElementChild.ontoggle=()=>{if(!host.firstElementChild.open&&stop)stop();};
+  host.firstElementChild.ontoggle=()=>{if(!host.firstElementChild.open){diagnosis.clear();if(stop)stop();}};
+  refresh.observe=()=>{diagnosis.clear();if(stale())refresh();};
   refresh();return refresh;
 }

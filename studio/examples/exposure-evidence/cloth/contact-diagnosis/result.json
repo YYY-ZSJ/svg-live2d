@@ -1,0 +1,78 @@
+{
+  "piping": {
+    "accepted": true,
+    "front": "moving-detail",
+    "material": "path3054",
+    "missingUnion": 2380,
+    "sampledPoses": 17,
+    "uiEqualsApi": true,
+    "rejectedContours": [],
+    "restoredPathSha256": "e965f92ab470fdda714ada0eb9b0f3209864451397b2e6a7fdf67083da7d4e76",
+    "sourceAndRevisionUnchanged": true
+  },
+  "left-sleeve": {
+    "accepted": false,
+    "front": "moving-detail",
+    "material": "path3336",
+    "missingUnion": 10115,
+    "sampledPoses": 17,
+    "uiEqualsApi": true,
+    "rejectedContours": [
+      {
+        "method": "two-sided-polynomial",
+        "representation": "source-span",
+        "code": "grid-edge",
+        "field": "stroke",
+        "sample": {
+          "cell": [
+            70,
+            0
+          ],
+          "back": [
+            179.32779750000003,
+            416.5510875
+          ],
+          "material": [
+            179.32779750000003,
+            416.5510875
+          ],
+          "inside": true,
+          "restFrontAlpha": 255,
+          "inSupportMask": false
+        }
+      }
+    ],
+    "uiDiagnosis": "未通过的候选\n1 · 描边 · 碰到采样窗口边缘\n\n采样格 (70, 0) · #path3336 局部 (179.3278, 416.5511) · #moving-detail 默认姿态覆盖 255/255\n\n在当前姿态定位",
+    "marker": [
+      {
+        "time": 0,
+        "displayed": [
+          593.4932926626534,
+          625.9058242287144
+        ],
+        "source": [
+          593.4932939636959,
+          625.9058267068906
+        ],
+        "distanceCssPixels": 2.7989406376747083e-06
+      },
+      {
+        "time": 1,
+        "displayed": [
+          593.4932926626534,
+          625.9058242287144
+        ],
+        "source": [
+          593.4932939636959,
+          625.9058267068906
+        ],
+        "distanceCssPixels": 2.7989406376747083e-06
+      }
+    ],
+    "exportChangedPixels": [
+      0,
+      0
+    ],
+    "sourceAndRevisionUnchanged": true
+  }
+}

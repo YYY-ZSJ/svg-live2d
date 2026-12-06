@@ -153,23 +153,42 @@ export function contourModeFor(rule,refine){
   if(rule.contourMode==='corner'||rule.contourMode==='source-span')return rule.contourMode;
   return refine?'adaptive':'unsplit';
 }
-export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial,otherVisibility=null,strokeChanged=null){
-  let added=0,witnessed=0,alwaysOtherForeground=0,strokeCells=0;
+export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial,otherVisibility=null,strokeChanged=null,onRejected){
+  let added=0,witnessed=0,alwaysOtherForeground=0,strokeCells=0,firstUnseen,firstUnexplained;
+  const backPoint=i=>[grid.x+(i%grid.w+.5)*grid.step,grid.y+(Math.floor(i/grid.w)+.5)*grid.step];
+  function reject(code,field,i,counts){
+    if(onRejected){
+      const back=i==null?null:backPoint(i);
+      const sample=back?{cell:[i%grid.w,Math.floor(i/grid.w)],back,material:at(backToMaterial,back),
+        inside:!!grid.inside[i],restFrontAlpha:restFront[i],inSupportMask:!!missing[i]}:null;
+      onRejected({code,field,sample,...(counts?{counts}:{})});
+    }
+    return null;
+  }
   for(let i=0;i<missing.length;i++){
-    const p=at(backToMaterial,[grid.x+(i%grid.w+.5)*grid.step,grid.y+(Math.floor(i/grid.w)+.5)*grid.step]);
+    const p=at(backToMaterial,backPoint(i));
     if(strokeChanged?.(...p)){
       // Bound the changed stroke on both sides, including the outside of the fill.
       const x=i%grid.w,y=Math.floor(i/grid.w);
-      if(!grid.inside[i]||restFront[i]<254||x===0||x===grid.w-1||y===0||y===grid.h-1)return null;
+      if(!grid.inside[i])return reject('outside-region','stroke',i);
+      if(restFront[i]<254)return reject('insufficient-cover','stroke',i);
+      if(x===0||x===grid.w-1||y===0||y===grid.h-1)return reject('grid-edge','stroke',i);
       strokeCells++;
     }
     const before=testOriginal(...p),after=testCandidate(...p);if(before===after)continue;
-    if(before||!grid.inside[i]||restFront[i]<254)return null;
-    added++;if(missing[i])witnessed++;
-    else if(otherVisibility?.[i]===1)alwaysOtherForeground++;
+    if(before)return reject('removes-source','fill',i);
+    if(!grid.inside[i])return reject('outside-region','fill',i);
+    if(restFront[i]<254)return reject('insufficient-cover','fill',i);
+    added++;
+    if(missing[i]){witnessed++;continue;}
+    firstUnseen??=i;
+    if(otherVisibility?.[i]===1)alwaysOtherForeground++;
+    else firstUnexplained??=i;
   }
   // A cell covered by another opaque surface every time the front moves is unobservable.
   // Still require an observed majority of the actual proposed geometry.
-  if(!added||witnessed<added/2||witnessed<.8*(added-alwaysOtherForeground))return null;
+  if(!added)return reject('no-new-fill','fill');
+  if(witnessed<added/2||witnessed<.8*(added-alwaysOtherForeground))
+    return reject('insufficient-motion','fill',firstUnexplained??firstUnseen,{added,witnessed,alwaysOtherForeground});
   return {added,witnessed,...(otherVisibility?{alwaysOtherForeground}:{}),...(strokeChanged?{changedStrokeCells:strokeCells}:{})};
 }

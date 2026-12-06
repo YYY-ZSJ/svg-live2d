@@ -134,6 +134,7 @@ export async function analyzeExposure(model,rule) {
       if(needed)Object.assign(report,continuation(union,refine));
       if(!report.proposal&&possibleCells){
         searchMask=union.map((v,i)=>v|possible[i]);
+        delete report.rejectedContours;
         Object.assign(report,continuation(searchMask,refine));
         report.transmission={directCells:needed,possibleCells};
         if(report.proposal)delete report.withheld;
@@ -174,7 +175,11 @@ export async function analyzeExposure(model,rule) {
       drawing.draw(rest);
       const verified=continuation(witnessed,report.proposal.evidence.representation!=='gap-only');
       if(verified.proposal?.d===report.proposal.d){report.proposal=verified.proposal;}
-      else{report.proposal=null;report.withheld=sourceWithoutFront?(evidence.unattributedCells?'默认姿态单独移走指定前件仍不足以核实此处的底布，请确认共同遮挡':'局部绘序切换后的成品未显露足够的候选轮廓'):'其他衣料透出的真实材质色差未覆盖足够的候选轮廓';}
+      else{
+        report.proposal=null;
+        if(verified.rejectedContours)report.rejectedContours=verified.rejectedContours;
+        report.withheld=sourceWithoutFront?(evidence.unattributedCells?'默认姿态单独移走指定前件仍不足以核实此处的底布，请确认共同遮挡':'局部绘序切换后的成品未显露足够的候选轮廓'):'其他衣料透出的真实材质色差未覆盖足够的候选轮廓';
+      }
     }
     if(contour)report.unsupported=report.missingUnion-(report.proposal?.evidence.witnessed??0);
     return report;
