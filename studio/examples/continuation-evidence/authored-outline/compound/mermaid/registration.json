@@ -1,0 +1,14 @@
+{
+  "author": "johnny_automatic",
+  "title": "Mermaid with Blonde Hair",
+  "page": "https://openclipart.org/detail/2780/mermaid-with-blonde-hair",
+  "download": "https://openclipart.org/download/2780",
+  "license": "Openclipart CC0, https://openclipart.org/share",
+  "sha256": "658a4c45a08417ff1f12b45ae594963f0a587242bd5c0ac36e7fb51582715609",
+  "basis": "one previously unused full character and author; limited to static compound-path separation, no inferred anatomical labels or hidden ground truth",
+  "protocol": "Choose the visible-source path with the largest number of M/m commands excluding definition subtrees, tie by source order, with no visual inspection of candidates. Test zero-based indices 0, floor((n-1)/2), n-1 without replacements. Camera is the entire unedited SVG with transparent background. Do not tune against these results.",
+  "A": "propose all three nonempty contours as separate target paths, using the same duplicate-and-replace SVG commands",
+  "B": "same proposed edits, reject if any default rest pixel at 640px has a maximum matte-channel deviation over 2/255; export author fact and withheld reason",
+  "evaluation": "Independently capture the raw SVG before/after at long sides 640 and 1024 in Chromium, composited on black and white. Count unsafe proposals, safe proposals withheld and observable color, report every input including occluded ones; qualitative role identity and artist time are unmeasured.",
+  "firstPass": true
+}
