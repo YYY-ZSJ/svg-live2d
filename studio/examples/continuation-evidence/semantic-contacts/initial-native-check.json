@@ -1,0 +1,17 @@
+{
+  "sourceProject": "adam-1; registered original + first circle, operator-selected path12707 hypothesis",
+  "evidence": {
+    "basis": "native-front-removal",
+    "sourceRevision": 1,
+    "sourceFingerprint": "b15942d7b62b1642cc74bc067380f0fd791dffa29bd2f72fa5d1ba1648ce6e6b",
+    "reviewId": "1d80cdc33d393caf8ba154b32f1f49149c8ec97a5861e1cd316d244636cf7d5b",
+    "front": "test-front",
+    "target": null,
+    "status": "unresolved",
+    "pixelSize": [
+      456,
+      640
+    ],
+    "reason": "含共享实例、滤镜、混合或标记，当前测量无法隔离绘制贡献"
+  }
+}

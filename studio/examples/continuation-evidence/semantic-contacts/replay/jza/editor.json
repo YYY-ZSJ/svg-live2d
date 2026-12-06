@@ -1,0 +1,68 @@
+{
+  "work": "JZA/narrow-band",
+  "method": "semantic-contacts",
+  "materialVotes": {
+    "status": "hair-supported",
+    "sides": [
+      {
+        "samples": 23,
+        "votes": {
+          "hair": 23
+        },
+        "supported": "hair"
+      },
+      {
+        "samples": 13,
+        "votes": {
+          "hair": 13
+        },
+        "supported": "hair"
+      }
+    ],
+    "weightsSha256": "dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f",
+    "minimumPixels": 6,
+    "minimumShare": 0.65
+  },
+  "autoProposedPairs": 6,
+  "locallySelectedForegroundPoint": true,
+  "operatorSelectedAndConfirmed": [
+    "ink-3",
+    "ink-7"
+  ],
+  "nativePair": "hair/7f28e10b9d64ca270c404f71",
+  "undoRedoReopen": true,
+  "retainedReviewAfterNewAnalysis": true,
+  "staleSnapshot": [
+    400,
+    "画稿或版本已经改变，请重新测量 RGB"
+  ],
+  "boundParameter": "swing",
+  "rangeDegrees": [
+    -14,
+    14
+  ],
+  "frames": 49,
+  "backwardRepeatFrames": 3,
+  "loopMax": 0,
+  "neutralVsSource": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "changedPeakPixels": [
+    {
+      "max": 44,
+      "over2": 329,
+      "over8": 262,
+      "mean": 0.015409583479378432
+    },
+    {
+      "max": 44,
+      "over2": 351,
+      "over8": 270,
+      "mean": 0.015342037621217433
+    }
+  ],
+  "humanSeconds": null
+}

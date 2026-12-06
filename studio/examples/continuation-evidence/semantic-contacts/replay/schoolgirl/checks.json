@@ -1,0 +1,150 @@
+{
+  "operatorSelectedOneRgbCandidate": true,
+  "callerSuppliedFrontDuringWholeRgbSearch": false,
+  "nativeEvidence": {
+    "basis": "native-front-removal",
+    "sourceRevision": 1,
+    "sourceFingerprint": "b15942d7b62b1642cc74bc067380f0fd791dffa29bd2f72fa5d1ba1648ce6e6b",
+    "reviewId": "0083fb454e76c82cf860f5a535764ea6c08b735751577e801ae4c3e77a4da6fb",
+    "front": "test-front",
+    "target": "path12707",
+    "status": "existing-paint",
+    "pixelSize": [
+      456,
+      640
+    ],
+    "measurement": "original-composition-differences",
+    "bothEndsConnectedAfterLift": true,
+    "connectedAreaInsideFrontPx": 82,
+    "testedCubicSamplesInsideFront": 53,
+    "fractionWithExpectedSource": 0.77358,
+    "inferredCubicPass": false,
+    "nativePixelRoute": {
+      "points": [
+        [
+          274.337533,
+          195.35407
+        ],
+        [
+          274.337533,
+          215.086805
+        ],
+        [
+          275.6533,
+          216.40232
+        ],
+        [
+          275.6533,
+          217.717836
+        ],
+        [
+          276.969068,
+          219.033352
+        ],
+        [
+          276.969068,
+          221.664383
+        ],
+        [
+          278.284836,
+          222.979898
+        ]
+      ],
+      "samples": 22,
+      "connectedPaintPixels": 82,
+      "lengthPx": 22.243,
+      "maximumTipClearancePx": 5.002,
+      "basis": "8-connected measured source pixels inside the removed front"
+    },
+    "routeSearchLimitReached": false,
+    "reason": "移开前件后，原稿同一绘片连续穿过此处"
+  },
+  "undoRedoReopen": true,
+  "sourceSvgPreserved": true,
+  "selectedExistingLayer": "path12707",
+  "method": "semantic-contacts",
+  "selectedCandidateStatus": "inferred",
+  "modelMaterial": {
+    "status": "unknown",
+    "sides": [
+      {
+        "samples": 7,
+        "votes": {
+          "hair": 7
+        },
+        "supported": "hair"
+      },
+      {
+        "samples": 7,
+        "votes": {
+          "unknown": 1,
+          "hair": 5,
+          "face": 1
+        },
+        "supported": "unknown"
+      }
+    ],
+    "weightsSha256": "dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f",
+    "minimumPixels": 6,
+    "minimumShare": 0.65
+  },
+  "strictHairReview": {
+    "retainedCandidates": 1,
+    "allReviewable": 5
+  },
+  "rescanPreservesProofChecked": true,
+  "staleObservationRejected": [
+    400,
+    "材质核对已过期或对应像素判断丢失"
+  ],
+  "changedSourceRequiresMeasurement": [
+    400,
+    "原稿已变化，请重新检查像素候选"
+  ],
+  "replay": {
+    "sampleCount": 49,
+    "reverseSeeks": 3,
+    "frontTravelSvgUnits": 46.18344078947369,
+    "originalDiskPx": 540,
+    "neutralComparedWithInput": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "peakDiskComparedWithUnoccludedAuthorSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loopMax": 0
+  },
+  "sourceEdit": {
+    "command": {
+      "op": "style",
+      "id": "path12707",
+      "name": "stroke",
+      "value": "#8055b9"
+    },
+    "editedNeutralVsNativeSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "editedPeakVsNativeSvgInDisk": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "changedRestPixels": {
+      "max": 183,
+      "over2": 366,
+      "over8": 352,
+      "mean": 0.10611636513157895
+    },
+    "loopMax": 0
+  }
+}
