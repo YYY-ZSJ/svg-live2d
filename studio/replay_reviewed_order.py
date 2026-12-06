@@ -21,9 +21,9 @@ from verify_structure import command
 BASELINE='e654457'
 
 
-def baseline_player(tmp,project):
+def baseline_player(tmp,project,revision=BASELINE):
     archive=tmp/'base.tar'
-    subprocess.run(['git','archive','-o',str(archive),BASELINE,'studio/*.mjs','studio/shell.html','studio/studio.css'],cwd=HERE.parent,check=True)
+    subprocess.run(['git','archive','-o',str(archive),revision,'studio/*.mjs','studio/shell.html','studio/studio.css'],cwd=HERE.parent,check=True)
     with tarfile.open(archive) as files:files.extractall(tmp,filter='data')
     page=tmp/'baseline.html'
     subprocess.run(['node',str(tmp/'studio/cli.mjs'),'pack',str(project),str(page),'player'],stdout=subprocess.DEVNULL,check=True)

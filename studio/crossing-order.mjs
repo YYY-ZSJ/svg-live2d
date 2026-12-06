@@ -64,8 +64,9 @@ export function mountCrossings(svg,model,get,defs,fresh,index,pixelRatio){
       })))issue='绘制区间依赖外部背景混合，请在具有独立混合背景的绘片上建立规则';
       let update=null;
       if(!issue){
-        if(oneSpan&&(nodes.length>2||rules.some(r=>r.stencil))){
-          const v=viewportCrossing(svg,parent,nodes[0],nodes.at(-1),fresh,fingerprint,pixelRatio);
+        if(oneSpan){
+          const simple=nodes.length===2&&rules.every(r=>!r.stencil);
+          const v=viewportCrossing(svg,parent,nodes[0],nodes.at(-1),fresh,fingerprint,pixelRatio,simple);
           update=used=>Object.assign(coverage,v.update(used));currentFrame=()=>v.frame;
         }else{
           const local=mountPair(svg,parent,nodes,ids,defs,fresh);

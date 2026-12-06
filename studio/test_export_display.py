@@ -105,6 +105,7 @@ def character(browser, work, out, case, size, page):
     portable.evaluate('t=>studio.seek(t)',t)
     file_peak=pixels(export_bytes(portable,opts))
     portable_delta=difference(file_peak,peak)
+    assert portable_delta['over2']==0,(case,portable_delta)
     if case=='allorge':assert portable_delta['max']==0,portable_delta
     else:peak_images(out/'scarf.png',local_peak,file_peak,peak)
     proof_panel=portable.locator('details').filter(has=portable.locator('[data-ex="save"]'))

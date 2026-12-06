@@ -50,10 +50,30 @@ def author(browser,base,tmp):
     with ui.expect_download() as download:ui.locator('#save').click()
     saved=tmp/'crossings.json';download.value.save_as(saved);ui.close();return saved
 
+def check_stage_picking(browser,html):
+    ui=open_page(browser,html,(1060,800),False)
+    ui.evaluate("studio.preview({turn:1});studio.setSelection([])")
+    for side,subject in [(0,'lock'),(1,'sleeve')]:
+        point=ui.evaluate("""([side,subject])=>{
+          const scene=document.querySelector('#drawing #scene'),lock=scene.querySelector('#lock'),sleeve=scene.querySelector('#sleeve');
+          const m=scene.getScreenCTM();
+          for(let y=67;y<90;y++)for(let x=side*120+4;x<(side+1)*120-4;x++){
+            const p=new DOMPoint(x,y).matrixTransform(m),sx=Math.floor(p.x)+.5,sy=Math.floor(p.y)+.5;
+            const hits=document.elementsFromPoint(sx,sy);
+            if(!sleeve.contains(hits[0])||!hits.some(n=>lock.contains(n)))continue;
+            const owner=subject==='lock'?lock:sleeve,target=hits.find(n=>owner.contains(n)&&n.id);
+            if(target)return {x:sx,y:sy,id:target.id};
+          }
+        }""",[side,subject])
+        assert point,(side,subject)
+        ui.mouse.click(point['x'],point['y'])
+        assert ui.evaluate('studio.getSelection()')==[point['id']],(side,point,ui.evaluate('studio.getSelection()'))
+    ui.close()
+
 def run(out):
     with TemporaryDirectory() as folder,sync_playwright() as pw,browser_for(pw) as browser:
         tmp=Path(folder);base,old,src=prepare(tmp);saved=author(browser,base,tmp)
-        html=tmp/'output.html';pack(saved,html);actual=truth_page(browser,html,SIZE)
+        html=tmp/'output.html';pack(saved,html,'editor');check_stage_picking(browser,html);actual=truth_page(browser,html,SIZE)
         before=tmp/'before.html';pack(old,before);prior=truth_page(browser,before,SIZE)
         views=[browser.new_page(viewport={'width':240,'height':160}) for _ in range(2)]
         for page in views:page.goto(src.as_uri())

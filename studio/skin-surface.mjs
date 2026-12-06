@@ -2,6 +2,7 @@ import {at,invert,mul,unit} from './geometry.mjs';
 import {element,transform} from './svg-dom.mjs';
 import {signedArea} from './keyforms.mjs';
 import {trianglePixelRuns,runPath} from './skin-pixel-ownership.mjs';
+import {crossingHit} from './crossing-documents.mjs';
 
 const near=(a,b)=>Math.abs(a-b)<=1e-7;
 export const nearUnit=m=>m.every((n,i)=>near(n,unit[i]));
@@ -12,11 +13,13 @@ const pickRegions=new WeakMap();
 
 // SVG masks affect paint, but SVG hit testing also returns transparent parts of masked copies.
 export function pickedSource(svg,event,index) {
-  const crossed=event.target.getAttribute?.('data-studio-crossing-source');
+  const target=crossingHit(svg,event);
+  const crossed=target.getAttribute?.('data-studio-crossing-source');
   if(crossed&&index.has(crossed))return crossed;
-  if(!pickRegions.has(event.target))return index.has(event.target.id)?event.target.id:null;
+  if(!pickRegions.has(target))return index.has(target.id)?target.id:null;
   const point=new DOMPoint(event.clientX,event.clientY);
-  for(const hit of svg.ownerDocument.elementsFromPoint(point.x,point.y)) {
+  const hits=svg.ownerDocument.elementsFromPoint(point.x,point.y);
+  for(const hit of target===event.target?hits:[target,...hits.filter(n=>n!==target)]) {
     if(!svg.contains(hit))continue;
     const region=pickRegions.get(hit);
     if(!region){if(index.has(hit.id))return hit.id;continue;}

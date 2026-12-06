@@ -16,7 +16,7 @@ node studio/cli.mjs svg studio/examples/export-evidence/sleeve.svgrig.json ./edi
 
 直接双击便携 HTML 时使用**浏览器分块**，无需本机服务。导出 PNG 前可以点「预览 PNG」查看该尺寸的实际输出。等价命令选项是 `--rasterizer tiled`。老工程的整画布对照可用 `--rasterizer canvas` 重放。桌面软件光栅化的分块尺寸和相邻纹素边界来自 Chromium 的实现。不同浏览器、图形后端和复杂局部蒙版需要分别核对。[Chromium 分块尺寸](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/layers/tile_size_calculator.cc) · [边界与内部绘制范围](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/base/tiling_data.cc)
 
-在渐变发束的 1024×1024 全画幅和 517×409 裁片，便携 PNG 的八个采样姿态均与原生舞台逐像素一致。Chibi Neko 围巾启用局部前后交换时，便携输出与原生舞台仍有最大 139/255 的预乘通道误差。本机 Studio 与 CLI 在相同 0.375 秒、576×640 画幅逐像素相同。完整鞋带角色在对应 288×640 条件下两种方式都吻合。[修复前后与已知差异](examples/export-evidence/display/README.md)
+渐变发束在 1024×1024 全画幅和 517×409 裁片的八个姿态上，便携 PNG 与原生舞台逐像素一致。Chibi Neko 围巾的 576×640 循环，49 帧便携 PNG 与舞台、舞台与两种原画绘序按选区合成的参照，最大预乘通道差均为 2/255。0.375 秒的本机 Studio 与 CLI 停帧逐像素相同。编辑 SVG 和工程保留真实路径。为使相邻绘片的局部交换在同一输出坐标中合成，激活时的姿态 SVG 可包含两份派生 SVG 图像资源。[同条件回放与使用边界](examples/export-evidence/scarf-orders/README.md)
 
 ```javascript
 const png = await studio.exportMedia({format:'png', width:480, time:1.02});

@@ -1,0 +1,1091 @@
+{
+  "baselineCommit": "5af5246b29331cf39429e2100c360527da9696c5",
+  "projectSha256": "3d84865dcbccc786cf6cb58eccf7038f5539301e2d2c9ac28daef4cf9de15017",
+  "browser": "158.0.8127.108",
+  "size": [
+    576,
+    640
+  ],
+  "fps": 24,
+  "loopExact": true,
+  "frames": [
+    {
+      "time": 0,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.041666666666666664,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.08333333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.125,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.16666666666666666,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.20833333333333334,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11556,
+        "over8": 8323,
+        "outsideOver8": 7958
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.25,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11543,
+        "over8": 8313,
+        "outsideOver8": 7898
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.2916666666666667,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11467,
+        "over8": 8309,
+        "outsideOver8": 7934
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.3333333333333333,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11454,
+        "over8": 8264,
+        "outsideOver8": 7866
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.375,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11561,
+        "over8": 8335,
+        "outsideOver8": 7945
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.4166666666666667,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11524,
+        "over8": 8256,
+        "outsideOver8": 7871
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.4583333333333333,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11454,
+        "over8": 8227,
+        "outsideOver8": 7843
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.5,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11334,
+        "over8": 8144,
+        "outsideOver8": 7751
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.5416666666666666,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11414,
+        "over8": 8225,
+        "outsideOver8": 7828
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.5833333333333334,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11227,
+        "over8": 7989,
+        "outsideOver8": 7588
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.625,
+      "active": true,
+      "baseline": {
+        "peak": 140,
+        "over2": 11283,
+        "over8": 8036,
+        "outsideOver8": 7631
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.6666666666666666,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11253,
+        "over8": 7959,
+        "outsideOver8": 7569
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.7083333333333334,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11271,
+        "over8": 8087,
+        "outsideOver8": 7696
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.75,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11319,
+        "over8": 8117,
+        "outsideOver8": 7736
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.7916666666666666,
+      "active": true,
+      "baseline": {
+        "peak": 139,
+        "over2": 11350,
+        "over8": 8118,
+        "outsideOver8": 7749
+      },
+      "current": {
+        "peak": 2,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "time": 0.8333333333333334,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.875,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.9166666666666666,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 0.9583333333333334,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.0416666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.0833333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.125,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.1666666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.2083333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.25,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.2916666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.3333333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.375,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.4166666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.4583333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.5,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.5416666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.5833333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.625,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.6666666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.7083333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.75,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.7916666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.8333333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.875,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.9166666666666667,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 1.9583333333333333,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    },
+    {
+      "time": 2,
+      "active": false,
+      "baseline": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "current": {
+        "peak": 0,
+        "over2": 0,
+        "over8": 0,
+        "outsideOver8": 0
+      },
+      "portableVsStage": {
+        "max": 2,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.012733289930555556
+      }
+    }
+  ]
+}

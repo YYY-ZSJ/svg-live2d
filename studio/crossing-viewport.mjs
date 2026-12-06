@@ -1,6 +1,7 @@
 import {element,fitMaskViewport,wrap} from './svg-dom.mjs';
 import {clipSampleShape,coveragePaths,matchesCoverage} from './crossing-coverage.mjs';
 import {sourceAppearanceRoot,copyRenderedStyles} from './vector-runtime-css.mjs';
+import {documentOrders} from './crossing-documents.mjs';
 
 const definitions=new Set(['defs','style','metadata','title','desc','linearGradient','radialGradient','pattern','mask','clipPath','filter','marker','symbol']);
 const matrixText=m=>'matrix('+[m.a,m.b,m.c,m.d,m.e,m.f].join(' ')+')';
@@ -45,12 +46,18 @@ function mirror(svg,owner,first,last,fresh){
   return {alternate,sync};
 }
 
-export function viewportCrossing(svg,parent,first,last,fresh,fingerprint,pixelRatio){
+export function viewportCrossing(svg,parent,first,last,fresh,fingerprint,pixelRatio,useDocuments=false){
   copyRenderedStyles(svg,svg);
-  const {alternate,sync}=mirror(svg,parent,first,last,fresh);
+  const documents=useDocuments?documentOrders(svg,parent,first,last):null;
+  const reflected=documents?null:mirror(svg,parent,first,last,fresh);
   const frame=element('svg',{width:'100%',height:'100%','data-studio-viewport-crossing':''});
   const stack=element('g'),normal=element('g'),reverse=element('g'),defs=element('defs');
-  svg.before(frame);frame.append(defs,stack);stack.append(normal,reverse);normal.append(svg);reverse.append(alternate);
+  const live=documents?element('g',{opacity:0}):normal;
+  svg.before(frame);frame.append(defs,stack);stack.append(normal,reverse);live.append(svg);
+  if(documents){
+    stack.before(live);stack.style.pointerEvents='none';
+    normal.append(documents.layers[0]);reverse.append(documents.layers[1]);
+  }else reverse.append(reflected.alternate);
   reverse.style.mixBlendMode='plus-lighter';reverse.style.pointerEvents='none';reverse.setAttribute('display','none');
   const masks=['luminance','alpha'].map(type=>element('mask',{id:fresh(),'mask-type':type,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse'}));
   const white=element('rect',{fill:'white',width:'100%',height:'100%'}),maps=masks.map(()=>element('g'));
@@ -60,11 +67,14 @@ export function viewportCrossing(svg,parent,first,last,fresh,fingerprint,pixelRa
   function update(rules){
     const modes={};
     if(!rules.length){
+      documents?.update(rules);
       if(frame.parentNode){frame.before(svg);frame.remove();}
       previous=null;return modes;
     }
-    if(!frame.parentNode){svg.before(frame);normal.append(svg);}
-    sync();const world=frame.getScreenCTM().inverse().multiply(parent.getScreenCTM());
+    if(!frame.parentNode){svg.before(frame);live.append(svg);}
+    const {width,height}=frame.getBoundingClientRect();
+    if(documents)documents.update(rules,width,height);else reflected.sync();
+    const world=frame.getScreenCTM().inverse().multiply(parent.getScreenCTM());
     for(const r of rules){
       const c=r.coverage,shape=c&&clipSampleShape(svg.getElementById(r.stencil));
       modes[r.id]=matchesCoverage(c,shape,world,frame,fingerprint,pixelRatio)?'registered-pixels':'vector';
@@ -87,7 +97,6 @@ export function viewportCrossing(svg,parent,first,last,fresh,fingerprint,pixelRa
       reverse.setAttribute('mask','url(#'+masks[1].id+')');reverse.removeAttribute('display');
     }
     for(const m of maps)set(m,'transform',matrixText(world));
-    const {width,height}=frame.getBoundingClientRect();
     for(const m of masks){set(m,'x',0);set(m,'y',0);set(m,'width',width);set(m,'height',height);}
     if(covers.length)fitMaskViewport(svg,parent,covers);
     return modes;

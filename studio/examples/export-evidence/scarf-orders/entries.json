@@ -1,0 +1,224 @@
+{
+  "browser": "158.0.8127.108",
+  "hair": {
+    "full": {
+      "view": [
+        393,
+        128,
+        80,
+        80
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "poses": [
+        {
+          "t": 0,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 47,
+            "over2": 2068,
+            "over8": 758,
+            "mean": 0.025643348693847656
+          }
+        },
+        {
+          "t": 0.5,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 73,
+            "over2": 2837,
+            "over8": 1325,
+            "mean": 0.04030799865722656
+          }
+        },
+        {
+          "t": 1.5,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 59,
+            "over2": 2563,
+            "over8": 1093,
+            "mean": 0.03484344482421875
+          }
+        },
+        {
+          "t": 2,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 47,
+            "over2": 2068,
+            "over8": 758,
+            "mean": 0.025643348693847656
+          }
+        }
+      ]
+    },
+    "crop": {
+      "view": [
+        411.5,
+        148,
+        27,
+        25
+      ],
+      "size": [
+        517,
+        409
+      ],
+      "poses": [
+        {
+          "t": 0,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 33,
+            "over2": 593,
+            "over8": 245,
+            "mean": 0.03547833324663164
+          }
+        },
+        {
+          "t": 0.5,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 60,
+            "over2": 1150,
+            "over8": 556,
+            "mean": 0.07412994849919367
+          },
+          "montageSourceRectangle": [
+            298,
+            316,
+            64,
+            64
+          ]
+        },
+        {
+          "t": 1.5,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 57,
+            "over2": 1018,
+            "over8": 521,
+            "mean": 0.07299494450303377
+          }
+        },
+        {
+          "t": 2,
+          "default": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          },
+          "wholeCanvas": {
+            "max": 33,
+            "over2": 593,
+            "over8": 245,
+            "mean": 0.03547833324663164
+          }
+        }
+      ]
+    }
+  },
+  "cropSequenceFrames": 5,
+  "outputScaleFactors": [
+    1,
+    2
+  ],
+  "characters": {
+    "stilg4r": {
+      "projectSha256": "3d84865dcbccc786cf6cb58eccf7038f5539301e2d2c9ac28daef4cf9de15017",
+      "size": [
+        576,
+        640
+      ],
+      "time": 0.375,
+      "movingPixelsOver8": 14586,
+      "peakMaxPremultipliedError": 0,
+      "entryPoints": [
+        "local UI current",
+        "local API current",
+        "reopened local session",
+        "CLI saved clock"
+      ],
+      "portableReopenExact": true,
+      "portableProofEqualsDownload": true,
+      "portableComparedWithNative": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "manualPreviewAfterSeek": [
+        "UI",
+        "API"
+      ],
+      "uncommittedStyleAndDiscardExact": true
+    },
+    "allorge": {
+      "projectSha256": "c752c18727c955bf75dd70c24d70fef7a0431bb4847bd53cd3d09584ba6a4c94",
+      "size": [
+        288,
+        640
+      ],
+      "time": 0.375,
+      "movingPixelsOver8": 1396,
+      "peakMaxPremultipliedError": 0,
+      "entryPoints": [
+        "local UI current",
+        "local API current",
+        "reopened local session",
+        "CLI saved clock"
+      ],
+      "portableReopenExact": true,
+      "portableProofEqualsDownload": true,
+      "portableComparedWithNative": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "manualPreviewAfterSeek": [
+        "UI",
+        "API"
+      ],
+      "uncommittedStyleAndDiscardExact": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "method": "live local feImage branches in output coordinates",
+  "trial": "all registered poses",
+  "perFramePeaks": {
+    "baseline": {
+      "peak": 140,
+      "over2": 11561,
+      "over8": 8335,
+      "outsideOver8": 7958
+    },
+    "current": {
+      "peak": 54,
+      "over2": 23,
+      "over8": 6,
+      "outsideOver8": 6
+    },
+    "portableVsStage": {
+      "max": 2,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.012738715277777778
+    }
+  },
+  "worstTime": 0.20833333333333334
+}
