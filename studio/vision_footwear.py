@@ -99,6 +99,16 @@ def infer_side(samples, scores, distance, radius):
     return None,'side-or-ankle-ambiguous'
 
 
+def reviewed_local_side(scores,distance,context):
+    if any(context['ankles'].get(s,{}).get('basis')!=REVIEWED_AXIS for s in SIDES):return None
+    for side,other in (SIDES,SIDES[::-1]):
+        furthest=float(np.max(distance[side]));nearest_other=float(np.min(distance[other]))
+        if furthest>context['ankleRadius'] or furthest>=nearest_other:continue
+        if all(scores[v][other]-scores[v][side]>=SIDE_MARGIN for v in ('square','mirror')):continue
+        return {'side':side,'maxDistanceToChosen':furthest,'minDistanceToOther':nearest_other,'space':'source-raster-pixels'}
+    return None
+
+
 def closest_skin(sample, paints, confirmed):
     if sample is None or not paints:
         return None
@@ -135,7 +145,10 @@ def evaluate_paint(pixels, shape, views, context, face_match):
         else:
             decision, reason = 'shoe','paired-context-and-visible-ankle'
             side,side_reason = infer_side(samples,scores,distance,radius)
+    local=reviewed_local_side(scores,distance,context) if decision=='shoe' and side_reason=='side-or-ankle-ambiguous' else None
+    if local:side,side_reason=local['side'],'two-reviewed-ankles-separated-paint'
     return {'decision':decision,'reason':reason,'sideHypothesis':side,'sideReason':side_reason,'facePaintMatch':face_match,
+            **({'sideDistanceEvidence':local} if local else {}),
             'visiblePixels':len(pixels),'ankleCoverage':round(coverage,4),'views':scores}
 
 

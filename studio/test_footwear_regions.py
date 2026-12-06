@@ -1,7 +1,7 @@
 """Verify visible connectivity, handedness, independent supports and rest-space registration."""
 import unittest
 import numpy as np
-from vision_footwear import MIN_BILATERAL_SHARE, MIN_DOMINANT_SHARE, MIN_VISIBLE, SIDE_MARGIN
+from vision_footwear import MIN_BILATERAL_SHARE, MIN_DOMINANT_SHARE, MIN_VISIBLE, SIDE_MARGIN, REVIEWED_AXIS, reviewed_local_side
 from vision_footwear_regions import paired_fields, propose_regions
 
 
@@ -36,6 +36,15 @@ class PairGeometry(unittest.TestCase):
     def test_countervailing_view_abstains(self):
         self.labels[24:33,56:72]=[.04,.03,.9,1]
         self.assertEqual(self.propose()['reason'],'side-vote-not-unique-per-island')
+
+    def test_reviewed_side_needs_two_marks_and_disjoint_distances_without_paired_negative_votes(self):
+        ctx={'ankles':{s:{'basis':REVIEWED_AXIS} for s in ('left','right')},'ankleRadius':20}
+        scores={v:{'left':.42,'right':.44} for v in ('square','mirror')};dist={'left':np.array([8,10]),'right':np.array([30,32])}
+        self.assertEqual(reviewed_local_side(scores,dist,ctx)['side'],'left')
+        self.assertIsNone(reviewed_local_side(scores,{**dist,'right':np.array([9,15])},ctx))
+        self.assertIsNone(reviewed_local_side(scores,dist,{**ctx,'ankleRadius':9}))
+        self.assertIsNone(reviewed_local_side(scores,dist,{**ctx,'ankles':{'left':ctx['ankles']['left']}}))
+        self.assertIsNone(reviewed_local_side({v:{'left':.1,'right':.8} for v in scores},dist,ctx))
 
 
 if __name__=='__main__':unittest.main()
