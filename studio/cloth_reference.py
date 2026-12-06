@@ -73,11 +73,16 @@ def fixture(folder,name,missing,*,case=None,asset_root=COHORT,damaged_paths=EVID
         back='garment-motion'
         wrap(doc,back,[by_id[id] for id in c['sharedBackLayers']])
     wrap(doc,'reviewed-garment',[material]);wrap(doc,'moving-detail',[by_id[id] for id in c['foreground']])
+    motion_parts=[(back,'backMove'),('moving-detail','frontMove')]
+    for id in c.get('frontAttachments',[]):
+        owner='motion-'+id
+        wrap(doc,owner,[by_id[id]])
+        motion_parts.append((owner,'frontMove'))
     svg=folder/(name+('-missing' if missing else '-reference')+'.svg');svg.write_bytes(doc.toxml(encoding='utf8'))
     m=import_project(svg);m['title']=name+' · '+c['author']+' · '+c['license']
     m['rig']['parameters']={'slide':{'min':0,'max':1,'default':0}}
     m['rig']['forms']=[{'id':id+'-motion','target':id,'axes':[{'parameter':'slide','keys':[0,1]}],
-                        'keys':[{'at':[1],'value':{'move':c[k]}}]} for id,k in [(back,'backMove'),('moving-detail','frontMove')]]
+                        'keys':[{'at':[1],'value':{'move':c[k]}}]} for id,k in motion_parts]
     m['animation']={'duration':FROZEN['motion']['duration'],'tracks':{'slide':FROZEN['motion']['keys']}}
     m['pose']={'slide':0};m['provenance']['garmentStudy']={'author':c['author'],'license':c['license'],'url':c['url'],
        'originalSha256':c['sha256'],'condition':'held-out region' if missing else 'full author layer','confirmed':c['basis']}
