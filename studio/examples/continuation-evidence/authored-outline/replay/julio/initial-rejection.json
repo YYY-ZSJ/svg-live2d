@@ -1,0 +1,11 @@
+{
+  "codeAtRun": "27a89fc",
+  "cut": "first registered, 0.24",
+  "source": "paired.svgrig.json",
+  "gestures": ["whole artwork scan with authored outlines", "record candidates", "undo", "redo", "review hair identity", "supply rest control axis after closed-line diagnostic", "bind", "save", "reopen", "measure paired fills"],
+  "connection": "hair/58e8b912ec3d82e3063197c2",
+  "operation": "structure.measurePairMaterials",
+  "observation": "The original eye filters are outside the measured hair endpoints. The registered strokes were successfully proposed and bound, but the material service rejected the whole image.",
+  "error": "原画中含有影响周边像素的滤镜、混合或标记",
+  "materialBinding": "not available in this run"
+}

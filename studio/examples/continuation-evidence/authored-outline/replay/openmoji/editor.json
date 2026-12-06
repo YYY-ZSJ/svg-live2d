@@ -1,0 +1,57 @@
+{
+  "measurementSuggested": "native-path-1",
+  "prechecked": [
+    "native-path-1"
+  ],
+  "operatorConfirmed": [
+    "native-path-1"
+  ],
+  "sourcePrerequisites": {
+    "automaticForegrounds": [
+      "front"
+    ],
+    "noInputFront": true,
+    "selectedAfterViewingAuthorReference": "hair/d6f15db01c040d63b17e859b",
+    "candidateCount": 1,
+    "savedAutomaticScanAndUndoRedo": true,
+    "initialBindResponse": "中线回折使边缘截面交叉，请分段绑定或手动给出截面",
+    "operatorAxis": [
+      [
+        19.899999618530273,
+        46.900001525878906
+      ],
+      [
+        49.45301818847656,
+        16.229476928710938
+      ]
+    ],
+    "reviewedOutlineWitnesses": [
+      {
+        "fitMaxPx": 2.5761,
+        "arcLengthPx": 42.6252,
+        "endOffsetsPx": [
+          -4.4516,
+          -3.596
+        ],
+        "visibleRunPx": [
+          12,
+          12
+        ],
+        "visibleMaximumBorderDistancePx": [
+          4.4521,
+          4.1397
+        ],
+        "source": "native-path-1",
+        "subpath": 0
+      }
+    ],
+    "outlineKnots": 9,
+    "boundSource": "reviewed-strokes-and-authored-fill-boundary"
+  },
+  "unchangedCurveDriversAndGain": true,
+  "draftUndoRedoReopen": true,
+  "staleEvidence": "工程版本有变，请重新测量填色",
+  "invalidOwner": "填色缺少独立的原画边缘证据 ink-0",
+  "conflictingBindingRollback": "绘片已有独立材质绑定 native-path-1",
+  "svgUnchanged": true
+}

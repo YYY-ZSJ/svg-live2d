@@ -1,0 +1,42 @@
+{
+  "automaticForegrounds": [
+    "front"
+  ],
+  "noInputFront": true,
+  "selectedAfterViewingAuthorReference": "hair/58e8b912ec3d82e3063197c2",
+  "candidateCount": 1,
+  "savedAutomaticScanAndUndoRedo": true,
+  "initialBindResponse": "闭合中线需分段或手动指定截面",
+  "operatorAxis": [
+    [
+      47.892578125,
+      0.16992199420928955
+    ],
+    [
+      111.23087310791016,
+      71.02267456054688
+    ]
+  ],
+  "reviewedOutlineWitnesses": [
+    {
+      "fitMaxPx": 0.1661,
+      "arcLengthPx": 38.4904,
+      "endOffsetsPx": [
+        0.0425,
+        0.076
+      ],
+      "visibleRunPx": [
+        12,
+        12
+      ],
+      "visibleMaximumBorderDistancePx": [
+        0.2244,
+        0.2126
+      ],
+      "source": "path618",
+      "subpath": 12
+    }
+  ],
+  "outlineKnots": 0,
+  "boundSource": "reviewed-strokes-and-authored-fill-boundary"
+}

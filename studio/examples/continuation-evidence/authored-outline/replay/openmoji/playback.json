@@ -1,0 +1,173 @@
+{
+  "camera": [
+    576,
+    576
+  ],
+  "allowancePx": 9.0,
+  "before": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 13.416407585144043,
+        "maxInteriorPx": 19.0,
+        "outside": 566,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 13178,
+        "opaqueFillPixels": 82502,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 0,
+          "ink-1": 0,
+          "native-path-1": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 23.323806762695312,
+        "maxInteriorPx": 28.65309715270996,
+        "outside": 1329,
+        "newOutside": 1272,
+        "newInside": 2659,
+        "inkPixels": 12730,
+        "opaqueFillPixels": 82502,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 3511,
+          "ink-1": 7536,
+          "native-path-1": 6155
+        }
+      },
+      "36": {
+        "maxExteriorPx": 27.20294189453125,
+        "maxInteriorPx": 27.294687271118164,
+        "outside": 3598,
+        "newOutside": 3170,
+        "newInside": 1357,
+        "inkPixels": 12859,
+        "opaqueFillPixels": 82502,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 3654,
+          "ink-1": 7634,
+          "native-path-1": 5374
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 0,
+    "maxTravelSvg": 6.598487483453152,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "after": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 13.416407585144043,
+        "maxInteriorPx": 19.0,
+        "outside": 566,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 13178,
+        "opaqueFillPixels": 82502,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 0,
+          "ink-1": 0,
+          "native-path-1": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 13.45362377166748,
+        "maxInteriorPx": 18.027755737304688,
+        "outside": 627,
+        "newOutside": 538,
+        "newInside": 86,
+        "inkPixels": 13065,
+        "opaqueFillPixels": 81659,
+        "changedFillSilhouettePixels": 4097,
+        "changedContributionsOver8": {
+          "ink-0": 3380,
+          "ink-1": 8557,
+          "native-path-1": 4649
+        }
+      },
+      "36": {
+        "maxExteriorPx": 13.03840446472168,
+        "maxInteriorPx": 18.11077117919922,
+        "outside": 511,
+        "newOutside": 408,
+        "newInside": 115,
+        "inkPixels": 13084,
+        "opaqueFillPixels": 83177,
+        "changedFillSilhouettePixels": 3883,
+        "changedContributionsOver8": {
+          "ink-0": 3241,
+          "ink-1": 8319,
+          "native-path-1": 4503
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 0,
+    "maxTravelSvg": 6.577997190597172,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "gates": {
+    "worstBaselineFrame": 36,
+    "before": 3170,
+    "after": 408,
+    "outsideReduction": 0.8712933753943217,
+    "sameRegisteredRange": [
+      -14,
+      14
+    ],
+    "outerEdgeGate": true,
+    "playbackGate": true
+  },
+  "sourceEdit": {
+    "source": "ink-0",
+    "stroke": "#6c32cb",
+    "restPixelsOver8": 4687,
+    "extremePixelsOver8": 4658,
+    "movementAfterEditPixelsOver8": 8915,
+    "undoRedoSourceExact": true,
+    "unmodifiedRig": true,
+    "independentReopenedPlayer": true
+  }
+}

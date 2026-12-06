@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "basis": "native-two-sided-fill-contribution",
+  "connection": "hair/d6f15db01c040d63b17e859b",
+  "ink": [
+    "ink-0",
+    "ink-1"
+  ],
+  "sourceFingerprint": "be7b9b7741a5e861d91f0cc30b39cb5bbe11c5db091cac647bcdd6b646e422a2",
+  "sourceRevision": 5,
+  "pixelSize": [
+    576,
+    576
+  ],
+  "inkBounds": [
+    16.875,
+    11,
+    54.5,
+    49
+  ],
+  "gridCells": 14,
+  "suggested": "native-path-1",
+  "candidates": [
+    {
+      "target": "native-path-1",
+      "support": [
+        {
+          "eligible": 271,
+          "edgeAndVisibleFill": 271,
+          "fraction": 1
+        },
+        {
+          "eligible": 496,
+          "edgeAndVisibleFill": 487,
+          "fraction": 0.98185
+        }
+      ],
+      "minimumShare": 0.98185,
+      "bounds": [
+        18.25,
+        12,
+        53.625,
+        55.375
+      ],
+      "pins": [
+        [
+          30.0625,
+          23.6875
+        ],
+        [
+          28.0625,
+          25.3125
+        ],
+        [
+          28.6875,
+          42.9375
+        ],
+        [
+          28.5625,
+          47.6875
+        ],
+        [
+          34.1875,
+          22.5625
+        ],
+        [
+          33.6875,
+          45.8125
+        ],
+        [
+          34.1875,
+          50.4375
+        ],
+        [
+          39.8125,
+          22.1875
+        ],
+        [
+          43.3125,
+          43.3125
+        ],
+        [
+          40.3125,
+          45.1875
+        ],
+        [
+          38.8125,
+          50.1875
+        ],
+        [
+          44.0625,
+          42.5625
+        ],
+        [
+          43.6875,
+          47.5625
+        ]
+      ]
+    }
+  ]
+}
