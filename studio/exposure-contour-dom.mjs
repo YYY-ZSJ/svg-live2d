@@ -2,20 +2,31 @@ import {contourCandidates,witnessedAdditions} from './exposure-contour.mjs';
 import {nativePaintFrame} from './exposure-paint.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 
+function setSourceStroke(ctx,css){
+  const width=Number(css.strokeWidth.replace(/px$/,''));
+  if(css.stroke.startsWith('url(')||css.strokeDasharray!=='none'||css.vectorEffect!=='none'||
+     !Number.isFinite(width)||!['round','bevel','miter'].includes(css.strokeLinejoin))return false;
+  ctx.lineWidth=width;ctx.lineJoin=css.strokeLinejoin;ctx.lineCap=css.strokeLinecap;
+  ctx.miterLimit=Number(css.strokeMiterlimit);
+  return true;
+}
+
 export function nativeContour(material,svg,rule,grid,frame,restFront,missing,refine=true,otherVisibility=null) {
   const prior=material.getAttribute('d'),css=getComputedStyle(material);
-  if(css.stroke!=='none'||css.markerStart!=='none'||css.markerMid!=='none'||css.markerEnd!=='none')
-    return {withheld:'原生轮廓延续仅处理独立填色；描边或标记需单独确认'};
+  if([css.markerStart,css.markerMid,css.markerEnd].some(v=>v!=='none'))return {withheld:'带路径标记的衣纹请单独确认'};
+  const ctx=svg.ownerDocument.createElement('canvas').getContext('2d'),stroked=css.stroke!=='none'&&css.strokeWidth!=='0px';
+  if(stroked&&!setSourceStroke(ctx,css))return {withheld:'此衣纹的描边材质、虚线或变换需单独确认，当前可核对同一路径上的实色实线'};
   const outline=rule.outline?svg.getElementById(rule.outline):null;
   const choices=contourCandidates(prior,rule.roi,frame.backToMaterial,grid.step,rule.contourMode==='corner'?'corner':refine?'adaptive':'unsplit');
   if(!choices.length)return {withheld:'缺口两端没有相互吻合的曲线证据，或没有完整的内孔'};
   if(choices.length>16)return {withheld:'局部候选过多，请收紧接触多边形'};
-  const ctx=svg.ownerDocument.createElement('canvas').getContext('2d'),fill=css.fillRule,original=new Path2D(prior);
+  const fill=css.fillRule,original=new Path2D(prior);
   const accepts=path=>(x,y)=>ctx.isPointInPath(path,x,y,fill);
   const checked=[];
   for(const choice of choices){
-    const hidden=choice.method==='enclosed-void'?null:otherVisibility;
-    const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(new Path2D(choice.d)),frame.backToMaterial,hidden);
+    const hidden=choice.method==='enclosed-void'?null:otherVisibility,candidate=new Path2D(choice.d);
+    const strokeChanged=stroked?(x,y)=>ctx.isPointInStroke(original,x,y)!==ctx.isPointInStroke(candidate,x,y):null;
+    const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(candidate),frame.backToMaterial,hidden,strokeChanged);
     if(seen)checked.push({...choice,...seen});
   }
   if(checked.length!==1)return {withheld:checked.length?'存在多处满足的轮廓，请缩小区域分开确认':'候选超出原前件覆盖或缺少实际显露证据'};

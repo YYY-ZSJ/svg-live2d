@@ -138,10 +138,16 @@ export function contourCandidates(d,roi,backToMaterial,pitch,mode='adaptive'){
   }
   return candidates;
 }
-export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial,otherVisibility=null){
-  let added=0,witnessed=0,alwaysOtherForeground=0;
+export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandidate,backToMaterial,otherVisibility=null,strokeChanged=null){
+  let added=0,witnessed=0,alwaysOtherForeground=0,strokeCells=0;
   for(let i=0;i<missing.length;i++){
     const p=at(backToMaterial,[grid.x+(i%grid.w+.5)*grid.step,grid.y+(Math.floor(i/grid.w)+.5)*grid.step]);
+    if(strokeChanged?.(...p)){
+      // Bound the changed stroke on both sides, including the outside of the fill.
+      const x=i%grid.w,y=Math.floor(i/grid.w);
+      if(!grid.inside[i]||restFront[i]<254||x===0||x===grid.w-1||y===0||y===grid.h-1)return null;
+      strokeCells++;
+    }
     const before=testOriginal(...p),after=testCandidate(...p);if(before===after)continue;
     if(before||!grid.inside[i]||restFront[i]<254)return null;
     added++;if(missing[i])witnessed++;
@@ -150,5 +156,5 @@ export function witnessedAdditions(grid,restFront,missing,testOriginal,testCandi
   // A cell covered by another opaque surface every time the front moves is unobservable.
   // Still require an observed majority of the actual proposed geometry.
   if(!added||witnessed<added/2||witnessed<.8*(added-alwaysOtherForeground))return null;
-  return {added,witnessed,...(otherVisibility?{alwaysOtherForeground}:{})};
+  return {added,witnessed,...(otherVisibility?{alwaysOtherForeground}:{}),...(strokeChanged?{changedStrokeCells:strokeCells}:{})};
 }

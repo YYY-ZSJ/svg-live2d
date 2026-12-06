@@ -26,7 +26,7 @@ if __name__ == '__main__':
         for name in read(ROOT/'freeze.json')['cases']:
             target = output/name
             target.mkdir(exist_ok=True, parents=True)
-            results[name] = study(browser, Path(directory), target, args.current, root=ROOT, name=name)
+            results[name] = study(browser, Path(directory), target, args.current, root=ROOT, name=name, confirm_ui=True)
     print(results)
     if not all(results.values()):
         raise SystemExit('部分登记位置超过成品门槛，两处实测均已保留。')

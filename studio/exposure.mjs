@@ -23,9 +23,13 @@ function checkRule(model,r) {
   if(r.outline!=null&&(r.coverage!=='material-contour'||typeof r.outline!=='string'||!r.outline.trim()||r.outline===r.material))throw Error('共同描边需要独立的已确认源对象');
 }
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
-const materialStyle=path=>{
+const materialStyle=(path,contour)=>{
   const s=getComputedStyle(path);
-  return {fill:s.fill,opacity:s.opacity,fillOpacity:s.fillOpacity};
+  const fill={fill:s.fill,opacity:s.opacity,fillOpacity:s.fillOpacity};
+  if(!contour)return fill;
+  return {...fill,stroke:s.stroke,...s.stroke!=='none'&&{strokeWidth:s.strokeWidth,strokeOpacity:s.strokeOpacity,
+    strokeDasharray:s.strokeDasharray,strokeLinejoin:s.strokeLinejoin,strokeLinecap:s.strokeLinecap,strokeMiterlimit:s.strokeMiterlimit,
+    vectorEffect:s.vectorEffect},markerStart:s.markerStart,markerMid:s.markerMid,markerEnd:s.markerEnd};
 };
 
 function siblingsOfMaterial(back,material) {
@@ -60,7 +64,7 @@ export async function analyzeExposure(model,rule) {
     }
     const rest={};for(const [id,p] of Object.entries(model.rig.parameters))rest[id]=p.default??Math.max(p.min,Math.min(0,p.max));
     Object.assign(rest,rule.rest??{});const neutral=drawing.draw(rest,{inspectGeometry:true});
-    const sourcePaint=materialStyle(material),paintBox=rule.paintFrame==='keep-visible'?material.getBBox():null;
+    const sourcePaint=materialStyle(material,contour),paintBox=rule.paintFrame==='keep-visible'?material.getBBox():null;
     let stablePaintBox=true;
     const sourceParent=nodePath(model,rule.material).slice(0,-1).reduce((v,key)=>v[key],model),parentId=sourceParent[1].id;
     if(!parentId)throw Error('材质的源父组需要稳定 ID');
@@ -69,8 +73,8 @@ export async function analyzeExposure(model,rule) {
     if(outline)frame.outlineToMaterial=relativeSpace(material,outline);
     function inputs(observation,localOrder=false) {
       if(bridge){
-        const paint=materialStyle(material);
-        if(Object.keys(sourcePaint).some(k=>paint[k]!==sourcePaint[k]))throw Error('衣料路径的填色或透明度随姿态独立变化，请先统一其材质控制后再延续');
+        const paint=materialStyle(material,contour);
+        if(Object.keys(sourcePaint).some(k=>paint[k]!==sourcePaint[k]))throw Error('衣料的填色、描边或透明度随姿态独立变化，请先统一其材质控制后再延续');
         if(paintBox&&stablePaintBox){const box=material.getBBox();stablePaintBox=['x','y','width','height'].every(k=>Math.abs(box[k]-paintBox[k])<=1e-6);}
       }
       const {instance,surface}=viewOfBack(back,observation,grid),holder=material.closest('[data-model-surface]');

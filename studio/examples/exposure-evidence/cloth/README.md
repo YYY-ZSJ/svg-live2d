@@ -52,3 +52,5 @@ node --test studio/test_exposure_bridge.mjs studio/test_exposure_mesh.mjs
 指定前件移走后仍有其他透光布料覆盖时，用两次成品合成实测底布的颜色或 alpha 贡献。14 个条件包含极弱色差、局部小窗和已有裁剪的拒判。[透布下的原生衣纹、逐帧测量与回放](overlying-cloth/README.md)
 
 局部绘序交换可能使原本靠后的遮片挡住缺口，也可能让底布显露。12 个条件用完整输出和默认前件单独移除的实测来确定哪些区域支持补全。[两种相反的旧错误、运动与材料坐标验证](local-order/README.md)
+
+另一位作者将青色底布、带黑色实线的白色嵌片和镂空蝶纹黑衣各画为独立路径。对照记录了原生填色与其同路径描边在两处开口的表现。[作者三层衣料、首测与同条件修正](patterned-kimono/README.md)

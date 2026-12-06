@@ -1,0 +1,33 @@
+{
+  "neutralSourceVsStudio": {
+    "whole": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "button": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "piping": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  },
+  "unsupported": {
+    "stroke-dasharray": "此衣纹的描边材质、虚线或变换需单独确认，当前可核对同一路径上的实色实线",
+    "vector-effect": "此衣纹的描边材质、虚线或变换需单独确认，当前可核对同一路径上的实色实线"
+  },
+  "eligibleAfterUndo": {
+    "method": "enclosed-void",
+    "ring": 1,
+    "added": 3940,
+    "witnessed": 3843,
+    "changedStrokeCells": 1216
+  }
+}

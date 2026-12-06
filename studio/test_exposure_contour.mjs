@@ -97,6 +97,17 @@ test('only permanent, fully opaque other foreground is discounted, and physicall
   assert.equal(witnessedAdditions(grid,rest,[0,0,0,1],()=>false,()=>true,unit,[1,1,1,2]),null);
 });
 
+test('the fill can qualify while its authored stroke reaches beyond the confirmed cover or sampling window',()=>{
+  const grid={w:5,h:5,x:0,y:0,step:1,inside:new Uint8Array(25).fill(1)};
+  const cover=new Uint8Array(25).fill(255),missing=new Uint8Array(25).fill(1);
+  const fill=(x,y)=>x===2.5&&y===2.5;
+  const inspect=changed=>witnessedAdditions(grid,cover,missing,()=>false,fill,unit,null,changed);
+  const stroke=(x,y)=>x===1.5&&y===2.5;
+  assert.deepEqual(inspect(stroke),{added:1,witnessed:1,changedStrokeCells:1});
+  assert.equal(inspect((x,y)=>x===.5&&y===2.5),null);
+  cover[11]=180;assert.equal(inspect(stroke),null);
+});
+
 test('confirmed stroke ends need both surviving controls; reversed local paths share the interval across transforms',()=>{
   const {d,roi,first,last}=damagedCurve(),[result]=contourCandidates(d,roi,unit,.05);
   for(const map of [unit,[0,-2.5,3,0,12,9]])for(const reverse of [false,true]){
