@@ -1,6 +1,7 @@
 """Post-hoc local correction of the archived bare-foot failure using one explicitly reviewed paint."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -13,6 +14,7 @@ from import_svg import import_project
 from observe import HERE,browser_for,open_page,pack
 from verify_structure import command,write
 from vision_anime_assets import SPEC
+from vision_anime_editor_check import live_server
 from vision_anime_refine import optional_expert,review as review_limb
 from vision_anime_structure import infer_files,proposal,visible_labels
 from vision_footwear import capture_registered
@@ -51,14 +53,46 @@ def run_footwear(project,target,foot_ids):
     return {p['id']:p for p in s['parts'] if p['id'] in foot_ids}
 
 
+def check_editor(project, observed, work, out):
+    with live_server(project,os.environ.copy()) as url,sync_playwright() as api,browser_for(api) as browser:
+        page=browser.new_page(viewport={'width':1280,'height':900},accept_downloads=True)
+        page.goto(url);page.wait_for_function('!!window.studio')
+        panel=page.locator('details').filter(has=page.locator('[data-anime]'))
+        panel.locator(':scope > summary').click()
+        panel.locator('[data-footwear]').click()
+        page.wait_for_function('!!studio.snapshot().structure.footwearReview',timeout=120000)
+        for id_,expected in observed.items():
+            panel.locator('[data-part]').select_option(id_)
+            evidence=expected['footwearReview']['skinPaintEvidence']
+            result=panel.locator('[data-footwear-result]')
+            assert evidence['id'] in result.inner_text() and '待局部确认' in result.inner_text()
+            assert page.evaluate('id=>studio.snapshot().structure.parts.find(p=>p.id===id).footwearReview',id_)==expected['footwearReview']
+        panel.locator('[data-footwear-result]').screenshot(path=str(out/'visible-evidence.png'))
+        page.locator('#undo').click();page.wait_for_function('!studio.snapshot().structure.footwearReview')
+        page.locator('#redo').click();page.wait_for_function('!!studio.snapshot().structure.footwearReview')
+        saved=work/'unconfirmed.saved.json'
+        with page.expect_download() as dl:page.locator('#save').evaluate('button=>button.click()')
+        dl.value.save_as(saved);page.close()
+        entry=work/'unconfirmed.editor.html';pack(saved,entry,'editor')
+        reopened=open_page(browser,entry,(720,640))
+        parts={p['id']:p for p in reopened.evaluate('studio.snapshot().structure.parts')};reopened.close()
+        assert all(parts[id_]['footwearReview']==expected['footwearReview'] for id_,expected in observed.items())
+
+
 def run(out,cache):
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         work=Path(folder)
         project=work/'karate.svgrig.json'
         foot_ids,source=initialize(project,work,cache)
+        initial=work/'initial.json';initial.write_bytes(project.read_bytes())
         raw=run_footwear(project,work/'raw.json',foot_ids)
-        assert all(p['footwearReview']['decision']=='shoe' for p in raw.values())
+        for p in raw.values():
+            r=p['footwearReview']
+            assert r['decision']=='unknown' and r['reason']=='matches-inferred-upper-skin'
+            assert r['skinPaintEvidence']['basis']=='inferred-visible-upper-skin' and r['skinPaintEvidence']['deltaE76']<=1
+            assert not any(a['basis']=='predicted-foot-ankle' for a in p.get('anchorCandidates',[]))
+        check_editor(initial,raw,work,out)
         hand='path4853'
         command(project,[{'op':'structure.confirm','id':hand,'value':{'kind':'skin'},'note':'后验局部确认，可见画面右侧手掌的浅肤色。'}])
         assisted=run_footwear(project,work/'assisted.json',foot_ids)
@@ -82,6 +116,7 @@ def run(out,cache):
         write(out/'result.json',{'sample':'previously seen after independent first pass','sampledBareFeet':12,
               'automatic':results(raw),'oneReviewedHand':results(assisted),'hand':hand,
               'explicitlyConfirmedFeet':sorted(foot_ids),'unchangedNativeSVG':True,'reopened':True,
+              'visibleCounterevidenceUndoRedoSaveReopen':True,
               'subsequentLocalDecisions':3,'humanOperationSeconds':None})
         with zipfile.ZipFile(out/'corrected-project.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
             z.write(project,project.name)

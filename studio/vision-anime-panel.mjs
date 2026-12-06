@@ -15,7 +15,8 @@ function mountFootwear(panel,{model,part,service,dispatch,preview,notify}) {
     button.hidden=document.body.dataset.live!=='true';
     const p=part(),r=p?.footwearReview,s=model().structure?.footwearReview;
     out.textContent=r?([r.decision==='shoe'?'候选鞋面':r.decision==='other'?'其他表面':'待局部确认',
-      r.reason==='matches-confirmed-skin'?'画色与已确认肌肤 '+r.skinPaintEvidence.id+' 接近':reasons[r.reason]??r.reason,
+      r.reason==='matches-confirmed-skin'?'画色与已确认肌肤 '+r.skinPaintEvidence.id+' 接近':
+        r.reason==='matches-inferred-upper-skin'?'画色与模型推测的脸部或手臂 '+r.skinPaintEvidence.id+' 一致，需核对脚部原画':reasons[r.reason]??r.reason,
       r.sideHypothesis?('角色'+(r.sideHypothesis==='left'?'左脚':'右脚')+'候选'):
         r.sideReason==='both-sides-in-source-paint'?'同一绘片包含双脚证据，可查看局部候选':r.decision==='shoe'?'请局部确认所属脚及转轴':'',
       r.axisSource==='reviewed-foot-ankle'?'轴根采用已保存的踝点':'',

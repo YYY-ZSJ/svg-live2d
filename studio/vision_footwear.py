@@ -30,6 +30,8 @@ MIN_BILATERAL_SHARE = .15
 MAX_NONSHOE_MEAN = .15
 MIN_CROP_COVERAGE = .90
 MAX_CAPTURE_ATTEMPTS = 4
+MAX_UPPER_PAINT_DISTANCE = 1.0
+MAX_REFERENCE_ANKLE_SHARE = .10
 SIDES = ('left', 'right')
 MODEL_AXIS = 'predicted-foot-ankle'
 REVIEWED_AXIS = 'reviewed-foot-ankle'
@@ -43,7 +45,13 @@ def shoe_channels(probabilities):
     competing = other.max(axis=2)
     for pair in (('left_leg', 'right_leg'), ('left_arm', 'right_arm')):
         competing = np.maximum(competing, other[..., [PARTS.index(label) for label in pair]].sum(axis=2))
-    return np.dstack((shoes, competing, np.ones_like(competing)))
+    arm_indices = [PARTS.index(side+'_arm') for side in SIDES]
+    face = PARTS.index('face')
+    upper = np.maximum(other[..., arm_indices].sum(axis=2), other[..., face])
+    other[..., [*arm_indices,face]] = 0
+    lower = other[..., [PARTS.index(side+'_leg') for side in SIDES]].sum(axis=2)
+    rival = np.maximum(np.maximum(other.max(axis=2), lower), shoes.sum(axis=2))
+    return np.dstack((shoes, competing, np.ones_like(competing), upper-rival))
 
 
 def observe_views(rgb, models):
@@ -61,7 +69,7 @@ def observe_views(rgb, models):
     for name, image in [('square',square),('mirror',square[:,::-1])]:
         values = shoe_channels(models.probabilities(image))
         if name == 'mirror':
-            values = values[:,::-1,[1,0,2,3]]
+            values = values[:,::-1,[1,0,2,3,4]]
         views[name] = cv2.warpAffine(values,matrix,(w,h),flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
     poses, _, turn = models.orientations(rgb,box)
     points, scores = poses[turn]
@@ -119,8 +127,47 @@ def closest_skin(sample, paints, confirmed):
             'basis':'confirmed-visible-skin' if source in confirmed else 'inferred-visible-face'}
 
 
+def inferred_upper_paints(pixels, ids, shape, views, context):
+    """Find independent visible witnesses before applying any author-reviewed joints."""
+    if not context['ankles']:
+        return {}
+    grids = {v:views[v].reshape(-1,views[v].shape[-1]) for v in ('square','mirror')}
+    witnesses = {}
+    for id_ in ids:
+        indices = pixels[id_]
+        shares = {}
+        for name,grid in grids.items():
+            valid = grid[indices,3] >= .99
+            if valid.mean() < MIN_CROP_COVERAGE:
+                break
+            shares[name] = float(np.mean(grid[indices[valid],4] > 0))
+        if len(shares)!=2 or min(shares.values()) < MIN_DOMINANT_SHARE:
+            continue
+        y,x = np.unravel_index(indices,shape)
+        xy = np.column_stack((x,y))
+        near = [np.linalg.norm(xy-joint['xy'],axis=1) <= context['ankleRadius'] for joint in context['ankles'].values()]
+        ankle_share = float(np.any(near,axis=0).mean())
+        if ankle_share <= MAX_REFERENCE_ANKLE_SHARE:
+            witnesses[id_] = {'upperShare':{k:round(v,4) for k,v in shares.items()},
+                              'ankleShare':round(ankle_share,4),'visiblePixels':len(indices)}
+    return witnesses
+
+
+def upper_paint_conflict(id_, witnesses, styles, pixels):
+    if id_ not in styles:
+        return None
+    matches = sorted((float(np.linalg.norm(styles[id_][0]-styles[other][0])),other)
+                     for other in witnesses if other!=id_)
+    for distance,other in matches:
+        if distance>MAX_UPPER_PAINT_DISTANCE:
+            break
+        if not np.intersect1d(pixels[id_],pixels[other],assume_unique=True).size:
+            return {'id':other,'deltaE76':round(distance,3),'basis':'inferred-visible-upper-skin',**witnesses[other]}
+    return None
+
+
 def evaluate_paint(pixels, shape, views, context, face_match):
-    samples = {name:values.reshape(-1,4)[pixels] for name,values in views.items()}
+    samples = {name:values.reshape(-1,values.shape[-1])[pixels] for name,values in views.items()}
     scores = {name:score_view(values) for name,values in samples.items()}
     a,b = scores['square'],scores['mirror']
     y,x = np.unravel_index(pixels,shape)
@@ -173,6 +220,8 @@ def review(model, rgb, codes, table, models):
     skin.update({key:styles[key][0] for key in confirmed})
     started = perf_counter()
     views, context = observe_views(rgb,models)
+    unreviewed = (p['id'] for p in structure['parts'] if p['id'] in styles and p['status'] not in ('confirmed','rejected'))
+    witnesses = inferred_upper_paints(pixels,unreviewed,codes.shape,views,context)
     origin,scale=np.array(model['view'][:2]),np.array(model['view'][2:])/np.array(codes.shape[::-1])
     context=reviewed_context(context,structure,origin,scale)
     fields = None
@@ -188,6 +237,12 @@ def review(model, rgb, codes, table, models):
         skin_evidence = closest_skin(styles.get(part['id']),skin,confirmed)
         match = skin_evidence['id'] if skin_evidence else None
         result = evaluate_paint(pixels[part['id']],codes.shape,views,context,match)
+        if result['decision']=='shoe':
+            conflict = upper_paint_conflict(part['id'],witnesses,styles,pixels)
+            if conflict:
+                result.update(decision='unknown',reason='matches-inferred-upper-skin',sideHypothesis=None,sideReason=None,
+                              skinPaintEvidence=conflict)
+                result.pop('sideDistanceEvidence',None)
         if skin_evidence:
             result['skinPaintEvidence'] = skin_evidence
             if skin_evidence['basis']=='confirmed-visible-skin' and result['reason']=='source-paint-matches-face':
@@ -218,7 +273,7 @@ def review(model, rgb, codes, table, models):
                         result['axisSource']=REVIEWED_AXIS;axis['root']=ankle['review']['xy']
                     part.setdefault('anchorCandidates',[]).append(axis)
     structure['sourceRevision'] = model['revision']
-    structure['footwearReview'] = {'method':'atr-paired-shoes-context-v1','coordinates':'source-raster-pixels',
+    structure['footwearReview'] = {'method':'atr-paired-shoes-context-v2','coordinates':'source-raster-pixels',
                                   'context':context,'counts':counts,'seconds':round(perf_counter()-started,4),
                                   'weightsSha256':{k:FILES[k][1] for k in ('parsing.onnx','pose.onnx')},
                                   'scope':'visible shoe candidates; socks and concealed surfaces have no independent label'}

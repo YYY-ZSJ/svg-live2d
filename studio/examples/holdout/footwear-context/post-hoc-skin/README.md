@@ -6,6 +6,8 @@
 
 `result.json` 区分原自动结果、一次确认和后续两次确认，`corrected-project.zip` 保存最终可编辑工程。操作由脚本执行，实际人工耗时为空。在没有原始分层的条件下，以上结论限于可见肤色及鞋面候选。肤色相近的真正鞋面也可能进入待确认。
 
+本页归档来自 `59da1fe`，复现这组旧数值时使用该提交。当前 Studio 另外检查模型推测的上肢可见绘片；它的消融、七幅原画和新的界面实测另存于[上肢反证对照](../barefoot-holdout/README.md)。
+
 ```powershell
 python -B -X utf8 studio/test_footwear_skin_confirmation.py "$env:TEMP/footwear-checked-skin" --cache "$env:TEMP/footwear-first-cache"
 ```
