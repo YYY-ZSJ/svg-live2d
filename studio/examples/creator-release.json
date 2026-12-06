@@ -1,0 +1,37 @@
+{
+  "title": "SVG Live2D Studio · 全身制作与材质编辑",
+  "projects": [
+    {
+      "id": "neko",
+      "title": "Chibi Neko · 双层变形下的围巾",
+      "project": "posed-edit-evidence/nested/g3956/character.svgrig.json",
+      "source": "Stilg4r 的完整原生 SVG。动作中可点选围巾底色并编辑源节点。",
+      "license": "CC0 1.0, https://openclipart.org/detail/172524/chibi-neko",
+      "assets": ["holdout/cohort-5/stilg4r/Chibi-Neko.svg","posed-edit-evidence/nested/g3956/checks.json","export-evidence/scarf-orders/details.png"]
+    },
+    {
+      "id": "kimono",
+      "title": "Girl in Kimono · 串珠、鬓发与遮挡",
+      "project": "holdout/kimono-workflow/backing-repair/character.svgrig.json",
+      "source": "oksmith 改绘 publicdomainq.net 原作。发饰归属及发侧补形经过局部编辑，登记的中性轮廓仍有十个像素超差。",
+      "license": "CC0 1.0, https://openclipart.org/detail/284157/girl-in-kimono",
+      "assets": ["holdout/kimono-workflow/original.svg","holdout/kimono-workflow/backing-repair/comparison.png","holdout/kimono-workflow/backing-repair/checks.json"]
+    },
+    {
+      "id": "ponytail",
+      "title": "Anime Curso Inkscape · 发束墨线与填色",
+      "project": "continuation-evidence/paired-material/results/ftolosa/after.svgrig.json",
+      "source": "ftolosa 的原画。发束分片、前件与驱动轴来源随工程记录，仍有越过填色的墨迹。",
+      "license": "CC0 1.0, https://openclipart.org/detail/265898/anime-curso-inkscape",
+      "assets": ["continuation-evidence/paired-material/ftolosa.svg","continuation-evidence/paired-material/results/ftolosa/poses.png","continuation-evidence/paired-material/results/ftolosa/playback.json"]
+    },
+    {
+      "id": "tux",
+      "title": "Tux · 透明立绘的可编辑路径",
+      "project": "holdout/raster-evidence/rgba/replay/editable.svgrig.json",
+      "source": "Larry Ewing（lewing@isc.tamu.edu）使用 The GIMP 创作。原 PNG 的透明度用于生成可编辑轮廓，此工程用于测试透明边缘与颜色编辑。",
+      "license": "Larry Ewing 允许使用或修改并要求保留作者、联系地址及 The GIMP 的署名。https://commons.wikimedia.org/wiki/File:Tux.png",
+      "assets": ["holdout/raster-evidence/rgba/Tux.png","holdout/raster-evidence/rgba/registration.json","holdout/raster-evidence/rgba/replay/comparison.png"]
+    }
+  ]
+}
