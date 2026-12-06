@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "registeredDate": "2026-12-06",
+  "baseline": "5af5246b29331cf39429e2100c360527da9696c5",
+  "work": "Girl in Kimono (#1)",
+  "author": "oksmith (adapted from publicdomainq.net)",
+  "sourceUrl": "https://openclipart.org/detail/284157/girl-in-kimono",
+  "download": "https://openclipart.org/download/284157",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://openclipart.org/share",
+  "sourceSha256": "0317e34e23471009f551bd20c7bd8915961ea38fe97ed810c8ee554151d265de",
+  "view": {"id":"full","view":[0,0,260,682],"width":260,"height":682},
+  "design": {
+    "part": "tassel",
+    "kind": "accessory",
+    "target": "hanging-beads",
+    "members": ["native-path-984","native-path-985","native-path-986","native-path-987","native-path-988","native-path-989","native-path-990","native-path-991","native-path-992","native-path-993","native-path-994","native-path-995","native-path-996","native-path-1002","native-path-1003","native-path-1004","native-path-1005","native-path-1006","native-path-1007"],
+    "root": [211,92], "tip": [235,156], "foreground": "native-path-92", "contact": [203,90,23,46],
+    "editPath": "native-path-994", "editPoint": 3, "editDeltaLocal": [2.8,1.4],
+    "swayTrack": [[0,0],[0.5,6],[1,0],[1.5,-6],[2,0]],
+    "flexTrack": [[0,0],[0.375,1],[0.875,0.3],[1.375,-1],[2,0]],
+    "responseTrack": [[0,0],[0.125,1],[1.875,1],[2,0]],
+    "shapeScale": [[1.03,0.98],[0.955,1.025]], "springKind": "rotate",
+    "spring": {"gain":1.2,"frequency":1.75,"damping":0.52,"limit":8,"initial":"cycle"},
+    "occlusionDriver": {"parameter":"sway","start":2,"full":4},
+    "playback": {"duration":2,"fps":12,"includeEnd":true,"randomAccess":[1.5,0.25,1,2,0]},
+    "sampleKind": "original SVG layout and browser source-only hit observations before Studio analysis",
+    "interpretation": "One compound accessory. Six bead fills with rings, end ink, and six highlights; first bead emerges below the pink flower. During positive swing it passes behind the temple hair inside the contact window. Pose ordering is an authored hypothesis.",
+    "unseen": "No matching author/site/path found in the checkout or prior case records before selection. Only source geometry, native hit stacks and original colors were inspected. The existing black global silhouette may become visible under displaced beads; assess before claiming completion.",
+    "unverified": "No original layered master, author confirmation, independent human review, labor time, or private/hidden geometry."
+  },
+  "pass": {
+    "source":"Original byte fingerprint matches. No missing paths, images substituted for source, or changed reference paths. Bare source and neutral bound stage must match independent native SVG at this output size, maximum channel error <=2; report every larger difference.",
+    "analysis":"Report actual automatic categories/axes and accepted/unknown counts for all 19 material members; report corrections and graph separately. This full authoring gate accepts assisted ownership. Reference covers these 19 nodes, not the entire human body.",
+    "motion":"Same material must receive rigid bone, parameter form, inertia and local occlusion. Keep full original camera and 2 s motion at +/-6 degrees. Removing each mechanism separately must change at least 7 pixels by >8 at one registered sample; cut occlusion must change no >8 pixels outside the contact window plus 2-pixel antialias border. Object root drift <=0.005 SVG units, tip travel >=2 SVG units.",
+    "edit":"Physically drag the selected path's fixed end node at 0.375 s. One history step, positive visible delta. Undo and redo restore prior/edited source and peak pixels. Record attempted and successful confirmations separately.",
+    "replay":"Save to disk and close. At 25 frame samples including both loop endpoints, the editable document and independent player must reconstruct identical runtime poses and pixel output for the same rasterizer. Check five out-of-order seeks and two actual consecutive playback samples. Default local and default portable output must equal their displayed stage at the same times; store differences by mode.",
+    "export":"Deliver edited project, data-only command recording and 2 s MP4. Verify standalone SVG against the captured stage, PNG sequence vs same backend and H.264 timing (24 frames, average decoded RGB error <3/255 on white for each frame). Release ZIP includes source, attribution, editable model, editor and player; validate all hashes and load portable pages with external networking disabled.",
+    "appearanceReview":"Inspect original, extrema and restored full character and a local contact crop for orphaned original bead outlines, missing color, detached highlights and clipped skin. Record a visible failure even if geometry tests pass.",
+    "stopRules":"Keep first-run outputs and failures. No changes of IDs, root/tip, extent, view, scoring or thresholds in this run. Any repaired case is reported separately from this preregistered result."
+  }
+}
