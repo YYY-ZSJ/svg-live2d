@@ -14,3 +14,5 @@ Julio 的发际线暗部来自同一条路径里的 18 个子轮廓。按原先�
 验证另含有准确面积的孔洞、独立实心块和完全遮住的色片。临时省略前两者分别新增 400、减少 144 个可见像素。按整张静止原画核验，分离孔洞、使用对象边界框的渐变、相叠的半透明填色都会超差，编辑器均拒绝生成应用命令。填色规则和对象边界框会影响这类分离后的外观。[SVG 2 填色规则](https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty) · [SVG 2 对象边界框](https://www.w3.org/TR/SVG2/coords.html#ObjectBoundingBoxUnits)
 
 从仓库根目录运行 `python -B -X utf8 studio/test_compound_paint.py 新输出目录` 可重新制作两份回放的对照。用 `node studio/cli.mjs serve studio/examples/continuation-evidence/authored-outline/compound/after.svgrig.json 0` 可打开完整工程。
+
+另一位事前登记的作者在 647 条子路径中按固定规则抽取三条，三次直接分离均会损坏原图。Studio 三次拒绝，另行渲染 640、1024 像素核实。该组只有负例。[独立作者的首次试验](mermaid/README.md)

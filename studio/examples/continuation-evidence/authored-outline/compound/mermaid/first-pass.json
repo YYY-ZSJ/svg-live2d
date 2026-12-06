@@ -1,0 +1,98 @@
+{
+  "source": "658a4c45a08417ff1f12b45ae594963f0a587242bd5c0ac36e7fb51582715609",
+  "target": "native-path-668",
+  "numberOfSubpaths": 647,
+  "camera": [
+    0.0,
+    0.0,
+    319.5,
+    648.621
+  ],
+  "measureLongSide": 640,
+  "rawLongSides": [
+    640,
+    1024
+  ],
+  "results": [
+    {
+      "subpath": 0,
+      "A": true,
+      "B": false,
+      "observation": {
+        "lost": 0,
+        "added": 3548,
+        "changed": 725
+      },
+      "predictedPeak": 255,
+      "predictedOver2": 4320,
+      "raw": {
+        "640": {
+          "max": 255,
+          "over2": 4306,
+          "over8": 4268
+        },
+        "1024": {
+          "max": 255,
+          "over2": 10569,
+          "over8": 10483
+        }
+      }
+    },
+    {
+      "subpath": 323,
+      "A": true,
+      "B": false,
+      "observation": {
+        "lost": 0,
+        "added": 12,
+        "changed": 28
+      },
+      "predictedPeak": 161,
+      "predictedOver2": 74,
+      "raw": {
+        "640": {
+          "max": 161,
+          "over2": 60,
+          "over8": 35
+        },
+        "1024": {
+          "max": 162,
+          "over2": 132,
+          "over8": 81
+        }
+      }
+    },
+    {
+      "subpath": 646,
+      "A": true,
+      "B": false,
+      "observation": {
+        "lost": 0,
+        "added": 19,
+        "changed": 24
+      },
+      "predictedPeak": 162.1058823529412,
+      "predictedOver2": 77,
+      "raw": {
+        "640": {
+          "max": 162,
+          "over2": 63,
+          "over8": 38
+        },
+        "1024": {
+          "max": 161,
+          "over2": 146,
+          "over8": 97
+        }
+      }
+    }
+  ],
+  "falseAcceptA": [
+    0,
+    323,
+    646
+  ],
+  "falseAcceptB": [],
+  "falseRejectB": [],
+  "implementationCommit": "4cda8544d2d5f5af6aaa2a400ba3440386cdcf8d"
+}
