@@ -1,0 +1,79 @@
+{
+  "baseline": "effb5ab6cb0cbb5345a9b3befc29fac1f6a8aa4e",
+  "viewportCssPx": [
+    1480,
+    900
+  ],
+  "chrome": "158.0.8127.108",
+  "time": 0.375,
+  "cases": {
+    "stilg4r": {
+      "target": "path3954",
+      "projectSha256": "3d84865dcbccc786cf6cb58eccf7038f5539301e2d2c9ac28daef4cf9de15017",
+      "cropCssPx": {
+        "x": 476,
+        "y": 466,
+        "width": 230,
+        "height": 180
+      },
+      "before": {
+        "point": 6,
+        "paintedCssPx": [
+          591.3199178840247,
+          556.4341587034286
+        ],
+        "handleCssPx": [
+          560.4688555044008,
+          593.9772769933916
+        ],
+        "errorCssPx": 48.592939619718365
+      },
+      "after": {
+        "point": 6,
+        "paintedCssPx": [
+          591.3199178840247,
+          556.4341587034286
+        ],
+        "handleCssPx": [
+          591.3199080430161,
+          556.4341599934357
+        ],
+        "errorCssPx": 9.925198666523652e-06
+      }
+    },
+    "allorge": {
+      "target": "path4420-0",
+      "projectSha256": "c752c18727c955bf75dd70c24d70fef7a0431bb4847bd53cd3d09584ba6a4c94",
+      "cropCssPx": {
+        "x": 493,
+        "y": 665,
+        "width": 230,
+        "height": 180
+      },
+      "before": {
+        "point": 12,
+        "paintedCssPx": [
+          607.9629755669341,
+          755.056526540717
+        ],
+        "handleCssPx": [
+          601.9350803184509,
+          757.6158233642578
+        ],
+        "errorCssPx": 6.548703792176966
+      },
+      "after": {
+        "point": 12,
+        "paintedCssPx": [
+          607.9629755669341,
+          755.056526540717
+        ],
+        "handleCssPx": [
+          607.9629961776734,
+          755.0565222167969
+        ],
+        "errorCssPx": 2.105941258577577e-05
+      }
+    }
+  }
+}
