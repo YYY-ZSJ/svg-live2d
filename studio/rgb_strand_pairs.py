@@ -16,15 +16,25 @@ sys.path.insert(0, str(HERE / 'vision'))
 from color_ridges import marks, matching_paint, trace_at_front
 from hair_links import END_CLEARANCE_PX, match_candidates
 from ridge_fronts import flat_fronts, full_mask
+from ridge_contacts import contact_traces,visibly_connected
 
 MAX_GAP_PX = 192.
 
 
-def at_front(rgb, marked, mask):
+def at_front(rgb, marked, mask, method):
     _, _, w, h = cv2.boundingRect(np.uint8(mask))
     gap = min(MAX_GAP_PX, np.hypot(w, h) + 2 * END_CLEARANCE_PX)
-    traces = trace_at_front(rgb, marked, mask)
+    contacts = method == 'contour-contacts'
+    traces = contact_traces(rgb, mask) if contacts else trace_at_front(rgb, marked, mask)
     accepted, alt, eligible, _ = match_candidates(traces, mask, gap, single_interval=True, paint_cost=matching_paint)
+    if contacts:
+        retained=[]
+        for r in accepted:
+            a,b=(traces[i] for i,_ in r['ends'])
+            if visibly_connected(rgb,mask,a,b):
+                alt.append({**r,'status':'alternative','otherVisibleRoute':True})
+            else:retained.append(r)
+        accepted=retained
     def proposal(row):
         pieces = []
         for i, e in row['ends']:
@@ -32,20 +42,23 @@ def at_front(rgb, marked, mask):
             path = cv2.approxPolyDP(f.points, .60, False).reshape(-1, 2)
             pieces.append({'end': e, 'points': path.tolist(), 'paint': f.colors[e].tolist(),
                            'contrast': 'dark' if f.polarity == 0 else 'light'})
-        return {'cubic': row['cubic'], 'pieces': pieces, 'cost': row['cost'], 'status': row['status']}
+        return {'cubic': row['cubic'], 'pieces': pieces, 'cost': row['cost'], 'status': row['status'],
+                **({'otherVisibleRoute':True} if row.get('otherVisibleRoute') else {})}
     return {'eligibleEnds': eligible, 'visibleTraces': len(traces), 'accepted': list(map(proposal, accepted)),
             'alternatives': list(map(proposal, alt))}
 
 
-def detect(rgb, *, point=None, given_mask=None):
+def detect(rgb, *, method='ridges', point=None, given_mask=None):
     if point is not None and given_mask is not None:
         raise ValueError('请选择一种前件来源')
-    marked = marks(rgb)
+    if method not in ('ridges','contour-contacts'):
+        raise ValueError('未知的可见色线测量方式')
+    marked = marks(rgb) if method=='ridges' else None
     if given_mask is not None:
         if given_mask.shape != rgb.shape[:2]:
             raise ValueError('给定前件与当前画幅不同')
-        return {'condition': 'given-mask', 'fronts': [{'region': list(cv2.boundingRect(np.uint8(given_mask))),
-                **at_front(rgb, marked, given_mask)}]}
+        return {'method':method,'condition': 'given-mask', 'fronts': [{'region': list(cv2.boundingRect(np.uint8(given_mask))),
+                **at_front(rgb, marked, given_mask, method)}]}
     fronts, stats = flat_fronts(rgb)
     reports = []
     for f in fronts:
@@ -55,13 +68,13 @@ def detect(rgb, *, point=None, given_mask=None):
             if not (x <= px < x+w and y <= py < y+h and f['mask'][py-y, px-x]):
                 continue
         mask = full_mask(rgb.shape[:2], f)
-        value = at_front(rgb, marked, mask)
+        value = at_front(rgb, marked, mask, method)
         if value['accepted'] or value['alternatives'] or point is not None:
             # Use a plateau pixel for the post-detection source lookup, including concave and hollow regions.
             sample = np.argmax(cv2.distanceTransform(np.pad(f['mask'], 1), cv2.DIST_L2, 5))
             sy, sx = np.unravel_index(sample, (h+2, w+2))
             reports.append({**value, 'region': f['region'], 'areaPx': f['pixels'], 'frontPixel': [int(x+sx-1), int(y+sy-1)]})
-    return {'condition': 'operator-point' if point is not None else 'rgb-whole-frame', **stats, 'fronts': reports}
+    return {'method':method,'condition': 'operator-point' if point is not None else 'rgb-whole-frame', **stats, 'fronts': reports}
 
 
 def observed_source(points, codes, ids):
