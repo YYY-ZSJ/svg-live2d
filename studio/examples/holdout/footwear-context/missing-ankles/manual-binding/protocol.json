@@ -1,0 +1,141 @@
+{
+  "scope": "在原画上指定两处鞋面、两处踝点和可见端点，分别建立刚性控制。对照原生 SVG 的逐件旋转，核对编辑器、播放器与极限帧输出。",
+  "sourceTruth": "Codex original-only visual review. Human operation time and hidden anatomy are unknown.",
+  "camera": "White, complete original SVG viewBox, long side 640 px.",
+  "animation": {
+    "keys": [
+      [
+        0,
+        0
+      ],
+      [
+        0.5,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1.5,
+        -6
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "leftSign": -1,
+    "sampleTimes": [
+      0,
+      0.08333333333333333,
+      0.16666666666666666,
+      0.25,
+      0.3333333333333333,
+      0.4166666666666667,
+      0.5,
+      0.5833333333333334,
+      0.6666666666666666,
+      0.75,
+      0.8333333333333334,
+      0.9166666666666666,
+      1,
+      1.0833333333333333,
+      1.1666666666666667,
+      1.25,
+      1.3333333333333333,
+      1.4166666666666667,
+      1.5,
+      1.5833333333333333,
+      1.6666666666666667,
+      1.75,
+      1.8333333333333333,
+      1.9166666666666667,
+      2
+    ]
+  },
+  "gates": {
+    "geometry": "All 25 frames agree with equivalent browser-native SVG rotations to within 8/255 per channel. Each shoe displaces at least 20 pixels at a nonzero pose.",
+    "protect": "Upper registered rows and neutral loop endpoints reproduce the source. Count visible changes adjacent to each ankle separately.",
+    "editing": "Same rig from UI and CLI, preview, undo/redo, save/reopen, original fill and path edit, playback, independent SVG at peak."
+  },
+  "humanOperationSeconds": null,
+  "cases": {
+    "qubodup": {
+      "source": "../qubodup/source.svg",
+      "license": "CC0-1.0",
+      "background": "已公开的漏踝实验回归，十个鞋点在自动和双踝确认条件下仍为待确认。这里另给两个可见鞋面源件。",
+      "wholeStaticRows": 520,
+      "paints": {
+        "right": "path3779",
+        "left": "path2922"
+      },
+      "tipPixels": {
+        "right": [
+          147,
+          590
+        ],
+        "left": [
+          504,
+          603
+        ]
+      },
+      "sourceSha256": "56b996425fccef93c4144e695992d2a163516d14a07b9fa1b8ba0e80aa51a869",
+      "rgbSha256": "d22129b0529f5c0499f390950bc1ef6701fe5f60296f882cfe620f1ee7e16f1b",
+      "raster": [
+        607,
+        640
+      ],
+      "sourceUrl": "https://openclipart.org/detail/173958/cute-platformer-game-character",
+      "jointPixels": {
+        "right": [
+          228,
+          570
+        ],
+        "left": [
+          414,
+          567
+        ]
+      }
+    },
+    "arking": {
+      "source": "arking/source.svg",
+      "sourceUrl": "https://openclipart.org/detail/28402/standing-man",
+      "download": "https://openclipart.org/download/28402",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://openclipart.org/share",
+      "raster": [
+        315,
+        640
+      ],
+      "background": "此前仓库未见的作者和角色。角色侧身，左右解剖名称未知，right、left 是创作者为画面左、画面右的两条足部控制指定的轨道名。暗色地面、裤腿和两只棕鞋有各自的可见源件。",
+      "wholeStaticRows": 545,
+      "jointPixels": {
+        "right": [
+          172,
+          571
+        ],
+        "left": [
+          207,
+          574
+        ]
+      },
+      "paints": {
+        "right": "path2186",
+        "left": "path2192"
+      },
+      "tipPixels": {
+        "right": [
+          85,
+          581
+        ],
+        "left": [
+          173,
+          628
+        ]
+      },
+      "sourceSha256": "56ff68f65538fcb15875c3056bb5c53d8b5427581ce934ae2a57f3b49d08e4b0",
+      "rgbSha256": "115a65d8dcb59405eec2bdcb9abb1f388ec5d030a09a3bed6e0084fe2e261b74"
+    }
+  }
+}
