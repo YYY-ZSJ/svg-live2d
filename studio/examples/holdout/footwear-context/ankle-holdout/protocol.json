@@ -1,0 +1,18 @@
+{
+  "cases": [
+    "firkin"
+  ],
+  "sample": "Cartoon man 15 by Firkin",
+  "sourceUrl": "https://openclipart.org/detail/237788",
+  "sourceSelection": "Static native source (two distinct visible shoe paint stacks), first model run pending at registration. No rotated, recolored or cropped duplicate. Underlying Pixabay artist not supplied by uploader.",
+  "reference": "Codex annotated resting RGB and visible source IDs without model results. left/right are character sides. No hidden or user timing labels.",
+  "materialGate": "All 12 shoe points classified shoe, all 15 negatives other. Unknowns reported separately.",
+  "sideGate": "Identify all 12 shoe-side points with no error; preserve separate components; zero spurious bilateral paint proposals.",
+  "conditions": "Native white-background static portrait, 398 by 640. Locked classifier and bilateral thresholds; do not retune on this case.",
+  "revisionBase": "effb5ab with paired-visible-shoe-islands/1; algorithm digest in reference notes.",
+  "scoreFiles": {
+    "vision_footwear.py": "5aa4b48b5fe4705c1d02d310de721e4cf07953825ecbc0fee6284156a50afb93",
+    "vision_footwear_regions.py": "5858e7831eeefdd8ea1993f64c81a22571f12293acde42eead4a5f492fe6a672",
+    "vision_footwear_region_benchmark.py": "486d6cbb5ab71f5486f68332ba4e4f9d34afa5ccfefeccc01a9486ef0c542b46"
+  }
+}

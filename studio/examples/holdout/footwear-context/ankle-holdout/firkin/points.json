@@ -1,0 +1,374 @@
+{
+  "sourceSha256": "695bec2cbc47619e5a98843227447dcda256245c43bfae1b370b2a7d92e6df90",
+  "rgbSha256": "c75fc5bebdd645a1f7cace5ef21ba41e394b8b438a4ab1e8d1a0c7b97d44ab0a",
+  "imageSize": [
+    398,
+    640
+  ],
+  "bilateralSources": [],
+  "points": [
+    {
+      "xy": [
+        94,
+        592
+      ],
+      "label": "shoe",
+      "source": "path18402",
+      "rgb": [
+        45,
+        30,
+        80
+      ],
+      "side": "right"
+    },
+    {
+      "xy": [
+        115,
+        607
+      ],
+      "label": "shoe",
+      "source": "path18574",
+      "rgb": [
+        42,
+        59,
+        153
+      ],
+      "side": "right"
+    },
+    {
+      "xy": [
+        75,
+        610
+      ],
+      "label": "shoe",
+      "source": "path18506",
+      "rgb": [
+        233,
+        234,
+        240
+      ],
+      "side": "right"
+    },
+    {
+      "xy": [
+        63,
+        625
+      ],
+      "label": "shoe",
+      "source": "path18670",
+      "rgb": [
+        231,
+        233,
+        241
+      ],
+      "side": "right"
+    },
+    {
+      "xy": [
+        147,
+        630
+      ],
+      "label": "shoe",
+      "source": "path18670",
+      "rgb": [
+        231,
+        233,
+        241
+      ],
+      "side": "right"
+    },
+    {
+      "xy": [
+        123,
+        594
+      ],
+      "label": "shoe",
+      "source": "path18478",
+      "rgb": [
+        13,
+        64,
+        226
+      ],
+      "side": "right"
+    },
+    {
+      "xy": [
+        249,
+        591
+      ],
+      "label": "shoe",
+      "source": "path18436",
+      "rgb": [
+        30,
+        42,
+        165
+      ],
+      "side": "left"
+    },
+    {
+      "xy": [
+        271,
+        606
+      ],
+      "label": "shoe",
+      "source": "path18448",
+      "rgb": [
+        4,
+        41,
+        205
+      ],
+      "side": "left"
+    },
+    {
+      "xy": [
+        320,
+        609
+      ],
+      "label": "shoe",
+      "source": "path18498",
+      "rgb": [
+        233,
+        234,
+        240
+      ],
+      "side": "left"
+    },
+    {
+      "xy": [
+        297,
+        626
+      ],
+      "label": "shoe",
+      "source": "path18672",
+      "rgb": [
+        231,
+        233,
+        241
+      ],
+      "side": "left"
+    },
+    {
+      "xy": [
+        308,
+        631
+      ],
+      "label": "shoe",
+      "source": "path18672",
+      "rgb": [
+        231,
+        233,
+        241
+      ],
+      "side": "left"
+    },
+    {
+      "xy": [
+        241,
+        600
+      ],
+      "label": "shoe",
+      "source": "path18536",
+      "rgb": [
+        28,
+        31,
+        86
+      ],
+      "side": "left"
+    },
+    {
+      "xy": [
+        111,
+        574
+      ],
+      "label": "ankle",
+      "source": "path18358",
+      "rgb": [
+        253,
+        167,
+        74
+      ]
+    },
+    {
+      "xy": [
+        125,
+        577
+      ],
+      "label": "ankle",
+      "source": "path18358",
+      "rgb": [
+        253,
+        167,
+        74
+      ]
+    },
+    {
+      "xy": [
+        266,
+        575
+      ],
+      "label": "ankle",
+      "source": "path18338",
+      "rgb": [
+        255,
+        166,
+        58
+      ]
+    },
+    {
+      "xy": [
+        295,
+        572
+      ],
+      "label": "ankle",
+      "source": "path18338",
+      "rgb": [
+        255,
+        166,
+        58
+      ]
+    },
+    {
+      "xy": [
+        105,
+        548
+      ],
+      "label": "lowerGarment",
+      "source": "path18280",
+      "rgb": [
+        45,
+        99,
+        245
+      ]
+    },
+    {
+      "xy": [
+        186,
+        551
+      ],
+      "label": "lowerGarment",
+      "source": "path18204",
+      "rgb": [
+        73,
+        131,
+        250
+      ]
+    },
+    {
+      "xy": [
+        252,
+        556
+      ],
+      "label": "lowerGarment",
+      "source": "path18284",
+      "rgb": [
+        115,
+        164,
+        254
+      ]
+    },
+    {
+      "xy": [
+        265,
+        535
+      ],
+      "label": "lowerGarment",
+      "source": "path17952",
+      "rgb": [
+        72,
+        129,
+        251
+      ]
+    },
+    {
+      "xy": [
+        157,
+        393
+      ],
+      "label": "torsoFabric",
+      "source": "path17630",
+      "rgb": [
+        73,
+        131,
+        252
+      ]
+    },
+    {
+      "xy": [
+        129,
+        434
+      ],
+      "label": "torsoFabric",
+      "source": "path17730",
+      "rgb": [
+        54,
+        68,
+        170
+      ]
+    },
+    {
+      "xy": [
+        123,
+        239
+      ],
+      "label": "bareSkin",
+      "source": "path16574",
+      "rgb": [
+        255,
+        167,
+        54
+      ]
+    },
+    {
+      "xy": [
+        355,
+        436
+      ],
+      "label": "bareSkin",
+      "source": "path17440",
+      "rgb": [
+        255,
+        167,
+        55
+      ]
+    },
+    {
+      "xy": [
+        2,
+        15
+      ],
+      "label": "background",
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        390,
+        626
+      ],
+      "label": "background",
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "xy": [
+        197,
+        612
+      ],
+      "label": "background",
+      "source": null,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  ]
+}
