@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "baseline": "685b376",
+  "sources": [
+    {"path": "studio/examples/holdout/kimono-workflow/shared-paint/character.svgrig.json", "sha256": "709fe1b2318481592a5104f4158debb654338a43f86f268087546cf0eabb7e75", "role": "development", "inputView": [0, 0, 260, 682], "time": 1.5, "paint": "native-path-25", "member": "articulated-contour", "source": "tassel-backing"},
+    {"path": "studio/examples/holdout/footwear-context/ankle-review/j4p4n/source.svg", "sha256": "e4a8dda4bff4dd334f7fe756e136b20c449e24868cac61ec427283009498f6d9", "role": "existing character held out from this editor change", "inputView": [0, 0, 465.0274, 558.38977], "paint": "g4650", "member": "path4618", "source": "path4618"}
+  ],
+  "checks": ["The first character selects the moving clip reference and edits its source at the posed frame. Ordinary picking still selects paint.", "The second character independently resolves an existing clip path on a transformed ancestor into a path in defs. Dragging uses that instance's local coordinates.", "Check a second instance of the same resource including translated use and objectBoundingBox. The selected point and an independent source-to-screen calculation should agree within 0.05 CSS px. Do not move unrelated source paths.", "After editor commands or direct dragging, verify the written coordinates, the visible change, undo/redo, saved selection and independent reopened playback."]
+}
