@@ -3,6 +3,7 @@
   "projects": [
     {
       "id": "neko",
+      "paintCheck": {"id":"path3916","name":"fill","value":"#00f1a8"},
       "title": "Chibi Neko · 双层变形下的围巾",
       "project": "posed-edit-evidence/nested/g3956/character.svgrig.json",
       "source": "Stilg4r 的完整原生 SVG。动作中可点选围巾底色并编辑源节点。",
@@ -11,6 +12,7 @@
     },
     {
       "id": "kimono",
+      "paintCheck": {"id":"native-path-984","name":"fill","value":"#00f1a8"},
       "title": "Girl in Kimono · 串珠、鬓发与遮挡",
       "project": "holdout/kimono-workflow/sampled-paint/character.svgrig.json",
       "source": "oksmith 改绘 publicdomainq.net 原作。发饰与遮挡分别复核。中性轮廓最大通道差 1/255，正向 0.0001° 仍有一个像素差 3/255。",
@@ -19,6 +21,7 @@
     },
     {
       "id": "ponytail",
+      "paintCheck": {"id":"ink-0","name":"stroke","value":"#00f1a8"},
       "title": "Anime Curso Inkscape · 发束墨线与填色",
       "project": "continuation-evidence/paired-material/results/ftolosa/after.svgrig.json",
       "source": "ftolosa 的原画。发束分片、前件与驱动轴来源随工程记录，仍有越过填色的墨迹。",
@@ -27,6 +30,7 @@
     },
     {
       "id": "wuhon",
+      "paintCheck": {"id":"path4481","name":"fill","value":"#00f1a8"},
       "title": "570711 · 复核饰品、确认并建立摆动",
       "project": "../structure-evidence/anime-see-through/material-contacts/editor/character.svgrig.json",
       "source": "wuhon 的原生 SVG。邻接材质模型给出候选，制作流程另行确认饰品并绑定；九个姿态已对照编辑器与独立播放器。",
@@ -35,11 +39,30 @@
     },
     {
       "id": "tux",
+      "paintCheck": {"id":"native-path-202","name":"fill","value":"#00f1a8"},
       "title": "Tux · 透明立绘的可编辑路径",
       "project": "holdout/raster-evidence/rgba/replay/editable.svgrig.json",
       "source": "Larry Ewing（lewing@isc.tamu.edu）使用 The GIMP 创作。原 PNG 的透明度用于生成可编辑轮廓，此工程用于测试透明边缘与颜色编辑。",
       "license": "Larry Ewing 允许使用或修改并要求保留作者、联系地址及 The GIMP 的署名。https://commons.wikimedia.org/wiki/File:Tux.png",
       "assets": ["holdout/raster-evidence/rgba/Tux.png","holdout/raster-evidence/rgba/registration.json","holdout/raster-evidence/rgba/replay/comparison.png"]
+    },
+    {
+      "id": "julio",
+      "title": "Julio · 发纹与复合暗部",
+      "paintCheck": {"id":"ink-0","name":"stroke","value":"#00f1a8"},
+      "project": "continuation-evidence/authored-outline/replay/julio/after.svgrig.json",
+      "source": "juliovivian13 的线稿与色片。在 ±14° 发束动作下可对照墨线、填色和仍有偏移的暗部。角色随附两秒回放。",
+      "license": "CC0 1.0, https://openclipart.org/detail/345834/julio-cesar-soares-vivian",
+      "assets": ["continuation-evidence/authored-outline/julio.svg","continuation-evidence/authored-outline/replay/julio/poses.png","continuation-evidence/authored-outline/replay/julio/replay.mp4","continuation-evidence/authored-outline/replay/julio/other-paint.json"]
+    },
+    {
+      "id": "sobek",
+      "title": "Kokeshi Doll · 花袖与服身的遮挡",
+      "paintCheck": {"id":"path3336","name":"fill","value":"#00f1a8"},
+      "project": "exposure-evidence/cloth/contact-diagnosis/sobek-pending-contact.svgrig.json",
+      "source": "Tomas Sobek 的花袖角色。工程保留待复核的衣料边界和检查条件，可重现采样窗边缘的拒判。原画随包提供。",
+      "license": "CC0 1.0, https://openclipart.org/detail/244991/kokeshi-doll",
+      "assets": ["exposure-evidence/cloth/sobek-flower/source.svg","exposure-evidence/cloth/contact-diagnosis/sobek-contact-on-stage.png","exposure-evidence/cloth/contact-diagnosis/saved-study.json"]
     }
   ]
 }

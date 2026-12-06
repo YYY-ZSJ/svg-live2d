@@ -71,7 +71,12 @@ def pack_project(root,base,entry,slug):
         if name.casefold() in names:continue
         names.add(name.casefold());relative='assets/'+name;dest=folder/relative
         dest.parent.mkdir(exist_ok=True);shutil.copyfile(asset,dest);assets.append({'file':relative,'sha256':sha})
+    check=entry.get('paintCheck')
+    if check is not None and (not isinstance(check,dict) or check.get('name') not in ('fill','stroke')
+                              or any(not isinstance(check.get(k),str) or not check[k].strip() for k in ('id','value'))):
+        raise ValueError(f'原稿验收需要有效的路径 id、fill 或 stroke 和试验颜色：{slug}')
     return {'id':slug,'title':entry.get('title') or model['title'],'source':source_note,'license':license_note,'assets':assets,
+            **({'paintCheck':{k:check[k] for k in ('id','name','value')}} if check is not None else {}),
             'sourceSvgSha256':model['source'].get('sha256'),'sourceProjectSha256':digest(source),'packagedProjectSha256':digest(project),
             'resources':resources,'version':model['version'],'revision':model['revision'],'provenance':model.get('provenance',{})}
 

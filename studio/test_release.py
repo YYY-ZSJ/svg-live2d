@@ -72,6 +72,20 @@ def opened(ctx,html):
     return page
 
 
+def verify_source_paint(page,check,size,times,original):
+    source=page.evaluate('studio.source()')
+    page.evaluate("change=>studio.dispatch({op:'style',...change})",check)
+    edited=page.evaluate('studio.source()')
+    assert edited!=source,f"原稿没有修改 {check}"
+    rgb=drawing_digests(page,size,times)
+    assert all(a!=b for a,b in zip(rgb,original)),f"修改在登记时刻未改变成品 {check}"
+    page.locator('#undo').click()
+    assert page.evaluate('studio.source()')==source and drawing_digests(page,size,times)==original
+    page.locator('#redo').click()
+    assert page.evaluate('studio.source()')==edited and drawing_digests(page,size,times)==rgb
+    return {**check,'sourceSha256':hashlib.sha256(edited.encode()).hexdigest(),'editedRgbSha256':rgb}
+
+
 def browser_project(ctx,root,p,work):
     folder=root/'projects'/p['id'];project=folder/'project.svgrig.json'
     raw=project.read_bytes();assert hashlib.sha256(raw).hexdigest()==p['packagedProjectSha256']
@@ -94,6 +108,7 @@ def browser_project(ctx,root,p,work):
     assert ui.evaluate('studio.snapshot().animation.loop')== (not loop)
     ui.locator('#undo').click();assert ui.evaluate('studio.snapshot().history.cursor')==before
     ui.locator('#redo').click();assert ui.evaluate('studio.snapshot().history.cursor')==before+1
+    paint=verify_source_paint(ui,p['paintCheck'],size,times,pixels) if 'paintCheck' in p else None
     after=ui.evaluate('t=>studio.seek(t)',times[1]);saved=work/'重新保存.svgrig.json'
     saved_pixels=drawing_digests(ui,size,[None])
     with ui.expect_download() as downloading:ui.locator('#save').click()
@@ -103,8 +118,16 @@ def browser_project(ctx,root,p,work):
     repacked=work/'保存后关闭再打开.html';cli(root,'pack',saved,repacked,'editor');reopened=opened(ctx,repacked)
     restored=reopened.evaluate('studio.observe()');assert after['pose']==restored['pose'] and after['physics']==restored['physics']
     assert saved_pixels==drawing_digests(reopened,size,[None]),f"重开后的首个静止画面不同 {p['id']}"
+    if paint:
+        assert hashlib.sha256(reopened.evaluate('studio.source()').encode()).hexdigest()==paint['sourceSha256']
+        assert drawing_digests(reopened,size,times)==paint['editedRgbSha256']
+        saved_player=work/'改稿后独立播放器.html';cli(root,'pack',saved,saved_player,'player')
+        playback=opened(ctx,saved_player)
+        assert drawing_digests(playback,size,times)==paint['editedRgbSha256'],f"改稿后播放器画面不同 {p['id']}"
+        playback.close()
     reopened.close()
     return {'id':p['id'],'sourceSvg':svg_digest,'repackedEditorPlayer':'byte-identical','poseSamplesSeconds':times,
+            **({'paintCheck':paint} if paint else {}),
             'resources':len(p['resources']),'editedRevision':saved_model['revision'],'undoRedo':True,'downloadReopen':True,
             'captureSize':size,'editorPlayerRgbSha256':pixels,'reopenedRgbSha256':saved_pixels[0]}
 
