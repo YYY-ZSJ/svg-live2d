@@ -6,7 +6,7 @@ svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画�
 
 **多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
 
-**七角色工作室试用包**可在断网浏览器编辑和播放。解压打开 `index.html`，可选围巾、和服、马尾、服饰归属、透明立绘、复合发色或花袖接触。七个工程都实际改过一条原 SVG 路径的填充或描边，三个时刻的改色、撤销重做、保存重开和独立播放均已核对。Julio 发色与 Sobek 花袖保留了尚未通过的极限姿态。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-9d95d8f/svg-live2d-studio-creator-9d95d8f.zip) · [811 个文件及逐工程验收](studio/examples/export-evidence/creator-release7.json)
+**七角色工作室试用包**可在断网浏览器编辑和播放。解压打开 `index.html`，可选围巾、和服、马尾、服饰归属、透明立绘、复合发色或花袖接触。七个工程都实际改过一条原 SVG 路径的填充或描边，三个时刻的改色、撤销重做、保存重开和独立播放均已核对。Julio 可单独改绘并回放第 12 号发色轮廓，包内附两秒 MP4。Julio 发色与 Sobek 花袖仍保留极限姿态的失败案例。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip) · [822 个文件及逐工程验收](studio/examples/export-evidence/creator-release7-contours.json)
 
 **四角色创作流程验证版**包含双层网格下可实拖节点的 Chibi Neko、带串珠遮挡的和服角色、墨线与填色共用曲面的马尾，以及从透明 PNG 重建的 Tux。解压后打开 `index.html` 即可编辑和播放。四个工程均已验证断网重开，可在各样例中核对保留的轮廓误差。[下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-1ff7257/svg-live2d-studio-creator-1ff7257.zip) · [版本与范围](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [701 个文件及编辑器、播放器核验](studio/examples/export-evidence/creator-release.json)
 
