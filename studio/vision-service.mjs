@@ -4,6 +4,7 @@ import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
+import {documentSession} from './model.mjs';
 const execute=promisify(execFile);
 const program=fileURLToPath(new URL('./vision_structure.py',import.meta.url));
 const analyzers={
@@ -125,13 +126,16 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
     return JSON.parse(await fs.readFile(candidate,'utf8'));
   });
 }
-export function reconstructRaster({data,title,maxSide=640}) {
+export function reconstructRaster({data,title,maxSide=640,fusion=false}) {
   if(typeof data!=='string'||!data.length||typeof title!=='string'||!title.trim()||!Number.isSafeInteger(maxSide)||maxSide<64||maxSide>4096)throw Error('图片、工程名称或采样边长无效');
+  if(typeof fusion!=='boolean'||(fusion&&maxSide>2048))throw Error('双解析器模式需使用布尔选项及 64 至 2048 像素的采样边长');
   return inWorkspace(async scratch=>{
     const input=path.join(scratch,'input.png'),project=path.join(scratch,'project.json'),candidate=path.join(scratch,'candidate.json');
     await fs.writeFile(input,Buffer.from(data,'base64'));
-    await runVision([input,candidate,'--raster','--max-side',String(maxSide),'--project',project]);
+    if(fusion)await runVision([input,candidate,'--side',String(maxSide),'--raster-project',project,'--fusion'],analyzers['structure.animeVision']);
+    else await runVision([input,candidate,'--raster','--max-side',String(maxSide),'--project',project]);
     const model=JSON.parse(await fs.readFile(project,'utf8'));
+    if(fusion)documentSession(model).dispatch({op:'structure.import',value:JSON.parse(await fs.readFile(candidate,'utf8'))});
     model.title=title.trim();
     return model;
   });

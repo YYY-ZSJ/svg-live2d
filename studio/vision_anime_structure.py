@@ -105,7 +105,7 @@ def proposal(model,fingerprint,rgb,codes,ids,fine,kind,timings,hair_mode="sample
                            'luminance fragments and possible hidden hair connections require review','no inferred global order or automatic completion']}
 
 
-def run(project,side,raster=None,hair_mode="sampled-fraction"):
+def run(project,side,raster=None,hair_mode="sampled-fraction",*,fusion=False):
     with tempfile.TemporaryDirectory() as folder:
         t=Path(folder);candidate=t/'rgb.png';data=t/'logits.npz'
         if raster:
@@ -121,18 +121,32 @@ def run(project,side,raster=None,hair_mode="sampled-fraction"):
         if raster:
             labels=np.where(material>0,fine,255).astype(np.uint8)
             model,codes,ids=vectorize(project,rgb,labels,material)
+        fp=json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint','-'],input=json.dumps(model,ensure_ascii=False).encode('utf8')))['sha256']
+        result=proposal(model,fp,rgb,codes,ids,fine,material,timing,hair_mode)
+        if fusion:
+            from vision_anime_refine import optional_expert,review
+            other,expert=optional_expert(model,rgb,codes,ids)
+            result=review(model,result,other,rgb,codes,ids,expert=expert,fusion=True)
+        if raster:
+            from vision_raster_observation import capture,digest
+            observation=capture(rgb,codes,ids)
+            model['provenance']['rasterObservation']=observation
+            result['reference']['inputEvidence']='original-raster-rgb'
+            result['reference']['imageSha256']=model['provenance']['imageSha256']
+            result['reference']['rasterObservationSha256']=digest(observation)
+            for part in result['parts']:part['visible']['source']='reconstructed-visible-region'
             raster.write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),'utf8')
-        fp=json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint',str(raster or project)]))['sha256']
-        return proposal(model,fp,rgb,codes,ids,fine,material,timing,hair_mode)
+        return result
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('input',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--side',type=int,default=640);p.add_argument('--raster-project',type=Path)
+    p.add_argument('--fusion',action='store_true',help='使用原始输入像素对两种解析器的可见材质票数进行融合')
     p.add_argument("--hair-mode",choices=PAIRING_MODES,default=PAIRING_MODES[0])
     a=p.parse_args()
     if len({v.resolve() for v in (a.input,a.output,a.raster_project) if v is not None})!=(3 if a.raster_project else 2):p.error('输入、报告和重建工程须另存')
     if not 64<=a.side<=2048:p.error('长边须为64至2048')
-    report=run(a.input,a.side,a.raster_project,a.hair_mode);a.output.write_text(json.dumps(report,ensure_ascii=False,separators=(',',':')),'utf8')
+    report=run(a.input,a.side,a.raster_project,a.hair_mode,fusion=a.fusion);a.output.write_text(json.dumps(report,ensure_ascii=False,separators=(',',':')),'utf8')
     print(json.dumps({'parts':len(report['parts']),'counts':{k:sum(p['kind']==k for p in report['parts']) for k in KINDS},
                       'timing':report['reference']['timing']},ensure_ascii=False))

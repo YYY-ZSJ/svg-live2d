@@ -74,7 +74,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
         notify('已生成 '+value.localAppearanceReview.candidateCount+' 个待复核的颜色归属建议');
       } finally {button.disabled=false;}
     });
-    vision.insertAdjacentHTML('afterend','<button data-raster>从图片生成矢量工程</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
+    vision.insertAdjacentHTML('afterend','<label><input type="checkbox" data-raster-fusion>导入图片时融合两种材质解析</label><button data-raster>从图片生成矢量工程</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
     const input=field('image'),button=field('raster');
     button.onclick=()=>input.click();
     input.onchange=async()=>{
@@ -82,7 +82,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
       button.disabled=true;notify('正在识别图片并重建可编辑路径');
       try {
         const title=image.name.replace(/\.[^.]+$/,'')||'新角色';
-        const next=await service({op:'structure.fromRaster',title,data:await readBase64File(image)});
+        const next=await service({op:'structure.fromRaster',title,data:await readBase64File(image),fusion:field('raster-fusion').checked});
         saveAs(title+'.svgrig.json',JSON.stringify(next),'application/json');
         notify('已生成独立工程，可在离线编辑器中打开');
       }catch(e){notify(e.message);}

@@ -24,3 +24,12 @@ node studio/cli.mjs review-anime ./character.svgrig.json ./candidate.json --fusi
 ```powershell
 python -B -X utf8 studio/test_material_fusion.py ./fusion-editor
 ```
+
+本机「从图片生成矢量工程」可以直接勾选双解析器。两套模型都读取原始 RGB 样本，重建的绘制组仍由 SVG 路径组成。工程另存分析时的无损 RGB、区域索引和摘要，供未改原稿的工程在重开后复算。改动绘图或原观察数据时会提示重新分析。wuhon 的 136×192 平面图重建为 391 个可编辑路径、81 个区域，复算的逐件分数完全相同，原稿改色和重开通过。[实际导入与重开检查](editor/raster.json)
+
+```powershell
+node studio/cli.mjs analyze-anime ./original.png ./candidate.json --raster-project ./editable.svgrig.json --fusion
+python -B -X utf8 studio/test_raster_fusion.py ./raster-fusion
+```
+
+后续五位新作者 323 点的首次盲测保留全部错误、拒判、候选选件及回放。原生 SVG 等权正确率为 44.11%，纯 RGB 为 49.77%。[独立作者及所有条件](../../../examples/holdout/material-blind-5/first-pass/README.md)

@@ -66,7 +66,12 @@ def run(project,secondary,skip_expert,axis,*,fusion=False):
     if first.get('method')!='see-through-19-native-paint':raise ValueError('请先对当前工程运行动漫专用解析并导入候选')
     fp=json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'fingerprint',str(project)]))['sha256']
     if first.get('sourceFingerprint')!=fp:raise ValueError('源绘图或资源发生变化，请重新运行动漫解析后复核')
-    ref=first['reference'];rgb,codes,table=grab(project,model['view'],max(ref['pixelSize']),offline=True)
+    ref=first['reference']
+    if ref.get('rasterObservationSha256'):
+        from vision_raster_observation import restore
+        rgb,codes,table=restore(model,ref)
+    else:
+        rgb,codes,table=grab(project,model['view'],max(ref['pixelSize']),offline=True)
     if hashlib.sha256(rgb.tobytes()).hexdigest()!=ref['rgbSha256']:
         raise ValueError('当前 SVG 渲染与原候选的 RGB 不同；请先对现有矢量工程重新运行动漫专用解析')
     if secondary:
