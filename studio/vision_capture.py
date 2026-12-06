@@ -56,7 +56,7 @@ ID_PASS = """() => {
 }"""
 
 @contextmanager
-def source_page(project, view, max_side, *, offline=False):
+def source_page(project, view, max_side, *, offline=False,white_background=True):
     width, height = [max(1, round(v * max_side / max(view[2:]))) for v in view[2:]]
     model=json.loads(Path(project).read_text(encoding="utf8"))
     resources=model.get("resources",{})
@@ -69,11 +69,11 @@ def source_page(project, view, max_side, *, offline=False):
         subprocess.run(["node", str(HERE/"cli.mjs"), "svg", str(project), str(svg)], check=True, stdout=subprocess.DEVNULL)
         page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1,offline=offline)
         page.goto(svg.as_uri(),wait_until="load")
-        page.evaluate("""([view,w,h])=>{
+        page.evaluate("""([view,w,h,white])=>{
           const svg=document.documentElement;
           svg.setAttribute('viewBox',view.join(' '));svg.setAttribute('width',w);svg.setAttribute('height',h);
-          svg.setAttribute('preserveAspectRatio','none');svg.style.backgroundColor='white';
-        }""",[view,width,height])
+          svg.setAttribute('preserveAspectRatio','none');if(white)svg.style.backgroundColor='white';
+        }""",[view,width,height,white_background])
         if resources:
             code=base64.b64encode((HERE/"release-resources.mjs").read_bytes()).decode("ascii")
             page.evaluate('''async ([code,resources])=>{
@@ -88,9 +88,16 @@ def pixels(page):
     return np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB"))
 
 
-def grab(project, view, max_side, *, offline=False):
-    with source_page(project,view,max_side,offline=offline) as (page,width,height):
-        rgb=pixels(page)
+def grab(project, view, max_side, *, offline=False,source_alpha=False):
+    with source_page(project,view,max_side,offline=offline,white_background=not source_alpha) as (page,width,height):
+        if source_alpha:
+            # Preserve author-defined paper and use transparent browser backing only
+            # outside the actual composition. A white fill is an opaque source paint.
+            rgba=Image.open(io.BytesIO(page.screenshot(omit_background=True))).convert('RGBA')
+            alpha=np.array(rgba.getchannel('A'))
+            white=Image.new('RGBA',rgba.size,'white');white.alpha_composite(rgba)
+            rgb=np.asarray(white.convert('RGB'))
+        else:rgb=pixels(page)
         table=page.evaluate(ID_PASS)
         # A translucent highlight often mixes two IDs. Binary channels recover the dominant
         # contributor, while ambiguous bit votes and impossible 24-bit object codes abstain.
@@ -103,4 +110,5 @@ def grab(project, view, max_side, *, offline=False):
             for channel in range(3):
                 codes|=(channels[:,:,channel]>BIT_MIDPOINT).astype(np.uint32)<<(shift+channel)
         codes[~certain]=0
-        return rgb,codes,{int(k):v for k,v in table.items()}
+        result=rgb,codes,{int(k):v for k,v in table.items()}
+        return (*result,alpha) if source_alpha else result

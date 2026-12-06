@@ -21,10 +21,20 @@
 
 ¹ 固定长边 1024 像素、24 fps、两秒 ±6°，每幅 49 姿态含循环接点。计数条件为与 B 最大 RGB 通道差超过 8/255。19 处已标注的遮挡接触，现有局部结点只在一处找对前后。通用显露、全身绑定和项目完整交付继续保留未通过状态。[Lovelylovely22 回放](lovelylovely22/motion.png) · [Peileppe](peileppe/motion.png) · [cirenovy](cirenovy/motion.png) · [Mahua_Sarkar](mahua-sarkar/motion.png) · [argumento](argumento/motion.png)
 
-从仓库根目录运行以下命令。需要本地已校验的动漫解析、自然人解析和姿态权重以及 Chrome。检查数据包括逐点的错误及拒判、混淆表、种子、每次动作的选件及 ROI 像素。
+从仓库根目录取出登记时的源码运行。脚本检查权重、源码和相机的摘要。需要本地已校验的动漫解析、自然人解析和姿态权重以及 Chrome。
 
 ```powershell
-python -B -X utf8 studio/verify_material_fusion_cohort.py studio/examples/holdout/material-blind-5 ./blind-first
+$trial = Join-Path $env:TEMP ('svg-blind-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $trial | Out-Null
+git archive --format=zip -o "$trial/source.zip" e38d5a2 -- studio
+Expand-Archive "$trial/source.zip" "$trial/frozen"
+python -B -X utf8 "$trial/frozen/studio/verify_material_fusion_cohort.py" "$trial/frozen/studio/examples/holdout/material-blind-5" "$trial/first-pass"
 ```
 
 本组自首次结果公开后只作回归用。任何据此修改的方法都应另取未见作者验证。
+
+后续用相同的 323 个坐标单独测量原 SVG 的透明度。38 个点原稿完全透明，全部与登记的背景相符。另 285 个有原画颜料的点，按作者等权，原生融合正确 49.66%、错判 8.87%。若将直接观测的空白与模型预测合并，A 与 C 分别为 57.59%、56.02% 正确。空白读取给两种方法带来的增量相同。首次盲测沿用上表原始分数。[逐点覆盖和分母](../source-coverage.json)
+
+```powershell
+python -B -X utf8 studio/verify_material_source_facts.py studio/examples/holdout/material-blind-5 ./source-coverage.json
+```
