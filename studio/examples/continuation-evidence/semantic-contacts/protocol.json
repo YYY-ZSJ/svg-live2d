@@ -1,0 +1,89 @@
+{
+  "id": "semantic-support-of-rgb-contact-pairs-v1",
+  "frozenBeforeHoldoutInferenceAndDevelopment": true,
+  "hypothesis": "Strong contradictory material evidence at the two visible ends can lower non-hair false positives without changing the geometric tracker or inventing hidden source. Report retained misses and any lost true positives.",
+  "referenceGeometry": "4c296ac fixed contour contacts; full RGB camera, same flat-front budget and pair selection.",
+  "semanticContract": "Use the already installed See-through 19-class checkpoint on the same single RGB frame. Vote on both visible traces, outside the hidden interval. Use positive margin to call hair, non-hair, or unknown per side. Explicitly separate the policy that demotes contradictory pairs from stricter hair-supported-only counts. Keep all downgraded proposals reviewable. Retain original geometry and every input.",
+  "development": "JZA, FEN and rygle are all development after their previous published rounds. Freeze numerical decision use before first execution on adam_lowe.",
+  "independent": {
+    "author": "adam_lowe",
+    "work": "Anime Schoolgirl",
+    "page": "https://openclipart.org/detail/23400/anime-schoolgirl",
+    "svg": "https://openclipart.org/download/23400/adam-lowe-Anime-Schoolgirl.svg",
+    "license": "Openclipart public domain CC0 https://openclipart.org/share",
+    "sha256": "8f0ea5342e74d6b3aeb5b4e859954fc2e0abbb5379986207faf9d882d08243d1",
+    "svgView": [
+      0,
+      0,
+      599.99,
+      841.93
+    ],
+    "pixels": [
+      456,
+      640
+    ],
+    "matte": "white",
+    "foregroundRgb": [
+      91,
+      127,
+      133
+    ],
+    "hairSources": [
+      "path12683",
+      "path12914",
+      "path12742",
+      "path12726",
+      "path12734",
+      "path12707",
+      "path10502",
+      "path12691",
+      "path12750",
+      "path12758",
+      "path12941",
+      "path12718"
+    ],
+    "disks": [
+      [
+        211,
+        161,
+        13
+      ],
+      [
+        176,
+        139,
+        12
+      ],
+      [
+        362,
+        207,
+        18
+      ],
+      [
+        58,
+        178,
+        14
+      ],
+      [
+        241,
+        230,
+        14
+      ]
+    ],
+    "expectedEligibleCounts": [
+      1,
+      1,
+      2,
+      2,
+      0
+    ],
+    "reference": "On intact native visible source IDs, original 8-connected components of at least 30 visible pixels that become exactly two components with at least 12 pixels on each side after the cut. Each circle was chosen on the unchanged author image before either tested detector or the semantic model consumed it; the fifth lies on bare cheek. Use the original full camera with real gradient paint, outlines, clothing and filtered eye objects. Sample identity is declared by artist and original portrait, not number of placements."
+  },
+  "conditions": [
+    "whole flat RGB",
+    "point on actual front (assisted)",
+    "given true front mask (diagnostic)",
+    "intact original, zero registered cuts"
+  ],
+  "scoring": "Same 3-pixel both-sides / 6-pixel to cut thresholds and one match per reference. Count duplicate and every unregistered accepted candidate as wrong, incl facial findings in clean originals. Per artist gate >=80% recall and <=8% incorrect in automatic accepted, report empty denominators and controls. Report material decisions, absences and alternative reach separately; no native ID or annotation goes into detection/semantic inference.",
+  "editableSource": "Existing gradient or shape is known only via separate source lookup; full hair identity and hidden medial curve remain unverified. No claim of two editable sheets from a single filled source. Human note and GUI picking are separate assistance. No human correction time measured."
+}
