@@ -23,7 +23,8 @@ def audit(case,registration,prior):
         observed=sample(project,points,max(rw,rh))
     assert observed['size']==[rw,rh]
     conditions={}
-    for key in ('currentA','fusionC'):
+    methods=['currentA','fusionC']+(['adjacentC'] if 'native/adjacentC' in prior['rows'] else [])
+    for key in methods:
         original=prior['rows']['native/'+key];combined=[];inferred=[];direct=[]
         for row,point in zip(original,observed['samples'],strict=True):
             assert row['xy']==point['pixel'] and row['target']==point['target']
@@ -47,7 +48,7 @@ if __name__=='__main__':
         prior=json.loads((a.cohort/'first-pass'/name/'result.json').read_bytes())
         reports[name]=audit(a.cohort/name,case,prior)
     means={}
-    for method in ('currentA','fusionC'):
+    for method in next(iter(reports.values()))['conditions']:
         means[method]={}
         for subset in ('original','nonemptySemanticOnly','combined'):
             rows=[v['conditions'][method][subset] for v in reports.values()]

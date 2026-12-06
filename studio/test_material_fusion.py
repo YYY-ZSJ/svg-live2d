@@ -18,7 +18,7 @@ def cli(*args):
     subprocess.run(['node',str(HERE/'cli.mjs'),*map(str,args)],check=True,stdout=subprocess.DEVNULL)
 
 
-def candidates(folder):
+def candidates(folder,adjacent):
     source=HERE/'examples/holdout/anime-parser-2/wuhon/source.svg'
     project=folder/'source.svgrig.json';write(project,import_project(source))
     first=folder/'anime.json';natural=folder/'natural.json';fused=folder/'fusion.json'
@@ -27,7 +27,7 @@ def candidates(folder):
     guard=max((p for p in original['parts'] if p['kind']=='face'),key=lambda p:p['observations']['pixels'])
     command(project,[{'op':'structure.import','value':original},{'op':'structure.confirm','id':guard['id'],
                     'value':{'kind':'face'},'note':'本次回归中的局部确认，检查再次计算可保留决定'}])
-    cli('review-anime',project,fused,'--expert-file',natural,'--fusion')
+    cli('review-anime',project,fused,'--expert-file',natural,'--adjacent-paints' if adjacent else '--fusion')
     return project,guard['id'],read(fused)
 
 
@@ -43,7 +43,10 @@ def edit(page,project,guard,expected):
     preview=post('/api/preview',{'op':'structure.import','value':expected});assert preview.ok
     assert preview.json()['model']['structure']['materialFusion']==expected['materialFusion']
     assert page.evaluate('studio.snapshot().revision')==rev
-    panel.locator('[data-fusion]').check();panel.locator('[data-refine]').click()
+    panel.locator('[data-fusion]').check()
+    if expected['materialFusion'].get('context'):
+        panel.locator('fieldset').filter(has=page.locator('[data-refine]')).get_by_label('材质依据').select_option('adjacent')
+    panel.locator('[data-refine]').click()
     page.wait_for_function('!!studio.snapshot().structure.materialFusion',timeout=180000)
     struct=page.evaluate('studio.snapshot().structure');assert struct['materialFusion']==expected['materialFusion']
     observed={p['id']:p for p in struct['parts']}
@@ -70,10 +73,10 @@ def edit(page,project,guard,expected):
             'scores':observed[selected]['fusionReview']['scores'],'changedMovableCandidates':len(modified)}
 
 
-def run(out):
+def run(out,adjacent=False):
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
-        folder=Path(temp);project,guard,expected=candidates(folder);original=read(project)['source']
+        folder=Path(temp);project,guard,expected=candidates(folder,adjacent);original=read(project)['source']
         with live_server(project,os.environ.copy()) as url,sync_playwright() as api,browser_for(api) as browser:
             page=browser.new_page(viewport={'width':1440,'height':1000},accept_downloads=True,base_url=url)
             page.goto(url);page.wait_for_function('!!window.studio')
@@ -92,4 +95,5 @@ def run(out):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('out',type=Path);run(ap.parse_args().out)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('out',type=Path);ap.add_argument('--adjacent-paints',action='store_true')
+    opts=ap.parse_args();run(opts.out,opts.adjacent_paints)

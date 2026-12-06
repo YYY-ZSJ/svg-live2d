@@ -29,12 +29,16 @@ async function inWorkspace(run) {
 }
 export const isSnapshotAnalysis=op=>Object.hasOwn(analyzers,op);
 const runVision=(args,script=program,python=process.env.PYTHON??'python')=>execute(python,['-B','-X','utf8',script,...args],{windowsHide:true,maxBuffer:1024*1024});
+function fusionArgs(mode){
+  if(mode==='adjacent')return ['--adjacent-paints'];
+  if(typeof mode!=='boolean')throw Error('fusion 应为布尔值或 adjacent');
+  return mode?['--fusion']:[];
+}
 function animeRefineArgs({withoutExpert=false,fusion=false,part,region,direction}={}){
   if(typeof withoutExpert!=='boolean')throw Error('withoutExpert 应为布尔值');
-  if(typeof fusion!=='boolean')throw Error('fusion 应为布尔值');
   if(fusion&&withoutExpert)throw Error('双解析器材质融合需要启用独立解析器');
-  const args=withoutExpert?['--without-expert']:[];
-  if(fusion)args.push('--fusion');
+  const args=fusionArgs(fusion);
+  if(withoutExpert)args.push('--without-expert');
   if(part===undefined&&region===undefined&&direction===undefined)return args;
   const numbers=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
   if(typeof part!=='string'||!part.length||!numbers(region,4)||region[2]<=region[0]||region[3]<=region[1])throw Error('需要部件和有效的左上右下 SVG 动作范围');
@@ -145,11 +149,12 @@ export function analyzeSnapshot(model,operation='structure.vision',options={}) {
 }
 export function reconstructRaster({data,title,maxSide=640,fusion=false}) {
   if(typeof data!=='string'||!data.length||typeof title!=='string'||!title.trim()||!Number.isSafeInteger(maxSide)||maxSide<64||maxSide>4096)throw Error('图片、工程名称或采样边长无效');
-  if(typeof fusion!=='boolean'||(fusion&&maxSide>2048))throw Error('双解析器模式需使用布尔选项及 64 至 2048 像素的采样边长');
+  const refine=fusionArgs(fusion);
+  if(fusion&&maxSide>2048)throw Error('双解析器模式的采样长边应为 64 至 2048 像素');
   return inWorkspace(async scratch=>{
     const input=path.join(scratch,'input.png'),project=path.join(scratch,'project.json'),candidate=path.join(scratch,'candidate.json');
     await fs.writeFile(input,Buffer.from(data,'base64'));
-    if(fusion)await runVision([input,candidate,'--side',String(maxSide),'--raster-project',project,'--fusion'],analyzers['structure.animeVision']);
+    if(fusion)await runVision([input,candidate,'--side',String(maxSide),'--raster-project',project,...refine],analyzers['structure.animeVision']);
     else await runVision([input,candidate,'--raster','--max-side',String(maxSide),'--project',project]);
     const model=JSON.parse(await fs.readFile(project,'utf8'));
     if(fusion)documentSession(model).dispatch({op:'structure.import',value:JSON.parse(await fs.readFile(candidate,'utf8'))});

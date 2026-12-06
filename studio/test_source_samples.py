@@ -46,6 +46,8 @@ def run(work,browser):
         page.mouse.click(*screen)
         expect(panel.locator('output')).to_have_text('可见绘片 · 覆盖 255/255 · paper',timeout=20000)
         assert project.read_bytes()==original
+        panel.get_by_text('选中此绘片',exact=True).click()
+        page.wait_for_function("studio.getSelection().includes('paper')")
         page.evaluate("studio.dispatch({op:'style',id:'paper',name:'fill',value:'#008833'})")
         revision=page.evaluate('studio.snapshot().revision')
         after=request().json()

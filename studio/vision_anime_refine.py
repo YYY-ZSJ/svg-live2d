@@ -55,8 +55,8 @@ def review(model,first,second,rgb,codes,table,*,expert,axis_request=None,fusion=
                            'suggested':dict(counts),'axis':axis_result,'axisTarget':axis_request['id'] if axis_request else None}
     if fusion:
         if second is None:raise ValueError('双解析器材质融合需要本机独立解析器或同一画稿的 --expert-file · '+str(expert))
-        from vision_material_fusion import apply_review
-        apply_review(model,result,second,rgb,codes,table)
+        from vision_material_fusion import ADJACENT_WEIGHTS,WEIGHTS,apply_review
+        apply_review(model,result,second,rgb,codes,table,ADJACENT_WEIGHTS if fusion=='adjacent' else WEIGHTS)
     return result
 
 
@@ -87,7 +87,9 @@ def run(project,secondary,skip_expert,axis,*,fusion=False):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('input',type=Path);ap.add_argument('output',type=Path)
     backend=ap.add_mutually_exclusive_group();backend.add_argument('--expert-file',type=Path);backend.add_argument('--without-expert',action='store_true')
-    ap.add_argument('--fusion',action='store_true',help='结合两个可见材质解析器与原稿画色产生可复核的候选')
+    fusion=ap.add_mutually_exclusive_group()
+    fusion.add_argument('--fusion',action='store_true',help='结合两个可见材质解析器与原稿画色')
+    fusion.add_argument('--adjacent-paints',dest='fusion',action='store_const',const='adjacent',help='结合材质与相邻可见绘片的边界票数')
     ap.add_argument('--part');ap.add_argument('--region',nargs=4,type=float,metavar=('LEFT','TOP','RIGHT','BOTTOM'))
     ap.add_argument('--direction',nargs=2,type=float,default=[0,1],metavar=('DX','DY'));a=ap.parse_args()
     if bool(a.part)!=bool(a.region):ap.error('部件与动作范围需一起指定')

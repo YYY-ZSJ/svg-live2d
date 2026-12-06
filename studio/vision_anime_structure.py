@@ -126,7 +126,7 @@ def run(project,side,raster=None,hair_mode="sampled-fraction",*,fusion=False):
         if fusion:
             from vision_anime_refine import optional_expert,review
             other,expert=optional_expert(model,rgb,codes,ids)
-            result=review(model,result,other,rgb,codes,ids,expert=expert,fusion=True)
+            result=review(model,result,other,rgb,codes,ids,expert=expert,fusion=fusion)
         if raster:
             from vision_raster_observation import capture,digest
             observation=capture(rgb,codes,ids)
@@ -142,7 +142,9 @@ def run(project,side,raster=None,hair_mode="sampled-fraction",*,fusion=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('input',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--side',type=int,default=640);p.add_argument('--raster-project',type=Path)
-    p.add_argument('--fusion',action='store_true',help='使用原始输入像素对两种解析器的可见材质票数进行融合')
+    fusion=p.add_mutually_exclusive_group()
+    fusion.add_argument('--fusion',action='store_true',help='用原始输入像素融合两种材质解析')
+    fusion.add_argument('--adjacent-paints',dest='fusion',action='store_const',const='adjacent',help='融合材质并比较相邻可见绘片')
     p.add_argument("--hair-mode",choices=PAIRING_MODES,default=PAIRING_MODES[0])
     a=p.parse_args()
     if len({v.resolve() for v in (a.input,a.output,a.raster_project) if v is not None})!=(3 if a.raster_project else 2):p.error('输入、报告和重建工程须另存')

@@ -1,4 +1,5 @@
 import {mountMotionWindow} from './vision-anime-window.mjs';
+import {paintMethodField} from './paint-method-field.mjs';
 import {mountFootRegions} from './footwear-region-panel.mjs';
 import {mountFootStack} from './footwear-stack-panel.mjs';
 import {mountFootSkinReferences} from './footwear-skin-panel.mjs';
@@ -46,14 +47,15 @@ export function mountAnimeReview(panel,{model,part,service,dispatch,preview,noti
   box.innerHTML='<legend>复核肢体材质和局部摆轴</legend><output data-material></output><label><input type="checkbox" data-fusion>融合两个解析器的材质候选</label><output data-fusion-result></output><label>当前部件的动作范围<input data-region placeholder="左 上 右 下，静止 SVG 坐标"></label><label>根至梢方向<input data-direction value="0 1"></label><button data-refine>复核当前动漫候选</button><output data-axis-review></output>';
   panel.append(box);
   const field=k=>box.querySelector('[data-'+k+']'),button=field('refine');
+  const method=paintMethodField(field('fusion'));
   const live=document.body.dataset.live==='true';
   const windowMap=live?mountMotionWindow(box,{model,part,region:field('region'),direction:field('direction')}):null;
   let currentPart,previousFusion;
   function refresh(){
     footwear();
     const s=model().structure,p=part(),r=p?.materialReview,a=p?.motionWindowReview;
-    if(Boolean(s?.materialFusion)!==previousFusion){
-      previousFusion=Boolean(s?.materialFusion);field('fusion').checked=previousFusion;
+    if((s?.materialFusion?.method??null)!==previousFusion){
+      previousFusion=s?.materialFusion?.method??null;method.restore(s?.materialFusion);
     }
     if(p?.id!==currentPart){
       currentPart=p?.id;field('region').value=a?.region.join(' ')??'';field('direction').value=a?.direction.join(' ')??'0 1';
@@ -73,7 +75,7 @@ export function mountAnimeReview(panel,{model,part,service,dispatch,preview,noti
     button.disabled=true;
     try{
       const cmd={op:'structure.animeRefine'},region=field('region').value.trim();
-      if(field('fusion').checked)cmd.fusion=true;
+      if(field('fusion').checked)cmd.fusion=method.value();
       if(region){
         const split=s=>s.trim().split(/[\s,，]+/).map(Number);
         cmd.part=part()?.id;cmd.region=split(region);cmd.direction=split(field('direction').value);

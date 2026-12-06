@@ -6,15 +6,18 @@ import cv2
 import numpy as np
 from vision_anime_structure import KINDS_BY_PART, PARTS as ANIME_PARTS
 from vision_review import visible_part_pixels
+from vision_paint_contacts import neighbor_votes
 
 MATERIALS=('background','hair','face','skin','clothing','accessory')
 NATURAL=('background','hat','hair','sunglasses','upper_clothes','skirt','pants','dress','belt','shoe','face','leg','arm','bag','scarf')
 WEIGHTS=Path(__file__).resolve().parent/'vision/material-fusion-v1.json'
+ADJACENT_WEIGHTS=WEIGHTS.with_name('material-fusion-adjacent-v2.json')
 ANATOMICAL={'hair','face','eyes','ears','nose','mouth','headwear','eyewear','earwear'}
 LIMB_WEAR={'handwear','legwear'}
 FEATURES=tuple('anime.'+k for k in ANIME_PARTS)+tuple('natural.'+k for k in NATURAL)+(
     'L','a','b','centerX','centerY','width','height','area','fillFraction',
     'faceDeltaE100','faceOffsetX','faceOffsetY','facePresent')
+ADJACENT_FEATURES=FEATURES+tuple('sharedBorder.'+k for k in MATERIALS)
 
 
 def fractions(votes,keys,count,paired=False):
@@ -27,7 +30,7 @@ def fractions(votes,keys,count,paired=False):
     return [votes.get(key,0)/max(1,count) for key in keys]
 
 
-def extract(model,anime,natural,rgb,codes,table):
+def extract(model,anime,natural,rgb,codes,table,*,adjacent=False):
     if not natural:raise ValueError('材质融合需要同一幅画的动漫和独立可见材质候选')
     members=visible_part_pixels({**model,'structure':anime},codes,table)
     colors=cv2.cvtColor(rgb.astype(np.float32)/255,cv2.COLOR_RGB2LAB).reshape(-1,3)
@@ -52,6 +55,10 @@ def extract(model,anime,natural,rgb,codes,table):
         distance=min((float(np.linalg.norm(col-c)) for c,_ in face),default=100.)
         offset=center-face_center if face_center is not None else np.zeros(2)
         vectors[key]=np.r_[ay,ny,col/[100,128,128],geometry,min(distance/100,1),offset,float(bool(face))]
+    if adjacent and vectors:
+        values=np.stack(list(vectors.values()))
+        neighbors=neighbor_votes(codes,table,vectors,probabilities(ontology_prior(values)))
+        return dict(zip(vectors,np.column_stack((values,neighbors)),strict=True))
     return vectors
 
 
@@ -82,7 +89,8 @@ def design(x,mean,scale):
 
 
 def scores(x,weights):
-    if weights['schema']!=1 or tuple(weights['materials'])!=MATERIALS or tuple(weights['features'])!=FEATURES:
+    layout={1:FEATURES,2:ADJACENT_FEATURES}.get(weights['schema'])
+    if layout is None or tuple(weights['materials'])!=MATERIALS or tuple(weights['features'])!=layout or x.shape[1]!=len(layout):
         raise ValueError('材质融合权重与类别版本不匹配')
     features=design(x,np.asarray(weights['mean']),np.asarray(weights['scale']))
     return probabilities(features@np.asarray(weights['coefficients'])+ontology_prior(x))
@@ -91,7 +99,7 @@ def scores(x,weights):
 def apply_review(model,result,other,rgb,codes,table,weights_path=WEIGHTS):
     raw=weights_path.read_bytes()
     weights=json.loads(raw)
-    vectors=extract(model,result,other,rgb,codes,table)
+    vectors=extract(model,result,other,rgb,codes,table,adjacent=weights['schema']==2)
     by_id={p['id']:p for p in result['parts']};counts={}
     if vectors:
         for key,row in zip(vectors,scores(np.asarray(list(vectors.values())),weights)):
@@ -103,4 +111,5 @@ def apply_review(model,result,other,rgb,codes,table,weights_path=WEIGHTS):
             part.update(kind=kind,status='unknown' if kind=='unknown' else 'candidate',confidence=round(score,4) if kind!='unknown' else 0)
             counts[kind]=counts.get(kind,0)+1
     result['materialFusion']={'method':weights['method'],'weightsSha256':hashlib.sha256(raw).hexdigest(),
-                              'minimumScore':weights['minimumScore'],'counts':counts,'source':'two-visible-experts-and-paint-appearance'}
+                              'minimumScore':weights['minimumScore'],'counts':counts,'source':'two-visible-experts-and-paint-appearance',
+                              **({'context':'visible-paint-shared-borders'} if weights['schema']==2 else {})}

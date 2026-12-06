@@ -9,6 +9,7 @@ import {mountContinuationPanel} from './hair-continuation-panel.mjs';
 import {addNativeOrderPanel} from './structure-native-order-panel.mjs';
 import {mountLimbPanel} from './limb-binding-panel.mjs';
 import {mountSourceSamples} from './source-sample-panel.mjs';
+import {paintMethodField} from './paint-method-field.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs,service}) {
   const panel=document.createElement('details');
@@ -56,7 +57,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     } finally {vision.disabled=false;}
   });
   if(!vision.hidden){
-    refreshSource=mountSourceSamples(panel,{model,service});
+    refreshSource=mountSourceSamples(panel,{model,service,select:selectPaint});
     vision.insertAdjacentHTML('beforebegin','<label>遮挡两侧发丝配对<select data-hair-mode><option value="sampled-fraction">方向与覆盖比例</option><option value="single-interval">检查中途是否露出</option><option value="single-interval-wide">检查露出并扩大搜索距离</option></select></label>');
     vision.insertAdjacentHTML('afterend','<button data-anime>用动漫专用模型分析</button>');
     action('anime',async()=>{
@@ -78,18 +79,26 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     });
     vision.insertAdjacentHTML('afterend','<label><input type="checkbox" data-raster-fusion>导入图片时融合两种材质解析</label><button data-raster>从图片生成矢量工程</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
     const input=field('image'),button=field('raster');
+    const rasterMethod=paintMethodField(field('raster-fusion'));
     button.onclick=()=>input.click();
     input.onchange=async()=>{
       const image=input.files[0];if(!image)return;
       button.disabled=true;notify('正在识别图片并重建可编辑路径');
       try {
         const title=image.name.replace(/\.[^.]+$/,'')||'新角色';
-        const next=await service({op:'structure.fromRaster',title,data:await readBase64File(image),fusion:field('raster-fusion').checked});
+        const next=await service({op:'structure.fromRaster',title,data:await readBase64File(image),fusion:rasterMethod.value()});
         saveAs(title+'.svgrig.json',JSON.stringify(next),'application/json');
         notify('已生成独立工程，可在离线编辑器中打开');
       }catch(e){notify(e.message);}
       finally{button.disabled=false;input.value='';}
     };
+  }
+  function selectPaint(id){
+    select(id);
+    const exact=list().find(p=>p.id===id),owners=list().filter(p=>p.targets.includes(id));
+    const match=exact??(owners.length===1?owners[0]:null);
+    if(match){parts.value=match.id;detail();}
+    else if(owners.length>1)notify('此绘片关联多个部件，可在部件列表中核对');
   }
   parts.onchange=()=>{detail();if(item())select(item().targets[0]);};
   action('confirm',()=>dispatch({op:'structure.confirm',id:parts.value,value:{kind:kind.value,owner:field('owner').value||null,...(field('axis').value?{axis:item().anchorCandidates[Number(field('axis').value)]}:{})},note:field('note').value}));

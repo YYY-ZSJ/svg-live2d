@@ -33,13 +33,14 @@ def fit(vectors,labels,authors):
             'mean':mean.tolist(),'scale':scale.tolist(),'coefficients':coef.tolist(),'minimumScore':MIN_SCORE}
 
 
-def assemble(work,cache):
-    data=cases(work);logits=raw_for(data,cache,work)
+def assemble(work,cache,*,data=None,adjacent=False):
+    if data is None:data=cases(work)
+    logits=raw_for(data,cache,work)
     features=[];labels=[];authors=[];rows={};hashes={}
     for name,(model,ref,natural,_,_,rgb,codes,ids,sha) in data.items():
         with np.load(logits[name]) as raw:fine,kind=visible_labels(raw['logits'])
         anime=proposal(model,natural.get('sourceFingerprint'),rgb,codes,ids,fine,kind,{})
-        vectors=extract(model,anime,natural,rgb,codes,ids)
+        vectors=extract(model,anime,natural,rgb,codes,ids,adjacent=adjacent)
         upstream=[{p['id']:p['kind'] for p in s['parts']} for s in (natural,anime)]
         rows[name]=[];hashes[name]=sha
         for expected,points in ref['samples'].items():
