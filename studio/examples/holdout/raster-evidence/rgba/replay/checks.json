@@ -1,0 +1,58 @@
+{
+  "sourceSha256": "e4f4c8010312078a37ca1797a8c9eaa5156d0fec407d7875522ca31a3d78c586",
+  "browser": "158.0.8127.108",
+  "cases": [
+    {
+      "size": [
+        265,
+        314
+      ],
+      "paths": 948,
+      "baseline": {
+        "alphaMax": 255,
+        "alphaChanged": 40180,
+        "colorVisibleMae": 0.5781
+      },
+      "current": {
+        "alphaMax": 0,
+        "alphaChanged": 0,
+        "colorVisibleMae": 0.6341
+      }
+    },
+    {
+      "size": [
+        132,
+        157
+      ],
+      "paths": 1152,
+      "baseline": {
+        "alphaMax": 255,
+        "alphaChanged": 10748,
+        "colorVisibleMae": 19.6027
+      },
+      "current": {
+        "alphaMax": 0,
+        "alphaChanged": 0,
+        "colorVisibleMae": 1.8739
+      }
+    }
+  ],
+  "controls": {
+    "ramp": {
+      "alphaMax": 0,
+      "alphaChanged": 0,
+      "colorVisibleMae": 0.2055,
+      "paths": 510
+    },
+    "empty": {
+      "alphaMax": 0,
+      "alphaChanged": 0,
+      "colorVisibleMae": 0,
+      "paths": 0
+    }
+  },
+  "savedReopenedRgbaExact": true,
+  "undoRedoExact": true,
+  "embeddedImageCount": 0,
+  "humanOperationSeconds": null
+}

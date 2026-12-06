@@ -44,6 +44,8 @@ node studio/cli.mjs pack drawing.svgrig.json drawing-editor.html editor
 
 候选文件的 `parts[].id` 与 `targets` 对应重建工程中的实际 SVG 组。可以在同一工程执行 `structure.confirm`，提供 `value.kind` 与可选的 `value.axis`，再用 `structure.bind` 和源件 ID 生成控制、参数和绑定。若源对象已有可复用中线，可以在界面中改选曲线绑定。
 
+对白底解析得到的类别，重建器使用 EXIF 校正后采样的原素材颜色和 8 位 alpha 生成路径。透明处保留为空，半透明路径带有可编辑的填充透明度。颜色仍采用 64 色近似，缩放会改变取样边界。[原图与重建回放](examples/holdout/raster-evidence/rgba/README.md)
+
 ## 来源与语义
 
 - 论文作者发布的 See-through 整体系统还包含图层生成和补全。本实现运行其中的 SemanticSAM 19 类可见解析检查点。作者代码固定为 `fc4440db7c076518e313f378e28b1504e9886a95`，原文件和版权头保存在本机缓存 `official`，仓库的授权为 Apache 2.0。[论文](https://doi.org/10.1145/3799902.3811209) · [源码和授权](https://github.com/shitagaki-lab/see-through/tree/fc4440db7c076518e313f378e28b1504e9886a95)

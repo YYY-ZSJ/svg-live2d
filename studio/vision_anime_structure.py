@@ -10,7 +10,7 @@ import tempfile
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from vision_anime_assets import ANIME_CACHE,HERE,SPEC
 from vision_capture import grab
 from vision_evidence import bind_hair_evidence
@@ -109,7 +109,8 @@ def run(project,side,raster=None,hair_mode="sampled-fraction"):
     with tempfile.TemporaryDirectory() as folder:
         t=Path(folder);candidate=t/'rgb.png';data=t/'logits.npz'
         if raster:
-            img=Image.open(project).convert('RGBA');paper=Image.new('RGBA',img.size,'white');paper.alpha_composite(img)
+            with Image.open(project) as original:img=ImageOps.exif_transpose(original).convert('RGBA')
+            paper=Image.new('RGBA',img.size,'white');paper.alpha_composite(img)
             img=paper.convert('RGB');img.thumbnail((side,side),Image.Resampling.LANCZOS);rgb=np.asarray(img)
         else:
             model=json.loads(project.read_bytes());rgb,codes,ids=grab(project,model['view'],side,offline=True)
