@@ -10,9 +10,16 @@ MAX_VISITS = 65536
 STEPS = tuple((x,y,math.hypot(x,y)) for y in (-1,0,1) for x in (-1,0,1) if x or y)
 
 
-def incident_pixels(labels, point):
+def incident_pixels(labels, point, visible_surface=None):
     x,y=np.rint(point).astype(int);h,w=labels.shape;r=END_RADIUS
     x0,y0=max(0,x-r),max(0,y-r);subset=labels[y0:y+r+1,x0:x+r+1]
+    if visible_surface is not None:
+        if not (0<=x<w and 0<=y<h and visible_surface[y,x]):return {}
+        yy,xx=np.indices(subset.shape)
+        nearby=(xx+x0-point[0])**2+(yy+y0-point[1])**2<=r*r
+        valid=visible_surface[y0:y+r+1,x0:x+r+1]&nearby
+        _,walk=cv2.connectedComponents(np.uint8(valid))
+        subset=np.where(walk==walk[y-y0,x-x0],subset,0)
     yy,xx=np.nonzero(subset);coords=np.column_stack([xx+x0,yy+y0])
     by_label={}
     for d,(px,py) in sorted(zip(np.linalg.norm(coords-point,axis=1),coords.tolist()),key=lambda a:a[0]):
@@ -44,9 +51,10 @@ def shortest_route(labels, label, start, end):
     return None,bool(queue)
 
 
-def observed_route(surface, front, controls, origin, scale):
+def observed_route(surface, front, ends, origin, scale, *, require_visible_taps=False):
     _,labels=cv2.connectedComponents(np.uint8(surface&front))
-    begin,finish=(incident_pixels(labels,p) for p in (controls[0],controls[3]))
+    visible=surface if require_visible_taps else None
+    begin,finish=(incident_pixels(labels,p,visible) for p in ends)
     common=sorted(begin.keys()&finish.keys(),key=lambda k:(begin[k][1]+finish[k][1],k))
     interior=cv2.erode(front.astype('uint8'),np.ones((5,5),np.uint8)).astype(bool)
     limited=False

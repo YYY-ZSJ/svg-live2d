@@ -48,7 +48,7 @@ def opened_surface(project,view,side,front,target,paint,pixel_size):
         if any(i not in items or items[i]['reason'] for i in selected):
             return None,'所选前件或绘片具有共享实例、滤镜、混合、标记或无法隔离'
         opened_rgb=opened[:,:,:3]+255-opened[:,:,3:]
-        pigment=np.max(np.abs(opened_rgb-paint),axis=2)<=PAINT_TOLERANCE
+        pigment=True if paint is None else np.max(np.abs(opened_rgb-paint),axis=2)<=PAINT_TOLERANCE
         if any(i['reason'] for i in items.values()):
             # Miscellaneous filters elsewhere in a character can make a global false-colour pass invalid.
             # Keep the author composition and accept only pixels that actually change when hiding each selected object.
@@ -89,7 +89,7 @@ def inspect(project,key):
         return {**report,'reason':'候选曲线超出核对画幅'}
     inside=coverage[y,x];count=int(inside.sum())
     share=float(surface[y[inside],x[inside]].mean()) if count else 0.
-    route,limited=observed_route(surface,coverage,control,np.array(view[:2]),scale) if count else (None,False)
+    route,limited=observed_route(surface,coverage,control[[0,3]],np.array(view[:2]),scale) if count else (None,False)
     status=('existing-paint' if target is not None else 'transparent-opening') if route else 'unresolved'
     return {**report,'measurement':mode,'status':status,'target':target,'bothEndsConnectedAfterLift':bool(route),'connectedAreaInsideFrontPx':route['connectedPaintPixels'] if route else 0,
             'testedCubicSamplesInsideFront':count,'fractionWithExpectedSource':round(share,5),'inferredCubicPass':bool(count and share>=.8),
