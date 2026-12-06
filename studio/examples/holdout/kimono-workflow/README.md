@@ -31,6 +31,8 @@ python -B -X utf8 studio/test_group_fragments.py -v
 
 ## 共用黑色底稿的后验修正
 
+后续版本已通过中性原画门和 25 帧改稿回放。额外的极小角检查保留了末珠内圈的未通过数据。[单次矢量填色、可编辑工程与新旧实帧](shared-paint/README.md)
+
 几何检查定位到 `native-path-25`。作者用一条路径画整个人物的黑色底形，六颗珠子的外侧也属于这条路径。移动另外 19 条珠子路径时，底形留在原位。第一次切分沿鬓发画线，确实清掉了旧珠影，但右摆时会把一条直边从头发上扯出。[第一次切分的实帧，上排为此前回放](backing-repair/initial-comparison.png) · [测量](backing-repair/initial-checks.json)
 
 修正工程保留了 `native-path-25` 的原生几何及 ID。静止与活动的两个绘制实例引用同一原稿。活动部分的蒙版取自六颗珠子各自的原生外环和末珠饰纹。静止部分的可编辑裁剪沿原有鬓发贝塞尔方向衔接。遮住的发缘形状、外环扩展范围和饰品归属是此次辅助编辑的判断。活动底片与珠子用同一根骨骼、同一参数和相同的局部惯性设置。每条修改可由一份 Studio 批事务重放或撤回。[修正工程](backing-repair/character.svgrig.json) · [命令](backing-repair/correction.json) · [MP4](backing-repair/character.mp4) · [便携编辑器与播放器](backing-repair/portable.zip)

@@ -55,7 +55,7 @@ def corrected_shapes(page):
     }""")
 
 
-def partition(model,geometry,c):
+def partition(model,geometry,c,page=None):
     parent='native-g-1';defs='backing-sources';clip='stationary-backing-clip';mask='bead-rim-matte'
     steps=[
         create('defs',defs,parent),
@@ -71,17 +71,21 @@ def partition(model,geometry,c):
     ]
     for item in geometry['footprints']:
         steps.append(create('path','rim-'+item['source'],'bead-backing-interiors',{'d':item['d']}))
+    steps.extend(backing_bindings(model,c,'原 SVG 全身底色外缘与珠子共用。发侧隐藏边界参照原发缘三次曲线接续。活动边沿以原串珠外环及末珠饰纹限域，并由原全身底色轮廓裁剪。'))
+    return {'op':'batch','commands':steps}
+
+
+def backing_bindings(model,c,note):
     rig=model['rig']
     skin=next(s for s in rig['skins'] if s['target']==c['target'])
     form=next(f for f in rig['forms'] if f['target']==c['target'])
     spring=next(f for f in rig['physics'] if f['target']==c['target'])
-    steps.extend([{'op':'skin.set','value':{**skin,'id':'backing-skin','target':BACK}},
+    return [{'op':'skin.set','value':{**skin,'id':'backing-skin','target':BACK}},
                   {'op':'form.set','value':{**form,'id':'backing-shape','target':BACK}},
                   {'op':'physics-set',**spring,'id':'backing-spring','target':BACK},
                   {'op':'structure.part','id':'tassel-backing','kind':'accessory','owner':'review/tassel','targets':[BACK],
-                   'axis':{'root':c['root'],'tip':c['tip']},'note':'原 SVG 全身底色外缘与珠子共用。发侧隐藏边界参照原发缘三次曲线接续。活动边沿以原串珠外环及末珠饰纹限域，并由原全身底色轮廓裁剪。'},
-                  {'op':'structure.confirm','id':'review/tassel','value':{},'note':'维持预登记串珠成员和固定点，分出共用底色后复核同一逻辑部件。'}])
-    return {'op':'batch','commands':steps}
+                   'axis':{'root':c['root'],'tip':c['tip']},'note':note},
+                  {'op':'structure.confirm','id':'review/tassel','value':{},'note':'维持预登记串珠成员和固定点，分出共用底色后复核同一逻辑部件。'}]
 
 
 def erode(test):
@@ -106,7 +110,7 @@ def measure(rest,residual,matrix,frame):
             'knownMovingInterior':int(front.sum()),'holesInMovingInterior':int((front&(coverage<128)).sum())}
 
 
-def run(out,with_delivery):
+def run(out,with_delivery,build_edit=partition):
     reg=json.loads((CASE/'registration.json').read_text(encoding='utf8'));c=reg['design'];view=reg['view']
     if out in [CASE,CASE/'assisted',CASE/'first-pass']:
         raise ValueError('Choose a separate directory for the post-hoc correction')
@@ -120,7 +124,9 @@ def run(out,with_delivery):
         matrices=ui.evaluate("""times=>times.map(t=>{studio.seek(t);const s=document.querySelector('#drawing svg'),
           m=s.getScreenCTM().inverse().multiply(s.getElementById('hanging-beads').getScreenCTM());return [m.a,m.b,m.c,m.d,m.e,m.f]})""",TIMES)
         _,before=capture(ui,work/'before.zip',view,TIMES)
-        edit=partition(model,corrected_shapes(ui),c);write(out/'correction.json',edit)
+        geometry=corrected_shapes(ui)
+        edit=build_edit(model,geometry,c,ui)
+        write(out/'correction.json',edit)
         ui.evaluate('cmd=>studio.dispatch(cmd)',edit)
         rows,after=capture(ui,work/'after.zip',view,TIMES)
         ui.evaluate('studio.seek(.375)')
