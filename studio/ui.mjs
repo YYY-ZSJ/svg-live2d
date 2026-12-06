@@ -20,6 +20,7 @@ import {auditMotion} from './motion-audit.mjs';
 import {replayIdentity,replayTake} from './replay-take.mjs';
 import {reviewClock} from './review-clock.mjs';
 import {mountReviewClock} from './review-clock-panel.mjs';
+import {referenceArtwork} from './review-reference.mjs';
 import {mountDriverPanel} from './parameter-driver-panel.mjs';
 import {mountTransferPanel} from './keyform-transfer-panel.mjs';
 import {mountCrossingPanel} from './crossing-panel.mjs';
@@ -61,7 +62,8 @@ const stageHandle=editor&&mountPosedPathHandle({handle:$('handle'),button:$('edi
   fields:([x,y])=>{$('px').value=+x.toFixed(4);$('py').value=+y.toFixed(4);}});
 const voice=performanceAudio(notify);
 const review=reviewClock();
-const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:(action,note)=>review.change(action,note,session.model),read:review.read};
+const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:(action,note)=>review.change(action,note,session.model),read:review.read,
+  referenceView:(reference,png)=>referenceArtwork(reference,png,session.model.source.sha256)};
 const layerView=layerBrowser({list:$('layerList'),count:$('layerCount'),search:$('search'),model:()=>session.model,selection:getSelection,pick,onError:notify});
 const safe=fn=>(...args)=>{try{const result=fn(...args);return result?.catch?result.catch(e=>notify(e.message)):result;}catch(e){notify(e.message);}};
 function saveAs(name,data,type) {

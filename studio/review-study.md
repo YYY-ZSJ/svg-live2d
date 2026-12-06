@@ -22,3 +22,8 @@ python -B -X utf8 studio/report_review_study.py ./五作者作业 ./交回 ./工
 评分器单独读取已冻结的 B 参考工程。它用长边 1,024 像素采样 49 帧，核对两秒参数时序、两端实际运动、静止图和循环接点。局部成品检查要求 ROI 与全图上最大预乘通道差超过 8/255 的面积均至多 1%，中性画面和接点相同，并在两个极限都看到登记区域内的预期运动。原图没有给出隐藏面真值，另需按结构验收规约评估完整成品。
 
 汇总保留缺交、未完成、成品失败、自动化操作和实际真人操作。每个“操作者 × 角色”配对比较达到相同局部成品标准后的完整人工和少量确认时间。缺少配对或有效操作者不足时，该项完整结论为空。未登记提交目录单列，不补入有利结果。机器演练的用时只检验工具。[逐案例原始四十九帧参照](examples/holdout/cohort-5/first-pass/README.md)
+# 原画参考点复核
+
+在 Studio 打开待验角色的原始 SVG，展开“原画参考点复核”。同时选择该角色的 `reference.json` 和 `original.png`。编辑器核对当前工程的源 SHA-256、画幅和原画 RGB 摘要，随后显示各材质点、动作根端、窗口及未评分的歧义点。可以按一类查看，导出当前可见标注为独立 SVG。切换原稿时清空参考视图。参考点只供这个观察窗口使用。
+
+程序化观察与界面共用 `await studio.assessment.referenceView(reference, pngBlob)`，返回可检查和序列化的 SVG 元素。输入示例见[五作者登记](examples/holdout/material-blind-5/README.md)。断网编辑器中可运行 `python -B -X utf8 studio/test_reference_review.py -v`，覆盖图层筛选、像素摘要不匹配及工程切换。

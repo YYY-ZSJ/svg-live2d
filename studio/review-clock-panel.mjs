@@ -1,4 +1,7 @@
+import {mountReferenceView} from './review-reference.mjs';
+
 export function mountReviewClock({host,assessment,model,saveAs,notify}){
+  const refreshReference=mountReferenceView(host,assessment,model,saveAs,notify);
   const box=document.createElement('details');
   box.innerHTML='<summary>修正工时与验收日志</summary><button data-load-trial>载入预登记作业</button><input data-trial-file type="file" accept=".json" hidden><p data-task hidden></p><label>预登记案例<input data-case></label><label>原稿 SHA-256<input data-source></label><label>操作者代号<input data-operator></label><label>操作方式<select data-type><option value="">选择</option><option value="human">真人操作</option><option value="automation">自动化操作</option></select></label><label>实验条件<select data-mode><option value="baseline">基线</option><option value="automatic">全自动</option><option value="assisted">局部确认</option><option value="manual">完整人工</option></select></label><button data-begin>开始计时</button><button data-pause>暂停计时</button><button data-resume>继续计时</button><label>验收依据或中止原因<input data-note></label><button data-accepted>记录达标</button><button data-incomplete>记录未达标</button><button data-save>下载测评日志</button><output></output>';
   host.append(box);const f=n=>box.querySelector('[data-'+n+']');
@@ -25,5 +28,5 @@ export function mountReviewClock({host,assessment,model,saveAs,notify}){
   bind('begin',()=>assessment.begin({...loaded,caseId:f('case').value,operator:f('operator').value,operatorType:f('type').value,condition:f('mode').value,registeredSource:f('source').value}));
   for(const k of ['pause','resume','accepted','incomplete'])bind(k,()=>assessment.change(k,f('note').value));
   bind('save',()=>saveAs('review-log.json',JSON.stringify(assessment.read(),null,2),'application/json'));
-  status();return status;
+  status();return ()=>{status();refreshReference();};
 }
