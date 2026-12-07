@@ -1,0 +1,100 @@
+# SVG Live2D Studio
+
+[简体中文](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+Turn a character illustration into a layered SVG puppet. Edit the curve of a single strand of hair, set a pivot at the elbow, then export the same performance as an MP4 or a looping GIF.
+
+## Sunna from Zenless Zone Zero · Six-second loop
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="Sunna leans forward, lifting her overlapping hands as the wings on her backpack sway">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="Close-up of the same animation showing Sunna’s fingertips, blink and moving hair clips">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+Watch the weight shift and the wings in the full frame. In the close-up, her hands stay together as her elbows bend, and each clip follows the lock of hair it holds.
+
+**[Watch the HD MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [Open the full GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+## Get started
+
+- **Try Studio in a browser** — Extract the ZIP, open `index.html` in desktop Chrome or Edge, and choose a character to edit or play. [Download the seven-character offline demo](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+- **Render on Windows** — Extract the ZIP and run `svg-live2d.cmd`. Python, Node.js, Chromium and FFmpeg are included for layer planning, artwork review and rendering. [Download the portable Windows x64 toolkit](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
+- **Use the Codex skill** — Copy the entire `svg-live2d/` directory into your project’s `.agents/skills/` folder. Attach an illustration to a chat and invoke `$svg-live2d`. [Open the current skill directory](svg-live2d)
+
+> Use $svg-live2d to make a six-second loop from this illustration. Stagger the hair motion and keep the clips attached to their strands. Show me the layer plan first.
+
+## What you can edit in Studio
+
+[<img src="examples/mouse-head-studio/editor.png" width="720" alt="Early Studio build with the mouse-eared character. Layers are on the left, the canvas and timeline in the center, and head and eye controls on the right.">](examples/mouse-head-studio/README.md)
+
+[Explore the mouse-ear sample and its controls](examples/mouse-head-studio/README.md)
+
+- **Vector artwork** — Drag Bézier handles to refine a silhouette. Edit gradients, strokes, clipping paths and draw order. Group each lock of hair with its highlights, clip and outer border so the shapes stay individually editable.
+- **Rigging and motion** — Place pivots at the shoulders, elbows and neck. Give loose strands and earrings a delayed swing. Combine blinks, gaze, breathing and gestures on the timeline, and inspect overlaps at both ends of a movement.
+- **Projects and exports** — A `.svgrig.json` project stores the SVG artwork, rig and motion. Reopen it to edit, undo or redo. Package a standalone HTML editor or player, or export transparent PNGs, frame sequences, GIFs and MP4s.
+
+## More animation studies
+
+| Red-Eyes dragon | Nazrin | Pink-haired girl |
+| :---: | :---: | :---: |
+| [<img src="examples/previews/steel-dragon.gif" width="180" alt="Red-Eyes dragon">](examples/steel-dragon.gif?raw=true) | [<img src="examples/previews/mouse-eared-girl.gif" width="180" alt="Nazrin">](examples/mouse-eared-girl.gif?raw=true) | [<img src="examples/previews/pink-ribbon-girl.gif" width="180" alt="Pink-haired girl">](examples/pink-ribbon-girl.gif?raw=true) |
+
+### Kurisu Makise and the TV wall
+
+[<img src="examples/previews/kurisu-tv-wall.gif" width="196" alt="Kurisu Makise and the TV wall">](examples/kurisu-tv-wall.gif?raw=true) [<img src="examples/previews/kurisu-blink.gif" width="210" alt="Blink close-up">](examples/kurisu-blink.gif?raw=true)
+
+Two slow blinks and a row of television screens changing out of sync share one six-second timeline. [MP4](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-v7.mp4) · [Editable project](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-project-v7.zip)
+
+Original Kurisu illustration credited to ©2009–2012 5pb. / Nitroplus.
+
+### Gandora
+
+[<img src="svg-live2d/references/甘多拉/晶光_V6_预览.gif" width="180" alt="Gandora">](examples/gandora.gif?raw=true) [<img src="svg-live2d/references/甘多拉/六图总览.jpg" width="340" alt="Layer and occlusion walkthrough">](svg-live2d/references/甘多拉图例.md)
+
+Compare the eight-second animation with the six planning views to see how the armor behind the foreclaw was reconstructed. [Full loop](examples/gandora.gif?raw=true) · [Layer and occlusion walkthrough](svg-live2d/references/甘多拉图例.md)
+
+## From illustration to loop
+
+1. **Plan the layers.** Review six views together: the original, line art, color regions, stacking order, hidden areas and hair strands. Decide which part owns each shape.
+2. **Redraw in SVG.** Build closed paths and paint gradients and highlights along the form. The original and any approved generated references stay outside the artwork. Bitmap cutouts, scanline color fitting and pixel mosaics are excluded from the master.
+3. **Review and rig.** Compare an eye corner and a hair tip at 4×, then move a path node. Lift a foreground layer to inspect what was drawn underneath before choosing the pivots and range of motion.
+4. **Export and replay.** Compare the resting pose with both extremes. Play the exported loop three times at normal speed to check finger contact, outline continuity and the loop seam.
+
+[See the base shape, shading and highlights of Gandora’s wing armor alongside the reference](svg-live2d/references/翼甲校色对照.png) · [Masks and strand inputs](svg-live2d/references/01_拆分与参考图.md)
+
+## Render your first animation on Windows
+
+Open PowerShell in the extracted portable toolkit. These commands create a fresh project from the bundled Crystal Sprite and render it to MP4. For your own character, use the same folder layout and replace `character.svg` and `rig.config.js`.
+
+```powershell
+.\svg-live2d.cmd doctor
+.\svg-live2d.cmd init my-sprite
+.\svg-live2d.cmd video my-sprite --out my-sprite/loop.mp4
+.\svg-live2d.cmd gif my-sprite/loop.mp4 my-sprite/loop.gif
+```
+
+## Open a sample from source
+
+Run these commands from the repository root with Node.js 22 or later. The first checks resource references in the Crystal Sprite artwork. The second builds `studio.html`, which you can open in a browser. A 4× visual comparison and a path edit complement the structural check.
+
+```sh
+node studio/cli.mjs diagnostics studio/examples/crystal.svgrig.json --pure-vector
+node studio/cli.mjs pack studio/examples/crystal.svgrig.json studio.html editor
+```
+
+## Documentation and releases
+
+The detailed guides are in Chinese. Offline packages reflect their release versions. The current vector artwork checks are on `main`.
+
+- [Studio manual](studio/README.md) · [Windows toolkit guide](工具集使用说明.md) · [Vector shading](svg-live2d/references/05_按原画还原材质.md) · [Feature and test matrix](studio/功能矩阵.md)
+- [Offline sample projects](examples/studio-2d5/README.md) · [Release archive](https://github.com/YYY-ZSJ/svg-live2d/releases) · [Seven-character test results](studio/examples/export-evidence/creator-release7-contours.json)
+- [Development notes](studio/研发进度.md) · [Project scope](docs/MASTER_TASK.md) · [Third-party notices](toolkit/THIRD_PARTY.md)
+
+<details>
+<summary>Earlier studies and known limits</summary>
+
+At extreme poses, some of Julio’s hair shading and Sobek’s sleeve painting still drift. The four-character build also documents editing contours under a mesh and binding a ponytail’s ink and fill to the same surface. [Early mouse-ear demo](examples/mouse-head-studio/README.md) · [Four-character build](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [Runtime versions](toolkit/windows-x64.json)
+
+</details>
+
+## Contributors
+
+- **[YYY-ZSJ](https://github.com/YYY-ZSJ)** — Project maintainer. Sets the direction of the tools, defines motion and visual targets, and reviews artwork and animation revisions.
+- **[OpenAI Codex](https://openai.com/codex/)** — AI development collaborator. Contributed to Studio and the skill, vector redraws and rigs, animation renders, regression checks and documentation.

@@ -1,82 +1,100 @@
-# svg-live2d
+# SVG Live2D Studio
+
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+把一张角色立绘画成能动的分层 SVG。你可以在 Studio 里改一根发丝的曲线、给手臂设定转轴，再把同一段表演导出为 MP4 和循环 GIF。
 
 ## 《绝区零》千夏 · 六秒循环
 
-[<img src="examples/previews/sunna-v14.gif" width="320" alt="千夏双臂轻摆，交叠的双手随屈肘一起抬起、回落，发束与背后的双翼错时摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif)
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏轻轻前倾，交叠的双手随手肘起落，身后的翅膀摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同一段表演的局部，能看到指尖、眨眼和发夹的运动">](examples/previews/sunna-v14-detail.gif?raw=true)
 
-角色用分层 SVG 重绘，在 SVG Live2D Studio 中制作动画。千夏双手交叠在胸前，手肘带着手腕轻轻抬起、回落。刘海上的发夹随各自的发束摆动，腰侧的白边随衣摆移动。
+全幅画面能看到身体重心和双翼的变化，特写里可以看清肩、肘和指尖。两只手在胸前保持交叠，发夹跟着各自夹住的发束摆动。
 
-[观看高清 MP4（1038 × 1516，24 帧/秒）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4) · [打开完整循环 GIF（640 × 934）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif)
+**[观看高清 MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [打开完整 GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
-## 工具与下载
+## 从这里开始
 
-持续研发从[总任务、冻结版本和接续入口](docs/MASTER_TASK.md)开始。
+- **在浏览器试用 Studio** — 完整解压，用桌面 Chrome 或 Edge 打开 `index.html`，选一个角色进入编辑器或播放器。 [下载七角色离线包](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+- **在 Windows 制作成片** — 解压后运行 `svg-live2d.cmd`。包内含 Python、Node.js、Chromium 和 FFmpeg，可生成拆分图、审核画稿并导出动画。 [下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
+- **在 Codex 中使用技能** — 将整个 `svg-live2d/` 目录复制到项目的 `.agents/skills/` 下。附上立绘，在对话中调用 `$svg-live2d`。 [打开当前版技能目录](svg-live2d)
 
-svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画工具集。Studio 可以修改原生路径、渐变与裁剪，组合参数形状、骨骼、曲线、局部投影、惯性和遮挡，并保存为可继续编辑的工程。[启动 Studio](studio/README.md) · [功能与验收范围](studio/功能矩阵.md)
+> 用 $svg-live2d 把这张立绘做成六秒循环。发束错开摆动，发夹跟随头发，让我先看拆分图。
 
-当前源码的 Studio 在打开角色 SVG 时检查纯矢量母版。已有工程可在「工程与画幅」点「检查纯矢量母版」，或运行 `node studio/cli.mjs diagnostics 角色.svgrig.json --pure-vector`。分层审核与模板渲染使用同一规则。历史离线包按各自发布版本提供功能。[纯矢量重绘与验收](svg-live2d/SKILL.md#纯矢量重绘)
+## 在 Studio 里能改什么
 
-**多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
+[<img src="examples/mouse-head-studio/editor.png" width="720" alt="鼠耳少女的早期 Studio 工程：左侧是图层，中间是角色画布，下方是时间轴，右侧可调头部与眼睛参数">](examples/mouse-head-studio/README.md)
 
-**七角色工作室试用包**可在断网浏览器编辑和播放。解压打开 `index.html`，可选围巾、和服、马尾、服饰归属、透明立绘、复合发色或花袖接触。七个工程都实际改过一条原 SVG 路径的填充或描边，三个时刻的改色、撤销重做、保存重开和独立播放均已核对。Julio 可单独改绘并回放第 12 号发色轮廓，包内附两秒 MP4。Julio 发色与 Sobek 花袖仍保留极限姿态的失败案例。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip) · [822 个文件及逐工程验收](studio/examples/export-evidence/creator-release7-contours.json)
+[打开鼠耳少女示例与操作说明](examples/mouse-head-studio/README.md)
 
-**四角色创作流程验证版**包含双层网格下可实拖节点的 Chibi Neko、带串珠遮挡的和服角色、墨线与填色共用曲面的马尾，以及从透明 PNG 重建的 Tux。解压后打开 `index.html` 即可编辑和播放。四个工程均已验证断网重开，可在各样例中核对保留的轮廓误差。[下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-1ff7257/svg-live2d-studio-creator-1ff7257.zip) · [版本与范围](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [701 个文件及编辑器、播放器核验](studio/examples/export-evidence/creator-release.json)
+- **矢量画稿** — 拖动贝塞尔控制点修改轮廓，编辑渐变、描边、裁剪和图层顺序。把发束、饰品和外侧白边分组，后续改色或换形时仍能单独选中。
+- **绑定与表演** — 给肩、肘和颈根设置转轴，让发梢和吊坠延迟回摆。用参数和时间轴组合眨眼、视线、呼吸与手势，在动作两端检查遮挡。
+- **工程与交付** — `.svgrig.json` 保存 SVG 源图层、绑定和动作，可重开、撤销和重做。工程可打包成离线 HTML 编辑器或播放器，也可导出透明 PNG、PNG 序列、GIF 或 MP4。
 
-历史鼠耳头部演示保留了首次改稿、转头和眨眼的对照。[鼠耳首版离线包](https://github.com/YYY-ZSJ/svg-live2d/raw/refs/heads/main/examples/mouse-head-studio/mouse-head-studio.zip) · [首版验收](examples/mouse-head-studio/README.md)
-
-既有 Windows x64 便携包可独立制作拆分图、审核 SVG、校色并导出 MP4 或 GIF。使用 Codex 技能时，先审六张拆分图，再选择是否辅助补画、审核 SVG 和确定动作。
-
-**Windows 用户**可下载便携包，完整解压后双击 `svg-live2d.cmd`。Node.js、Chromium、FFmpeg、Python、Playwright 和绘图依赖均已内置。[下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/latest/download/svg-live2d-toolkit-windows-x64.zip) · [工具集使用说明](工具集使用说明.md)
-
-## 动画示例
-
-点击任一预览可查看原尺寸 GIF。
+## 更多动画与制作案例
 
 | 真红眼超越黑龙 | 娜兹玲 | 亚美子 |
 | :---: | :---: | :---: |
-| [<img src="examples/previews/steel-dragon.gif" width="235" alt="真红眼超越黑龙的循环动画">](examples/steel-dragon.gif) | [<img src="examples/previews/mouse-eared-girl.gif" width="235" alt="娜兹玲的循环动画">](examples/mouse-eared-girl.gif) | [<img src="examples/previews/pink-ribbon-girl.gif" width="235" alt="亚美子的循环动画">](examples/pink-ribbon-girl.gif) |
+| [<img src="examples/previews/steel-dragon.gif" width="180" alt="真红眼超越黑龙">](examples/steel-dragon.gif?raw=true) | [<img src="examples/previews/mouse-eared-girl.gif" width="180" alt="娜兹玲">](examples/mouse-eared-girl.gif?raw=true) | [<img src="examples/previews/pink-ribbon-girl.gif" width="180" alt="亚美子">](examples/pink-ribbon-girl.gif?raw=true) |
 
 ### 牧濑红莉栖与电视墙
 
-| 六秒全幅循环 | 两次慢眨眼的特写 |
-| :---: | :---: |
-| [<img src="examples/previews/kurisu-tv-wall.gif" width="248" alt="红莉栖的发梢和领带摆动，身后的电视跳号并切换信号">](examples/kurisu-tv-wall.gif?raw=true) | [<img src="examples/previews/kurisu-blink.gif" width="280" alt="头向两侧摆动时，原画的整排上睫毛随眼睑缓缓合拢">](examples/kurisu-blink.gif?raw=true) |
+[<img src="examples/previews/kurisu-tv-wall.gif" width="196" alt="牧濑红莉栖与电视墙">](examples/kurisu-tv-wall.gif?raw=true) [<img src="examples/previews/kurisu-blink.gif" width="210" alt="眼部特写">](examples/kurisu-blink.gif?raw=true)
 
-长发的细支随主束一起摆动，领带尖相对衣襟回摆。电视上的数字错时闪烁、跳变，两台屏幕先后切到黑屏、雪花和无信号画面。看特写的 1.63 秒和 4.53 秒，头部朝向不同，闭合的睫毛根部都与眉线平行，外眼角的长睫仍清晰可见。
+角色的两次慢眨眼与身后电视的错时切换共用六秒时间轴。 [MP4](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-v7.mp4) · [可编辑工程](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-project-v7.zip)
 
-[高清 MP4（1060 × 1486，30 fps）](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-v7.mp4) · [可编辑 SVG 动画工程](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-project-v7.zip) · [手绘睫毛与原画睫毛的同帧对照](svg-live2d/references/闭眼睫毛同帧对照.png)
+红莉栖原插画标注 ©2009–2012 5pb. / Nitroplus。
 
-角色出自《命运石之门》。原插画标注 ©2009–2012 5pb. / Nitroplus。
+### 甘多拉
 
-### 沉默的双子 黑魔术师-甘多拉
+[<img src="svg-live2d/references/甘多拉/晶光_V6_预览.gif" width="180" alt="甘多拉">](examples/gandora.gif?raw=true) [<img src="svg-live2d/references/甘多拉/六图总览.jpg" width="340" alt="拆分与补画图解">](svg-live2d/references/甘多拉图例.md)
 
-| 八秒循环成片 | 六张拆分审核图 |
-| :---: | :---: |
-| [<img src="svg-live2d/references/甘多拉/晶光_V6_预览.gif" width="264" alt="甘多拉挥翼、法阵旋转的 V6 循环动画">](examples/gandora.gif) | [<img src="svg-live2d/references/甘多拉/六图总览.jpg" width="450" alt="甘多拉从原图到发缕分层的六张拆分图">](svg-live2d/references/甘多拉图例.md#六张拆分图) |
+对照八秒动画和六张拆分图，看移开前爪后如何补全躯甲。 [全幅循环](examples/gandora.gif?raw=true) · [拆分与补画图解](svg-live2d/references/甘多拉图例.md)
 
-打开图例可以对照同一处龙爪下的生成参考和 SVG 补画，还可以查看移开武器后的粉色法阵、循环接点前后的翼缘高光。[查看完整制作图例](svg-live2d/references/甘多拉图例.md)
+## 从原画到循环动画
 
-## 按原画还原材质
+1. **拆分。** 先看原图、线稿、色块、遮挡顺序、被遮住的区域和发束图这六张参考，确定每块形状属于谁。
+2. **重绘。** 按轮廓画闭合路径，沿形体铺渐变和高光。原画和经同意生成的局部补画只供参考。母版禁用位图贴片、逐行采色和按像素拼出的路径。
+3. **审核与绑定。** 用原图对照四倍放大的眼角、发梢，实际改动一个路径节点。移开前景核对补画，再确认要动的部件、转轴和幅度。
+4. **导出。** 同时看静止姿态与摆动两端，导出后原速回放三圈，检查手指接触、轮廓白边与首尾衔接。
 
-宝石、金属和发丝可以按部件校色。工具先从可见区域取色拟合渐变，再用矢量路径补回镶边、墨线和细高光。下图从左至右是矢量底稿、加入渐变、补回细节和参考原图。[校色步骤与命令](svg-live2d/references/05_按原画还原材质.md)
+[查看甘多拉翼甲从底形、明暗到亮边的对照图](svg-live2d/references/翼甲校色对照.png) · [蒙版、六图与发束输入](svg-live2d/references/01_拆分与参考图.md)
 
-![沉默的双子 黑魔术师-甘多拉左翼红宝石的四阶段校色对照](svg-live2d/references/翼甲校色对照.png)
+## 在 Windows 导出第一段动画
 
-## 安装 Codex 技能
+在便携包解压目录打开 PowerShell。下面用内置水晶精灵建一个新工程，再导出第一段 MP4。自己的角色可以沿用这个目录结构，替换 `character.svg` 和 `rig.config.js`。
 
-[下载技能 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/latest/download/svg-live2d.zip)，解压后将整个 `svg-live2d` 文件夹放到项目的 `.agents/skills/` 下。安装后的入口是 `.agents/skills/svg-live2d/SKILL.md`。如需跨项目使用，可将该文件夹放到用户目录下的 `~/.codex/skills/`。
+```powershell
+.\svg-live2d.cmd doctor
+.\svg-live2d.cmd init my-sprite
+.\svg-live2d.cmd video my-sprite --out my-sprite/loop.mp4
+.\svg-live2d.cmd gif my-sprite/loop.mp4 my-sprite/loop.gif
+```
 
-## 使用
+## 从源码打开示例
 
-在 Codex 中附上一张角色图，例如这样请求。
+在仓库根目录使用 Node.js 22 或更高版本运行。第一条命令检查水晶精灵母版里的资源引用，第二条生成可直接在浏览器打开的 `studio.html`。四倍局部对照与路径编辑可进一步检查重绘质量。
 
-> 用 $svg-live2d 把这张图做成循环动画。
+```sh
+node studio/cli.mjs diagnostics studio/examples/crystal.svgrig.json --pure-vector
+node studio/cli.mjs pack studio/examples/crystal.svgrig.json studio.html editor
+```
 
-1. **看六张拆分图。** 依次是原图、线稿、分区色块图、遮挡关系图、被遮挡区域和发缕分层图。确认衣料、道具各属于谁，以及移开后应该露出什么。
-2. **选补画方式。** 你可以选「用生图作参考」或「按原图手工补画」。例如移开前爪后，先用局部参考推断被挡住的躯甲，再沿原画可见的边缘将它补成 SVG 路径。[局部补画示例](svg-live2d/references/02_绘制分层SVG.md)
-3. **审 SVG，选动作。** 查看可编辑 SVG、原画对照、独立图层和移开前景后的补画。默认让角色已有的头发、裙摆、袖口、眼皮、瞳孔和手臂动起来。可以回复「通过，按默认」，也可以指定「龙眼常睁，周期性发光」。
-4. **制作动画。** 按确认的动作出首版，在交付尺寸下看发梢、衣摆或领带相对身体的飘动。循环成片默认配同版全画幅 GIF，打开实际导出的文件原速连播三圈。返修时用同一时刻的画面对照。[动画检查与回放](svg-live2d/references/04_动画.md#检查)
+## 文档与版本
 
-使用便携版时，解压即可运行两个审核阶段和渲染工具。独立安装轻量技能或从源码运行时，准备 Node.js 20+、Chrome 或 Edge、FFmpeg 和 Python，在 `template/` 运行 `npm install`，并安装 NumPy、OpenCV、Pillow、contourpy。[动画参数说明](svg-live2d/references/04_动画.md)
+历史离线包对应各自的发布版本，当前纯矢量审核规则见仓库主分支。
 
-维护者可在 Windows x64 上用 Python 3.13+ 运行 `python toolkit/build_windows.py --output svg-live2d-toolkit-windows-x64.zip` 重建发行包。构建时下载并校验固定版本，成品可在离线机器上运行。[运行库清单](toolkit/windows-x64.json) · [第三方许可及对应源码](toolkit/THIRD_PARTY.md)
+- [Studio 操作手册](studio/README.md) · [Windows 工具集](工具集使用说明.md) · [矢量材质画法](svg-live2d/references/05_按原画还原材质.md) · [功能与验收范围](studio/功能矩阵.md)
+- [离线示例工程](examples/studio-2d5/README.md) · [历史发行包](https://github.com/YYY-ZSJ/svg-live2d/releases) · [七角色验收记录](studio/examples/export-evidence/creator-release7-contours.json)
+- [研发进度](studio/研发进度.md) · [研发范围](docs/MASTER_TASK.md) · [第三方许可](toolkit/THIRD_PARTY.md)
+
+<details>
+<summary>历史示例与已知限制</summary>
+
+七角色包中的 Julio 发色和 Sobek 花袖在极限姿势下仍有局部偏移。四角色包还保留了网格下改轮廓、发束与墨线共用曲面等实验，可以结合逐工程记录查看适用范围。 [鼠耳初版](examples/mouse-head-studio/README.md) · [四角色验证包](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [运行库版本](toolkit/windows-x64.json)
+
+</details>
+
+## 贡献者
+
+- **[YYY-ZSJ](https://github.com/YYY-ZSJ)** — 项目维护者。确定工具方向、角色动作与还原标准，审核画稿和动画版本。
+- **[OpenAI Codex](https://openai.com/codex/)** — AI 开发协作者。参与 Studio 和技能实现、SVG 重绘与绑定、动画渲染、回归验证及文档整理。

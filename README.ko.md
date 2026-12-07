@@ -1,0 +1,100 @@
+# SVG Live2D Studio
+
+[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어**
+
+캐릭터 일러스트 한 장을 부위별로 움직이는 SVG로 다시 그립니다. 머리카락 한 가닥의 곡선을 다듬고 팔꿈치의 회전축을 잡은 뒤, 같은 동작을 MP4와 반복 재생 GIF로 내보낼 수 있습니다.
+
+## 〈젠레스 존 제로〉 수나 · 6초 루프
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="수나가 몸을 살짝 앞으로 기울이며 포갠 두 손을 들어 올리고, 등에 달린 날개가 흔들린다">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="같은 장면을 확대한 모습. 손끝의 움직임과 눈 깜박임, 머리카락을 따라 움직이는 머리핀이 보인다">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+전체 화면에서는 무게중심과 날개의 움직임을, 확대 화면에서는 팔꿈치부터 손끝까지 이어지는 동작을 볼 수 있습니다. 팔이 움직여도 두 손은 포개져 있고, 머리핀은 각자 고정한 머리카락을 따라갑니다.
+
+**[고화질 MP4 보기](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [원본 크기 GIF 열기](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+## 시작하기
+
+- **브라우저에서 Studio 체험하기** — ZIP 파일을 모두 풀고 데스크톱 Chrome 또는 Edge에서 `index.html`을 엽니다. 캐릭터를 고른 뒤 편집기나 플레이어를 열 수 있습니다. [캐릭터 7종 오프라인 체험판 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+- **Windows에서 영상 만들기** — 압축을 풀고 `svg-live2d.cmd`를 실행합니다. 레이어 분리도 작성, 원화 검토, 렌더링에 필요한 Python, Node.js, Chromium, FFmpeg가 들어 있습니다. [Windows x64 포터블 도구 모음 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
+- **Codex에서 스킬 사용하기** — `svg-live2d/` 폴더 전체를 프로젝트의 `.agents/skills/`에 복사합니다. 채팅에 일러스트를 첨부하고 `$svg-live2d`를 호출하세요. [현재 버전의 스킬 폴더 열기](svg-live2d)
+
+> $svg-live2d로 이 일러스트를 6초 루프 애니메이션으로 만들어 줘. 머리카락은 가닥마다 시차를 두고 흔들리게 하고 머리핀도 같이 움직이게 해 줘. 먼저 파츠 분리도를 보여 줘.
+
+## Studio에서 편집할 수 있는 것
+
+[<img src="examples/mouse-head-studio/editor.png" width="720" alt="쥐 귀 캐릭터를 연 초기 Studio 편집기. 왼쪽은 레이어, 가운데는 캔버스와 타임라인, 오른쪽은 머리와 눈 조절 패널이다.">](examples/mouse-head-studio/README.md)
+
+[쥐 귀 캐릭터 예제와 조작 방법 보기](examples/mouse-head-studio/README.md)
+
+- **벡터 원화** — 베지어 핸들을 드래그해 실루엣을 다듬고 그라데이션, 외곽선, 클리핑 경로와 레이어 순서를 편집합니다. 머리카락과 하이라이트, 흰 테두리를 한 그룹으로 묶어도 각 경로를 따로 선택할 수 있습니다.
+- **리깅과 동작** — 어깨, 팔꿈치, 목에 회전축을 놓고 머리끝과 귀걸이는 조금 늦게 흔들리도록 설정합니다. 타임라인에서 눈 깜박임, 시선, 호흡, 손짓을 조합하고 동작 양 끝에서 파츠의 겹침을 확인합니다.
+- **프로젝트와 내보내기** — `.svgrig.json`에 SVG 원화, 리그, 동작을 함께 저장합니다. 다시 열어 수정하거나 작업을 취소하고 재실행할 수 있습니다. 독립 실행형 HTML 편집기와 플레이어로 묶거나 투명 PNG, PNG 시퀀스, GIF, MP4로 내보낼 수 있습니다.
+
+## 다른 애니메이션과 제작 사례
+
+| 붉은 눈의 드래곤 | 나즈린 | 분홍 머리 소녀 |
+| :---: | :---: | :---: |
+| [<img src="examples/previews/steel-dragon.gif" width="180" alt="붉은 눈의 드래곤">](examples/steel-dragon.gif?raw=true) | [<img src="examples/previews/mouse-eared-girl.gif" width="180" alt="나즈린">](examples/mouse-eared-girl.gif?raw=true) | [<img src="examples/previews/pink-ribbon-girl.gif" width="180" alt="분홍 머리 소녀">](examples/pink-ribbon-girl.gif?raw=true) |
+
+### 마키세 크리스와 TV 벽
+
+[<img src="examples/previews/kurisu-tv-wall.gif" width="196" alt="마키세 크리스와 TV 벽">](examples/kurisu-tv-wall.gif?raw=true) [<img src="examples/previews/kurisu-blink.gif" width="210" alt="눈 깜박임 확대">](examples/kurisu-blink.gif?raw=true)
+
+6초 동안 천천히 두 번 눈을 깜박이고, 뒤편 TV 화면은 서로 다른 타이밍에 바뀝니다. [MP4](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-v7.mp4) · [편집용 프로젝트](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-project-v7.zip)
+
+크리스 원화의 저작권 표기는 ©2009–2012 5pb. / Nitroplus입니다.
+
+### 간드라
+
+[<img src="svg-live2d/references/甘多拉/晶光_V6_预览.gif" width="180" alt="간드라">](examples/gandora.gif?raw=true) [<img src="svg-live2d/references/甘多拉/六图总览.jpg" width="340" alt="파츠 분리와 가려진 부분 그리기">](svg-live2d/references/甘多拉图例.md)
+
+8초 애니메이션과 여섯 장의 파츠 분리도를 비교하면 앞발 뒤에 가려진 갑옷을 어떻게 그려 넣었는지 알 수 있습니다. [전체 루프](examples/gandora.gif?raw=true) · [파츠 분리와 가려진 부분 그리기](svg-live2d/references/甘多拉图例.md)
+
+## 원화 한 장이 움직이기까지
+
+1. **파츠 분리.** 원본, 선화, 색상 영역, 앞뒤 순서, 가려진 영역, 머리카락 가닥을 담은 여섯 장의 참고도를 비교해 각 도형이 속할 파츠를 정합니다.
+2. **SVG로 다시 그리기.** 닫힌 경로로 윤곽을 잡고 면을 따라 명암과 하이라이트를 그립니다. 원본과 사용자가 승인한 생성 이미지는 참고용입니다. 비트맵 조각, 가로줄 단위로 색을 맞춘 도형, 픽셀을 잘게 나눈 경로는 벡터 원화에 사용하지 않습니다.
+3. **검토와 리깅.** 눈꼬리와 머리끝을 4배로 확대해 원본과 비교하고 경로의 노드를 직접 옮겨 봅니다. 앞쪽 파츠를 치워 가려진 부분까지 확인한 뒤 회전축과 동작 범위를 정합니다.
+4. **내보내기와 재생.** 기본 자세와 동작 양 끝을 비교합니다. 완성본을 원래 속도로 세 번 반복 재생하면서 손가락의 접점, 흰 테두리, 루프가 이어지는 순간을 확인합니다.
+
+[간드라의 날개 갑옷을 예로 들어 기본 형태, 명암, 하이라이트를 원본과 비교하기](svg-live2d/references/翼甲校色对照.png) · [마스크와 머리카락 입력 형식](svg-live2d/references/01_拆分与参考图.md)
+
+## Windows에서 첫 영상 내보내기
+
+포터블 도구 모음의 압축을 푼 폴더에서 PowerShell을 엽니다. 다음 명령으로 수정 정령 예제를 새 프로젝트로 만들고 MP4로 내보낼 수 있습니다. 직접 그린 캐릭터를 쓸 때는 같은 폴더 구조에서 `character.svg`와 `rig.config.js`를 교체하세요.
+
+```powershell
+.\svg-live2d.cmd doctor
+.\svg-live2d.cmd init my-sprite
+.\svg-live2d.cmd video my-sprite --out my-sprite/loop.mp4
+.\svg-live2d.cmd gif my-sprite/loop.mp4 my-sprite/loop.gif
+```
+
+## 소스에서 예제 열기
+
+Node.js 22 이상을 설치하고 저장소의 루트에서 실행합니다. 첫 명령은 수정 정령 예제 원화의 리소스 참조를 검사합니다. 두 번째 명령으로 만든 `studio.html`을 브라우저에서 열 수 있습니다. 그림의 완성도는 4배 확대 비교와 경로 편집으로도 확인합니다.
+
+```sh
+node studio/cli.mjs diagnostics studio/examples/crystal.svgrig.json --pure-vector
+node studio/cli.mjs pack studio/examples/crystal.svgrig.json studio.html editor
+```
+
+## 문서와 릴리스
+
+상세 기술 문서는 중국어로 제공됩니다. 오프라인 패키지는 각 릴리스 시점의 기능을 담고 있으며, 현재 벡터 원화 검사 기능은 `main`에서 확인할 수 있습니다.
+
+- [Studio 사용 설명서](studio/README.md) · [Windows 도구 모음](工具集使用说明.md) · [벡터로 명암 그리기](svg-live2d/references/05_按原画还原材质.md) · [기능별 검증 범위](studio/功能矩阵.md)
+- [오프라인 예제](examples/studio-2d5/README.md) · [이전 릴리스](https://github.com/YYY-ZSJ/svg-live2d/releases) · [캐릭터 7종 검증 결과](studio/examples/export-evidence/creator-release7-contours.json)
+- [개발 기록](studio/研发进度.md) · [개발 범위](docs/MASTER_TASK.md) · [서드파티 라이선스](toolkit/THIRD_PARTY.md)
+
+<details>
+<summary>이전 예제와 알려진 한계</summary>
+
+캐릭터 7종 체험판에서 동작이 가동 범위 끝에 이르면 Julio의 머리카락 음영과 Sobek의 소매 무늬가 조금 어긋나는 구간이 있습니다. 캐릭터 4종 검증판에서는 메시 아래의 윤곽을 편집하거나 포니테일의 선화와 채색을 같은 곡면에 연결한 사례도 볼 수 있습니다. [쥐 귀 캐릭터 초기판](examples/mouse-head-studio/README.md) · [캐릭터 4종 검증판](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [런타임 버전](toolkit/windows-x64.json)
+
+</details>
+
+## 기여자
+
+- **[YYY-ZSJ](https://github.com/YYY-ZSJ)** — 프로젝트 관리자. 도구의 개발 방향과 캐릭터 동작, 원화 재현 기준을 정하고 원화와 애니메이션 수정본을 검토합니다.
+- **[OpenAI Codex](https://openai.com/codex/)** — AI 개발 협력자. Studio와 스킬 구현, 벡터 원화 제작, 리깅, 렌더링, 회귀 테스트와 문서 작성에 참여했습니다.

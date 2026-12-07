@@ -1,0 +1,100 @@
+# SVG Live2D Studio
+
+[简体中文](README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md)
+
+一枚のキャラクターイラストを、パーツごとに動かせる SVG に描き起こします。毛束一本のカーブや肘の支点を調整し、同じ動きを MP4 とループ GIF に書き出せます。
+
+## 『ゼンレスゾーンゼロ』千夏 · 6秒のループ
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏が少し前に傾き、両手を重ねたまま肘を曲げる。背中の翼が揺れる">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同じ場面の拡大。指先の動き、まばたき、毛束と一緒に揺れるヘアピン">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+全体では重心の移動と翼の揺れを、拡大では肘から指先までの動きを見比べてください。両手を重ねたまま腕が上下し、ヘアピンはそれぞれが留めている毛束に沿って動きます。
+
+**[高画質 MP4 を見る](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [フルサイズの GIF を開く](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+## 使い始める
+
+- **ブラウザーで Studio を試す** — ZIP をすべて展開し、デスクトップ版 Chrome または Edge で `index.html` を開きます。キャラクターを選ぶと編集や再生ができます。 [キャラクター7体のオフライン体験版をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+- **Windows で動画を書き出す** — 展開して `svg-live2d.cmd` を起動します。パーツ分けの確認、原稿のチェック、動画の書き出しに使う Python、Node.js、Chromium、FFmpeg が同梱されています。 [Windows x64 ポータブルツールキットをダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
+- **Codex でスキルを使う** — `svg-live2d/` フォルダーごとプロジェクトの `.agents/skills/` にコピーします。チャットにイラストを添付して `$svg-live2d` を呼び出します。 [現行版のスキルフォルダーを開く](svg-live2d)
+
+> $svg-live2d でこの立ち絵を6秒のループにしてください。毛束ごとに揺れるタイミングをずらし、ヘアピンは毛束に追従させてください。まずはパーツ分けを確認したいです。
+
+## Studio で編集できるもの
+
+[<img src="examples/mouse-head-studio/editor.png" width="720" alt="ネズミ耳の少女を開いた初期版の Studio。左にレイヤー、中央にキャンバスとタイムライン、右に頭と目のパラメーター。">](examples/mouse-head-studio/README.md)
+
+[ネズミ耳の少女の作例と操作方法を見る](examples/mouse-head-studio/README.md)
+
+- **ベクター原稿** — ベジェハンドルをドラッグして輪郭を整え、グラデーション、線、クリッピング、描画順を編集できます。毛束にハイライトや外縁の白線をまとめても、各パスは個別に選択できます。
+- **リグと動き** — 肩、肘、首の付け根に支点を置き、毛先やイヤリングの揺れを少し遅らせます。タイムラインでまばたき、視線、呼吸、手の動きを組み合わせ、動作の両端でパーツの重なりを確認できます。
+- **保存と書き出し** — `.svgrig.json` には SVG の原稿、リグ、動きが保存されます。開き直して編集や取り消し・やり直しができます。単体で開ける HTML エディターやプレーヤーのほか、透過 PNG、PNG 連番、GIF、MP4 に書き出せます。
+
+## そのほかの作例
+
+| レッドアイズのドラゴン | ナズーリン | ピンク髪の少女 |
+| :---: | :---: | :---: |
+| [<img src="examples/previews/steel-dragon.gif" width="180" alt="レッドアイズのドラゴン">](examples/steel-dragon.gif?raw=true) | [<img src="examples/previews/mouse-eared-girl.gif" width="180" alt="ナズーリン">](examples/mouse-eared-girl.gif?raw=true) | [<img src="examples/previews/pink-ribbon-girl.gif" width="180" alt="ピンク髪の少女">](examples/pink-ribbon-girl.gif?raw=true) |
+
+### 牧瀬紅莉栖とテレビの壁
+
+[<img src="examples/previews/kurisu-tv-wall.gif" width="196" alt="牧瀬紅莉栖とテレビの壁">](examples/kurisu-tv-wall.gif?raw=true) [<img src="examples/previews/kurisu-blink.gif" width="210" alt="まばたきの拡大">](examples/kurisu-blink.gif?raw=true)
+
+6秒の間にゆっくりと2回まばたきし、背後のモニターはタイミングをずらして切り替わります。 [MP4](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-v7.mp4) · [編集用プロジェクト](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/kurisu-tv-wall-project-v7.zip)
+
+紅莉栖の原画に記載された著作権表記は ©2009–2012 5pb. / Nitroplus です。
+
+### ガンドラ
+
+[<img src="svg-live2d/references/甘多拉/晶光_V6_预览.gif" width="180" alt="ガンドラ">](examples/gandora.gif?raw=true) [<img src="svg-live2d/references/甘多拉/六图总览.jpg" width="340" alt="パーツ分けと加筆の図解">](svg-live2d/references/甘多拉图例.md)
+
+8秒のループと6枚の分解図で、前脚に隠れた装甲をどう描き足したかを追えます。 [全体を見る](examples/gandora.gif?raw=true) · [パーツ分けと加筆の図解](svg-live2d/references/甘多拉图例.md)
+
+## 立ち絵が動くまで
+
+1. **パーツを分ける。** 原画、線画、色分け、前後関係、隠れる範囲、毛束の6枚を見比べ、各パーツに含める形を決めます。
+2. **SVG に描き起こす。** 閉じたパスで輪郭を取り、面の向きに沿って陰影やハイライトを描きます。原画と、使用が承認された生成画像は参照用です。原稿にはビットマップの切り抜き、走査線ごとの色の当てはめ、ピクセルを並べたパスは使いません。
+3. **原稿を確認してリグを組む。** 目尻や毛先を4倍で原画と比較し、実際にパスの節点を動かします。手前のパーツをずらして描き足した面を確認し、支点と可動域を決めます。
+4. **書き出して再生する。** 静止姿勢と動きの両端を比較します。完成動画を等速で3周再生し、指の重なり、白い縁取り、ループのつなぎ目を確かめます。
+
+[ガンドラの翼の装甲を例に、下地・陰影・ハイライトを原画と見比べる](svg-live2d/references/翼甲校色对照.png) · [マスクと毛束の入力形式](svg-live2d/references/01_拆分与参考图.md)
+
+## Windows で最初の動画を書き出す
+
+ポータブルツールキットを展開したフォルダーで PowerShell を開きます。以下のコマンドで同梱の水晶の精霊から新しいプロジェクトを作り、MP4 に書き出せます。自分のキャラクターを使う場合は、同じ構成で `character.svg` と `rig.config.js` を差し替えます。
+
+```powershell
+.\svg-live2d.cmd doctor
+.\svg-live2d.cmd init my-sprite
+.\svg-live2d.cmd video my-sprite --out my-sprite/loop.mp4
+.\svg-live2d.cmd gif my-sprite/loop.mp4 my-sprite/loop.gif
+```
+
+## ソースから作例を開く
+
+Node.js 22 以降を使い、リポジトリのルートで実行します。1行目は水晶の精霊の原稿に含まれる参照を調べます。2行目で生成される `studio.html` をブラウザーで開いてください。原稿の仕上がりは4倍の比較画像やパスの試し編集でも確認できます。
+
+```sh
+node studio/cli.mjs diagnostics studio/examples/crystal.svgrig.json --pure-vector
+node studio/cli.mjs pack studio/examples/crystal.svgrig.json studio.html editor
+```
+
+## 資料とリリース
+
+詳細な技術資料は中国語です。配布パッケージの機能はリリースごとに異なります。現行のベクター原稿チェックは `main` にあります。
+
+- [Studio 操作ガイド](studio/README.md) · [Windows ツールキット](工具集使用说明.md) · [ベクターで描く陰影](svg-live2d/references/05_按原画还原材质.md) · [機能と検証範囲](studio/功能矩阵.md)
+- [オフライン作例](examples/studio-2d5/README.md) · [リリース一覧](https://github.com/YYY-ZSJ/svg-live2d/releases) · [7体の検証記録](studio/examples/export-evidence/creator-release7-contours.json)
+- [開発記録](studio/研发进度.md) · [開発範囲](docs/MASTER_TASK.md) · [同梱ソフトのライセンス](toolkit/THIRD_PARTY.md)
+
+<details>
+<summary>過去の作例と既知の制限</summary>
+
+7体の体験版では、可動域の端で Julio の髪の影や Sobek の袖の模様が一部ずれます。4体の検証版には、メッシュ下の輪郭編集や、ポニーテールの線画と塗りを同じ曲面に追従させた記録もあります。 [ネズミ耳キャラクターの初期版](examples/mouse-head-studio/README.md) · [4体の検証版](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/studio-creator-1ff7257) · [同梱ランタイムのバージョン](toolkit/windows-x64.json)
+
+</details>
+
+## コントリビューター
+
+- **[YYY-ZSJ](https://github.com/YYY-ZSJ)** — プロジェクトのメンテナー。ツールの開発方針や動きの要件、原画の再現基準を定め、作画とアニメーションをレビューしています。
+- **[OpenAI Codex](https://openai.com/codex/)** — AI 開発協力。Studio とスキルの実装、ベクター作画、リギング、レンダリング、回帰テスト、ドキュメント作成に参加しています。
