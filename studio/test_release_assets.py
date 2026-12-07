@@ -36,18 +36,21 @@ def run():
         # Relocate the original resource; neither testing nor restaging can resolve its old path.
         (assets/'角色.png').rename(tmp/'原附件.png')
         report=verify(archive);dest=tmp/'解压后';dest.mkdir();validate_zip(archive,dest)
+        audit=subprocess.run(['node',str(dest/'source/studio/cli.mjs'),'diagnostics',str(dest/'projects/relative-image/project.svgrig.json'),'--pure-vector'],capture_output=True,text=True,encoding='utf-8')
+        assert audit.returncode==1 and json.loads(audit.stdout)['issues'][0]['at']=='#sheet'
         with sync_playwright() as api,browser_for(api) as browser:
             ctx=browser.new_context(offline=True,viewport={'width':800,'height':550});page=opened(ctx,dest/'projects/relative-image/player.html')
             sheet=page.locator('#drawing svg #sheet');assert sheet.get_attribute('href').startswith('data:image/png;base64,')
             assert 'paint/%E8%A7%92%E8%89%B2.png' in page.evaluate('studio.source()')
             shot=Image.open(BytesIO(sheet.screenshot())).convert('RGB');assert shot.getpixel((shot.width//2,shot.height//2))==(222,41,120)
             ui=opened(ctx,dest/'projects/relative-image/editor.html')
-            ui.locator('details').filter(has=ui.locator('[data-r="write"]')).locator('summary').click()
+            resources=ui.locator('details').filter(has=ui.locator('[data-r="write"]'))
+            resources.locator('summary').click()
             ui.locator('[data-r="list"]').select_option(uri)
             old=ui.evaluate('u=>studio.resources(u).sha256',uri)
             contents=BytesIO();Image.new('RGB',(5,7),(21,190,77)).save(contents,format='PNG');data=contents.getvalue();new=hashlib.sha256(data).hexdigest()
             ui.locator('[data-r="file"]').set_input_files({'name':'green.png','mimeType':'image/png','buffer':data});ui.locator('[data-r="write"]').click()
-            ui.wait_for_function('([u,h])=>studio.resources(u).sha256===h',arg=[uri,new]);assert ui.locator('[data-r="info"]').text_content().find(new)>=0
+            ui.wait_for_function('([u,h])=>studio.resources(u).sha256===h',arg=[uri,new]);assert new in resources.locator('[data-r="info"]').text_content()
             changed=Image.open(BytesIO(ui.locator('#drawing svg #sheet').screenshot())).convert('RGB');pixel=changed.getpixel((changed.width//2,changed.height//2));assert pixel==(21,190,77)
             ui.locator('#undo').click();assert ui.evaluate('u=>studio.resources(u).sha256',uri)==old
             ui.locator('#redo').click();assert ui.evaluate('u=>studio.resources(u).sha256',uri)==new
