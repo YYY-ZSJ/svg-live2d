@@ -4,6 +4,8 @@
 
 svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画工具集。Studio 可以修改原生路径、渐变与裁剪，组合参数形状、骨骼、曲线、局部投影、惯性和遮挡，并保存为可继续编辑的工程。[启动 Studio](studio/README.md) · [功能与验收范围](studio/功能矩阵.md)
 
+当前源码的 Studio 在打开角色 SVG 时检查纯矢量母版。已有工程可在「工程与画幅」点「检查纯矢量母版」，或运行 `node studio/cli.mjs diagnostics 角色.svgrig.json --pure-vector`。分层审核与模板渲染使用同一规则。历史离线包按各自发布版本提供功能。[纯矢量重绘与验收](svg-live2d/SKILL.md#纯矢量重绘)
+
 **多角色 Studio** 附鼠耳、粉发、水晶精灵、自动生成裙摆绑定的 Animegirl，以及发束分叉教学工程。解压后打开 `index.html` 选择编辑器或播放器。[离线包与回放](examples/studio-2d5/README.md) · [Codex 命令与接口](studio/README.md) · [研究记录](studio/研发进度.md)
 
 **七角色工作室试用包**可在断网浏览器编辑和播放。解压打开 `index.html`，可选围巾、和服、马尾、服饰归属、透明立绘、复合发色或花袖接触。七个工程都实际改过一条原 SVG 路径的填充或描边，三个时刻的改色、撤销重做、保存重开和独立播放均已核对。Julio 可单独改绘并回放第 12 号发色轮廓，包内附两秒 MP4。Julio 发色与 Sobek 花袖仍保留极限姿态的失败案例。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip) · [822 个文件及逐工程验收](studio/examples/export-evidence/creator-release7-contours.json)

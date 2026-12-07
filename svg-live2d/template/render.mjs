@@ -5,6 +5,7 @@
 // The page (index.html) exposes window.READY, window.DUR and window.render(t).
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath, pathToFileURL } from 'url';
 import { chromium } from 'playwright-core';
+import {requireVectorArt, vectorSourceFromXml} from './vector-art.mjs';
 const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(fs.existsSync);
 const args = process.argv.slice(2), mode = args.shift();
 const take = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
@@ -24,6 +25,16 @@ const srv = http.createServer((req, res) => {
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${srv.address().port}/${process.env.PAGE||"index.html"}?still=1${Q ? '&' + Q : ''}`;
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--hide-scrollbars'] });
+try {
+  const validationPage = await browser.newPage();
+  const raw = fs.readFileSync(path.resolve(ROOT, cfg.svg), 'utf8');
+  requireVectorArt(await validationPage.evaluate(vectorSourceFromXml, raw));
+  await validationPage.close();
+} catch (error) {
+  await browser.close();
+  srv.close();
+  throw error;
+}
 async function open() {
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('[pageerror]', e.message); process.exit(1); });

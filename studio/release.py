@@ -83,6 +83,10 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
+    shared=Path('svg-live2d/template/vector-art.mjs')
+    dest=target.parent/shared
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(HERE.parent/shared,dest)
     docs=HERE.parent/'docs'
     if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
     for path in sorted(HERE.iterdir()):

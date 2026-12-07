@@ -16,6 +16,7 @@ import {propertiesAt} from './property-tracks.mjs';
 import {physicsAt} from './dynamics.mjs';
 import {inspectStructure} from './structure-inspection.mjs';
 import {capabilities} from './capabilities.mjs';
+import {vectorArtIssues} from '../svg-live2d/template/vector-art.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
 
@@ -57,6 +58,11 @@ async function run() {
   if(op==='fingerprint')return {sha256:sourceFingerprint(model)};
   if(op==='inspect')return session.inspect(arg);
   if(op==='review-structure')return inspectStructure(model,arg);
+  if(op==='diagnostics' && arg==='--pure-vector'){
+    const issues=vectorArtIssues(model.source);
+    if(issues.length)process.exitCode=1;
+    return {passed:issues.length===0,issues};
+  }
   if(op==='diagnostics')return svgSupport(model);
   if(op==='layers')return queryLayers(indexLayers(model.source.svg),arg?JSON.parse(arg):{});
   if(op==='selection')return readSelection(model,session.index);

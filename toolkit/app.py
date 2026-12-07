@@ -29,7 +29,8 @@ HELP = """SVG Live2D 工具集
   video 工程目录 --out 动画.mp4                 渲染 MP4，可加 --fps 30 --workers 2
   gif 动画.mp4 动画.gif                        导出无限循环 GIF
 
-  masks / occlusion / strands / outlines / match / paint  直接调用对应 Python 工具
+  masks / occlusion / strands / outlines / match  直接调用对应 Python 工具
+  paint  旧工程逐行采色，仅供复查
   surface sample|compare ...                   采样可见区域或生成材质对照
 
 路径可以使用中文，有空格的路径请加双引号。拆分 JSON 写法见 svg-live2d/references/01_拆分与参考图.md。"""

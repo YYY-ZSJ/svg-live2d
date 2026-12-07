@@ -1,9 +1,16 @@
 // Test film page. Page parameters: ?amp=0 still, ?blink=0..1, ?blink2=0..1, ?mouth=0..1, ?gx=&gy= fixed gaze, ?still (no live playback).
 import { makePuppet } from './puppet.js';
+import {requireVectorArt, vectorSourceFromXml} from './vector-art.mjs';
 import cfg from './rig.config.js';
 const TL = cfg.timeline, DUR = TL.dur, BEAT = TL.beat, [VW, VH] = cfg.view;
 const stage = document.getElementById('stage'); stage.style.width = VW + 'px'; stage.style.height = VH + 'px'; stage.style.backgroundColor = cfg.background || '#fff';
 const txt = await (await fetch(cfg.svg)).text();
+try {
+  requireVectorArt(vectorSourceFromXml(txt));
+} catch (error) {
+  stage.textContent = error.message;
+  throw error;
+}
 const holder = document.getElementById('big'); holder.style.width = VW + 'px'; holder.style.height = VH + 'px'; holder.innerHTML = txt;
 const svg = holder.querySelector('svg'); svg.setAttribute('width', VW); svg.setAttribute('height', VH); svg.style.overflow = 'visible';
 const draw = makePuppet(svg, cfg);

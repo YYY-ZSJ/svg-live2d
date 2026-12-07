@@ -1,4 +1,5 @@
 import {blankProject} from './project-settings.mjs';
+import {vectorArtIssues} from '../svg-live2d/template/vector-art.mjs';
 import {svgSupport} from './svg-support.mjs';
 export function mountProjectPanel({host,model,dispatch,saveAs,notify,capabilities,benchmark}) {
   const el=document.createElement('details');
@@ -18,6 +19,14 @@ export function mountProjectPanel({host,model,dispatch,saveAs,notify,capabilitie
     const report=svgSupport(model());issues.replaceChildren();
     if(!report.issues.length){issues.textContent='当前检查未发现受限项';return;}
     for(const issue of report.issues){const li=document.createElement('li');li.textContent=(issue.id??issue.path)+' · '+issue.message+(issue.uri?' · '+issue.uri:'');issues.append(li);}
+  };
+  const audit=document.createElement('button');
+  audit.textContent='检查纯矢量母版';el.insertBefore(audit,issues);
+  audit.onclick=()=>{
+    const found=vectorArtIssues(model().source);
+    issues.replaceChildren();
+    if(!found.length){issues.textContent='结构检查通过。请放大检查发梢、轮廓和阴影，并试改一个路径节点。';return;}
+    for(const {at,reason} of found){const li=document.createElement('li');li.textContent=at+' · '+reason;issues.append(li);}
   };
   function refresh(){field('title').value=model().title;field('camera').value=model().view.join(' ');}
   const coords=()=>field('camera').value.trim().split(/[\s,]+/).map(Number);

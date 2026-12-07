@@ -12,7 +12,13 @@ function browserImports(entry) {
   while(pending.length) {
     const name=pending.pop(), key='studio/'+name;
     if(Object.hasOwn(imports,key)) continue;
-    const source=read(name).replace(/(\b(?:from|import)\s*)(['"])\.\/([\w./-]+\.mjs)\2/g,(_match,prefix,quote,relative)=>{
+    const shared='../svg-live2d/template/vector-art.mjs';
+    let source=read(name);
+    if(source.includes("'"+shared+"'")){
+      imports['skill/vector-art']='data:text/javascript;base64,'+Buffer.from(read(shared)).toString('base64');
+      source=source.replaceAll("'"+shared+"'", "'skill/vector-art'");
+    }
+    source=source.replace(/(\b(?:from|import)\s*)(['"])\.\/([\w./-]+\.mjs)\2/g,(_match,prefix,quote,relative)=>{
       const target=path.posix.normalize(path.posix.join(path.posix.dirname(name),relative));
       if(target.startsWith('../')) throw Error('浏览器模块超出 Studio 目录');
       pending.push(target);

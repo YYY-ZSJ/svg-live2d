@@ -28,9 +28,9 @@ class DiagnosticsTests(unittest.TestCase):
             cli=lambda f:json.loads(subprocess.check_output(['node',str(HERE/'cli.mjs'),'diagnostics',str(f)],encoding='utf8'))
             report=cli(p);html=work/'editor.html';pack(p,html,'editor')
             page=open_page(browser,html,(1200,800),False);page.set_default_timeout(7000)
-            page.locator('#file').set_input_files(svg);page.wait_for_function("studio.snapshot().source.name==='source.svg'")
+            page.locator('#file').set_input_files(svg);page.wait_for_function("document.getElementById('msg').textContent.includes('xml-stylesheet')")
             self.assertEqual(page.evaluate('studio.snapshot().source'),m['source'])
-            self.assertEqual(page.evaluate('studio.diagnostics()'),report)
+            self.assertEqual(page.evaluate('studio.diagnostics()'),report)  # existing JSON remains inspectable
             bycode={i['code']:i for i in report['issues']}
             for name,owner in [('css-driven-geometry','part'),('missing-reference','missing'),('external-instance','outside'),
                                ('stateful-selector','paint'),('conditional-style','paint'),('nested-viewport','box'),
@@ -41,6 +41,8 @@ class DiagnosticsTests(unittest.TestCase):
             page.evaluate("studio.dispatch({op:'text',id:'native-tspan-2',value:'改'})")
             self.assertIn('>改</tspan>',page.evaluate('studio.source()'))
             page.get_by_text('工程与画幅',exact=True).click()
+            page.get_by_role('button',name='检查纯矢量母版').click()
+            self.assertTrue(page.locator('li').filter(has_text='#outside · 图形依赖文件外的资源').is_visible())
             page.get_by_role('button',name='检查当前 SVG 的编辑与回放限制').click()
             self.assertTrue(page.get_by_text('part · 定位或形状受 CSS 控制',exact=False).is_visible())
             with page.expect_download() as dl:page.locator('#save').evaluate('el=>el.click()')
@@ -52,6 +54,11 @@ class DiagnosticsTests(unittest.TestCase):
             page.locator('#file').set_input_files(forbidden);page.wait_for_function("document.getElementById('msg').textContent.includes('html-label')")
             self.assertEqual(page.evaluate('studio.source()'),state)
             self.assertEqual(page.evaluate('studio.snapshot().source.name'),'source.svg')
+            clean=work/'clean.svg'
+            clean.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 6"><path id="ink" d="M0 0h3v2z"/></svg>',encoding='utf8')
+            page.locator('#file').set_input_files(clean)
+            page.wait_for_function("studio.snapshot().source.name==='clean.svg'")
+            self.assertEqual(page.evaluate('studio.snapshot().source'),import_project(clean)['source'])
             page.close()
             print(json.dumps({'matchingIssues':len(report['issues']),'assignedTspan':'native-tspan-2','blockedElement':'html-label'}))
 

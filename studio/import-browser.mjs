@@ -1,4 +1,5 @@
 // Browser SVG import mirrors import_svg.py; documentSession validates and migrates the resulting project.
+import {requireVectorArt} from '../svg-live2d/template/vector-art.mjs';
 import {passiveSvgIssue} from './svg-support.mjs';
 const editable=new Set(['svg','g','path','polygon','polyline','rect','circle','ellipse','line','use','text','tspan','image','clipPath','mask','linearGradient','radialGradient','pattern']);
 function size(el,name,defaultPx) {
@@ -36,7 +37,9 @@ export async function importSvgFile(file) {
   const hash=await crypto.subtle.digest('SHA-256',bytes);
   const sha256=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
   const processingInstructions=[...dom.childNodes].filter(n=>n.nodeType===7&&n.target==='xml-stylesheet').map(n=>({target:n.target,data:n.data}));
-  return {format:'svg-live2d.studio',version:2,title:file.name.replace(/\.svg$/i,''),source:{name:file.name,sha256,svg:tree(root,'/'+root.tagName),...(processingInstructions.length?{processingInstructions}:{})},view,
+  const source={name:file.name,sha256,svg:tree(root,'/'+root.tagName),...(processingInstructions.length?{processingInstructions}:{})};
+  requireVectorArt(source);
+  return {format:'svg-live2d.studio',version:2,title:file.name.replace(/\.svg$/i,''),source,view,
     rig:{bone:null,surfaces:[],eyes:[],strands:[],occlusion:[],physics:[],parameters:{}},animation:{duration:4,tracks:{}},
     pose:{},revision:0,history:{cursor:0,entries:[]},provenance:{source:'imported-svg'}};
 }
