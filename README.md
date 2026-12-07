@@ -1,5 +1,15 @@
 # svg-live2d
 
+## 薄荷发背包少女 · 六秒循环
+
+[<img src="examples/previews/mint-backpack-v13.gif" width="320" alt="薄荷发背包少女眨眼、轻轻侧摆，发束错时飘动，身后的双翼随之轻摆">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.gif)
+
+角色用分层 SVG 重绘，在 SVG Live2D Studio 中制作动画。留意刘海上的发夹如何跟着各自的发束摆动，以及身体轻轻前倾时，腰侧的白边如何贴着衣摆移动。
+
+[观看高清 MP4（1038 × 1516，24 帧/秒）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.mp4) · [打开完整循环 GIF（640 × 934）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.gif)
+
+## 工具与下载
+
 持续研发从[总任务、冻结版本和接续入口](docs/MASTER_TASK.md)开始。
 
 svg-live2d 提供 SVG 原生的 2.5D 角色编辑器、播放器和立绘动画工具集。Studio 可以修改原生路径、渐变与裁剪，组合参数形状、骨骼、曲线、局部投影、惯性和遮挡，并保存为可继续编辑的工程。[启动 Studio](studio/README.md) · [功能与验收范围](studio/功能矩阵.md)
