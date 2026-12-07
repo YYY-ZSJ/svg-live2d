@@ -1,8 +1,8 @@
 # svg-live2d
 
-## 薄荷发背包少女 · 六秒循环
+## 《绝区零》千夏 · 六秒循环
 
-[<img src="examples/previews/mint-backpack-v13.gif" width="320" alt="薄荷发背包少女眨眼、轻轻侧摆，发束错时飘动，身后的双翼随之轻摆">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.gif)
+[<img src="examples/previews/mint-backpack-v13.gif" width="320" alt="千夏眨眼、轻轻侧摆，发束错时飘动，身后的双翼随之轻摆">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.gif)
 
 角色用分层 SVG 重绘，在 SVG Live2D Studio 中制作动画。留意刘海上的发夹如何跟着各自的发束摆动，以及身体轻轻前倾时，腰侧的白边如何贴着衣摆移动。
 
