@@ -2,11 +2,11 @@
 
 ## 《绝区零》千夏 · 六秒循环
 
-[<img src="examples/previews/mint-backpack-v13.gif" width="320" alt="千夏眨眼、轻轻侧摆，发束错时飘动，身后的双翼随之轻摆">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.gif)
+[<img src="examples/previews/sunna-v14.gif" width="320" alt="千夏双臂轻摆，交叠的双手随屈肘一起抬起、回落，发束与背后的双翼错时摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif)
 
-角色用分层 SVG 重绘，在 SVG Live2D Studio 中制作动画。留意刘海上的发夹如何跟着各自的发束摆动，以及身体轻轻前倾时，腰侧的白边如何贴着衣摆移动。
+角色用分层 SVG 重绘，在 SVG Live2D Studio 中制作动画。千夏双手交叠在胸前，手肘带着手腕轻轻抬起、回落。刘海上的发夹随各自的发束摆动，腰侧的白边随衣摆移动。
 
-[观看高清 MP4（1038 × 1516，24 帧/秒）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.mp4) · [打开完整循环 GIF（640 × 934）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/mint-backpack-v13.gif)
+[观看高清 MP4（1038 × 1516，24 帧/秒）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4) · [打开完整循环 GIF（640 × 934）](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif)
 
 ## 工具与下载
 
