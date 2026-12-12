@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-12",
+  "commit": "c23be68f03ccbfb644becbee0b76ff5c16ba1fac",
+  "scope": "local-windows",
+  "githubHostedRun": null,
+  "bytes": 15294945,
+  "networkRequests": 0,
+  "rigidSplitReplayAgainstOriginal": {
+    "size": [
+      96,
+      64
+    ],
+    "samples": 49,
+    "fps": 24,
+    "extremesOver8Before": [
+      240,
+      240
+    ],
+    "maxBefore": 181,
+    "maxAfter": 2,
+    "peakOver2After": 0
+  },
+  "exposure": {
+    "before": 8524,
+    "after": 0,
+    "sameRule": true,
+    "pinkSamples": 105,
+    "pinkMissing": 0,
+    "pinkNamedPosePeakAvailable": 1528,
+    "pinkPeakAvailable": 1529
+  },
+  "julio": {
+    "neutral": {
+      "max": 2,
+      "over2": 0,
+      "over8": 0,
+      "mean": 9.779020919067216e-05
+    },
+    "frames": [
+      49,
+      49
+    ],
+    "newOutsideFill": {
+      "A": [
+        17659,
+        10562
+      ],
+      "B": [
+        12105,
+        5657
+      ]
+    }
+  },
+  "separateProbes": {
+    "badViewBox": {
+      "nestedViewportFrames": 25,
+      "peakError": 7.105427357601002e-15,
+      "negativeControl": {
+        "canvas": {
+          "max": 255,
+          "over2": 272211,
+          "over8": 270056,
+          "mean": 135.14964735243055
+        },
+        "stage": {
+          "max": 255,
+          "over2": 272805,
+          "over8": 270554,
+          "mean": 134.95870768229167
+        }
+      }
+    },
+    "baselineDeformerFault": {
+      "source": "609d99a",
+      "substituted": "3eb2225:studio/modeling-commands.mjs",
+      "steps": [
+        {
+          "stage": "node",
+          "log": "node.log",
+          "exitCode": 1,
+          "seconds": 20.02
+        }
+      ],
+      "rejected": true,
+      "zipCreated": false,
+      "error": "checkBounds is not defined"
+    },
+    "priorGate609d99aRejected": {
+      "skipped": "Node 有未执行或未通过的检查 {'tests': 139, 'pass': 139, 'fail': 0, 'cancelled': 0, 'skipped': 1, 'todo': 0}",
+      "reducedSuite": "Node 有未执行或未通过的检查 {'tests': 138, 'pass': 139, 'fail': 0, 'cancelled': 0, 'skipped': 0, 'todo': 0}",
+      "missingSecondCharacter": "缺少完整创作角色",
+      "staleDirectoryRejected": "verify_release.py: error: 请指定新的空目录，避免误用旧发行包",
+      "noBrowser": "未完成同一份 ZIP 的离线浏览器验证",
+      "noSourceEdit": "'paintCheck'",
+      "missingProject": "固定七角色清单不符",
+      "digestChanged": "未完成同一份 ZIP 的离线浏览器验证",
+      "alteredPlayer": "摘要不符 projects/julio/player.html"
+    }
+  }
+}

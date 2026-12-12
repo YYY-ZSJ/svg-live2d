@@ -1,0 +1,86 @@
+{
+  "commit": "c23be68f03ccbfb644becbee0b76ff5c16ba1fac",
+  "profile": "studio/examples/creator-release.json",
+  "passed": true,
+  "steps": [
+    {
+      "stage": "node",
+      "log": "node.log",
+      "exitCode": 0,
+      "seconds": 17.81
+    },
+    {
+      "stage": "vector-import",
+      "log": "vector-import.log",
+      "exitCode": 0,
+      "seconds": 3.35
+    },
+    {
+      "stage": "bound-contour",
+      "log": "bound-contour.log",
+      "exitCode": 0,
+      "seconds": 8.84
+    },
+    {
+      "stage": "contour-surface",
+      "log": "contour-surface.log",
+      "exitCode": 0,
+      "seconds": 12.96
+    },
+    {
+      "stage": "modeling_deformers_editor",
+      "log": "modeling_deformers_editor.log",
+      "exitCode": 0,
+      "seconds": 13.36
+    },
+    {
+      "stage": "creation_chain",
+      "log": "creation_chain.log",
+      "exitCode": 0,
+      "seconds": 72.04
+    },
+    {
+      "stage": "export_display",
+      "log": "export_display.log",
+      "exitCode": 0,
+      "seconds": 48.6
+    },
+    {
+      "stage": "exposure_range",
+      "log": "exposure_range.log",
+      "exitCode": 0,
+      "seconds": 44.19
+    },
+    {
+      "stage": "build",
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 7.12
+    },
+    {
+      "stage": "offline",
+      "log": "offline.log",
+      "exitCode": 0,
+      "seconds": 90.25
+    }
+  ],
+  "profileSha256": "9198cd0a0f27e3fab25806b16d2e25866436995cc3938137a28c6933d1e0a0a4",
+  "python": "3.14.6",
+  "nodeVersion": "v24.19.0",
+  "node": {
+    "tests": 139,
+    "pass": 139,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "appearanceNotes": [
+    "warp 与未拆路径的四倍成像仍有差异，峰值 6/255，未通过 2/255 外观检查",
+    "vertexWeights 与未拆路径的四倍成像仍有差异，峰值 6/255，未通过 2/255 外观检查"
+  ],
+  "archive": "svg-live2d-studio-creator-c23be68f03cc.zip",
+  "sha256": "d6f764acd9d366e6c0a4db115b97328f2e19fb32222f244c0728f05d55a7acfd",
+  "files": 832,
+  "browser": "158.0.8127.109"
+}

@@ -1,0 +1,17 @@
+{
+  "sleeve": {
+    "analysedMaterialPoints": 60,
+    "combinedBoneMeshMaxError": 3.265383201344375e-06,
+    "editorPlayerTimes": 8,
+    "restAndReplayMaxRGB": 0,
+    "changedPixels": 50214
+  },
+  "mouse": {
+    "character": "mouse-head",
+    "sourceTarget": "hair_front_L8",
+    "nonlinearHairWithNativeBlinkPoses": 4,
+    "closedVsOpenPixelsGT2": 2965,
+    "restMaxRGB": 0
+  },
+  "browser": "158.0.8127.109"
+}

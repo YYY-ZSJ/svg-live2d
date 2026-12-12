@@ -1,0 +1,164 @@
+{
+  "times": [
+    0,
+    0.25,
+    0.5,
+    1,
+    1.5,
+    2
+  ],
+  "size": [
+    96,
+    64
+  ],
+  "directSkin": {
+    "id": "coat-skin-copy",
+    "target": "coat-island",
+    "weights": {
+      "wrist": 1
+    }
+  },
+  "mixedSkin": {
+    "id": "coat-skin-copy-2",
+    "target": "coat-island",
+    "weights": {
+      "wrist": 2,
+      "shoulder": 1
+    }
+  },
+  "blocked": {
+    "网格蒙皮": "无法自动迁移网格蒙皮 coat-skin，请先改用父组控制，或解除相关绑定后分离并重新绑定",
+    "材质轨道": "无法自动迁移材质轨道 paint，请先改用父组控制，或解除相关绑定后分离并重新绑定",
+    "绘序": "无法自动迁移绘序 layer，请先改用父组控制，或解除相关绑定后分离并重新绑定",
+    "局部绘序": "无法自动迁移局部绘序 layer，请先改用父组控制，或解除相关绑定后分离并重新绑定",
+    "关键形": "无法自动迁移关键形 sway，请先改用父组控制，或解除相关绑定后分离并重新绑定",
+    "补片": "此轮廓仍由补片 joint 管理，请先移除该补片，分离后重新检查暴露范围"
+  },
+  "unbound": [
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 181,
+      "over2": 140,
+      "over8": 140,
+      "mean": 4.124348958333333
+    },
+    {
+      "max": 181,
+      "over2": 240,
+      "over8": 240,
+      "mean": 7.0703125
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 181,
+      "over2": 240,
+      "over8": 240,
+      "mean": 7.0703125
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  ],
+  "bound": [
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  ],
+  "nested-bound": [
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 1,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.005859375
+    },
+    {
+      "max": 2,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.008463541666666666
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    {
+      "max": 1,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.004231770833333333
+    },
+    {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    }
+  ],
+  "checks": {
+    "ui": true,
+    "api": true,
+    "undoRedo": true,
+    "staleRejected": true,
+    "rollback": true,
+    "saveReopen": true,
+    "uniqueSkinId": true,
+    "parentOnly": true,
+    "mixedWeights": true,
+    "sameScreenCTM": true,
+    "unsafeRejected": true
+  }
+}
