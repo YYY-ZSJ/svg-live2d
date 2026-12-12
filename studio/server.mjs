@@ -110,7 +110,9 @@ export async function serve(file,port) {
     }catch(e){json({error:e.message},400);}
   });
   await new Promise((ok,no)=>{server.once('error',no);server.listen(port,'127.0.0.1',ok);});
-  const watcher=fs.watch(path.dirname(file),(_event,name)=>{
+  // Windows reports long file names even for a short TEMP path (libuv #5010).
+  const watchDir=fs.realpathSync.native(path.dirname(file));
+  const watcher=fs.watch(watchDir,(_event,name)=>{
     if(name!==path.basename(file))return;
     try{const m=readModel();if(m.revision!==revision||m.workspace?.selectionRevision!==undefined&&m.workspace.selectionRevision!==selection.sequence){adopt(m);broadcast();}}catch{/* Atomic edit is still in progress. */}
   });
