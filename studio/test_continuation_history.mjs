@@ -7,6 +7,17 @@ import {sourceFingerprint} from './source-identity.mjs';
 
 const load=()=>JSON.parse(readFileSync(new URL('./examples/continuation-evidence/first-pass/candidates.svgrig.json',import.meta.url)));
 
+test('an agent decision on a hidden strand retains the visible end evidence',()=>{
+  const model=load(),s=documentSession(model),id=model.structure.connections[0].id;
+  const cmd={op:'structure.connection',id,status:'confirmed',reviewer:'agent'};
+  assert.throws(()=>s.dispatch(cmd),/依据/);
+  s.dispatch({...cmd,note:'两侧端点的切线和线宽吻合，遮挡内为推定'});
+  const {review}=model.structure.connections[0];
+  assert.equal(review.source,'agent-review');
+  assert.equal(review.visibleContours.length,2);
+  assert.equal(review.sourceFingerprint,sourceFingerprint(model));
+});
+
 test('a withdrawal on an edited source does not refresh stale evidence; re-inference permits a new local decision',()=>{
   const m=load(),s=documentSession(m),original=structuredClone(m.structure),c=original.connections[0];
   const confirm={op:'structure.connection',id:c.id,status:'confirmed'},bind={op:'structure.bindConnection',id:c.id,root:'part'};

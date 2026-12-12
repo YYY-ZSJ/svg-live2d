@@ -3,6 +3,19 @@ import assert from 'node:assert/strict';
 import {blankProject} from './project-settings.mjs';
 import {documentSession} from './model.mjs';
 
+test('a part supplied by an agent is not labelled as a user selection',()=>{
+  const s=documentSession(blankProject('pin',90,100));
+  s.dispatch({op:'create',tag:'path',id:'pin',attrs:{d:'M0 0L8 6L4 2Z'}});
+  const command={op:'structure.part',id:'pin',kind:'accessory',targets:['pin'],reviewer:'agent',
+    axis:{root:[0,0],tip:[8,6]},note:'沿金属夹口取支点'};
+  s.dispatch(command);
+  const p=s.model.structure.parts.find(p=>p.id==='review/pin');
+  assert.equal(p.confirmation.source,'agent-review');
+  assert.equal(p.axis.basis,'agent-review');
+  assert.deepEqual(p.evidence,['agent-selected-source-objects']);
+  assert.equal(p.inference,null);
+});
+
 test('an omitted group can be reviewed, bound, rechecked and reopened without promoting the review to a prediction',()=>{
   const doc=documentSession(blankProject('review',90,100));
   const send=cmd=>doc.dispatch(cmd),find=()=>doc.model.structure.parts.find(p=>p.id==='review/pin');

@@ -6,10 +6,10 @@ import {sourceFingerprint} from './source-identity.mjs';
 const resources=new Set(['defs','mask','clipPath','symbol','pattern','metadata','style','title','desc']);
 const drawable=new Set(['path','circle','ellipse','rect','polygon','polyline','line','image','use','text']);
 const cues=[
-  ['hair',/hair|fringe|bangs|ahoge|发束|头发|刘海|鬓|发缕/i],
+  ['hair',/hair|fringe|bangs|ahoge|pony[ _-]?tail|发束|头发|刘海|鬓|发缕|马尾|长发|后发|发辫/i],
   ['clothing',/skirt|clothes|dress|coat|shirt|cuff|sleeve|scarf|bandage|pants|裙|衣|袖|绷带|围巾/i],
   ['accessory',/ribbon|bow|pendant|belt|necklace|buckle|shoe|hat|饰|吊坠|领结|鞋|帽/i],
-  ['face',/face|eye|lash|iris|pupil|brow|lip|mouth|鼻|眼|眉|脸|口|嘴/i],
+  ['face',/face|eye|lash|iris|pupil|brow|(?:^|[^a-z])lips?(?![a-z])|mouth|鼻|眼|眉|脸|口|嘴/i],
   ['skin',/hand|arm|leg|neck|finger|foot|thigh|肩|手|臂|腿|脚|颈/i],
   ['body',/body|torso|躯干|身体/i]
 ];
@@ -32,8 +32,10 @@ export function svgStructure(model) {
     if(!Array.isArray(node))return null;
     const [tag,a]=node;if(resources.has(tag))return null;
     let part=null,bounds=null;
-    const label=[a['inkscape:label'],a['aria-label'],a.id].filter(Boolean).join(' '),spine=nums(a['data-spine']);
-    const cue=cues.find(([,re])=>re.test(label));
+    const name=/^native-[a-z]+-\d+$/i.test(a.id)&&a.id.startsWith('native-'+tag+'-')?'':a.id;
+    const label=[a['inkscape:label'],a['aria-label'],name].filter(Boolean).join(' '),spine=nums(a['data-spine']);
+    const words=label.replace(/([a-z])([A-Z])/g,'$1 $2');
+    const cue=cues.find(([,re])=>re.test(words));
     if(a.id && (tag==='g'||drawable.has(tag)) && (cue||spine.length>=4||(!owner&&drawable.has(tag)))) {
       const kind=cue?.[0]??(spine.length>=4?'strand':'unknown');
       part={id:a.id,kind,owner:owner?.id??null,targets:[a.id],visible:{source:'svg',targets:[a.id]},

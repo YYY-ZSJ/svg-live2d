@@ -12,7 +12,7 @@ function candidates(part,structure,fingerprint,marks){
   }
   const source=structure.sourceFingerprint,match=part.status==='candidate'?part.appearanceSuggestion:null;
   const current=part.confirmation?part.confirmation.sourceFingerprint:source;
-  const origin=part.confirmation?'local-review':match?'review-guided/'+match.seed:part.origin??structure.method;
+  const origin=part.confirmation?(part.confirmation.source??'local-review'):match?'review-guided/'+match.seed:part.origin??structure.method;
   add('current','当前记录',origin,part.kind,part.axis,part.evidence,current);
   if(match&&!currentPaintSeeds(match,id=>structure.parts.find(p=>p.id===id),fingerprint,marks))options[0].sourceState='stale';
   if(part.status==='candidate'&&paintConflict(marks,part))options[0].sourceState='conflicting-visible-points';
@@ -96,7 +96,8 @@ function reviewHistory(model,id){
       const record=v=>d.path.length===1?v.value?.parts?.find(p=>p.id===id):d.scope==='splice'?v.find(p=>p.id===id):v.value;
       const p=record(d.after);
       if(p?.id!==id||JSON.stringify(p.confirmation)===JSON.stringify(record(d.before)?.confirmation))continue;
-      if(p?.confirmation)rows.push({entry:i+1,applied:i<model.history.cursor,status:p.status,kind:p.kind,note:p.confirmation.note??''});
+      if(p?.confirmation)rows.push({entry:i+1,applied:i<model.history.cursor,status:p.status,kind:p.kind,
+        source:p.confirmation.source??'local-review',note:p.confirmation.note??''});
     }
   }
   return rows;

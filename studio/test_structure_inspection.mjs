@@ -3,6 +3,49 @@ import test from 'node:test';
 import {modelingFixture} from './test_modeling_fixture.mjs';
 import {documentSession} from './model.mjs';
 import {inspectStructure,reviewCommands} from './structure-inspection.mjs';
+import {blankProject} from './project-settings.mjs';
+
+test('named hair keeps its children and technical IDs do not invent face parts',()=>{
+  const model=blankProject('layers',100,100);
+  const path=id=>['path',{id,d:'M0 0L5 7'}];
+  model.source.svg.push(
+    ['g',{id:'tail_right','inkscape:label':'右后马尾'},path('native-path-1')],
+    ['g',{id:'tail_left','aria-label':'左后长发'},path('native-path-2')],
+    ['g',{id:'body'},['ellipse',{id:'native-ellipse-1',rx:2,ry:3}],path('clip-edge')],
+    path('upper_lip'),path('lowerLip'),path('tail'));
+  const session=documentSession(model);
+  session.dispatch({op:'structure.analyze'});
+  assert.deepEqual(model.structure.parts.map(p=>[p.id,p.kind]),[
+    ['tail_right','hair'],['tail_left','hair'],['body','body'],
+    ['upper_lip','face'],['lowerLip','face'],['tail','unknown']]);
+  assert.ok(model.structure.parts.every(p=>!p.axis));
+});
+
+test('agent part decisions require evidence and survive preview, binding, history and reopen',()=>{
+  const s=fixture(),part={op:'structure.confirm',reviewer:'agent',id:'torso',
+    value:{axis:{root:[20,40],tip:[25,67]}},note:'沿躯干中线核对上缘支点'};
+  const bind={op:'structure.bind',id:'torso',parameter:'lean'};
+  const batch={op:'batch',commands:[part,bind]},before=structuredClone(s.model);
+  assert.throws(()=>s.dispatch({...part,note:' '}),/依据/);
+  assert.throws(()=>s.dispatch({...part,reviewer:'typo'}),/复核来源/);
+  const draft=s.preview(batch);
+  assert.deepEqual(s.model,before);
+  s.dispatch(batch);
+  assert.deepEqual(s.model,draft.model);
+  const reopened=documentSession(structuredClone(s.model));
+  const report=()=>inspectStructure(reopened.model,'torso');
+  assert.equal(report().candidates[0].origin,'agent-review');
+  assert.equal(report().history.at(-1).source,'agent-review');
+  assert.equal(report().history.at(-1).note,part.note);
+  assert.ok(report().bindings.some(b=>b.id==='auto/torso'));
+  reopened.dispatch({op:'undo'});
+  assert.equal(report().history.at(-1).applied,false);
+  reopened.dispatch({op:'redo'});
+  reopened.dispatch({op:'structure.analyze'});
+  assert.equal(report().candidates[0].origin,'agent-review');
+  reopened.dispatch({op:'structure.reject',id:'torso',note:'重新检查轴线'});
+  assert.equal(report().candidates[0].origin,'local-review');
+});
 
 function fixture(){
   const s=documentSession(modelingFixture());s.dispatch({op:'structure.analyze'});

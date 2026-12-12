@@ -6,7 +6,7 @@ import {makeSkeleton} from './skeleton.mjs';
 import {curveProposal,curveIdFor} from './modeling-structure-bind.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
-import {reviewedPart,reviewedRoot,preserveReviewedParts} from './reviewed-part.mjs';
+import {reviewRecord,reviewedPart,reviewedRoot,preserveReviewedParts} from './reviewed-part.mjs';
 import {applyPaintSuggestions,currentPaintSeeds} from './paint-suggestions.mjs';
 import {checkPaintWitnesses,paintConflict,planPaintWitness,witnessKinds} from './paint-witness.mjs';
 import {checkNativeOrders,planNativeOrders} from './structure-native-orders.mjs';
@@ -123,8 +123,8 @@ export function planStructure(model,index,cmd) {
       const conflict=s.connections.find((c,j)=>j!==i&&c.status==='confirmed'&&exclusiveContinuation(c,s.connections[i]));
       if(conflict)throw Error('此发束端点已有已确认续线，请先撤回 '+conflict.id);
     }
-    const connection=s.connections[i],current=sourceFingerprint(model),prior=connection.review;
-    const review={...prior,note:String(cmd.note??prior?.note??''),revision:model.revision,sourceFingerprint:current};
+    const connection=s.connections[i],prior=connection.review;
+    const review={...prior,...reviewRecord(model,cmd,prior?.note)},current=review.sourceFingerprint;
     if(connection.type==='strand-continuation'&&connection.ends){
       // A decision about an old source must not silently make its stored contour evidence current.
       const recent=connection.currentInference!=='not-reproduced'&&s.sourceFingerprint===current
@@ -149,7 +149,7 @@ export function planStructure(model,index,cmd) {
   if(Object.keys(value).some(k=>!allowed.includes(k)))throw Error('未识别的局部确认字段');
   const inference=old.origin==='local-selection'?null:old.inference??{kind:old.kind,owner:old.owner??null,axis:old.axis??null,
     confidence:old.confidence,evidence:old.evidence,sourceFingerprint:model.structure.sourceFingerprint??null};
-  const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:{source:'local-review',note:String(cmd.note??''),revision:model.revision,sourceFingerprint:sourceFingerprint(model)}};
+  const record={...old,...structuredClone(value),inference,status:cmd.op==='structure.confirm'?'confirmed':'rejected',confirmation:reviewRecord(model,cmd)};
   return [setValue(model,['structure','parts',i],record)];
 }
 export function boundsAxis(bounds){

@@ -44,7 +44,8 @@ export function addStructureComparison(host,{model,part,parameter,control,note,d
         (f.material?'　'+f.material.kind+'/'+f.material.id:'')+(f.localOrders.length?'　局部绘序 '+f.localOrders.join('、'):''));
       status.textContent+='\n源绘图片段（同级元素序号从 0 起）\n'+pieces.join('\n');
     }
-    results.textContent=report.history.length?report.history.map(h=>'#'+h.entry+' '+(h.applied?'已应用':'已撤回')+' · '+h.status+' '+h.kind+(h.note?' · '+h.note:'')).join('\n'):'尚无局部确认记录';
+    results.textContent=report.history.length?report.history.map(h=>'#'+h.entry+' '+(h.applied?'已应用':'已撤回')+
+      (h.source==='agent-review'?' · 智能体复核':'')+' · '+h.status+' '+h.kind+(h.note?' · '+h.note:'')).join('\n'):'尚无局部确认记录';
   }
   function sample(){
     const v=range.valueAsNumber;current.textContent=parameter()+' = '+Number(v.toFixed(3));
