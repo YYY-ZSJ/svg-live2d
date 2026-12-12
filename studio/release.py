@@ -15,6 +15,7 @@ from release_assets import collect
 
 HERE=Path(__file__).resolve().parent
 FORMAT='svg-live2d.offline-release'
+AI_GUIDE='svg-live2d/references/07_AI拆分与补画提示词.md'
 
 
 def write_json(path,value):
@@ -83,7 +84,10 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
-    for shared in ('svg-live2d/template/vector-art.mjs','svg-live2d/references/06_动作范围与补画.md'):
+    for shared in ('svg-live2d/template/vector-art.mjs',AI_GUIDE,
+                   'svg-live2d/references/01_拆分与参考图.md','svg-live2d/references/06_动作范围与补画.md',
+                   'svg-live2d/scripts/region_masks.py','svg-live2d/scripts/occlusion_maps.py',
+                   'svg-live2d/scripts/hair_strand_map.py'):
         dest=target.parent/shared
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(HERE.parent/shared,dest)
@@ -117,6 +121,18 @@ def dependencies(root):
             'optionalExternalReaders':{'compatibilityDocument':'source/studio/interop.md','redistributedSDK':False}}
 
 
+def prompt_section(root):
+    guide=(root/'source'/AI_GUIDE).read_text(encoding='utf-8')
+    prompts=re.findall(r'^## ([^\n]+)\n\n```text\n(.*?)\n```$',guide,re.M|re.S)
+    if not prompts or len(prompts)!=guide.count('```text'):
+        raise ValueError(f'请检查 {AI_GUIDE} 的提示词标题和文本块')
+    fields=''.join(f'<label>{html.escape(title)}<textarea readonly onclick="this.select()">{html.escape(body)}</textarea></label>'
+                   for title,body in prompts)
+    return f'''<details><summary>AI 拆分与补画提示词</summary>
+<p>点击一段提示词全选，按 Ctrl+C 复制。将原画或保存的工程和解压后的 source 目录一同交给 AI。</p>
+{fields}</details>'''
+
+
 def landing(root,title,entries):
     cards=[]
     for p in entries:
@@ -125,11 +141,15 @@ def landing(root,title,entries):
     heading=html.escape(title)
     (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title><style>
 body{{margin:clamp(2rem,8vw,7rem) auto;padding:0 1.5rem;max-width:52rem;color:#292d2c;background:#f7f6f2;font:1rem/1.65 system-ui,sans-serif}}h1{{line-height:1.15;font-size:clamp(2rem,5vw,3.5rem)}}section{{padding:.75rem 0 1.6rem;border-top:1px solid #c4c6c1}}h2{{font-size:1.25rem}}a{{color:#315d55}}a:focus-visible{{outline:2px solid currentColor}}
-</style><h1>{heading}</h1>{''.join(cards)}<p><a href="使用说明.txt">使用说明</a> · <a href="manifest.json">素材来源与校验清单</a></p></html>''',encoding='utf-8',newline='\n')
+summary{{cursor:pointer;color:#315d55;font-weight:600}}details{{margin-bottom:1.5rem}}textarea{{display:block;width:100%;box-sizing:border-box;min-height:8em;margin:.5rem 0 1rem;padding:.6rem;font:inherit}}
+</style><h1>{heading}</h1>{prompt_section(root)}{''.join(cards)}
+<p><a href="使用说明.txt">使用说明</a> · <a href="manifest.json">素材来源与校验清单</a></p></html>''',encoding='utf-8',newline='\n')
     first=entries[0]['id']
     (root/'使用说明.txt').write_text(f'''{title}
 
 解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
+
+需要 AI 拆分立绘或修复露底时，按 source/{AI_GUIDE} 选择提示词。把原画或保存的工程及 source 目录交给可读写本地文件的 AI。六图脚本位于 source/svg-live2d/scripts，使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
 
 程序化编辑使用 Node.js 22 或更新版本。以下命令可在解压目录运行。
 node source/studio/cli.mjs info projects/{first}/project.svgrig.json

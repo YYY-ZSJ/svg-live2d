@@ -12,7 +12,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from import_svg import import_project
 from observe import browser_for
-from release import HERE,copy_source
+from release import AI_GUIDE,HERE,copy_source
 from test_release import opened,validate_zip,verify
 
 
@@ -39,7 +39,18 @@ def run():
         audit=subprocess.run(['node',str(dest/'source/studio/cli.mjs'),'diagnostics',str(dest/'projects/relative-image/project.svgrig.json'),'--pure-vector'],capture_output=True,text=True,encoding='utf-8')
         assert audit.returncode==1 and json.loads(audit.stdout)['issues'][0]['at']=='#sheet'
         with sync_playwright() as api,browser_for(api) as browser:
-            ctx=browser.new_context(offline=True,viewport={'width':800,'height':550});page=opened(ctx,dest/'projects/relative-image/player.html')
+            ctx=browser.new_context(offline=True,viewport={'width':800,'height':550})
+            menu=ctx.new_page();menu.goto((dest/'index.html').as_uri())
+            menu.locator('summary').click()
+            guide=(HERE.parent/AI_GUIDE).read_text(encoding='utf-8')
+            prompts=menu.locator('textarea[readonly]').all()
+            assert len(prompts)==guide.count('```text')>0
+            for prompt in prompts:
+                prompt.click()
+                assert prompt.input_value() in guide
+                assert prompt.evaluate('t=>t.selectionStart===0 && t.selectionEnd===t.value.length && t.value.length>0')
+            menu.close()
+            page=opened(ctx,dest/'projects/relative-image/player.html')
             sheet=page.locator('#drawing svg #sheet');assert sheet.get_attribute('href').startswith('data:image/png;base64,')
             assert 'paint/%E8%A7%92%E8%89%B2.png' in page.evaluate('studio.source()')
             shot=Image.open(BytesIO(sheet.screenshot())).convert('RGB');assert shot.getpixel((shot.width//2,shot.height//2))==(222,41,120)
