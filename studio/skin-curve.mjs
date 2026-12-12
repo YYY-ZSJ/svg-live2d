@@ -161,7 +161,9 @@ export function makeCurveRig(rig) {
       const framesAt=centers.map((p,i)=>mul(matrixAt(p,baseAngle+angles[i]),[1,0,0,1,-r.rest[i][0],-r.rest[i][1]]));
       const vertices=r.mesh.vertices.map((p,i)=>at(framesAt[r.vertexStations[i]],p));
       if(parent)[vertices[0],vertices[1]]=curveEdge(parent.vertices,r.station,d.parent.span);
-      frames.set(id,{centers,frames:framesAt,vertices});
+      // Compare in the strand's own frame so a moving parent cannot inflate its travel.
+      const tipTravel=length(local.at(-1),r.rest.at(-1));
+      frames.set(id,{centers,frames:framesAt,vertices,tipTravel});
     }
     return frames;
   }

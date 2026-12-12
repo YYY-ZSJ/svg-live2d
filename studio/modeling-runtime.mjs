@@ -177,7 +177,7 @@ export function mountModeling(svg,model,pixelRatio) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
     const frame=(r.link?.master??r).skin?.regionBinding?.frame;
-    const commonPixels=Boolean(r.curveSheet||frame&&(r.link||r.hasLinks));
+    const commonPixels=Boolean(r.curve||r.curveSheet||frame&&(r.link||r.hasLinks));
     const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,commonPixels,pixelRatio,frame?pixelPaths:null);
     return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample,r.direct):sample();
   }
@@ -224,7 +224,9 @@ export function mountModeling(svg,model,pixelRatio) {
         if(edge)seams[r.curve.id]=Math.max(...edge.map((p,i)=>Math.hypot(seen[i][0]-p[0],seen[i][1]-p[1])));
       }
     }
-    return {bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots,slotDetails,outfitStack,attachments:attachments(skeleton,slots),
+    const motion=Object.fromEntries(Array.from(curvePose,([id,{centers,tipTravel}])=>
+      [id,{root:centers[0],tip:centers.at(-1),tipTravel}]));
+    return {curves:motion,bones:Object.fromEntries(skeleton.world),constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots,slotDetails,outfitStack,attachments:attachments(skeleton,slots),
       orders:orders.map((f,i)=>f(pose,properties.orders[orderRows[i].id])),properties,meshes,folded,foldDetails,seams,sharedEdges};
   }
   draw.bindPhysics=id=>{

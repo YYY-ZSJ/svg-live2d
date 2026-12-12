@@ -86,6 +86,7 @@ export function mountDrawing(host,model,{pixelRatio}={}) {
     for(const eye of eyes) eye.draw(p[eye.parameter]);
     const gazePositions=gaze(p);
     const physics=dynamics(p,context),modeled=modeling(p,context);
+    for(const curve of Object.values(modeled.curves))tipTravel=Math.max(tipTravel,curve.tipTravel);
     return {pose:p,landmarks,gaze:gazePositions,rootError,tipTravel,modeling:modeled,physics,materials:materials.draw(p,context),occlusion:mask(p,occlusion),crossings:crossings(p,occlusion===true),crossingIssues:crossings.issues,crossingCoverage:{...crossings.coverage}};
   }
   draw(model.pose);
