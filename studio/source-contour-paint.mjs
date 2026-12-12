@@ -12,17 +12,23 @@ const bindingLabels={form:'关键形',curve:'曲线',strand:'发束锚点',meshL
   deformer:'变形器',surface:'投影表面',order:'绘序',eye:'眼睑',gaze:'视线',occlusion:'遮挡',crossing:'局部绘序',
   slot:'插槽',attachment:'裁剪附件',path:'导向路径',ink:'伴随线稿',material:'材质轨道',bone:'头部骨骼'};
 
-// Adjacent siblings inherit the same ancestors. Only the path's own constant
-// bone weights can be copied without changing a control's domain or membership.
+// Adjacent siblings already inherit their ancestors. A moving mesh must stay
+// on one master so future edits to its weights and deformer reach both paths.
 function contourBinding(model,target,newId){
   const patch=model.exposures?.find(p=>p.objects.includes(target)||p.contour&&[p.rule.material,p.rule.outline].includes(target));
   if(patch)return {reason:'此轮廓仍由补片 '+patch.id+' 管理，请先移除该补片，分离后重新检查暴露范围'};
-  const bindings=relatedBindings(model,new Set([target]));
-  const blocked=bindings.filter(b=>b.targets.length&&b.type!=='skin').map(b=>[bindingLabels[b.type]??b.type,b.id].filter(Boolean).join(' '));
-  const skins=model.rig.skins??[],skin=skins.find(s=>s.target===target);
-  if(skin?.mesh)blocked.push('网格蒙皮 '+skin.id);
+  const bindings=relatedBindings(model,new Set([target])).filter(b=>b.targets.length);
+  const {skins=[],meshLinks=[]}=model.rig,skin=skins.find(s=>s.target===target);
+  const share=skin?.mesh&&!skin.regionBinding&&(!!skin.vertexWeights||bindings.some(b=>b.type==='deformer'));
+  const blocked=bindings.filter(b=>b.type!=='skin'&&!(share&&b.type==='deformer'))
+    .map(b=>[bindingLabels[b.type]??b.type,b.id].filter(Boolean).join(' '));
+  if(skin?.mesh&&!share)blocked.push('网格蒙皮 '+skin.id);
   if(blocked.length)return {reason:'无法自动迁移'+blocked.join('、')+'，请先改用父组控制，或解除相关绑定后分离并重新绑定'};
   if(!skin)return {};
+  if(share){
+    const id=copyId(new Set([newId,...meshLinks.map(l=>l.id)]),skin.id);
+    return {link:{id,target:newId,source:skin.id,...(skin.render?{render:skin.render}:{})}};
+  }
   const id=copyId(new Set([newId,...skins.map(s=>s.id)]),skin.id);
   return {skin:{id,target:newId,weights:{...skin.weights}}};
 }
@@ -30,12 +36,13 @@ function contourBinding(model,target,newId){
 async function checkSeparation(spec,target,selected,remaining,grid,full){
   if(!remaining)return {reason:'原稿只有一条子路径'};
   const {model,raw,newId,fingerprint,revision}=spec;
-  const {skin,reason}=contourBinding(model,target,newId);
+  const {skin,link,reason}=contourBinding(model,target,newId);
   if(reason)return {reason};
   const command={op:'batch',expectRevision:revision,expectSourceFingerprint:fingerprint,commands:[
     {op:'duplicate',id:target,newId},{op:'attr',id:target,name:'d',value:remaining},
     {op:'attr',id:newId,name:'d',value:selected}]};
   if(skin)command.commands.push({op:'skin.set',value:skin});
+  if(link)command.commands.push({op:'meshLink.set',value:link});
   const draft=documentSession(structuredClone(model));draft.dispatch(command);
   const frame=await openExportFrame({...raw,source:draft.model.source},{view:model.view,width:grid.w,height:grid.h});
   try{
@@ -47,7 +54,7 @@ async function checkSeparation(spec,target,selected,remaining,grid,full){
     }
     const result={peak,overTolerance,tolerance:restTolerance};
     if(overTolerance)return {...result,reason:'分离后原稿的静止画面超差'};
-    return {...result,command,inheritedSkin:skin?.id??null};
+    return {...result,command,inheritedSkin:skin?.id??null,sharedMesh:link?.source??null};
   }finally{frame.close();}
 }
 

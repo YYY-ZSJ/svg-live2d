@@ -53,6 +53,19 @@ def check_authoring(path):
                 raise ValueError(f'独立 SVG 回放不一致或缺失 {case}')
 
 
+def check_surfaces(path):
+    cases = read(path)
+    notes = []
+    for name in ('warp', 'vertexWeights'):
+        result = cases[name]
+        if result['vsIndependentMax'] != [0]*6 or result['maxVertexError'] >= 1e-5:
+            raise ValueError(f'拆片后主网格与独立绑定不一致 {name}')
+        if not result['unsplitWithin2']:
+            peak = max(d['max'] for d in result['vsUnsplit'])
+            notes.append(f'{name} 与未拆路径的四倍成像仍有差异，峰值 {peak}/255，未通过 2/255 外观检查')
+    return notes
+
+
 def check_archive(archive, path):
     result = read(path)
     if (result['archiveSha256'] != sha(archive) or result['hashes'] != 'passed'
@@ -93,6 +106,10 @@ def verify(out, source, report):
     if (len(split['bound']) != 6 or any(f['max'] for f in split['bound'])
             or not any(f['over8'] for f in split['unbound'])):
         raise ValueError('已绑定轮廓拆分结果或丢失绑定的反例不符')
+    run('contour-surface', [*PYTHON, 'studio/test_contour_surface.py', out / 'contour-surface.json'])
+    report['appearanceNotes'] = check_surfaces(out / 'contour-surface.json')
+    for note in report['appearanceNotes']:
+        print(note, flush=True)
     for name in ('modeling_deformers_editor', 'creation_chain', 'export_display', 'exposure_range'):
         run(name, [*PYTHON, f'studio/test_{name}.py', out / name])
         if name == 'creation_chain':
