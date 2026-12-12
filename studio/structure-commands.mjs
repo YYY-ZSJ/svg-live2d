@@ -78,10 +78,11 @@ export function planStructure(model,index,cmd) {
     const i=current.parts.findIndex(p=>p.id===part.id);
     return [listSplice(model,['structure','parts'],i<0?current.parts.length:i,i<0?0:1,[part])];
   }
-  if(cmd.op==='structure.analyze'||cmd.op==='structure.import') {
-    const next=cmd.op==='structure.analyze'?svgStructure(model):structuredClone(cmd.value);
+  const analyze=cmd.op==='structure.analyze';
+  if(analyze||cmd.op==='structure.import') {
+    const next=analyze?svgStructure(model):structuredClone(cmd.value);
     if(next.sourceHash!==model.source.sha256 || next.sourceRevision!==model.revision)throw Error('结构候选的输入工程已变更，请重新分析');
-    if(cmd.op==='structure.import'){
+    if(!analyze){
       if(!next.sourceFingerprint)throw Error('旧候选缺少源指纹，请对当前工程重新分析');
       if(next.sourceFingerprint!==sourceFingerprint(model))throw Error('候选与当前 SVG、画幅或资源内容不同，请重新分析');
     }
@@ -89,8 +90,13 @@ export function planStructure(model,index,cmd) {
     next.parts=next.parts.map(p=>{
       const old=confirmed.get(p.id);
       if(!old||old.targets.join('\n')!==p.targets.join('\n'))return p;
-      return {...p,...old,confirmation:{...old.confirmation,sourceFingerprint:reviewFingerprint(old.confirmation,model.structure)},
-        latestInference:{kind:p.kind,confidence:p.confidence,evidence:p.evidence}};
+      const merged={...p,...old,confirmation:{...old.confirmation,sourceFingerprint:reviewFingerprint(old.confirmation,model.structure)}};
+      const prior=old.inference;
+      // A first rescan after review may reproduce the inference already stored with the decision.
+      if(analyze&&!old.latestInference&&prior?.sourceFingerprint===next.sourceFingerprint&&
+        prior.kind===p.kind&&prior.confidence===p.confidence&&JSON.stringify(prior.evidence)===JSON.stringify(p.evidence))return merged;
+      merged.latestInference={kind:p.kind,confidence:p.confidence,evidence:p.evidence};
+      return merged;
     });
     preserveReviewedParts(model.structure,next);
     if(model.structure?.ridgeReviews)next.ridgeReviews=model.structure.ridgeReviews;
@@ -114,6 +120,10 @@ export function planStructure(model,index,cmd) {
     for(const [id,prior] of reviewed){
       if(!nextIds.has(id)&&prior.review?.visibleContours)next.connections.push({...structuredClone(prior),currentInference:'not-reproduced'});
     }
+    // Compare the complete merged result before setValue clones either side of the history entry.
+    const previous=model.structure;
+    if(analyze&&previous?.sourceFingerprint===next.sourceFingerprint&&
+      JSON.stringify({...next,sourceRevision:previous.sourceRevision})===JSON.stringify(previous))return [];
     return [setValue(model,['structure'],next)];
   }
   if(cmd.op==='structure.connection'){

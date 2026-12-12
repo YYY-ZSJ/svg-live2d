@@ -50,9 +50,11 @@ export function mutateFile(file,command) {
       replaceFile(file,JSON.stringify(model));
       return {revision:model.revision,cursor:model.history.cursor,selection};
     }
-    session.dispatch(command);
-    replaceFile(file+'.bak',original);
-    replaceFile(file,JSON.stringify(model));
+    const revision=model.revision;
+    if(session.dispatch(command)!==revision){
+      replaceFile(file+'.bak',original);
+      replaceFile(file,JSON.stringify(model));
+    }
     return {revision:model.revision,cursor:model.history.cursor};
   } finally {
     fs.closeSync(fd);fs.rmSync(lock,{force:true});

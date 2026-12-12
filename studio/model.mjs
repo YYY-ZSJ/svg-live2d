@@ -155,6 +155,7 @@ export function documentSession(model) {
       for(const d of applied.reverse()) apply(d,undo?'after':'before');
       syncIndex();throw e;
     }
+    if(!undo&&!redo&&!applied.length)return model.revision;
     if(undo||redo) h.cursor+=undo?-1:1;
     else {h.entries.splice(h.cursor,h.entries.length-h.cursor,{deltas:applied});h.cursor++;}
     return ++model.revision;

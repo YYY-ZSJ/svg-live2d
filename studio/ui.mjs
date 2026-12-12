@@ -153,8 +153,9 @@ function setsPose(command){return command.op==='pose'||(command.op==='batch'&&co
 function editDocument(command) {
   if(draftModel)restoreDocument();
   if(sendLive)return sendLive(command);
-  const wasPlaying=playing;pause();
+  const wasPlaying=playing,previous=session.model.revision;pause();
   const rev=session.dispatch(command);
+  if(rev===previous){if(wasPlaying)play();return rev;}
   // Edits to authoring data always rebuild derived geometry from the new rest drawing.
   const poseOnly=command.op==='pose';
   if(!poseOnly){selected=readSelection(session.model,session.index).ids.at(-1);rebuild();controls();timelineSettings();refreshPanels();}

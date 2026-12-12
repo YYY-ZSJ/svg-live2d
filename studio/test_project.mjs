@@ -48,6 +48,20 @@ function createProject(t) {
   return {root,file};
 }
 
+test('reopening and reanalyzing a saved project preserves its bytes and recovery copy',t=>{
+  const {file}=createProject(t),scan={op:'structure.analyze'};
+  const result=apply(file,scan);
+  const saved=fs.readFileSync(file),backup=fs.readFileSync(file+'.bak');
+  assert.notDeepEqual(saved,backup);
+  assert.deepEqual(apply(file,scan),result);
+  assert.deepEqual(fs.readFileSync(file),saved);
+  assert.deepEqual(fs.readFileSync(file+'.bak'),backup);
+  invoke(['undo',file]);
+  assert.equal(read(file).structure,undefined);
+  invoke(['redo',file]);
+  assert.deepEqual(read(file).structure,JSON.parse(saved).structure);
+});
+
 function externalDraft(project){
   const data={Version:3,Parameters:[{Id:'lean',GroupId:'',Name:'摆动'},{Id:'lift',GroupId:'',Name:'抬起'}],Parts:[],ParameterGroups:[]};
   const ranges={parameters:{lift:{min:2,max:10,default:6,unit:'°'}}};

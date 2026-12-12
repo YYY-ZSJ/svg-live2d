@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = 'studio/examples/creator-release.json'
 CREATOR_SET = {'neko', 'kimono', 'ponytail', 'wuhon', 'tux', 'julio', 'sobek'}
 AUTHORING = {'stilg4r', 'allorge'}
-MIN_NODE_TESTS = 147
+MIN_NODE_TESTS = 150
 PYTHON = [sys.executable, '-B', '-X', 'utf8']
 
 

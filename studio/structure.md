@@ -6,6 +6,8 @@
 
 智能体执行 `structure.part`、`structure.confirm`、`structure.reject` 或 `structure.connection` 时，在该条命令写入 `"reviewer":"agent"` 和非空的 `note`。来源保存为 `agent-review`，可在 `review-structure` 返回的历史、候选或连接记录中核对。已有交互操作沿用本地复核。用 `preview` 先试摆，确认源指纹和修订号仍相符后再保留变更。
 
+再次点击“从 SVG 提取候选”或执行 `structure.analyze` 时，Studio 重新计算并合并复核记录。如果结果只有顶层 `sourceRevision` 不同，工程版本、历史游标和重做分支保持原样，文件命令也会保留原工程和 `.bak`。画稿、画幅、资源指纹或合并结果变化时仍可撤销和重做。此前保存的历史不会被自动清理。
+
 ### 可选的识别候选
 
 在离线编辑器的“结构分析与局部确认”中可从原 SVG 的标签、中线和源几何提取候选。它记录使用了哪些标签。通过 `serve` 启动本地编辑器后，还能运行可见图像分析，或选择 PNG、JPEG、WebP 生成单独的可编辑工程。实际使用图像模型需要 Python、Playwright、Chrome 和已准备好的模型权重。工程内的离线编辑与播放可以独立运行。[依赖、许可与权重位置](release.md) · [识别模型](vision/weights.py)

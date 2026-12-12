@@ -5,6 +5,53 @@ import {documentSession} from './model.mjs';
 import {inspectStructure,reviewCommands} from './structure-inspection.mjs';
 import {blankProject} from './project-settings.mjs';
 
+test('repeated analysis leaves preview, history and the redo branch intact',()=>{
+  const s=documentSession(modelingFixture()),m=s.model,scan={op:'structure.analyze'};
+  s.dispatch({op:'batch',commands:[scan,scan]});
+  assert.equal(m.history.entries[0].deltas.length,1);
+  const rename={op:'project.set',title:'新标题'};
+  s.dispatch({op:'batch',commands:[scan,rename,scan]});
+  assert.equal(m.history.entries[1].deltas.length,1);
+  s.dispatch({op:'undo'});
+  const before=structuredClone(m);
+  assert.deepEqual(s.preview(scan).model,before);
+  assert.equal(s.dispatch({op:'batch',commands:[scan,scan]}),before.revision);
+  assert.deepEqual(m,before);
+  assert.throws(()=>s.dispatch({...scan,expectRevision:0}),/版本冲突/);
+  assert.throws(()=>s.dispatch({...scan,expectSourceFingerprint:'old'}),/指纹冲突/);
+  s.dispatch({op:'redo'});
+  assert.equal(m.title,rename.title);
+});
+
+test('unchanged review evidence is reused but a new source or changed analysis is undoable',()=>{
+  const s=documentSession(modelingFixture()),m=s.model,scan={op:'structure.analyze'};
+  s.dispatch(scan);
+  s.dispatch({op:'structure.confirm',id:'torso',value:{kind:'clothing'},reviewer:'agent',note:'核对躯干衣物'});
+  s.dispatch({op:'structure.reject',id:'paper',note:'背景'});
+  const before=structuredClone(m);
+  s.dispatch(scan);
+  assert.deepEqual(m,before);
+  s.dispatch({op:'style',id:'torso',name:'fill',value:'#794548'});
+  const edited=structuredClone(m.structure);
+  s.dispatch(scan);
+  const refreshed=structuredClone(m.structure);
+  assert.notEqual(refreshed.sourceFingerprint,edited.sourceFingerprint);
+  assert.equal(refreshed.parts.find(p=>p.id==='torso').kind,'clothing');
+  assert.equal(refreshed.parts.find(p=>p.id==='paper').status,'rejected');
+  s.dispatch({op:'undo'});
+  assert.deepEqual(m.structure,edited);
+  s.dispatch({op:'redo'});
+  assert.deepEqual(m.structure,refreshed);
+  const revision=m.revision;
+  assert.equal(s.dispatch(scan),revision);
+  const imported={...refreshed,sourceRevision:revision,method:'other-analysis'};
+  s.dispatch({op:'structure.import',value:imported});
+  s.dispatch(scan);
+  assert.equal(m.structure.method,refreshed.method);
+  s.dispatch({op:'undo'});
+  assert.equal(m.structure.method,imported.method);
+});
+
 test('named hair keeps its children and technical IDs do not invent face parts',()=>{
   const model=blankProject('layers',100,100);
   const path=id=>['path',{id,d:'M0 0L5 7'}];
