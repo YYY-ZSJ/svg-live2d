@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = 'studio/examples/creator-release.json'
 CREATOR_SET = {'neko', 'kimono', 'ponytail', 'wuhon', 'tux', 'julio', 'sobek'}
 AUTHORING = {'stilg4r', 'allorge'}
-MIN_NODE_TESTS = 139  # Fixed suite at the introduction of this gate.
+MIN_NODE_TESTS = 147
 PYTHON = [sys.executable, '-B', '-X', 'utf8']
 
 
@@ -95,10 +95,11 @@ def verify(out, source, report):
             raise RuntimeError(f"{name} 未通过，请查看 {log}\n" + log.read_bytes()[-1800:].decode('utf8', 'replace'))
         return log
 
-    tests = sorted(p.relative_to(source) for p in (source / 'studio').glob('test_*.mjs')
+    tests = sorted(p.relative_to(source) for p in (source / 'studio').glob('test[-_]*.mjs')
                    if not p.name.endswith('_fixture.mjs'))
-    if Path('studio/test_modeling_deformers.mjs') not in tests:
-        raise ValueError('缺少变形器绑定检查')
+    for required in ('test-model.mjs','test_modeling_deformers.mjs','test_structure_inspection.mjs'):
+        if Path('studio',required) not in tests:
+            raise ValueError(f'缺少必要的 Node 检查 {required}')
     report['node'] = check_node(run('node', ['node', '--test', '--test-concurrency=4', '--test-reporter=tap', *tests]))
     run('vector-import', [*PYTHON, 'studio/test_vector_diagnostics_ui.py'])
     run('bound-contour', [*PYTHON, 'studio/reproduce_bound_contour.py', out / 'bound-contour.json'])
@@ -110,7 +111,7 @@ def verify(out, source, report):
     report['appearanceNotes'] = check_surfaces(out / 'contour-surface.json')
     for note in report['appearanceNotes']:
         print(note, flush=True)
-    for name in ('modeling_deformers_editor', 'creation_chain', 'export_display', 'exposure_range'):
+    for name in ('auto_curve', 'modeling_deformers_editor', 'creation_chain', 'export_display', 'exposure_range'):
         run(name, [*PYTHON, f'studio/test_{name}.py', out / name])
         if name == 'creation_chain':
             check_authoring(out / name / 'checks.json')
@@ -119,6 +120,7 @@ def verify(out, source, report):
             if evidence['mouse']['nonlinearHairWithNativeBlinkPoses'] != 4 or evidence['sleeve']['editorPlayerTimes'] != 8:
                 raise ValueError('变形器验收姿态不全')
 
+    run('release-assets', [*PYTHON, 'studio/test_release_assets.py'])
     candidate = source.parent / 'candidate.zip'
     run('build', [*PYTHON, 'studio/release.py', PROFILE, candidate])
     run('offline', [*PYTHON, 'studio/test_release.py', candidate, out / 'offline.json'])

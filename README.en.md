@@ -20,6 +20,12 @@ Watch the weight shift and the wings in the full frame. In the close-up, her han
 
 > Use $svg-live2d to make a six-second loop from this illustration. Stagger the hair motion and keep the clips attached to their strands. Show me the layer plan first.
 
+### Hand an existing drawing to an agent
+
+Give a vision-capable agent the layered SVG or saved `.svgrig.json` and describe what should move and what should stay fixed. The agent can identify materials and joints, rig the parts, and test hair branches, strands behind hands and translucent fabric. It needs local file and tool access. No masks or model weights are required from you.
+
+The download above is the `3f04c9e` demo. For the current offline package, see the [build guide](studio/release.md), [four task prompts](svg-live2d/references/07_AI拆分与补画提示词.md) and [rigging example](svg-live2d/references/08_智能体绑定与复查.md). The offline page does not call an AI service.
+
 ## What you can edit in Studio
 
 [<img src="examples/mouse-head-studio/editor.png" width="720" alt="Early Studio build with the mouse-eared character. Layers are on the left, the canvas and timeline in the center, and head and eye controls on the right.">](examples/mouse-head-studio/README.md)

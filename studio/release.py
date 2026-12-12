@@ -16,6 +16,7 @@ from release_assets import collect
 HERE=Path(__file__).resolve().parent
 FORMAT='svg-live2d.offline-release'
 AI_GUIDE='svg-live2d/references/07_AI拆分与补画提示词.md'
+BINDING_GUIDE='svg-live2d/references/08_智能体绑定与复查.md'
 
 
 def write_json(path,value):
@@ -84,13 +85,14 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
-    for shared in ('svg-live2d/template/vector-art.mjs',AI_GUIDE,
-                   'svg-live2d/references/01_拆分与参考图.md','svg-live2d/references/06_动作范围与补画.md',
-                   'svg-live2d/scripts/region_masks.py','svg-live2d/scripts/occlusion_maps.py',
-                   'svg-live2d/scripts/hair_strand_map.py'):
-        dest=target.parent/shared
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(HERE.parent/shared,dest)
+    skill=HERE.parent/'svg-live2d'
+    for pattern in ('SKILL.md','references/*.md','references/*.png','references/甘多拉/*.jpg',
+                    'references/甘多拉/*.png','references/甘多拉/*.gif','scripts/*.py',
+                    'template/*.mjs','template/*.js','template/index.html','template/package.json'):
+        for path in skill.glob(pattern):
+            dest=target.parent/path.relative_to(HERE.parent)
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(path,dest)
     docs=HERE.parent/'docs'
     if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
     for path in sorted(HERE.iterdir()):
@@ -128,8 +130,10 @@ def prompt_section(root):
         raise ValueError(f'请检查 {AI_GUIDE} 的提示词标题和文本块')
     fields=''.join(f'<label>{html.escape(title)}<textarea readonly onclick="this.select()">{html.escape(body)}</textarea></label>'
                    for title,body in prompts)
-    return f'''<details><summary>AI 拆分与补画提示词</summary>
-<p>点击一段提示词全选，按 Ctrl+C 复制。将原画或保存的工程和解压后的 source 目录一同交给 AI。</p>
+    return f'''<details><summary>交给智能体拆图、绑定或修复遮挡</summary>
+<p>把原画、分层 SVG 或已保存的工程和解压后的 source 目录交给能读图、操作文件的智能体。
+点击一段文字全选，按 Ctrl+C 复制。离线页面不会向外发送画稿。</p>
+<p><a href="source/svg-live2d/SKILL.md">打开技能说明</a> · <a href="source/{BINDING_GUIDE}">查看绑定与试摆示例</a></p>
 {fields}</details>'''
 
 
@@ -149,7 +153,7 @@ summary{{cursor:pointer;color:#315d55;font-weight:600}}details{{margin-bottom:1.
 
 解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
 
-需要 AI 拆分立绘或修复露底时，按 source/{AI_GUIDE} 选择提示词。把原画或保存的工程及 source 目录交给可读写本地文件的 AI。六图脚本位于 source/svg-live2d/scripts，使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
+智能体拆图、绑定与补画的提示词见 source/{AI_GUIDE}。可以将 source/svg-live2d 整个目录复制到项目的 .agents/skills/ 下，也可直接请智能体读取 source/svg-live2d/SKILL.md。请保留 source/studio 供工程命令使用。六图脚本使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
 
 程序化编辑使用 Node.js 22 或更新版本。以下命令可在解压目录运行。
 node source/studio/cli.mjs info projects/{first}/project.svgrig.json

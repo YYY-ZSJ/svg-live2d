@@ -2,18 +2,53 @@
 import hashlib
 import base64
 import json
+import re
 import subprocess
 import sys
 import tempfile
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from import_svg import import_project
 from observe import browser_for
-from release import AI_GUIDE,HERE,copy_source
-from test_release import opened,validate_zip,verify
+from release import AI_GUIDE,BINDING_GUIDE,HERE,copy_source
+from test_release import cli,opened,validate_zip,verify
+
+
+def check_skill_links(root):
+    skill=root/'source/svg-live2d'
+    assert (skill/'SKILL.md').is_file(), '缺少离线技能入口'
+    for doc in skill.rglob('*.md'):
+        for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
+            url=urlsplit(link)
+            if url.scheme or not url.path:continue
+            target=(doc.parent/unquote(url.path)).resolve()
+            assert target.is_relative_to(skill.resolve()) and target.is_file(),f'{doc.name} 链接缺失 {link}'
+
+
+def check_binding_example(root,work):
+    guide=(root/'source'/BINDING_GUIDE).read_text(encoding='utf-8')
+    examples=[json.loads(block) for block in re.findall(r'^```json\n(.*?)\n```$',guide,re.M|re.S)]
+    command=next(example for example in examples if example['op']=='batch')
+    svg=work/'pendant.svg'
+    svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><path id="pendant" d="M40 20L44 60L40 64L36 60Z"/></svg>',encoding='utf-8')
+    project=work/'working.json';draft=work/'draft.json';recipe=work/'binding.json'
+    subprocess.run([sys.executable,'-B','-X','utf8',root/'source/studio/import_svg.py',svg,project],check=True)
+    original=project.read_bytes()
+    recipe.write_text(json.dumps(command),encoding='utf-8')
+    cli(root,'preview',project,recipe,draft)
+    assert project.read_bytes()==original
+    part=cli(root,'review-structure',draft,'review/drop')
+    assert part['candidates'][0]['origin']=='agent-review' and part['history'][-1]['note']
+    assert part['targets']==['pendant'] and part['bindings']
+    assert 'dropSwing' in cli(root,'info',draft)['parameters']
+    cli(root,'undo',draft)
+    assert 'dropSwing' not in cli(root,'info',draft)['parameters']
+    cli(root,'redo',draft)
+    assert cli(root,'review-structure',draft,'review/drop')['targets']==part['targets']
 
 
 def run():
@@ -36,6 +71,8 @@ def run():
         # Relocate the original resource; neither testing nor restaging can resolve its old path.
         (assets/'角色.png').rename(tmp/'原附件.png')
         report=verify(archive);dest=tmp/'解压后';dest.mkdir();validate_zip(archive,dest)
+        check_skill_links(dest)
+        check_binding_example(dest,tmp)
         audit=subprocess.run(['node',str(dest/'source/studio/cli.mjs'),'diagnostics',str(dest/'projects/relative-image/project.svgrig.json'),'--pure-vector'],capture_output=True,text=True,encoding='utf-8')
         assert audit.returncode==1 and json.loads(audit.stdout)['issues'][0]['at']=='#sheet'
         with sync_playwright() as api,browser_for(api) as browser:
@@ -71,7 +108,8 @@ def run():
             with ui.expect_download() as d:ui.locator('#save').click()
             saved=tmp/'资源编辑.svgrig.json';d.value.save_as(saved);ui.close()
             ui=opened(ctx,dest/'projects/relative-image/editor.html');ui.set_input_files('#file',str(saved));ui.wait_for_function('([u,h])=>studio.resources(u).sha256===h',arg=[uri,new]);ctx.close()
-        return {**report,'zipRepeatable':True,'relativeImagePixel':[222,41,120],'replacedImagePixel':pixel,'resourceUIUndoRemoveReopen':True}
+        return {**report,'zipRepeatable':True,'relativeImagePixel':[222,41,120],'replacedImagePixel':pixel,
+                'resourceUIUndoRemoveReopen':True,'skillLinksAndBinding':True,'promptCount':len(prompts)}
 
 
 if __name__=='__main__':print(json.dumps(run(),ensure_ascii=False,indent=2))

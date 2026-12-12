@@ -14,21 +14,22 @@
 
 ## 从这里开始
 
-- **在浏览器试用 Studio** — 完整解压，用桌面 Chrome 或 Edge 打开 `index.html`，选一个角色进入编辑器或播放器。 [下载七角色离线包](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+- **在浏览器试用 Studio** — 用桌面 Chrome 或 Edge 打开解压后的 `index.html`。需要智能体绑定和试摆时，使用[当前源码与打包说明](studio/release.md)。[历史七角色演示包（3f04c9e）](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)可直接体验编辑和播放。
 - **在 Windows 制作成片** — 解压后运行 `svg-live2d.cmd`。包内含 Python、Node.js、Chromium 和 FFmpeg，可生成拆分图、审核画稿并导出动画。 [下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
 - **在 Codex 中使用技能** — 将整个 `svg-live2d/` 目录复制到项目的 `.agents/skills/` 下。附上立绘，在对话中调用 `$svg-live2d`。 [打开当前版技能目录](svg-live2d)
 
 > 用 $svg-live2d 把这张立绘做成六秒循环。发束错开摆动，发夹跟随头发，让我先看拆分图。
 
-### 把拆分和补画交给 AI
+### 把拆分、绑定和补画交给智能体
 
-把原画或已有工程交给能看图、读写文件和运行本地工具的 AI，说明哪些地方要动、哪些地方保持静止。AI 自己查图层、写标注、试摆和修稿。无需提前准备部件蒙版或识别模型权重。
+附上原画、分层 SVG 或保存的 `.svgrig.json`，说清要动和要保持静止的地方。智能体读图判断材质和肢体归属、找支点、建立绑定，再试摆检查分叉发束、穿过手背的头发和半透明衣料。你无需预先标注部件或安装识别模型。智能体需要能读图、操作文件和运行本地工具。离线首页提供提示词，页面本身不调用 AI。
 
 - **先看拆分**　「用 $svg-live2d 拆这张图。发夹随发束动，手保持原位。先给我六图和部件表。」
 - **直接做到 SVG**　「用 $svg-live2d 自查拆分结果，试摆并补画，交付分层 SVG 和对照图，暂不做视频。」
+- **已有分层，直接绑定**　「给右侧马尾加可调的轻摆，发夹跟着动，手保持原位。自己找发根，交付可编辑工程和两端对照。」
 - **修已有工程**　「用 $svg-live2d 查裙摆抬起时的白缝。保留原幅度，另存修订版，给我同帧对比。」
 
-[复制完整的拆分与补画提示词](svg-live2d/references/07_AI拆分与补画提示词.md)。默认由 AI 在矢量图层上续画，生图参考须另有明确授权。
+[复制四种任务提示词](svg-live2d/references/07_AI拆分与补画提示词.md) · [查看绑定、试摆与复查示例](svg-live2d/references/08_智能体绑定与复查.md)。默认沿原图层续画矢量路径，生图参考须另有明确授权。
 
 ## 在 Studio 里能改什么
 

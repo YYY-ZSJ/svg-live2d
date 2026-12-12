@@ -1,5 +1,15 @@
 # 离线发行
 
+## 从当前源码打包
+
+在仓库根目录用 Python 3.11+ 和 Node.js 22+ 运行以下命令。输出使用新文件名，避免覆盖历史包。
+
+```powershell
+python -B -X utf8 studio/release.py studio/examples/creator-release.json Studio.zip
+```
+
+完整解压并打开 `index.html`，可以离线编辑、播放或选取四种给智能体的任务说明。包中 `source/svg-live2d/` 随附技能、脚本、模板和图例，`source/studio/` 保留工程命令。单独安装技能时复制整个 `source/svg-live2d/`。给已有工程做绑定时保留两者，从 `source/` 执行[示例](../svg-live2d/references/08_智能体绑定与复查.md)。本地构建不等于完成下方验收。需要已验证的构建可在 [Actions](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml) 选择对应提交通过的任务，下载仍在保留期内的 `studio-creator-<提交号>`。
+
 ## 固定七角色发行验证
 
 从 Git 仓库根目录运行。使用 Python 3.12+、Node.js 24、Chrome、FFmpeg 与 FFprobe。建议在虚拟环境安装验收依赖。双击便携包的用户无需安装这些构建依赖。
@@ -13,7 +23,8 @@ python -B -X utf8 studio/verify_release.py ../studio-verified
 
 | 固定检查 | 通过条件 |
 | --- | --- |
-| Node、SVG 导入与检查 | 运行所有非夹具的 `test_*.mjs`，至少 139 项，跳过或待办均失败。原稿诊断与草稿再编辑进入浏览器验证 |
+| Node、SVG 导入与检查 | 同时运行非夹具的 `test_*.mjs` 与 `test-*.mjs`，至少 147 项，跳过或待办均失败。原稿诊断与草稿再编辑进入浏览器验证 |
+| 智能体与曲线绑定 | 检查技能内相对链接、提示词复制、文档绑定示例的预览与撤销重做、相对图片资源的替换重开。用实际曲面末端的两个顶点复核 41 个姿态的行程，并检查纯色绘片在 7 个角度的内部覆盖 |
 | 拆分和变形器 | 丢失骨权重的负对照必须产生差异，修后原例 6 帧一致。弯曲与逐顶点网格各 6 帧和独立分片绑定对照。另测混合骨骼、失败回滚、鼠耳眨眼、衣袖嵌套变形、编辑器和播放器 |
 | 完整创作与默认导出 | 围巾和鞋面分别从原稿导入并改稿，各 25 个姿态，验证重开和命令重建。独立检查正反极限 SVG、默认 PNG 及 H.264，另测发束和默认舞台合成 |
 | 动作预检 | 无关键帧试摆、补后原范围复查、透明衣料与完整粉发工程。不能只凭静止无差宣告通过 |

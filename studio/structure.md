@@ -1,5 +1,13 @@
 # 结构分析与自动绑定
 
+### 智能体接手已有画稿
+
+按[绑定与复查示例](../svg-live2d/references/08_智能体绑定与复查.md)直接检查源画和已有控制。部件漏检时可用 `structure.part` 补建，无需先运行视觉分析。用 `structure.analyze` 提取名称线索时，马尾、长发、后发和发辫能作为头发候选。仅有部件名称无法确定转轴。
+
+智能体执行 `structure.part`、`structure.confirm`、`structure.reject` 或 `structure.connection` 时，在该条命令写入 `"reviewer":"agent"` 和非空的 `note`。来源保存为 `agent-review`，可在 `review-structure` 返回的历史、候选或连接记录中核对。已有交互操作沿用本地复核。用 `preview` 先试摆，确认源指纹和修订号仍相符后再保留变更。
+
+### 可选的识别候选
+
 在离线编辑器的“结构分析与局部确认”中可从原 SVG 的标签、中线和源几何提取候选。它记录使用了哪些标签。通过 `serve` 启动本地编辑器后，还能运行可见图像分析，或选择 PNG、JPEG、WebP 生成单独的可编辑工程。实际使用图像模型需要 Python、Playwright、Chrome 和已准备好的模型权重。工程内的离线编辑与播放可以独立运行。[依赖、许可与权重位置](release.md) · [识别模型](vision/weights.py)
 
 如果视觉分析漏掉了整件饰品或衣物，可以在图层树选中原稿对象，在“从选区补建部件”填写归属及可选转轴，再预览和应用绑定。命令 `structure.part` 接受 `id, targets, kind, owner?, axis?, note?`，返回记录的部件 ID 为 `review/名称`。两端使用静止原图坐标。复核记录保留源指纹和所选对象；重新分析会保留手工补建的部件，改稿后重新绑定需要确认新依据。更改对象后再次应用绑定会移除该部件旧目标上的自动绑定。原画中被遮住的形状仍按未知记录。
