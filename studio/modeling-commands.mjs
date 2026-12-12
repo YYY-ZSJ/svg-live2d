@@ -45,7 +45,7 @@ function bindDeformer(model,index,path,items,i,cmd) {
   if(d.targets.includes(cmd.target))throw Error('对象已绑定到此变形器 '+cmd.target);
   const si=skins.findIndex(s=>s.target===cmd.target),s=skins[si];
   if(cmd.bounds&&!s?.mesh&&!(model.rig.curves??[]).some(c=>c.target===cmd.target)){
-    checkBounds(cmd.bounds);
+    checkCageBounds(cmd.bounds);
     const {cols=4,rows=4}=cmd;
     if(![cols,rows].every(n=>Number.isInteger(n)&&n>=1&&n<=32))throw Error('材料网格每轴支持 1 到 32 个单元');
     const value={...s,id:s?.id??cmd.skinId??('material-'+cmd.target),target:cmd.target,mesh:regularCage(...cmd.bounds,cols,rows)};

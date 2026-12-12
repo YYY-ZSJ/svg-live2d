@@ -31,14 +31,14 @@ function candidates(part,structure,fingerprint,marks){
   return options;
 }
 
-function relatedBindings(model,ids){
+export function relatedBindings(model,ids){
   const rig=model.rig,found=[],bones=new Set();
   function add(type,id,refs){
     const targets=refs.filter(x=>ids.has(x));
     if(targets.length)found.push({type,id,targets:[...new Set(targets)]});
     return targets.length>0;
   }
-  for(const [type,list] of [['skin',rig.skins],['form',rig.forms],['curve',rig.curves],['strand',rig.strands],['meshLink',rig.meshLinks],['physics',rig.physics]]){
+  for(const [type,list] of [['skin',rig.skins],['form',rig.forms],['curve',rig.curves],['meshLink',rig.meshLinks],['physics',rig.physics]]){
     for(const entry of list??[]){
       if(add(type,entry.id??entry.target,[entry.target])&&type==='skin')
         for(const row of [entry.weights,...entry.vertexWeights??[]])for(const b of Object.keys(row??{}))bones.add(b);
@@ -46,12 +46,17 @@ function relatedBindings(model,ids){
   }
   for(const [type,list] of [['deformer',rig.deformers],['surface',rig.surfaces],['order',rig.orders]])
     for(const entry of list??[])add(type,entry.id,entry.targets??[]);
-  for(const eye of rig.eyes??[])add('eye',eye.surface,[eye.aperture,...Object.values(eye.members??{}).flat()]);
+  for(const eye of rig.eyes??[])add('eye',eye.surface,[eye.aperture,...Object.values(eye.members??{}).flat(),...eye.anchors?.ids??[]]);
+  for(const s of rig.strands??[])add('strand',s.target,[s.target,...s.anchors?.ids??[]]);
   for(const g of rig.gazes??[])add('gaze',g.surface,rig.eyes.find(e=>e.surface===g.surface)?.members.iris??[]);
   for(const rule of rig.occlusion??[])add('occlusion',rule.id??rule.subject,[rule.subject,rule.foreground]);
   for(const rule of rig.crossings??[])add('crossing',rule.id,[rule.lower,rule.upper]);
   for(const slot of rig.slots??[])add('slot',slot.id,Object.values(slot.choices));
   for(const a of rig.attachments??[])if(a.kind==='clip')add('attachment',a.id,[a.target,a.resource]);
+  for(const c of rig.constraints??[])if(c.type==='path')add('path',c.id,[c.path]);
+  for(const r of rig.inkBindings??[])add('ink',r.id,[r.target,r.owner,r.piece,r.stencil]);
+  for(const owner of [rig,model.animation,...model.animation.clips??[]])
+    for(const m of owner.materials??[])add('material',m.id,[m.target]);
   if(rig.bone)add('bone',rig.bone.id,rig.bone.members);
   for(const id of bones)found.push({type:'skeleton',id,targets:[]});
   return found;

@@ -83,15 +83,15 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
-    shared=Path('svg-live2d/template/vector-art.mjs')
-    dest=target.parent/shared
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(HERE.parent/shared,dest)
+    for shared in ('svg-live2d/template/vector-art.mjs','svg-live2d/references/06_动作范围与补画.md'):
+        dest=target.parent/shared
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(HERE.parent/shared,dest)
     docs=HERE.parent/'docs'
     if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
     for path in sorted(HERE.iterdir()):
         if not path.is_file():continue
-        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json','structure-native-probe.js'}:
+        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json','structure-native-probe.js','requirements-release.txt'}:
             shutil.copyfile(path,target/path.name)
     for area in ('vision','examples'):
         for path in (HERE/area).rglob('*'):

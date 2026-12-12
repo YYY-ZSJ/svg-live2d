@@ -63,7 +63,8 @@ export function mountContourPanel(host,{model,selected,dispatch,notify}){
       output.textContent='原路径有 '+r.subpathCount+' 条子路径。临时移除所选轮廓后，蓝色为少画 '+counts.lost+' 像素，橙色为新画 '+counts.added+' 像素，紫色为其他画色变化 '+counts.changed+' 像素。';
       if(r.separation){
         command=r.separation.command;apply.disabled=!command;
-        output.textContent+=command?' 试分离后整图静止峰差 '+r.separation.peak.toFixed(2)+'/255。新绘片可独立绑定。':
+        const binding=r.separation.inheritedSkin?'新绘片将继承整件骨权重，蒙皮 ID 为 '+r.separation.inheritedSkin+'。':'新绘片保留父组关系，可独立绑定。';
+        output.textContent+=command?' 试分离后整图静止峰差 '+r.separation.peak.toFixed(2)+'/255。'+binding+'请复核部件归属并回放动作。':
           ' '+r.separation.reason+(r.separation.overTolerance?'，超差 '+r.separation.overTolerance+' 像素。':'。');
       }
       for(const [k,v] of Object.entries({x:grid.x,y:grid.y,width:grid.w*grid.step,height:grid.h*grid.step,href:r.overlay}))overlay.setAttribute(k,v);

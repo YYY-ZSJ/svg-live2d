@@ -33,6 +33,11 @@ assert.deepEqual(m.rig.deformers[1].frame,[2,0,0,.5,15,15]);changes.toReversed()
 assert.deepEqual(m.rig.deformers[1],original);
 assert.throws(()=>apply({op:'deformer.bind',id:'warp',target:'torso'}),/材料网格/);
 const old=structuredClone(m.rig.skins);
+for(const bounds of [[0,0,0,5],[0,0,5,-1],[NaN,0,5,5],[0,5,5]]){
+  assert.throws(()=>apply({op:'deformer.bind',id:'warp',target:'torso',bounds}),/源局部边界/);
+  assert.deepEqual(m.rig.skins,old);
+  assert.deepEqual(m.rig.deformers[1],original);
+}
 const attached=apply({op:'deformer.bind',id:'warp',target:'torso',bounds:[-20,-35,40,80],cols:2,rows:3});
 assert.equal(m.rig.skins.at(-1).mesh.triangles.length,12);
 attached.toReversed().forEach(d=>applyDataChange(m,d,'before'));assert.deepEqual(m.rig.skins,old);

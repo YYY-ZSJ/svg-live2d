@@ -1,5 +1,28 @@
 # 离线发行
 
+## 固定七角色发行验证
+
+从 Git 仓库根目录运行。使用 Python 3.12+、Node.js 24、Chrome、FFmpeg 与 FFprobe。建议在虚拟环境安装验收依赖。双击便携包的用户无需安装这些构建依赖。
+
+```powershell
+python -m pip install -r studio/requirements-release.txt
+python -B -X utf8 studio/verify_release.py ../studio-verified
+```
+
+指定新的空目录。脚本锁定当前 HEAD 的完整提交号，以 [git archive](https://git-scm.com/docs/git-archive) 导出干净快照，未提交改动不参与。验证脚本本身也必须与 HEAD 一致。每一阶段的日志和总体结果保存在输出目录，失败返回非零。核对 `verification.json` 的 `passed`、提交号和 SHA-256，再使用该目录的 ZIP。
+
+| 固定检查 | 通过条件 |
+| --- | --- |
+| Node、SVG 导入与检查 | 运行所有非夹具的 `test_*.mjs`，至少 139 项，跳过或待办均失败。原稿诊断与草稿再编辑进入浏览器验证 |
+| 拆分和变形器 | 丢失骨权重的负对照必须产生差异，修后原例 6 帧一致。另测混合骨骼、失败回滚、鼠耳眨眼、衣袖嵌套变形、编辑器和播放器 |
+| 完整创作与默认导出 | 围巾和鞋面分别从原稿导入并改稿，各 25 个姿态，验证重开和命令重建。独立检查正反极限 SVG、默认 PNG 及 H.264，另测发束和默认舞台合成 |
+| 动作预检 | 无关键帧试摆、补后原范围复查、透明衣料与完整粉发工程。不能只凭静止无差宣告通过 |
+| 发行物本身 | 按 [creator-release.json](examples/creator-release.json) 构建。断网重开七角色，逐字节重建 14 个 HTML 入口，实改路径画色并核查三时刻、历史和保存。只保留验收通过的同一份 ZIP |
+
+推送、拉取请求和手动运行使用同一条命令。配置见 [GitHub Actions 工作流](../.github/workflows/studio-release.yml) 及[官方工作流语法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)。结果和日志分开留存，工作流不发布公开 Release。仓库是否要求合并前通过检查由 GitHub 分支规则决定。下文的自选工程打包与仅查哈希均不能代替固定检查。
+
+## 单独打包与历史发行
+
 用 Python 3.11+ 和 Node.js 22+ 将一个或多个工程打进同一份 ZIP。解压后双击 `index.html` 可以选择不同角色的编辑器或播放器。离线页面使用原生 ES 模块，已在 Chrome 验证。保存的 JSON 工程可再次编辑。
 
 当前试用包基于 `3f04c9e` 的独立快照。解压后打开 `index.html`。七份工程的填充或描边编辑、三个时刻的成品、编辑器撤销重做、下载重开和独立播放器均在断网条件下核验。随包源码可逐字节重建十四个入口。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip) · [离线核验、公开下载摘要和版本](examples/export-evidence/creator-release7-contours.json) · [前版七角色验收](examples/export-evidence/creator-release7.json) · [前版五角色验收](examples/export-evidence/creator-release5.json)

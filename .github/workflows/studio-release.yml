@@ -1,0 +1,57 @@
+name: Studio release verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.19.0'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.6'
+      - name: Install browser test dependencies
+        run: python -m pip install -r studio/requirements-release.txt
+      - name: Prepare video encoder and decoder
+        run: |
+          if (@(Get-Command ffmpeg, ffprobe -ErrorAction SilentlyContinue).Count -ne 2) {
+            choco install ffmpeg --yes --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          ffmpeg -version
+          ffprobe -version
+      - name: Check clean commit and exercise the offline package
+        run: python -B -X utf8 studio/verify_release.py verified
+      - name: Keep logs and evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: studio-checks-${{ github.sha }}
+          path: |
+            verified/*.log
+            verified/*.json
+            verified/*/*.json
+            verified/*/*.png
+            verified/creation_chain/*.mp4
+            verified/creation_chain/*.svg
+          retention-days: 14
+      - name: Keep the verified ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: studio-creator-${{ github.sha }}
+          path: verified/svg-live2d-studio-creator-*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

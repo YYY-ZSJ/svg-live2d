@@ -151,7 +151,7 @@ export async function inspectSourceStrokes(model,query){
   let requested=query?.targets??(query?.target?[query.target]:null),frontId=query?.foreground;
   const view=query?.view??model.view,fingerprint=sourceFingerprint(model),orderId=query?.localOrder;
   const whole=query?.discoverForegrounds===true,contour=query?.contour;
-  const newId=query?.splitId;
+  const newId=query?.splitId,revision=model.revision;
   if(newId!==undefined&&(contour===undefined||typeof newId!=='string'||!newId.trim()||query.view!==undefined))
     throw Error('检查分离后的静止外观需要整个原画和新的绘片 ID');
   if(contour!==undefined&&(typeof contour!=='string'||!contour||whole||requested||frontId||orderId||query.endpoints||query.authoredOutlines))
@@ -181,7 +181,8 @@ export async function inspectSourceStrokes(model,query){
           basis:'rest-svg-contour-geometry',sourceRevision:model.revision,sourceFingerprint:fingerprint,grid};
       }
       const result=await measureContourPaint(svg,node,query.subpath,grid,
-        newId===undefined?null:{model,raw,newId,fingerprint});
+        newId===undefined?null:{model,raw,newId,fingerprint,revision});
+      if(model.revision!==revision)throw Error('测量期间工程已变更，请重新检查子路径');
       return {...result,id:'contour/'+digestText(JSON.stringify([fingerprint,contour,query.subpath,view,grid.w,grid.h,newId??null])),
         basis:'rest-svg-contour-removal',sourceRevision:model.revision,sourceFingerprint:fingerprint,grid};
     }

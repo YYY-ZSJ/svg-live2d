@@ -25,6 +25,8 @@ from verify_head import sheet
 FPS = 12
 TIMES = [i/FPS for i in range(2*FPS+1)]
 PEAKS = [0, .25, .5, .75, 1.5]
+# The outer crossing viewport uses display pixels. Keep the artwork root, including any nested SVG transforms.
+SOURCE_ROOT = '#drawing svg:not([data-studio-viewport-crossing])'
 
 
 def write(path, obj):
@@ -53,9 +55,9 @@ def capture(page, path, view, times, commands=()):
 
 
 def local_geometry(page, case, data):
-    args=[CASES[case]['target'],CASES[case].get('parent'),data['root'],data['tip'],data['region']]
-    return page.evaluate("""([id,parent,r,t,[x,y,w,h]])=>{
-      const svg=document.querySelector('#drawing svg'),root=svg.getScreenCTM();
+    args=[SOURCE_ROOT,CASES[case]['target'],CASES[case].get('parent'),data['root'],data['tip'],data['region']]
+    return page.evaluate("""([selector,id,parent,r,t,[x,y,w,h]])=>{
+      const svg=document.querySelector(selector),root=svg.getScreenCTM();
       function toLocal(name,[x,y]){const m=svg.getElementById(name).getScreenCTM().inverse().multiply(root);
         const p=new DOMPoint(x,y).matrixTransform(m);return [p.x,p.y];}
       const a=parent&&toLocal(parent,[x,y]),b=parent&&toLocal(parent,[x+w,y+h]);
@@ -70,17 +72,23 @@ def path_edits(page, c):
     return batch(move,{'op':'style','id':c['paint'],'name':'fill','value':c['color']})
 
 
-def native_frame(browser, src, view, canvas=True):
+def native_frame(browser, src, view, canvas=True, *, exported=False):
     page=browser.new_page(viewport={'width':view['width'],'height':view['height']},device_scale_factor=1)
     page.goto(src.resolve().as_uri())
-    page.evaluate("""v=>{const s=document.documentElement;
-      s.setAttribute('width',v.width);s.setAttribute('height',v.height);s.setAttribute('viewBox',v.view.join(' '));}""",view)
+    if exported:
+        # An export already owns its camera. Setting viewBox on a crossing wrapper would project the image twice.
+        size=page.evaluate('()=>{const s=document.documentElement;return [s.width.baseVal.value,s.height.baseVal.value]}')
+        assert size==[view['width'],view['height']],(src.name,size)
+    else:
+        page.evaluate("""v=>{const s=document.documentElement;
+          s.setAttribute('width',v.width);s.setAttribute('height',v.height);s.setAttribute('viewBox',v.view.join(' '));}""",view)
     if canvas:
-        uri=page.evaluate("""async v=>{const svg=document.documentElement.cloneNode(true);
-          const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'});
+        xml=src.read_bytes().decode('utf8') if exported else None
+        uri=page.evaluate("""async ([v,xml])=>{
+          const blob=new Blob([xml??new XMLSerializer().serializeToString(document.documentElement)],{type:'image/svg+xml'});
           const u=URL.createObjectURL(blob);try{const img=new Image();img.src=u;await img.decode();
             const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=v.width;c.height=v.height;
-            c.getContext('2d').drawImage(img,0,0);return c.toDataURL();}finally{URL.revokeObjectURL(u)}}""",view)
+            c.getContext('2d').drawImage(img,0,0);return c.toDataURL();}finally{URL.revokeObjectURL(u)}}""",[view,xml])
         rgba=pixels(base64.b64decode(uri.split(',')[1]))
     else:
         rgba=pixels(page.screenshot(omit_background=True))
@@ -88,12 +96,12 @@ def native_frame(browser, src, view, canvas=True):
 
 
 def observe_points(page, c, coords):
-    return page.evaluate("""([id,coords,times])=>times.map(t=>{
-      const state=studio.seek(t),s=document.querySelector('#drawing svg');
+    return page.evaluate("""([selector,id,coords,times])=>times.map(t=>{
+      const state=studio.seek(t),s=document.querySelector(selector);
       const m=s.getScreenCTM().inverse().multiply(s.getElementById(id).getScreenCTM());
       return {t,positions:coords.map(([x,y])=>{const p=new DOMPoint(x,y).matrixTransform(m);return [p.x,p.y]}),
         pose:state.pose,physics:state.physics[0],crossings:state.crossings,mask:state.occlusion};})""",
-      [c['target'],coords,TIMES])
+      [SOURCE_ROOT,c['target'],coords,TIMES])
 
 
 def variants(page, tmp, case, c, data, view, images):
@@ -138,6 +146,17 @@ def verify_movie(tmp, proj, view, opts, images):
     return {'file':dest.name,'frames':count,'seconds':2,'codec':'h264','maxFrameMeanRGBOnWhite':worst}
 
 
+def verify_still(browser, tmp, proj, view, opts, t, canvas, stage):
+    paused=tmp/f'{proj.stem}-{t}s.svg'
+    run_export(proj,paused,*opts,'--time',str(t))
+    diff=difference(native_frame(browser,paused,view,exported=True),canvas)
+    assert diff['mean']<.12 and diff['over8']<100,(paused.name,diff)
+    independent=difference(native_frame(browser,paused,view,False,exported=True),stage)
+    assert independent['max']==0,(paused.name,independent)
+    shutil.copyfile(paused,proj.parent/paused.name)
+    return {'file':paused.name,'time':t,'independentSvgDifference':diff,'standaloneSvgVsStage':independent}
+
+
 def verify_export(browser, tmp, proj, view, images):
     opts=['--view',*map(str,view['view']),'--width',str(view['width']),'--height',str(view['height'])]
     legacy=tmp/(proj.stem+'-canvas.zip')
@@ -156,13 +175,9 @@ def verify_export(browser, tmp, proj, view, images):
         for a,r in zip(native,rows):
             err=difference(a,pixels(z.read(r['name'])))
             assert err['max']==0,(proj.name,r['time'],err)
-    paused=tmp/(proj.stem+'-extreme.svg');run_export(proj,paused,*opts,'--time','.5')
-    actual=native_frame(browser,paused,view)
-    diff=difference(actual,images[round(.5*FPS)]);assert diff['mean']<.12 and diff['over8']<100,diff
-    independent=difference(native_frame(browser,paused,view,False),native[round(.5*FPS)])
-    assert independent['max']==0,independent
+    positive,negative=[verify_still(browser,tmp,proj,view,opts,t,images[round(t*FPS)],native[round(t*FPS)]) for t in (.5,1.5)]
     return {'pngFrames':len(rows),'sequencePixelExact':True,'legacyReplayMatchesCanvas':True,
-            'independentSvgDifference':diff,'standaloneSvgVsStage':independent,'video':verify_movie(tmp,proj,view,opts,native)}
+            **positive,'oppositeExtreme':negative,'video':verify_movie(tmp,proj,view,opts,native)}
 
 
 def author(browser, empty, tmp, out, case, registry):
