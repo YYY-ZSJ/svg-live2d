@@ -59,6 +59,14 @@ class DiagnosticsTests(unittest.TestCase):
             page.locator('#file').set_input_files(clean)
             page.wait_for_function("studio.snapshot().source.name==='clean.svg'")
             self.assertEqual(page.evaluate('studio.snapshot().source'),import_project(clean)['source'])
+            draft=work/'draft.svg'
+            draft.write_text(clean.read_text(encoding='utf8').replace('<svg ','<svg data-svg-live2d-draft="pixel-cell" '),encoding='utf8')
+            page.locator('#file').set_input_files(draft)
+            page.wait_for_function("studio.snapshot().source.name==='draft.svg'")
+            page.evaluate("studio.dispatch({op:'style',id:'ink',name:'fill',value:'#1267ab'})")
+            self.assertIn('#1267ab',page.evaluate('studio.source()'))
+            page.get_by_role('button',name='检查纯矢量母版').click()
+            self.assertTrue(page.locator('li').filter(has_text='分析草稿').is_visible())
             page.close()
             print(json.dumps({'matchingIssues':len(report['issues']),'assignedTspan':'native-tspan-2','blockedElement':'html-label'}))
 

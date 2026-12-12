@@ -23,9 +23,9 @@ export function mountProjectPanel({host,model,dispatch,saveAs,notify,capabilitie
   const audit=document.createElement('button');
   audit.textContent='检查纯矢量母版';el.insertBefore(audit,issues);
   audit.onclick=()=>{
-    const found=vectorArtIssues(model().source);
+    const found=vectorArtIssues(model().source,model().provenance);
     issues.replaceChildren();
-    if(!found.length){issues.textContent='结构检查通过。请放大检查发梢、轮廓和阴影，并试改一个路径节点。';return;}
+    if(!found.length){issues.textContent='资源检查通过。请对照原图和四倍细节，试改路径节点与独立阴影并撤销，再检查归属、遮挡、绑定和组合极限。';return;}
     for(const {at,reason} of found){const li=document.createElement('li');li.textContent=at+' · '+reason;issues.append(li);}
   };
   function refresh(){field('title').value=model().title;field('camera').value=model().view.join(' ');}

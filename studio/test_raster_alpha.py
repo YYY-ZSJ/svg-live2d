@@ -45,6 +45,9 @@ def paint(browser,work,project,edit=False):
     assert page.locator('#drawing image').count()==0
     count=path.count()
     if edit:
+        page.get_by_text('工程与画幅',exact=True).click()
+        page.get_by_role('button',name='检查纯矢量母版').click()
+        assert page.locator('li').filter(has_text='分析草稿').is_visible()
         target=path.evaluate_all("paths=>paths.reduce((a,b)=>a.getAttribute('d').length>b.getAttribute('d').length?a:b).id")
         page.evaluate("id=>studio.dispatch({op:'style',id,name:'fill',value:'#0765e4'})",target)
         updated=capture(page);assert np.any(premul(updated)!=premul(original))
@@ -91,7 +94,7 @@ def verify(out):
             if side==registration['longSides'][0]:
                 current=work/'Tux.svgrig.json'
                 with local_editor(browser,HERE/'examples/mouse-head.svgrig.json') as editor:
-                    with editor.expect_download(timeout=120000) as dl:editor.locator('[data-image]').set_input_files(source)
+                    with editor.expect_download(timeout=120000) as dl:editor.locator('input[data-image]').set_input_files(source)
                     dl.value.save_as(current)
             else:current=reconstruct(HERE,source,work,side)
             before,_=paint(browser,work,previous);after,count=paint(browser,work,current,edit=True)

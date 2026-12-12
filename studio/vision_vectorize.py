@@ -73,7 +73,7 @@ def vectorize(source,rgb,labels,materials):
     # Respect uncertain material classes while preserving every painted pixel in the reconstruction.
     groups=np.where(labels==255,256+materials.astype(np.int32),labels)
     codes=np.zeros((h,w),np.uint32);table={};idx=0
-    root=ET.Element('svg',xmlns="http://www.w3.org/2000/svg",viewBox=f"0 0 {w} {h}")
+    root=ET.Element('svg',{'data-svg-live2d-draft':'pixel-cell'},xmlns="http://www.w3.org/2000/svg",viewBox=f"0 0 {w} {h}")
     for group in np.unique(groups[visible]):
         n,components,stats,_=cv2.connectedComponentsWithStats(np.uint8((groups==group)&visible),connectivity=8)
         for k in range(1,n):

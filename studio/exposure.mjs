@@ -11,7 +11,8 @@ import {nativeContour} from './exposure-contour-dom.mjs';
 import {wholeNeutral,exposureDraft,verifyRest} from './exposure-verification.mjs';
 import {groupCoverage} from './exposure-composition.mjs';
 import {transmittedMaterial} from './exposure-transmission.mjs';
-import {checkExposureRule,checkExposureMotion} from './exposure-studies.mjs';
+import {checkExposureRule,checkExposureMotion,exposureSamples} from './exposure-studies.mjs';
+import {unit} from './geometry.mjs';
 
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
 const materialStyle=(path,contour)=>{
@@ -86,8 +87,10 @@ export async function analyzeExposure(model,rule) {
       sampleAlpha(svg,back,grid,[initial.instance],bridge?omitOutline:siblings,false,initial.surface,footprint,initial.compositing)]);
     const union=new Uint8Array(grid.w*grid.h),otherVisibility=contour?new Uint8Array(union.length):null,samples=[];
     const possible=contour?new Uint8Array(union.length):null;
-    async function masksAt(time){
-      const pose=sampleAuthoredMotion(model,time),context={animation:true,time,inspectGeometry:true},state=drawing.draw(pose,context);
+    async function masksAt(sample){
+      const pose=sample.pose??sampleAuthoredMotion(model,sample.time);
+      const context=sample.pose?{inspectGeometry:true}:{animation:true,time:sample.time,inspectGeometry:true};
+      const state=drawing.draw(pose,context);
       const active=activeOrder(state),order=neutralOrder||active.length?active:null;
       const {f,later,instance,surface,compositing}=order?inputs(drawing.draw(pose,{...context,occlusion:false}),true):inputs(state);
       const alpha=(nodes,exclude=[],clearClip=false,paintIds=[])=>sampleAlpha(svg,back,grid,nodes,exclude,clearClip,surface,paintIds,compositing);
@@ -98,14 +101,15 @@ export async function analyzeExposure(model,rule) {
     const classify=(masks,direct,visible,candidates)=>masks.order
       ?orderCandidates(grid,restFront,masks.arrays[1],masks.arrays[3],candidates,visible)
       :classifyExposure(grid,restFront,...masks.arrays,direct,visible,candidates);
-    for(const time of [...new Set(rule.times)].sort((a,b)=>a-b)){
-      const masks=await masksAt(time),{surface,compositing,order}=masks;
-      samples.push({time,...classify(masks,union,otherVisibility,possible),...(surface?{materialTriangles:surface.regions.length}:{}),
+    for(const sample of exposureSamples(rule,rest)){
+      const masks=await masksAt(sample),{surface,compositing,order}=masks;
+      samples.push({...sample,...classify(masks,union,otherVisibility,possible),...(surface?{materialTriangles:surface.regions.length}:{}),
         ...(compositing?{groupOpacity:compositing.groups}: {}),...(order?{localOrderRules:order}:{})});
     }
     const needed=union.reduce((a,b)=>a+b,0);
     const report={schema:1,sourceRevision:model.revision,sourceHash:model.source.sha256??null,inputSha256:exposureFingerprint(model),rule,referencePose:rest,
       samples,grid:{width:grid.w,height:grid.h,unitsPerPixel:grid.step},missingUnion:needed,unsupported:0,proposal:null};
+    if(needed)report.missingRegion=traceExposure(grid,union,unit).d;
     if(initial.compositing)report.compositing=initial.compositing;
     const possibleCells=possible?.reduce((n,v,i)=>n+(v&&!union[i]?1:0),0)??0;
     if(!needed&&!possibleCells){
@@ -152,8 +156,8 @@ export async function analyzeExposure(model,rule) {
       if(altered()){report.proposal=null;report.withheld='候选改变了静止画面，请细化接触轮廓';}
     }
     if(report.proposal&&report.transmission){
-      const readSource=async(time,eligible)=>{
-        const masks=await masksAt(time);classify(masks,null,null,eligible);
+      const readSource=async(sample,eligible)=>{
+        const masks=await masksAt(sample);classify(masks,null,null,eligible);
         return sampleComposite(svg,back,grid,masks.surface);
       };
       const sourceWithoutFront=samples.some(s=>s.orderCandidates)?()=>{
@@ -162,6 +166,7 @@ export async function analyzeExposure(model,rule) {
       }:null;
       const {witnessed,evidence}=await transmittedMaterial(exposureDraft(model,report),grid,report,union,readSource,sourceWithoutFront);
       Object.assign(report.transmission,evidence);report.missingUnion=needed+evidence.additionalCells;
+      if(evidence.additionalCells)report.missingRegion=traceExposure(grid,witnessed,unit).d;
       drawing.draw(rest);
       const verified=continuation(witnessed,report.proposal.evidence.representation!=='gap-only');
       if(verified.proposal?.d===report.proposal.d){report.proposal=verified.proposal;}

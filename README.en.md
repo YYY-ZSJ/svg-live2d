@@ -52,10 +52,11 @@ Compare the eight-second animation with the six planning views to see how the ar
 
 ## From illustration to loop
 
-1. **Plan the layers.** Review six views together: the original, line art, color regions, stacking order, hidden areas and hair strands. Decide which part owns each shape.
-2. **Redraw in SVG.** Build closed paths and paint gradients and highlights along the form. The original and any approved generated references stay outside the artwork. Bitmap cutouts, scanline color fitting and pixel mosaics are excluded from the master.
-3. **Review and rig.** Compare an eye corner and a hair tip at 4×, then move a path node. Lift a foreground layer to inspect what was drawn underneath before choosing the pivots and range of motion.
-4. **Export and replay.** Compare the resting pose with both extremes. Play the exported loop three times at normal speed to check finger contact, outline continuity and the loop seam.
+Aim for 100% fidelity with independently editable vector paths. Preserve the light, gradients and texture even when this increases file size. Compare details at 4×, edit a node and a color, and record any differences. Bitmap cutouts, scanline fitting and pixel mosaics cannot serve as master artwork.
+
+[Verify ownership → Review occlusion → Check connections and binding → Map exposed gaps → Reconstruct missing art → Validate in motion](svg-live2d/references/06_动作范围与补画.md)
+
+Use the six reference views and inspect the original behind each foreground part. Static illustrations can leave hidden areas empty. For animation, test the agreed extremes of limbs, braids, fabric and props, together and separately. Combine missing areas per underlying surface, continue the original paint there and replay the export three times at normal speed.
 
 [See the base shape, shading and highlights of Gandora’s wing armor alongside the reference](svg-live2d/references/翼甲校色对照.png) · [Masks and strand inputs](svg-live2d/references/01_拆分与参考图.md)
 

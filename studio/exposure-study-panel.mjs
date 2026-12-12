@@ -3,7 +3,8 @@ import {checkExposureMotion,checkExposureRule,checkStudyTargets} from './exposur
 export function readStudy(field){
   const text=k=>field(k).value.trim(), confirmed=['corner','source-span'].find(k=>field(k).checked);
   const r={id:text('id'),front:text('front'),back:text('back'),material:text('material'),roi:JSON.parse(text('roi')),
-    evidence:text('evidence'),times:text('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN)};
+    evidence:text('evidence'),times:text('times')?text('times').split(/[，,]/).map(s=>s.trim()?Number(s):NaN):[]};
+  if(text('poses'))r.poses=JSON.parse(text('poses'));
   if(text('resolution'))r.resolution=field('resolution').valueAsNumber;
   if(text('rest'))r.rest=JSON.parse(text('rest'));
   if(field('contour').checked){
@@ -15,10 +16,11 @@ export function readStudy(field){
   return r;
 }
 
-function writeStudy(field,r){
+export function writeStudy(field,r){
   for(const k of ['id','front','back','material','evidence','outline','resolution'])field(k).value=r[k]??'';
   field('roi').value=JSON.stringify(r.roi);field('times').value=r.times?.join(', ')??'';
   field('rest').value=r.rest?JSON.stringify(r.rest):'';
+  field('poses').value=r.poses?JSON.stringify(r.poses,null,2):'';
   field('bridge').checked=r.coverage==='material-bridge';field('contour').checked=r.coverage==='material-contour';
   for(const k of ['corner','source-span'])field(k).checked=r.contourMode===k;
   field('curve-mode').value=['adaptive','unsplit'].includes(r.contourMode)?r.contourMode:'';

@@ -74,7 +74,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
       }finally{button.disabled=false;}
     });
     refreshPaint=mountPaintSuggestions(panel,{model,service,dispatch,select:selectPaint,notify});
-    vision.insertAdjacentHTML('afterend','<label><input type="checkbox" data-raster-fusion>导入图片时融合两种材质解析</label><button data-raster>从图片生成矢量工程</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
+    vision.insertAdjacentHTML('afterend','<label><input type="checkbox" data-raster-fusion>导入图片时融合两种材质解析</label><button data-raster>从图片生成矢量草稿</button><input type="file" data-image accept="image/png,image/jpeg,image/webp" hidden>');
     const input=field('image'),button=field('raster');
     const rasterMethod=paintMethodField(field('raster-fusion'));
     button.onclick=()=>input.click();
@@ -85,7 +85,7 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
         const title=image.name.replace(/\.[^.]+$/,'')||'新角色';
         const next=await service({op:'structure.fromRaster',title,data:await readBase64File(image),fusion:rasterMethod.value()});
         saveAs(title+'.svgrig.json',JSON.stringify(next),'application/json');
-        notify('已生成独立工程，可在离线编辑器中打开');
+        notify('已下载分色分析草稿，可继续编辑。交付前请按部件重绘并复核运动。');
       }catch(e){notify(e.message);}
       finally{button.disabled=false;input.value='';}
     };

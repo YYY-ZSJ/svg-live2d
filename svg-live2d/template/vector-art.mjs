@@ -10,8 +10,12 @@ function externalPaint(value) {
   return false;
 }
 
-export function vectorArtIssues(source) {
+export function vectorArtIssues(source, provenance) {
   const issues = [];
+  if (provenance?.reconstruction?.method === 'visible pixel-cell boundary contours' ||
+      source.svg[1]['data-svg-live2d-draft'] === 'pixel-cell') {
+    issues.push({at: '/svg', code:'pixel-cell-draft', reason: '这是按像素格分色的分析草稿。请按部件重绘轮廓、墨线、渐变与纹理后再交付母版。'});
+  }
   function visit([name, attrs, ...children], fallback) {
     const tag = name.split(':').at(-1);
     if (['metadata', 'title', 'desc'].includes(tag)) return;
@@ -46,8 +50,8 @@ export function vectorArtIssues(source) {
   return issues;
 }
 
-export function requireVectorArt(source) {
-  const issues = vectorArtIssues(source);
+export function requireVectorArt(source, {allowDraft=false}={}) {
+  const issues = vectorArtIssues(source).filter(issue=>!allowDraft || issue.code!=='pixel-cell-draft');
   if (issues.length) throw Error('纯矢量母版检查发现 ' + issues.length + ' 项问题\n' +
     issues.slice(0, 6).map(({at, reason}) => at + ' · ' + reason).join('\n'));
 }

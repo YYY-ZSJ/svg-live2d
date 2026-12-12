@@ -2,9 +2,9 @@
 //   node review.mjs <character.svg> <original.png> [--out review]
 // Writes into --out:
 //   1_对照.png        original | SVG | difference (bright = differs)
-//   2_分层.png        every top-level layer on its own (checkerboard = transparent): parts hidden in the picture must be drawn complete
+//   2_分层.png        isolated layers for checking ownership and existing artwork
 //   3_发缕.png        every strand (data-spine group) in its own colour, its spine drawn as a line, its id written at the tip
-//   4_错位测试.png    every layer pushed a little left/right in turn: holes (checkerboard) inside the figure mean a part is incomplete
+//   4_错位测试.png    exploratory offsets only. Measure actual poses before deciding on a repair.
 //   结构检查.txt      layer order, required ids, transforms, embedded bitmaps, strands without spines, etc.
 import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright-core';
 import {requireVectorArt, vectorSourceFromXml} from './vector-art.mjs';
@@ -47,19 +47,34 @@ const report = await page.evaluate(async () => {
   const orig = document.getElementById('o'), full = await toImg();
   { const [c, g] = canvas(W * 3, H + 40); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     g.drawImage(orig, 0, 40, W, H); g.drawImage(full, W, 40, W, H);
-    const [a, ga] = canvas(W, H), [b, gb] = canvas(W, H); ga.fillStyle = '#fff'; ga.fillRect(0, 0, W, H); ga.drawImage(orig, 0, 0, W, H); gb.fillStyle = '#fff'; gb.fillRect(0, 0, W, H); gb.drawImage(full, 0, 0, W, H);
+    const [, ga] = canvas(W, H), [, gb] = canvas(W, H);
+    ga.drawImage(orig, 0, 0, W, H); gb.drawImage(full, 0, 0, W, H);
     const A = ga.getImageData(0, 0, W, H), B = gb.getImageData(0, 0, W, H), Dd = g.createImageData(W, H);
-    for (let i = 0; i < A.data.length; i += 4) { const d = Math.max(Math.abs(A.data[i] - B.data[i]), Math.abs(A.data[i + 1] - B.data[i + 1]), Math.abs(A.data[i + 2] - B.data[i + 2])); const v = Math.min(255, d * 3); Dd.data[i] = v; Dd.data[i + 1] = v * .5; Dd.data[i + 2] = 0; Dd.data[i + 3] = 255; }
-    g.putImageData(Dd, W * 2, 40); label(g, '原图', 10, 28); label(g, '分层 SVG', W + 10, 28); label(g, '差异（越亮差别越大；背景差异可忽略）', W * 2 + 10, 28); out.compare = c.toDataURL('image/png'); }
+    let changed=0,alphaChanged=0,peak=0;
+    for (let i = 0; i < A.data.length; i += 4) {
+      const aa=A.data[i+3], ab=B.data[i+3];
+      let d=Math.abs(aa-ab);
+      if(d)alphaChanged++;
+      for(let k=0;k<3;k++)d=Math.max(d,Math.abs(Math.round(A.data[i+k]*aa/255)-Math.round(B.data[i+k]*ab/255)));
+      if(d)changed++;
+      peak=Math.max(peak,d);
+      const v=Math.min(255,d*3);
+      Dd.data[i]=v; Dd.data[i+1]=v*.5; Dd.data[i+3]=255;
+    }
+    const sameSize=orig.naturalWidth===W&&orig.naturalHeight===H;
+    out.comparison=(sameSize?'原尺寸':'原图 '+orig.naturalWidth+'×'+orig.naturalHeight+' 已缩放，仅供定位')+
+      ' · 预乘 RGBA 不同 '+changed+'/'+(W*H)+' 像素，透明度不同 '+alphaChanged+'，最大通道差 '+peak+'/255';
+    g.putImageData(Dd, W * 2, 40); label(g, '原图', 10, 28); label(g, '分层 SVG', W + 10, 28); label(g, 'RGBA 差异 ×3', W * 2 + 10, 28); out.compare = c.toDataURL('image/png'); }
   // 2. each layer alone
   { const n = layers.length, cols = Math.min(6, n), rows = Math.ceil(n / cols), s = 360 / W, cw = Math.round(W * s), chh = Math.round(H * s);
+    const displays=layers.map(l=>l.style.display);
     const [c, g] = canvas(cols * (cw + 10), rows * (chh + 40)); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     for (let i = 0; i < n; i++) {
-      layers.forEach((l, j) => l.style.display = j === i ? '' : 'none');
+      layers.forEach((l, j) => l.style.display = j === i ? displays[j] : 'none');
       const im = await toImg(), x = (i % cols) * (cw + 10), y = Math.floor(i / cols) * (chh + 40) + 34;
       checker(g, x, y, cw, chh); g.drawImage(im, x, y, cw, chh); label(g, `${String(i + 1).padStart(2, '0')} ${layers[i].id}`, x + 4, y - 8, 18);
     }
-    layers.forEach(l => l.style.display = ''); out.layers = c.toDataURL('image/png'); }
+    layers.forEach((l,j) => l.style.display = displays[j]); out.layers = c.toDataURL('image/png'); }
   // 3. strands coloured, spines drawn
   { const strands = [...svg.querySelectorAll('[data-spine]')], [c, g] = canvas(W, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalAlpha = .25; g.drawImage(full, 0, 0, W, H); g.globalAlpha = 1;
     const keep = new Set(strands); const backup = [];
@@ -85,6 +100,11 @@ const report = await page.evaluate(async () => {
   const siblings = eyes && [...eyes.parentElement.children].filter(el => el.tagName === 'g');
   out.text = [
     `画布 ${W}×${H}`,
+    out.comparison,
+    '视觉还原 · 在原尺寸和四倍细节核对轮廓、墨线、纹理、光影与背景。记录所有可见偏差。',
+    '真正可编辑 · 资源检查通过。另需验证各表面能独立改节点、改色、撤销并重开。',
+    '结构正确 · 检查部件归属 → 检查遮挡关系 → 检查连接与绑定 → 确定补画范围 → 补画 → 动态验证。',
+    '动态完整 · 错位图仅供定位。按约定极限、组合、回程和循环接点试摆，合并后件真实缺口，补后同范围复查。',
     `顶层图层（从下到上）：${layers.map(l => l.id).join(' → ')}`,
     `所属组内眼部图层是否排在最后：${eyes ? (siblings.at(-1) === eyes ? '是' : '请核对眼部遮挡') : '无 eyes 组'}`,
     `缺少的必要 id：${need.filter(i => !ids.has(i)).join(', ') || '无'}`,
@@ -92,7 +112,7 @@ const report = await page.evaluate(async () => {
     `<image> 位图数：${svg.querySelectorAll('image').length}（应为 0）`,
     `带 data-spine 的发缕/飘带：${out.strandCount}`,
     `头发子组但没有 data-spine：${strandGroups.filter(g => !g.hasAttribute('data-spine')).map(g => g.id).join(', ') || '无'}`,
-    `eyes 里的遮罩（会让眼睛被头发挡住）：${[...svg.querySelectorAll('#eyes [mask], #eyes[mask]')].map(e => e.id || e.getAttribute('mask')).join(', ') || '无'}`,
+    `眼部遮罩（按原画和实际动作复核）：${[...svg.querySelectorAll('#eyes [mask], #eyes[mask]')].map(e => e.id || e.getAttribute('mask')).join(', ') || '无'}`,
     `path 数：${svg.querySelectorAll('path').length}`,
   ].join('\n');
   return out;

@@ -4,6 +4,18 @@ import {requireVectorArt, vectorArtIssues} from '../svg-live2d/template/vector-a
 
 const svg = (...children) => ({svg: ['svg', {}, ...children]});
 
+test('pixel-cell drafts remain identifiable in existing projects and new standalone SVG files', () => {
+  const source = svg(['path', {id:'shade',d:'M0 0H1V1H0Z'}]);
+  const old = {reconstruction:{method:'visible pixel-cell boundary contours'}};
+  assert.match(vectorArtIssues(source,old)[0].reason,/分析草稿/);
+  assert.deepEqual(vectorArtIssues(source,{inputType:'raster'}),[]);
+  source.svg[1]['data-svg-live2d-draft']='pixel-cell';
+  assert.throws(()=>requireVectorArt(source),/分析草稿/);
+  assert.doesNotThrow(()=>requireVectorArt(source,{allowDraft:true}));
+  source.svg.push(['image',{id:'raster',href:'photo.png'}]);
+  assert.throws(()=>requireVectorArt(source,{allowDraft:true}),/#raster/);
+});
+
 test('independent vector paint, internal references and style literals pass', () => {
   const source = svg(['defs', {}, ['linearGradient', {id:'shade'}], ['path', {id:'lock',d:'M1 1Q4 2 7 5Z'}]],
     ['style', {}, '.hair{fill:url( "#shade" )} /* url(sample.png) */ .literal{--tip:"url(note.png)"}'],

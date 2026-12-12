@@ -65,8 +65,7 @@ def live_check(work):
         before_rebuild=project.read_bytes()
         with sync_playwright() as api,browser_for(api) as browser:
             page=browser.new_page(accept_downloads=True);page.goto(base)
-            page.wait_for_selector('[data-image]',state="attached")
-            with page.expect_download(timeout=180_000) as action:page.locator('[data-image]').set_input_files(image_path)
+            with page.expect_download(timeout=180_000) as action:page.locator('input[data-image]').set_input_files(image_path)
             rebuilt=work/"raster.json";action.value.save_as(rebuilt)
         result=json.loads(rebuilt.read_text("utf8"))
         assert result["title"]==image_path.stem and result["provenance"]["inputType"]=="raster"

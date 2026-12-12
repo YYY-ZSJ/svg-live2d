@@ -51,7 +51,7 @@ def font(sz, bold=False):
         if os.path.exists(f): return ImageFont.truetype(f, sz)
     return ImageFont.load_default()
 F, f2 = font(22, True), font(20)
-NOTE = {'分区色块图': ['每块颜色：该部件', '看得见的部分'], '遮挡关系图': ['实线：露在外面的边', '虚线：被前面挡住的边'], '被遮挡区域': ['彩色：该部件被挡住、', '需要补画的部分']}
+NOTE = {'分区色块图': ['每块颜色：该部件', '看得见的部分'], '遮挡关系图': ['实线：露在外面的边', '虚线：被前面挡住的边'], '被遮挡区域': ['彩色为推测的静态遮挡', '补画范围须经试摆确认']}
 def legend(img, title):
     LW = 360; im = Image.new('RGB', (W + LW, max(H, 84 + n * 34 + 80)), (255, 255, 255)); im.paste(img, (0, 0)); d = ImageDraw.Draw(im)
     d.text((W + 16, 14), title, fill=(0, 0, 0), font=F); d.text((W + 16, 46), '编号越大越靠前（越上层）', fill=(90, 90, 90), font=f2)
@@ -81,6 +81,8 @@ for i in range(n):
             d.line([(x, y), (x2, y2)], fill=c, width=3)
 legend(labels(img, [A[i] * (vis[i] > .5) for i in range(n)]), '遮挡关系图').save(os.path.join(out, '3_遮挡关系图.png'))
 t = base.copy()
-for i in range(n): h = A[i] * (1 - vis[i]); t = t * (1 - .5 * h[..., None]) + cols[i] * .5 * h[..., None]
+for i in range(n):
+    hidden = A[i] - vis[i]  # A soft edge alone is not an occluder.
+    t = t * (1 - .5 * hidden[..., None]) + cols[i] * .5 * hidden[..., None]
 legend(Image.fromarray(t.astype(np.uint8)), '被遮挡区域').save(os.path.join(out, '4_被遮挡区域.png'))
 print(n, 'parts')

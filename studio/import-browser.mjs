@@ -38,7 +38,7 @@ export async function importSvgFile(file) {
   const sha256=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
   const processingInstructions=[...dom.childNodes].filter(n=>n.nodeType===7&&n.target==='xml-stylesheet').map(n=>({target:n.target,data:n.data}));
   const source={name:file.name,sha256,svg:tree(root,'/'+root.tagName),...(processingInstructions.length?{processingInstructions}:{})};
-  requireVectorArt(source);
+  requireVectorArt(source,{allowDraft:true});
   return {format:'svg-live2d.studio',version:2,title:file.name.replace(/\.svg$/i,''),source,view,
     rig:{bone:null,surfaces:[],eyes:[],strands:[],occlusion:[],physics:[],parameters:{}},animation:{duration:4,tracks:{}},
     pose:{},revision:0,history:{cursor:0,entries:[]},provenance:{source:'imported-svg'}};

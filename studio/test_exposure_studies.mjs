@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {documentSession} from './model.mjs';
 import {blankProject} from './project-settings.mjs';
-import {checkStudyTargets} from './exposure-studies.mjs';
+import {checkStudyTargets,exposureSamples} from './exposure-studies.mjs';
+import {limitPoses} from './exposure-range.mjs';
 
 function scene(){
   const model=blankProject('Garment',32,32);
@@ -11,6 +12,26 @@ function scene(){
 }
 const rule={id:'hem',material:'cloth',back:'garment',front:'sleeve',evidence:'shared garment edge',times:[0,1,4],
   roi:[[0,0],[12,0],[7,8]],coverage:'material-contour',contourMode:'unsplit'};
+
+test('preflight covers independent and opposite limits, without creating animation keys',()=>{
+  const s=scene(),parameters={hem:{min:-3,max:3},leg:{min:0,max:1}};
+  for(const [id,value] of Object.entries(parameters))s.dispatch({op:'param.set',id,value,initial:0});
+  const poses=limitPoses(parameters,['hem','leg']);
+  assert.deepEqual(Object.values(poses),[{hem:-3},{hem:3},{leg:1},{hem:-3,leg:1},{hem:3,leg:1}]);
+  const {times,...base}=rule,study={...base,poses};
+  const before=structuredClone(s.model.animation);
+  s.dispatch({op:'exposure.saveStudy',rule:study});
+  const opened=documentSession(structuredClone(s.model));
+  assert.deepEqual(opened.model.animation,before);
+  const samples=exposureSamples(opened.model.exposureStudies[0],{hem:0,leg:0});
+  assert.equal(samples.length,5);assert.deepEqual(samples[0].pose,{hem:-3,leg:0});
+  assert.deepEqual(exposureSamples({...study,times:[3,0,3]},{}).slice(0,2),[{time:0},{time:3}]);
+  for(const poses of [{},{one:{}},{one:{leg:2}},{one:{missing:1}},{' ':{leg:1}},[],null]){
+    assert.throws(()=>s.dispatch({op:'exposure.saveStudy',rule:{...base,poses}}),/姿态|参数/);
+  }
+  s.dispatch({op:'driver.set',target:'leg',source:'hem',keys:[[-3,0],[3,1]]});
+  assert.throws(()=>s.dispatch({op:'exposure.saveStudy',rule:study}),/受参数驱动/);
+});
 
 test('study conditions survive preview, update, reopening and history separately from rendered repairs',()=>{
   const session=scene(),cmd={op:'exposure.saveStudy',rule};
