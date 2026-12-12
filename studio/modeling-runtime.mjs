@@ -176,9 +176,9 @@ export function mountModeling(svg,model,pixelRatio) {
   function ensureMesh(r) {
     if (!defs) {defs=element('defs');svg.prepend(defs);}
     const fresh=()=>{let id;do{id='model-cage-'+(++nextId);}while(svg.getElementById(id));return id;};
-    const frame=(r.link?.master??r).skin?.regionBinding?.frame;
-    const commonPixels=Boolean(r.curve||r.curveSheet||frame&&(r.link||r.hasLinks));
-    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,commonPixels,pixelRatio,frame?pixelPaths:null);
+    const master=r.link?.master??r,frame=master.skin?.regionBinding?.frame;
+    const commonPixels=Boolean(master.curve||master.curveSheet||frame&&master.hasLinks);
+    const sample=()=>makeSkinSurface(r.node,r.skin.mesh,r.local,defs,fresh,r.appearance,r.instances,commonPixels,pixelRatio,master.hasLinks?pixelPaths:null);
     return (r.link?.render??r.skin.render)==='path'?makeLinkedPathSurface(svg,r.node,model,r.skin.mesh,sample,r.direct):sample();
   }
   function draw(pose,{inspectGeometry=false,animation=false,time}={}) {

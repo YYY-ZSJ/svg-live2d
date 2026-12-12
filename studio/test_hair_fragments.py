@@ -150,6 +150,7 @@ def verify(out):
             'sharedVertexMaxDistanceSvg':geom,'activeOrderChangedPixelsOver8':impact,'loopMax':seam,'ownerUndoRedoChangesDrawing':False}
         print(result,flush=True)
         assert fit['paths']==independent['paths']==path_count and min(impact)>100 and seam==0 and max(peak)==0 and geom<1e-8,result
+        assert isolated_over8==0,result['separateLayersComparedWithEntireBrushGroup']
         sheet=Image.new('RGBA',(1536,384))
         for j,im in enumerate(selected):sheet.paste(im,(j*512,0))
         sheet.save(out/'hair-hand.png');(out/'hair-hand.svgrig.json').write_bytes(saved.read_bytes());(out/'source.svg').write_bytes(raw.read_bytes())
