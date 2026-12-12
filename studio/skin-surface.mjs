@@ -112,7 +112,9 @@ export function makeSkinSurface(node,mesh,local,defs,fresh,appearance,instances,
       const coords=vertices.map(p=>at(local,p)),view=holder.parentElement.getScreenCTM(),screen=[view.a,view.b,view.c,view.d,view.e,view.f],back=invert(screen);
       const ratio=pixelRatio??node.ownerDocument.defaultView.devicePixelRatio;
       const pixels=continuousMaterial?mul([ratio,0,0,ratio,0,0],screen):null,fromPixels=pixels?invert(pixels):null;
-      const rect=continuousMaterial?defs.ownerSVGElement.getBoundingClientRect():null;
+      // With crossings the inner SVG reports the previous pose's ink bounds. Clip to the stable stage.
+      const svg=defs.ownerSVGElement;
+      const rect=continuousMaterial?(svg.ownerSVGElement??svg).getBoundingClientRect():null;
       const viewport=rect&&{left:Math.floor(rect.left*ratio),top:Math.floor(rect.top*ratio),right:Math.ceil(rect.right*ratio),bottom:Math.ceil(rect.bottom*ratio)};
       const maskSpace=fromPixels?.join(',');
       pieces.forEach((piece,i)=>{

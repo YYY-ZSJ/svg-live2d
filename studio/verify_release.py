@@ -111,7 +111,7 @@ def verify(out, source, report):
     report['appearanceNotes'] = check_surfaces(out / 'contour-surface.json')
     for note in report['appearanceNotes']:
         print(note, flush=True)
-    for name in ('auto_curve', 'modeling_deformers_editor', 'creation_chain', 'export_display', 'exposure_range'):
+    for name in ('auto_curve', 'hair_fragments', 'modeling_deformers_editor', 'creation_chain', 'export_display', 'exposure_range'):
         run(name, [*PYTHON, f'studio/test_{name}.py', out / name])
         if name == 'creation_chain':
             check_authoring(out / name / 'checks.json')
