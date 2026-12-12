@@ -1,0 +1,200 @@
+{
+  "browser": "158.0.8127.109",
+  "d": [
+    "M15 14h18v16H15z ",
+    "M54 21h12v10H54z"
+  ],
+  "poses": [
+    {
+      "t": 0.25,
+      "actual": {
+        "max": 6,
+        "over2": 44,
+        "over8": 0,
+        "mean": 0.0038655598958333335
+      },
+      "vsStaticSvg": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "vsSameUseSplit": {
+        "max": 6,
+        "over2": 44,
+        "over8": 0,
+        "mean": 0.0038655598958333335
+      },
+      "vsSplit": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "withoutMesh": [
+        {
+          "matrix": "matrix(1 0 0.16 0.84 7 0)",
+          "rawPath": {
+            "max": 6,
+            "over2": 94,
+            "over8": 0,
+            "mean": 0.005971272786458333
+          }
+        },
+        {
+          "matrix": "matrix(1.1 -0.1 0 1 7 0)",
+          "rawPath": {
+            "max": 5,
+            "over2": 9,
+            "over8": 0,
+            "mean": 0.001678466796875
+          }
+        },
+        {
+          "matrix": "matrix(1 0 0 1 7 0)",
+          "rawPath": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          }
+        },
+        {
+          "matrix": "matrix(0.9 0.1 0.16 0.84 11 -4)",
+          "rawPath": {
+            "max": 7,
+            "over2": 92,
+            "over8": 0,
+            "mean": 0.005696614583333333
+          }
+        },
+        {
+          "matrix": "matrix(1.1 -0.1 -0.16 1.16 11 -4)",
+          "rawPath": {
+            "max": 6,
+            "over2": 104,
+            "over8": 0,
+            "mean": 0.006632486979166667
+          }
+        },
+        {
+          "matrix": "matrix(0.9 0.1 0 1 15 -8)",
+          "rawPath": {
+            "max": 5,
+            "over2": 18,
+            "over8": 0,
+            "mean": 0.0023600260416666665
+          }
+        },
+        {
+          "matrix": "matrix(1 0 -0.16 1.16 15 -8)",
+          "rawPath": {
+            "max": 6,
+            "over2": 108,
+            "over8": 0,
+            "mean": 0.0062255859375
+          }
+        }
+      ]
+    },
+    {
+      "t": 0.5,
+      "actual": {
+        "max": 6,
+        "over2": 35,
+        "over8": 0,
+        "mean": 0.0033772786458333335
+      },
+      "vsStaticSvg": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "vsSameUseSplit": {
+        "max": 6,
+        "over2": 35,
+        "over8": 0,
+        "mean": 0.0033772786458333335
+      },
+      "vsSplit": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0.0
+      },
+      "withoutMesh": [
+        {
+          "matrix": "matrix(1 0 0.32 0.68 14 0)",
+          "rawPath": {
+            "max": 5,
+            "over2": 35,
+            "over8": 0,
+            "mean": 0.0022176106770833335
+          }
+        },
+        {
+          "matrix": "matrix(1.2 -0.2 0 1 14 0)",
+          "rawPath": {
+            "max": 5,
+            "over2": 23,
+            "over8": 0,
+            "mean": 0.0033671061197916665
+          }
+        },
+        {
+          "matrix": "matrix(1 0 0 1 14 0)",
+          "rawPath": {
+            "max": 0,
+            "over2": 0,
+            "over8": 0,
+            "mean": 0.0
+          }
+        },
+        {
+          "matrix": "matrix(0.8 0.2 0.32 0.68 22 -8)",
+          "rawPath": {
+            "max": 5,
+            "over2": 54,
+            "over8": 0,
+            "mean": 0.004201253255208333
+          }
+        },
+        {
+          "matrix": "matrix(1.2 -0.2 -0.32 1.32 22 -8)",
+          "rawPath": {
+            "max": 6,
+            "over2": 127,
+            "over8": 0,
+            "mean": 0.008473714192708334
+          }
+        },
+        {
+          "matrix": "matrix(0.8 0.2 0 1 30 -16)",
+          "rawPath": {
+            "max": 6,
+            "over2": 28,
+            "over8": 0,
+            "mean": 0.003509521484375
+          }
+        },
+        {
+          "matrix": "matrix(1 0 -0.32 1.32 30 -16)",
+          "rawPath": {
+            "max": 5,
+            "over2": 135,
+            "over8": 0,
+            "mean": 0.007476806640625
+          }
+        }
+      ]
+    }
+  ],
+  "fixture": "reproduce_bound_contour.fixture, test_contour_surface.warp(8)",
+  "render": "observe.CHROME_FLAGS, deviceScaleFactor 1, 384 x 256, test_export_media.difference",
+  "vsStaticSvg": "Unsplit player vs its serialized SVG on an empty page without the runtime",
+  "vsSameUseSplit": "Serialized SVG vs same SVG replacing path#coat with g#coat containing two filled paths, keeping all masks, uses and affine transforms unchanged",
+  "vsSplit": "Player after split vs the two paths in this static control",
+  "withoutMesh": "One independent image per matrix. Replace PATHS below by either one path containing both d strings, or two paths containing one string each. No masks, scripts, use or rig.",
+  "template": "<svg width=\"384\" height=\"256\" viewBox=\"0 0 96 64\"><rect width=\"96\" height=\"64\" fill=\"white\"/><g transform=\"translate(2 3) MATRIX\" fill=\"#4a6593\">PATHS</g></svg>"
+}
