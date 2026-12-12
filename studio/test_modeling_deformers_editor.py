@@ -25,7 +25,9 @@ def create_controls(browser,entry,tmp):
     select(p,'character');ui=p.locator('details').filter(has=p.get_by_label('建模类别')).first
     ui.locator('summary').first.click();ui.get_by_label('建模类别').select_option('deformer')
     ui.get_by_text('父子旋转与弯曲变形器',exact=True).click()
-    ui.get_by_label('变形器 ID').fill('shoulder-turn');ui.get_by_label('变形参数',exact=True).select_option('twist')
+    # The details toggle populates the parameters and resets the ID in the same refresh.
+    ui.get_by_label('变形参数',exact=True).select_option('twist')
+    ui.get_by_label('变形器 ID').fill('shoulder-turn')
     ui.get_by_label('正向极值角度或格点位移').fill('22');ui.get_by_role('button',name='建立变形器').click()
     ui.get_by_role('button',name='绑定当前 SVG 对象').click()
     select(p,'sleeve');ui.get_by_role('button',name='新建',exact=True).click()
