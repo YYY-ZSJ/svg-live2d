@@ -58,7 +58,9 @@ Compare the eight-second animation with the six planning views to see how the ar
 
 ## From illustration to loop
 
-Aim for 100% fidelity with independently editable vector paths. Preserve the light, gradients and texture even when this increases file size. Compare details at 4×, edit a node and a color, and record any differences. Bitmap cutouts, scanline fitting and pixel mosaics cannot serve as master artwork.
+Aim for 100% fidelity with independently editable vector paths. Preserve the light, gradients and texture even when this increases file size. Once an independently movable group aligns with the original, you can sample colors densely within its visible area. Adjust SVG gradient stops according to the fitting error and draw highlights and shadows as separate curves. Keep bitmaps, pixel mosaics and drafts made by automatic color separation out of the master.
+
+Check the difference image at the original size, render details directly from the SVG at 4× and edit a node and a color. Correct any mismatches, recheck the same area and record any remaining differences. [Crystal sprite example in Chinese](工具集使用说明.md#材质与其他工具)
 
 [Verify ownership → Review occlusion → Check connections and binding → Map exposed gaps → Reconstruct missing art → Validate in motion](svg-live2d/references/06_动作范围与补画.md)
 

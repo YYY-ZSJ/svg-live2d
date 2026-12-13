@@ -32,8 +32,9 @@ def smoke(kit, temp):
     call("surface", "sample", svg, "body", "--out", color)
     painted = color / "校色稿.svg"
     call("paint", original, color / "body_整形.png", "--visible", color / "body_可见.png",
-         "--id", "body", "--into", svg, "--out", painted)
+         "--id", "body", "--into", svg, "--step", "2", "--bleed", "0", "--out", painted)
     call("surface", "compare", painted, "body", "--reference", original, "--out", color)
+    call("review", painted, original, "--out", color / "复核", "--detail", "92,46,40,48")
     call("outlines", svg, temp / "描边.svg")
     call("still", project, "0", "0.5", "--out", frames)
     call("video", project, "--fps", "12", "--workers", "2", "--out", video)
@@ -42,6 +43,7 @@ def smoke(kit, temp):
     assert len(list(maps.glob("*.png"))) == 6
     assert len(list(review.glob("*.png"))) == 4 and (review / "结构检查.txt").is_file()
     assert (color / "body_校色对照.png").is_file()
+    assert (color / "复核" / "局部1_原图与SVG_4x.png").is_file()
     assert (frames / "t_0.png").read_bytes() != (frames / "t_0.5.png").read_bytes()
     subprocess.run([kit / "runtime/python/python.exe", "-X", "utf8", "-c", """
 from PIL import Image

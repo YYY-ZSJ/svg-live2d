@@ -28,6 +28,10 @@ try {
     if (box.x || box.y || !Number.isInteger(width) || !Number.isInteger(height) || !width || !height)
       throw Error('底稿需要与原图一致的整数画布，viewBox 从 0 0 开始。');
     if (!part || part.localName !== 'g') throw Error('找不到可动组 ' + id);
+    // The fitted paths are in canvas coordinates and will be inserted inside this group.
+    const rootMatrix = svg.getScreenCTM(), partMatrix = part.getScreenCTM();
+    if (!rootMatrix || !partMatrix || ['a','b','c','d','e','f'].some(key => rootMatrix[key] !== partMatrix[key]))
+      throw Error('部件 ' + id + ' 与画布坐标不一致。请在副本中把该组及祖先的变换应用到路径后再校色，避免材质二次偏移。');
     const canvas = (w, h) => {
       const c = document.createElementNS('http://www.w3.org/1999/xhtml', 'canvas');
       c.width = w; c.height = h; return c;

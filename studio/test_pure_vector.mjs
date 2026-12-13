@@ -23,7 +23,32 @@ test('independent vector paint, internal references and style literals pass', ()
   assert.deepEqual(vectorArtIssues(source), []);
 });
 
-test('raster, hidden pattern content, external drawings and fitted paint report their owners', () => {
+test('fitted SVG paint works as a standalone fragment and inside its owning group', () => {
+  const owner = {'data-paint-owner':'body'};
+  const defs = ['defs', {},
+    ['linearGradient', {id:'shade', ...owner}, ['stop', {'stop-color':'#321'}]],
+    ['mask', {id:'fade', ...owner}, ['rect', {fill:'url(#shade)'}]],
+    ['pattern', {id:'wash', ...owner}, ['rect', {fill:'url(#shade)',mask:'url(#fade)'}]]];
+  const paint = ['g', {id:'fit_body', ...owner},
+    ['path', {'data-paint-stage':'wash', fill:'url(#wash)', d:'M0 0H4V4Z'}],
+    ['path', {'data-paint-stage':'detail', fill:'#000', d:'M0 0Q2 3 4 0Z'}],
+    ['path', {'data-paint-stage':'detail', fill:'#fff', d:'M1 1Q2 2 3 1Z'}]];
+  assert.doesNotThrow(() => requireVectorArt(svg(defs, paint)));
+  assert.doesNotThrow(() => requireVectorArt(svg(defs, ['g', {id:'body'}, paint])));
+  assert.throws(() => requireVectorArt(svg(defs, ['g', {id:'body'}], paint)), /#fit_body/);
+  assert.throws(() => requireVectorArt(svg(['g', {id:'hand'}, paint])), /#fit_body/);
+  assert.throws(() => requireVectorArt(svg(defs)), /#shade/);
+});
+
+test('paint ownership never exempts the drawing or its definitions from resource checks', () => {
+  const owner = {'data-paint-owner':'body'};
+  const source = svg(['defs', {}, ['pattern', {id:'wash', ...owner}, ['image', {id:'photo',href:'data:image/png;base64,ABC'}]]],
+    ['g', {id:'body'}, ['g', {id:'fit_body', ...owner,style:'fill:url(file.svg#paint)'},
+      ['use', {id:'outside',href:'file.svg#ink'}]]]);
+  assert.deepEqual(vectorArtIssues(source).map(issue => issue.at), ['#photo','#fit_body','#outside']);
+});
+
+test('raster, hidden pattern content, external drawings and orphaned paint report their owners', () => {
   const source = svg(['defs', {}, ['pattern', {}, ['image', {id:'hair', href:'data:image/png;base64,ABC'}]]],
     ['image',{id:'coat','xlink:href':'coat.jpg'}], ['feImage',{id:'map',href:'displace.png'}],
     ['use',{id:'clip',href:'elsewhere.svg#clip'}], ['g',{id:'rows','data-paint-owner':'body'}],
