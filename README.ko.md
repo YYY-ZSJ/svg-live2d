@@ -4,6 +4,8 @@
 
 캐릭터 일러스트 한 장을 부위별로 움직이는 SVG로 다시 그립니다. 머리카락 한 가닥의 곡선을 다듬고 팔꿈치의 회전축을 잡은 뒤, 같은 동작을 MP4와 반복 재생 GIF로 내보낼 수 있습니다.
 
+**[Studio 다운로드](#downloads)** · [Spine 4.2로 내보내기](#spine)
+
 ## Chibi Neko의 목도리 움직이기
 
 | 원본 SVG | 2초 반복 재생 | 색을 바꾸고 다시 연 모습 |
@@ -14,19 +16,34 @@
 
 **[7단계 제작 과정(중국어)](examples/chibi-neko/README.md)** · [원화](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) · [편집용 프로젝트](studio/examples/creation-evidence/stilg4r.svgrig.json) · [전체 MP4](studio/examples/creation-evidence/stilg4r.mp4) · [재현 스크립트](studio/examples/creation-evidence/stilg4r-script.json)
 
+<a name="spine"></a>
+
+## 목도리 애니메이션을 Spine 4.2로 가져오기
+
+위의 편집용 프로젝트를 열고 상단의 ‘导出动画’를 클릭하세요. 각 프레임을 PNG로 보존하려면 ‘逐帧保真’을, Spine에서 목도리 움직임을 조정하려면 ‘可编辑骨架’를 선택하세요. ‘导出文件’를 누른 뒤 ZIP 압축을 풀고 Spine에서 `skeleton.json`을 가져오세요.
+
+<details>
+<summary>새 내보내기 화면 보기</summary>
+
+[<img src="examples/chibi-neko/studio-spine.png" width="820" alt="Chibi Neko 프로젝트의 프레임별 내보내기와 편집 가능한 스켈레톤 내보내기 옵션">](examples/chibi-neko/studio-spine.png)
+
+</details>
+
+오른쪽 ‘导出画面与动画’에서도 두 형식을 선택할 수 있습니다. 기존 MP4, WebM, GIF 또는 Studio PNG 시퀀스는 명령줄이나 Studio 패키지에 포함된 Windows용 `成片转Spine.cmd`를 통해 프레임 단위 애니메이션으로 변환할 수 있습니다. [명령어, 가져오기 절차 및 재현 범위(중국어)](studio/export.md#spine)
+
 <a name="downloads"></a>
 
 ## 다운로드 및 설치
 
 | 용도 | 다운로드 | 시작 방법 |
 | --- | --- | --- |
-| Studio 정식 버전 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) · 2026-12-14.1 | 압축을 모두 풀고 Chrome이나 Edge에서 `index.html`을 여세요. 캐릭터 7종과 목도리 예제 자료가 포함됩니다. |
+| Studio 정식 버전 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | 압축을 모두 풀고 Chrome이나 Edge에서 `index.html`을 여세요. 캐릭터 7종과 목도리 예제 자료가 포함됩니다. |
 | Studio 개발 검증판 | [검증된 빌드](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub에 로그인해 main에서 최근 성공한 실행의 `studio-creator-…`를 받으세요. 압축을 풀고 Chrome이나 Edge에서 `index.html`을 여세요. |
-| 독립 AI 스킬 | [스킬 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip) · 2026-12-14.1 | 압축을 푼 `svg-live2d/`를 `.agents/skills/`에 복사하고 Codex에서 `$svg-live2d`를 호출하세요. |
+| 독립 AI 스킬 | [스킬 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 압축을 푼 `svg-live2d/`를 `.agents/skills/`에 복사하고 Codex에서 `$svg-live2d`를 호출하세요. |
 | Windows x64 포터블 도구 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 압축을 풀고 `svg-live2d.cmd doctor`를 실행하세요. Python, Node.js, Chromium, FFmpeg가 포함됩니다. |
 | 예제 및 소재 | [목도리 제작 예제](examples/chibi-neko/README.md) | 편집기의 “打开 SVG 或工程”에서 `projects/neko/assets/stilg4r.svgrig.json`을 여세요. |
 
-[릴리스 설명 및 체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1) · 개발 검증판은 14일간 보관됩니다. 오프라인 페이지는 AI 서비스에 연결하지 않습니다.
+[릴리스 설명 및 체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2) · 개발 검증판은 14일간 보관됩니다. 오프라인 페이지는 AI 서비스에 연결하지 않습니다.
 
 [로컬 빌드](studio/release.md) · [프로젝트 버전 및 내보내기](workflow/README.md) · [스킬 소스](svg-live2d/) · [코드 MIT 라이선스](LICENSE) · [소재 및 타사 이용 조건](docs/RIGHTS.md) · [이전 캐릭터 7종 체험판](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 

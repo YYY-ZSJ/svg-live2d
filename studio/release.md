@@ -1,6 +1,8 @@
 # 离线发行
 
-第一次使用可直接下载 [Studio 2026-12-14.1](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) 或[独立 Skill](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip)。[发行说明与 SHA-256](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1)列出两份附件。Studio 包内的 `projects/neko/assets/` 附有[围巾教程](https://github.com/YYY-ZSJ/svg-live2d/tree/2026-12-14.1/examples/chibi-neko)的原画、工程、重放脚本和成片。自有代码按 `source/LICENSE` 中的 MIT 条款发布，素材与其他组件见 `source/docs/RIGHTS.md`。
+第一次使用可直接下载 [Studio 2026-12-14.2](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) 或[独立 Skill](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip)。[发行说明与 SHA-256](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2)列出两份附件。Studio 包内的 `projects/neko/assets/` 附有[围巾教程](https://github.com/YYY-ZSJ/svg-live2d/tree/2026-12-14.2/examples/chibi-neko)的原画、工程、重放脚本和成片。自有代码按 `source/LICENSE` 中的 MIT 条款发布，素材与其他组件见 `source/docs/RIGHTS.md`。
+
+在编辑器顶栏点「导出动画」，可以选择 [Spine 4.2 逐帧保真或可编辑骨架](export.md#spine)。Windows 用户可另用包内的 `成片转Spine.cmd` 转换视频和 PNG 序列，环境要求见包内使用说明。
 
 ## 从当前源码打包
 

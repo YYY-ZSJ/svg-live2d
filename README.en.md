@@ -4,6 +4,8 @@
 
 Turn a character illustration into a layered SVG puppet. Edit the curve of a single strand of hair, set a pivot at the elbow, then export the same performance as an MP4 or a looping GIF.
 
+**[Download Studio](#downloads)** · [Export to Spine 4.2](#spine)
+
 ## Make Chibi Neko’s scarf swing
 
 | Original SVG | Two-second loop | Recolored and reopened |
@@ -14,19 +16,34 @@ The stripes, shading and outline move with the loose end. The neck wrap stays in
 
 **[Seven-step walkthrough (Chinese)](examples/chibi-neko/README.md)** · [Original SVG](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) · [Editable project](studio/examples/creation-evidence/stilg4r.svgrig.json) · [Full MP4](studio/examples/creation-evidence/stilg4r.mp4) · [Replay script](studio/examples/creation-evidence/stilg4r-script.json)
 
+<a name="spine"></a>
+
+## Bring the scarf animation into Spine 4.2
+
+Open the editable project above and click **导出动画** (Export animation) in the toolbar. Choose **逐帧保真** to keep each frame as a full PNG or **可编辑骨架** to adjust the scarf’s motion in Spine. Click **导出文件**, unzip the download and import `skeleton.json` into Spine.
+
+<details>
+<summary>Preview the new export panel</summary>
+
+[<img src="examples/chibi-neko/studio-spine.png" width="820" alt="Frame-by-frame and editable rig export options in the Chibi Neko project">](examples/chibi-neko/studio-spine.png)
+
+</details>
+
+Both options are also available under **导出画面与动画** in the right sidebar. The CLI can convert an existing MP4, WebM, GIF or Studio PNG sequence to a frame-by-frame animation. On Windows, you can also drop the file onto `成片转Spine.cmd` in the Studio package. [Commands, import steps and limitations (Chinese)](studio/export.md#spine)
+
 <a name="downloads"></a>
 
 ## Downloads and setup
 
 | Use | Get it | First step |
 | --- | --- | --- |
-| Stable Studio | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) · 2026-12-14.1 | Extract all files and open `index.html` in desktop Chrome or Edge. Includes seven characters and the scarf tutorial assets. |
+| Stable Studio | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | Extract all files and open `index.html` in desktop Chrome or Edge. Includes seven characters and the scarf tutorial assets. |
 | Studio development build | [Verified builds](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | Sign in to GitHub, select the latest successful main run and download `studio-creator-…`. Extract it and open `index.html` in Chrome or Edge. |
-| Standalone AI skill | [Download skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip) · 2026-12-14.1 | Extract `svg-live2d/` into your project’s `.agents/skills/` folder and invoke `$svg-live2d` in Codex. |
+| Standalone AI skill | [Download skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | Extract `svg-live2d/` into your project’s `.agents/skills/` folder and invoke `$svg-live2d` in Codex. |
 | Windows x64 toolkit | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | Extract and run `svg-live2d.cmd doctor`. Includes Python, Node.js, Chromium and FFmpeg. |
 | Examples and assets | [Scarf tutorial](examples/chibi-neko/README.md) | In Studio, use “打开 SVG 或工程” to open `projects/neko/assets/stilg4r.svgrig.json`. |
 
-[Release notes and checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1) · Development artifacts expire after 14 days. The offline page does not call an AI service.
+[Release notes and checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2) · Development artifacts expire after 14 days. The offline page does not call an AI service.
 
 [Build locally](studio/release.md) · [Project versions and export](workflow/README.md) · [Skill source](svg-live2d/) · [MIT license for code](LICENSE) · [Art and third-party terms](docs/RIGHTS.md) · [Earlier seven-character demo](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 

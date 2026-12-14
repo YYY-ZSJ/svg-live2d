@@ -71,6 +71,12 @@ def run():
         # Relocate the original resource; neither testing nor restaging can resolve its old path.
         (assets/'角色.png').rename(tmp/'原附件.png')
         report=verify(archive);dest=tmp/'解压后';dest.mkdir();validate_zip(archive,dest)
+        launcher=dest/'成片转Spine.cmd';studio=dest/'source/studio'
+        assert launcher.is_file() and (studio/'examples/chain-evidence/chain.svgrig.json').is_file()
+        command=[launcher] if sys.platform=='win32' else [sys.executable,'-B',studio/'spine_media.py']
+        frames=studio/'examples/export-evidence/frames.zip'
+        subprocess.run([*command,frames],check=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL)
+        assert Path(str(frames)+'.spine-frames.zip').is_file()
         for notice in ('LICENSE','docs/RIGHTS.md'):
             assert (dest/'source'/notice).read_bytes()==(HERE.parent/notice).read_bytes(),notice
         check_skill_links(dest)

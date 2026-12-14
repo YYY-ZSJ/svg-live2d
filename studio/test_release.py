@@ -151,7 +151,11 @@ def verify(archive,hash_only=False):
                 if u.scheme=='file' and not Path(url2pathname(u.path)).resolve().is_relative_to(tmp):external.append(req.url)
             ctx.on('request',request)
             menu=ctx.new_page();menu.goto((root/'index.html').as_uri())
-            assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects']);menu.close()
+            assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects'])
+            assert menu.evaluate('Array.from(document.images).every(img=>img.naturalWidth>0)'),'启动页预览图无法加载'
+            menu.set_viewport_size({'width':320,'height':720})
+            assert menu.evaluate('document.documentElement.scrollWidth<=innerWidth'),'启动页超出窄屏'
+            menu.close()
             reports=[browser_project(ctx,root,p,work) for p in manifest['projects']]
             if external:raise ValueError('离线页面尝试加载外部依赖 '+str(external[:3]))
     return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'projects':reports}

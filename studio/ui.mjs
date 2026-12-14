@@ -15,6 +15,7 @@ import {svgSupport} from './svg-support.mjs';
 import {layerBrowser} from './layer-tree.mjs';
 import {exportMedia} from './export-media.mjs';
 import {mountExportPanel} from './export-panel.mjs';
+import {mountToolSearch} from './tool-search.mjs';
 import {mountReplayPanel} from './replay-panel.mjs';
 import {auditMotion} from './motion-audit.mjs';
 import {replayIdentity,replayTake} from './replay-take.mjs';
@@ -371,6 +372,7 @@ if(editor){
   for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountContactBindingPanel,mountSourceStrokePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReplayPanel,mountReviewClock]){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
+  mountToolSearch($('toolSearch'),$('toolResults'));
   if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}
   else{
     const button=document.createElement('button');button.textContent='下载上一次修改前的工程';

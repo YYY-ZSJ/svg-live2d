@@ -119,3 +119,34 @@ def export_finished(source, output):
         checksum = hashlib.file_digest(stream, 'sha256').hexdigest()
     return {'file':str(output), 'format':'spine-frames', 'frames':len(data['frames']),
             'bytes':output.stat().st_size, 'outputSha256':checksum, 'audio':False}
+
+
+def choose():
+    from tkinter import Tk, filedialog, messagebox
+    window = Tk()
+    window.withdraw()
+    try:
+        source = filedialog.askopenfilename(title='选择成片或 Studio PNG 序列',
+                                            filetypes=[('动画', ' '.join('*' + ext for ext in sorted(FINISHED_FORMATS)))])
+        if not source:
+            return
+        path = Path(source)
+        output = filedialog.asksaveasfilename(title='保存 Spine 逐帧动画包，请使用新文件名',
+                                             initialdir=path.parent, initialfile=path.name + '.spine-frames.zip',
+                                             defaultextension='.zip', confirmoverwrite=False)
+        if output:
+            result = export_finished(source, output)
+            messagebox.showinfo('Spine 4.2', f"已保存 {result['frames']} 帧。解压后导入 skeleton.json。\n{output}")
+    finally:
+        window.destroy()
+
+
+if __name__ == '__main__':
+    import sys
+    try:
+        if len(sys.argv) == 1:
+            choose()
+        for source in sys.argv[1:]:
+            print(export_finished(source, source + '.spine-frames.zip')['file'])
+    except Exception as exc:
+        sys.exit(f'转换失败，{exc}')

@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 
 from release_assets import collect
 
@@ -85,6 +86,15 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
+    (root/'成片转Spine.cmd').write_text(r'''@echo off
+setlocal DisableDelayedExpansion
+python -B -X utf8 "%~dp0source\studio\spine_media.py" %*
+if errorlevel 1 (
+    echo Requires Python 3.11+, Pillow, Node.js and FFmpeg with ffprobe. Use a new output name.
+    pause
+    exit /b 1
+)
+''',encoding='ascii',newline='\r\n')
     shutil.copyfile(HERE.parent/'LICENSE',target.parent/'LICENSE')
     skill=HERE.parent/'svg-live2d'
     for pattern in ('SKILL.md','references/*.md','references/*.png','references/甘多拉/*.jpg',
@@ -104,6 +114,7 @@ def copy_source(root):
         for path in (HERE/area).rglob('*'):
             if not path.is_file() or '__pycache__' in path.parts:continue
             evidence=path.parent.name in {'exposure-evidence','motion-event-evidence','export-evidence'}
+            if path.parent.name=='chain-evidence' and path.name=='chain.svgrig.json':evidence=True
             if path.parent.name=='contact-evidence' and path.name in {'protocol.json','sewing-study.svg'}:evidence=True
             if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json','anime-see-through.json','material-fusion-v1.json','material-fusion-adjacent-v2.json'}:continue
             dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
@@ -138,23 +149,92 @@ def prompt_section(root):
 {fields}</details>'''
 
 
+LANDING_STYLE='''
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:#172d40;font:15px/1.6 system-ui,"Microsoft YaHei UI",sans-serif;overflow-wrap:anywhere}
+header{background:#14283c;color:white}
+header>div,main,footer{width:min(1120px,92%);margin:auto}
+header>div,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+header>div{justify-content:space-between;padding:16px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:18px}h2{font-size:20px;margin:24px 0 12px}h3{font-size:17px}
+a,summary{color:#076e69;font-weight:600;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #db8532;outline-offset:3px}
+header a{color:#a8ede6}
+article,details{background:#fff;border:1px solid #d6e1e6;border-radius:14px}
+.intro{display:flex;align-items:center;justify-content:space-between;margin:24px 0 16px;padding:24px clamp(18px,4vw,52px);background:linear-gradient(110deg,#fff 35%,#dcf3f1)}
+.intro img{width:32%;height:242px;object-fit:contain}
+.intro h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:6px 0 12px}
+.intro h2 span{display:inline-block}
+.intro p{color:#42596a;margin:3px 0}
+.intro strong{font-size:14px;color:#076e69}
+.intro nav{margin-top:20px}
+nav,footer{font-size:14px}
+nav a:first-child{background:#087e78;color:white;padding:8px 14px;border-radius:7px}
+nav a:first-child:hover{background:#07635e;text-decoration:none}
+details{padding:13px 20px;margin-top:16px}
+summary{cursor:pointer}
+details p{margin:12px 0}
+textarea{display:block;width:100%;min-height:8em;margin:6px 0 16px;padding:12px;font:inherit;border:1px solid #bbccd3;border-radius:6px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}
+.projects article{padding:18px}
+.identity{display:flex;align-items:center;gap:16px;min-height:84px}
+.identity img{width:78px;height:88px;object-fit:contain;flex:none}
+.identity p{color:#536879;margin-top:4px;font-size:14px}
+.projects nav{margin-top:14px;border-top:1px solid #e1e9ed;padding-top:14px}
+aside{font-size:14px;color:#536879;margin-top:22px}
+footer{padding:24px 0 34px}
+@media(max-width:620px){
+  header>div{padding:12px 0}h1{font-size:16px}
+  .intro{margin-top:16px;flex-direction:column-reverse;background:linear-gradient(#dcf3f1,#fff 58%);gap:12px;padding:18px}
+  .intro img{height:140px;width:100%}
+  nav{gap:8px 12px;font-size:13px}nav a:first-child{padding:8px 10px}
+  .projects article{padding:14px}
+}
+'''
+
+
+def project_card(project,featured):
+    folder='projects/'+project['id']
+    name,_,subject=html.escape(project['title']).partition(' · ')
+    image=next((a['file'] for a in project['assets'] if Path(a['file']).suffix.lower() in {'.svg','.png'}),None)
+    art=f'<img src="{folder}/{quote(image)}" alt="">' if image else ''
+    links=f'''<nav aria-label="{name}"><a href="{folder}/editor.html">打开编辑器</a>
+<a href="{folder}/player.html">播放动画</a><a href="{folder}/project.svgrig.json" download>保存工程文件</a></nav>'''
+    if featured:
+        return f'''<article class="intro"><div><strong>入门示例 · {name}</strong>
+<h2>让围巾摆动，<span>导出 Spine 4.2 动画</span></h2>
+<p>打开编辑器，点击顶部「导出动画」。</p>
+<p><b>逐帧保真</b>　保留每帧画面和透明度。</p>
+<p><b>可编辑骨架</b>　在 Spine 调整部件与关键帧。</p>
+{links}</div>{art}</article>'''
+    return f'''<article><div class="identity">{art}<div><h3>{name}</h3><p>{subject}</p></div></div>{links}</article>'''
+
+
 def landing(root,title,entries):
-    cards=[]
-    for p in entries:
-        folder='projects/'+p['id'];label=html.escape(p['title'])
-        cards.append(f'<section><h2>{label}</h2><nav><a href="{folder}/editor.html">打开编辑器</a> · <a href="{folder}/player.html">播放动画</a> · <a href="{folder}/project.svgrig.json" download>保存工程文件</a></nav></section>')
-    heading=html.escape(title)
-    (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title><style>
-body{{margin:clamp(2rem,8vw,7rem) auto;padding:0 1.5rem;max-width:52rem;color:#292d2c;background:#f7f6f2;font:1rem/1.65 system-ui,sans-serif}}h1{{line-height:1.15;font-size:clamp(2rem,5vw,3.5rem)}}section{{padding:.75rem 0 1.6rem;border-top:1px solid #c4c6c1}}h2{{font-size:1.25rem}}a{{color:#315d55}}a:focus-visible{{outline:2px solid currentColor}}
-summary{{cursor:pointer;color:#315d55;font-weight:600}}details{{margin-bottom:1.5rem}}textarea{{display:block;width:100%;box-sizing:border-box;min-height:8em;margin:.5rem 0 1rem;padding:.6rem;font:inherit}}
-</style><h1>{heading}</h1>{prompt_section(root)}{''.join(cards)}
-<p><a href="使用说明.txt">使用说明</a> · <a href="manifest.json">素材来源与校验清单</a> · <a href="source/LICENSE">代码许可</a> · <a href="source/docs/RIGHTS.md">素材与第三方声明</a></p></html>''',encoding='utf-8',newline='\n')
     first=entries[0]['id']
+    scarf=first=='neko' and any(a['file']=='assets/Chibi-Neko.svg' for a in entries[0]['assets'])
+    intro=project_card(entries[0],True) if scarf else ''
+    cards=''.join(project_card(p,False) for p in (entries[1:] if scarf else entries))
+    heading=html.escape(title)
+    label='更多示例工程' if scarf else '示例工程'
+    (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title>
+<style>{LANDING_STYLE}</style>
+<header><div><h1>{heading}</h1><a href="使用说明.txt">使用说明</a></div></header>
+<main>{intro}{prompt_section(root)}
+{f'<h2>{label}</h2>' if cards else ''}<div class="projects">{cards}</div>
+<aside><b>已有视频或 GIF？</b> 在 Windows 双击包内的「成片转Spine.cmd」可转换为逐帧版。所需环境见<a href="使用说明.txt">使用说明</a>。网页内导出工程无需安装工具。</aside></main>
+<footer><a href="manifest.json">素材来源与校验清单</a><a href="source/LICENSE">代码许可</a><a href="source/docs/RIGHTS.md">素材与第三方声明</a></footer></html>''',encoding='utf-8',newline='\n')
     (root/'使用说明.txt').write_text(f'''{title}
 
 解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
 
 智能体拆图、绑定与补画的提示词见 source/{AI_GUIDE}。可以将 source/svg-live2d 整个目录复制到项目的 .agents/skills/ 下，也可直接请智能体读取 source/svg-live2d/SKILL.md。请保留 source/studio 供工程命令使用。六图脚本使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
+
+编辑器顶部的「导出动画」支持 Spine 4.2 逐帧保真与可编辑骨架。解压导出包后，在 Spine 中选择「导入数据」，打开 skeleton.json，保留同级 images 文件夹。
+
+已有 MP4、WebM、GIF 或 Studio PNG 序列 ZIP 时，在 Windows 双击「成片转Spine.cmd」选择文件，或直接将文件拖到该入口。拖入时在原文件旁生成 .spine-frames.zip，不覆盖已有文件。成片只保留逐帧画面，不含骨架控制器和音轨。命令入口需要 Python 3.11+、Pillow、Node.js 22+，选取文件需要 Tk，视频和 GIF 还需要 FFmpeg 与 ffprobe。网页中的工程导出无需这些依赖。
 
 程序化编辑使用 Node.js 22 或更新版本。以下命令可在解压目录运行。
 node source/studio/cli.mjs info projects/{first}/project.svgrig.json

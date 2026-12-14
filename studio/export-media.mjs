@@ -8,10 +8,15 @@ import {exportSpineRig} from './spine-rig.mjs';
 export const isSpineExport=format=>format==='spine-frames'||format==='spine-rig';
 export const isSequence=format=>format==='png-sequence'||format==='gif'||isSpineExport(format);
 
-export function exportSamples(duration,{start=0,end=duration,fps=24,includeEnd=false}={}) {
+export function exportCount(duration,{start=0,end=duration,fps=24,includeEnd=false}={}) {
   if(![start,end,fps].every(Number.isFinite)||start<0||end>duration||end<=start||fps<=0||typeof includeEnd!=='boolean')throw Error('时间区间或帧率无效');
   const raw=(end-start)*fps,count=Math.ceil(raw-8*Number.EPSILON*Math.max(1,raw))+(includeEnd?1:0);
   if(count<1||count>65534)throw Error('请选择共 1–65534 帧的导出区间');
+  return count;
+}
+
+export function exportSamples(duration,options={}) {
+  const count=exportCount(duration,options),{start=0,end=duration,fps=24,includeEnd=false}=options;
   return Array.from({length:count},(_,i)=>includeEnd&&i===count-1?end:start+i/fps);
 }
 

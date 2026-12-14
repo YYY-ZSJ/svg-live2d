@@ -102,6 +102,7 @@ def verify(out, source, report):
             raise ValueError(f'缺少必要的 Node 检查 {required}')
     report['node'] = check_node(run('node', ['node', '--test', '--test-concurrency=4', '--test-reporter=tap', *tests]))
     run('vector-import', [*PYTHON, 'studio/test_vector_diagnostics_ui.py'])
+    run('spine-export', [*PYTHON, '-m', 'unittest', 'discover', '-s', 'studio', '-p', 'test_spine*.py'])
     run('bound-contour', [*PYTHON, 'studio/reproduce_bound_contour.py', out / 'bound-contour.json'])
     split = read(out / 'bound-contour.json')
     if (len(split['bound']) != 6 or any(f['max'] for f in split['bound'])

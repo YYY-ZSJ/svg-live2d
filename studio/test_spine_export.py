@@ -53,6 +53,32 @@ class SpineExportTest(unittest.TestCase):
             self.assertEqual(page.evaluate("studio.snapshot().source"), original["source"])
             self.assertEqual(page.evaluate("studio.snapshot().revision"), original["revision"])
 
+    def test_export_shortcut(self):
+        project = HERE / "examples/export-evidence/sleeve.svgrig.json"
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as api, browser_for(api) as browser:
+            html = Path(tmp) / "editor.html"
+            pack(project, html, "editor")
+            page = open_page(browser, html, (1250, 820), False)
+            page.locator("#openExport").click()
+            self.assertEqual(page.locator('[data-ex=format]').input_value(), "spine-frames")
+            page.locator('[data-format=spine-rig]').click()
+            page.locator('[data-ex=fps]').fill("8")
+            self.assertIn("8 帧", page.locator('[data-ex=estimate]').inner_text())
+            for width in (768, 375, 320):
+                page.set_viewport_size({"width": width, "height": 720})
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth===innerWidth"))
+                self.assertTrue(page.locator('[data-ex=save]').is_visible())
+            with page.expect_download() as result:
+                page.locator('[data-ex=save]').click()
+            self.assertTrue(result.value.suggested_filename.endswith(".spine-rig.zip"))
+            page.keyboard.press("Escape")
+            page.locator("#toolSearch").fill("Spine")
+            page.locator("#toolSearch").press("Enter")
+            self.assertTrue(page.locator('[data-ex=format]').is_visible())
+            pack(project, html, "player")
+            page.reload()
+            self.assertFalse(page.locator("#openExport").is_visible())
+
     def test_packed_player(self):
         with tempfile.TemporaryDirectory() as tmp:
             html = Path(tmp) / "player.html"

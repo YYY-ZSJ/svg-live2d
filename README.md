@@ -4,6 +4,8 @@
 
 把一张角色立绘画成能动的分层 SVG。你可以在 Studio 里改一根发丝的曲线、给手臂设定转轴，再把同一段表演导出为 MP4 和循环 GIF。
 
+**[下载 Studio](#downloads)** · [导出到 Spine 4.2](#spine)
+
 ## 跟做一次 · 让 Chibi Neko 的围巾摆动
 
 | 原始 SVG | 两秒循环 | 改色并重新打开 |
@@ -14,19 +16,34 @@
 
 **[从原画到改稿，跟做七步](examples/chibi-neko/README.md)** · [原画](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) · [可编辑工程](studio/examples/creation-evidence/stilg4r.svgrig.json) · [完整 MP4](studio/examples/creation-evidence/stilg4r.mp4) · [重放脚本](studio/examples/creation-evidence/stilg4r-script.json)
 
+<a name="spine"></a>
+
+## 把围巾动画带进 Spine 4.2
+
+打开上面的可编辑工程，点击顶部「导出动画」。要保留每帧的完整画面，选「逐帧保真」。要在 Spine 里调整围巾动作，选「可编辑骨架」。点击「导出文件」，解压后在 Spine 中导入 `skeleton.json`。
+
+<details>
+<summary>查看新版导出界面</summary>
+
+[<img src="examples/chibi-neko/studio-spine.png" width="820" alt="Chibi Neko 工程中的逐帧保真与可编辑骨架导出选项">](examples/chibi-neko/studio-spine.png)
+
+</details>
+
+右侧「导出画面与动画」也能导出这两种 ZIP。已有 MP4、WebM、GIF 或 Studio PNG 序列可用命令行转为逐帧版，Windows 用户也可将文件拖到 Studio 包内的 `成片转Spine.cmd`。 [查看命令、导入步骤与保真范围](studio/export.md#spine)
+
 <a name="downloads"></a>
 
 ## 下载与安装
 
 | 用途 | 入口 | 打开方式 |
 | --- | --- | --- |
-| 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) · 2026-12-14.1 | 解压全部文件，用桌面 Chrome 或 Edge 打开 `index.html`。内含七个角色和围巾教程素材 |
+| 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | 解压全部文件，用桌面 Chrome 或 Edge 打开 `index.html`。内含七个角色和围巾教程素材 |
 | Studio 开发验证版 | [通过检查的构建](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | 登录 GitHub，选最新成功的 main 运行，下载 `studio-creator-…`。解压后用 Chrome 或 Edge 打开 `index.html` |
-| 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip) · 2026-12-14.1 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
+| 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
 | Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
 | 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
 
-开发验证包保留 14 天，过期可从源码生成。正式版请看[发行说明与文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1)。离线页面不调用 AI。
+开发验证包保留 14 天，过期可从源码生成。正式版请看[发行说明与文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2)。离线页面不调用 AI。
 
 [本地打包](studio/release.md) · [作品版本与导出](workflow/README.md) · [当前 Skill 源码](svg-live2d/) · [MIT 代码许可](LICENSE) · [素材与第三方声明](docs/RIGHTS.md) · [历史七角色体验版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
