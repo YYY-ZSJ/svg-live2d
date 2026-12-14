@@ -71,6 +71,8 @@ def run():
         # Relocate the original resource; neither testing nor restaging can resolve its old path.
         (assets/'角色.png').rename(tmp/'原附件.png')
         report=verify(archive);dest=tmp/'解压后';dest.mkdir();validate_zip(archive,dest)
+        for notice in ('LICENSE','docs/RIGHTS.md'):
+            assert (dest/'source'/notice).read_bytes()==(HERE.parent/notice).read_bytes(),notice
         check_skill_links(dest)
         check_binding_example(dest,tmp)
         audit=subprocess.run(['node',str(dest/'source/studio/cli.mjs'),'diagnostics',str(dest/'projects/relative-image/project.svgrig.json'),'--pure-vector'],capture_output=True,text=True,encoding='utf-8')

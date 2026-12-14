@@ -1,5 +1,7 @@
 # 离线发行
 
+第一次使用可直接下载 [Studio 2026-12-14.1](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) 或[独立 Skill](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip)。[发行说明与 SHA-256](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1)列出两份附件。Studio 包内的 `projects/neko/assets/` 附有[围巾教程](https://github.com/YYY-ZSJ/svg-live2d/tree/2026-12-14.1/examples/chibi-neko)的原画、工程、重放脚本和成片。自有代码按 `source/LICENSE` 中的 MIT 条款发布，素材与其他组件见 `source/docs/RIGHTS.md`。
+
 ## 从当前源码打包
 
 在仓库根目录用 Python 3.11+ 和 Node.js 22+ 运行以下命令。输出使用新文件名，避免覆盖历史包。
@@ -39,7 +41,7 @@ python -B -X utf8 studio/verify_release.py ../studio-verified
 
 用 Python 3.11+ 和 Node.js 22+ 将一个或多个工程打进同一份 ZIP。解压后双击 `index.html` 可以选择不同角色的编辑器或播放器。离线页面使用原生 ES 模块，已在 Chrome 验证。保存的 JSON 工程可再次编辑。
 
-当前试用包基于 `3f04c9e` 的独立快照。解压后打开 `index.html`。七份工程的填充或描边编辑、三个时刻的成品、编辑器撤销重做、下载重开和独立播放器均在断网条件下核验。随包源码可逐字节重建十四个入口。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip) · [离线核验、公开下载摘要和版本](examples/export-evidence/creator-release7-contours.json) · [前版七角色验收](examples/export-evidence/creator-release7.json) · [前版五角色验收](examples/export-evidence/creator-release5.json)
+历史试用包基于 `3f04c9e` 的独立快照。解压后打开 `index.html`。七份工程的填充或描边编辑、三个时刻的成品、编辑器撤销重做、下载重开和独立播放器均在断网条件下核验。随包源码可逐字节重建十四个入口。[下载七角色 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip) · [离线核验、公开下载摘要和版本](examples/export-evidence/creator-release7-contours.json) · [前版七角色验收](examples/export-evidence/creator-release7.json) · [前版五角色验收](examples/export-evidence/creator-release5.json)
 
 `profile.json` 中的文件路径相对清单所在目录解析，也可写绝对路径。每个工程给出在发行包内部使用的独立 ID、素材来源与已有许可说明。`assets` 可选，列出的文件随包提供。
 

@@ -85,6 +85,7 @@ def pack_project(root,base,entry,slug):
 
 def copy_source(root):
     target=root/'source'/'studio';target.mkdir(parents=True)
+    shutil.copyfile(HERE.parent/'LICENSE',target.parent/'LICENSE')
     skill=HERE.parent/'svg-live2d'
     for pattern in ('SKILL.md','references/*.md','references/*.png','references/甘多拉/*.jpg',
                     'references/甘多拉/*.png','references/甘多拉/*.gif','scripts/*.py',
@@ -147,7 +148,7 @@ def landing(root,title,entries):
 body{{margin:clamp(2rem,8vw,7rem) auto;padding:0 1.5rem;max-width:52rem;color:#292d2c;background:#f7f6f2;font:1rem/1.65 system-ui,sans-serif}}h1{{line-height:1.15;font-size:clamp(2rem,5vw,3.5rem)}}section{{padding:.75rem 0 1.6rem;border-top:1px solid #c4c6c1}}h2{{font-size:1.25rem}}a{{color:#315d55}}a:focus-visible{{outline:2px solid currentColor}}
 summary{{cursor:pointer;color:#315d55;font-weight:600}}details{{margin-bottom:1.5rem}}textarea{{display:block;width:100%;box-sizing:border-box;min-height:8em;margin:.5rem 0 1rem;padding:.6rem;font:inherit}}
 </style><h1>{heading}</h1>{prompt_section(root)}{''.join(cards)}
-<p><a href="使用说明.txt">使用说明</a> · <a href="manifest.json">素材来源与校验清单</a></p></html>''',encoding='utf-8',newline='\n')
+<p><a href="使用说明.txt">使用说明</a> · <a href="manifest.json">素材来源与校验清单</a> · <a href="source/LICENSE">代码许可</a> · <a href="source/docs/RIGHTS.md">素材与第三方声明</a></p></html>''',encoding='utf-8',newline='\n')
     first=entries[0]['id']
     (root/'使用说明.txt').write_text(f'''{title}
 

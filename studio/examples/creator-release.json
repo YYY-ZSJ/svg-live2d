@@ -8,7 +8,15 @@
       "project": "posed-edit-evidence/nested/g3956/character.svgrig.json",
       "source": "Stilg4r 的完整原生 SVG。动作中可点选围巾底色并编辑源节点。",
       "license": "CC0 1.0, https://openclipart.org/detail/172524/chibi-neko",
-      "assets": ["holdout/cohort-5/stilg4r/Chibi-Neko.svg","posed-edit-evidence/nested/g3956/checks.json","export-evidence/scarf-orders/details.png"]
+      "assets": [
+        "holdout/cohort-5/stilg4r/Chibi-Neko.svg",
+        "posed-edit-evidence/nested/g3956/checks.json",
+        "export-evidence/scarf-orders/details.png",
+        "creation-evidence/stilg4r.svgrig.json",
+        "creation-evidence/stilg4r-script.json",
+        "creation-evidence/stilg4r.mp4",
+        "creation-evidence/stilg4r-motion.png"
+      ]
     },
     {
       "id": "kimono",

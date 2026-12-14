@@ -4,27 +4,39 @@
 
 一枚のキャラクターイラストを、パーツごとに動かせる SVG に描き起こします。毛束一本のカーブや肘の支点を調整し、同じ動きを MP4 とループ GIF に書き出せます。
 
-## 『ゼンレスゾーンゼロ』千夏 · 6秒のループ
+## Chibi Neko のマフラーを揺らしてみよう
 
-[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏が少し前に傾き、両手を重ねたまま肘を曲げる。背中の翼が揺れる">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同じ場面の拡大。指先の動き、まばたき、毛束と一緒に揺れるヘアピン">](examples/previews/sunna-v14-detail.gif?raw=true)
+| 元の SVG | 2 秒のループ | 色を変えて再度開いた状態 |
+| :---: | :---: | :---: |
+| [<img src="studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg" width="205" alt="Chibi Neko · 元の SVG">](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) | [<img src="examples/chibi-neko/scarf.gif" width="205" alt="Chibi Neko · 2 秒のループ">](studio/examples/creation-evidence/stilg4r.mp4) | [<img src="examples/chibi-neko/reopened.png" width="205" alt="Chibi Neko · 色を変えて再度開いた状態">](examples/chibi-neko/README.md) |
 
-全体では重心の移動と翼の揺れを、拡大では肘から指先までの動きを見比べてください。両手を重ねたまま腕が上下し、ヘアピンはそれぞれが留めている毛束に沿って動きます。
+首元は固定したまま、マフラーの先と一緒に縞模様、影、輪郭が動きます。縞を緑色に変えて保存し、開き直して左右の振れ幅を確認しましょう。
 
-**[高画質 MP4 を見る](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [フルサイズの GIF を開く](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+**[7 ステップの制作例（中国語）](examples/chibi-neko/README.md)** · [原画](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) · [編集用プロジェクト](studio/examples/creation-evidence/stilg4r.svgrig.json) · [MP4](studio/examples/creation-evidence/stilg4r.mp4) · [再現スクリプト](studio/examples/creation-evidence/stilg4r-script.json)
 
-## 使い始める
+<a name="downloads"></a>
 
-- **ブラウザーで Studio を試す** — ZIP をすべて展開し、デスクトップ版 Chrome または Edge で `index.html` を開きます。キャラクターを選ぶと編集や再生ができます。 [キャラクター7体のオフライン体験版をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
-- **Windows で動画を書き出す** — 展開して `svg-live2d.cmd` を起動します。パーツ分けの確認、原稿のチェック、動画の書き出しに使う Python、Node.js、Chromium、FFmpeg が同梱されています。 [Windows x64 ポータブルツールキットをダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
-- **Codex でスキルを使う** — `svg-live2d/` フォルダーごとプロジェクトの `.agents/skills/` にコピーします。チャットにイラストを添付して `$svg-live2d` を呼び出します。 [現行版のスキルフォルダーを開く](svg-live2d)
+## ダウンロードと設定
 
-> $svg-live2d でこの立ち絵を6秒のループにしてください。毛束ごとに揺れるタイミングをずらし、ヘアピンは毛束に追従させてください。まずはパーツ分けを確認したいです。
+| 用途 | 入手先 | 最初の操作 |
+| --- | --- | --- |
+| Studio 正式版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) · 2026-12-14.1 | すべて展開して Chrome または Edge で `index.html` を開きます。7 体のキャラクターとマフラーの作例素材を収録。 |
+| Studio 開発検証版 | [検証済みビルド](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub にログインし、main の最新の成功した実行から `studio-creator-…` を取得。展開後、Chrome または Edge で `index.html` を開きます。 |
+| AI スキル単体 | [スキルの ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip) · 2026-12-14.1 | 展開した `svg-live2d/` を `.agents/skills/` にコピーし、Codex で `$svg-live2d` を呼び出します。 |
+| Windows x64 ポータブル版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 展開後に `svg-live2d.cmd doctor` を実行。Python、Node.js、Chromium、FFmpeg が同梱されています。 |
+| 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | 「打开 SVG 或工程」で `projects/neko/assets/stilg4r.svgrig.json` を開きます。 |
+
+[リリース情報とチェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1) · 開発検証版の保存期間は 14 日です。オフラインページは AI サービスに接続しません。
+
+[ローカルでのビルド](studio/release.md) · [作品管理と出力](workflow/README.md) · [スキルのソース](svg-live2d/) · [コードの MIT ライセンス](LICENSE) · [素材と第三者の権利](docs/RIGHTS.md) · [過去の 7 キャラクター体験版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
 ### パーツ分けや動きの設定をエージェントに任せる
 
+> $svg-live2d でこの立ち絵を6秒のループにしてください。毛束ごとに揺れるタイミングをずらし、ヘアピンは毛束に追従させてください。まずはパーツ分けを確認したいです。
+
 レイヤー分けした SVG や保存済みの `.svgrig.json` を渡して、動かす場所と固定する場所を伝えます。画像を読み、ローカルのファイルやツールを扱えるエージェントが、素材や関節を見分けて動きを設定し、毛束の分岐、手の後ろを通る髪、半透明の布を確認します。事前のマスク作成やモデルの重みの用意は不要です。
 
-上のダウンロードは `3f04c9e` の体験版です。現行版の[ビルド手順](studio/release.md)、[4 種類の依頼文](svg-live2d/references/07_AI拆分与补画提示词.md)、[設定と動作確認の例](svg-live2d/references/08_智能体绑定与复查.md)もご覧ください。オフラインページ自体は AI サービスに接続しません。
+現行版の[ビルド手順](studio/release.md)、[4 種類の依頼文](svg-live2d/references/07_AI拆分与补画提示词.md)、[設定と動作確認の例](svg-live2d/references/08_智能体绑定与复查.md)もご覧ください。
 
 ## Studio で編集できるもの
 
@@ -37,6 +49,14 @@
 - **保存と書き出し** — `.svgrig.json` には SVG の原稿、リグ、動きが保存されます。開き直して編集や取り消し・やり直しができます。単体で開ける HTML エディターやプレーヤーのほか、透過 PNG、PNG 連番、GIF、MP4 に書き出せます。
 
 ## そのほかの作例
+
+### 『ゼンレスゾーンゼロ』千夏 · 6秒のループ
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏が少し前に傾き、両手を重ねたまま肘を曲げる。背中の翼が揺れる">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同じ場面の拡大。指先の動き、まばたき、毛束と一緒に揺れるヘアピン">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+全体では重心の移動と翼の揺れを、拡大では肘から指先までの動きを見比べてください。両手を重ねたまま腕が上下し、ヘアピンはそれぞれが留めている毛束に沿って動きます。
+
+**[高画質 MP4 を見る](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [フルサイズの GIF を開く](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
 | レッドアイズのドラゴン | ナズーリン | ピンク髪の少女 |
 | :---: | :---: | :---: |

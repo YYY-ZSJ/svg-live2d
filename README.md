@@ -4,25 +4,35 @@
 
 把一张角色立绘画成能动的分层 SVG。你可以在 Studio 里改一根发丝的曲线、给手臂设定转轴，再把同一段表演导出为 MP4 和循环 GIF。
 
-## 《绝区零》千夏 · 六秒循环
+## 跟做一次 · 让 Chibi Neko 的围巾摆动
 
-[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏轻轻前倾，交叠的双手随手肘起落，身后的翅膀摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同一段表演的局部，能看到指尖、眨眼和发夹的运动">](examples/previews/sunna-v14-detail.gif?raw=true)
+| 原始 SVG | 两秒循环 | 改色并重新打开 |
+| :---: | :---: | :---: |
+| [<img src="studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg" width="205" alt="Chibi Neko · 原始 SVG">](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) | [<img src="examples/chibi-neko/scarf.gif" width="205" alt="Chibi Neko · 两秒循环">](studio/examples/creation-evidence/stilg4r.mp4) | [<img src="examples/chibi-neko/reopened.png" width="205" alt="Chibi Neko · 改色并重新打开">](examples/chibi-neko/README.md) |
 
-全幅画面能看到身体重心和双翼的变化，特写里可以看清肩、肘和指尖。两只手在胸前保持交叠，发夹跟着各自夹住的发束摆动。
+围巾的条纹、阴影和轮廓跟着垂端摆动，颈圈保持原位。试着把条纹改成绿色，保存工程后再看两个摆动极限。
 
-**[观看高清 MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [打开完整 GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+**[从原画到改稿，跟做七步](examples/chibi-neko/README.md)** · [原画](studio/examples/holdout/cohort-5/stilg4r/Chibi-Neko.svg) · [可编辑工程](studio/examples/creation-evidence/stilg4r.svgrig.json) · [完整 MP4](studio/examples/creation-evidence/stilg4r.mp4) · [重放脚本](studio/examples/creation-evidence/stilg4r-script.json)
 
-## 从这里开始
+<a name="downloads"></a>
 
-- **接着修改已有作品** — 在源码仓库运行 `python build.py status` 查看版本，按需预览局部关键帧、生成离线页面与 MP4、GIF。重新构建会复用已核验的产物。[查看工作流与命令](workflow/README.md)
+## 下载与安装
 
-- **在浏览器试用 Studio** — 用桌面 Chrome 或 Edge 打开解压后的 `index.html`。需要智能体绑定和试摆时，使用[当前源码与打包说明](studio/release.md)。[历史七角色演示包（3f04c9e）](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)可直接体验编辑和播放。
-- **在 Windows 制作成片** — 解压后运行 `svg-live2d.cmd`。包内含 Python、Node.js、Chromium 和 FFmpeg，可生成拆分图、审核画稿并导出动画。 [下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
-- **在 Codex 中使用技能** — 将整个 `svg-live2d/` 目录复制到项目的 `.agents/skills/` 下。附上立绘，在对话中调用 `$svg-live2d`。 [打开当前版技能目录](svg-live2d)
+| 用途 | 入口 | 打开方式 |
+| --- | --- | --- |
+| 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d-studio.zip) · 2026-12-14.1 | 解压全部文件，用桌面 Chrome 或 Edge 打开 `index.html`。内含七个角色和围巾教程素材 |
+| Studio 开发验证版 | [通过检查的构建](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | 登录 GitHub，选最新成功的 main 运行，下载 `studio-creator-…`。解压后用 Chrome 或 Edge 打开 `index.html` |
+| 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.1/svg-live2d.zip) · 2026-12-14.1 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
+| Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
+| 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
 
-> 用 $svg-live2d 把这张立绘做成六秒循环。发束错开摆动，发夹跟随头发，让我先看拆分图。
+开发验证包保留 14 天，过期可从源码生成。正式版请看[发行说明与文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.1)。离线页面不调用 AI。
+
+[本地打包](studio/release.md) · [作品版本与导出](workflow/README.md) · [当前 Skill 源码](svg-live2d/) · [MIT 代码许可](LICENSE) · [素材与第三方声明](docs/RIGHTS.md) · [历史七角色体验版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
 ### 把拆分、绑定和补画交给智能体
+
+> 用 $svg-live2d 把这张立绘做成六秒循环。发束错开摆动，发夹跟随头发，让我先看拆分图。
 
 附上原画、分层 SVG 或保存的 `.svgrig.json`，说清要动和要保持静止的地方。智能体读图判断材质和肢体归属、找支点、建立绑定，再试摆检查分叉发束、穿过手背的头发和半透明衣料。你无需预先标注部件或安装识别模型。智能体需要能读图、操作文件和运行本地工具。离线首页提供提示词，页面本身不调用 AI。
 
@@ -44,6 +54,14 @@
 - **工程与交付** — `.svgrig.json` 保存 SVG 源图层、绑定和动作，可重开、撤销和重做。工程可打包成离线 HTML 编辑器或播放器，也可导出透明 PNG、PNG 序列、GIF 或 MP4。
 
 ## 更多动画与制作案例
+
+### 《绝区零》千夏 · 六秒循环
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏轻轻前倾，交叠的双手随手肘起落，身后的翅膀摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同一段表演的局部，能看到指尖、眨眼和发夹的运动">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+全幅画面能看到身体重心和双翼的变化，特写里可以看清肩、肘和指尖。两只手在胸前保持交叠，发夹跟着各自夹住的发束摆动。
+
+**[观看高清 MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [打开完整 GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
 | 真红眼超越黑龙 | 娜兹玲 | 亚美子 |
 | :---: | :---: | :---: |
