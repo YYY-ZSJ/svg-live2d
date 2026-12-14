@@ -14,6 +14,8 @@
 
 ## 从这里开始
 
+- **接着修改已有作品** — 在源码仓库运行 `python build.py status` 查看版本，按需预览局部关键帧、生成离线页面与 MP4、GIF。重新构建会复用已核验的产物。[查看工作流与命令](workflow/README.md)
+
 - **在浏览器试用 Studio** — 用桌面 Chrome 或 Edge 打开解压后的 `index.html`。需要智能体绑定和试摆时，使用[当前源码与打包说明](studio/release.md)。[历史七角色演示包（3f04c9e）](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)可直接体验编辑和播放。
 - **在 Windows 制作成片** — 解压后运行 `svg-live2d.cmd`。包内含 Python、Node.js、Chromium 和 FFmpeg，可生成拆分图、审核画稿并导出动画。 [下载 Windows x64 便携工具集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip)
 - **在 Codex 中使用技能** — 将整个 `svg-live2d/` 目录复制到项目的 `.agents/skills/` 下。附上立绘，在对话中调用 `$svg-live2d`。 [打开当前版技能目录](svg-live2d)
