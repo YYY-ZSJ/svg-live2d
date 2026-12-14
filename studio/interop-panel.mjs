@@ -23,7 +23,10 @@ export function mountInteropPanel({host,model,dispatch,notify,saveAs}) {
     b.onclick=async()=>{try{const result=await run();report.textContent=JSON.stringify(result.report,null,2);}catch(e){notify(e.message);}};
   }
   const invalidate=()=>{pending=null;report.textContent='';};
-  type.onchange=invalidate;input.onchange=invalidate;config.oninput=invalidate;
+  const hint=add('p','需要带贴图的 Spine 动画包时，请打开「导出画面与动画」，选择逐帧保真或可编辑骨架。');
+  hint.hidden=true;
+  type.onchange=()=>{invalidate();hint.hidden=type.value!=='spine-4.2';};
+  input.onchange=invalidate;config.oninput=invalidate;
   button('检查可转换内容',async()=>{pending=null;pending=await prepare();return pending;});
   button('导入到工程',async()=>{const r=pending??await prepare();await dispatch(r.command);pending=null;return r;});
   button('导出外部 JSON',()=>{

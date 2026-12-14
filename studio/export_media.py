@@ -1,4 +1,4 @@
-"""Export a portable SVG pose, RGBA PNG, numbered PNG ZIP or animated GIF from the live Studio renderer."""
+"""导出姿态、帧序列、音视频和 Spine 4.2 动画包。成片可通过 --format spine-frames 转换。"""
 import argparse
 import base64
 import hashlib
@@ -38,12 +38,27 @@ def display_export_url(page, display, options):
 
 def export(project,output,options):
     options=dict(options);rasterizer=options.get('rasterizer')
-    raster=options['format'] in ('png','png-sequence','gif','mp4')
+    if options['format'] in ('spine-frames','spine-rig'):
+        from spine_media import FINISHED_FORMATS, export_finished
+        if Path(project).suffix.lower() in FINISHED_FORMATS:
+            if options['format']=='spine-rig':
+                raise ValueError('成片不含原始骨骼，请选择 spine-frames 或提供 .svgrig.json 工程')
+            if options.keys()-{'format'}:
+                raise ValueError('成片转换保留源尺寸与时间，请去掉额外的导出选项')
+            return export_finished(Path(project),Path(output))
+    raster=options['format'] in ('png','png-sequence','gif','mp4','spine-frames','spine-rig')
     if rasterizer is not None and (not raster or rasterizer not in ('canvas','tiled','display')):
         raise ValueError('仅栅格画面可选择光栅方式')
     project=Path(project).resolve(strict=True);output=Path(output).resolve()
     if output.exists():raise FileExistsError(f'输出已存在，请另选文件名：{output}')
-    data=project.read_bytes();model=json.loads(data.decode('utf-8-sig'));collect(model,project,[])
+    data=project.read_bytes()
+    if project.suffix.lower()=='.html' and options['format'] in ('spine-frames','spine-rig'):
+        # Read only the embedded Studio data. Never load or execute the supplied HTML.
+        _,marker,tail=data.partition(b'<script type="application/json" id="project">')
+        payload,close,_=tail.partition(b'</script>')
+        if not marker or not close:raise ValueError('未找到 Studio 离线 HTML 内嵌工程')
+    else:payload=data
+    model=json.loads(payload.decode('utf-8-sig'));collect(model,project,[])
     if options['format'] in ('png','svg') and not any(options.get(key) is not None for key in ('time','pose')):
         workspace=model.get('workspace',{})
         if workspace.get('mode')=='animation':options['time']=workspace.get('time',0)
@@ -76,7 +91,7 @@ def export(project,output,options):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('project',type=Path);p.add_argument('output',type=Path)
-    p.add_argument('--format',choices=('png','svg','png-sequence','gif','wav','mp4'));p.add_argument('--width',type=int);p.add_argument('--height',type=int)
+    p.add_argument('--format',choices=('png','svg','png-sequence','gif','wav','mp4','spine-frames','spine-rig'));p.add_argument('--width',type=int);p.add_argument('--height',type=int)
     p.add_argument('--view',type=float,nargs=4,metavar=('X','Y','WIDTH','HEIGHT'))
     p.add_argument('--rasterizer',choices=('tiled','canvas','display'),help='默认 display 使用本机舞台合成，tiled 与便携网页相同，canvas 复现原来的整画布光栅化')
     still=p.add_mutually_exclusive_group();still.add_argument('--time',type=float);still.add_argument('--pose',type=json.loads)

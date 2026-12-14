@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 HIYORI = "https://raw.githubusercontent.com/Live2D/CubismWebSamples/b1de66b0b1f1cb881d95fb6158622aeb6a2827bd/Samples/Resources/Hiyori/Hiyori.cdi3.json"
 COIN = "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples/coin/export/coin-pro.json"
 SDK = "https://registry.npmjs.org/@esotericsoftware/spine-core/-/spine-core-4.2.22.tgz"
+SDK_SHA512 = "/VFZ5NwHm3ZEpUK7/PR+7TUMfh6R+ZqmUF529pCfz0fQnX98ILtSlo1HZBBLmFuRrIkPEszxuC94uwhkj/IKJA=="
 
 
 def asset(url, name, digest, local):
@@ -31,7 +32,7 @@ def asset(url, name, digest, local):
 def run(work, local):
     d = json.loads(asset(HIYORI, "hiyori.json", "0fc3fc76b7a68136056c8832c930c8af9f93899f359eded7349b481ea2342d03", local))
     spine = json.loads(asset(COIN, "coin.json", "cc9b13d9a2fc4af455dac45c538ced90713939696433bf87b564b60d39f16008", local))
-    sdk = asset(SDK, "spine-core.tgz", "/VFZ5NwHm3ZEpUK7/PR+7TUMfh6R+ZqmUF529pCfz0fQnX98ILtSlo1HZBBLmFuRrIkPEszxuC94uwhkj/IKJA==", local)
+    sdk = asset(SDK, "spine-core.tgz", SDK_SHA512, local)
     with tarfile.open(fileobj=io.BytesIO(sdk), mode="r:gz") as archive:
         archive.extractall(work, filter="data")
 

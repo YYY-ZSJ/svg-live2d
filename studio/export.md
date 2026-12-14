@@ -1,6 +1,6 @@
 # 导出姿态与动画
 
-编辑器的「导出画面与动画」可以下载当前姿态或指定时刻的透明 PNG、独立姿态 SVG、带清单的 PNG 帧序列 ZIP 和动画 GIF。选择序列格式后填写秒数范围、帧率、画幅以及是否额外保留终点。导出在独立的工程快照和指定画幅中求值，原窗口的时间指针、选择、撤销记录和 SVG 编辑源可以继续使用。
+编辑器的「导出画面与动画」可以下载透明 PNG、姿态 SVG、PNG 帧序列、动画 GIF、WAV 和 [Spine 4.2 动画包](#spine)。选择序列格式后填写秒数范围、帧率、画幅以及是否额外保留终点。导出在独立的工程快照和指定画幅中求值，原窗口的时间指针、选择、撤销记录和 SVG 编辑源可以继续使用。
 
 ```powershell
 node studio/cli.mjs export-media studio/examples/mouse-head.svgrig.json ./mouse-pose.png --width 276 --view 240 170 552 400 --time 1.02
@@ -10,7 +10,7 @@ node studio/cli.mjs export-media studio/examples/export-evidence/sleeve.svgrig.j
 node studio/cli.mjs svg studio/examples/export-evidence/sleeve.svgrig.json ./editable-source.svg
 ```
 
-本地命令依赖 Node、Python、Playwright 与 Chrome，输出写入临时目录后一次发布。目标文件名已存在时会报错。离线 HTML 执行四种导出均使用浏览器内置能力和包内代码。原有的 `node studio/cli.mjs render 工程 影片.mp4 --fps 24` 使用 FFmpeg 编码 H.264。静态画面使用 RGBA；只有源图或显示部件绘制的背景才携带颜色。
+本地命令依赖 Node、Python、Playwright 与 Chrome，输出写入临时目录后一次发布。目标文件名已存在时会报错。离线 HTML 使用浏览器内置能力和包内代码。原有的 `node studio/cli.mjs render 工程 影片.mp4 --fps 24` 使用 FFmpeg 编码 H.264。静态画面使用 RGBA，只有源图或显示部件绘制的背景才携带颜色。
 
 使用 `node studio/cli.mjs serve 工程.svgrig.json 4173` 启动本机 Studio。在浏览器打开终端给出的地址，「导出画面与动画」默认采用**本机舞台合成**。命令行 `export-media` 也默认使用这个方式。每一帧在禁止联网和脚本的独立 SVG 文档中按输出尺寸合成，再送入 PNG、帧序列、GIF 或视频编码器。当前姿态可包含尚在预览的改稿。文件命令省略姿态和时间时读取上次保存的姿态或动画停帧。输入 `--time` 可明确覆盖该时刻。
 
@@ -41,3 +41,40 @@ python -X utf8 studio/test_export_codec.py
 ```
 
 在 192×144 的四三角片曲面上，测试了现有路径、带变换的姿态、渐变、73% 不透明度、裁剪、遮罩和已登记的位图。独立打开姿态 SVG 后，输出和运行时的可见预乘 RGBA 逐像素相同。包含终点的 9 张 PNG 也逐像素相同。GIF 在 Pillow 独立解码为 8 帧，合计 1 秒，所有像素的二值 alpha 正确；不透明色的平均通道误差峰值约为 0.91/255。另用两张 256×160 的多色帧迫使 LZW 多次重置字典，在可精确表示的调色板内的解码结果与原 RGBA 完全相同。[可编辑衣料工程](examples/export-evidence/sleeve.svgrig.json) · [静态 SVG](examples/export-evidence/pose.svg) · [透明 PNG](examples/export-evidence/pose.png) · [帧序列](examples/export-evidence/frames.zip) · [GIF](examples/export-evidence/take.gif) · [数值记录](examples/export-evidence/media.json)
+
+<a id="spine"></a>
+## 把成品带进 Spine 4.2
+
+在 Studio 选择「打开 SVG 或工程」，打开 `.svgrig.json`，展开「导出画面与动画」。用同一画幅、时间区间和帧率分别导出以下两种 ZIP。做循环通常不用勾选终点帧，勾选后会把终点姿态额外保留一帧。
+
+| 输出 | 适合的用途 | 需要留意 |
+| --- | --- | --- |
+| 逐帧保真 `spine-frames` | 按时间切换完整 PNG，保留选定采样画面的颜色与透明度，包括遮挡、眼睑和材质结果 | 整幅画面共用一个插槽。每帧一张图，长动画和高分辨率会占用较多显存 |
+| 可编辑骨架 `spine-rig` | 独立部件 PNG、骨骼层级、插槽、变换和透明度关键帧。可映射的网格还会保留顶点权重与变形键 | 需要分层或绑定工程。约束和物理按采样结果写入，动态遮挡、裁剪、滤镜、材质、眼睑路径和换装控制可能有差异。查看清单的 `layers` 和 `warnings`，保留原工程 |
+
+分别解压到不同目录。在 Spine 4.2 主菜单选择「导入数据」，选 `skeleton.json`，保持缩放比例为 1。图像目录指向同级 `images/`，播放 `animation`。要继续编辑，可在 Spine 里保存为 `.spine` 工程。运行库加载同目录的 `skeleton.json` 和 `skeleton.atlas`，保留原目录结构。循环由播放器设置。包中不含音轨，需要时从 Studio 单独导出 WAV。
+
+### 命令行批量转换
+
+在仓库根目录运行以下命令。也可以将前两条的输入改为 Studio 打包的单文件 HTML，转换器只读取其中的工程快照。
+
+```powershell
+node studio/cli.mjs export-media studio/examples/creation-evidence/stilg4r.svgrig.json neko.frames.zip --format spine-frames --width 576 --height 640 --fps 12
+node studio/cli.mjs export-media studio/examples/creation-evidence/stilg4r.svgrig.json neko.rig.zip --format spine-rig --width 576 --height 640 --fps 12
+node studio/cli.mjs export-media studio/examples/creation-evidence/stilg4r.mp4 movie.frames.zip --format spine-frames
+node studio/cli.mjs export-media studio/examples/export-evidence/frames.zip sleeve.frames.zip --format spine-frames
+```
+
+已有 MP4、WebM、GIF 或 Studio PNG 序列 ZIP 时，只使用 `--format spine-frames`。已有成片使用其原始尺寸和逐帧时间，不接受另设帧率、区间或尺寸。PNG 序列需含原始 `frames.json`，贴图字节原样复制。视频与 GIF 需要 FFmpeg 和 ffprobe，透明 VP8/VP9 还需 libvpx。视频保留解码后的 8 位 RGBA，无法找回压缩前或 HDR 的原始信息，也无法从合成画面恢复被遮挡的部件与原始骨骼。
+
+### 自检
+
+```powershell
+python -B -X utf8 -m unittest discover -s studio -p "test_spine*.py"
+python -B -X utf8 studio/test_spine_package_official.py --online neko.frames.zip movie.frames.zip
+python -B -X utf8 studio/test_spine_package_official.py --online --project studio/examples/creation-evidence/stilg4r.svgrig.json neko.rig.zip
+```
+
+`--online` 下载并核对固定版本 Spine Core 4.2.22 的 SHA-512，验收时从临时目录读取。离线可改用 `--assets 目录` 提供相同的 `spine-core.tgz`。测试覆盖图集、附件、时间和几何数据，未在商业编辑器中验收。不同渲染器、过滤及色彩管理会影响最终显示。
+
+参考 [Spine 导入数据](https://zh.esotericsoftware.com/spine-import) · [JSON 格式](https://zh.esotericsoftware.com/spine-json-format) · [图集格式](https://esotericsoftware.com/spine-atlas-format)
