@@ -40,6 +40,7 @@
 | Studio 正式版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | すべて展開して Chrome または Edge で `index.html` を開きます。7 体のキャラクターとマフラーの作例素材を収録。 |
 | Studio 開発検証版 | [検証済みビルド](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub にログインし、main の最新の成功した実行から `studio-creator-…` を取得。展開後、Chrome または Edge で `index.html` を開きます。 |
 | AI スキル単体 | [スキルの ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 展開した `svg-live2d/` を `.agents/skills/` にコピーし、Codex で `$svg-live2d` を呼び出します。 |
+| MDPro3 召喚演出スキル | [ZIP をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/` に展開し、`$mdpro3-summon` で透過キャラクター、属性エフェクト、カード名、音声を MP4 に合成します。[導入とデモ（中国語）](mdpro3-summon/) |
 | Windows x64 ポータブル版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 展開後に `svg-live2d.cmd doctor` を実行。Python、Node.js、Chromium、FFmpeg が同梱されています。 |
 | 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | 「打开 SVG 或工程」で `projects/neko/assets/stilg4r.svgrig.json` を開きます。 |
 

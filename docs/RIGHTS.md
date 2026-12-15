@@ -4,9 +4,13 @@
 
 ## 项目代码、文档与 Skill
 
-自有程序代码采用 [MIT 许可证](https://github.com/YYY-ZSJ/svg-live2d/blob/main/LICENSE)，包括 Studio、工作流、工具集、Skill 脚本和模板中的自有代码。可以使用、修改、商用和再分发。分发代码副本或其中的重要部分时请保留版权与许可声明。Studio 包内见 `source/LICENSE`，独立 Skill 包内见 `svg-live2d/LICENSE`。
+自有程序代码采用 [MIT 许可证](https://github.com/YYY-ZSJ/svg-live2d/blob/main/LICENSE)，包括 Studio、工作流、工具集、Skill 脚本和模板中的自有代码。可以使用、修改、商用和再分发。分发代码副本或其中的重要部分时请保留版权与许可声明。Studio 包内见 `source/LICENSE`，独立 Skill 包内见 `svg-live2d/LICENSE` 或 `mdpro3-summon/LICENSE`。
 
 本次 MIT 授权范围仅限自有代码。文档、提示词、示例图稿、角色设计、动画成片、第三方组件和模型权重需按各自说明核对。未注明使用条件的内容请联系[维护者](https://github.com/YYY-ZSJ)确认。
+
+## MDPro3 召唤动画技能
+
+[独立技能](../mdpro3-summon/)中的星枭、属性底片与声音为本项目制作的演示素材，可在本技能中试跑和学习合成流程。随包索引记录卡号、名称、资源位置、文件摘要与时间点，供本地查找与兼容。游戏商标、卡图、原声、界面和资源包的权利仍归各自权利人。公开包不分发游戏素材。自行接入的文件与导出结果请按各自来源核对使用范围。
 
 ## 角色与制作案例
 

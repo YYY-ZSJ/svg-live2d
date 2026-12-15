@@ -40,6 +40,7 @@
 | Studio 정식 버전 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | 압축을 모두 풀고 Chrome이나 Edge에서 `index.html`을 여세요. 캐릭터 7종과 목도리 예제 자료가 포함됩니다. |
 | Studio 개발 검증판 | [검증된 빌드](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub에 로그인해 main에서 최근 성공한 실행의 `studio-creator-…`를 받으세요. 압축을 풀고 Chrome이나 Edge에서 `index.html`을 여세요. |
 | 독립 AI 스킬 | [스킬 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 압축을 푼 `svg-live2d/`를 `.agents/skills/`에 복사하고 Codex에서 `$svg-live2d`를 호출하세요. |
+| MDPro3 소환 연출 스킬 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/`에 압축을 풀고 `$mdpro3-summon`으로 투명 캐릭터, 속성 효과, 카드 이름과 사운드를 MP4로 합성합니다. [설치와 예제(중국어)](mdpro3-summon/) |
 | Windows x64 포터블 도구 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 압축을 풀고 `svg-live2d.cmd doctor`를 실행하세요. Python, Node.js, Chromium, FFmpeg가 포함됩니다. |
 | 예제 및 소재 | [목도리 제작 예제](examples/chibi-neko/README.md) | 편집기의 “打开 SVG 或工程”에서 `projects/neko/assets/stilg4r.svgrig.json`을 여세요. |
 

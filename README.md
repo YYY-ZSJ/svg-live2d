@@ -40,6 +40,7 @@
 | 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | 解压全部文件，用桌面 Chrome 或 Edge 打开 `index.html`。内含七个角色和围巾教程素材 |
 | Studio 开发验证版 | [通过检查的构建](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | 登录 GitHub，选最新成功的 main 运行，下载 `studio-creator-…`。解压后用 Chrome 或 Edge 打开 `index.html` |
 | 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
+| MDPro3 召唤动画 Skill | [下载独立 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | 解压到 `.agents/skills/`，调用 `$mdpro3-summon`。透明角色、属性底效、名条与声音合成 MP4。[安装与试跑](mdpro3-summon/) |
 | Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
 | 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
 

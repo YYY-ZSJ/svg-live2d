@@ -1,0 +1,9 @@
+{
+  "name": "Astral Owl",
+  "attribute": "dark",
+  "form": "level",
+  "value": 7,
+  "atk": 2600,
+  "def": 1900,
+  "side": "near"
+}

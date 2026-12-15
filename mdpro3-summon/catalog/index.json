@@ -1,0 +1,126 @@
+{
+  "format_version": 1,
+  "platform": "StandaloneWindows64",
+  "attributes": {
+    "earth": {
+      "name": "地",
+      "bit": 1,
+      "prefab": "SummonMonster_Bgeah_S2",
+      "timeline": "SummonMonster_Bgeah_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_EARTH",
+      "background": "assets/backgrounds/earth.mp4"
+    },
+    "water": {
+      "name": "水",
+      "bit": 2,
+      "prefab": "SummonMonster_Bgwtr_S2",
+      "timeline": "SummonMonster_Bgwtr_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_WATER",
+      "background": "assets/backgrounds/water.mp4"
+    },
+    "fire": {
+      "name": "炎",
+      "bit": 4,
+      "prefab": "SummonMonster_Bgfie_S2",
+      "timeline": "SummonMonster_Bgfie_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_FIRE",
+      "background": "assets/backgrounds/fire.mp4"
+    },
+    "wind": {
+      "name": "风",
+      "bit": 8,
+      "prefab": "SummonMonster_Bgwid_S2",
+      "timeline": "SummonMonster_Bgwid_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_WIND",
+      "background": "assets/backgrounds/wind.mp4"
+    },
+    "light": {
+      "name": "光",
+      "bit": 16,
+      "prefab": "SummonMonster_Bglit_S2",
+      "timeline": "SummonMonster_Bglit_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_LIGHT",
+      "background": "assets/backgrounds/light.mp4"
+    },
+    "dark": {
+      "name": "暗",
+      "bit": 32,
+      "prefab": "SummonMonster_Bgdak_S2",
+      "timeline": "SummonMonster_Bgdak_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_DARK",
+      "background": "assets/backgrounds/dark.mp4"
+    },
+    "divine": {
+      "name": "神",
+      "bit": 64,
+      "prefab": "SummonMonster_Bgdve_S2",
+      "timeline": "SummonMonster_Bgdve_S2_Timeline",
+      "sound": "SE_MONSTER_CUTIN_DIVINE",
+      "background": "assets/backgrounds/divine.mp4"
+    }
+  },
+  "families": {
+    "fusion": "融合",
+    "synchro": "同调",
+    "xyz": "超量",
+    "link": "连接",
+    "ritual": "仪式",
+    "pendulum": "灵摆",
+    "token": "衍生物",
+    "advance": "上级",
+    "special": "特殊召唤",
+    "hand": "普通召唤",
+    "sacrifice": "解放与素材",
+    "cardcheat": "特殊显现",
+    "cutin": "怪兽登场",
+    "field": "场地卡登场",
+    "shared": "共享依赖"
+  },
+  "counts": {
+    "common_bundles": 827,
+    "common_asset_paths": 1152,
+    "cue_rows": 225,
+    "audio_clips": 103,
+    "native_cards": 498,
+    "diy_cards": 160,
+    "dual_source_cards": 9,
+    "direct_card_ids": 649,
+    "aliases": 30,
+    "catalog_card_ids": 680,
+    "model_files": 10524,
+    "unique_model_bundles": 9468,
+    "model_sources_without_prefab": 0,
+    "card_ids_with_model": 678,
+    "mapped_without_installed_model": [
+      31801517,
+      31801518
+    ]
+  },
+  "video_art_separate": [
+    "Video/Art/14558127.mp4",
+    "Video/Art/14558128.mp4",
+    "Video/Art/2501624.mp4",
+    "Video/Art/35405755.mp4",
+    "Video/Art/37818794.mp4",
+    "Video/Art/38033123.mp4",
+    "Video/Art/38033128.mp4",
+    "Video/Art/46986427.mp4",
+    "Video/Art/4731783.mp4",
+    "Video/Art/73642297.mp4",
+    "Video/Art/74677430.mp4",
+    "Video/Art/89631149.mp4",
+    "Video/Art/97677329.mp4"
+  ],
+  "unresolved_cue_labels": [],
+  "effect_type_counts": {
+    "prefab": 309,
+    "mat": 450,
+    "png": 137,
+    "playable": 211,
+    "asset": 35,
+    "controller": 1,
+    "fbx": 7,
+    "tga": 1,
+    "anim": 1
+  }
+}

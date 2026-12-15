@@ -1,0 +1,10 @@
+/output/
+/local/
+/.venv/
+/assets/audio/
+/assets/backgrounds/
+/assets/foregrounds/
+/assets/title/
+*.zip
+*.bundle
+*.cdb
