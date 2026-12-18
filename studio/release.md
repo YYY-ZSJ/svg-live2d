@@ -1,16 +1,23 @@
 # 离线发行
 
-第一次使用可直接下载 [Studio 2026-12-14.2](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) 或[独立 Skill](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip)。[发行说明与 SHA-256](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2)列出两份附件。Studio 包内的 `projects/neko/assets/` 附有[围巾教程](https://github.com/YYY-ZSJ/svg-live2d/tree/2026-12-14.2/examples/chibi-neko)的原画、工程、重放脚本和成片。自有代码按 `source/LICENSE` 中的 MIT 条款发布，素材与其他组件见 `source/docs/RIGHTS.md`。
+下载 [Studio 2026-12-18.1](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)，全部解压后打开 `index.html`。首页提供千夏的全幅与特写成片、六个独立建模工具和七个可编辑工程。围巾教程所用的原始画稿、重放脚本和成片在 `projects/neko/assets/`。自有程序见 `source/LICENSE`，各类示例与外部资料见 `source/docs/RIGHTS.md`。
+
+想用自己的参数复建时，可单独下载[六项技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)或[主技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip)。[发行说明](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1)和 [SHA-256 摘要](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt)可用于核对下载。
 
 在编辑器顶栏点「导出动画」，可以选择 [Spine 4.2 逐帧保真或可编辑骨架](export.md#spine)。Windows 用户可另用包内的 `成片转Spine.cmd` 转换视频和 PNG 序列，环境要求见包内使用说明。
 
 ## 从当前源码打包
 
-在仓库根目录用 Python 3.11+ 和 Node.js 22+ 运行以下命令。输出使用新文件名，避免覆盖历史包。
+在仓库根目录用 Python 3.11+ 和 Node.js 24 运行以下命令。输出使用新文件名，避免覆盖历史包。
 
 ```powershell
 python -B -X utf8 studio/release.py studio/examples/creator-release.json Studio.zip
+python -B -X utf8 studio/package_skills.py downloads
 ```
+
+第一条生成 Studio，第二条在 `downloads/` 生成主技能和六项合集。正式清单启用 `"modeling": true`，现场从将要发出的六个技能重建示例，检查来源和几何再提取离线页。`"showcase": "sunna-v14"` 将仓库已有的两张演示 GIF 放在启动页首位。自选工程清单可以省略这两项，保留原有的工程与主技能。
+
+在解压后的 `source/` 或六项合集根目录，运行 `node modeling/rebuild.mjs --input modeling/example --out study`，再用 `node modeling/rebuild.mjs --check study` 回读。详见[建模练习](../modeling/README.md)。
 
 完整解压并打开 `index.html`，可以离线编辑、播放或选取四种给智能体的任务说明。包中 `source/svg-live2d/` 随附技能、脚本、模板和图例，`source/studio/` 保留工程命令。单独安装技能时复制整个 `source/svg-live2d/`。给已有工程做绑定时保留两者，从 `source/` 执行[示例](../svg-live2d/references/08_智能体绑定与复查.md)。本地构建不等于完成下方验收。需要已验证的构建可在 [Actions](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml) 选择对应提交通过的任务，下载仍在保留期内的 `studio-creator-<提交号>`。
 

@@ -1,0 +1,58 @@
+{
+  "right": {
+    "thumb": 0,
+    "oppose": 0.05,
+    "spread": 0.88,
+    "index": 0.985,
+    "middle": 1,
+    "ring": 1,
+    "little": 1,
+    "turn": -42,
+    "tilt": -30,
+    "wrist": -22,
+    "thumbFan": 0.55
+  },
+  "left": {
+    "thumb": 0,
+    "oppose": 0.05,
+    "spread": 0.88,
+    "index": 0.985,
+    "middle": 1,
+    "ring": 1,
+    "little": 1,
+    "turn": -42,
+    "tilt": -30,
+    "wrist": -22,
+    "thumbFan": 0.55
+  },
+  "layout": {
+    "viewBox": [
+      0,
+      0,
+      1080,
+      420
+    ],
+    "right": {
+      "elbow": [
+        500,
+        315
+      ],
+      "wrist": [
+        283,
+        195
+      ],
+      "scale": 1.12
+    },
+    "left": {
+      "elbow": [
+        580,
+        315
+      ],
+      "wrist": [
+        802,
+        208
+      ],
+      "scale": 1.12
+    }
+  }
+}

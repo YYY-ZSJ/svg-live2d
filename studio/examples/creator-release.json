@@ -1,5 +1,7 @@
 {
   "title": "SVG Live2D Studio · 全身制作与材质编辑",
+  "modeling": true,
+  "showcase": "sunna-v14",
   "projects": [
     {
       "id": "neko",

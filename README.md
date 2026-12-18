@@ -2,9 +2,47 @@
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-把一张角色立绘画成能动的分层 SVG。你可以在 Studio 里改一根发丝的曲线、给手臂设定转轴，再把同一段表演导出为 MP4 和循环 GIF。
+把立绘拆成可编辑的 SVG 图层，在浏览器里调整发束、绑定关节、编排动作，再导出 MP4、循环 GIF 或 Spine 4.2 动画。
 
-**[下载 Studio](#downloads)** · [导出到 Spine 4.2](#spine)
+**[下载 Studio 离线版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [六项建模工具](#modeling) · [可编辑教程](#tutorial) · [Spine 4.2](#spine) · [全部下载](#downloads)
+
+## 《绝区零》千夏 · 六秒循环
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏轻轻前倾，交叠的双手随手肘起落，身后的翅膀摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同一段表演的局部，能看到指尖、眨眼和发夹的运动">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+全幅看重心前移和双翼摆动，特写看交叠的手指和随发束移动的发夹。这是成片展示，想动手编辑可以从下面的围巾工程开始。
+
+**[观看高清 MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [打开完整 GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+<a name="modeling"></a>
+
+## 六项建模工具
+
+解压 Studio，打开 `index.html`，选择「建模试摆」里的任一工具。比如在衣装里拖动「抬臂」，对照袖口的缝边长度、投影宽度和肘侧回褶。
+
+[<img src="examples/previews/modeling-tools.png" width="850" alt="离线建模工具，脸与头发、双手、四肢与鞋靴、躯干、衣装、局部肤色">](modeling/README.md)
+
+**[下载六项技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)** · [复建与换角色教程](modeling/README.md) · [查看试摆界面](modeling/preview/garments.png)
+
+<a name="downloads"></a>
+
+## 下载与安装
+
+| 用途 | 入口 | 打开方式 |
+| --- | --- | --- |
+| 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | 解压后用桌面 Chrome 或 Edge 打开 `index.html`，内含 6 个试摆工具和 7 个可编辑工程 |
+| 六项建模技能 | [下载技能合集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | 将六个 `svg-live2d*` 目录放入 `.agents/skills/`。保留 `modeling/` 和同级技能即可在解压目录复建 |
+| 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
+| MDPro3 召唤动画 Skill | [下载独立 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | 解压到 `.agents/skills/`，调用 `$mdpro3-summon`。透明角色、属性底效、名条与声音合成 MP4。[安装与试跑](mdpro3-summon/) |
+| Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
+| 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
+| Studio 开发验证版 | [通过检查的构建](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | 登录 GitHub，选最新成功的 main 运行，下载 `studio-creator-…`。解压后用 Chrome 或 Edge 打开 `index.html` |
+
+开发验证包保留 14 天，过期可从源码生成。正式版请看[发行说明与文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1)。离线页面不调用 AI。
+
+[文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [本地打包](studio/release.md) · [作品版本与导出](workflow/README.md) · [当前 Skill 源码](svg-live2d/) · [MIT 代码许可](LICENSE) · [素材与第三方声明](docs/RIGHTS.md) · [历史七角色体验版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+
+<a name="tutorial"></a>
 
 ## 跟做一次 · 让 Chibi Neko 的围巾摆动
 
@@ -31,23 +69,6 @@
 
 右侧「导出画面与动画」也能导出这两种 ZIP。已有 MP4、WebM、GIF 或 Studio PNG 序列可用命令行转为逐帧版，Windows 用户也可将文件拖到 Studio 包内的 `成片转Spine.cmd`。 [查看命令、导入步骤与保真范围](studio/export.md#spine)
 
-<a name="downloads"></a>
-
-## 下载与安装
-
-| 用途 | 入口 | 打开方式 |
-| --- | --- | --- |
-| 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | 解压全部文件，用桌面 Chrome 或 Edge 打开 `index.html`。内含七个角色和围巾教程素材 |
-| Studio 开发验证版 | [通过检查的构建](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | 登录 GitHub，选最新成功的 main 运行，下载 `studio-creator-…`。解压后用 Chrome 或 Edge 打开 `index.html` |
-| 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
-| MDPro3 召唤动画 Skill | [下载独立 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | 解压到 `.agents/skills/`，调用 `$mdpro3-summon`。透明角色、属性底效、名条与声音合成 MP4。[安装与试跑](mdpro3-summon/) |
-| Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
-| 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
-
-开发验证包保留 14 天，过期可从源码生成。正式版请看[发行说明与文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2)。离线页面不调用 AI。
-
-[本地打包](studio/release.md) · [作品版本与导出](workflow/README.md) · [当前 Skill 源码](svg-live2d/) · [MIT 代码许可](LICENSE) · [素材与第三方声明](docs/RIGHTS.md) · [历史七角色体验版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
-
 ### 把拆分、绑定和补画交给智能体
 
 > 用 $svg-live2d 把这张立绘做成六秒循环。发束错开摆动，发夹跟随头发，让我先看拆分图。
@@ -72,14 +93,6 @@
 - **工程与交付** — `.svgrig.json` 保存 SVG 源图层、绑定和动作，可重开、撤销和重做。工程可打包成离线 HTML 编辑器或播放器，也可导出透明 PNG、PNG 序列、GIF 或 MP4。
 
 ## 更多动画与制作案例
-
-### 《绝区零》千夏 · 六秒循环
-
-[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏轻轻前倾，交叠的双手随手肘起落，身后的翅膀摆动">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同一段表演的局部，能看到指尖、眨眼和发夹的运动">](examples/previews/sunna-v14-detail.gif?raw=true)
-
-全幅画面能看到身体重心和双翼的变化，特写里可以看清肩、肘和指尖。两只手在胸前保持交叠，发夹跟着各自夹住的发束摆动。
-
-**[观看高清 MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [打开完整 GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
 | 真红眼超越黑龙 | 娜兹玲 | 亚美子 |
 | :---: | :---: | :---: |

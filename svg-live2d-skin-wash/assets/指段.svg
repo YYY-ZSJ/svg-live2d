@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="488" viewBox="0 0 159 244">
+  <title>食指 · 手背 · 指根保护</title>
+  <defs>
+    <path id="indexAllowed" d="M54 37 L108 37 L108 153 L54 153 Z"/>
+  </defs>
+  <path id="hand" d="M20 251 C19 215 25 192 43 175 C55 165 59 153 58 129 Q56 114 59 105 C60 89 59 81 61 66 Q62 48 63 33 C65 7 89 6 93 30 Q97 49 97 67 Q98 93 101 109 Q103 119 101 129 C102 150 100 168 109 176 Q143 194 148 251 Z" fill="#fff0e4" stroke="#855149" stroke-width="1.6"/>
+  <!--wash:index-->
+  <path id="nail" fill="#fff9f2" stroke="#c58178" stroke-width="1.2" d="M69 26 Q78 19 88 25 L90 45 C86 49 74 50 69 46 Z"/>
+</svg>

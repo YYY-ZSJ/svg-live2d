@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Live2D · 衣装与余摆"
+  short_description: "按纸样处理袖口保长、肘侧回褶和前后裙片，检查抬手与屈膝时的遮挡"
+  default_prompt: "使用 $svg-live2d-garments 按我的角色服装参考分片建模，保留开口和内衬，检查袖口布长、回褶、裙腿层序及动作停止后的余摆。"

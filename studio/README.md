@@ -1,6 +1,6 @@
 # SVG Live2D Studio
 
-[固定发行检查](release.md) · [功能矩阵](功能矩阵.md) · [最新验收与已知问题](研发进度.md)
+[六项建模试摆](../modeling/README.md) · [固定发行检查](release.md) · [功能矩阵](功能矩阵.md) · [最新验收与已知问题](研发进度.md)
 
 从[四种任务提示词](../svg-live2d/references/07_AI拆分与补画提示词.md)选择交付范围。拆图给原画，绑定给分层 SVG，返修给保存的 `.svgrig.json` 和问题截图。智能体自己定位图层、处理材质和关节、绑定并试摆。Studio 提供命令、历史、测量和回放。[吊坠绑定与两端试摆示例](../svg-live2d/references/08_智能体绑定与复查.md)可在当前离线包解压后的 `source/` 中执行。
 

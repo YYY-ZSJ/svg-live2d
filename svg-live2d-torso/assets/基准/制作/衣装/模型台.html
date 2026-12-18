@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SVG Live2D · 躯干观察</title>
+<style>/* CSS */</style>
+<script id="start" type="application/json">__INITIAL__</script>
+<script type="importmap">__MODULES__</script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 70 70" class="logo" fill="none" stroke="#a0723d" stroke-width="1.3">
+      <path d="M34.8 2.8 39 28l12.1 6.5L39 40l-4.2 25L30 40l-11-5.5L30 28Z" fill="#fff6d7"/>
+      <path d="M34.8 13 36.8 31l6.4 3.5-6.4 3.2L34.8 56l-2.4-18.3-6.1-3.2 6.1-3.5Z" fill="#d9ac61" stroke="none"/>
+      <path d="M34.8 27.5 39 34.5l-4.2 7-4.4-7Z" fill="#92d8d1" stroke="#ab854a"/>
+      <g id="plumage" fill="#fffdf4"><path d="M27.4 26C20 24 9.5 17 3.5 6.5Q.5 23 15 31L4 26q3 13 16.5 14L14 41q6 6 14.5 2"/><path d="M8 16q4 9 15.5 13.5M10 32q5 4 9.5 4.8" stroke="#dab675"/></g>
+      <use href="#plumage" transform="translate(69.6 0)scale(-1 1)"/>
+      <path d="M24 49q-11-4-15-13m36 13q11-4 15-13" stroke="#c6a770"/>
+    </svg><span>躯干观察<small id="edition">白羽星使　/　V26</small></span></h1>
+  <nav class="rail" id="modes" aria-label="模型部件"></nav>
+  <button id="home">初始画面</button>
+</header>
+<main>
+  <section class="left">
+    <div class="bench">
+      <div class="captions"><div><b>立体网格</b><small id="count"></small></div><div><b>矢量画稿</b><small id="caption">SVG</small></div></div>
+      <div id="stage" tabindex="0" aria-label="按住拖动转面，滚轮缩放，按住 Shift 平移，双击复位">
+        <canvas id="canvas"></canvas><svg id="art" xmlns="http://www.w3.org/2000/svg"></svg><svg id="axis"></svg>
+      </div>
+    </div>
+    <div class="viewbar">
+      <div class="tools">
+        <button id="orbit" aria-pressed="false">自动旋转</button>
+        <div id="angles" class="rail" aria-label="标准视角"></div>
+        <button id="bones" aria-pressed="false">关节轴</button>
+        <button id="reset" title="重置角度、缩放和画面位置">复位</button>
+      </div>
+      <div id="camera" class="ranges"></div>
+    </div>
+    <div class="notes">
+      <span id="hint">拖动转面　·　滚轮缩放　·　Shift 拖动平移　·　双击复位</span>
+      <span id="sides">侧别按角色自身</span>
+    </div>
+  </section>
+  <aside>
+    <div class="head"><h2>姿势</h2><button class="text" id="initial">还原站姿</button></div>
+    <div id="poses"></div>
+    <div class="details">
+      <h2>躯干与重心</h2>
+      <div id="stance"></div>
+      <div id="wear">
+      <h2>衣料与分件</h2>
+      <div id="cloth"></div>
+      <details>
+        <summary>手臂与广袖</summary><div id="arms"></div>
+      </details>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="exports">
+        <button id="play" class="gold" aria-pressed="false">连续试摆</button>
+        <button id="load">载入姿势</button>
+        <input type="file" id="poseFile" accept=".json" hidden>
+      </div>
+      <div class="exports">
+        <button id="svg">存 SVG</button><button id="obj" title="以站立轴导出，配合 MTL 使用">OBJ</button><button id="mtl" title="与 OBJ 放在同一目录">MTL</button><button id="motion">存姿势</button>
+      </div>
+      <small id="msg" role="status">姿势文件可在白羽星使 V26 动作台载入。</small>
+    </div>
+  </aside>
+</main>
+<script type="module">import 'dress/衣装/lab.mjs'</script>
+</body>
+</html>

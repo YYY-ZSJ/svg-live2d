@@ -2,9 +2,47 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어**
 
-캐릭터 일러스트 한 장을 부위별로 움직이는 SVG로 다시 그립니다. 머리카락 한 가닥의 곡선을 다듬고 팔꿈치의 회전축을 잡은 뒤, 같은 동작을 MP4와 반복 재생 GIF로 내보낼 수 있습니다.
+캐릭터 일러스트를 부위별로 움직이는 SVG로 다시 그립니다. 브라우저에서 머리카락 곡선과 관절의 회전축을 조절하고 동작을 만든 뒤 MP4, 반복 GIF 또는 Spine 4.2 형식으로 내보낼 수 있습니다.
 
-**[Studio 다운로드](#downloads)** · [Spine 4.2로 내보내기](#spine)
+**[Studio 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [모델링 도구](#modeling) · [편집 실습](#tutorial) · [Spine 4.2](#spine) · [전체 다운로드](#downloads)
+
+## 〈젠레스 존 제로〉 수나 · 6초 루프
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="수나가 몸을 살짝 앞으로 기울이며 포갠 두 손을 들어 올리고, 등에 달린 날개가 흔들린다">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="같은 장면을 확대한 모습. 손끝의 움직임과 눈 깜박임, 머리카락을 따라 움직이는 머리핀이 보인다">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+전체 화면에서는 무게중심과 날개의 움직임을, 확대 화면에서는 포개진 손가락과 머리카락을 따라 움직이는 머리핀을 살펴보세요. 수나는 완성된 영상 예시입니다. 직접 편집하려면 아래 목도리 예제로 시작하세요.
+
+**[고화질 MP4 보기](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [원본 크기 GIF 열기](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+<a name="modeling"></a>
+
+## 모델링 도구 6종
+
+Studio 압축을 풀고 `index.html`을 열어 ‘建模试摆’에서 도구를 선택하세요. ‘衣装’에서 ‘抬臂’ 슬라이더로 팔을 올리며 소맷단의 둘레와 화면에 보이는 폭을 비교하고 팔꿈치에 생기는 주름을 살펴보세요.
+
+[<img src="examples/previews/modeling-tools.png" width="850" alt="얼굴과 머리카락, 양손, 팔다리와 신발, 몸통, 의상, 피부색을 다루는 오프라인 모델링 도구">](modeling/README.md)
+
+**[스킬 6종 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)** · [다른 캐릭터로 재현하기(중국어)](modeling/README.md) · [도구 화면 보기](modeling/preview/garments.png)
+
+<a name="downloads"></a>
+
+## 다운로드 및 설치
+
+| 용도 | 다운로드 | 시작 방법 |
+| --- | --- | --- |
+| Studio 정식 버전 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | 압축을 모두 풀고 데스크톱 Chrome이나 Edge에서 `index.html`을 여세요. 모델링 도구 6종과 편집 가능한 프로젝트 7개가 들어 있습니다. 화면 언어는 중국어입니다. |
+| 모델링 스킬 6종 | [묶음 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | `svg-live2d*` 폴더 6개를 `.agents/skills/`에 복사하세요. 예제를 다시 생성할 때는 압축을 푼 곳에서 `modeling/`과 스킬 폴더를 같은 경로에 두세요. |
+| 독립 AI 스킬 | [스킬 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 압축을 푼 `svg-live2d/`를 `.agents/skills/`에 복사하고 Codex에서 `$svg-live2d`를 호출하세요. |
+| MDPro3 소환 연출 스킬 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/`에 압축을 풀고 `$mdpro3-summon`으로 투명 캐릭터, 속성 효과, 카드 이름과 사운드를 MP4로 합성합니다. [설치와 예제(중국어)](mdpro3-summon/) |
+| Windows x64 포터블 도구 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 압축을 풀고 `svg-live2d.cmd doctor`를 실행하세요. Python, Node.js, Chromium, FFmpeg가 포함됩니다. |
+| 예제 및 소재 | [목도리 제작 예제](examples/chibi-neko/README.md) | 편집기의 “打开 SVG 或工程”에서 `projects/neko/assets/stilg4r.svgrig.json`을 여세요. |
+| Studio 개발 검증판 | [검증된 빌드](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub에 로그인해 main에서 최근 성공한 실행의 `studio-creator-…`를 받으세요. 압축을 풀고 Chrome이나 Edge에서 `index.html`을 여세요. |
+
+[릴리스 설명 및 체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1) · 개발 검증판은 14일간 보관됩니다. 오프라인 페이지는 AI 서비스에 연결하지 않습니다.
+
+[체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [로컬 빌드](studio/release.md) · [프로젝트 버전 및 내보내기](workflow/README.md) · [스킬 소스](svg-live2d/) · [코드 MIT 라이선스](LICENSE) · [소재 및 타사 이용 조건](docs/RIGHTS.md) · [이전 캐릭터 7종 체험판](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+
+<a name="tutorial"></a>
 
 ## Chibi Neko의 목도리 움직이기
 
@@ -31,23 +69,6 @@
 
 오른쪽 ‘导出画面与动画’에서도 두 형식을 선택할 수 있습니다. 기존 MP4, WebM, GIF 또는 Studio PNG 시퀀스는 명령줄이나 Studio 패키지에 포함된 Windows용 `成片转Spine.cmd`를 통해 프레임 단위 애니메이션으로 변환할 수 있습니다. [명령어, 가져오기 절차 및 재현 범위(중국어)](studio/export.md#spine)
 
-<a name="downloads"></a>
-
-## 다운로드 및 설치
-
-| 용도 | 다운로드 | 시작 방법 |
-| --- | --- | --- |
-| Studio 정식 버전 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | 압축을 모두 풀고 Chrome이나 Edge에서 `index.html`을 여세요. 캐릭터 7종과 목도리 예제 자료가 포함됩니다. |
-| Studio 개발 검증판 | [검증된 빌드](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub에 로그인해 main에서 최근 성공한 실행의 `studio-creator-…`를 받으세요. 압축을 풀고 Chrome이나 Edge에서 `index.html`을 여세요. |
-| 독립 AI 스킬 | [스킬 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 압축을 푼 `svg-live2d/`를 `.agents/skills/`에 복사하고 Codex에서 `$svg-live2d`를 호출하세요. |
-| MDPro3 소환 연출 스킬 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/`에 압축을 풀고 `$mdpro3-summon`으로 투명 캐릭터, 속성 효과, 카드 이름과 사운드를 MP4로 합성합니다. [설치와 예제(중국어)](mdpro3-summon/) |
-| Windows x64 포터블 도구 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 압축을 풀고 `svg-live2d.cmd doctor`를 실행하세요. Python, Node.js, Chromium, FFmpeg가 포함됩니다. |
-| 예제 및 소재 | [목도리 제작 예제](examples/chibi-neko/README.md) | 편집기의 “打开 SVG 或工程”에서 `projects/neko/assets/stilg4r.svgrig.json`을 여세요. |
-
-[릴리스 설명 및 체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2) · 개발 검증판은 14일간 보관됩니다. 오프라인 페이지는 AI 서비스에 연결하지 않습니다.
-
-[로컬 빌드](studio/release.md) · [프로젝트 버전 및 내보내기](workflow/README.md) · [스킬 소스](svg-live2d/) · [코드 MIT 라이선스](LICENSE) · [소재 및 타사 이용 조건](docs/RIGHTS.md) · [이전 캐릭터 7종 체험판](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
-
 ### 파츠 분리와 리깅을 에이전트에 맡기기
 
 > $svg-live2d로 이 일러스트를 6초 루프 애니메이션으로 만들어 줘. 머리카락은 가닥마다 시차를 두고 흔들리게 하고 머리핀도 같이 움직이게 해 줘. 먼저 파츠 분리도를 보여 줘.
@@ -67,14 +88,6 @@
 - **프로젝트와 내보내기** — `.svgrig.json`에 SVG 원화, 리그, 동작을 함께 저장합니다. 다시 열어 수정하거나 작업을 취소하고 재실행할 수 있습니다. 독립 실행형 HTML 편집기와 플레이어로 묶거나 투명 PNG, PNG 시퀀스, GIF, MP4로 내보낼 수 있습니다.
 
 ## 다른 애니메이션과 제작 사례
-
-### 〈젠레스 존 제로〉 수나 · 6초 루프
-
-[<img src="examples/previews/sunna-v14.gif" width="247" alt="수나가 몸을 살짝 앞으로 기울이며 포갠 두 손을 들어 올리고, 등에 달린 날개가 흔들린다">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="같은 장면을 확대한 모습. 손끝의 움직임과 눈 깜박임, 머리카락을 따라 움직이는 머리핀이 보인다">](examples/previews/sunna-v14-detail.gif?raw=true)
-
-전체 화면에서는 무게중심과 날개의 움직임을, 확대 화면에서는 팔꿈치부터 손끝까지 이어지는 동작을 볼 수 있습니다. 팔이 움직여도 두 손은 포개져 있고, 머리핀은 각자 고정한 머리카락을 따라갑니다.
-
-**[고화질 MP4 보기](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [원본 크기 GIF 열기](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
 | 붉은 눈의 드래곤 | 나즈린 | 분홍 머리 소녀 |
 | :---: | :---: | :---: |

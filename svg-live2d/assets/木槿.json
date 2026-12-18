@@ -1,0 +1,21 @@
+{
+  "name": "木槿",
+  "faceWidth": 206,
+  "chin": 84,
+  "eyeSpacing": 86,
+  "eyeWidth": 52,
+  "eyeY": 7,
+  "bangLength": 0.91,
+  "sideLength": 1.23,
+  "colors": {
+    "ink": "#392c42",
+    "hair": "#754767",
+    "deep": "#543c5b",
+    "light": "#bb7a94",
+    "skin": "#dda47c",
+    "blush": "#bc5a51",
+    "iris": "#217770",
+    "gem": "#9be2cb",
+    "coat": "#403454"
+  }
+}

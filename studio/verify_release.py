@@ -71,6 +71,8 @@ def check_archive(archive, path):
     if (result['archiveSha256'] != sha(archive) or result['hashes'] != 'passed'
             or result['browser'] == 'not-run' or result['networkRequests'] != 0):
         raise ValueError('未完成同一份 ZIP 的离线浏览器验证')
+    if set(result.get('modeling', [])) != {'base', 'hands', 'limbs', 'torso', 'garments', 'skin'}:
+        raise ValueError('六项建模试摆未全部完成离线交互检查')
     projects = result['projects']
     if len(projects) != len(CREATOR_SET) or {p['id'] for p in projects} != CREATOR_SET:
         raise ValueError('固定七角色清单不符')

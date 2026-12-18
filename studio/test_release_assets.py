@@ -8,25 +8,13 @@ import sys
 import tempfile
 from io import BytesIO
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from import_svg import import_project
 from observe import browser_for
 from release import AI_GUIDE,BINDING_GUIDE,HERE,copy_source
-from test_release import cli,opened,validate_zip,verify
-
-
-def check_skill_links(root):
-    skill=root/'source/svg-live2d'
-    assert (skill/'SKILL.md').is_file(), '缺少离线技能入口'
-    for doc in skill.rglob('*.md'):
-        for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
-            url=urlsplit(link)
-            if url.scheme or not url.path:continue
-            target=(doc.parent/unquote(url.path)).resolve()
-            assert target.is_relative_to(skill.resolve()) and target.is_file(),f'{doc.name} 链接缺失 {link}'
+from test_release import check_skill_links,cli,opened,validate_zip,verify
 
 
 def check_binding_example(root,work):
@@ -64,7 +52,9 @@ def run():
             {'id':'relative-image','project':str(project),'commands':str(recipe),'source':'测试创建的单色 PNG','license':'测试夹具'}]}),encoding='utf-8')
         fixed=tmp/'固定源码输入';copy_source(fixed)
         def build_from_snapshot(dest):
-            result=subprocess.run([sys.executable,'-X','utf8',str(fixed/'source/studio/release.py'),str(profile),str(dest)],capture_output=True,text=True,encoding='utf-8',check=True)
+            result=subprocess.run([sys.executable,'-X','utf8',str(fixed/'source/studio/release.py'),str(profile),str(dest)],capture_output=True,text=True,encoding='utf-8')
+            if result.returncode:
+                raise RuntimeError('从精简源码重建失败\n'+result.stderr[-1600:])
             return json.loads(result.stdout)
         archive=tmp/'bundle.zip';first=build_from_snapshot(archive);second=build_from_snapshot(tmp/'repeat.zip')
         assert first['sha256']==second['sha256'],'相同输入构建出的 ZIP 不一致'

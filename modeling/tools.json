@@ -1,0 +1,8 @@
+[
+  {"id":"base","skill":"svg-live2d","folder":"01_脸发","page":"脸发试摆","preview":"01_正面.svg","input":["design","潮汐.json"],"title":"脸与头发","hint":"试试眨眼、口型和发梢跟随。"},
+  {"id":"hands","skill":"svg-live2d-hands","folder":"02_双手","page":"双手模型台","preview":"独立双手.svg","input":["pose","短掌样例.json"],"title":"双手","hint":"翻转手掌，调整五指抓握。"},
+  {"id":"limbs","skill":"svg-live2d-limbs","folder":"03_四肢","page":"四肢观察","preview":"矢量/角色左·完整手臂.svg","input":["pose","异比例示例.json"],"title":"四肢与鞋靴","hint":"弯曲肘膝，查看腕踝连接。"},
+  {"id":"torso","skill":"svg-live2d-torso","folder":"04_躯干","page":"躯干观察","preview":"矢量/躯干.svg","input":["survey","图纸量体.json"],"title":"躯干","hint":"转动肩髋，查看躯干侧弯。"},
+  {"id":"garments","skill":"svg-live2d-garments","folder":"05_衣装","page":"衣装试摆","preview":"02_平举_广袖.svg","input":["pattern","霁蓝广袖.json"],"title":"衣装","hint":"抬臂屈肘，查看袖口余布。"},
+  {"id":"skin","skill":"svg-live2d-skin-wash","folder":"06_血色","page":"血色观察","preview":"平面 SVG-蓝袖.svg","title":"局部肤色","hint":"改变浓度，对照关节留白。"}
+]

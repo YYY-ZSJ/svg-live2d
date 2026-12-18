@@ -1,0 +1,26 @@
+{
+  "name": "松露 · 短袖褶裙",
+  "sleeve": {
+    "length": 122,
+    "rootRadius": 36,
+    "openingRadius": 58,
+    "slant": 0.17,
+    "gather": 0.2
+  },
+  "skirt": {
+    "waistHalf": 102,
+    "hemHalf": 210,
+    "frontLength": 236,
+    "backLength": 284,
+    "opening": 0.78,
+    "pleats": 9
+  },
+  "colors": {
+    "cloth": "#d0e9df",
+    "lining": "#7eada9",
+    "trim": "#f3bb70",
+    "thread": "#98c6b9",
+    "edge": "#245966",
+    "body": "#edbf9e"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "regions": [
+    {
+      "id": "fold",
+      "material": "joint",
+      "clip": "arm",
+      "box": [
+        45,
+        145,
+        132,
+        125
+      ],
+      "pitch": 0.85,
+      "marks": [
+        {
+          "kind": "elbow",
+          "center": [
+            105,
+            207
+          ],
+          "axis": [
+            0.28,
+            1
+          ],
+          "halfWidth": 34,
+          "face": 1,
+          "bend": 0.53,
+          "stretch": 1.2
+        }
+      ]
+    },
+    {
+      "id": "muscles",
+      "material": "skin",
+      "clip": "arm",
+      "color": "#d36c62",
+      "gain": 0.82,
+      "box": [
+        29,
+        0,
+        206,
+        413
+      ],
+      "pitch": 0.72,
+      "marks": [
+        {
+          "kind": "arc",
+          "from": [
+            69,
+            18
+          ],
+          "to": [
+            100,
+            190
+          ],
+          "bow": -17,
+          "radius": 10.2,
+          "peak": 3.2
+        },
+        {
+          "kind": "arc",
+          "from": [
+            136,
+            94
+          ],
+          "to": [
+            115,
+            193
+          ],
+          "bow": -1,
+          "radius": 8,
+          "peak": 4.8
+        },
+        {
+          "kind": "arc",
+          "from": [
+            118,
+            217
+          ],
+          "to": [
+            186,
+            365
+          ],
+          "bow": -10,
+          "radius": 9.5,
+          "peak": 4.7
+        },
+        {
+          "kind": "arc",
+          "from": [
+            96,
+            233
+          ],
+          "to": [
+            184,
+            418
+          ],
+          "bow": -2,
+          "radius": 6.7,
+          "peak": 2.9
+        }
+      ]
+    }
+  ]
+}

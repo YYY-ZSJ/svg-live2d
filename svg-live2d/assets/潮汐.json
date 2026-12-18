@@ -1,0 +1,21 @@
+{
+  "name": "潮汐",
+  "faceWidth": 198,
+  "chin": 93,
+  "eyeSpacing": 82,
+  "eyeWidth": 48,
+  "eyeY": 4,
+  "bangLength": 1,
+  "sideLength": 1,
+  "colors": {
+    "ink": "#24364a",
+    "hair": "#367683",
+    "deep": "#235568",
+    "light": "#68b1b1",
+    "skin": "#ffe0c7",
+    "blush": "#e99181",
+    "iris": "#b85831",
+    "gem": "#ffd482",
+    "coat": "#273f5c"
+  }
+}

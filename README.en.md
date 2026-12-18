@@ -2,9 +2,47 @@
 
 [简体中文](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Turn a character illustration into a layered SVG puppet. Edit the curve of a single strand of hair, set a pivot at the elbow, then export the same performance as an MP4 or a looping GIF.
+Turn an illustration into a layered SVG puppet. Refine hair curves, rig joints and animate in the browser, then export MP4, looping GIF or Spine 4.2 animation.
 
-**[Download Studio](#downloads)** · [Export to Spine 4.2](#spine)
+**[Download Studio](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [Modeling tools](#modeling) · [Editable tutorial](#tutorial) · [Spine 4.2](#spine) · [All downloads](#downloads)
+
+## Sunna from Zenless Zone Zero · Six-second loop
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="Sunna leans forward, lifting her overlapping hands as the wings on her backpack sway">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="Close-up of the same animation showing Sunna’s fingertips, blink and moving hair clips">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+Watch the weight shift and the wings in the full frame. The close-up shows how the fingers overlap and the clips follow the hair. Sunna is a rendered showcase. For a project you can edit, start with the scarf tutorial below.
+
+**[Watch the HD MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [Open the full GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+<a name="modeling"></a>
+
+## Six modeling tools
+
+Unzip Studio, open `index.html` and pick a tool under **建模试摆**. In **衣装** (clothing), raise the arm with **抬臂**. Compare the cuff’s seam length with its apparent width and watch the fabric gather at the elbow.
+
+[<img src="examples/previews/modeling-tools.png" width="850" alt="Offline studies for face and hair, hands, limbs and footwear, torso, clothing and skin tones">](modeling/README.md)
+
+**[Download all six skills](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)** · [Rebuild with your own measurements (Chinese)](modeling/README.md) · [See the tools](modeling/preview/garments.png)
+
+<a name="downloads"></a>
+
+## Downloads and setup
+
+| Use | Get it | First step |
+| --- | --- | --- |
+| Stable Studio | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | Extract all files and open `index.html` in desktop Chrome or Edge. Includes six modeling tools and seven editable projects. The interface is in Chinese. |
+| Six modeling skills | [Download bundle](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | Copy the six `svg-live2d*` folders to `.agents/skills/`. Keep `modeling/` alongside the skill folders in the extracted bundle to rebuild the examples. |
+| Standalone AI skill | [Download skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | Extract `svg-live2d/` into your project’s `.agents/skills/` folder and invoke `$svg-live2d` in Codex. |
+| MDPro3 summon animation skill | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | Extract into `.agents/skills/` and call `$mdpro3-summon` to combine a transparent character, effects, a card nameplate and sound into an MP4. [Setup and demo (Chinese)](mdpro3-summon/) |
+| Windows x64 toolkit | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | Extract and run `svg-live2d.cmd doctor`. Includes Python, Node.js, Chromium and FFmpeg. |
+| Examples and assets | [Scarf tutorial](examples/chibi-neko/README.md) | In Studio, use “打开 SVG 或工程” to open `projects/neko/assets/stilg4r.svgrig.json`. |
+| Studio development build | [Verified builds](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | Sign in to GitHub, select the latest successful main run and download `studio-creator-…`. Extract it and open `index.html` in Chrome or Edge. |
+
+[Release notes and checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1) · Development artifacts expire after 14 days. The offline page does not call an AI service.
+
+[Checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [Build locally](studio/release.md) · [Project versions and export](workflow/README.md) · [Skill source](svg-live2d/) · [MIT license for code](LICENSE) · [Art and third-party terms](docs/RIGHTS.md) · [Earlier seven-character demo](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+
+<a name="tutorial"></a>
 
 ## Make Chibi Neko’s scarf swing
 
@@ -31,23 +69,6 @@ Open the editable project above and click **导出动画** (Export animation) in
 
 Both options are also available under **导出画面与动画** in the right sidebar. The CLI can convert an existing MP4, WebM, GIF or Studio PNG sequence to a frame-by-frame animation. On Windows, you can also drop the file onto `成片转Spine.cmd` in the Studio package. [Commands, import steps and limitations (Chinese)](studio/export.md#spine)
 
-<a name="downloads"></a>
-
-## Downloads and setup
-
-| Use | Get it | First step |
-| --- | --- | --- |
-| Stable Studio | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | Extract all files and open `index.html` in desktop Chrome or Edge. Includes seven characters and the scarf tutorial assets. |
-| Studio development build | [Verified builds](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | Sign in to GitHub, select the latest successful main run and download `studio-creator-…`. Extract it and open `index.html` in Chrome or Edge. |
-| Standalone AI skill | [Download skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | Extract `svg-live2d/` into your project’s `.agents/skills/` folder and invoke `$svg-live2d` in Codex. |
-| MDPro3 summon animation skill | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | Extract into `.agents/skills/` and call `$mdpro3-summon` to combine a transparent character, effects, a card nameplate and sound into an MP4. [Setup and demo (Chinese)](mdpro3-summon/) |
-| Windows x64 toolkit | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | Extract and run `svg-live2d.cmd doctor`. Includes Python, Node.js, Chromium and FFmpeg. |
-| Examples and assets | [Scarf tutorial](examples/chibi-neko/README.md) | In Studio, use “打开 SVG 或工程” to open `projects/neko/assets/stilg4r.svgrig.json`. |
-
-[Release notes and checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2) · Development artifacts expire after 14 days. The offline page does not call an AI service.
-
-[Build locally](studio/release.md) · [Project versions and export](workflow/README.md) · [Skill source](svg-live2d/) · [MIT license for code](LICENSE) · [Art and third-party terms](docs/RIGHTS.md) · [Earlier seven-character demo](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
-
 ### Hand an existing drawing to an agent
 
 > Use $svg-live2d to make a six-second loop from this illustration. Stagger the hair motion and keep the clips attached to their strands. Show me the layer plan first.
@@ -67,14 +88,6 @@ Give a vision-capable agent the layered SVG or saved `.svgrig.json` and describe
 - **Projects and exports** — A `.svgrig.json` project stores the SVG artwork, rig and motion. Reopen it to edit, undo or redo. Package a standalone HTML editor or player, or export transparent PNGs, frame sequences, GIFs and MP4s.
 
 ## More animation studies
-
-### Sunna from Zenless Zone Zero · Six-second loop
-
-[<img src="examples/previews/sunna-v14.gif" width="247" alt="Sunna leans forward, lifting her overlapping hands as the wings on her backpack sway">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="Close-up of the same animation showing Sunna’s fingertips, blink and moving hair clips">](examples/previews/sunna-v14-detail.gif?raw=true)
-
-Watch the weight shift and the wings in the full frame. In the close-up, her hands stay together as her elbows bend, and each clip follows the lock of hair it holds.
-
-**[Watch the HD MP4](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [Open the full GIF](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
 | Red-Eyes dragon | Nazrin | Pink-haired girl |
 | :---: | :---: | :---: |

@@ -1,0 +1,15 @@
+{
+  "mode": "form",
+  "preset": "rest",
+  "pose": {
+    "twist": 18,
+    "pelvis": -9,
+    "waist": 6,
+    "bow": 0.19,
+    "hipRoll": -4,
+    "shrugR": 0.52,
+    "shrugL": -0.18
+  },
+  "yaw": 25,
+  "pitch": -6
+}

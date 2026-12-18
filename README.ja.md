@@ -2,9 +2,47 @@
 
 [简体中文](README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md)
 
-一枚のキャラクターイラストを、パーツごとに動かせる SVG に描き起こします。毛束一本のカーブや肘の支点を調整し、同じ動きを MP4 とループ GIF に書き出せます。
+一枚の立ち絵をパーツごとに動かせる SVG に描き起こします。ブラウザーで毛束のカーブや関節の支点を調整し、動きを付けて MP4、ループ GIF、Spine 4.2 形式に書き出せます。
 
-**[Studio をダウンロード](#downloads)** · [Spine 4.2 への書き出し](#spine)
+**[Studio をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [モデリングツール](#modeling) · [編集チュートリアル](#tutorial) · [Spine 4.2](#spine) · [ダウンロード一覧](#downloads)
+
+## 『ゼンレスゾーンゼロ』千夏 · 6秒のループ
+
+[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏が少し前に傾き、両手を重ねたまま肘を曲げる。背中の翼が揺れる">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同じ場面の拡大。指先の動き、まばたき、毛束と一緒に揺れるヘアピン">](examples/previews/sunna-v14-detail.gif?raw=true)
+
+全体では重心の移動と翼の揺れを、拡大では重ねた指先や毛束と一緒に動くヘアピンを見比べてください。千夏は完成映像の作例です。実際に編集するには、下のマフラーの作例から始められます。
+
+**[高画質 MP4 を見る](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [フルサイズの GIF を開く](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
+
+<a name="modeling"></a>
+
+## 6 つのモデリングツール
+
+Studio を展開して `index.html` を開き、「建模试摆」からツールを選びます。「衣装」で「抬臂」を動かして腕を上げ、袖口の縫い目の長さと画面上の幅、肘に寄るひだを見比べてみましょう。
+
+[<img src="examples/previews/modeling-tools.png" width="850" alt="顔と髪、手、四肢と靴、胴体、衣装、肌の色合いを試せる 6 つのツール">](modeling/README.md)
+
+**[6 つのスキルを入手](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)** · [別のキャラクターで再現する方法（中国語）](modeling/README.md) · [操作画面](modeling/preview/garments.png)
+
+<a name="downloads"></a>
+
+## ダウンロードと設定
+
+| 用途 | 入手先 | 最初の操作 |
+| --- | --- | --- |
+| Studio 正式版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | すべて展開してデスクトップ版 Chrome または Edge で `index.html` を開きます。ツール 6 種と編集用プロジェクト 7 点を収録。画面は中国語です。 |
+| モデリングスキル 6 種 | [一括ダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | 6 個の `svg-live2d*` フォルダーを `.agents/skills/` にコピーします。作例を再生成するには、展開先で `modeling/` とスキルを同じ階層に置いてください。 |
+| AI スキル単体 | [スキルの ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 展開した `svg-live2d/` を `.agents/skills/` にコピーし、Codex で `$svg-live2d` を呼び出します。 |
+| MDPro3 召喚演出スキル | [ZIP をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/` に展開し、`$mdpro3-summon` で透過キャラクター、属性エフェクト、カード名、音声を MP4 に合成します。[導入とデモ（中国語）](mdpro3-summon/) |
+| Windows x64 ポータブル版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 展開後に `svg-live2d.cmd doctor` を実行。Python、Node.js、Chromium、FFmpeg が同梱されています。 |
+| 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | 「打开 SVG 或工程」で `projects/neko/assets/stilg4r.svgrig.json` を開きます。 |
+| Studio 開発検証版 | [検証済みビルド](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub にログインし、main の最新の成功した実行から `studio-creator-…` を取得。展開後、Chrome または Edge で `index.html` を開きます。 |
+
+[リリース情報とチェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1) · 開発検証版の保存期間は 14 日です。オフラインページは AI サービスに接続しません。
+
+[チェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [ローカルでのビルド](studio/release.md) · [作品管理と出力](workflow/README.md) · [スキルのソース](svg-live2d/) · [コードの MIT ライセンス](LICENSE) · [素材と第三者の権利](docs/RIGHTS.md) · [過去の 7 キャラクター体験版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+
+<a name="tutorial"></a>
 
 ## Chibi Neko のマフラーを揺らしてみよう
 
@@ -31,23 +69,6 @@
 
 右側の「导出画面与动画」からも両形式を選べます。既存の MP4、WebM、GIF、Studio の PNG 連番は、コマンドラインまたは Windows 版の同梱ツール `成片转Spine.cmd` でコマ送りのアニメーションに変換できます。 [コマンド、インポート手順と再現範囲（中国語）](studio/export.md#spine)
 
-<a name="downloads"></a>
-
-## ダウンロードと設定
-
-| 用途 | 入手先 | 最初の操作 |
-| --- | --- | --- |
-| Studio 正式版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d-studio.zip) · 2026-12-14.2 | すべて展開して Chrome または Edge で `index.html` を開きます。7 体のキャラクターとマフラーの作例素材を収録。 |
-| Studio 開発検証版 | [検証済みビルド](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub にログインし、main の最新の成功した実行から `studio-creator-…` を取得。展開後、Chrome または Edge で `index.html` を開きます。 |
-| AI スキル単体 | [スキルの ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-14.2/svg-live2d.zip) · 2026-12-14.2 | 展開した `svg-live2d/` を `.agents/skills/` にコピーし、Codex で `$svg-live2d` を呼び出します。 |
-| MDPro3 召喚演出スキル | [ZIP をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/` に展開し、`$mdpro3-summon` で透過キャラクター、属性エフェクト、カード名、音声を MP4 に合成します。[導入とデモ（中国語）](mdpro3-summon/) |
-| Windows x64 ポータブル版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 展開後に `svg-live2d.cmd doctor` を実行。Python、Node.js、Chromium、FFmpeg が同梱されています。 |
-| 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | 「打开 SVG 或工程」で `projects/neko/assets/stilg4r.svgrig.json` を開きます。 |
-
-[リリース情報とチェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-14.2) · 開発検証版の保存期間は 14 日です。オフラインページは AI サービスに接続しません。
-
-[ローカルでのビルド](studio/release.md) · [作品管理と出力](workflow/README.md) · [スキルのソース](svg-live2d/) · [コードの MIT ライセンス](LICENSE) · [素材と第三者の権利](docs/RIGHTS.md) · [過去の 7 キャラクター体験版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
-
 ### パーツ分けや動きの設定をエージェントに任せる
 
 > $svg-live2d でこの立ち絵を6秒のループにしてください。毛束ごとに揺れるタイミングをずらし、ヘアピンは毛束に追従させてください。まずはパーツ分けを確認したいです。
@@ -67,14 +88,6 @@
 - **保存と書き出し** — `.svgrig.json` には SVG の原稿、リグ、動きが保存されます。開き直して編集や取り消し・やり直しができます。単体で開ける HTML エディターやプレーヤーのほか、透過 PNG、PNG 連番、GIF、MP4 に書き出せます。
 
 ## そのほかの作例
-
-### 『ゼンレスゾーンゼロ』千夏 · 6秒のループ
-
-[<img src="examples/previews/sunna-v14.gif" width="247" alt="千夏が少し前に傾き、両手を重ねたまま肘を曲げる。背中の翼が揺れる">](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) [<img src="examples/previews/sunna-v14-detail.gif" width="300" alt="同じ場面の拡大。指先の動き、まばたき、毛束と一緒に揺れるヘアピン">](examples/previews/sunna-v14-detail.gif?raw=true)
-
-全体では重心の移動と翼の揺れを、拡大では肘から指先までの動きを見比べてください。両手を重ねたまま腕が上下し、ヘアピンはそれぞれが留めている毛束に沿って動きます。
-
-**[高画質 MP4 を見る](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.mp4)** (1038 × 1516, 24 fps) · [フルサイズの GIF を開く](https://raw.githubusercontent.com/YYY-ZSJ/svg-live2d/main/examples/sunna-v14.gif) (640 × 934)
 
 | レッドアイズのドラゴン | ナズーリン | ピンク髪の少女 |
 | :---: | :---: | :---: |

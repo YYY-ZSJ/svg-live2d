@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from release_assets import collect
+from release_modeling import build_labs, copy_showcase, read_tools, stage_skills
 
 HERE=Path(__file__).resolve().parent
 FORMAT='svg-live2d.offline-release'
@@ -84,7 +85,7 @@ def pack_project(root,base,entry,slug):
             'resources':resources,'version':model['version'],'revision':model['revision'],'provenance':model.get('provenance',{})}
 
 
-def copy_source(root):
+def copy_source(root, modeling=False):
     target=root/'source'/'studio';target.mkdir(parents=True)
     (root/'成片转Spine.cmd').write_text(r'''@echo off
 setlocal DisableDelayedExpansion
@@ -96,19 +97,12 @@ if errorlevel 1 (
 )
 ''',encoding='ascii',newline='\r\n')
     shutil.copyfile(HERE.parent/'LICENSE',target.parent/'LICENSE')
-    skill=HERE.parent/'svg-live2d'
-    for pattern in ('SKILL.md','references/*.md','references/*.png','references/甘多拉/*.jpg',
-                    'references/甘多拉/*.png','references/甘多拉/*.gif','scripts/*.py',
-                    'template/*.mjs','template/*.js','template/index.html','template/package.json'):
-        for path in skill.glob(pattern):
-            dest=target.parent/path.relative_to(HERE.parent)
-            dest.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(path,dest)
+    stage_skills(target.parent, modeling)
     docs=HERE.parent/'docs'
     if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
     for path in sorted(HERE.iterdir()):
         if not path.is_file():continue
-        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json','structure-native-probe.js','requirements-release.txt'}:
+        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json','structure-native-probe.js','requirements-release.txt','launcher.css'}:
             shutil.copyfile(path,target/path.name)
     for area in ('vision','examples'):
         for path in (HERE/area).rglob('*'):
@@ -124,7 +118,7 @@ def dependencies(root):
     requirements='source/studio/vision/requirements.txt';weights='source/studio/vision/weights.py'
     return {'offlineEditorPlayer':{'runtime':'支持离线 ES 模块 import map 的 Chromium 浏览器','externalNetwork':False},
             'commandLine':{'runtime':'Node.js 22+','npmPackages':[]},
-            'releaseBuilder':{'runtime':'Python 3.11+ 与 Node.js 22+'},
+            'releaseBuilder':{'runtime':'Python 3.11+ 与 Node.js 22+，含建模工具时使用 Node.js 24'},
             'localDisplayExport':{'runtime':'Python、Playwright 与 Chrome','externalNetwork':False},
             'capture':{'runtime':['Python','Playwright','Chrome'],'video':['FFmpeg'],'verification':['FFprobe','Pillow']},
             'optionalVision':{'requirementsFile':requirements,'packages':(root/requirements).read_text(encoding='utf-8').split(),
@@ -149,88 +143,62 @@ def prompt_section(root):
 {fields}</details>'''
 
 
-LANDING_STYLE='''
-*{box-sizing:border-box}
-body{margin:0;background:#f3f6f8;color:#172d40;font:15px/1.6 system-ui,"Microsoft YaHei UI",sans-serif;overflow-wrap:anywhere}
-header{background:#14283c;color:white}
-header>div,main,footer{width:min(1120px,92%);margin:auto}
-header>div,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
-header>div{justify-content:space-between;padding:16px 0}
-h1,h2,h3,p{margin:0}
-h1{font-size:18px}h2{font-size:20px;margin:24px 0 12px}h3{font-size:17px}
-a,summary{color:#076e69;font-weight:600;text-decoration:none}
-a:hover,summary:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #db8532;outline-offset:3px}
-header a{color:#a8ede6}
-article,details{background:#fff;border:1px solid #d6e1e6;border-radius:14px}
-.intro{display:flex;align-items:center;justify-content:space-between;margin:24px 0 16px;padding:24px clamp(18px,4vw,52px);background:linear-gradient(110deg,#fff 35%,#dcf3f1)}
-.intro img{width:32%;height:242px;object-fit:contain}
-.intro h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:6px 0 12px}
-.intro h2 span{display:inline-block}
-.intro p{color:#42596a;margin:3px 0}
-.intro strong{font-size:14px;color:#076e69}
-.intro nav{margin-top:20px}
-nav,footer{font-size:14px}
-nav a:first-child{background:#087e78;color:white;padding:8px 14px;border-radius:7px}
-nav a:first-child:hover{background:#07635e;text-decoration:none}
-details{padding:13px 20px;margin-top:16px}
-summary{cursor:pointer}
-details p{margin:12px 0}
-textarea{display:block;width:100%;min-height:8em;margin:6px 0 16px;padding:12px;font:inherit;border:1px solid #bbccd3;border-radius:6px}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}
-.projects article{padding:18px}
-.identity{display:flex;align-items:center;gap:16px;min-height:84px}
-.identity img{width:78px;height:88px;object-fit:contain;flex:none}
-.identity p{color:#536879;margin-top:4px;font-size:14px}
-.projects nav{margin-top:14px;border-top:1px solid #e1e9ed;padding-top:14px}
-aside{font-size:14px;color:#536879;margin-top:22px}
-footer{padding:24px 0 34px}
-@media(max-width:620px){
-  header>div{padding:12px 0}h1{font-size:16px}
-  .intro{margin-top:16px;flex-direction:column-reverse;background:linear-gradient(#dcf3f1,#fff 58%);gap:12px;padding:18px}
-  .intro img{height:140px;width:100%}
-  nav{gap:8px 12px;font-size:13px}nav a:first-child{padding:8px 10px}
-  .projects article{padding:14px}
-}
-'''
-
-
-def project_card(project,featured):
+def project_card(project):
     folder='projects/'+project['id']
     name,_,subject=html.escape(project['title']).partition(' · ')
     image=next((a['file'] for a in project['assets'] if Path(a['file']).suffix.lower() in {'.svg','.png'}),None)
     art=f'<img src="{folder}/{quote(image)}" alt="">' if image else ''
-    links=f'''<nav aria-label="{name}"><a href="{folder}/editor.html">打开编辑器</a>
-<a href="{folder}/player.html">播放动画</a><a href="{folder}/project.svgrig.json" download>保存工程文件</a></nav>'''
-    if featured:
-        return f'''<article class="intro"><div><strong>入门示例 · {name}</strong>
-<h2>让围巾摆动，<span>导出 Spine 4.2 动画</span></h2>
-<p>打开编辑器，点击顶部「导出动画」。</p>
-<p><b>逐帧保真</b>　保留每帧画面和透明度。</p>
-<p><b>可编辑骨架</b>　在 Spine 调整部件与关键帧。</p>
-{links}</div>{art}</article>'''
-    return f'''<article><div class="identity">{art}<div><h3>{name}</h3><p>{subject}</p></div></div>{links}</article>'''
+    return f'''<article><div class="identity">{art}<div><h3>{name}</h3><p>{subject}</p></div></div>
+<nav aria-label="{name}"><a href="{folder}/editor.html">打开编辑器</a>
+<a href="{folder}/player.html">播放动画</a><a href="{folder}/project.svgrig.json" download>保存工程文件</a></nav></article>'''
+
+
+def modeling_section(tools):
+    cards=''.join(f'''<a class="lab" href="modeling/{tool['id']}.html">
+        <div class="sample"><img src="modeling/{tool['id']}.svg" alt=""></div>
+        <div><h3>{tool['title']} <span aria-hidden="true">↗</span></h3><p>{tool['hint']}</p></div></a>''' for tool in tools)
+    return f'''<section id="tools"><h2>建模试摆</h2>
+    <p>选择一个部位试摆。示例参数和复建脚本随包提供。</p>
+    <div class="grid">{cards}</div></section>'''
+
+
+def showcase(has_labs):
+    labs='<a href="#tools">试用建模工具</a>' if has_labs else ''
+    return f'''<section class="intro"><div class="description">
+    <strong>《绝区零》　/　动画示例</strong>
+    <h2>千夏 <span>六秒循环</span></h2>
+    <p>身体前倾时，双翼跟着摆动。看特写里交叠的手指，还有随发束移动的发夹。</p>
+    <nav>{labs}<a href="#projects">打开示例工程</a></nav>
+    <small>千夏仅作动画展示，下方另有可编辑的角色工程。</small></div>
+    <div class="frames"><img src="source/examples/previews/sunna-v14.gif" alt="千夏全幅动作">
+    <img src="source/examples/previews/sunna-v14-detail.gif" alt="手部和表情特写"></div></section>'''
 
 
 def landing(root,title,entries):
     first=entries[0]['id']
-    scarf=first=='neko' and any(a['file']=='assets/Chibi-Neko.svg' for a in entries[0]['assets'])
-    intro=project_card(entries[0],True) if scarf else ''
-    cards=''.join(project_card(p,False) for p in (entries[1:] if scarf else entries))
+    has_labs=(root/'modeling').is_dir()
+    intro=showcase(has_labs) if (root/'source/examples/previews/sunna-v14.gif').is_file() else ''
+    tools=modeling_section(read_tools(root/'source')) if has_labs else ''
+    instructions=('建模试摆可直接打开，不需要安装 Node.js。要调整角色参数再生成样例，使用 Node.js 24，在 source 目录运行 '
+                  'node modeling/rebuild.mjs --input modeling/example --out 新角色。详见 source/modeling/README.md。'
+                  '六个独立技能分别在 source/svg-live2d 和五个 source/svg-live2d- 开头的目录中。\n\n' if has_labs else '')
+    cards=''.join(project_card(p) for p in entries)
     heading=html.escape(title)
-    label='更多示例工程' if scarf else '示例工程'
     (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title>
-<style>{LANDING_STYLE}</style>
-<header><div><h1>{heading}</h1><a href="使用说明.txt">使用说明</a></div></header>
-<main>{intro}{prompt_section(root)}
-{f'<h2>{label}</h2>' if cards else ''}<div class="projects">{cards}</div>
+<link rel="stylesheet" href="source/studio/launcher.css">
+<header><div><h1>SVG Live2D Studio</h1><a href="使用说明.txt">使用说明</a></div></header>
+<main>{intro}{tools}
+<section id="projects"><h2>{'示例工程' if intro else heading}</h2>
+<p>打开编辑器，修改图层与动作，再从「导出动画」保存画面或导出 Spine 4.2 动画。</p>
+<div class="projects grid">{cards}</div></section>
+{prompt_section(root)}
 <aside><b>已有视频或 GIF？</b> 在 Windows 双击包内的「成片转Spine.cmd」可转换为逐帧版。所需环境见<a href="使用说明.txt">使用说明</a>。网页内导出工程无需安装工具。</aside></main>
 <footer><a href="manifest.json">素材来源与校验清单</a><a href="source/LICENSE">代码许可</a><a href="source/docs/RIGHTS.md">素材与第三方声明</a></footer></html>''',encoding='utf-8',newline='\n')
     (root/'使用说明.txt').write_text(f'''{title}
 
 解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
 
-智能体拆图、绑定与补画的提示词见 source/{AI_GUIDE}。可以将 source/svg-live2d 整个目录复制到项目的 .agents/skills/ 下，也可直接请智能体读取 source/svg-live2d/SKILL.md。请保留 source/studio 供工程命令使用。六图脚本使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
+{instructions}智能体拆图、绑定与补画的提示词见 source/{AI_GUIDE}。可以将 source/svg-live2d 整个目录复制到项目的 .agents/skills/ 下，也可直接请智能体读取 source/svg-live2d/SKILL.md。请保留 source/studio 供工程命令使用。六图脚本使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
 
 编辑器顶部的「导出动画」支持 Spine 4.2 逐帧保真与可编辑骨架。解压导出包后，在 Spine 中选择「导入数据」，打开 skeleton.json，保留同级 images 文件夹。
 
@@ -251,21 +219,34 @@ https://github.com/YYY-ZSJ/svg-live2d/tree/main/examples
 ''',encoding='utf-8',newline='\n')
 
 
+def write_archive(root, archive):
+    with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+        for file in sorted(p for p in root.rglob('*') if p.is_file()):
+            info=zipfile.ZipInfo(file.relative_to(root).as_posix(),(1980,1,1,0,0,0))
+            info.create_system=3
+            info.external_attr=0o100644<<16
+            z.writestr(info,file.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=7)
+
+
 def build(profile,destination):
     profile=Path(profile).resolve(strict=True);destination=Path(destination).resolve();destination.parent.mkdir(parents=True,exist_ok=True)
     config=json.loads(profile.read_text(encoding='utf-8-sig'));title=text_field(config,'title');entries=config.get('projects')
     if not isinstance(entries,list) or not entries:raise ValueError('发行清单需包含至少一个工程')
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
-        root=Path(tmp)/'package';root.mkdir();used=set();copy_source(root)
+        root=Path(tmp)/'package';root.mkdir();used=set()
+        modeling=config.get('modeling',False)
+        if not isinstance(modeling,bool):raise ValueError('modeling 需为布尔值')
+        copy_source(root, modeling)
+        if modeling:build_labs(root)
+        if config.get('showcase') is not None:
+            if config['showcase']!='sunna-v14':raise ValueError('未登记的启动页示例')
+            copy_showcase(root)
         packaged=[pack_project(root,profile.parent,item,project_id(item,used)) for item in entries]
         landing(root,title,packaged)
         hashes={p.relative_to(root).as_posix():digest(p) for p in root.rglob('*') if p.is_file()}
         write_json(root/'manifest.json',{'format':FORMAT,'version':1,'title':title,'projects':packaged,'dependencies':dependencies(root),'files':hashes})
         archive=Path(tmp)/'build.zip'
-        with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
-            for file in sorted(p for p in root.rglob('*') if p.is_file()):
-                info=zipfile.ZipInfo(file.relative_to(root).as_posix(),(1980,1,1,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
-                z.writestr(info,file.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=7)
+        write_archive(root,archive)
         os.replace(archive,destination)
     return {'zip':str(destination),'sha256':digest(destination),'projects':[p['id'] for p in packaged]}
 

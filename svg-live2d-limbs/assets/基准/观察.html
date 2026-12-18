@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四肢观察 · SVG Live2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#111e2f;color:#edf5fa;max-width:1160px;padding:3vmin;font:15px/1.55 "Microsoft YaHei",sans-serif}
+h1{font:24px/1.8 serif;letter-spacing:.13em;margin:4px 0 18px}small{float:right;font:12px/3.6 system-ui;letter-spacing:.2em;color:#afc4d7}
+section,footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center}button,select{background:#243d52;color:inherit;font:inherit;border:1px solid #496176;border-radius:10px;padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:#ffda9e}button{color:#ffda9e}
+main{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+figure{position:relative;margin:0;background:radial-gradient(circle at top,#3a536e,#243750);border:1px solid #405872;border-radius:18px;overflow:hidden}
+figcaption{position:absolute;top:3%;left:4%;color:#bfd0de;font-size:13px;letter-spacing:.1em}
+svg,canvas{display:block;width:100%;aspect-ratio:1}
+footer label{display:flex;gap:10px;align-items:center;flex:1 1 190px}input{min-width:45px;flex:1;accent-color:#ffd994}
+output{color:#ffda9e;width:45px;font-variant-numeric:tabular-nums}p{color:#b1c4d5}
+@media(max-width:600px){main{gap:5px}figcaption{font-size:10px}section,footer{gap:6px}button,select{font-size:13px;padding:6px}small{display:none}}
+</style><h1>四肢观察<small>SVG LIVE2D　/　V24</small></h1>
+<section><select id="side" aria-label="角色方向"></select><select id="shot" aria-label="分件"></select><select id="action" aria-label="动作"></select>
+<button id="play">播放动作</button><button id="reset">复位</button><button id="save">导出 SVG</button><button id="export">保存姿势</button></section>
+<main><figure><figcaption id="info">立体结构</figcaption><canvas id="clay" width="1100" height="1100"></canvas></figure><figure><figcaption>平涂轮廓</figcaption><div id="art"></div></figure></main>
+<footer><label>转面<input type="range" id="yaw" min="-180" max="180"><output id="yawOut"></output></label>
+<label>俯仰<input type="range" id="pitch" min="-90" max="90"><output id="pitchOut"></output></label>
+<label>时间<input type="range" id="time" min="0" step="0.001"><output id="timeOut"></output></label></footer>
+<p>方向按角色自身标注。脚与靴在独立分件中可以分开观察。导出的矢量图只包含当前画稿。</p>
+<script type="importmap">__MAP__</script><script type="application/json" id="input">__INPUT__</script>
+<script type="module">import '__ENTRY__'</script></html>

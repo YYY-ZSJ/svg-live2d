@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 416" width="390" height="624">
+  <title>手臂 · 屈侧 · 平面迁移</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path id="arm" fill="#f8d8be" stroke="#8b544e" stroke-width="1.7" d="M52 -5 C50 52 57 96 65 137 C70 164 67 190 72 214 C77 237 92 258 109 286 C136 331 153 372 164 428 H213 C206 388 195 351 190 320 C184 282 171 252 150 224 Q138 209 136 195 C133 170 146 132 147 97 C148 65 143 24 135 -5 Z"/>
+    <!--wash:fold-->
+    <!--wash:muscles-->
+    <g fill="#fffaf1" stroke="#86594f" stroke-width="1.7">
+      <path d="M33 -7 L38 60 Q96 89 161 57 L150 -7"/>
+      <path d="M154 393 Q174 369 211 376 L224 427 H161 Z"/>
+    </g>
+    <g fill="#f7d597" stroke="#ba8753" stroke-width="1">
+      <path d="M37 49 Q94 78 159 46 L161 57 Q96 89 38 60 Z"/>
+      <path d="M154 393 Q174 369 211 376 L213 384 Q177 377 156 401 Z"/>
+      <path d="M101 41 Q102 61 119 65 Q103 68 101 86 Q98 68 83 65 Q98 61 101 41 Z"/>
+    </g>
+  </g>
+</svg>

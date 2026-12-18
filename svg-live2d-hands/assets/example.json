@@ -1,0 +1,9 @@
+{
+  "right": {"gesture": "轻轻握拳", "turn": -18, "tilt": 8, "wrist": 4},
+  "left": {"gesture": "食指指向", "turn": 8, "tilt": 6, "wrist": -6},
+  "layout": {
+    "viewBox": [0, 0, 1080, 420],
+    "right": {"elbow": [500, 315], "wrist": [283, 195], "scale": 1.12},
+    "left": {"elbow": [580, 315], "wrist": [802, 208], "scale": 1.12}
+  }
+}

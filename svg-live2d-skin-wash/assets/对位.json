@@ -1,0 +1,9 @@
+{
+  "source": [[105,207],[133,307]],
+  "target": [[188,182],[141,259]],
+  "mirror": true,
+  "overrides": {
+    "fold": {"clip":"nearArm","color":"#9C313F","gain":1.30},
+    "muscles": {"clip":"nearArm","color":"#76353E","gain":1.04}
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "regions": [
+    {
+      "id": "index",
+      "material": "joint",
+      "clip": "hand",
+      "allow": "indexAllowed",
+      "box": [
+        36,
+        22,
+        88,
+        159
+      ],
+      "pitch": 0.55,
+      "marks": [
+        {
+          "kind": "pip",
+          "center": [
+            80,
+            116
+          ],
+          "axis": [
+            -0.02,
+            -1
+          ],
+          "halfWidth": 21.7,
+          "face": 1,
+          "bend": 0.16
+        },
+        {
+          "kind": "dip",
+          "center": [
+            79,
+            67
+          ],
+          "axis": [
+            -0.03,
+            -1
+          ],
+          "halfWidth": 18.5,
+          "face": 1,
+          "bend": 0.12
+        }
+      ]
+    }
+  ]
+}

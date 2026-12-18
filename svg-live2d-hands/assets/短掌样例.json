@@ -1,0 +1,50 @@
+{
+  "shape": {
+    "palm": 0.94,
+    "width": 1.04,
+    "digits": 0.93,
+    "depth": 1.06
+  },
+  "right": {
+    "gesture": "展开手掌",
+    "turn": 15,
+    "tilt": 6,
+    "wrist": -8
+  },
+  "left": {
+    "gesture": "胜利手势",
+    "turn": -12,
+    "tilt": -8,
+    "wrist": 5
+  },
+  "layout": {
+    "viewBox": [
+      -80,
+      -30,
+      1000,
+      500
+    ],
+    "right": {
+      "elbow": [
+        337,
+        326
+      ],
+      "wrist": [
+        173,
+        167
+      ],
+      "scale": 0.96
+    },
+    "left": {
+      "elbow": [
+        510,
+        330
+      ],
+      "wrist": [
+        697,
+        175
+      ],
+      "scale": 0.96
+    }
+  }
+}

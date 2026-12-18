@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 367" width="420" height="550.5">
+  <title>雨杉 · 外侧肘与前臂练习</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path id="forearm" fill="#efba96" stroke="#74413e" stroke-width="1.65" d="M160 -5C155 49 147 75 143 117Q141 143 124 161C108 177 88 204 76 230C61 262 41 296 14 342L54 370Q84 324 126 270C148 245 173 215 181 191Q205 153 216 105Q223 79 254 -6Z"/>
+    <!--wash:fold-->
+    <!--wash:muscles-->
+    <g fill="#21544c" stroke="#223b35" stroke-width="1.6">
+      <path d="M154 -8Q133 16 112 55Q148 89 215 104Q236 79 263 52L253 -8"/>
+      <path d="M40 289Q77 298 94 325L58 374H-5Z"/>
+    </g>
+    <g fill="#f6ce87" stroke="#875345" stroke-width=".9">
+      <path d="M117 46Q155 81 222 95L215 104Q148 89 112 55Z"/>
+      <path d="M40 289Q77 298 94 325L89 332Q65 301 35 298Z"/>
+      <path d="M170 65Q180 80 159 95Q155 73 170 65ZM169 83Q182 69 196 81Q185 93 169 83Z"/>
+    </g>
+  </g>
+</svg>

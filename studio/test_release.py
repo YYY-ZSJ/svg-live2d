@@ -3,11 +3,12 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import url2pathname
 
 
@@ -132,6 +133,53 @@ def browser_project(ctx,root,p,work):
             'captureSize':size,'editorPlayerRgbSha256':pixels,'reopenedRgbSha256':saved_pixels[0]}
 
 
+def check_skill_links(root):
+    assert (root/'source/svg-live2d/SKILL.md').is_file(), '缺少主技能'
+    for skill in (root/'source').glob('svg-live2d*'):
+        if skill.is_dir():
+            check_skill(skill)
+
+
+def check_skill(skill):
+    assert (skill/'SKILL.md').is_file(), '缺少离线技能入口'
+    for doc in skill.rglob('*.md'):
+        for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
+            url=urlsplit(link)
+            if url.scheme or not url.path:continue
+            target=(doc.parent/unquote(url.path)).resolve()
+            valid = target.is_dir() if url.path.endswith('/') else target.is_file()
+            assert target.is_relative_to(skill.resolve()) and valid,f'{doc.name} 链接缺失 {link}'
+
+
+def check_modeling(ctx, menu, root):
+    settings = root / 'source/modeling/tools.json'
+    if not settings.exists():
+        return []
+    check_skill_links(root)
+    tools = json.loads(settings.read_text(encoding='utf-8'))
+    links = menu.locator('#tools .lab').evaluate_all('cards => cards.map(c => c.href)')
+    assert links == [(root / 'modeling' / (tool['id'] + '.html')).as_uri() for tool in tools]
+    errors = []
+    for tool, link in zip(tools, links):
+        page = ctx.new_page()
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(link)
+        # The skin comparison uses two blob-backed SVG images. Other tools draw SVG inline.
+        artwork = '() => [...document.querySelectorAll("svg, img")].map(n => n.outerHTML).join("")'
+        slider = page.locator('input[type="range"]:visible').first
+        slider.wait_for(timeout=8000)
+        original = page.evaluate(artwork)
+        assert original, tool['id']
+        slider.press('End' if slider.input_value()==slider.get_attribute('min') else 'Home')
+        page.wait_for_function('before => (' + artwork + ')() !== before', arg=original, timeout=8000)
+        page.evaluate('Promise.all([...document.images].map(img => img.decode()))')
+        page.set_viewport_size({'width':375,'height':812})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tool['id']
+        page.close()
+        assert not errors,(tool['id'],errors)
+    return [t['id'] for t in tools]
+
+
 def verify(archive,hash_only=False):
     with Path(archive).open('rb') as payload:
         archive_hash=hashlib.file_digest(payload,'sha256').hexdigest()
@@ -153,12 +201,16 @@ def verify(archive,hash_only=False):
             menu=ctx.new_page();menu.goto((root/'index.html').as_uri())
             assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects'])
             assert menu.evaluate('Array.from(document.images).every(img=>img.naturalWidth>0)'),'启动页预览图无法加载'
+            labs=check_modeling(ctx, menu, root)
+            if 'source/examples/previews/sunna-v14.gif' in manifest['files']:
+                previews=menu.locator('main img').evaluate_all('images => images.slice(0,2).map(x=>x.getAttribute("src"))')
+                assert previews==['source/examples/previews/sunna-v14.gif','source/examples/previews/sunna-v14-detail.gif']
             menu.set_viewport_size({'width':320,'height':720})
             assert menu.evaluate('document.documentElement.scrollWidth<=innerWidth'),'启动页超出窄屏'
             menu.close()
             reports=[browser_project(ctx,root,p,work) for p in manifest['projects']]
             if external:raise ValueError('离线页面尝试加载外部依赖 '+str(external[:3]))
-    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'projects':reports}
+    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'projects':reports,'modeling':labs}
 
 
 if __name__=='__main__':
