@@ -33,6 +33,7 @@ Studio を展開して `index.html` を開き、「建模试摆」からツー�
 | Studio 正式版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | すべて展開してデスクトップ版 Chrome または Edge で `index.html` を開きます。ツール 6 種と編集用プロジェクト 7 点を収録。画面は中国語です。 |
 | モデリングスキル 6 種 | [一括ダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | 6 個の `svg-live2d*` フォルダーを `.agents/skills/` にコピーします。作例を再生成するには、展開先で `modeling/` とスキルを同じ階層に置いてください。 |
 | AI スキル単体 | [スキルの ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 展開した `svg-live2d/` を `.agents/skills/` にコピーし、Codex で `$svg-live2d` を呼び出します。 |
+| Spine 4.2 の作例 | [作例の ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-spine-examples.zip) · 2026-12-18.1 | 展開後、連番 PNG 版の `frames/skeleton.json` または編集可能なスケルトンの `rig/skeleton.json` をスケール 1 でインポートします。 |
 | MDPro3 召喚演出スキル | [ZIP をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/` に展開し、`$mdpro3-summon` で透過キャラクター、属性エフェクト、カード名、音声を MP4 に合成します。[導入とデモ（中国語）](mdpro3-summon/) |
 | Windows x64 ポータブル版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 展開後に `svg-live2d.cmd doctor` を実行。Python、Node.js、Chromium、FFmpeg が同梱されています。 |
 | 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | 「打开 SVG 或工程」で `projects/neko/assets/stilg4r.svgrig.json` を開きます。 |

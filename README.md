@@ -33,6 +33,7 @@
 | 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | 解压后用桌面 Chrome 或 Edge 打开 `index.html`，内含 6 个试摆工具和 7 个可编辑工程 |
 | 六项建模技能 | [下载技能合集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | 将六个 `svg-live2d*` 目录放入 `.agents/skills/`。保留 `modeling/` 和同级技能即可在解压目录复建 |
 | 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
+| Spine 4.2 双模式示例 | [下载示例 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-spine-examples.zip) · 2026-12-18.1 | 解压后，在 Spine 中导入逐帧版 `frames/skeleton.json` 或骨架版 `rig/skeleton.json`，缩放设为 1 |
 | MDPro3 召唤动画 Skill | [下载独立 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | 解压到 `.agents/skills/`，调用 `$mdpro3-summon`。透明角色、属性底效、名条与声音合成 MP4。[安装与试跑](mdpro3-summon/) |
 | Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
 | 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
