@@ -1,0 +1,90 @@
+[
+  {
+    "id": "on1",
+    "modelSHA256": "2104a636503ed24c40f66b777ce0effa7c60cc8b476ab8c8857ce732a10202d0",
+    "chrome": "159.0.8154.113",
+    "size": [
+      1280,
+      720
+    ],
+    "atlasPages": 2,
+    "textureScale": 15,
+    "drawCalls": 7,
+    "frames": 1310,
+    "meanFps": 130.96594885298597,
+    "seconds": 10.002600000023842,
+    "p95Ms": 9.400000005960464,
+    "p95UpdateMs": 9.099999994039536,
+    "glErrors": 0,
+    "vertexUploadBytes": 264960,
+    "textureBytes": 95957880,
+    "maxMatrixDifference": 0,
+    "maxPoseDifference": 0
+  },
+  {
+    "id": "off1",
+    "modelSHA256": "2104a636503ed24c40f66b777ce0effa7c60cc8b476ab8c8857ce732a10202d0",
+    "chrome": "159.0.8154.113",
+    "size": [
+      1280,
+      720
+    ],
+    "atlasPages": 2,
+    "textureScale": 15,
+    "drawCalls": 123,
+    "frames": 1298,
+    "meanFps": 129.73253907983315,
+    "seconds": 10.00519999998808,
+    "p95Ms": 9.699999988079071,
+    "p95UpdateMs": 9.300000011920929,
+    "glErrors": 0,
+    "vertexUploadBytes": 264960,
+    "textureBytes": 95957880,
+    "maxMatrixDifference": 0,
+    "maxPoseDifference": 0
+  },
+  {
+    "id": "off2",
+    "modelSHA256": "2104a636503ed24c40f66b777ce0effa7c60cc8b476ab8c8857ce732a10202d0",
+    "chrome": "159.0.8154.113",
+    "size": [
+      1280,
+      720
+    ],
+    "atlasPages": 2,
+    "textureScale": 15,
+    "drawCalls": 123,
+    "frames": 1359,
+    "meanFps": 135.84701966225074,
+    "seconds": 10.003900000005961,
+    "p95Ms": 8.900000005960464,
+    "p95UpdateMs": 8.599999994039536,
+    "glErrors": 0,
+    "vertexUploadBytes": 264960,
+    "textureBytes": 95957880,
+    "maxMatrixDifference": 0,
+    "maxPoseDifference": 0
+  },
+  {
+    "id": "on2",
+    "modelSHA256": "2104a636503ed24c40f66b777ce0effa7c60cc8b476ab8c8857ce732a10202d0",
+    "chrome": "159.0.8154.113",
+    "size": [
+      1280,
+      720
+    ],
+    "atlasPages": 2,
+    "textureScale": 15,
+    "drawCalls": 7,
+    "frames": 1364,
+    "meanFps": 136.37954306853973,
+    "seconds": 10.0015,
+    "p95Ms": 8.800000011920929,
+    "p95UpdateMs": 8.599999994039536,
+    "glErrors": 0,
+    "vertexUploadBytes": 264960,
+    "textureBytes": 95957880,
+    "maxMatrixDifference": 0,
+    "maxPoseDifference": 0
+  }
+]

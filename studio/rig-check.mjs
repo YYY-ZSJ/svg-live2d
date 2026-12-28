@@ -1,7 +1,10 @@
+import {layoutGeometry} from './vector-layout-geometry.mjs';
+import {aperturePath} from './eye-fit.mjs';
 import {closedLidMatrix} from './geometry.mjs';
 import {resolveRest,sourceSpaces} from './binding-anchors.mjs';
 import {surfaceCameras,projectView} from './projection-stack.mjs';
 import {checkCrossings} from './crossing-check.mjs';
+import {checkParameterLibrary} from './parameter-library.mjs';
 export const bindingTypes={
   bone:{field:'bone'},projection:{field:'projection'},view:{field:'viewControls',key:'id'},viewShape:{field:'viewShapes',key:'id'},surface:{field:'surfaces',key:'id'},
   eye:{field:'eyes',key:'surface'},gaze:{field:'gazes',key:'surface'},strand:{field:'strands',key:'target'},occlusion:{field:'occlusion',key:'id'},
@@ -14,6 +17,7 @@ export function bindingId(kind,record) {
 const vector=(v,n=2)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
 export function validateBindings(model,index) {
   const r=model.rig, params=r.parameters;
+  checkParameterLibrary(r);
   checkCrossings(model,index);
   function require(ok,label) {if(!ok) throw Error('绑定无效：'+label);}
   const param=id=>require(Object.hasOwn(params,id),'参数 '+id);
@@ -58,9 +62,17 @@ export function validateBindings(model,index) {
   }
   let spaces;
   const resolved=(kind,s)=>s.anchors?resolveRest(kind,s,index,spaces??=sourceSpaces(model.source.svg)):s;
+  const ovals=r.eyes.map(e=>e.aperture).filter(id=>['ellipse','circle'].includes(index.get(id)?.[0]));
+  if(ovals.length){
+    const {entries}=layoutGeometry(model,index,{ids:ovals,includeHidden:true});
+    for(const id of ovals){
+      const item=entries.get(id);
+      if(!item||item.error)throw Error('眼白 '+id+' '+(item?.error??'无法量测，请先检查上级变换或 CSS 几何'));
+    }
+  }
   for(const def of r.eyes) {
     param(def.parameter);object(def.aperture);
-    require(index.get(def.aperture)[0]==='path' && params[def.parameter].min===0 && params[def.parameter].max===1,'眼白或闭眼范围');
+    require(aperturePath(index.get(def.aperture)) && params[def.parameter].min===0 && params[def.parameter].max===1,'眼白或闭眼范围');
     const all=['white','iris','light','upper','lower','brow'].flatMap(k=>{const ids=def.members[k];require(Array.isArray(ids),'眼睑分组 '+k);ids.forEach(object);return ids;});
     require(new Set(all).size===all.length && def.members.white.includes(def.aperture),'眼部成员归属');
     const s=resolved('eye',def);

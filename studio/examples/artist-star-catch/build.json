@@ -1,0 +1,24 @@
+{
+  "reimport":{"from":"arm.svg"},
+  "ops":[
+    {"op":"project.set","title":"接住一颗星","view":[-9,-20,352,352]},
+    {"op":"param.set","id":"lift","value":{"min":-120,"max":120,"default":0}},
+    {"op":"param.set","id":"pitch","value":{"min":-160,"max":70,"default":0}},
+    {"op":"param.set","id":"spread","value":{"min":0,"max":55,"default":0}},
+    {"op":"skeleton.set","value":{"id":"shoulder","x":52,"y":162,"length":120,"angle":0,"drivers":{"angle":[{"parameter":"lift","gain":1}]}}},
+    {"op":"skeleton.set","value":{"id":"wrist","parent":"elbow","x":109.5,"y":0,"length":50,"angle":0,"inherit":"translation","drivers":{"angle":[{"parameter":"pitch","gain":1}]}}},
+    {"op":"skeleton.set","value":{"id":"leftClaw","parent":"wrist","x":22,"y":-11,"length":40,"angle":0,"drivers":{"angle":[{"parameter":"spread","gain":-1}]}}},
+    {"op":"skeleton.set","value":{"id":"rightClaw","parent":"wrist","x":22,"y":11,"length":40,"angle":0,"drivers":{"angle":[{"parameter":"spread","gain":1}]}}},
+    {"op":"skeleton.set","value":{"id":"trail","x":331.5,"y":162,"length":12,"angle":0}},
+    {"op":"skeleton.set","value":{"id":"star","x":331.5,"y":162,"length":12,"angle":0}},
+    {"op":"skin.set","value":{"id":"hand","target":"hand","weights":{"wrist":1}}},
+    {"op":"skin.set","value":{"id":"leftClaw","target":"leftClaw","weights":{"leftClaw":1}}},
+    {"op":"skin.set","value":{"id":"rightClaw","target":"rightClaw","weights":{"rightClaw":1}}},
+    {"op":"skin.set","value":{"id":"star","target":"star","weights":{"star":1}}},
+    {"op":"skin.set","value":{"id":"bearing","target":"bearing","weights":{"wrist":1}}},
+    {"op":"skin.set","value":{"id":"glitter","target":"glitter","weights":{"trail":1}}},
+    {"op":"skin.set","value":{"id":"glow","target":"glow","weights":{"star":1}}},
+    {"op":"skin.set","value":{"id":"corona","target":"corona","weights":{"star":1}}},
+    {"op":"constraint.set","value":{"id":"clasp","type":"copy","space":"world","from":"wrist","bones":["star"],"offset":{"x":50,"y":0,"angle":90},"mixes":{"x":1,"y":1,"angle":1}}}
+  ]
+}

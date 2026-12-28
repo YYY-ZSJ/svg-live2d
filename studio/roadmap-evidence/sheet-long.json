@@ -1,0 +1,509 @@
+{
+  "basis": "Chrome on Windows. Interleaved runs in shared use. No claim of a universal frame rate.",
+  "baseline": "5a93bf5 timeline modules",
+  "caseA": {
+    "source": "python -X utf8 benchmark_sheet.py results.json --baseline earlier.html --rounds 5",
+    "browser": "159.0.8154.113",
+    "viewport": [
+      1320,
+      850
+    ],
+    "gpu": false,
+    "rows": 180,
+    "total": 43380,
+    "runs": [
+      {
+        "build": "baseline",
+        "round": 1,
+        "open": 186.8,
+        "mounted": 2410,
+        "zoomMs": [
+          83.4,
+          104.3,
+          81.3
+        ],
+        "scrollMs": [
+          77.7,
+          51.1,
+          38.9
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 383.3,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 29.5,
+          "maxMs": 58.9,
+          "elapsedMs": 3324
+        }
+      },
+      {
+        "build": "current",
+        "round": 1,
+        "open": 150,
+        "mounted": 2410,
+        "zoomMs": [
+          65.1,
+          80.3,
+          63.7
+        ],
+        "scrollMs": [
+          70,
+          51.8,
+          34.3
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 180.2,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 32,
+          "maxMs": 103.8,
+          "elapsedMs": 3630
+        }
+      },
+      {
+        "build": "current",
+        "round": 2,
+        "open": 146.9,
+        "mounted": 2410,
+        "zoomMs": [
+          66.5,
+          92.7,
+          52.1
+        ],
+        "scrollMs": [
+          73.7,
+          46.9,
+          33.7
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 179.5,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 26.4,
+          "maxMs": 41.7,
+          "elapsedMs": 3225
+        }
+      },
+      {
+        "build": "baseline",
+        "round": 2,
+        "open": 162.2,
+        "mounted": 2410,
+        "zoomMs": [
+          85.4,
+          97.1,
+          67.7
+        ],
+        "scrollMs": [
+          66.4,
+          49.1,
+          33.4
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 152.2,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 25.8,
+          "maxMs": 46,
+          "elapsedMs": 3173
+        }
+      },
+      {
+        "build": "baseline",
+        "round": 3,
+        "open": 157.2,
+        "mounted": 2410,
+        "zoomMs": [
+          66.2,
+          115.4,
+          75.1
+        ],
+        "scrollMs": [
+          83.5,
+          58.2,
+          37.8
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 214.1,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 28.2,
+          "maxMs": 52.1,
+          "elapsedMs": 3265
+        }
+      },
+      {
+        "build": "current",
+        "round": 3,
+        "open": 140.1,
+        "mounted": 2410,
+        "zoomMs": [
+          49.6,
+          76.8,
+          58.7
+        ],
+        "scrollMs": [
+          73.4,
+          41,
+          32.7
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 132,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 29,
+          "maxMs": 41.5,
+          "elapsedMs": 3358
+        }
+      },
+      {
+        "build": "current",
+        "round": 4,
+        "open": 149.2,
+        "mounted": 2410,
+        "zoomMs": [
+          68.7,
+          77.6,
+          52.8
+        ],
+        "scrollMs": [
+          53.8,
+          46.2,
+          34.4
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 124.4,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 23.8,
+          "maxMs": 45.1,
+          "elapsedMs": 3176
+        }
+      },
+      {
+        "build": "baseline",
+        "round": 4,
+        "open": 157.7,
+        "mounted": 2410,
+        "zoomMs": [
+          66.2,
+          92,
+          79.9
+        ],
+        "scrollMs": [
+          75.4,
+          68.8,
+          38.3
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 182.8,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 28.5,
+          "maxMs": 36.4,
+          "elapsedMs": 3204
+        }
+      },
+      {
+        "build": "baseline",
+        "round": 5,
+        "open": 158.8,
+        "mounted": 2410,
+        "zoomMs": [
+          67.3,
+          84.8,
+          78.5
+        ],
+        "scrollMs": [
+          63.8,
+          54.8,
+          34.7
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 152.8,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 19.8,
+          "maxMs": 33.3,
+          "elapsedMs": 3034
+        }
+      },
+      {
+        "build": "current",
+        "round": 5,
+        "open": 133,
+        "mounted": 2410,
+        "zoomMs": [
+          82.9,
+          83.3,
+          67.5
+        ],
+        "scrollMs": [
+          64.1,
+          48.8,
+          33.1
+        ],
+        "rows": 180,
+        "final": true,
+        "clickMs": 153.7,
+        "scroll": {
+          "steps": 180,
+          "misses": 0,
+          "p95Ms": 27.1,
+          "maxMs": 41.3,
+          "elapsedMs": 3181
+        }
+      }
+    ]
+  },
+  "caseB": {
+    "actor": "Local current avatar controller, synthetic input; 17 tracks, 155119 keys, duration 600.1079s. Version labels baseline and current refer to this control timeline only.",
+    "viewport": [
+      1520,
+      850
+    ],
+    "chrome": "159.0.8154.113",
+    "method": "Load the same saved editor project. Let the actor finish. Open the sheet, zoom 8x, scroll to 45% then end on both axes, filter yaw, scroll to origin, select key 0 with Enter. Elapsed ms through three requestAnimationFrame callbacks per action. dom and markers are first sheet descendants and ordinary markers. Reverse execution order each pair.",
+    "results": [
+      {
+        "build": "baseline",
+        "round": 1,
+        "open": 2551.3,
+        "dom": 211571,
+        "markers": 105683,
+        "zoom": 445.3,
+        "scroll0.45": 326.6,
+        "scroll1": 236,
+        "filter": 75,
+        "scroll0": 44.7,
+        "pick": 95.6
+      },
+      {
+        "build": "current",
+        "round": 1,
+        "open": 213,
+        "dom": 229,
+        "markers": 20,
+        "zoom": 96.9,
+        "scroll0.45": 75.3,
+        "scroll1": 30.9,
+        "filter": 21.9,
+        "scroll0": 15.8,
+        "pick": 28.1
+      },
+      {
+        "build": "current",
+        "round": 2,
+        "open": 226,
+        "dom": 229,
+        "markers": 20,
+        "zoom": 109.3,
+        "scroll0.45": 68,
+        "scroll1": 28.7,
+        "filter": 15.6,
+        "scroll0": 16.1,
+        "pick": 22.6
+      },
+      {
+        "build": "baseline",
+        "round": 2,
+        "open": 2294.3,
+        "dom": 211571,
+        "markers": 105683,
+        "zoom": 440.9,
+        "scroll0.45": 442.7,
+        "scroll1": 266.3,
+        "filter": 94.8,
+        "scroll0": 61.6,
+        "pick": 104.9
+      },
+      {
+        "build": "baseline",
+        "round": 3,
+        "open": 2375.2,
+        "dom": 211571,
+        "markers": 105683,
+        "zoom": 510,
+        "scroll0.45": 330,
+        "scroll1": 236.9,
+        "filter": 76.1,
+        "scroll0": 57.9,
+        "pick": 115.4
+      },
+      {
+        "build": "current",
+        "round": 3,
+        "open": 225.7,
+        "dom": 229,
+        "markers": 20,
+        "zoom": 96.4,
+        "scroll0.45": 75.1,
+        "scroll1": 29.4,
+        "filter": 21.8,
+        "scroll0": 15.6,
+        "pick": 27.9
+      },
+      {
+        "build": "current",
+        "round": 4,
+        "open": 236.6,
+        "dom": 229,
+        "markers": 20,
+        "zoom": 132,
+        "scroll0.45": 92.7,
+        "scroll1": 40.9,
+        "filter": 26.7,
+        "scroll0": 13.8,
+        "pick": 32.8
+      },
+      {
+        "build": "baseline",
+        "round": 4,
+        "open": 2179.4,
+        "dom": 211571,
+        "markers": 105683,
+        "zoom": 465.6,
+        "scroll0.45": 343.2,
+        "scroll1": 251.2,
+        "filter": 83.9,
+        "scroll0": 70,
+        "pick": 120.7
+      }
+    ]
+  },
+  "discarded": {
+    "firstCandidate": [
+      [
+        "baseline",
+        25.6
+      ],
+      [
+        "current",
+        33.4
+      ],
+      [
+        "current",
+        29.7
+      ],
+      [
+        "baseline",
+        28.2
+      ]
+    ],
+    "beforeLazyTitle": [
+      [
+        "baseline",
+        29.4
+      ],
+      [
+        "current",
+        19.7
+      ],
+      [
+        "current",
+        30.5
+      ],
+      [
+        "baseline",
+        28
+      ],
+      [
+        "baseline",
+        28.1
+      ],
+      [
+        "current",
+        30.4
+      ],
+      [
+        "current",
+        30.2
+      ],
+      [
+        "baseline",
+        21.2
+      ]
+    ]
+  },
+  "edit": {
+    "check": "Selected real yaw keys in frame zoom at 30fps. Only the penultimate yaw key changed. Undo restored the entire track, redo changed just this key.",
+    "selected": [
+      [
+        8928,
+        9001.161,
+        337,
+        38
+      ],
+      [
+        8929,
+        9002.073,
+        337,
+        38
+      ],
+      [
+        8930,
+        9003.165,
+        337,
+        38
+      ],
+      [
+        8931,
+        9004.077,
+        337,
+        38
+      ],
+      [
+        8930,
+        9003.165,
+        337,
+        38
+      ],
+      [
+        17825,
+        18003.237,
+        301,
+        30
+      ],
+      [
+        17824,
+        18003.051,
+        301,
+        30
+      ]
+    ],
+    "columns": [
+      "index",
+      "frame",
+      "markerCount",
+      "rulerLabels"
+    ],
+    "keysOnTrack": 17826,
+    "changedIndices": [
+      [
+        17824
+      ],
+      [],
+      [
+        17824
+      ]
+    ]
+  }
+}

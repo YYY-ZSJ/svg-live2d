@@ -10,7 +10,7 @@ function uv(v){
 }
 
 // Spine stores the perimeter first, clockwise in the image's top-left coordinate system.
-function topology(mesh,points){
+export function spineTopology(mesh,points){
   const faces=mesh.triangles.map(([a,b,c])=>{
     const area=signedArea([points[a],points[b],points[c]]);
     if(Math.abs(area)<=tolerance)throw Error('Spine 网格包含退化三角形');
@@ -44,7 +44,7 @@ function influences(skin,i,point,bones,slotBone){
 
 export function createSpineMesh({skin,region,points,bones,slotBone}){
   if(!skin.mesh||points.length!==skin.mesh.vertices.length)throw Error('Spine 网格顶点数不一致');
-  const {order,hull,triangles}=topology(skin.mesh,points);
+  const {order,hull,triangles}=spineTopology(skin.mesh,points);
   const {name,width,height,left,top}=region;
   const vertices=[],uvs=[],weighted=!!(skin.vertexWeights||skin.weights);
   const rows=order.map(i=>{
@@ -80,5 +80,5 @@ export function createSpineMesh({skin,region,points,bones,slotBone}){
     const vertices=offsets.map(v=>Math.abs(v)<tolerance?0:v);
     deform.push(vertices.some(Boolean)?{time,vertices}:{time});
   }
-  return {attachment,deform,addKey};
+  return {attachment,order,deform,addKey};
 }

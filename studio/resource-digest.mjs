@@ -12,14 +12,24 @@ const rounds=[
   0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
 const rotate=(v,n)=>(v>>>n)|(v<<(32-n));
 
+// Large raster inputs need not block a browser's main thread.
+export async function resourceDigest(bytes){
+  if(!globalThis.crypto?.subtle)return digestBytes(bytes);
+  const result=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(result),v=>v.toString(16).padStart(2,'0')).join('');
+}
+
 export function digestBase64(data) {
   if (typeof data!=='string' || data.length%4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(data)) throw Error('资源字节必须为 base64');
   let bytes;
   try {bytes=atob(data);}catch{throw Error('资源 base64 数据无效');}
   return hashBytes(bytes.length,i=>bytes.charCodeAt(i));
 }
+export function digestBytes(bytes){
+  return hashBytes(bytes.length,i=>bytes[i]);
+}
 export function digestText(text) {
-  const bytes=new TextEncoder().encode(text);return hashBytes(bytes.length,i=>bytes[i]);
+  return digestBytes(new TextEncoder().encode(text));
 }
 function hashBytes(length,read) {
   const h=[...initial],words=new Uint32Array(64),block=new Uint8Array(64),view=new DataView(block.buffer),padded=Math.ceil((length+9)/64)*64;

@@ -76,8 +76,13 @@ assert.throws(()=>set({...p,scaleY:1e-15}),/过小|奇异/);
 assert.throws(()=>set({...p,shear:90}),/奇异/);
 assert.throws(()=>set({...p,inherit:'guess'}),/继承/);
 assert.throws(()=>set({...p,drivers:{scaleX:[{parameter:'turn',gain:.2}]}}),/奇异/);
-assert.throws(()=>session.dispatch({op:'constraint.set',value:{id:'invalid',type:'ik',bones:[c.id,tip.id],target:[45,80]}}),/双骨 IK 需要首骨/);
+const aim={id:'reach',type:'ik',bones:[c.id,tip.id],target:[45,80]};
+assert.throws(()=>session.dispatch({op:'batch',commands:[
+  {op:'skeleton.set',value:{...tip,inherit:'translation'}},{op:'constraint.set',value:aim}
+]}),/双骨 IK 需要次骨/);
 assert.equal(m.revision,rev);
+session.dispatch({op:'constraint.set',value:aim});
+assert.ok(Number.isFinite(makeSkeleton(m.rig)({}).errors.reach));
 const weights=automaticWeights([p,c],[point(run([p,c]).world.get(c.id),[c.length*.6,0])]);assert.deepEqual(weights,[{arm:1}]);
 const old={p:[1,0,0,1,5,8],c:[.8660254037844387,.49999999999999994,-.49999999999999994,.8660254037844387,12,11]};
 const revised=run([bone('p',5,8,0,{scaleX:-2,scaleY:.5,shear:18}),bone('c',7,3,30,{parent:'p'})]).world;

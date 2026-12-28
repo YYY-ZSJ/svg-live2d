@@ -198,3 +198,33 @@ test('subsequent edits to the paired authored stroke prevent partial removal of 
   assert.equal(s.index.get(o.target)[1].d,o.beforeD);assert.equal(s.index.get(r.rule.material)[1].d,r.contour.beforeD);
   s.dispatch({op:'undo'});assert.equal(s.index.get(o.target)[1].d,o.d);
 });
+
+test('a masked source span keeps both authored coordinates and an independently removable patch',()=>{
+  const {d,roi}=damagedCurve(),m=blankProject('Sleeve',20,20);
+  const attrs={id:'ink',d,fill:'orange',stroke:'black','stroke-width':'0.5'};
+  m.source.svg.push(['g',{id:'cloth'},['path',attrs]],['rect',{id:'front',width:'10',height:'9'}]);
+  const original=structuredClone(m.source.svg),session=documentSession(m);
+  const rule={id:'seam',front:'front',back:'cloth',material:'ink',evidence:'one cubic',roi,
+    coverage:'material-contour',contourMode:'source-span'};
+  const [{d:repaired,...evidence}]=contourCandidates(d,roi,unit,.05,'source-span');
+  const proposal={id:'seam-completion',kind:'source-contour',target:'ink',beforeD:d,d:repaired,evidence,inferred:true,
+    backToMaterial:unit,paintBinding:{kind:'color'},spanWindow:[-1,-1,22,22]};
+  const candidate={schema:1,sourceRevision:m.revision,sourceHash:null,inputSha256:exposureFingerprint(m),rule,
+    grid:{unitsPerPixel:.05},proposal};
+  const command={op:'exposure.apply',candidate,note:'single material'};
+  for(const override of [{spanWindow:[0,0,0,1]},{paintBinding:{kind:'pattern'}},{outline:{target:'stroke'}}]){
+    assert.throws(()=>session.dispatch({...command,candidate:{...candidate,proposal:{...proposal,...override}}}),/局部曲线/);
+    assert.deepEqual(m.source.svg,original);
+  }
+  session.dispatch(command);
+  const opened=documentSession(structuredClone(m)),remove={op:'exposure.remove',id:'seam'};
+  assert.equal(opened.index.get('ink')[1].d,d);
+  assert.equal(opened.index.get('ink')[1].mask,'url(#seam-completion-outside)');
+  const patch=opened.index.get('seam-completion')[1];
+  assert.equal(patch.mask,'url(#seam-completion-inside)');assert.equal(patch.d,repaired);
+  opened.dispatch({op:'attr',id:patch.id,name:'d',value:repaired+' M1 3Z'});
+  assert.throws(()=>opened.dispatch(remove),/又被编辑/);
+  opened.dispatch({op:'undo'});opened.dispatch(remove);assert.deepEqual(opened.model.source.svg,original);
+  opened.dispatch({op:'undo'});assert.deepEqual(opened.model.source.svg,m.source.svg);
+  opened.dispatch({op:'redo'});assert.deepEqual(opened.model.source.svg,original);
+});

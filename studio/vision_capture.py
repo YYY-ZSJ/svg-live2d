@@ -17,7 +17,13 @@ from release_assets import dependencies
 BIT_MIDPOINT=127.5
 MIN_BIT_MARGIN=16
 
-PROBE=(HERE/'structure-native-probe.js').read_text(encoding='utf8')
+_MODULE=base64.b64encode((HERE/'structure-native-probe.mjs').read_bytes()).decode('ascii')
+PROBE="""async () => {
+    const {nativeProbe}=await import('data:text/javascript;base64,%s');
+    const {entries,tools}=nativeProbe(document.documentElement);
+    window.nativePaint=tools;
+    return entries;
+}"""%_MODULE
 
 
 @contextmanager

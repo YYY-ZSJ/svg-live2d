@@ -1,0 +1,119 @@
+{
+  "title": "缩小材质镜像与跨图块颜色核对",
+  "sampling": "相同 1/8、3/8 位置及其镜像，继承原 mipmap 层级与透明边宽。nearest 与 linear 不变。",
+  "source": "test_batch_sampling.py",
+  "method": "同一张带半透明细线的自制纹理，三档缩小、三种错切、四种亚像素偏移。以左右镜像后相同位置的预乘 RGBA 最大通道差为准。over 统计超过 1/255 的位置。图集测试分别从红色图块的边缘检查相邻纯绿色是否进入。",
+  "baseline": "df84f55 的独立 SDK 互换原 GLSL 采样段和八点版本。正式图集另测工作树的新版本。",
+  "hardware": {
+    "before": {
+      "max": 90,
+      "over": 12610,
+      "different": 15005,
+      "visible": 36036,
+      "pairs": 36
+    },
+    "after": {
+      "max": 0,
+      "over": 0,
+      "different": 0,
+      "visible": 35989,
+      "pairs": 36
+    },
+    "atlas": {
+      "chrome": "159.0.8154.113",
+      "software": false,
+      "cases": [
+        {
+          "sampling": "nearest",
+          "visible": 887049,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "linear",
+          "visible": 909473,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "mipmap",
+          "visible": 982233,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        }
+      ],
+      "solid": {
+        "max": 0,
+        "visible": 3838307,
+        "different": 0,
+        "frames": 180
+      },
+      "mirror": {
+        "max": 0,
+        "over": 0,
+        "different": 0,
+        "visible": 35989,
+        "pairs": 36
+      }
+    }
+  },
+  "software": {
+    "before": {
+      "max": 86,
+      "over": 12645,
+      "different": 13975,
+      "visible": 36036,
+      "pairs": 36
+    },
+    "after": {
+      "max": 1,
+      "over": 0,
+      "different": 943,
+      "visible": 35991,
+      "pairs": 36
+    },
+    "atlas": {
+      "chrome": "159.0.8154.113",
+      "software": true,
+      "cases": [
+        {
+          "sampling": "nearest",
+          "visible": 888261,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "linear",
+          "visible": 910459,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "mipmap",
+          "visible": 989290,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        }
+      ],
+      "solid": {
+        "max": 0,
+        "visible": 3845081,
+        "different": 0,
+        "frames": 180
+      },
+      "mirror": {
+        "max": 1,
+        "over": 0,
+        "different": 943,
+        "visible": 35991,
+        "pairs": 36
+      }
+    }
+  }
+}

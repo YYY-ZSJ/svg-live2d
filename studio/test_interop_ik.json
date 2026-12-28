@@ -1,0 +1,32 @@
+{
+  "skeleton":{"spine":"4.2.22"},
+  "bones":[
+    {"name":"root","rotation":8},
+    {"name":"base","parent":"root","length":48,"rotation":15,"x":10,"y":3},
+    {"name":"tip","parent":"base","length":40,"x":48,"rotation":-20},
+    {"name":"pick","parent":"root","x":75,"y":4},
+    {"name":"pointer","parent":"root","x":45,"y":-13,"length":37}
+  ],
+  "ik":[
+    {"name":"needle","order":1,"target":"pick","bones":["pointer"],"stretch":true,"compress":true,"uniform":true},
+    {"name":"aim","target":"pick","bones":["base","tip"],"bendPositive":false}
+  ],
+  "skins":[],
+  "animations":{
+    "wave":{
+      "bones":{"pick":{"translate":[{},{"time":0.45,"x":-20,"y":28},{"time":1}]}},
+      "ik":{"aim":[{"mix":0.5,"bendPositive":false},{"time":0.7,"mix":0.95,"bendPositive":true},{"time":1,"mix":1}]}
+    },
+    "soft":{
+      "bones":{"pick":{"translate":[{"x":4,"y":4},{"time":1,"x":60,"y":-3}]}},
+      "ik":{"aim":[{"mix":1,"bendPositive":false,"softness":18},{"time":1,"mix":1,"bendPositive":false,"softness":12}]}
+    },
+    "switch":{
+      "ik":{
+        "needle":[{"mix":0,"compress":true},{"time":0.375,"mix":1,"stretch":true},{"time":0.75,"mix":0.5,"compress":true}],
+        "aim":[{"mix":0.2,"bendPositive":false,"curve":[0.2,0.3,0.6,0.78,0.2,0,0.65,2]},
+          {"time":0.9,"mix":1,"softness":3,"bendPositive":true}]
+      }
+    }
+  }
+}

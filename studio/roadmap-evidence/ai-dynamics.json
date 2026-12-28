@@ -1,0 +1,142 @@
+{
+  "title": "AI 三段跟随、局部与世界骨轴烘焙、SVG 曲线导向",
+  "source": "examples/ai-ribbon.svgrig.json",
+  "recipe": "examples/ai-ribbon.rig.json",
+  "command": "node cli.mjs ai examples/ai-ribbon.svgrig.json do examples/ai-ribbon.rig.json --brief",
+  "cost": {
+    "encoding": "o200k_base",
+    "command": {
+      "bytes": 85,
+      "tokens": 26
+    },
+    "recipe": {
+      "bytes": 221,
+      "tokens": 78
+    },
+    "receipt": {
+      "bytes": 437,
+      "tokens": 155
+    },
+    "nativeOps": {
+      "bytes": 1091,
+      "tokens": 407
+    },
+    "sourceBytes": 2261
+  },
+  "method": "从 studio 运行一次。UTF-8 命令、配方文件、实际回执分别计数。原生命令对照将 --commands 展开的 motion-clip 替换为等效的短 motion-bake，保留其他六条，组成紧凑 ops 请求。两份输出工程逐项比对 animation、rig、pose、source 一致。",
+  "checks": {
+    "commands": 7,
+    "undoSteps": 1,
+    "bones": 3,
+    "meshVertices": 28,
+    "bake": {
+      "id": "sway",
+      "space": "local",
+      "from": 0,
+      "to": 1.5,
+      "fps": 30,
+      "checkHz": 480,
+      "tolerance": 0.1,
+      "layer": "take-sway",
+      "keys": 306,
+      "samples": 721,
+      "holds": 0,
+      "checks": 1441,
+      "maxError": 0.07490674,
+      "worst": {
+        "bone": "r3",
+        "time": 0.51875,
+        "between": false
+      }
+    },
+    "browser": {
+      "straight": {
+        "samples": 361,
+        "maxError": 0.07246346441138529,
+        "folds": 0,
+        "peakRelativeX": 30.568759495042002
+      },
+      "curved": {
+        "samples": 362,
+        "maxError": 0.07384057992132347,
+        "folds": 0,
+        "peakRelativeX": 20.059348615804907
+      }
+    },
+    "curveFixture": "ai-ribbon.fixture.mjs",
+    "curveMethod": "轨道三次曲线加前级约束，2401 个 1600 Hz 时刻和原失败点 0.7552083333333333 s 独立对照。各时刻比较三根骨原点及两个单位轴延至骨长的位置，值为 SVG 根坐标。",
+    "curved": [
+      {
+        "space": "local",
+        "from": 0,
+        "to": 1.5,
+        "fps": 30,
+        "keys": 231,
+        "samples": 1057,
+        "holds": 16,
+        "checks": 2113,
+        "maxError": 0.07397307,
+        "refinement": {
+          "initialError": 0.38131401506498874,
+          "added": 336,
+          "cuts": 16
+        },
+        "externalPeak": 0.0740454443062264
+      },
+      {
+        "space": "local",
+        "from": 0.2,
+        "to": 1.3,
+        "fps": 23,
+        "keys": 162,
+        "samples": 784,
+        "holds": 11,
+        "checks": 1567,
+        "maxError": 0.07397307,
+        "refinement": {
+          "initialError": 0.3813140150650047,
+          "added": 231,
+          "cuts": 11
+        },
+        "externalPeak": 0.07503622731221647
+      },
+      {
+        "space": "world",
+        "from": 0,
+        "to": 1.5,
+        "fps": 30,
+        "keys": 117,
+        "samples": 721,
+        "holds": 0,
+        "checks": 1441,
+        "maxError": 0.07726782,
+        "externalPeak": 0.07753498392276141
+      },
+      {
+        "space": "world",
+        "from": 0.2,
+        "to": 1.3,
+        "fps": 23,
+        "keys": 82,
+        "samples": 553,
+        "holds": 0,
+        "checks": 1105,
+        "maxError": 0.0767637,
+        "externalPeak": 0.07797718492625584
+      }
+    ],
+    "clock": {
+      "fixture": "test_bake_physics_clock.mjs",
+      "cases": 4,
+      "seekPerCase": 13,
+      "livePerCase": 121,
+      "beforeHandoffError": 5.738340179769097,
+      "afterHandoffError": 0
+    }
+  },
+  "tests": [
+    "node --test --test-concurrency=1 test_ai_dynamics*.mjs test_bake_physics_clock.mjs",
+    "python -B -X utf8 -m unittest -v test_ai_dynamics_browser"
+  ],
+  "limits": "误差为取样峰值，不代表连续时间上界。挂层后更改导向或父级应重新试算。局部加密最多 24 轮、4096 个新增时间点。双精度过窄区间按阶跃处理。仅比较 Studio 原生编辑页和求解器。"
+}

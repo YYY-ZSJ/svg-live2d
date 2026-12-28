@@ -1,0 +1,39 @@
+{
+  "case": "踏风 · 去除确认过的纸边",
+  "sourceSha256": "c94d14d21205f4d78d2f72e18c3ff25061e2d276473dbb5d9f68ed88b014475c",
+  "projectSha256": "d9dc3ac98bff6e5af17114d886a39ad3316b708ad9403856050a4c21faa2975a",
+  "commands": 45,
+  "commandFileSha256": "05004114fbb4b4602cd71425388ff1069500843f373ffc1738a4d3c77e7f5e70",
+  "outputSha256": "fe10c525cdb7661de99920470c201f53f6e03ac7c82cb792210444d9a09e9219",
+  "proofSha256": "3727de1c81d2b73c4ec98deb74702eec237a2544081162c7b40e8103624c8dcc",
+  "identicalBytes": {".json":true,".ops.json":true,".png":true},
+  "replay": {"apply":2,"undo":3,"redo":4,"rejectedAt":"paint[1].dp_path125.fill","onlyFillTargetCount":40,"protected":["source","animation","rig","pose","view","title"],"sourceIntact":true,"outputsOnReject":0},
+  "encoding": "o200k_base",
+  "compactBody": {"old":{"bytes":2020,"tokens":681},"new":{"bytes":685,"tokens":221}},
+  "oneCall": {"old":{"inputBytes":2160,"outputBytes":349,"inputTokens":725,"outputTokens":124},"new":{"inputBytes":825,"outputBytes":349,"inputTokens":265,"outputTokens":124}},
+  "verificationOnly": {"calls":37,"inputBytes":9813,"outputBytes":10452,"inputTokens":3211,"outputTokens":4327},
+  "ankle": {"region":[134,805,155,155],"times":[0,0.22],"alpha":[{"clear":106121,"partial":3349,"lost":529,"gained":0},{"clear":106118,"partial":3351,"lost":530,"gained":0}]},
+  "supersample2": [
+    {"size":[1252,2000],"pose":"rest","lightEdgeAreas":[26,0],"lightEdgePixels":[2089,0],"paperPeak":36,"oldToNewRgbaChanges":0,"paperGe4":1311,"darkPeak":208,"darkGe4":4511,"paperOriginalPeaks":[48,48],"historicalRgbaChanges":[0,0],"alphaToClear":15,"maxAlphaBeforeClear":8},
+    {"size":[1252,2000],"pose":0.22,"lightEdgeAreas":[26,0],"lightEdgePixels":[2004,0],"paperPeak":29,"oldToNewRgbaChanges":0,"paperGe4":1293,"darkPeak":208,"darkGe4":4277,"paperOriginalPeaks":[42,42],"historicalRgbaChanges":[0,0],"alphaToClear":25,"maxAlphaBeforeClear":7},
+    {"size":[626,1000],"pose":0.22,"lightEdgeAreas":[36,4],"lightEdgePixels":[535,126],"paperPeak":31,"oldToNewRgbaChanges":0,"paperGe4":634,"darkPeak":208,"darkGe4":1390,"paperOriginalPeaks":[35,40],"historicalRgbaChanges":[0,0],"alphaToClear":10,"maxAlphaBeforeClear":6}
+  ],
+  "supersample1": [
+    {"size":[1252,2000],"pose":0,"lightEdgeAreas":[32,0],"lightEdgePixels":[1769,0],"paperPeak":56,"oldToNewRgbaChanges":0},
+    {"size":[1252,2000],"pose":0.22,"lightEdgeAreas":[29,0],"lightEdgePixels":[1699,0],"paperPeak":58,"oldToNewRgbaChanges":0},
+    {"size":[626,1000],"pose":0.22,"lightEdgeAreas":[24,2],"lightEdgePixels":[294,32],"paperPeak":57,"oldToNewRgbaChanges":0}
+  ],
+  "controlledOverlap": {"fill":"#ffe6ca5f","paper":"#203a64","front":{"at":[36,36],"old":[6,144,86,255],"new":[6,144,86,255],"over":[6,144,86],"max":0},"free":{"at":[76,36],"old":[115,122,138,255],"new":[255,231,201,95],"over":[115,122,138],"max":0},"behind":{"at":[115,36],"old":[115,122,138,255],"new":[215,123,110,255],"over":[215,123,110],"max":100}},
+  "under": {
+    "metrics": ["inputBytes","outputBytes","inputTokens","outputTokens"],
+    "cols": ["point","state","self","visible","front","below","belowAlpha","belowRGB"],
+    "captures": [{"points":1,"captures":11},{"points":24,"captures":11}],
+    "runs": 2,
+    "callsPerRun": 13,
+    "perRun": [1799,3511,669,1272],
+    "cross": {"layer":"edge","side":160,"threeCalls":[348,562,119,192],"oneCall":[119,301,42,99],"rows":[[[36,36],"covered",255,0,"front",null,null,null],[[76,36],"clear",255,255,null,null,0,null],[[115,36],"backed",255,255,null,"behind",255,[192,60,56]]]},
+    "hem": {"layer":"dp_path458","side":2000,"threeCalls":[460,880,177,330],"oneCall":[180,442,72,166],"rows":[[[354.48,374.16],"partial-ink",191,191,null,null,64,[0,0,0]],[[354.96,374.16],"partial-ink",152,152,null,null,103,[0,0,0]],[[355.44,374.16],"miss",0,0,null,null,null,null],[[354.96,373.68],"miss",0,0,null,null,null,null],[[354.96,374.64],"partial-ink",203,203,null,null,52,[0,0,0]]]},
+    "ankle": {"layer":"dp_path528","side":2000,"threeCalls":[398,627,147,229],"oneCall":[147,337,56,124],"rows":[[[188.4,823.44],"clear",255,255,null,null,0,null],[[188.88,823.44],"partial-ink",239,239,null,null,16,[0,0,0]],[[189.36,823.44],"partial-ink",1,1,null,"dp_path002",255,[0,0,0]]]},
+    "paper": {"layer":"dp_path528","side":2000,"oneCall":[147,362,56,132],"rows":[[[188.4,823.44],"backed",255,255,null,"paper",255,[254,254,254]],[[188.88,823.44],"partial-ink",239,239,null,"paper",255,[238,238,238]],[[189.36,823.44],"partial-ink",1,1,null,"dp_path002",255,[0,0,0]]]}
+  }
+}

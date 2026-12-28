@@ -14,9 +14,6 @@ from test_continuation_play import editor, exec_cmd, rig
 from test_export_media import difference, screenshot_surface, truth_page
 
 
-BASELINE_PEAK = 6  # Measured at 4x in both independently split controls. The 2/255 goal is reported separately.
-
-
 def warp(amount, targets):
     offsets = [[0, 0] for _ in range(9)]
     offsets[4] = [amount, -amount]
@@ -68,6 +65,41 @@ def replay(browser, project):
     return frames
 
 
+def check_islands(page):
+    result = page.evaluate("""async ()=>{
+      const {disjointFill}=await import('studio/skin-appearance.mjs');
+      const svg=document.querySelector('svg'),node=svg.getElementById('coat'),defs=document.createElementNS(svg.namespaceURI,'defs');
+      svg.prepend(defs);
+      const probe=node.cloneNode(false);probe.id='probe';node.before(probe);
+      const outer='M15 14h18v16H15z',both=outer+'m39 7h12v10H54z';
+      const rows=[];
+      for(const [d,attrs] of [
+        [outer+'M16 15v5h4v-5z',{'fill-rule':'evenodd'}],
+        [outer+'M30 13h20v12H30z',{}], [outer+'M33 13h20v12H33z',{}],
+        [both,{stroke:'black'}], [both,{fill:'url(#gradient) red'}],
+        [both,{'clip-path':'url(#clip)'}], [both,{}]
+      ]){
+        probe.setAttribute('d',d);
+        for(const [k,v] of Object.entries(attrs))probe.setAttribute(k,v);
+        const island=disjointFill(probe,defs,()=>'split-probe');
+        rows.push(Boolean(island));
+        if(island){
+          const group=svg.getElementById(island.id);
+          rows.push(group.children.length,group.lastChild.getBBox().x);
+          probe.style.opacity='0.4';probe.setAttribute('fill','red');island.sync();
+          rows.push(group.style.opacity,group.getAttribute('fill'));
+          probe.setAttribute('d',outer);island.sync();
+          rows.push(group.children.length,group.firstChild.getAttribute('d')===outer);
+          group.remove();
+        }
+        for(const k of Object.keys(attrs))probe.removeAttribute(k);
+        probe.removeAttribute('style');
+      }
+      probe.remove();defs.remove();return rows;
+    }""")
+    assert result == [False]*6 + [True, 2, 54, '0.4', 'red', 1, True], result
+
+
 def check(browser, work, mode):
     base = work / 'input.json'
     write_json(base, fixture(work))
@@ -92,6 +124,10 @@ def check(browser, work, mode):
     download(page, saved)
     page.close()
     original = replay(browser, reference)
+    if mode == 'warp':
+        page = truth_page(browser, reference.with_suffix('.html'), (384,256))
+        check_islands(page)
+        page.close()
     after = replay(browser, saved)
     manual = work/'manual.json'
     independent_split(reference, manual)
@@ -107,8 +143,7 @@ def check(browser, work, mode):
         diffs.append(difference(a,b))
         controls.append(difference(b,c)['max'])
     assert max(errors) < 1e-5 and max(controls) == 0, (max(errors),controls)
-    assert not diffs[0]['max'] and not diffs[-1]['max']
-    assert max(d['max'] for d in diffs) <= BASELINE_PEAK, diffs
+    assert not any(d['max'] for d in diffs), diffs
     return {'maxVertexError':max(errors),'editedPixelsOver8':changed['over8'],'vsIndependentMax':controls,
             'unsplitWithin2':all(not d['over2'] for d in diffs),'vsUnsplit':diffs}
 

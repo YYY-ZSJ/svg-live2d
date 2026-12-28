@@ -1,0 +1,73 @@
+{
+  "chrome": "159.0.8154.113",
+  "cases": [
+    {
+      "source": "2layers.psd",
+      "view": [
+        0,
+        0,
+        101,
+        55
+      ],
+      "paths": 0,
+      "textures": 2,
+      "sha256": "406ddf7cbf5a1065b992b9c0d2a59be6290a371b90f23b9a04c0e6bbc94beb0c",
+      "url": "https://github.com/psd-tools/psd-tools/blob/main/tests/psd_files/2layers.psd",
+      "mae": 0.048004800480048,
+      "max": 1,
+      "strong": 0,
+      "minAlpha": 255
+    },
+    {
+      "source": "group.psd",
+      "view": [
+        0,
+        0,
+        100,
+        200
+      ],
+      "paths": 1,
+      "textures": 1,
+      "sha256": "1aaf572b69f0b0fa7c04b7b3a14c97e310a0c7bbdc06e733c9dd0d0cdcf7df1c",
+      "url": "https://github.com/psd-tools/psd-tools/blob/main/tests/psd_files/group.psd",
+      "mae": 0.07555,
+      "max": 30,
+      "strong": 0,
+      "minAlpha": 255
+    },
+    {
+      "source": "mask.psd",
+      "view": [
+        0,
+        0,
+        100,
+        150
+      ],
+      "paths": 1,
+      "textures": 2,
+      "sha256": "a6928c0e306022d474876e61f4b1dc5b7c1ed1e1cb422e6e72511da0a6aae90b",
+      "url": "https://github.com/psd-tools/psd-tools/blob/main/tests/psd_files/mask.psd",
+      "mae": 0.0029333333333333334,
+      "max": 1,
+      "strong": 0,
+      "minAlpha": 255
+    },
+    {
+      "source": "clipping-mask.psd",
+      "view": [
+        0,
+        0,
+        360,
+        200
+      ],
+      "paths": 3,
+      "textures": 2,
+      "sha256": "0a44262635e68fe2c6823eed6cb840ddc43b9d2620c8d6948e1aae81291ac55a",
+      "url": "https://github.com/psd-tools/psd-tools/blob/main/tests/psd_files/clipping-mask.psd",
+      "mae": 0.03403703703703704,
+      "max": 29,
+      "strong": 0,
+      "minAlpha": 255
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "tokenizer": "o200k_base",
+  "visited": {
+    "cli": {"calls":52,"failures":[23,24,31,48,49,50],"inputTokens":3122,"outputTokens":6875,"inputBytes":9385,"outputBytes":19997},
+    "stages": {
+      "firstLook": {"calls":25,"failures":[23,24],"inputTokens":1043,"outputTokens":2951,"inputBytes":3110,"outputBytes":8987},
+      "newHelp": {"calls":5,"failures":[],"inputTokens":133,"outputTokens":776,"inputBytes":397,"outputBytes":2381},
+      "resume": {"calls":3,"failures":[31],"inputTokens":319,"outputTokens":307,"inputBytes":946,"outputBytes":885},
+      "renderAndAdjust": {"calls":9,"failures":[],"inputTokens":727,"outputTokens":1491,"inputBytes":2235,"outputBytes":3949},
+      "history": {"calls":4,"failures":[],"inputTokens":92,"outputTokens":64,"inputBytes":304,"outputBytes":140},
+      "negativeControls": {"calls":4,"failures":[48,49,50],"inputTokens":609,"outputTokens":141,"inputBytes":1790,"outputBytes":471},
+      "reopen": {"calls":2,"failures":[],"inputTokens":199,"outputTokens":1145,"inputBytes":603,"outputBytes":3184}
+    },
+    "plainCommand": {"calls":52,"failures":[23,24,31,48,49,50],"inputTokens":2939,"outputTokens":6875,"inputBytes":9050,"outputBytes":19997},
+    "referenceExcerpts": 15730,
+    "artRevisions": 1,
+    "manualEdits": 0,
+    "engineSourceReads": 0,
+    "expectedRejections": [48,49,50],
+    "firstVisitScene": "4698a0603b48679fe119799ed0e7739b479c52a17cbeb546a3a823ed80cbea1a",
+    "firstCutSpan": [105,131],
+    "changedSpan": [110,131],
+    "frames": 192,
+    "identicalPNG": 170,
+    "greenDelta": [3,9,20,30,42,53,63,72,79,85,88,90,88,84,77,69,58,47,35,22,12,3],
+    "peak": 121,
+    "wavEqual": true,
+    "aacEqual": true,
+    "aac": "d8dc1770cdf5d99f1956d9595aa61d7987b1c71fbfdf30eb04418a50ac412e44",
+    "mp4": "efc5ef9e3398bc31f4f63362ff4ff46a6be310b330a6ce190b2aa7aa6d271845",
+    "lagSamples": 0,
+    "maxTimestampErrorSec": 3.33333333379926e-7,
+    "decodedSampleFrames": 29,
+    "initialErrors": [23,24,31]
+  },
+  "sameSceneValues": true,
+  "replay": {
+    "source": "46df426502ba0bd9e398b7a2e5fd6294cf6784670f242f6298dc22b67509ce0e",
+    "result": "70c86321c5d35cdec8fa97c29f2f70fa54d9db57fd41cd53d2908d86d36094a1",
+    "point": [414,417],
+    "rgba": {"109":[243,106,73,255],"121":[255,196,98,255],"132":[243,106,73,255]},
+    "cli": {
+      "calls": 9,
+      "uiActions": 0,
+      "inputBytes": 2273,
+      "outputBytes": 4753,
+      "inputTokens": 738,
+      "outputTokens": 1616,
+      "rawSVGPaths": 0,
+      "steps": [
+        {"op":"scene-plan","inputBytes":184,"outputBytes":830,"inputTokens":57,"outputTokens":281,"rawSVGPaths":0},
+        {"op":"scene-plan","inputBytes":510,"outputBytes":472,"inputTokens":173,"outputTokens":164,"rawSVGPaths":0},
+        {"op":"scene-plan","inputBytes":530,"outputBytes":479,"inputTokens":177,"outputTokens":165,"rawSVGPaths":0},
+        {"op":"scene-plan","inputBytes":428,"outputBytes":543,"inputTokens":136,"outputTokens":179,"rawSVGPaths":0},
+        {"op":"scene-plan","inputBytes":181,"outputBytes":802,"inputTokens":57,"outputTokens":271,"rawSVGPaths":0},
+        {"op":"scene-plan","inputBytes":181,"outputBytes":802,"inputTokens":57,"outputTokens":271,"rawSVGPaths":0},
+        {"op":"scene-plan","inputBytes":181,"outputBytes":755,"inputTokens":57,"outputTokens":253,"rawSVGPaths":0},
+        {"op":"undo","inputBytes":39,"outputBytes":35,"inputTokens":12,"outputTokens":16,"rawSVGPaths":0},
+        {"op":"redo","inputBytes":39,"outputBytes":35,"inputTokens":12,"outputTokens":16,"rawSVGPaths":0}
+      ]
+    },
+    "tokenizer": "o200k_base"
+  }
+}

@@ -1,46 +1,30 @@
+import {contactPlan,probePoint} from './audit-contacts.mjs';
 import {at} from './geometry.mjs';
-import {inverseSurfaceMap,posedSurfacePoint} from './exposure-mesh.mjs';
-import {openExportFrame} from './export-frame.mjs';
+import {measurePair,supportTimes} from './audit-support.mjs';
+import {inverseSurfaceMap} from './exposure-mesh.mjs';
+import {materialSpace,project} from './material-space.mjs';
+import {exportSize,openExportFrame} from './export-frame.mjs';
+import {bindLids} from './audit-lid.mjs';
+import {watchPlan,watchFrame,watchSummary} from './audit-visibility.mjs';
 import {replayIdentity,replaySession,replayTimeline} from './replay-take.mjs';
 
-const nonnegative=n=>Number.isFinite(n)&&n>=0;
-const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const ratioNoise=32*Number.EPSILON;
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-const six=m=>[m.a,m.b,m.c,m.d,m.e,m.f];
-
-function validateProbe(p,index,bones){
-  if(!p||typeof p!=='object')throw Error('接触端需要源 SVG 点、骨局部点或原图坐标');
-  if(Object.keys(p).length===1&&pair(p.world))return;
-  if(Object.keys(p).length!==2||!pair(p.point)||!(p.target&&index.has(p.target)||p.bone&&bones.has(p.bone)))throw Error('接触端引用的对象、骨或局部点无效');
-}
 
 function settings(model,index,audit){
-  const tolerance=audit?.tolerance??.25,contacts=audit?.contacts??[];
-  if(!nonnegative(tolerance)||!Array.isArray(contacts))throw Error('运动检查需要非负 SVG 长度容差和接触列表');
-  const ids=new Set(),bones=new Set((model.rig.bones??[]).map(b=>b.id));
-  for(const c of contacts){
-    if(typeof c?.id!=='string'||!c.id.trim()||ids.has(c.id)||!nonnegative(c.tolerance??tolerance))throw Error('接触名重复或容差无效');
-    validateProbe(c.a,index,bones);validateProbe(c.b,index,bones);ids.add(c.id);
-  }
+  const {tolerance,contacts}=contactPlan(audit,index,model);
   const rig=model.rig,targets=new Set([...(rig.forms??[]),...(rig.skins??[]),...(rig.physics??[]),...(rig.curves??[])].map(r=>r.target));
-  return {tolerance,contacts,targets};
+  if(audit?.rendering!==undefined&&typeof audit.rendering!=='boolean')throw Error('rendering 需要布尔值');
+  return {tolerance,contacts,targets,rests:new Map(),rendering:audit?.rendering?Object.create(null):undefined};
 }
 
-function probe(p,svg,r,maps){
+function probe(p,svg,r){
   if(p.world)return [...p.world];
   if(p.bone)return at(r.bones[p.bone],p.point);
   const node=svg.getElementById(p.target);
   if(!node?.getScreenCTM)throw Error('目标缺少绘制坐标 '+p.target);
-  const surfaces=[];
-  for(let el=node;el&&el!==svg;el=el.parentElement)if(maps[el.id]&&!r.meshes[el.id].affine)surfaces.push(el);
-  if(surfaces.length>1)throw Error('多层非线性绘制实例需要单独的材料映射 '+p.target);
-  if(surfaces.length){
-    const material=surfaces[0],pinned=material===node?p.point:
-      at(six(material.getScreenCTM().inverse().multiply(node.getScreenCTM())),p.point);
-    return posedSurfacePoint(maps[material.id],pinned);
-  }
-  return at(six(svg.getScreenCTM().inverse().multiply(node.getScreenCTM())),p.point);
+  const view=materialSpace(svg,node,r);
+  return project(svg.getScreenCTM().inverse(),view.screen(p.point));
 }
 
 function modelFindings(r,svg,{targets,tolerance}){
@@ -66,34 +50,57 @@ function modelFindings(r,svg,{targets,tolerance}){
       issues.push({code:'singular-surface',id,determinant,error:null,unit:null});
     }
   }
-  return {maps,issues};
+  return issues;
 }
 
-function auditFrame(frame,t,options){
+// Count geometry evaluated by the renderer, independent of final pixel visibility.
+// Frame indices keep identical draws compact without filling in failed or missing frames.
+function recordDraws(rendering,meshes,i){
+  for(const [id,m] of Object.entries(meshes)){
+    const draw={triangles:m.triangles,...(m.rendering??{method:m.affine?'source-affine':'svg-sampling'})};
+    if(m.sampledFaces!==undefined)draw.sampledFaces=m.sampledFaces;
+    const runs=rendering[id]??=[],previous=runs.at(-1);
+    if(previous?.to===i-1&&JSON.stringify(previous.draw)===JSON.stringify(draw))previous.to=i;
+    else runs.push({from:i,to:i,draw});
+  }
+}
+
+function auditFrame(frame,t,options,i){
   const pose=frame.render(t,undefined,true),r=pose.modeling,svg=frame.svg;
-  const {issues,maps}=modelFindings(r,svg,options),contacts=[];
+  const issues=modelFindings(r,svg,options),contacts=[];
   for(const c of options.contacts){
     const limit=c.tolerance??options.tolerance;
     try{
-      const a=probe(c.a,svg,r,maps),b=probe(c.b,svg,r,maps);
-      if(!pair(a)||!pair(b))throw Error('目标坐标无有限解');
-      const error=dist(a,b);contacts.push({id:c.id,a,b,error});
-      if(error>limit)issues.push({code:'contact-gap',id:c.id,error,unit:'svg',a,b,limit,source:[c.a,c.b]});
+      const pair=measurePair(c,t,options.rests,point=>probe(point,svg,r));
+      if(!pair)continue;
+      const {a,b,code,since}=pair;
+      if(!probePoint(a)||!probePoint(b))throw Error('目标坐标无有限解');
+      const error=dist(a,b),row={id:c.id,a,b,error,...since!==undefined&&{since}};
+      contacts.push(row);
+      if(error>limit)issues.push({code,...row,unit:'svg',limit,source:[c.a,c.b]});
     }catch(e){issues.push({code:'contact-unmeasurable',id:c.id,reason:e.message,error:null,unit:null,source:[c.a,c.b]});}
   }
+  if(options.rendering)recordDraws(options.rendering,r.meshes,i);
   return {time:t,pose:pose.pose,contacts,issues};
 }
 
 export async function auditMotion(original,spec,progress=()=>{}){
   const {model,session,initial,trace}=replaySession(original,structuredClone(spec));
-  const options=settings(model,session.index,spec.audit),{times}=replayTimeline(model,spec);
+  const options=settings(model,session.index,spec.audit);
+  const times=supportTimes(replayTimeline(model,spec).times,options.contacts);
+  const watch=watchPlan(spec.audit?.watch,session.index,model);
+  const lids=watch?.lid&&bindLids(watch,session.index,model);
+  const view={...spec.views?.[0],...watch&&{readPixels:true}};
+  if(watch?.pixels)[view.width,view.height]=watch.pixels;
   const captures=[],peaks=new Map();let frame;
   try{
     for(const [i,t] of times.entries()){
-      frame??=await openExportFrame(model,spec.views?.[0]??{});
+      frame??=await openExportFrame(model,view);
       let record;
-      try{record=auditFrame(frame,t,options);}
+      try{record=auditFrame(frame,t,options,i);}
       catch(e){record={time:t,contacts:[],issues:[{code:'evaluation-failed',id:'runtime',reason:e.message,error:null,unit:null}]};frame.close();frame=null;}
+      if(watch&&frame)try{await watchFrame(frame,watch,record,lids);}
+      catch(e){record.issues.push({code:'visibility-failed',id:'drawing',reason:e.message,error:null,unit:null});}
       captures.push(record);
       for(const issue of record.issues){
         const key=JSON.stringify([issue.code,issue.id]),p=peaks.get(key);
@@ -104,5 +111,6 @@ export async function auditMotion(original,spec,progress=()=>{}){
     }
   }finally{frame?.close();}
   return {schema:1,base:initial,result:replayIdentity(model),trace,tolerance:options.tolerance,
-    passed:peaks.size===0,summary:[...peaks.values()],frames:captures};
+    passed:peaks.size===0,summary:[...peaks.values()],frames:captures,...options.rendering&&{rendering:options.rendering},
+    ...watch&&{watch:watchSummary(watch,captures,exportSize(model,view))}};
 }

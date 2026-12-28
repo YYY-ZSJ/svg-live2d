@@ -1,0 +1,281 @@
+{
+  "scope": "原生双轨互换 ID、手编轨改名、目标角色同名占用与显式改绑。输入和命令见 examples/ai-cubism-channels.md。",
+  "method": "在隔离副本取 18182f1 的 cubism-assets、cubism-files、interop-cubism-motion 和 interop-cubism-export，与修复后的模块在同一批自建样例上分别导出和重开。",
+  "swap": "全原生 yaw 与 pitch 交换 ID，Studio JS 播放器 1 秒含端点共 241 刻。source 与 atHalf 是 0.5 秒按原稳定通道读取的值，peak 为 [yaw,pitch] 绝对峰差。",
+  "extra": "耳坠示例给 turn 增加 pitch 四枚键后改名 nod，2 秒含端点共 481 刻。peak 为 [yaw,pitch,swing] 绝对峰差。另通过 ParamAngleY 显式改绑 vertical，同设置模板保留循环及 float32 精度，不同设置模板沿用目标定义并提示。",
+  "before": {
+    "swap": {
+      "keys": [
+        "pitch",
+        "yaw"
+      ],
+      "source": [
+        0.899999999999999,
+        -0.7999999999999992
+      ],
+      "atHalf": [
+        -0.7999999999999992,
+        0.899999999999999
+      ],
+      "peak": [
+        1.6999999999999982,
+        1.6999999999999982
+      ],
+      "losses": []
+    },
+    "extra": {
+      "keys": [
+        "ParamAngleX",
+        "nod"
+      ],
+      "peak": [
+        0,
+        1.1481570510815193,
+        0
+      ],
+      "losses": [
+        "nod 需要绑定到本工程参数"
+      ]
+    },
+    "sameTemplate": {
+      "peak": [
+        0,
+        1.1481570510815193,
+        0
+      ],
+      "losses": [
+        "nod 需要绑定到本工程参数"
+      ],
+      "display": []
+    },
+    "differentTemplate": {
+      "peak": [
+        0,
+        0.9981570510815194,
+        0
+      ],
+      "losses": [
+        "nod 需要绑定到本工程参数"
+      ],
+      "display": []
+    }
+  },
+  "after": {
+    "swap": {
+      "keys": [
+        "yaw",
+        "pitch"
+      ],
+      "source": [
+        0.899999999999999,
+        -0.7999999999999992
+      ],
+      "atHalf": [
+        0.899999999999999,
+        -0.7999999999999992
+      ],
+      "peak": [
+        0,
+        0
+      ],
+      "losses": []
+    },
+    "extra": {
+      "keys": [
+        "ParamAngleX",
+        "ParamAngleY"
+      ],
+      "peak": [
+        0,
+        0,
+        0
+      ],
+      "losses": []
+    },
+    "sameTemplate": {
+      "peak": [
+        0,
+        0,
+        0
+      ],
+      "losses": [],
+      "display": []
+    },
+    "differentTemplate": {
+      "peak": [
+        0,
+        1.0616212813147112,
+        0
+      ],
+      "losses": [],
+      "display": [
+        "ParamAngleY → vertical 的循环插值和时间精度不同，沿用目标参数设置，请复核动作"
+      ]
+    }
+  },
+  "test": "在 studio 执行 node --test test_cubism_native_zip.mjs。包含独立 motion3 ID 不变、目标同名异通道、显式别名与跳过、映射冲突、补表情键及撤销重开。",
+  "measurement": "仅计五个正式 CLI 命令。每条 command 前加 node ../../../../studio/cli.mjs 与空格，参数以空格分隔并加 LF。输出按原 stdout + stderr 计，UTF-8 与本机离线 o200k_base 分开统计。",
+  "cli": {
+    "calls": 5,
+    "input": {
+      "bytes": 389,
+      "tokens": 92
+    },
+    "output": {
+      "bytes": 1523,
+      "tokens": 473
+    },
+    "records": [
+      {
+        "command": "asset plan-export source.json zip params",
+        "input": {
+          "bytes": 73,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 401,
+          "tokens": 118
+        }
+      },
+      {
+        "command": "asset export source.json zip pair.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 249,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset plan template.json pair.zip params",
+        "input": {
+          "bytes": 73,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 392,
+          "tokens": 114
+        }
+      },
+      {
+        "command": "asset import template.json pair.zip replay.json",
+        "input": {
+          "bytes": 80,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai replay.json find {\"kind\":\"tracks\",\"clip\":\"wave\",\"at\":0.5}",
+        "input": {
+          "bytes": 93,
+          "tokens": 27
+        },
+        "output": {
+          "bytes": 367,
+          "tokens": 133
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "clip": "display",
+        "id": "yaw",
+        "target": "turn"
+      },
+      {
+        "clip": "display",
+        "id": "pitch",
+        "target": "nod"
+      },
+      {
+        "clip": "motions/1.motion3.json",
+        "id": "yaw",
+        "target": "turn",
+        "mode": "override",
+        "gain": 1,
+        "origin": 0
+      },
+      {
+        "clip": "motions/1.motion3.json",
+        "id": "pitch",
+        "target": "nod",
+        "mode": "override",
+        "gain": 1,
+        "origin": 0
+      }
+    ],
+    "tracks": [
+      {
+        "kind": "tracks",
+        "id": "turn",
+        "keys": 3,
+        "type": "param",
+        "clip": "wave",
+        "span": [
+          0,
+          1
+        ],
+        "around": [
+          [
+            0,
+            0,
+            "linear"
+          ],
+          [
+            0.5,
+            0.9,
+            "linear"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ease": "smooth",
+        "mode": "override"
+      },
+      {
+        "kind": "tracks",
+        "id": "nod",
+        "keys": 3,
+        "type": "param",
+        "clip": "wave",
+        "span": [
+          0,
+          1
+        ],
+        "around": [
+          [
+            0,
+            0,
+            "linear"
+          ],
+          [
+            0.5,
+            -0.8,
+            "linear"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ease": "smooth",
+        "mode": "override"
+      }
+    ]
+  },
+  "limits": "迁移包保留参数和可转换片段，原画和绑定仍应保留原生工程。仅核验 Studio 原生播放与可读 JSON，未验第三方编辑器或专有模型。",
+  "clock": {
+    "before": "a180691 将 0.25 与 0.2500000001 秒的 yaw 键交给 float32 目标，asset plan 整包失败并只报关键帧时间或顺序无效。",
+    "after": "原输入重试，issues 定位 motions/1.motion3.json 和 yaw 的两个时间。默认导入保留 pitch。requireClean 拒写且无目标文件。重试双精度目标 issues 为 0，恢复 yaw 四枚键。",
+    "adjacent": 0.2500000298023224,
+    "regression": "test_cubism_native_zip.mjs 另验同源事件、撤销、显式改绑到双精度目标及相邻可表达刻。"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "method": "Node 24 中央 CLI 实测。每项计算 UTF-8 字节和 tiktoken o200k_base 分词，含回执换行。输入仅计配方文件或 stdin，排除命令行文本、原画、工程和生成文件。路径与换行可能影响计数。",
+  "replay": "头像制作.md",
+  "steps": [
+    {
+      "task": "help",
+      "calls": 1,
+      "input": {
+        "bytes": 0,
+        "tokens": 0
+      },
+      "reply": {
+        "bytes": 741,
+        "tokens": 222
+      }
+    },
+    {
+      "task": "brief",
+      "calls": 1,
+      "input": {
+        "bytes": 0,
+        "tokens": 0
+      },
+      "reply": {
+        "bytes": 563,
+        "tokens": 201
+      }
+    },
+    {
+      "task": "preview",
+      "calls": 1,
+      "input": {
+        "bytes": 72,
+        "tokens": 22
+      },
+      "reply": {
+        "bytes": 283,
+        "tokens": 103
+      }
+    },
+    {
+      "task": "build",
+      "calls": 1,
+      "input": {
+        "bytes": 72,
+        "tokens": 22
+      },
+      "reply": {
+        "bytes": 311,
+        "tokens": 112
+      }
+    },
+    {
+      "task": "depth",
+      "calls": 1,
+      "input": {
+        "bytes": 48,
+        "tokens": 16
+      },
+      "reply": {
+        "bytes": 312,
+        "tokens": 112
+      }
+    },
+    {
+      "task": "gaze",
+      "calls": 1,
+      "input": {
+        "bytes": 14,
+        "tokens": 8
+      },
+      "reply": {
+        "bytes": 243,
+        "tokens": 85
+      }
+    },
+    {
+      "task": "invalid",
+      "calls": 1,
+      "input": {
+        "bytes": 15,
+        "tokens": 9
+      },
+      "reply": {
+        "bytes": 104,
+        "tokens": 35
+      },
+      "error": {
+        "ok": false,
+        "error": "gaze 需要 true 或非负局部行程 [x,y]，至少一个大于零",
+        "at": "gaze"
+      }
+    },
+    {
+      "task": "act",
+      "calls": 1,
+      "input": {
+        "bytes": 815,
+        "tokens": 402
+      },
+      "reply": {
+        "bytes": 1008,
+        "tokens": 442
+      }
+    },
+    {
+      "task": "sample",
+      "calls": 1,
+      "input": {
+        "bytes": 57,
+        "tokens": 24
+      },
+      "reply": {
+        "bytes": 142,
+        "tokens": 65
+      }
+    }
+  ],
+  "fullCommand": {
+    "bytes": 27897,
+    "tokens": 10586
+  },
+  "equivalence": "同一源文件导入后执行对应完整 batch，逐项比较相等。生成、器官深度修改、动作录入以及独立工程的视线修改均通过重开、单步撤销与重做。",
+  "avatar": {
+    "svg": "examples/face-plan.svg",
+    "recipe": "examples/face-plan.json",
+    "controls": 7,
+    "forms": 17,
+    "eyes": 2,
+    "planCommands": 28,
+    "bytes": 64408
+  },
+  "acting": {
+    "recipe": "examples/face-performance.json",
+    "commands": 12,
+    "verifiedValues": 4,
+    "times": [
+      0,
+      0.3,
+      0.75,
+      1.2,
+      1.9,
+      2.55,
+      3.3,
+      3.95
+    ],
+    "pixelsPerFrame": 152100,
+    "changedPixels": [
+      0,
+      8287,
+      37883,
+      29627,
+      52997,
+      31203,
+      56500,
+      0
+    ],
+    "peakAt": 3.3
+  },
+  "localAggregate": {
+    "note": "本机已绑定三轴头，只记录汇总。输入为两个局部轴的行程。",
+    "operations": 2,
+    "retainedForms": 73,
+    "unchanged": [
+      "source",
+      "animation",
+      "rig except gazes"
+    ],
+    "rejectedOutputCount": 0
+  },
+  "tests": [
+    "node --test test_face_plan.mjs test_face_forms.mjs",
+    "python -B -X utf8 -m unittest test_face_plan_browser test_face_forms_browser"
+  ],
+  "limits": "依赖图层结构与明确的部位标记。自动拟合需要眼白路径；单层口型只生成可调开合形变。眼球行程用眼白局部坐标。"
+}

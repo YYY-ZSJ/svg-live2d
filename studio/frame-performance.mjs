@@ -19,7 +19,7 @@ export async function measureFrames({seek,svg,duration,frames=120,warmup=30}) {
   function stats(values){
     const sorted=[...values].sort((a,b)=>a-b);
     const quantile=p=>sorted[Math.ceil(sorted.length*p)-1];
-    return {samples:sorted.length,medianMs:quantile(.5),p95Ms:quantile(.95),maxMs:sorted.at(-1)};
+    return {samples:sorted.length,medianMs:quantile(.5),p95Ms:quantile(.95),p99Ms:quantile(.99),maxMs:sorted.at(-1)};
   }
   const {width,height}=svg().getBoundingClientRect();
   return {frames,warmup,duration,viewportCSS:[width,height],dpr:devicePixelRatio,evaluation:stats(evaluation),

@@ -1,0 +1,57 @@
+{
+  "tool": "test_batch_guides.py",
+  "reports": [
+    {
+      "chrome": "159.0.8154.113",
+      "software": false,
+      "results": [
+        {
+          "name": "moving-path",
+          "frames": 8,
+          "worst": {
+            "mae": 0.1734939236111111,
+            "strong": 0.0008420138888888889,
+            "alphaMAE": 0.00011574074074074075,
+            "alphaStrong": 0
+          },
+          "parallel": {
+            "count": 4,
+            "workers": 2,
+            "comparisons": 35,
+            "frames": 9,
+            "peak": 0,
+            "visible": 5375796,
+            "events": 0
+          },
+          "matrixError": 7.782406825640464e-7
+        }
+      ]
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "software": true,
+      "results": [
+        {
+          "name": "moving-path",
+          "frames": 8,
+          "worst": {
+            "mae": 0.1347171585648148,
+            "strong": 0.0003153935185185185,
+            "alphaMAE": 0,
+            "alphaStrong": 0
+          },
+          "parallel": {
+            "count": 4,
+            "workers": 2,
+            "comparisons": 35,
+            "frames": 9,
+            "peak": 0,
+            "visible": 5375785,
+            "events": 0
+          },
+          "matrixError": 7.782406825640464e-7
+        }
+      ]
+    }
+  ]
+}

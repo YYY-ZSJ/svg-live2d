@@ -1,0 +1,70 @@
+{
+  "rig": [
+    {"id":"head","root":[320,204],"targets":["helmet","beak"]},
+    {"id":"shutter","parent":"head","root":[320,156],"targets":["lenses"]},
+    {"id":"look","parent":"shutter","root":[320,156],"targets":["pupils"]}
+  ],
+  "pin": {
+    "posed": "open.svg",
+    "kind": "accessory",
+    "parts": [
+      {"parameter":"pendulum","targets":["chain","jewel","crystal"]},
+      {"parameter":"left","target":"flightL"},
+      {"parameter":"right","target":"flightR"},
+      {"parameter":"hours","target":"hour"},
+      {"parameter":"minutes","target":"minute"}
+    ]
+  },
+  "cues": [
+    {"id":"lookUp","at":0.39,"in":0.17,"hold":1.33,"out":0.26,"bones":{"look":{"x":4,"y":-3.8}}},
+    {"id":"listen","at":0.69,"in":0.39,"hold":0.13,"out":0.39,"bones":{"head":{"angle":8}}},
+    {"id":"blink","at":0.94,"in":0.085,"hold":0.034,"out":0.12,"bones":{"shutter":{"scaleY":0.035}}},
+    {"id":"call","at":1.49,"in":0.32,"hold":0.12,"out":0.46,"bones":{"head":{"angle":-5,"y":197}}},
+    {"id":"watch","at":2.26,"in":0.23,"hold":0.41,"out":0.35,"bones":{"look":{"x":-3.5,"y":3}}},
+    {"id":"fold","at":2.77,"in":0.46,"hold":0.05,"out":0.45,"bones":{"head":{"angle":4,"y":208}}},
+    {"id":"settle","at":2.87,"in":0.08,"hold":0.035,"out":0.16,"bones":{"shutter":{"scaleY":0.06}}}
+  ],
+  "keys": {
+    "params": {
+      "pendulum": [[0,8],[0.49,-8],[0.99,10],[1.48,-20],[1.98,17],[2.48,-14],[2.98,11],[3.49,-9],[4,8]],
+      "left": [
+        [0,0],
+        [0.76,0],
+        [1.01,-7,[0.32,0,0.2,1]],
+        [1.42,57],
+        [1.65,43],
+        [1.93,53],
+        [2.42,37,[0.32,0,0.68,1]],
+        [2.87,-4],
+        [3.16,6],
+        [3.48,0],
+        [4,0]
+      ],
+      "right": [[0,0],[0.78,0],[1.035,5,[0.3,0,0.19,1]],[1.46,-55],[1.69,-42],[1.96,-50],[2.47,-35],[2.94,3],[3.2,-5],[3.52,0],[4,0]],
+      "hours": [[0,-55],[0.67,-55],[1.05,-48],[1.4,-74],[1.61,-66],[2.3,-66],[2.95,-54],[3.24,-55],[4,-55]],
+      "minutes": [
+        [0,60],
+        [0.52,60],
+        [0.62,68],
+        [0.78,65],
+        [1.04,32,[0.21,0,0.16,1]],
+        [1.43,117],
+        [1.64,92],
+        [1.85,104],
+        [2.31,104],
+        [2.83,54],
+        [3.16,63],
+        [3.45,60],
+        [4,60]
+      ]
+    }
+  },
+  "ops": [{"op":"project.set","title":"机械鸮 · 午夜报时"},{"op":"motion-settings","loop":true,"duration":4}],
+  "expect": [
+    {"at":0,"values":{"hours":-55,"minutes":60,"pendulum":8}},
+    {"at":1.42,"values":{"left":57}},
+    {"at":1.46,"values":{"right":-55}},
+    {"at":4,"values":{"left":0,"right":0,"hours":-55,"minutes":60,"pendulum":8}}
+  ],
+  "times": [0,0.68,0.95,1.43,1.68,2.25,2.89,3.5]
+}

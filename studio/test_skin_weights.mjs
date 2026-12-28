@@ -13,6 +13,24 @@ function setup(){
   const session=documentSession(m);
   return {m,send:(op,options)=>session.dispatch({op:'skin.'+op,id:'mesh',...options}),skin:()=>m.rig.skins[0],session};
 }
+const whole=setup();
+whole.send('weight',{vertex:3,bone:'upper',weight:.75});
+whole.send('weight',{bone:'third',weight:.4});
+const mixed=structuredClone(whole.skin().vertexWeights);
+for(const [i,row] of mixed.entries()){
+  near(row.third,.4);
+  near(row.upper/row.lower,i===3?5:5/3);
+}
+whole.send('lock',{bone:'third',vertices:[4],locked:true});
+const lockedRevision=whole.m.revision;
+assert.throws(()=>whole.send('weight',{bone:'third',weight:1}),/顶点 4.*锁定/);
+assert.throws(()=>whole.send('weight',{bone:'lower',weight:.7}),/顶点 4.*份额/);
+assert.deepEqual(whole.skin().vertexWeights,mixed);
+assert.equal(whole.m.revision,lockedRevision);
+whole.send('weight',{bone:'lower',weight:.45});
+near(whole.skin().vertexWeights[4].third,.4);
+near(whole.skin().vertexWeights[4].lower,.45);
+
 const a=setup(),b=setup();
 const lock={bone:'lower',vertices:[1,4],locked:true};
 const brush={bone:'third',path:[[0,0],[20,0]],radius:4,falloff:'constant',weight:.8};

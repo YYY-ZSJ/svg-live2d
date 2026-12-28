@@ -1,0 +1,32 @@
+{
+  "sdk": "@esotericsoftware/spine-core 4.2.22 (external)",
+  "sourceFile": "https://github.com/EsotericSoftware/spine-runtimes/blob/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples/mix-and-match/export/mix-and-match-pro.json",
+  "scope": "Setup pose. Conditional bone activation and mapped attachment path names only. Four path slots, constraint effects, colour and geometry not compared.",
+  "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+  "version": "4.2.22",
+  "skins": 34,
+  "bones": 143,
+  "conditional": 59,
+  "memberships": 130,
+  "source": {
+    "combos": 1091,
+    "bones": 156013,
+    "slots": 63074,
+    "skippedSlots": [
+      "leg-back-path",
+      "arm-back-path",
+      "arm-front-path",
+      "leg-front-path"
+    ],
+    "boneErrors": 0,
+    "slotErrors": 0
+  },
+  "roundtrip": {
+    "combos": 1091,
+    "bones": 156013,
+    "slots": 63074,
+    "skippedSlots": [],
+    "boneErrors": 0,
+    "slotErrors": 0
+  }
+}

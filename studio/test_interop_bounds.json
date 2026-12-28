@@ -1,0 +1,29 @@
+{
+  "skeleton":{"spine":"4.2.22"},
+  "bones":[{"name":"hinge","length":28,"rotation":-9},{"name":"tip","parent":"hinge","length":26,"x":28,"rotation":8}],
+  "slots":[
+    {"name":"cut","bone":"hinge","attachment":"blade"},
+    {"name":"hit","bone":"tip","attachment":"impact"},
+    {"name":"end","bone":"tip","attachment":"pin"}
+  ],
+  "skins":[{"name":"default","attachments":{
+    "cut":{"blade":{"type":"clipping","end":"hit","vertexCount":4,"vertices":[16,9,55,9,55,-9,16,-9]}},
+    "hit":{"impact":{"type":"boundingbox","vertexCount":4,"vertices":[
+      2,0,20,7,0.7,1,-9,6,0.3,
+      1,1,26,5,1,
+      1,1,26,-5,1,
+      2,0,20,-7,0.6,1,-7,-6,0.4
+    ]}},
+    "end":{"pin":{"type":"point","x":26,"y":2,"rotation":13}}
+  }}],
+  "animations":{
+    "guard":{
+      "bones":{"hinge":{"rotate":[{"value":-16},{"time":1,"value":22}]},"tip":{"rotate":[{},{"time":0.5,"value":-48},{"time":1}]}},
+      "attachments":{"default":{
+        "cut":{"blade":{"deform":[{},{"time":0.25,"offset":1,"vertices":[2,4,0,4]},{"time":1}]}},
+        "hit":{"impact":{"deform":[{},{"time":0.4,"offset":2,"vertices":[3,-2,-1,2],"curve":[0.55,0.3,0.8,0.9]},{"time":1}]}}
+      }},
+      "drawOrder":[{"time":0.25,"offsets":[{"slot":"end","offset":-1}]},{"time":0.85}]
+    }
+  }
+}

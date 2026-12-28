@@ -24,7 +24,7 @@ export function separateSourceContour(d,index){
   return {selected,remaining,count:moves.length};
 }
 
-function subpaths(segments){
+export function subpaths(segments){
   const parts=[];
   for(let i=0;i<segments.length;){
     const first=segments[i],explicit=first.type==='M',edgesStart=explicit?i+1:i;

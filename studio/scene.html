@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; connect-src blob: data:; media-src blob:; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分场剪辑 · SVG Live2D Studio</title>
+<style>__CSS__</style><script type="importmap">__IMPORTS__</script></head>
+<body data-pane="cut">
+<header>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8L26 3L28 9L5 14Z M5 16H29V28H5Z" fill="currentColor"/><path d="M10 7L14 12M18 5L22 10M14 19L20 22L14 25Z" stroke="#112220" stroke-width="2" fill="#112220"/></svg>分场剪辑</h1>
+  <button id="settings" title="影片名称、画幅和帧率"><strong id="title"></strong><span id="resolution"></span></button>
+  <div class="row">
+    <button id="undo" title="Ctrl + Z">撤销</button><button id="redo" title="Ctrl + Y">重做</button>
+    <button id="open">打开</button><button id="save" title="Ctrl + S">保存工程</button>
+    <button id="recovery" title="本机自动保存与恢复">本机恢复</button>
+    <button id="export" class="accent">导出影片</button>
+  </div>
+</header>
+<div id="panes" role="group" aria-label="工作区">
+  <button aria-controls="cut" aria-pressed="true">时间线</button>
+  <button aria-controls="assets" aria-pressed="false">分场与模型</button>
+  <button aria-controls="inspect" aria-pressed="false">属性</button>
+</div>
+<main>
+  <aside id="assets">
+    <section><h2>分场<span id="shotCount"></span><button id="newShot">＋ 新幕</button></h2>
+    <div id="shots"></div>
+    <div class="row"><button id="up">上移</button><button id="down">下移</button><button id="copy">复制</button><button id="delete">删除</button></div>
+    <label>幕名<input id="shotName"></label><label>本幕帧数<input type="number" id="length" min="1"></label>
+    <details id="join"><summary>与前一幕转场</summary>
+      <label>过渡方式<select id="transition"><option value="cut">直接切换</option><option value="dissolve">交叉溶解</option>
+        <option value="wipe-right">向右划入</option><option value="wipe-left">向左划入</option></select></label>
+      <label>交叠帧数<input id="overlap" type="number" min="1" step="1"></label>
+      <p id="joinHint"></p><button id="joinApply">应用转场</button>
+    </details></section>
+    <section><h2>共享模型<button id="addModel">＋ 导入</button></h2><div id="models"></div>
+    <div class="row"><button id="insert">加入本幕</button><button id="replace">更新绑定</button></div>
+    <p id="references"></p><button id="saveModel">另存所选模型</button></section>
+  </aside>
+  <article>
+    <div class="row bar"><strong id="shotTitle"></strong><span id="focus"></span><button id="otherShot" hidden>切换编辑幕</button>
+      <label class="check"><input id="transparent" type="checkbox">透明预览</label>
+      <label class="check"><input id="guides" type="checkbox">构图线</label>
+    </div>
+    <div id="board"><div id="frame"><div id="stage"></div><div id="grid" hidden></div></div></div>
+    <div id="transport" class="row">
+      <button id="reviewMode" aria-pressed="false" hidden>回看</button>
+      <button id="prev" title="上一帧 ←">◀&#xfe0e;│</button><button id="play" class="accent" title="空格键">播放</button><button id="next" title="下一帧 →">│▶&#xfe0e;</button>
+      <output id="clock"></output>
+      <label class="check"><input id="mute" type="checkbox">静音</label><label class="check"><input id="loop" type="checkbox">循环选区</label>
+    </div>
+  </article>
+  <aside id="inspect"><nav><button data-tab="actor">角色</button><button data-tab="camera">镜头</button><button data-tab="background">背景</button><button data-tab="sound">声音</button><button data-tab="captions">字幕</button></nav>
+    <section id="properties"></section>
+  </aside>
+</main>
+<footer id="cut">
+  <div class="row bar"><h2>时间线</h2><span id="duration"></span><span id="notice" role="status"></span>
+    <button id="setStart">设入点</button><button id="setEnd">设出点</button><button id="oneShot">本幕</button><button id="all">全片</button>
+    <span id="range"></span>
+  </div>
+  <div id="timeView" role="group" aria-label="时间线可见范围">
+    <button id="zoomOut" aria-label="缩小时间线" title="缩小">−</button>
+    <output id="viewTime" aria-label="可见帧"></output>
+    <button id="zoomIn" aria-label="放大时间线" title="放大">＋</button>
+    <input type="range" min="0" step="1" id="panTime" aria-label="平移时间线">
+    <button id="fitRange" title="只显示当前选区">看选区</button><button id="fitFilm" title="缩放到整部影片">看全片</button>
+  </div>
+  <div id="tracks">
+    <div id="labels"><span>帧号</span><span>分场</span><span>镜头</span><span>角色</span><span>混音</span><span>字幕</span></div>
+    <div id="timeline" title="拖动镜头或角色的菱形键改变时间，Alt 拖动复制。按 Esc 取消。">
+      <canvas id="lanes" aria-label="逐帧时间线，可定位、移动和复制变换键"></canvas>
+      <div id="cursor"></div><output id="keyGuide" hidden></output>
+    </div>
+  </div>
+</footer>
+<dialog id="project"><h2>影片设置</h2>
+  <label>片名<input id="filmTitle"></label>
+  <div class="row"><label>宽度<input type="number" id="width"></label><label>高度<input type="number" id="height"></label><label>帧率<input id="fps" type="text" list="frame-rates" autocomplete="off"></label></div>
+  <datalist id="frame-rates">
+    <option value="24000/1001">23.976</option><option value="24"></option><option value="25"></option>
+    <option value="30000/1001">29.97</option><option value="30"></option><option value="50"></option>
+    <option value="60000/1001">59.94</option><option value="60"></option>
+  </datalist>
+  <p>精确帧率可选 30000/1001，直接填写 29.97 则按小数计算。改帧率时按全片时间换算，关键帧重合会保留原工程。画幅变化会同步调整构图。</p>
+  <output></output>
+  <div class="row"><button data-close>取消</button><button class="accent" id="applySettings">应用设置</button></div>
+</dialog>
+<dialog id="recoveryPanel" aria-label="分场恢复">
+  <h2>本机恢复</h2>
+  <label class="check"><input id="autoSave" type="checkbox" checked>在本机自动保存这次打开后的剪辑</label>
+  <p>修改、撤销与重做后保存最近一次成功的状态，包括模型、字幕、声音、当前位置和选区。每次打开工程或恢复副本都会另起一份记录。保存在当前浏览器和页面路径下，清理浏览数据可能丢失，请另存正式工程。</p>
+  <label>自动保存记录<select id="savedEdits"></select></label>
+  <div class="row"><button id="refreshEdits">刷新</button><button id="downloadEdit">另存工程</button><button id="deleteEdit">删除记录</button></div>
+  <p id="recoveryInfo"></p>
+  <output role="status"></output>
+  <div class="row"><button data-close>关闭</button><button id="restoreEdit" class="accent">打开为副本</button></div>
+</dialog>
+<dialog id="delivery">
+  <h2>导出影片 <span id="exportRange"></span></h2>
+  <label>输出预设<select id="preset"><option value="webm">透明 WebM · VP9 + Opus</option><option value="mov">透明 MOV · ProRes 4444 + PCM</option><option value="mp4">有底色 MP4 · H.264 + AAC</option><option value="zip">无损 ZIP · PNG、WAV 与字幕</option></select></label>
+  <label>超采样<select id="samples"><option value="1">原尺寸</option><option value="2">2× · 每像素 4 个样本</option><option value="4">4× · 每像素 16 个样本</option></select></label>
+  <label class="check"><input type="checkbox" id="keep">透明格式保留背景组</label>
+  <p id="summary" aria-live="polite"></p>
+  <p>ZIP 含 PNG、WAV 和选区字幕。支持 WebCodecs 的浏览器还可导出 WebM。长片、MOV 或 MP4 请保存工程后在仓库根目录运行下方命令。</p>
+  <code id="command"></code>
+  <div class="row"><button id="still">当前帧 PNG</button><button id="wav">选区 WAV</button><button id="zip">序列与声音 ZIP</button></div>
+  <progress hidden id="progress"></progress><output id="exportStatus" aria-live="polite"></output>
+  <button id="cancelRender" hidden>取消导出</button>
+  <div class="row"><button data-close>关闭</button><button id="downloadProject">保存影片工程</button><button id="webm" class="accent">导出 WebM</button></div>
+</dialog>
+<script type="application/json" id="film">__FILM__</script>
+<script type="module">import 'studio/scene-page.mjs'</script>
+</body></html>

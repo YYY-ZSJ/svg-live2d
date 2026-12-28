@@ -11,7 +11,10 @@ export function mountProjectPanel({host,model,dispatch,saveAs,notify,capabilitie
   commands.onchange=()=>{const c=capabilities(commands.value);usage.textContent=[c.op,...c.fields].join(' ');};commands.onchange();
   const measure=document.createElement('button');measure.textContent='测量当前画幅的回放性能';el.append(measure);
   measure.onclick=async()=>{measure.disabled=true;try{
-    const result=await benchmark();saveAs(model().title+'.performance.json',JSON.stringify(result,null,2),'application/json');
+    const result=await benchmark();
+    const {medianMs,p95Ms}=result.frameInterval;
+    notify(result.renderer.toUpperCase()+' · 帧间隔中位数 '+medianMs.toFixed(1)+' ms · P95 '+p95Ms.toFixed(1)+' ms');
+    saveAs(model().title+'.performance.json',JSON.stringify(result,null,2),'application/json');
   }catch(e){notify(e.message);}finally{measure.disabled=false;}};
   const inspect=document.createElement('button'),issues=document.createElement('ul');
   inspect.textContent='检查当前 SVG 的编辑与回放限制';el.append(inspect,issues);

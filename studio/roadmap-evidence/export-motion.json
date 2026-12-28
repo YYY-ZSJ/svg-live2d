@@ -1,0 +1,374 @@
+{
+  "browser": "159.0.8154.113",
+  "execution": "本机 Studio 默认软件合成，单浏览器串行，PNG、FFmpeg H.264/AAC、白色衬底和 48 kHz 主轴时钟不变。先试独立候选，再把通过方案接到本机 MP4。无摄像头或麦克风。",
+  "method": "每段从 0.137 秒开始，12 fps 连续 4 帧，全帧不同，每个场景交替先后顺序 3 轮。每轮新开浏览器并在开始计时前载入工程和预备声音。计时覆盖建立临时渲染页、送帧、编码和编码器退出，不含外部打包、浏览器启动和独立混音。每帧解码 RGBA 与完整成片均与原方法逐字节一致。计时采用临时插桩，每列独立取中位数。",
+  "definitions": "exchange 为超采样的 SVG 和 PNG 跨进程往返净用时，扣除 XML 校验、装载、字体和截图。decode 含解码和画布绘制。pipeWait 为同步写入编码器所用的阻塞时间。flush 统计提交最后一帧后等待编码器结束。residual 为未分配的管理与传输时间。isolatedEncoderMs 在原计时结束后，以同一批预先生成的 PNG 独立重编码，核验文件逐字节相同。pngTransferMiB 为大图返回浏览器的 Base64 长度，1× 无此回传。rendererPeakMiB 为 Windows 同个浏览器内最大单个 renderer 进程的峰值工作集，不能与整机峰值等同。",
+  "summary": {
+    "pairs": 15,
+    "faster": 15,
+    "medianDecreasePercent": 35.12,
+    "minDecreasePercent": 15.55,
+    "medianScreenshotDecreasePercent": 57.58,
+    "medianRendererPeakDecreaseMiB": 140.26
+  },
+  "medianMsOrder": ["total","setup","draw","validate","layout","fonts","shot","exchange","unpack","decode","shrink","png","finalPack","pipeWait","flush","residual"],
+  "stages": [
+    {
+      "name": "星岚回眸 1×",
+      "width": 1280,
+      "height": 960,
+      "supersample": 1,
+      "mp4": "fa060619fb112bda28e6e88198ce7b7562193cee96ae75317575c6d973728d25",
+      "standard": {
+        "wallMs": [1008.23,1121.8,1786.9],
+        "medianMs": [1121.8,43.3,72.9,25.62,268.31,41.03,462.73,0,0,0,0,0,0,6.91,117.64,82.81],
+        "isolatedEncoderMs": 210.97,
+        "pngTransferMiB": 0,
+        "rendererPeakMiB": 196.41,
+        "pngPipeMiB": 1.07
+      },
+      "native": {
+        "wallMs": [851.42,879.42,766.5],
+        "medianMs": [851.42,38.6,68.8,22.41,243.61,32.03,184.32,0,0,0,0,0,0,5.59,102.76,75.12],
+        "isolatedEncoderMs": 212.78,
+        "pngTransferMiB": 0,
+        "rendererPeakMiB": 197.02,
+        "pngPipeMiB": 1.45
+      }
+    },
+    {
+      "name": "星岚回眸 2×",
+      "width": 1280,
+      "height": 960,
+      "supersample": 2,
+      "mp4": "7689da2040c0697e8bc3ab216725c023c56b73d9d7724932585772263ed9560c",
+      "standard": {
+        "wallMs": [2490.25,2431.34,2336.75],
+        "medianMs": [2431.34,45.45,89.2,31.49,284.5,46,1118.71,164.8,2.8,115.8,260.1,44.4,7.5,5.22,111.14,84.07],
+        "isolatedEncoderMs": 212.17,
+        "pngTransferMiB": 3.27,
+        "rendererPeakMiB": 474.07,
+        "pngPipeMiB": 1.3
+      },
+      "native": {
+        "wallMs": [2093.28,1575.94,1732.49],
+        "medianMs": [1732.49,41.62,81.6,30.51,335.17,41.38,471.72,198.01,3.1,90.8,187.7,43.3,7.9,5.62,120.96,84.95],
+        "isolatedEncoderMs": 179.66,
+        "pngTransferMiB": 4.8,
+        "rendererPeakMiB": 332.85,
+        "pngPipeMiB": 1.3
+      }
+    },
+    {
+      "name": "pink-costume 服装 2×",
+      "width": 960,
+      "height": 1200,
+      "supersample": 2,
+      "mp4": "205a98b8d32b204593ac901f6bb516197111cc3fa6fdfacafa10d28f3e3f9e4e",
+      "standard": {
+        "wallMs": [5516.24,5278.58,5267],
+        "medianMs": [5278.58,99.57,53,66.16,405.32,47.58,3019.18,736.41,7.9,166.9,295.3,102.9,19.5,10.44,145.38,160.26],
+        "isolatedEncoderMs": 188.34,
+        "pngTransferMiB": 13.08,
+        "rendererPeakMiB": 457.15,
+        "pngPipeMiB": 3.57
+      },
+      "native": {
+        "wallMs": [3578.79,3663.73,3422.98],
+        "medianMs": [3578.79,98.9,56.2,64.47,434.61,46.78,1268.2,848.63,8.9,174.1,167.8,82.6,19.8,11.05,125.59,163.86],
+        "isolatedEncoderMs": 195.02,
+        "pngTransferMiB": 16.66,
+        "rendererPeakMiB": 353.92,
+        "pngPipeMiB": 3.57
+      }
+    },
+    {
+      "name": "透明袖口 4×",
+      "width": 1280,
+      "height": 720,
+      "supersample": 4,
+      "mp4": "4c96215e7de0cd0e27d8b729d7452ed8c0b295958aa98a6682fdaefad1a25759",
+      "standard": {
+        "wallMs": [5048.71,5299.92,4929.01],
+        "medianMs": [5048.71,14.49,15.6,9.66,139.5,16.3,3421.78,307.86,5.2,267.3,613.8,40.6,5.1,3.93,89.27,80.68],
+        "isolatedEncoderMs": 141.57,
+        "pngTransferMiB": 8.28,
+        "rendererPeakMiB": 743.84,
+        "pngPipeMiB": 0.8
+      },
+      "native": {
+        "wallMs": [3203.07,3286.66,2962.82],
+        "medianMs": [3203.07,15.83,13.9,10.08,103.9,16.14,1425.46,667.29,9.1,333.4,344.1,22.2,4.6,3.58,77.09,65.68],
+        "isolatedEncoderMs": 130.76,
+        "pngTransferMiB": 19.5,
+        "rendererPeakMiB": 414.97,
+        "pngPipeMiB": 0.8
+      }
+    },
+    {
+      "name": "mouse-head 头像 4×",
+      "width": 960,
+      "height": 860,
+      "supersample": 4,
+      "mp4": "36b553d3faf7e8cbe3c7435ac81c6fdf0977b4227b96284d0fb85248140dd673",
+      "standard": {
+        "wallMs": [12096.42,13623.58,13426.73],
+        "medianMs": [13426.73,182.99,73.5,124.82,680,96.35,9096.5,1678.95,15.5,398.6,648.1,83.7,13.3,8.12,100.16,116.92],
+        "isolatedEncoderMs": 266.21,
+        "pngTransferMiB": 28.85,
+        "rendererPeakMiB": 872.15,
+        "pngPipeMiB": 2.69
+      },
+      "native": {
+        "wallMs": [7639.18,10049.65,8194.38],
+        "medianMs": [8194.38,176.96,81.5,119.38,608.02,41.72,3865.29,2180.85,24.5,432.8,341.1,53.6,14.3,8.2,94.04,112.7],
+        "isolatedEncoderMs": 172.9,
+        "pngTransferMiB": 41.43,
+        "rendererPeakMiB": 637.66,
+        "pngPipeMiB": 2.69
+      }
+    }
+  ],
+  "survey": {
+    "cases": "turn 为回眸，mask 为透明袖口，pink 为服装，mouse 为头像，数字为超采样倍率。每轮每种组合各测 4 帧，保留了初选过程中变慢的结果。跨轮机器负载不同。",
+    "order": ["样例","候选","渲染与编码用时 ms","最大渲染进程工作集 MiB"],
+    "methods": {
+      "base": "原舞台截图后走图像元素。",
+      "cdp": "浏览器协议截图，保留普通压缩。",
+      "fast": "快速无损 PNG。",
+      "direct": "浏览器返回的 Base64 直接交还接收画布。",
+      "bitmap": "用完立即关闭 ImageBitmap。",
+      "url": "完整内嵌数据网址。",
+      "band": "把原图按条带直接画进小画布。"
+    },
+    "decision": "选择 fast-direct-bitmap。单换协议收益较小。数据网址在转头样本用时上升。分条绘制在大头像降低部分峰值，在袖口和转头变慢，额外维护另一种条带绘制流程没有足够收益。",
+    "first": [
+      ["turn2","base",2340.83,476.68],
+      ["turn2","cdp-direct",2160.39,479.54],
+      ["turn2","fast",1871.87,486.63],
+      ["turn2","fast-direct",2070.97,488.88],
+      ["turn2","fast-direct-bitmap",2624.58,335.98],
+      ["turn2","fast-direct-url",2894.26,485.8],
+      ["mask4","base",8978.74,743.92],
+      ["mask4","cdp-direct",8189.55,744.34],
+      ["mask4","fast",7018.96,786.71],
+      ["mask4","fast-direct",6641.33,783.61],
+      ["mask4","fast-direct-bitmap",5495.36,416.31],
+      ["mask4","fast-direct-url",5958.31,870.15],
+      ["pink2","base",8386.44,454.72],
+      ["pink2","cdp-direct",7805.03,454.56],
+      ["pink2","fast",5478.8,478.38],
+      ["pink2","fast-direct",5409.7,477.83],
+      ["pink2","fast-direct-bitmap",5622.89,354.29],
+      ["pink2","fast-direct-url",5565.42,473.68]
+    ],
+    "second": [
+      ["mask4","base",8364.89,744.81],
+      ["mask4","fast-bitmap",5565.6,416.06],
+      ["mask4","fast-direct-bitmap",5144.78,417.75],
+      ["mask4","fast-direct-band",5530.63,374.56],
+      ["turn2","base",3442.95,478.98],
+      ["turn2","fast-bitmap",2478.56,332.66],
+      ["turn2","fast-direct-bitmap",2564.99,332.24],
+      ["turn2","fast-direct-band",2643.7,331.5],
+      ["pink2","base",4959.11,457.44],
+      ["pink2","fast-bitmap",3544.42,354.02],
+      ["pink2","fast-direct-bitmap",3716.05,354.17],
+      ["pink2","fast-direct-band",3006.87,340.55],
+      ["mouse4","base",13023.3,869.76],
+      ["mouse4","fast-bitmap",11436.38,633.06],
+      ["mouse4","fast-direct-bitmap",8011.63,632.62],
+      ["mouse4","fast-direct-band",7798.96,586.84]
+    ]
+  },
+  "endToEnd": {
+    "source": "benchmark_export_motion.py 合入后对照同一工程，三张贴图、透明布料、渐变、裁切、遮罩、连续形变和正反向双声道。standard 禁用原生截图和 ImageBitmap。native 启用并确认截图协议没有回退。两个长片调换顺序，多次结果一致。每组源帧、解码 RGBA、双声道 PCM 与最终 MP4 相同，只列一份摘要。sourceSha256 是把各帧的完整 SHA-256 二进制串联再求 SHA-256。1× 取源 RGBA，2× 和 4× 取缩采样 PNG。",
+    "method": "调用 export_media.export 的总用时，含读取、打包、启动浏览器、混音、渲染、编码、发布、进度、摘要、采集各源帧摘要和内存，不含额外解码复核。ffprobe 核验两轨时基均为 1/48000。内存是 Windows 最大单个浏览器渲染进程的工作集峰值。",
+    "runs": [
+      {
+        "options": {
+          "format": "mp4",
+          "width": 960,
+          "height": 720,
+          "start": 0.137,
+          "end": 12.347,
+          "fps": 12,
+          "supersample": 2
+        },
+        "first": "standard",
+        "frames": 147,
+        "distinct": 147,
+        "sourceSha256": "89c59981f2d7325b51268f73c46a20fd60769ee947753fe701bcfe9738abba11",
+        "rgbaSha256": "ee8057134c0d0588135cfcf0f9b27efb34424170e560608e8e479906efdab176",
+        "pcmSha256": "419be74319ecc3e82cf208a458b143d807f4e936a93b7588146c233cbdf97aee",
+        "mp4Sha256": "2cbbd5841ea03efd71358cd5a2b540bd39e6f51da38a8a5b917388ba1d1c55d0",
+        "bytes": 1386703,
+        "durationTicks": {
+          "video": 586080,
+          "audio": 586080
+        },
+        "standardSeconds": 104.729,
+        "nativeSeconds": 55.8004,
+        "decreasePercent": 46.72,
+        "standardRendererMiB": 1458.42,
+        "nativeRendererMiB": 1033.26
+      },
+      {
+        "options": {
+          "format": "mp4",
+          "width": 960,
+          "height": 720,
+          "start": 0.137,
+          "end": 12.347,
+          "fps": 12,
+          "supersample": 2
+        },
+        "first": "native",
+        "frames": 147,
+        "distinct": 147,
+        "sourceSha256": "89c59981f2d7325b51268f73c46a20fd60769ee947753fe701bcfe9738abba11",
+        "rgbaSha256": "ee8057134c0d0588135cfcf0f9b27efb34424170e560608e8e479906efdab176",
+        "pcmSha256": "419be74319ecc3e82cf208a458b143d807f4e936a93b7588146c233cbdf97aee",
+        "mp4Sha256": "2cbbd5841ea03efd71358cd5a2b540bd39e6f51da38a8a5b917388ba1d1c55d0",
+        "bytes": 1386703,
+        "durationTicks": {
+          "video": 586080,
+          "audio": 586080
+        },
+        "standardSeconds": 95.6703,
+        "nativeSeconds": 49.4647,
+        "decreasePercent": 48.3,
+        "standardRendererMiB": 1481.22,
+        "nativeRendererMiB": 1159.72
+      },
+      {
+        "options": {
+          "format": "mp4",
+          "width": 960,
+          "height": 720,
+          "start": 0.137,
+          "end": 1.137,
+          "fps": 12,
+          "supersample": 1
+        },
+        "first": "native",
+        "frames": 12,
+        "distinct": 12,
+        "sourceSha256": "5ce9157dece1618d18b0b20b05f5832f5e0919c3c50c178447c3f23632d672ec",
+        "rgbaSha256": "b185c35bae980009d52c4a970e1bcedabc7c5be5b122d2bebd7fdfa87e323488",
+        "pcmSha256": "970fd3e46966897ce90581958bb447e638f7e58cc2ce704a179e8c2ec4608fcb",
+        "mp4Sha256": "036436a0365b67cbd24016dc87fc45f9aad692ea369fb20b518ad7ee0b12ecd4",
+        "bytes": 130355,
+        "durationTicks": {
+          "video": 48000,
+          "audio": 48000
+        },
+        "standardSeconds": 4.1873,
+        "nativeSeconds": 3.5098,
+        "decreasePercent": 16.18,
+        "standardRendererMiB": 149.5,
+        "nativeRendererMiB": 149.62
+      },
+      {
+        "options": {
+          "format": "mp4",
+          "width": 960,
+          "height": 720,
+          "start": 0.137,
+          "end": 0.791,
+          "fps": 12,
+          "supersample": 4
+        },
+        "first": "standard",
+        "frames": 8,
+        "distinct": 8,
+        "sourceSha256": "a5b5a13385f9690e2fe034312442d3139033098345132e494b8e8aef16dc400e",
+        "rgbaSha256": "8bd606f0cabeae39674c50a4008f9c1661f7d9b10cc9b82e66a0a12f65ff6c6e",
+        "pcmSha256": "f0c6cbb000ee23bdb307310aa639b701d07bc9c0ff0566e38a5eff1edf870fe7",
+        "mp4Sha256": "0b5a0b107d8943e26694797e65a5cca5e6ee52cc43fd6add83651ca9263a5a90",
+        "bytes": 88992,
+        "durationTicks": {
+          "video": 31392,
+          "audio": 31392
+        },
+        "standardSeconds": 17.6845,
+        "nativeSeconds": 10.6791,
+        "decreasePercent": 39.61,
+        "standardRendererMiB": 960.48,
+        "nativeRendererMiB": 503.69
+      }
+    ]
+  },
+  "controls": {
+    "display": "test_export_movie_capture 覆盖全透明和半透明样本、原生截图失败后持续使用标准截图、ImageBitmap 用后关闭、缺失或解码失败回退到图像元素。",
+    "holds": "与早期完整 ZIP 实现逐帧对照。两组源像素、解码画面与声音、成片完全一致。",
+    "holdsChecked": [
+      {
+        "options": {
+          "format": "mp4",
+          "start": 0,
+          "end": 5.966,
+          "width": 456,
+          "height": 342,
+          "fps": 12,
+          "supersample": 2
+        },
+        "frames": 72,
+        "reused": 57,
+        "mp4Sha256": "36f6c5911a41547061cf24516d8072b281bbfdaa5abdcbef0ef26f26280cf211"
+      },
+      {
+        "options": {
+          "format": "mp4",
+          "start": 1.83,
+          "end": 2.16,
+          "width": 1280,
+          "height": 720,
+          "fps": 12,
+          "supersample": 4
+        },
+        "frames": 4,
+        "reused": 2,
+        "mp4Sha256": "517dfba3aaefb674cb3caae6de09dfbe7672989a94469183a8a5f0db1dc7885d"
+      }
+    ],
+    "failures": "同一页按初始、主动停止、1× 和 2× 流式截图中断、传统下载截图中断、进度写入失败，统计各阶段结束后 iframe 数量。",
+    "remainingIframes": [0,0,0,0,0,0],
+    "pixelsOnly": [
+      {
+        "samples": 1,
+        "times": [0.125,0.375,0.625,0.875],
+        "colors": [45,90,135,180],
+        "packets": ["info","png","png","png","png"]
+      },
+      {
+        "samples": 2,
+        "times": [0.125,0.375,0.625,0.875],
+        "colors": [45,90,135,180],
+        "packets": ["info","png","png","png","png"]
+      },
+      {
+        "samples": 4,
+        "times": [0.125,0.375,0.625,0.875],
+        "colors": [45,90,135,180],
+        "packets": ["info","png","png","png","png"]
+      }
+    ],
+    "legacy": {
+      "uiMatches": ["png","svg","png-sequence","gif"],
+      "sourceUnchanged": true,
+      "sequenceFrames": 9,
+      "peakPixelError": 0,
+      "independentSVG": {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      "gifFrames": 8,
+      "alphaThresholdExact": true,
+      "gifOpaqueMeanError": 0.9025936599423631,
+      "mouseCropPeak": 0
+    }
+  }
+}

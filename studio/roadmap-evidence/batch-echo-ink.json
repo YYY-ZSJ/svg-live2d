@@ -1,0 +1,613 @@
+{
+  "baseline": "batch-echo-split.json",
+  "source": "4858a75",
+  "comparisonBase": "12baa9c",
+  "scope": "《回声》30 角色，全视窗，错相，同步。长测无其他重测并行。独立图集、旧版像素和多线程准确性另行复核。",
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "fixture": "project",
+  "stagger": true,
+  "fullViewport": true,
+  "modelSHA256": "1d4100fec0abbe52f0c84856bbb8c26e908dd88a040f0591058fba5af1d7fd03",
+  "sdkHTML": "4b34ccb541964c024359c337772d08a72698724eeb4e43b73feb240c4bd04f69",
+  "samples": [
+    {
+      "count": 30,
+      "seconds": 300.0026000000015,
+      "firstMs": 619.1000000014901,
+      "delays": {
+        "budgetMs": 33.333333333333336,
+        "count": 0,
+        "groups": {
+          "initial": 0,
+          "update": 0,
+          "callback": 0,
+          "between": 0,
+          "mixed": 0
+        },
+        "maxConsecutive": 0,
+        "worst": []
+      },
+      "frames": 43097,
+      "updates": 1292910,
+      "meanFps": 143.65542165301162,
+      "p95Ms": 9.100000001490116,
+      "p99Ms": 16.200000002980232,
+      "p95UpdateMs": 8,
+      "budgetMet": true,
+      "peakJSBytes": 97230342,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 4,
+      "maxDraws": 13,
+      "width": 1280,
+      "height": 720,
+      "vertices": 86401,
+      "triangles": 156020,
+      "uploadBytes": 3667824,
+      "vertexUploadBytes": 2553168,
+      "fullVertexBytes": 3456040,
+      "bufferBytes": 13420800,
+      "drawCalls": 13,
+      "sharedEyes": false,
+      "eyeUploadBytes": null,
+      "textureBytes": 124869260,
+      "textures": 6,
+      "textureScale": 1.40625,
+      "atlasPages": 2,
+      "sampling": "mipmap",
+      "prebuilt": false,
+      "phases": {
+        "advanceMs": {
+          "mean": 3.4311251363235744,
+          "p50": 3.300000000745058,
+          "p95": 4.400000002235174,
+          "p99": 5.5
+        },
+        "layoutMs": {
+          "mean": 0.012267675243680609,
+          "p50": 0,
+          "p95": 0.10000000149011612,
+          "p99": 0.10000000149011612
+        },
+        "geometryMs": {
+          "mean": 0.09789544515124836,
+          "p50": 0.10000000149011612,
+          "p95": 0.19999999925494194,
+          "p99": 0.30000000074505806
+        },
+        "submitMs": {
+          "mean": 2.8415388542229802,
+          "p50": 2.7999999970197678,
+          "p95": 3.7000000029802322,
+          "p99": 4.599999997764826
+        }
+      },
+      "glErrors": 0,
+      "meanGeometryUploadBytes": 2933110.041070144,
+      "meanVertexUploadBytes": 2589115.710513493,
+      "meanFullVertexBytes": 3404370.886140567,
+      "vertexUploadFraction": 0.760526921744621,
+      "minDistinctClocks": 30,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0,
+      "replayIndices": [
+        0,
+        15,
+        29
+      ],
+      "comparisonCount": 718,
+      "eventCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replayedEvents": 0,
+      "reloadMs": 408.80000000074506,
+      "remainingNodes": 0,
+      "processPeakBytes": {
+        "browser": 140529664,
+        "renderer": 1134391296,
+        "GPU": 879468544,
+        "network.mojom.NetworkService": 40820736,
+        "storage.mojom.StorageService": 20439040
+      }
+    }
+  ],
+  "profile": true,
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  },
+  "repeat": {
+    "comparedTo": "12baa9c",
+    "browser": {
+      "prior": {
+        "vertices": 68249,
+        "triangles": 72092,
+        "bufferBytes": 4045876,
+        "vertexUploadBytes": 1750404
+      },
+      "current": {
+        "vertices": 62049,
+        "triangles": 61242,
+        "bufferBytes": 3757576,
+        "vertexUploadBytes": 1669524
+      },
+      "gl": {
+        "count": 420,
+        "changed": 0,
+        "details": []
+      },
+      "svg": {
+        "count": 420,
+        "changed": 8,
+        "details": [
+          [
+            "hair-1-1-svg.png",
+            64,
+            1
+          ],
+          [
+            "hair-1-3-svg.png",
+            1,
+            3
+          ],
+          [
+            "veil-10-2-svg.png",
+            1,
+            1
+          ],
+          [
+            "veil-10-3-svg.png",
+            1,
+            2
+          ],
+          [
+            "veil-10-4-svg.png",
+            1,
+            1
+          ],
+          [
+            "veil-10-5-svg.png",
+            1,
+            2
+          ],
+          [
+            "veil-30-0-svg.png",
+            1,
+            5
+          ],
+          [
+            "veil-30-3-svg.png",
+            1,
+            1
+          ]
+        ]
+      },
+      "rows": 55,
+      "poses": 431,
+      "diff": [
+        "hair-1",
+        "veil-10",
+        "veil-30"
+      ],
+      "fewerVertices": 6
+    },
+    "resource_480x720": {
+      "prior": {
+        "vertices": 16,
+        "triangles": 8,
+        "bufferBytes": 624,
+        "vertexUploadBytes": 192
+      },
+      "current": {
+        "vertices": 16,
+        "triangles": 8,
+        "bufferBytes": 624,
+        "vertexUploadBytes": 192
+      },
+      "gl": {
+        "count": 11,
+        "changed": 0,
+        "details": []
+      },
+      "svg": {
+        "count": 11,
+        "changed": 0,
+        "details": []
+      },
+      "rows": 1,
+      "poses": 11,
+      "diff": [],
+      "fewerVertices": 0
+    },
+    "outline": {
+      "prior": {
+        "vertices": 0,
+        "triangles": 0,
+        "bufferBytes": 0,
+        "vertexUploadBytes": 0
+      },
+      "current": {
+        "vertices": 0,
+        "triangles": 0,
+        "bufferBytes": 0,
+        "vertexUploadBytes": 0
+      },
+      "gl": {
+        "count": 22,
+        "changed": 0,
+        "details": []
+      },
+      "svg": {
+        "count": 22,
+        "changed": 0,
+        "details": []
+      },
+      "rows": 0,
+      "poses": 0,
+      "diff": [],
+      "fewerVertices": 0
+    },
+    "meaning": "统计各组最后一次 render 的几何与传输量之和。420 张文件之外单独取了 11 张竖屏资源图。SVG 的 8 张原生图合计 16 个像素次有差异，15 个相差 1，一个像素相差 64。",
+    "hair": {
+      "fixture": "hair",
+      "time": 0.2,
+      "position": [
+        298,
+        249
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "method": "每次新建页面，使用 test_batch_browser.py INIT 与 STEPS 的前两步，依次显示 SVG、GL，等待双 RAF 后截图。比较 SVG 宿主 innerHTML 与解码 RGBA 摘要。第三轮加 --disable-gpu-rasterization。",
+      "before": {
+        "n": 30,
+        "element": "bccebb31a978b002c086676f7bfa308802795d1c77637a3261dece90b2ee49ba",
+        "rgba": [
+          {
+            "digest": "37c2bc23dbf906571dfab9851dd8d105e00f300f6eb117242a8ea60b371cfe92",
+            "occurrences": 1,
+            "pixel": [
+              237,
+              120,
+              68,
+              128
+            ]
+          },
+          {
+            "digest": "717162ce05edb5017cb6b4238f71b9ca81313e82cbac1199d920a9832f14d486",
+            "occurrences": 28,
+            "pixel": [
+              235,
+              120,
+              68,
+              64
+            ]
+          },
+          {
+            "digest": "48740ba2c66ed5be50331f5224199f7b3502ea73376dce6a6dfaac9b14ee3781",
+            "occurrences": 1,
+            "pixel": [
+              237,
+              120,
+              68,
+              128
+            ]
+          }
+        ]
+      },
+      "after": {
+        "n": 30,
+        "element": "bccebb31a978b002c086676f7bfa308802795d1c77637a3261dece90b2ee49ba",
+        "rgba": [
+          {
+            "digest": "37c2bc23dbf906571dfab9851dd8d105e00f300f6eb117242a8ea60b371cfe92",
+            "occurrences": 1,
+            "pixel": [
+              237,
+              120,
+              68,
+              128
+            ]
+          },
+          {
+            "digest": "717162ce05edb5017cb6b4238f71b9ca81313e82cbac1199d920a9832f14d486",
+            "occurrences": 25,
+            "pixel": [
+              235,
+              120,
+              68,
+              64
+            ]
+          },
+          {
+            "digest": "48740ba2c66ed5be50331f5224199f7b3502ea73376dce6a6dfaac9b14ee3781",
+            "occurrences": 4,
+            "pixel": [
+              237,
+              120,
+              68,
+              128
+            ]
+          }
+        ]
+      },
+      "cpu": {
+        "n": 12,
+        "element": "bccebb31a978b002c086676f7bfa308802795d1c77637a3261dece90b2ee49ba",
+        "rgba": [
+          {
+            "digest": "717f416ff73e201dfc3293138e521ae8742857eda38ff6dd0e36af2ae65325f1",
+            "occurrences": 12,
+            "pixel": [
+              237,
+              120,
+              67,
+              87
+            ]
+          }
+        ]
+      }
+    },
+    "softwareSvg": {
+      "count": 64,
+      "changed": 0,
+      "details": [],
+      "description": "用新旧 SDK 的 createInstance 单独渲染。hair 一实例 7 帧各 4 次，veil 十、三十实例 6 帧各 3 次。--disable-gpu。"
+    }
+  },
+  "atlas": {
+    "method": "移除所有 ink 字段重读同一张预制图，和新图集、即时栅格化对照。两档大小、预乘和直通、三种采样、四个缩放。全部对照在同后端内完成。",
+    "gpu": [
+      {
+        "name": "banner",
+        "frames": 48,
+        "savedVertices": [
+          9,
+          9
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 1
+      },
+      {
+        "name": "elbow",
+        "frames": 48,
+        "savedVertices": [
+          20,
+          30
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 1
+      },
+      {
+        "name": "shade",
+        "frames": 48,
+        "savedVertices": [
+          81,
+          100
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 1
+      },
+      {
+        "name": "portrait",
+        "frames": 48,
+        "savedVertices": [
+          1714,
+          1922
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 1
+      }
+    ],
+    "software": [
+      {
+        "name": "banner",
+        "frames": 48,
+        "savedVertices": [
+          9,
+          9
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 0
+      },
+      {
+        "name": "elbow",
+        "frames": 48,
+        "savedVertices": [
+          20,
+          30
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 0
+      },
+      {
+        "name": "shade",
+        "frames": 48,
+        "savedVertices": [
+          81,
+          100
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 0
+      },
+      {
+        "name": "portrait",
+        "frames": 48,
+        "savedVertices": [
+          1714,
+          1922
+        ],
+        "legacyPeak": 0,
+        "liveVsPrebuiltPeak": 0
+      }
+    ]
+  },
+  "workers": [
+    {
+      "software": false,
+      "fixtures": 33,
+      "workers": 3,
+      "actors": 4,
+      "frames": 352,
+      "comparisons": 1375,
+      "peak": 0,
+      "events": 108
+    },
+    {
+      "software": true,
+      "fixtures": 33,
+      "workers": 3,
+      "actors": 4,
+      "frames": 352,
+      "comparisons": 1375,
+      "peak": 0,
+      "events": 108
+    },
+    {
+      "software": false,
+      "fixtures": 1,
+      "workers": 3,
+      "actors": 4,
+      "frames": 11,
+      "comparisons": 43,
+      "peak": 0,
+      "events": 0
+    },
+    {
+      "software": true,
+      "fixtures": 1,
+      "workers": 3,
+      "actors": 4,
+      "frames": 11,
+      "comparisons": 43,
+      "peak": 0,
+      "events": 0
+    }
+  ],
+  "samplingProbes": [
+    {
+      "chrome": "159.0.8154.113",
+      "software": false,
+      "cases": [
+        {
+          "sampling": "nearest",
+          "visible": 887049,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "linear",
+          "visible": 909473,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "mipmap",
+          "visible": 982233,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        }
+      ],
+      "solid": {
+        "max": 0,
+        "visible": 3838307,
+        "different": 0,
+        "frames": 180
+      },
+      "mirror": {
+        "max": 0,
+        "over": 0,
+        "different": 0,
+        "visible": 35989,
+        "pairs": 36
+      }
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "software": true,
+      "cases": [
+        {
+          "sampling": "nearest",
+          "visible": 888261,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "linear",
+          "visible": 910459,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        },
+        {
+          "sampling": "mipmap",
+          "visible": 989290,
+          "worst": 0,
+          "frames": 768,
+          "first": null
+        }
+      ],
+      "solid": {
+        "max": 0,
+        "visible": 3845081,
+        "different": 0,
+        "frames": 180
+      },
+      "mirror": {
+        "max": 1,
+        "over": 0,
+        "different": 943,
+        "visible": 35991,
+        "pairs": 36
+      }
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "title": "L09 分场几何预选、角色时钟与局部变换返修",
+  "source": "examples/scene-plan.json",
+  "example": "examples/scene-pick.md",
+  "prior": "0260fe8 对 scene-plan 输入 focus.pick 时报告未知字段 pick。",
+  "placement": {
+    "method": "使用独立三角函数将三处角色原画点在 17 个镜头帧前推到成片位置，包含镜像、演员插值及镜头旋转推移，再用分场定位命令反查。误差单位为角色原画单位。",
+    "points": 51,
+    "max": 1.214175959108492e-13
+  },
+  "first": {
+    "geometry": true,
+    "absolute": 88,
+    "at": 3.6666666666666665,
+    "passes": [
+      {
+        "shot": 1,
+        "name": "回应",
+        "local": 40,
+        "left": 0,
+        "right": 1280,
+        "weight": 1,
+        "cameraOpacity": 1
+      }
+    ],
+    "samples": [
+      {
+        "point": [
+          888,
+          360
+        ],
+        "stage": [
+          888.5,
+          360.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 1,
+            "name": "鼠耳少女",
+            "model": "b",
+            "local": 40,
+            "mode": "overlay",
+            "time": 1.6666666666666667,
+            "clip": "dialogue",
+            "clipWeight": 1,
+            "clipTime": 1.4666666666666668,
+            "layers": [
+              {
+                "id": "smile-mix",
+                "clip": "smile",
+                "time": 1,
+                "weight": 0.7
+              }
+            ],
+            "weight": 1,
+            "point": [
+              389.40476190476204,
+              365.5952380952382
+            ]
+          }
+        ],
+        "total": 1
+      },
+      {
+        "point": [
+          291,
+          360
+        ],
+        "stage": [
+          291.5,
+          360.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 0,
+            "name": "水晶精灵",
+            "model": "a",
+            "local": 40,
+            "mode": "master",
+            "time": 1.6666666666666667,
+            "weight": 1,
+            "point": [
+              128.25,
+              128.25
+            ]
+          }
+        ],
+        "total": 1
+      },
+      {
+        "point": [
+          8,
+          9
+        ],
+        "stage": [
+          8.5,
+          9.5
+        ],
+        "state": "empty",
+        "candidates": [],
+        "total": 0
+      }
+    ]
+  },
+  "after": {
+    "geometry": true,
+    "absolute": 88,
+    "at": 3.6666666666666665,
+    "passes": [
+      {
+        "shot": 1,
+        "name": "回应",
+        "local": 40,
+        "left": 0,
+        "right": 1280,
+        "weight": 1,
+        "cameraOpacity": 1
+      }
+    ],
+    "samples": [
+      {
+        "point": [
+          888,
+          360
+        ],
+        "stage": [
+          888.5,
+          360.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 1,
+            "name": "鼠耳少女",
+            "model": "b",
+            "local": 40,
+            "mode": "overlay",
+            "time": 1.6666666666666667,
+            "clip": "dialogue",
+            "clipWeight": 1,
+            "clipTime": 1.4666666666666668,
+            "layers": [
+              {
+                "id": "smile-mix",
+                "clip": "smile",
+                "time": 1,
+                "weight": 0.7
+              }
+            ],
+            "weight": 1,
+            "point": [
+              382.2619047619048,
+              365.5952380952382
+            ]
+          }
+        ],
+        "total": 1
+      }
+    ]
+  },
+  "edit": "对首个候选的 shot、actor 和 local 写入 x=895，同像素与初次的原画横向差为 -6/0.84。试算、另存与重开的 focus 深度相等。",
+  "dissolve": {
+    "geometry": true,
+    "absolute": 42,
+    "at": 1.75,
+    "transition": "dissolve",
+    "passes": [
+      {
+        "shot": 1,
+        "name": "回应",
+        "local": 6,
+        "left": 0,
+        "right": 1280,
+        "weight": 0.5416666666666666,
+        "cameraOpacity": 1
+      },
+      {
+        "shot": 0,
+        "name": "招呼",
+        "local": 42,
+        "left": 0,
+        "right": 1280,
+        "weight": 0.45833333333333337,
+        "cameraOpacity": 1
+      }
+    ],
+    "samples": [
+      {
+        "point": [
+          640,
+          360
+        ],
+        "stage": [
+          640.5,
+          360.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 1,
+            "name": "鼠耳少女",
+            "model": "b",
+            "local": 6,
+            "mode": "overlay",
+            "time": 0.25,
+            "clip": "dialogue",
+            "clipWeight": 1,
+            "clipTime": 0.04999999999999999,
+            "layers": [
+              {
+                "id": "smile-mix",
+                "clip": "smile",
+                "time": 0.15,
+                "weight": 0.42
+              }
+            ],
+            "weight": 0.5416666666666666,
+            "point": [
+              94.16666666666674,
+              365.5952380952382
+            ]
+          },
+          {
+            "shot": 0,
+            "actor": 0,
+            "name": "水晶精灵",
+            "model": "a",
+            "local": 42,
+            "mode": "master",
+            "time": 1.75,
+            "weight": 0.45833333333333337,
+            "point": [
+              128.18418289986587,
+              128.18418289986585
+            ]
+          }
+        ],
+        "total": 2
+      }
+    ]
+  },
+  "cli": {
+    "method": "隔离目录中直接运行 Node CLI，UTF-8 命令行参数用单空格连接并加 LF，标准输入为紧凑 JSON 加 LF。输出计 stdout 和 stderr，按 o200k_base 统计。",
+    "calls": 6,
+    "input": {
+      "bytes": 1039,
+      "tokens": 308
+    },
+    "output": {
+      "bytes": 4172,
+      "tokens": 1458
+    },
+    "records": [
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan ../../../../studio/examples/scene-plan.json reply.scene.json",
+        "stdin": null,
+        "input": {
+          "bytes": 104,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 284,
+          "tokens": 92
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "reply.scene.json",
+          "focus": {
+            "pick": {
+              "frame": 88,
+              "pixels": [
+                1280,
+                720
+              ],
+              "points": [
+                [
+                  888,
+                  360
+                ],
+                [
+                  291,
+                  360
+                ],
+                [
+                  8,
+                  9
+                ]
+              ]
+            }
+          }
+        },
+        "input": {
+          "bytes": 162,
+          "tokens": 50
+        },
+        "output": {
+          "bytes": 956,
+          "tokens": 337
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "reply.scene.json",
+          "focus": {
+            "pick": {
+              "frame": 88,
+              "pixels": [
+                1280,
+                720
+              ],
+              "points": [
+                [
+                  888,
+                  360
+                ]
+              ]
+            }
+          },
+          "edits": [
+            {
+              "shot": 1,
+              "actor": 1,
+              "frame": 40,
+              "x": 895
+            }
+          ]
+        },
+        "input": {
+          "bytes": 196,
+          "tokens": 63
+        },
+        "output": {
+          "bytes": 648,
+          "tokens": 227
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan - adjusted.scene.json",
+        "stdin": {
+          "source": "reply.scene.json",
+          "focus": {
+            "pick": {
+              "frame": 88,
+              "pixels": [
+                1280,
+                720
+              ],
+              "points": [
+                [
+                  888,
+                  360
+                ]
+              ]
+            }
+          },
+          "edits": [
+            {
+              "shot": 1,
+              "actor": 1,
+              "frame": 40,
+              "x": 895
+            }
+          ]
+        },
+        "input": {
+          "bytes": 216,
+          "tokens": 67
+        },
+        "output": {
+          "bytes": 677,
+          "tokens": 235
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "adjusted.scene.json",
+          "focus": {
+            "pick": {
+              "frame": 88,
+              "pixels": [
+                1280,
+                720
+              ],
+              "points": [
+                [
+                  888,
+                  360
+                ]
+              ]
+            }
+          }
+        },
+        "input": {
+          "bytes": 149,
+          "tokens": 43
+        },
+        "output": {
+          "bytes": 648,
+          "tokens": 227
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "reply.scene.json",
+          "focus": {
+            "pick": {
+              "frame": 42,
+              "pixels": [
+                1280,
+                720
+              ],
+              "points": [
+                [
+                  640,
+                  360
+                ]
+              ]
+            }
+          },
+          "edits": [
+            {
+              "shot": 1,
+              "transition": {
+                "kind": "dissolve",
+                "frames": 12
+              }
+            }
+          ]
+        },
+        "input": {
+          "bytes": 212,
+          "tokens": 63
+        },
+        "output": {
+          "bytes": 959,
+          "tokens": 340
+        }
+      }
+    ],
+    "fileBytes": {
+      "reply.scene.json": 2116724,
+      "adjusted.scene.json": 2116791
+    }
+  },
+  "test": {
+    "command": "node --test --test-concurrency=1 test_scene*.mjs",
+    "passed": 42
+  },
+  "scope": "本次只验证几何、场景计划、动画时间和重开，未启动浏览器。矩形不代表最终可见像素。hit:true 及放映页操作另行验收。"
+}

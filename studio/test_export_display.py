@@ -112,7 +112,7 @@ def character(browser, work, out, case, size, page):
     proof_panel.locator('summary').click()
     for field,n in zip(('w','h'),size):proof_panel.locator(f'[data-ex="{field}"]').fill(str(n))
     proof_panel.locator('[data-ex="preview"]').click()
-    proof=proof_panel.locator('dialog img')
+    proof=proof_panel.locator('[data-ex="proof"] img')
     proof.wait_for(state='visible')
     proof_bytes=proof.evaluate("""async img=>{await img.decode();const b=await (await fetch(img.src)).blob();
       return await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(b);});}""")

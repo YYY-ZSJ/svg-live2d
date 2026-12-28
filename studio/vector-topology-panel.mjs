@@ -5,6 +5,7 @@ import {topologyRebinds} from './vector-topology-binding.mjs';
 import {element} from './svg-dom.mjs';
 import {layoutGeometry} from './vector-layout-geometry.mjs';
 import {mountPathHandles} from './vector-path-handles.mjs';
+import {mountOutlinePanel} from './outline-panel.mjs';
 
 function fragment(s){
   const move={type:'M',command:'M',end:s.from};
@@ -22,7 +23,8 @@ function nearestParameter(s,p){
   return Math.max(.001,Math.min(.999,Math.round((lo+hi)*500)/1000));
 }
 
-export function mountTopologyPanel({host,model,index,selected,select,dispatch,notify}){
+export function mountTopologyPanel(ctx){
+  const {host,model,index,selected,select,dispatch,notify}=ctx;
   const panel=document.createElement('details');host.append(panel);
   panel.innerHTML='<summary>路径节点与分段</summary><output data-id></output><div data-view></div><label>所选路径段<select data-segment></select></label><label>分割位置<input data-t type="range" min=".001" max=".999" step=".001" value=".5"><output data-pos></output></label><button data-act="split">在标记处分割</button><button data-act="deleteNode">删除所选端点</button><button data-act="open">打开此子路径</button><button data-act="close">闭合此子路径</button><label><input data-rebind type="checkbox">同时重绑引用该路径旧节点的眼睑与发束</label>';
   panel.insertAdjacentHTML('beforeend','<button data-act="break">从所选节点断开</button><label>接合的另一端<select data-other></select></label><small>点击第一个端点，再按住 Shift 点击另一端。端点相离时添加直线。</small><button data-act="join">接合两个端点</button>');
@@ -47,7 +49,8 @@ export function mountTopologyPanel({host,model,index,selected,select,dispatch,no
     await dispatch(rebinds.length?{op:'batch',commands:[edit,...rebinds],expectRevision:expected}:{...edit,expectRevision:expected});
     refresh();
   }
-  const handles=mountPathHandles({view,nodes,panel,choose:i=>{current=i;update();},commit,select,notify,
+  const outline=mountOutlinePanel(ctx,picker.parentElement);
+  const handles=mountPathHandles({view,nodes,panel,choose:i=>{current=i;update();},commit,select,notify,outline,
     source:()=>({id:selected(),d:index().get(selected())?.[1].d,revision:model().revision,matrix:rootMatrix})});
   function update(){
     located.setAttribute('display','none');
@@ -71,6 +74,7 @@ export function mountTopologyPanel({host,model,index,selected,select,dispatch,no
     const [x,y]=segmentPoint(seg,Number(slider.value));marker.setAttribute('cx',x);marker.setAttribute('cy',y);marker.style.display='';
   }
   function refresh(){
+    outline.refresh();
     if(!panel.open)return;
     const id=selected(),record=index().get(id),d=record?.[0]==='path'?record[1].d??'':null;
     if(lastId===id&&lastD===d&&revision===model().revision)return;

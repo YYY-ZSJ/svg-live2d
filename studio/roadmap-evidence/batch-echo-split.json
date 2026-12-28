@@ -1,0 +1,653 @@
+{
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "fixture": "project",
+  "stagger": true,
+  "fullViewport": true,
+  "modelSHA256": "1d4100fec0abbe52f0c84856bbb8c26e908dd88a040f0591058fba5af1d7fd03",
+  "sdkHTML": "dfc3bfa747bf192bda56e1bf51e4f7532eef1e3b78e8e01a50a1146399728b71",
+  "samples": [
+    {
+      "count": 30,
+      "seconds": 300.0056000000015,
+      "firstMs": 847.3000000007451,
+      "delays": {
+        "budgetMs": 33.333333333333336,
+        "count": 24,
+        "groups": {
+          "initial": 0,
+          "update": 3,
+          "callback": 14,
+          "between": 0,
+          "mixed": 7
+        },
+        "maxConsecutive": 1,
+        "worst": [
+          {
+            "frame": 1980,
+            "atMs": 21662.39999999851,
+            "intervalMs": 42.19999999925494,
+            "previousUpdateMs": 17.199999999254942,
+            "previousOtherMs": 24.700000002980232,
+            "betweenMs": 0.29999999701976776,
+            "rafStepMs": 42.599999999998545,
+            "dispatchMs": 4.999999997766281,
+            "category": "callback"
+          },
+          {
+            "frame": 1844,
+            "atMs": 19955.800000000745,
+            "intervalMs": 42,
+            "previousUpdateMs": 40.099999997764826,
+            "previousOtherMs": 0.10000000149011612,
+            "betweenMs": 1.800000000745058,
+            "rafStepMs": 42.599999999998545,
+            "dispatchMs": 3.900000000001455,
+            "category": "update"
+          },
+          {
+            "frame": 1440,
+            "atMs": 14822.800000000745,
+            "intervalMs": 39,
+            "previousUpdateMs": 16.899999998509884,
+            "previousOtherMs": 21.800000000745058,
+            "betweenMs": 0.30000000074505806,
+            "rafStepMs": 36.29999999999927,
+            "dispatchMs": 5.400000000001455,
+            "category": "callback"
+          },
+          {
+            "frame": 1500,
+            "atMs": 15569.89999999851,
+            "intervalMs": 39,
+            "previousUpdateMs": 27.600000001490116,
+            "previousOtherMs": 11,
+            "betweenMs": 0.3999999985098839,
+            "rafStepMs": 36.5,
+            "dispatchMs": 5.999999997766281,
+            "category": "callback"
+          },
+          {
+            "frame": 1787,
+            "atMs": 19185.199999999255,
+            "intervalMs": 38.399999998509884,
+            "previousUpdateMs": 38,
+            "previousOtherMs": 0,
+            "betweenMs": 0.3999999985098839,
+            "rafStepMs": 36.29999999999927,
+            "dispatchMs": 4.199999998509156,
+            "category": "update"
+          }
+        ]
+      },
+      "frames": 29857,
+      "updates": 895710,
+      "meanFps": 99.52147559912166,
+      "p95Ms": 20.199999999254942,
+      "p99Ms": 27.300000000745058,
+      "p95UpdateMs": 18.899999998509884,
+      "budgetMet": true,
+      "peakJSBytes": 113393120,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 4,
+      "maxDraws": 13,
+      "width": 1280,
+      "height": 720,
+      "vertices": 167826,
+      "triangles": 254012,
+      "uploadBytes": 6820020,
+      "vertexUploadBytes": 5738292,
+      "fullVertexBytes": 6713040,
+      "bufferBytes": 29929440,
+      "drawCalls": 13,
+      "sharedEyes": false,
+      "eyeUploadBytes": null,
+      "textureBytes": 124869260,
+      "textures": 6,
+      "textureScale": 1.40625,
+      "atlasPages": 2,
+      "sampling": "mipmap",
+      "prebuilt": false,
+      "phases": {
+        "advanceMs": {
+          "mean": 3.3811099574641856,
+          "p50": 3.300000000745058,
+          "p95": 4.199999999254942,
+          "p99": 5.300000000745058
+        },
+        "layoutMs": {
+          "mean": 0.013701979438851802,
+          "p50": 0,
+          "p95": 0.10000000149011612,
+          "p99": 0.10000000149011612
+        },
+        "geometryMs": {
+          "mean": 0.09093344944483725,
+          "p50": 0.10000000149011612,
+          "p95": 0.19999999925494194,
+          "p99": 0.20000000298023224
+        },
+        "submitMs": {
+          "mean": 5.782375992223838,
+          "p50": 4.300000000745058,
+          "p95": 15.300000000745058,
+          "p99": 17.899999998509884
+        }
+      },
+      "glErrors": 0,
+      "meanGeometryUploadBytes": 6727603.1003784705,
+      "meanVertexUploadBytes": 5836902.874099876,
+      "meanFullVertexBytes": 6604340.6062229965,
+      "vertexUploadFraction": 0.8837979780449247,
+      "minDistinctClocks": 30,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0,
+      "replayIndices": [
+        0,
+        15,
+        29
+      ],
+      "comparisonCount": 497,
+      "eventCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replayedEvents": 0,
+      "reloadMs": 544.6000000014901,
+      "remainingNodes": 0,
+      "processPeakBytes": {
+        "browser": 141443072,
+        "renderer": 1130680320,
+        "GPU": 894332928,
+        "network.mojom.NetworkService": 40894464,
+        "storage.mojom.StorageService": 20410368
+      }
+    }
+  ],
+  "profile": true,
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  },
+  "trials": {
+    "baseline": {
+      "sdkHTML": "c5743f6e2629aa7e14c60ea32a96eed2de659d0a8733057b7f39cb838003cddf",
+      "modelSHA256": "1d4100fec0abbe52f0c84856bbb8c26e908dd88a040f0591058fba5af1d7fd03",
+      "seconds": 12.13489999999851,
+      "frames": 46,
+      "p95Ms": 318,
+      "p99Ms": 387.5,
+      "submitP95": 6.300000000745058,
+      "textureBytes": 424490444,
+      "comparisons": 0,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0
+    },
+    "sharedGeometry": {
+      "sdkHTML": "1e7c4cc960b3dd3e97f9ab75ff6b730367c42dba2c586e523c196b705964327b",
+      "modelSHA256": "1d4100fec0abbe52f0c84856bbb8c26e908dd88a040f0591058fba5af1d7fd03",
+      "seconds": 12.021800000000745,
+      "frames": 552,
+      "p95Ms": 42.30000000074506,
+      "p99Ms": 60,
+      "submitP95": 35,
+      "textureBytes": 424490444,
+      "comparisons": 9,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0
+    },
+    "split": {
+      "sdkHTML": "b945b55990d87a8b695a84b59c089cf22fff83a86266a0e31f0ae07e4e0b9d0c",
+      "modelSHA256": "1d4100fec0abbe52f0c84856bbb8c26e908dd88a040f0591058fba5af1d7fd03",
+      "seconds": 16.005900000002235,
+      "frames": 1607,
+      "p95Ms": 19.600000001490116,
+      "p99Ms": 25.699999999254942,
+      "submitP95": 14.700000002980232,
+      "textureBytes": 124869260,
+      "comparisons": 26,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0
+    }
+  },
+  "requests": [
+    {
+      "revision": 2,
+      "paint": [
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              689,
+              340,
+              87,
+              19
+            ],
+            "by": [
+              0,
+              -12
+            ],
+            "counts": [
+              65
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1,
+              "create": true
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              776,
+              340,
+              17,
+              19
+            ],
+            "by": [
+              0,
+              -10
+            ],
+            "counts": [
+              5
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              793,
+              340,
+              12,
+              19
+            ],
+            "by": [
+              0,
+              -8
+            ],
+            "counts": [
+              3
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              805,
+              340,
+              11,
+              19
+            ],
+            "by": [
+              0,
+              -5
+            ],
+            "counts": [
+              2
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              816,
+              340,
+              10,
+              19
+            ],
+            "by": [
+              0,
+              -2
+            ],
+            "counts": [
+              2
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              601,
+              378,
+              24,
+              11
+            ],
+            "by": [
+              0,
+              -6
+            ],
+            "counts": [
+              23
+            ],
+            "key": {
+              "parameter": "echoArch",
+              "at": 1,
+              "create": true
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              585,
+              385,
+              16,
+              12
+            ],
+            "by": [
+              0,
+              -3
+            ],
+            "counts": [
+              8
+            ],
+            "key": {
+              "parameter": "echoArch",
+              "at": 1
+            }
+          }
+        }
+      ],
+      "keys": {
+        "params": {
+          "listenArch": [
+            [
+              0.23,
+              0,
+              "smooth"
+            ],
+            [
+              0.445,
+              1,
+              "smooth"
+            ],
+            [
+              0.62,
+              0.72,
+              "smooth"
+            ],
+            [
+              1.18,
+              0.36,
+              "smooth"
+            ],
+            [
+              1.56,
+              0
+            ]
+          ],
+          "echoArch": [
+            [
+              0.315,
+              0,
+              "smooth"
+            ],
+            [
+              0.56,
+              1,
+              "smooth"
+            ],
+            [
+              0.78,
+              0.62,
+              "smooth"
+            ],
+            [
+              1.3,
+              0.23,
+              "smooth"
+            ],
+            [
+              1.59,
+              0
+            ]
+          ]
+        }
+      },
+      "expect": [
+        {
+          "at": 0.445,
+          "values": {
+            "listenArch": 1
+          }
+        },
+        {
+          "at": 0.56,
+          "values": {
+            "echoArch": 1
+          }
+        },
+        {
+          "at": 1.68,
+          "values": {
+            "listenArch": 0,
+            "echoArch": 0
+          }
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "paint": [
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              776,
+              340,
+              29,
+              19
+            ],
+            "by": [
+              0,
+              -11.75
+            ],
+            "counts": [
+              8
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              805,
+              340,
+              11,
+              19
+            ],
+            "by": [
+              0,
+              -8.3
+            ],
+            "counts": [
+              2
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              816,
+              340,
+              10,
+              19
+            ],
+            "by": [
+              0,
+              -4.45
+            ],
+            "counts": [
+              2
+            ],
+            "key": {
+              "parameter": "listenArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              562,
+              391,
+              20,
+              30
+            ],
+            "by": [
+              0,
+              -5
+            ],
+            "counts": [
+              8
+            ],
+            "key": {
+              "parameter": "echoArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              582,
+              391,
+              7,
+              10
+            ],
+            "by": [
+              0,
+              -5.15
+            ],
+            "counts": [
+              5
+            ],
+            "key": {
+              "parameter": "echoArch",
+              "at": 1
+            }
+          }
+        },
+        {
+          "id": "path8518",
+          "points": {
+            "region": [
+              589,
+              386,
+              12,
+              10
+            ],
+            "by": [
+              0,
+              -5.5
+            ],
+            "counts": [
+              5
+            ],
+            "key": {
+              "parameter": "echoArch",
+              "at": 1
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "at": 0.445,
+          "values": {
+            "listenArch": 1
+          }
+        },
+        {
+          "at": 0.56,
+          "values": {
+            "echoArch": 1
+          }
+        },
+        {
+          "at": 1.68,
+          "values": {
+            "listenArch": 0,
+            "echoArch": 0
+          }
+        }
+      ]
+    }
+  ]
+}

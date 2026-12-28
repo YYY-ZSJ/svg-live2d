@@ -30,7 +30,9 @@ test('absolute locals compose with parameter drivers, parent transforms once, si
   assert.throws(()=>bone('scaleY',[[0,1],[1,-1]]));assert.throws(()=>bone('scaleY',[[0,1],[1,1e-13]]));assert.throws(()=>bone('shear',[[1,90]]));
   const prior=m.revision;assert.throws(()=>record(s,'duplicate','bone','root','x',[[0,0]]));assert.equal(m.revision,prior);
   m.rig.constraints=[{id:'aim',type:'ik',bones:['root','child'],target:[33,39]}];
-  assert.throws(()=>bone('scaleX',[[0,1.1]]),/等比/);
+  bone('scaleX',[[0,1.1]]);
+  near(makeSkeleton(m.rig)({step:.5},propertiesAt(m,1).bones).errors.aim,0);
+  assert.throws(()=>bone('scaleX',[[0,1.1],[1,-1]]),/奇异/);
 });
 test('reverse clips use the same fractional layer weights; discrete switches obey the half-weight boundary and hide through outfit substitutions',()=>{
   const s=fixture(),m=s.model;

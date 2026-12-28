@@ -1,0 +1,34 @@
+{
+  "reference": "9ce0844",
+  "node": "v24.19.0",
+  "operation": "inverseSurfaceMap",
+  "model": "A Girl Dancing / 24x32",
+  "frames": 195,
+  "triangles": 1536,
+  "results": [
+    [
+      8339.096,
+      8276.004,
+      11836.787
+    ],
+    [
+      1073.291,
+      1012.074,
+      2081.117
+    ]
+  ],
+  "unit": "ms for 195 measured poses per pass",
+  "order": [
+    "prior-candidate",
+    "candidate-prior",
+    "prior-candidate"
+  ],
+  "random": {
+    "seed": 16039,
+    "cases": 30000,
+    "disagreement": 0,
+    "valid": 6291,
+    "mixedOrientation": 7448,
+    "overlapOrInconsistent": 16261
+  }
+}

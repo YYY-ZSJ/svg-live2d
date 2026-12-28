@@ -1,0 +1,246 @@
+{
+  "task": "X02 · 将主轴和局部加法层的修形另存为可编辑片段，合入 Spine JSON 当前动作或保留同名旧片段。",
+  "reproduction": "从空目录按 examples/ai-bake-deforms.md 执行。使用 test_interop_mesh_fixture.mjs 原创双层护腕。无网络、官方 SDK、真实采集或私稿依赖。",
+  "transport": {
+    "method": "从仓库根目录下四级临时目录逐条调用 cli.mjs，分别按 UTF-8 字节、o200k_base 计数后求和。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，请求文件按原始字节，重复调用逐次计入。只计命令、请求和实际短回执。图片、输入资产、工程文件、脚本和额外的验收步骤另计。",
+    "totals": {
+      "calls": 14,
+      "commands": {
+        "bytes": 1080,
+        "tokens": 249
+      },
+      "requests": {
+        "bytes": 943,
+        "tokens": 349
+      },
+      "totalInput": {
+        "bytes": 2023,
+        "tokens": 598
+      },
+      "replies": {
+        "bytes": 4531,
+        "tokens": 1568
+      },
+      "maxReplyBytes": 984
+    },
+    "columns": [
+      "stage",
+      "commandBytes",
+      "commandTokens",
+      "inputBytes",
+      "inputTokens",
+      "outputBytes",
+      "outputTokens"
+    ],
+    "log": [
+      ["01-apply", 73, 19, 123, 49, 390, 143],
+      ["02-trial", 57, 15, 84, 34, 70, 21],
+      ["03-clip", 76, 19, 84, 34, 68, 21],
+      ["04-find", 54, 13, 29, 11, 95, 33],
+      ["05-original", 72, 15, 0, 0, 303, 92],
+      ["06-preview", 73, 16, 70, 23, 572, 193],
+      ["07-export", 83, 19, 70, 23, 606, 205],
+      ["08-event", 64, 15, 0, 0, 211, 75],
+      ["09-reopen", 90, 20, 188, 60, 294, 104],
+      ["10-move", 101, 23, 55, 30, 119, 52],
+      ["11-proof", 98, 23, 55, 30, 104, 48],
+      ["12-loop", 80, 17, 31, 11, 441, 142],
+      ["13-quantize", 73, 16, 67, 20, 984, 357],
+      ["14-refuse", 86, 19, 87, 24, 274, 82]
+    ]
+  },
+  "comparison": {
+    "request": {
+      "bytes": 84,
+      "tokens": 34
+    },
+    "explicitMotionClip": {
+      "bytes": 27948,
+      "tokens": 12776
+    },
+    "bytes": 80002,
+    "keys": 151,
+    "equal": true,
+    "note": "显式组为读取原生片段后，用同一工程和完整 motion-clip 操作重新生成。独立于上述 14 次演练。"
+  },
+  "output": {
+    "bytes": 40787,
+    "bake": {
+      "from": 0,
+      "to": 1,
+      "fps": 30,
+      "tolerance": 0.00015,
+      "targets": 1,
+      "keys": 349,
+      "samples": 619,
+      "added": 121,
+      "firstError": 0.00031676886403819,
+      "maxError": 0.00014881387641936514,
+      "checks": 2473,
+      "target": "SpineSkin.sleeve.band",
+      "time": 0.459375,
+      "unit": "local",
+      "clock": "float32"
+    },
+    "issues": [
+      {
+        "issue": "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+      }
+    ],
+    "reopened": {
+      "format": "spine-4.2",
+      "out": "replay.json",
+      "bytes": 276353,
+      "verified": "studio",
+      "bones": 2,
+      "constraints": 0,
+      "slots": 1,
+      "outfits": 1,
+      "clips": 5,
+      "master": "take",
+      "images": 0,
+      "links": 0,
+      "meshes": 2,
+      "geometry": 0,
+      "paths": 0,
+      "pathDeforms": 0,
+      "bounds": 0,
+      "deforms": 7,
+      "projections": 0,
+      "tints": 0,
+      "orders": 0,
+      "issues": 0
+    },
+    "events": [
+      {
+        "clip": "swing",
+        "name": "hit",
+        "time": 0.4,
+        "value": "",
+        "int": 7,
+        "float": 0
+      },
+      {
+        "clip": "take",
+        "name": "hit",
+        "time": 0.4,
+        "value": "",
+        "int": 7,
+        "float": 0
+      }
+    ],
+    "replayedIdentically": [
+      "band.json",
+      "art.json",
+      "map.json",
+      "loop.json",
+      "edit.json",
+      "library.json",
+      "take.spine.json",
+      "replay.json",
+      "movement.png",
+      "check.png"
+    ]
+  },
+  "proof": {
+    "times": [
+      0.28,
+      0.4,
+      0.48,
+      0.57
+    ],
+    "region": [
+      93,
+      28,
+      54,
+      67
+    ],
+    "vsOriginal": [
+      4158,
+      11280,
+      8365,
+      3064
+    ],
+    "vsEdited": [
+      0,
+      1,
+      25,
+      1
+    ]
+  },
+  "clock": {
+    "strict": "SpineSkin.sleeve.SpineVariant-2e-special-2e-band 在主轴 2.4000000059604645 秒的修形回读误差 2.5 超过 0.001，请检查阶跃、时钟精度、时段或 tolerance",
+    "explicit": {
+      "from": 0,
+      "to": 3,
+      "fps": 30,
+      "tolerance": 0.001,
+      "targets": 1,
+      "keys": 37,
+      "samples": 1486,
+      "added": 0,
+      "firstError": 0.000004470348402563218,
+      "maxError": 0.000004470348402563218,
+      "checks": 5941,
+      "target": "SpineSkin.sleeve.SpineVariant-2e-special-2e-band",
+      "time": 2.9999996423721313,
+      "snapped": 4,
+      "maxShift": 8.940696716308594e-8,
+      "sourceTime": 2.1500000059604645,
+      "snappedTime": 2.1500000953674316,
+      "rawMaxError": 2.5,
+      "rawTime": 1.4000000059604645,
+      "rawTarget": "SpineSkin.sleeve.SpineVariant-2e-special-2e-band",
+      "restoredAt": 1.4000000953674316,
+      "restoredShift": 8.940696716308594e-8,
+      "unit": "local",
+      "clock": "float32"
+    },
+    "declined": "发现 3 项迁移提示，未写文件。按单精度对齐切换时钟，最大取样偏移 8.940696716308594e-8 秒，原时钟修形误差 2.5"
+  },
+  "independent": {
+    "versions": [
+      "4.2.22",
+      "4.2.121"
+    ],
+    "timing": "每个读取器每轮 3 个动作 × 2 套换装 × 961 时刻。基于世界空间顶点画布坐标分量的最大绝对差。两版测值一致。",
+    "command": "node interop-reader-mesh.mjs <本机 spine-core.js> --mixed，附加 --overlay 先拆面、拆边和非对齐重拓扑。读取器仅作外部核验。",
+    "readers": [
+      {
+        "mode": "mixed",
+        "comparisons": 5766,
+        "points": 23064,
+        "priorToEditing": 0.000001928851972365919,
+        "unbaked": 3.9895670317410747,
+        "maxVsStudio": 0.0001468291066828442,
+        "skinDifference": {
+          "default": 3.989567036912348,
+          "special": 0
+        }
+      },
+      {
+        "mode": "overlay",
+        "comparisons": 5766,
+        "points": 167214,
+        "priorToEditing": 0.000002633227538240135,
+        "unbaked": 3.9895670317410747,
+        "maxVsStudio": 0.0001468291066828442,
+        "skinDifference": {
+          "default": 3.989567036912348,
+          "special": 0.000001271565793103946
+        }
+      }
+    ]
+  },
+  "verification": {
+    "node": "node --test --test-concurrency=1 test_ai*.mjs test_studio_library.mjs test_template_motion.mjs test_contact_pin.mjs test_bake*.mjs test_weight_motion.mjs test_interop*.mjs test_cubism*.mjs test_motion*.mjs test_projection*.mjs test_studio_bake.mjs test_studio_projection.mjs test_studio_elbow.mjs test_studio_linked_deform.mjs",
+    "passed": 251,
+    "python": "python -B -X utf8 -m unittest -v test_interop_asset_cli test_ai_weight_deform_browser test_interop_mesh_browser test_linked_deform_browser",
+    "pythonPassed": 17
+  },
+  "limits": [
+    "原生支持按主轴裁切独立片段。合入 Spine 时选择完整主轴上的槽位网格，层内其他通道、事件与声音未合入。图集和图片另备。",
+    "回读核对有限时刻上的局部二维修形向量，独立读取器只验证上述原创样本。控制器、投影和接缝曲面仍需单独看图。",
+    "默认严查切换时刻。只有 snapSteps:true 才检查按单精度对齐的结果，仍比较原时钟，跨事件或丢失同刻独立姿态时拒绝。"
+  ]
+}

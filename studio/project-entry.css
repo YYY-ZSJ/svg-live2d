@@ -1,0 +1,15 @@
+.project-entry{width:min(395px,92vw);border:none;border-radius:16px;color:#173740;box-shadow:0 20px 80px #0c1c3650;padding:25px}
+.project-entry::backdrop{background:#132e4770}
+.project-entry h2{font-size:20px;margin:0 0 18px}
+.project-entry button{padding:8px 14px;border-radius:7px}
+.project-entry button[type=submit]{background:#096e61;color:white;border:1px solid #096e61}
+.project-entry p{overflow-wrap:anywhere;margin:10px 0;font-size:13px;line-height:1.65}
+.project-entry output{display:block;color:#a52d39;overflow-wrap:anywhere}
+.project-entry label{display:block;flex:1;color:#48656d}
+.project-entry input:not([type=file]){display:block;width:100%;padding:9px;border:1px solid #bbcbd0;border-radius:7px;margin:5px 0 12px}
+.project-entry :is(.sizes,.presets,.choices){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.project-entry .choices{margin-top:20px;justify-content:flex-end}
+.project-entry [data-backup]{margin-right:auto}
+.project-entry .drop{background:#f1f8f5;display:block;border:1.5px dashed #5e9e91;width:100%;padding:33px 3px;color:#086754;font-size:15px}
+.project-entry .drop small{display:block;margin-top:8px;color:#537370}
+.project-entry [hidden]{display:none!important}

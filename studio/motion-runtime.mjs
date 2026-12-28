@@ -1,4 +1,11 @@
 import {sampleTrack} from './value-curve.mjs';
+import {activeLayers} from './motion-layers.mjs';
+export {activeLayers,layerPlacement} from './motion-layers.mjs';
+import {mixedChannel} from './motion-channel-mix.mjs';
+import {parameterValue,parameterTrack,parameterDelta} from './parameter-cycle.mjs';
+import {pendulumOutputIds} from './pendulum-planar.mjs';
+import {bindParameterSliders} from './animation-slider.mjs';
+import {bindPendulums} from './pendulums.mjs';
 import {resolveDrivers} from './parameter-drivers.mjs';
 export {sampleTrack} from './value-curve.mjs';
 // Unqualified tracks form the master timeline, including those in version 1 documents.
@@ -10,39 +17,75 @@ export function playbackTime(model, seconds) {
   return loop ? {time:elapsed%duration,ended:false} : {time:clampTime(elapsed,duration),ended:elapsed>=duration};
 }
 
-function clipPhase(layer, clip, t) {
-  const phase=layer.offset+(t-layer.start)*layer.rate;
-  if (!layer.loop) return clampTime(phase,clip.duration);
-  if (t===layer.start) return layer.offset;
-  const wrapped=((phase%clip.duration)+clip.duration)%clip.duration;
-  if (wrapped!==0) return wrapped;
-  return (t===layer.end ? layer.rate>0 : layer.rate<0) ? clip.duration : 0;
-}
-
-export function layerPlacement(layer,clip,t,duration) {
-  if(!layer.enabled||t<layer.start||t>layer.end||(t===layer.end&&t!==duration))return null;
-  const fadeIn=layer.fadeIn?(t-layer.start)/layer.fadeIn:1,fadeOut=layer.fadeOut?(layer.end-t)/layer.fadeOut:1;
-  return {local:clipPhase(layer,clip,t),weight:layer.weight*Math.min(1,fadeIn,fadeOut)};
-}
-
-export function sampleAuthoredMotion(model, seconds) {
-  if (!Number.isFinite(seconds)) throw Error('时间无效');
-  const anim=model.animation, t=clampTime(seconds,anim.duration), pose={...model.pose};
-  for (const [name,keys] of Object.entries(anim.tracks)) pose[name]=sampleTrack(keys,t);
-  for (const layer of anim.layers??[]) {
-    const clip=anim.clips.find(c=>c.id===layer.clip),placement=layerPlacement(layer,clip,t,anim.duration);
-    if(!placement)continue;
-    const {local,weight}=placement;
-    for (const [name,keys] of Object.entries(clip.tracks)) {
-      const param=model.rig.parameters[name], value=sampleTrack(keys,local);
-      const rest=param.default??Math.max(param.min,Math.min(0,param.max)), base=pose[name]??rest;
-      const mixed=base+weight*(value-(layer.mode==='add' ? rest : base));
-      pose[name]=Math.max(param.min,Math.min(param.max,mixed));
-    }
+function applyParameterLayer(rig,pose,clip,layer,locked){
+  const {local,weight}=layer;
+  for (const [name,keys] of Object.entries(clip.tracks)) {
+    if(locked?.has(name)||layer.mask&&!layer.mask.has(name))continue;
+    const param=rig.parameters[name],rule=clip.mix?.channels[name];
+    const value=rule&&rule.mode!=='override'?sampleTrack(keys,local):parameterTrack(param,keys,local,'smooth',param.timePrecision);
+    const rest=param.default??Math.max(param.min,Math.min(0,param.max)), base=pose[name]??rest;
+    const mixed=rule?mixedChannel(clip,layer,rule,value,base,rest,param):
+      base+weight*parameterDelta(param,value,layer.mode==='add'?rest:base);
+    pose[name]=parameterValue(param,mixed);
   }
+}
+
+export function sampleAuthoredMotion(model, seconds,live,master) {
+  if (!Number.isFinite(seconds)) throw Error('时间无效');
+  const anim=model.animation,t=clampTime(seconds,anim.duration);
+  const pose=master?master(t):{...model.pose};
+  if(!master)for (const [name,keys] of Object.entries(anim.tracks)) {
+    const p=model.rig.parameters[name];
+    pose[name]=parameterValue(p,parameterTrack(p,keys,t,'smooth',p.timePrecision));
+  }
+  for(const layer of activeLayers(anim,t,live))applyParameterLayer(model.rig,pose,anim.clips.find(c=>c.id===layer.clip),layer);
   return pose;
 }
 
+function bakedParameters(animation,baked,context){
+  if(!baked.size)return;
+  const layers=context.animation?activeLayers(animation,context.time,context.live):context.live??[];
+  const locked=new Set();
+  for(const active of layers){
+    const take=baked.get(active.clip);
+    if(!take||active.weight<1||active.mode==='add')continue;
+    for(const id of Object.keys(take.tracks))if(!active.mask||active.mask.has(id))locked.add(id);
+  }
+  return locked;
+}
+
+function drivenPose(model,baked){
+  const {rig,animation}=model;
+  const resolve=pose=>resolveDrivers(rig,pose);
+  const sliders=bindParameterSliders(model,(out,clip,layer,locked)=>{
+    applyParameterLayer(rig,out,clip,layer,locked);
+    return resolve(out);
+  });
+  return sliders?(pose,context={})=>sliders(resolve(pose),context,bakedParameters(animation,baked,context)):resolve;
+}
+
+export function poseEvaluator(model){
+  const baked=new Map((model.animation.clips??[]).filter(c=>c.baked===true).map(c=>[c.id,c]));
+  const prepare=drivenPose(model,baked);
+  if(!model.rig.pendulums?.length)return prepare;
+  const apply=bindPendulums(model,t=>prepare(sampleAuthoredMotion(model,t),{animation:true,time:t}));
+  const outputs=new Set(pendulumOutputIds(model.rig.pendulums));
+  return (pose,context)=>{
+    const result=apply({...prepare(pose,context)},context);
+    if(context.animation&&baked.size)for(const layer of activeLayers(model.animation,context.time,context.live)){
+      const clip=baked.get(layer.clip);
+      if(!clip)continue;
+      for(const name of outputs){
+        if(!clip.tracks[name]||layer.mask&&!layer.mask.has(name))continue;
+        const param=model.rig.parameters[name],value=sampleTrack(clip.tracks[name],layer.local);
+        const base=layer.mode==='add'?param.default??0:result[name];
+        result[name]=Math.min(param.max,Math.max(param.min,result[name]+layer.weight*(value-base)));
+      }
+    }
+    return resolveDrivers(model.rig,result);
+  };
+}
+
 export function sampleMotion(model,seconds) {
-  return resolveDrivers(model.rig,sampleAuthoredMotion(model,seconds));
+  return poseEvaluator(model)(sampleAuthoredMotion(model,seconds),{time:seconds,animation:true});
 }

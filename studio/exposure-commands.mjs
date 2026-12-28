@@ -6,6 +6,7 @@ import {contourCandidates,contourModeFor} from './exposure-contour.mjs';
 import {topologyRebinds} from './vector-topology-binding.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 import {pinContourPaint,releaseContourPaint} from './exposure-paint-change.mjs';
+import {applySpanMask,releaseSpanMask} from './exposure-span-mask.mjs';
 import {planExposureStudy,validateExposureStudies} from './exposure-studies.mjs';
 
 const allowedGradient=new Set(['id','href','gradientUnits','gradientTransform','x1','y1','x2','y2','cx','cy','r','fx','fy','fr']);
@@ -51,7 +52,12 @@ export function validateExposure(model,index) {
     const outline=record.contour?.outline;
     if(r.outline&&(outline?.target!==r.outline||r.outline===r.material||index.get(r.outline)?.[0]!=='path'||
         typeof outline.beforeD!=='string'||typeof outline.d!=='string'))throw Error('共同描边归属已改变，请先移除旧补全');
-    for(const id of record.contour?[r.material]:[r.material,r.id+'-completion']){
+    const local=record.contour?.localSpan;
+    if(local&&(r.contourMode!=='source-span'||pin||outline||record.objects.length!==2||
+       record.objects[0]!==r.id+'-completion-defs'||record.objects[1]!==r.id+'-completion'||
+       !index.has(r.id+'-completion-outside')||!index.has(r.id+'-completion-inside')))
+      throw Error('局部曲线补绘的遮罩或归属已改变');
+    for(const id of record.contour&&!local?[r.material]:[r.material,r.id+'-completion']){
       const path=nodePath(model,id);
       if(!a.every((entry,i)=>entry===path[i]))throw Error('补片与材质必须属于同一个随动后件 '+r.id);
     }
@@ -64,26 +70,31 @@ function changePath(model,index,id,expected,value){
   return setValue(model,[...nodePath(model,id),1,'d'],value);
 }
 function removePatch(model,index,record) {
-  if(record.contour){
+  const local=record.contour?.localSpan;
+  if(record.contour&&!local){
     const {d,beforeD,outline}=record.contour,changes=[changePath(model,index,record.rule.material,d,beforeD)];
     if(outline)changes.push(changePath(model,index,outline.target,outline.d,outline.beforeD));
     if(record.contour.fixedPaint)changes.push(...releaseContourPaint(model,index,record.rule.material,record.contour.fixedPaint));
     return changes;
   }
+  const detach=local?[releaseSpanMask(model,index,record)]:[];
   const removals=record.objects.map(id=>index.get(id));
-  for(let i=0;i<removals.length;i++){
+  if(!local)for(let i=0;i<removals.length;i++){
     const n=removals[i];
     if(n?.[0]==='defs'&&n.slice(2).filter(Array.isArray).length>1)removals[i]=index.get(record.id+'-completion-paint');
   }
   const emptyScene=n=>{
     if(!Array.isArray(n))return n;
+    if(local&&n===index.get(record.rule.material)){
+      const {mask,...attrs}=n[1];return [n[0],attrs,...n.slice(2)];
+    }
     return [n[0],n[1],...n.slice(2).filter(c=>!removals.includes(c)).map(emptyScene)];
   };
   const remaining={...model,source:{...model.source,svg:emptyScene(model.source.svg)}};
   for(const n of removals)assertCanRemove(remaining,n);
   const paths=removals.map(n=>nodePath(model,n[1].id));
   paths.sort((a,b)=>{for(let i=2;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return b[i]-a[i];return b.length-a.length;});
-  return paths.map(path=>listSplice(model,path.slice(0,-1),path.at(-1),1));
+  return [...detach,...paths.map(path=>listSplice(model,path.slice(0,-1),path.at(-1),1))];
 }
 
 export function planExposure(model,index,cmd) {
@@ -116,7 +127,8 @@ export function planExposure(model,index,cmd) {
     const verified=mode==='source-span'?{...evidence,maxControlDeviationInBack:match.maxControlDeviationInBack,
       controlToleranceInBack:match.controlToleranceInBack}:evidence;
     record.contour={beforeD,d,evidence:verified,...(c.proposal.paintBinding?{paintBinding:c.proposal.paintBinding}:{})};
-    changes.push(changePath(model,index,target,beforeD,d));
+    if(c.proposal.spanWindow)changes.push(...applySpanMask(model,index,record,c.proposal));
+    else changes.push(changePath(model,index,target,beforeD,d));
     if(c.proposal.paintBox){
       const pin=pinContourPaint(model,index,r,c.proposal);
       record.contour.fixedPaint=pin.record;record.objects.push(pin.record.node[1].id);changes.push(...pin.changes);

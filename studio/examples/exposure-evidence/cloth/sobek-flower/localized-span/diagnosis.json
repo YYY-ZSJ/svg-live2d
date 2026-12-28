@@ -1,0 +1,145 @@
+{
+  "piping": {
+    "accepted": true,
+    "roi": [
+      [
+        797.99,
+        711.0
+      ],
+      [
+        819.99,
+        711.0
+      ],
+      [
+        819.99,
+        733.0
+      ],
+      [
+        797.99,
+        733.0
+      ]
+    ],
+    "front": "moving-detail",
+    "material": "path3054",
+    "missingUnion": 2380,
+    "sampledPoses": 17,
+    "uiEqualsApi": true,
+    "rejectedContours": [],
+    "strokeCells": 938,
+    "restoredPathSha256": "e965f92ab470fdda714ada0eb9b0f3209864451397b2e6a7fdf67083da7d4e76",
+    "sourceAndRevisionUnchanged": true
+  },
+  "left-sleeve": {
+    "accepted": true,
+    "roi": [
+      [
+        174.26061,
+        416.51515
+      ],
+      [
+        183.46061,
+        416.51515
+      ],
+      [
+        183.46061,
+        425.71515000000005
+      ],
+      [
+        174.26061,
+        425.71515000000005
+      ]
+    ],
+    "front": "moving-detail",
+    "material": "path3336",
+    "missingUnion": 10115,
+    "sampledPoses": 17,
+    "uiEqualsApi": true,
+    "rejectedContours": [],
+    "strokeCells": 2209,
+    "restoredPathSha256": "79c7c05b725f1db69b3f0cb48f3ebffb6de45390689606e2558a10b00a52bb07",
+    "sourceAndRevisionUnchanged": true
+  },
+  "narrow-sleeve": {
+    "accepted": false,
+    "roi": [
+      [
+        174.26061,
+        417.81515
+      ],
+      [
+        183.46061,
+        417.81515
+      ],
+      [
+        183.46061,
+        424.41515000000004
+      ],
+      [
+        174.26061,
+        424.41515000000004
+      ]
+    ],
+    "front": "moving-detail",
+    "material": "path3336",
+    "missingUnion": 7875,
+    "sampledPoses": 17,
+    "uiEqualsApi": true,
+    "rejectedContours": [
+      {
+        "method": "two-sided-polynomial",
+        "representation": "source-span",
+        "code": "grid-edge",
+        "field": "stroke",
+        "sample": {
+          "cell": [
+            67,
+            0
+          ],
+          "back": [
+            179.1121725,
+            417.8510875
+          ],
+          "material": [
+            179.1121725,
+            417.8510875
+          ],
+          "inside": true,
+          "restFrontAlpha": 255,
+          "inSupportMask": true
+        }
+      }
+    ],
+    "uiDiagnosis": "未通过的候选\n1 · 描边 · 碰到采样窗口边缘\n\n采样格 (67, 0) · #path3336 局部 (179.1122, 417.8511) · #moving-detail 默认姿态覆盖 255/255\n\n在当前姿态定位",
+    "marker": [
+      {
+        "time": 0,
+        "displayed": [
+          578.9958577618962,
+          628.9048749935906
+        ],
+        "source": [
+          578.9958564228363,
+          628.9048704314937
+        ],
+        "distanceCssPixels": 4.754556763000357e-06
+      },
+      {
+        "time": 1,
+        "displayed": [
+          578.9958577618962,
+          628.9048749935906
+        ],
+        "source": [
+          578.9958564228363,
+          628.9048704314937
+        ],
+        "distanceCssPixels": 4.754556763000357e-06
+      }
+    ],
+    "exportChangedPixels": [
+      0,
+      0
+    ],
+    "sourceAndRevisionUnchanged": true
+  }
+}

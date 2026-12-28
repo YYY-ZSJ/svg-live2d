@@ -1,0 +1,206 @@
+{
+  "encoding": "o200k_base",
+  "request": "UTF-8 JSON argv + LF + stdin",
+  "reply": "stdout UTF-8",
+  "workflow": {
+    "calls": 8,
+    "uiActions": 0,
+    "inputBytes": 1230,
+    "outputBytes": 2041,
+    "inputTokens": 407,
+    "outputTokens": 722,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 171,
+        "outputBytes": 204,
+        "inputTokens": 62,
+        "outputTokens": 70,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 101,
+        "outputBytes": 74,
+        "inputTokens": 36,
+        "outputTokens": 30,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "exposure",
+        "inputBytes": 200,
+        "outputBytes": 398,
+        "inputTokens": 69,
+        "outputTokens": 136,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 102,
+        "outputBytes": 223,
+        "inputTokens": 35,
+        "outputTokens": 78,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "binding-brief",
+        "inputBytes": 115,
+        "outputBytes": 234,
+        "inputTokens": 31,
+        "outputTokens": 84,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 252,
+        "outputBytes": 163,
+        "inputTokens": 85,
+        "outputTokens": 54,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "exposure",
+        "inputBytes": 165,
+        "outputBytes": 653,
+        "inputTokens": 47,
+        "outputTokens": 231,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 124,
+        "outputBytes": 92,
+        "inputTokens": 42,
+        "outputTokens": 39,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "before": {
+    "ok": true,
+    "mode": "seam",
+    "front": "sleeve",
+    "back": "upper",
+    "sourceRevision": 1,
+    "cells": 14000,
+    "samples": 18,
+    "startEmpty": 0,
+    "peak": {
+      "index": 8,
+      "sample": "0.5 s",
+      "frontInk": 1502,
+      "backInk": 5600,
+      "overlap": 0,
+      "empty": 6898,
+      "opened": 6898,
+      "transparent": 4200,
+      "otherPaint": 2698,
+      "thinner": 80,
+      "maxDrop": 255,
+      "firstLocal": [
+        60.05,
+        33.05
+      ]
+    },
+    "openedFrames": 6,
+    "sheetIndex": 8,
+    "files": {
+      "report": "seam.json",
+      "sheet": "gap.png"
+    }
+  },
+  "after": {
+    "ok": true,
+    "mode": "seam",
+    "front": "sleeve",
+    "back": "upper",
+    "sourceRevision": 2,
+    "cells": 14000,
+    "samples": 18,
+    "startEmpty": 0,
+    "peak": {
+      "index": 0,
+      "sample": "0 s",
+      "frontInk": 14000,
+      "backInk": 5600,
+      "overlap": 5600,
+      "empty": 0,
+      "opened": 0,
+      "transparent": 0,
+      "otherPaint": 0,
+      "thinner": 0,
+      "maxDrop": 0,
+      "inputError": {
+        "over8": 0,
+        "maximum": 0,
+        "light": 0,
+        "dark": 0,
+        "alpha": 0
+      }
+    },
+    "openedFrames": 0,
+    "residual": {
+      "metric": "inputError",
+      "frames": 8,
+      "over8": 69070,
+      "maximum": 255,
+      "indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "worst": {
+        "index": 8,
+        "sample": "0.5 s",
+        "over8": 12575,
+        "maximum": 255,
+        "light": 12575,
+        "dark": 12575,
+        "alpha": 4200,
+        "maxAt": [
+          40,
+          0
+        ]
+      }
+    },
+    "sheetIndex": 8,
+    "files": {
+      "sheet": "fixed.png",
+      "metrics": "fixed.json"
+    }
+  },
+  "sameSample": {
+    "index": 8,
+    "sample": "0.5 s",
+    "frontInk": 14000,
+    "backInk": 5600,
+    "overlap": 5600,
+    "empty": 0,
+    "opened": 0,
+    "transparent": 0,
+    "otherPaint": 0,
+    "thinner": 0,
+    "maxDrop": 0,
+    "inputError": {
+      "over8": 12575,
+      "maximum": 255,
+      "light": 12575,
+      "dark": 12575,
+      "alpha": 4200,
+      "maxAt": [
+        40,
+        0
+      ]
+    }
+  },
+  "undo": true,
+  "redo": true,
+  "trackMatches": 18,
+  "rejects": 6
+}

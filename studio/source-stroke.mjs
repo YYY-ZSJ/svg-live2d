@@ -9,6 +9,7 @@ import {endpointClearancePx,measureSourceEnds} from './source-stroke-ends.mjs';
 import {discoverStrokeFronts} from './source-stroke-fronts.mjs';
 import {sourceFillOutlines,sourceEffect} from './source-fill-outlines.mjs';
 import {measureContourPaint} from './source-contour-paint.mjs';
+import {reviewSurface} from './source-surface-review.mjs';
 import {locateSourceContours} from './source-contour-pick.mjs';
 
 const {visibleRunPx,sampleSpacingPx,minimumInk,coveredAlpha,opaqueAlpha}=nativeStrokeSampling;
@@ -30,15 +31,48 @@ function subpaths(d){
   return groups;
 }
 
-function flatten(svg,node,segs,grid){
-  const native=svg.ownerDocument.createElementNS(svg.namespaceURI,'path');
-  native.setAttribute('d',serializeSegments(segs));
-  const length=native.getTotalLength(),matrix=relativeSpace(svg,node);
+function lineLengths(segs){
+  if(segs[0]?.type!=='M')return null;
+  const distances=new Float64Array(segs.length);
+  for(let i=1;i<segs.length;i++){
+    if(!['L','H','V','Z'].includes(segs[i].type))return null;
+    const [x,y]=segs[i-1].end,[u,v]=segs[i].end;
+    distances[i]=distances[i-1]+Math.hypot(u-x,v-y);
+  }
+  return distances;
+}
+
+// Both the arc distances and sample positions increase monotonically. Walk
+// long polylines once instead of asking the browser to traverse from M at every step.
+function lineSamples(segs,distances,matrix,steps){
+  const length=distances.at(-1);
+  const points=[at(matrix,segs[0].end)];
+  let j=1;
+  for(let i=1;i<steps;i++){
+    const position=length*i/steps;
+    while(j<distances.length-1&&distances[j]<position)j++;
+    const t=(position-distances[j-1])/(distances[j]-distances[j-1]);
+    const [x,y]=segs[j-1].end,[u,v]=segs[j].end;
+    points.push(at(matrix,[x+(u-x)*t,y+(v-y)*t]));
+  }
+  points.push(at(matrix,segs.at(-1).end));
+  return points;
+}
+
+export function flatten(svg,node,segs,grid){
+  const distances=lineLengths(segs),matrix=relativeSpace(svg,node);
+  let native;
+  if(!distances){
+    native=svg.ownerDocument.createElementNS(svg.namespaceURI,'path');
+    native.setAttribute('d',serializeSegments(segs));
+  }
+  const length=distances?distances.at(-1):native.getTotalLength();
   // Upper singular value prevents skipping samples on the enlarged axis of a skewed path.
   const [a,b,c,d]=matrix,f=a*a+b*b+c*c+d*d,det=a*d-b*c;
   const scale=Math.sqrt((f+Math.sqrt(Math.max(0,f*f-4*det*det)))/2);
   const steps=Math.max(1,Math.ceil(length*scale/(sampleSpacingPx*grid.step)));
   if(!Number.isFinite(steps)||steps>maxSamples||scale<=0)throw Error('笔触过长或变换无效，请拆分源路径后检查');
+  if(distances)return {length,points:lineSamples(segs,distances,matrix,steps)};
   return {length,points:Array.from({length:steps+1},(_,i)=>{
     const p=native.getPointAtLength(length*i/steps);return at(matrix,[p.x,p.y]);
   })};
@@ -151,7 +185,10 @@ export async function inspectSourceStrokes(model,query){
   let requested=query?.targets??(query?.target?[query.target]:null),frontId=query?.foreground;
   const view=query?.view??model.view,fingerprint=sourceFingerprint(model),orderId=query?.localOrder;
   const whole=query?.discoverForegrounds===true,contour=query?.contour;
-  const newId=query?.splitId,revision=model.revision;
+  const newId=query?.splitId,revision=model.revision,owner=query?.surfaceOwner;
+  if(owner!==undefined&&(!contour||typeof owner!=='string'||!owner||owner===contour||query.view!==undefined||
+     newId!==undefined||query.point!==undefined||query.subpath!==undefined))
+    throw Error('整片随动只需原稿路径、独立的主体路径和整图测量尺寸');
   if(newId!==undefined&&(contour===undefined||typeof newId!=='string'||!newId.trim()||query.view!==undefined))
     throw Error('检查分离后的静止外观需要整个原画和新的绘片 ID');
   if(contour!==undefined&&(typeof contour!=='string'||!contour||whole||requested||frontId||orderId||query.endpoints||query.authoredOutlines))
@@ -170,10 +207,15 @@ export async function inspectSourceStrokes(model,query){
   try{
     const {svg}=frame;
     if(contour!==undefined){
-      const node=svg.getElementById(contour);
-      if(node?.localName!=='path'||!node.getAttribute('d')||node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))
-        throw Error('请选择有独立显示实例的原稿路径');
-      if(cssOwnsGeometry(node))throw Error('CSS 接管了源几何，请先分离实际 d');
+      const pathFor=id=>{
+        const node=svg.getElementById(id);
+        if(node?.localName!=='path'||!node.getAttribute('d')||node.closest('defs,clipPath,mask,marker,symbol,pattern')||reused(node,svg))
+          throw Error('请选择有独立显示实例的原稿路径');
+        if(cssOwnsGeometry(node))throw Error('CSS 接管了源几何，请先分离实际 d');
+        return node;
+      };
+      const node=pathFor(contour);
+      if(owner!==undefined)return await reviewSurface(model,svg,node,pathFor(owner),grid,fingerprint);
       if(query.point!==undefined){
         if(query.subpath!==undefined||newId!==undefined)throw Error('定位子轮廓时只需原稿路径和点击坐标');
         const result=locateSourceContours(svg,node,query.point,grid);

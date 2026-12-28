@@ -29,7 +29,7 @@ def independent(browser,work,out,path):
     cmd={'op':'structure.nativePairImport','value':report}
     subprocess.run(['node',str(HERE/'cli.mjs'),'apply',str(doc),'-'],input=json.dumps(cmd).encode(),check=True,stdout=subprocess.DEVNULL)
     pg=editor(browser,work,doc,'ftolosa-source')
-    pg.locator('[data-link]').select_option(c['id']);pg.locator('[data-driver]').fill('swing')
+    pg.locator('select[data-link]').select_option(c['id']);pg.locator('input[data-driver]').fill('swing')
     note=pg.get_by_role('textbox',name='确认依据',exact=True).first
     note.fill('按可见两段和作者原画复核；闭合马尾轮廓采用两点直轴控制')
     pg.locator('[data-hair-preview]').click()
@@ -57,7 +57,7 @@ def review(browser,work,before,out,case):
         origin=server.stdout.readline().strip();pg=browser.new_page(viewport={'width':1240,'height':900});pg.goto(origin)
         pg.wait_for_function('!!window.studio');pg.evaluate('studio.pause()')
         pg.locator('summary').filter(has_text='结构分析与局部确认').click()
-        pg.locator('[data-link]').select_option(case['id']);pg.get_by_text('共同运动的填色',exact=True).click()
+        pg.locator('select[data-link]').select_option(case['id']);pg.get_by_text('共同运动的填色',exact=True).click()
         note=pg.get_by_role('textbox',name='确认依据',exact=True).first
         note.fill('复核原稿两段黑线和可见填色的共同边界；保留其他独立图形')
         with pg.expect_response(lambda r:r.url.endswith('/api/command') and r.request.post_data_json.get('op')=='structure.measurePairMaterials',timeout=180000) as response:

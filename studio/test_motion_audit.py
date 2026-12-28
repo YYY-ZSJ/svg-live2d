@@ -110,6 +110,19 @@ def mesh(browser,tmp):
             fold=next(v for v in row['issues'] if v['code']=='mesh-fold')['faces'][0]
             assert fold['index']==0 and abs(fold['areaRatio']+1)<1e-8
     assert report['frames'][1]==report['frames'][-1]
+    drawing_point = [45, 27]
+    source = {'id':'painted-child', 'a':{'target':'ink','space':'svg','point':drawing_point},
+              'b':{'target':'cloth','space':'svg','point':drawing_point}}
+    same = {**spec, 'audit':{**spec['audit'], 'contacts':[source]}}
+    assert p.evaluate('s=>studio.auditMotion(s)',same)==report
+    assert 'rendering' not in report
+    spec['audit']['rendering']=True
+    extra=p.evaluate('s=>studio.auditMotion(s)',spec)
+    runs=extra.pop('rendering')['cloth']
+    assert extra==report
+    assert runs[0]['draw']=={'method':'source-affine','triangles':2},runs
+    assert runs[1]['draw']=={'method':'svg-sampling','triangles':2,'sampledFaces':2},runs
+    assert runs[-1]['draw']==runs[1]['draw'] and runs[-1]['from']==7
     p.close();return {'summary':report['summary'],'times':spec['times'],'maxMeshContactError':max(r['contacts'][0]['error'] for r in report['frames'])}
 
 

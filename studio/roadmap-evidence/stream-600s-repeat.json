@@ -1,0 +1,216 @@
+{
+  "seconds": 600.0085375000053,
+  "windows": [
+    {
+      "count": 1000,
+      "maxGap": 80.29999999701977,
+      "maxFrameMs": 63.30000000000291,
+      "overBudget": 3,
+      "motion": [
+        57.9164,
+        0.97,
+        0.5711
+      ],
+      "seconds": 60.018
+    },
+    {
+      "count": 1000,
+      "maxGap": 80.8999999910593,
+      "maxFrameMs": 38.5,
+      "overBudget": 1,
+      "motion": [
+        57.8911,
+        0.97,
+        0.5783
+      ],
+      "seconds": 120.029
+    },
+    {
+      "count": 1001,
+      "maxGap": 71.69999998807907,
+      "maxFrameMs": 23.39999999999418,
+      "overBudget": 0,
+      "motion": [
+        57.8912,
+        0.97,
+        0.59
+      ],
+      "seconds": 180.046
+    },
+    {
+      "count": 1000,
+      "maxGap": 71.29999999701977,
+      "maxFrameMs": 42.10000000000582,
+      "overBudget": 2,
+      "motion": [
+        57.8968,
+        0.97,
+        0.58
+      ],
+      "seconds": 240.063
+    },
+    {
+      "count": 1000,
+      "maxGap": 72.59999999403954,
+      "maxFrameMs": 22.800000000017462,
+      "overBudget": 0,
+      "motion": [
+        57.8953,
+        0.97,
+        0.5743
+      ],
+      "seconds": 300.08
+    },
+    {
+      "count": 1000,
+      "maxGap": 70.6000000089407,
+      "maxFrameMs": 30.20000000001164,
+      "overBudget": 0,
+      "motion": [
+        57.8784,
+        0.97,
+        0.5665
+      ],
+      "seconds": 360.099
+    },
+    {
+      "count": 1001,
+      "maxGap": 86.29999999701977,
+      "maxFrameMs": 160,
+      "overBudget": 9,
+      "motion": [
+        57.9199,
+        0.97,
+        0.672
+      ],
+      "seconds": 420.138
+    },
+    {
+      "count": 1000,
+      "maxGap": 84,
+      "maxFrameMs": 113.29999999998836,
+      "overBudget": 3,
+      "motion": [
+        57.8919,
+        0.97,
+        0.5989
+      ],
+      "seconds": 480.156
+    },
+    {
+      "count": 1001,
+      "maxGap": 70.29999999701977,
+      "maxFrameMs": 37.600000000034925,
+      "overBudget": 1,
+      "motion": [
+        57.9005,
+        0.97,
+        0.5648
+      ],
+      "seconds": 540.173
+    },
+    {
+      "count": 997,
+      "maxGap": 72.40000000596046,
+      "maxFrameMs": 34.70000000006985,
+      "overBudget": 1,
+      "motion": [
+        57.9306,
+        0.97,
+        0.5833
+      ],
+      "seconds": 600.008
+    }
+  ],
+  "before": {
+    "camera": "off",
+    "mic": "on",
+    "link": "on",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 73,
+    "audible": 3,
+    "packets": 21,
+    "connections": 1,
+    "tracked": 96,
+    "voiced": 72,
+    "both": 72,
+    "source": "link",
+    "channels": 9,
+    "animationFrames": 117,
+    "fps": 116,
+    "renderer": "SVG"
+  },
+  "stats": {
+    "camera": "off",
+    "mic": "on",
+    "link": "on",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 69360,
+    "audible": 13833,
+    "packets": 12770,
+    "connections": 1,
+    "tracked": 69383,
+    "voiced": 69359,
+    "both": 69359,
+    "source": "link",
+    "channels": 9,
+    "animationFrames": 69404,
+    "fps": 115,
+    "renderer": "SVG"
+  },
+  "afterReconnect": {
+    "camera": "off",
+    "mic": "on",
+    "link": "on",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 69574,
+    "audible": 13881,
+    "packets": 12801,
+    "connections": 2,
+    "tracked": 69563,
+    "voiced": 69573,
+    "both": 69539,
+    "source": "link",
+    "channels": 9,
+    "animationFrames": 69618,
+    "fps": 107,
+    "renderer": "SVG"
+  },
+  "neutralError": [
+    3.7079690287100675e-05,
+    3.1086244689504383e-15,
+    5.587935541367939e-09
+  ],
+  "final": {
+    "camera": "off",
+    "mic": "off",
+    "link": "off",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 69578,
+    "audible": 13881,
+    "packets": 12801,
+    "connections": 2,
+    "tracked": 69567,
+    "voiced": 69577,
+    "both": 69543,
+    "source": "idle",
+    "channels": 9,
+    "animationFrames": 69826,
+    "fps": 108,
+    "renderer": "SVG"
+  },
+  "chrome": "159.0.8154.113",
+  "errors": [],
+  "flags": [
+    "--use-fake-device-for-media-stream",
+    "--use-fake-ui-for-media-stream",
+    "--disable-background-timer-throttling",
+    "--disable-renderer-backgrounding"
+  ],
+  "source": "synthetic",
+  "sha256": "be8d45f4162fc4e0e5182f9bfa1d16d822b1b24576e81ae739c112c22502349c"
+}

@@ -85,7 +85,7 @@ def bridge_candidate(first, second, occluders, max_gap, single_interval=False):
     return float(fit), control
 
 
-def match_candidates(fragments, occluders, max_gap, *, single_interval=False, paint_cost=None):
+def match_candidates(fragments, occluders, max_gap, *, single_interval=False, paint_cost=None, direction=tangent):
     """Compare complete assignments as well as the option of leaving endpoints unmatched."""
     distance = cv2.distanceTransform(np.uint8(~occluders.astype(bool)), cv2.DIST_L2, 5)
     ends, cells, options = {}, defaultdict(list), defaultdict(list)
@@ -98,7 +98,7 @@ def match_candidates(fragments, occluders, max_gap, *, single_interval=False, pa
                 continue
             key = (i, j)
             cell = tuple(np.floor(p / max_gap).astype(int))
-            ends[key] = (p, tangent(fragment.points, j), fragment.colors[j])
+            ends[key] = (p, direction(fragment.points, j), fragment.colors[j])
             for dx, dy in product((-1, 0, 1), repeat=2):
                 for other in cells[cell[0] + dx, cell[1] + dy]:
                     if other[0] == i:

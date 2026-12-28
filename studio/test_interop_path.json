@@ -1,0 +1,101 @@
+{
+  "skeleton": {
+    "spine": "4.2.22"
+  },
+  "bones": [
+    {"name":"root"},
+    {"name":"left","parent":"root","x":7,"y":-4,"rotation":8},
+    {"name":"right","parent":"root","x":79,"y":3},
+    {"name":"a","parent":"root","length":26,"x":10,"rotation":7},
+    {"name":"b","parent":"a","length":34,"x":26,"rotation":-12},
+    {"name":"c","parent":"b","length":30,"x":34,"scaleX":1.2}
+  ],
+  "slots": [
+    {"name":"rail","bone":"left","attachment":"r"}
+  ],
+  "path": [
+    {
+      "name": "chain",
+      "target": "rail",
+      "bones": ["a","b","c"],
+      "rotateMode": "chainScale",
+      "spacingMode": "percent",
+      "positionMode": "percent",
+      "spacing": 0.3,
+      "mixRotate": 0.7,
+      "mixX": 0.85,
+      "mixY": 0.2,
+      "rotation": 7,
+      "order": 0
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "rail": {
+          "r": {
+            "type": "path",
+            "vertexCount": 6,
+            "vertices": [-20,0,0,0,30,70,60,-45,100,0,130,0],
+            "lengths": [128,256]
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "slide": {
+      "bones": {
+        "left": {
+          "rotate": [
+            {
+              "value": 0
+            },
+            {"time":1,"value":12}
+          ]
+        },
+        "right": {
+          "translate": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {"time":0.8,"x":7,"y":-20}
+          ]
+        }
+      },
+      "path": {
+        "chain": {
+          "position": [
+            {
+              "value": 0
+            },
+            {"time":1,"value":0.12}
+          ],
+          "spacing": [
+            {"value":0.26},
+            {"time":0.75,"value":0.35}
+          ],
+          "mix": [
+            {"mixRotate":1,"mixX":0.5,"mixY":0.7},
+            {"time":0.83,"mixRotate":0.64,"mixX":1,"mixY":0.3}
+          ]
+        }
+      },
+      "attachments": {
+        "default": {
+          "rail": {
+            "r": {
+              "deform": [
+                {},
+                {"time":0.63,"offset":4,"vertices":[-2,15,-1,20]},
+                {"time":1}
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

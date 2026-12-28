@@ -1,0 +1,109 @@
+{
+  "command": "node interop-reader-constraints.mjs /path/to/spine-core.js input.json ik",
+  "source": "test_interop_ik.json and two public 4.2 skeletons at https://github.com/EsotericSoftware/spine-runtimes/tree/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples",
+  "scope": "IK bones and targets active in base skin. Samples at 120 Hz and immediately before, on and after property keys. No mesh, path, colour or render verification in this check. Warnings include features outside IK.",
+  "items": {
+    "ik-controls": {
+      "4.2.22": {
+        "section": "ik",
+        "sha256": "cd541c4246a56f9863bb3aff4a77fcd715308cc8c3886bbd88ce4ae6919f3052",
+        "clips": 3,
+        "frames": 419,
+        "matrices": 1676,
+        "importWarnings": 0,
+        "exportWarnings": 0,
+        "vsStudio": 0.0000010434612889298478,
+        "roundtrip": 0.000001017218338006387,
+        "peak": {
+          "id": "tip",
+          "time": 0.7103999853134155,
+          "clip": "switch"
+        }
+      },
+      "4.2.121": {
+        "section": "ik",
+        "sha256": "cd541c4246a56f9863bb3aff4a77fcd715308cc8c3886bbd88ce4ae6919f3052",
+        "clips": 3,
+        "frames": 419,
+        "matrices": 1676,
+        "importWarnings": 0,
+        "exportWarnings": 0,
+        "vsStudio": 0.0000010434612889298478,
+        "roundtrip": 0.000001017218338006387,
+        "peak": {
+          "id": "tip",
+          "time": 0.7103999853134155,
+          "clip": "switch"
+        }
+      }
+    },
+    "stretchyman": {
+      "4.2.22": {
+        "section": "ik",
+        "sha256": "58d87bbcfbd6122ea24084eade48d7285b44f04f28789efc3f7802bb095a815a",
+        "clips": 2,
+        "frames": 1935,
+        "matrices": 23220,
+        "importWarnings": 10,
+        "exportWarnings": 1,
+        "vsStudio": 0.0001990054089951454,
+        "roundtrip": 0.000016816235756778042,
+        "peak": {
+          "id": "front-leg-ik1",
+          "time": 0.7,
+          "clip": "sneak"
+        }
+      },
+      "4.2.121": {
+        "section": "ik",
+        "sha256": "58d87bbcfbd6122ea24084eade48d7285b44f04f28789efc3f7802bb095a815a",
+        "clips": 2,
+        "frames": 1935,
+        "matrices": 23220,
+        "importWarnings": 10,
+        "exportWarnings": 1,
+        "vsStudio": 0.0001990054089951454,
+        "roundtrip": 0.000016816235756778042,
+        "peak": {
+          "id": "front-leg-ik1",
+          "time": 0.7,
+          "clip": "sneak"
+        }
+      }
+    },
+    "mix-and-match": {
+      "4.2.22": {
+        "section": "ik",
+        "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+        "clips": 6,
+        "frames": 921,
+        "matrices": 5526,
+        "importWarnings": 88,
+        "exportWarnings": 1,
+        "vsStudio": 0.00003270231555774217,
+        "roundtrip": 0,
+        "peak": {
+          "id": "leg-down",
+          "time": 2.216666666666667,
+          "clip": "dress-up"
+        }
+      },
+      "4.2.121": {
+        "section": "ik",
+        "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+        "clips": 6,
+        "frames": 921,
+        "matrices": 5526,
+        "importWarnings": 88,
+        "exportWarnings": 1,
+        "vsStudio": 0.00003270231555774217,
+        "roundtrip": 0,
+        "peak": {
+          "id": "leg-down",
+          "time": 2.216666666666667,
+          "clip": "dress-up"
+        }
+      }
+    }
+  }
+}

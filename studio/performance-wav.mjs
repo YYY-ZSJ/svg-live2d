@@ -79,3 +79,11 @@ export function mouthKeys(wav,options,closed,open) {
   keys.push([wav.duration,closed,'linear']);
   return keys;
 }
+
+export function audioClip(clip){
+  const kind=clip?.performance?.kind;
+  return kind==='audio'||kind==='wav-envelope';
+}
+
+// Balance keeps each existing channel on its own side, identical in preview and PCM export.
+export const stereoBalance=(pan=0)=>[1-Math.max(0,pan),1+Math.min(0,pan)];

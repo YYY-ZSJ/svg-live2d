@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="joint" viewBox="0 0 120 86">
+  <rect id="lining" x="60" y="40" width="6" height="7" fill="#df734f"/>
+  <path id="upper" fill="#354758" d="M14 30H60V50H14Q5 40 14 30Z"/>
+  <g id="sleeve">
+    <path id="cuff" fill="#328a92" d="M60 30H101Q116 40 101 50H60A10 10 0 0 1 60 30Z"/>
+    <path id="trim" fill="#f7b963" d="M94 30H99V50H94Z"/>
+    <circle id="pivot" cx="60" cy="40" r="4" fill="#ffe7bf"/>
+  </g>
+</svg>

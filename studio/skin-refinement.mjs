@@ -1,4 +1,6 @@
+import {originalFaces} from './refinement-faces.mjs';
 import {normalizedWeights,lockedAt,vertexWeights} from './skin-weights.mjs';
+import {transferInfluences} from './skin-influences.mjs';
 
 export function interpolate(points,indices,weights){
   const out=[0,0];for(const [i,id] of indices.entries()){out[0]+=points[id][0]*weights[i];out[1]+=points[id][1]*weights[i];}
@@ -21,14 +23,22 @@ export function refinePositions(mesh,output){
   return output;
 }
 
+export function interpolateWeights(rows,from,weights){
+  const row=new Map();
+  from.forEach((id,i)=>{
+    for(const [bone,w] of Object.entries(normalizedWeights(rows[id])))row.set(bone,(row.get(bone)??0)+weights[i]*w);
+  });
+  return Object.fromEntries(row);
+}
+
 export function splitData(skin,triangles,from,weights){
   const old=skin.mesh,vertex=old.vertices.length,mesh={...old,triangles,vertices:[...old.vertices,interpolate(old.vertices,from,weights)],
     refinements:[...(old.refinements??[]),{vertex,from:[...from],weights:[...weights]}]};
   const out={...skin,mesh};
-  if(skin.vertexWeights){
-    const row=new Map();
-    from.forEach((id,i)=>{for(const [bone,w] of Object.entries(normalizedWeights(skin.vertexWeights[id])))row.set(bone,(row.get(bone)??0)+weights[i]*w);});
-    out.vertexWeights=[...skin.vertexWeights,Object.fromEntries(row)];
+  if(skin.vertexWeights)out.vertexWeights=[...skin.vertexWeights,interpolateWeights(skin.vertexWeights,from,weights)];
+  if(skin.bindOffsets){
+    const extra=transferInfluences(skin,skin.bindOffsets,{rows:[{from,weights}]});
+    out.bindOffsets=[...skin.bindOffsets,...extra];
   }
   if(skin.weightLocks){
     out.weightLocks={...skin.weightLocks};
@@ -60,4 +70,62 @@ export function offsetChanges(before,after){
   const gather=f=>new Map((f?.keys??[]).map(k=>[k.at.join(','),k.value.offsets]));
   const a=gather(before),b=gather(after);
   return [...new Set([...a.keys(),...b.keys()])].filter(k=>a.get(k)||b.get(k)).map(k=>[a.get(k),b.get(k)]);
+}
+
+// A purely interpolated subdivision has exactly the parent's affine paint.
+// Restore only intact neighbouring faces in their original draw order.
+function splitGroups(faces,{vertex:v,from}){
+  const hits=faces.flatMap((f,i)=>f.t.includes(v)?[i]:[]);
+  if(from.length===3){
+    if(hits.length!==3||!hits.every((i,j)=>i===hits[0]+j&&faces[i].t[0]===from[j]&&
+      faces[i].t[1]===from[(j+1)%3]&&faces[i].t[2]===v))return [];
+    return [{at:hits[0],count:3,t:from}];
+  }
+  const groups=[];
+  for(let i=0;i<hits.length;i+=2){
+    const k=hits[i];
+    if(hits[i+1]!==k+1)return [];
+    const [a,b,c]=faces[k].t,[d,e,f]=faces[k+1].t;
+    if(b!==v||d!==v||c!==f||a===e||!from.includes(a)||!from.includes(e))return [];
+    groups.push({at:k,count:2,t:[a,e,c]});
+  }
+  return groups;
+}
+
+// Several independent cuts of one source edge identify an overlay. Keep
+// earlier support points (including welds) as its original paint corners.
+function lastOverlay(mesh){
+  let last=-1;
+  for(const {from} of mesh.refinements)for(const i of from)last=Math.max(last,i);
+  const start=mesh.refinements.findIndex(r=>r.vertex>last);
+  if(start<=0)return;
+  const rules=mesh.refinements.slice(start),edges=new Set();
+  for(const {from} of rules){
+    if(from.length!==2)continue;
+    const edge=Math.min(...from)+','+Math.max(...from);
+    if(edges.has(edge)){
+      const faces=originalFaces({...mesh,refinements:rules});
+      if(faces)return {faces,rules};
+      return;
+    }
+    edges.add(edge);
+  }
+}
+
+export function paintRefinements(mesh){
+  if(!mesh.refinements?.length)return;
+  const whole=originalFaces(mesh),overlay=whole&&lastOverlay(mesh);
+  const faces=overlay?.faces??whole??mesh.triangles.map((t,i)=>({t,i})),rules=overlay?.rules??(whole?mesh.refinements:[]);
+  if(!whole)for(const rule of mesh.refinements.toReversed()){
+    const groups=splitGroups(faces,rule);
+    if(!groups.length)continue;
+    for(const {at,count,t} of groups.toReversed())faces.splice(at,count,{t,i:faces[at].i});
+    rules.push(rule);
+  }
+  if(!rules.length)return;
+  // A post-skin deformation or an independent weld can move the inserted point.
+  function applies(points){
+    return rules.every(({vertex,from,weights})=>samePoint(points[vertex],interpolate(points,from,weights)));
+  }
+  return {faces,applies};
 }

@@ -4,17 +4,18 @@ import {documentSession} from './model.mjs';
 import {bindingProposal} from './structure-commands.mjs';
 import {at} from './geometry.mjs';
 
-export function reviewFrame(view,report){
+export function reviewFrame(view,report,padding=.28){
   const b=report.bounds;
   if(!b)return view;
   const coords=[[b[0],b[1]],[b[2],b[3]],...report.candidates.flatMap(c=>c.displayAxis?[c.displayAxis.root,c.displayAxis.tip]:[])];
   const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
   const lo=Math.min(...xs),top=Math.min(...ys),w=Math.max(...xs)-lo,h=Math.max(...ys)-top;
-  const edge=Math.max(w,h,Math.min(view[2],view[3])*.02),pad=edge*.28;
+  const edge=Math.max(w,h,Math.min(view[2],view[3])*.02),pad=edge*padding;
   return [lo-pad,top-pad,w+2*pad,h+2*pad];
 }
 
-function highlight(svg,targets){
+export function highlight(svg,targets){
+  const restore=[];
   let id='review-visible-fill';while(svg.getElementById(id))id+='-';
   const defs=element('defs'),filter=element('filter',{id,'color-interpolation-filters':'sRGB'});
   filter.append(element('feColorMatrix',{type:'matrix',values:'.35 0 0 0 .60  0 .35 0 0 .35  0 0 .35 0 .02  0 0 0 1 0'}));defs.append(filter);svg.prepend(defs);
@@ -22,9 +23,11 @@ function highlight(svg,targets){
   for(const n of chosen){
     let ancestor=n.parentElement;while(ancestor&&!chosen.has(ancestor))ancestor=ancestor.parentElement;
     if(ancestor)continue;
-    const prior=getComputedStyle(n).filter;
+    const prior=getComputedStyle(n).filter,value=n.style.filter,priority=n.style.getPropertyPriority('filter');
+    restore.push(()=>n.style.setProperty('filter',value,priority));
     n.style.setProperty('filter',(prior&&prior!=='none'?prior+' ':'')+'url(#'+id+')','important');
   }
+  return ()=>{for(const reset of restore)reset();defs.remove();};
 }
 
 function axes(svg,candidate,connections,units){

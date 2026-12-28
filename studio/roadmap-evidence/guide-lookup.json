@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "meter": "verify_cli_cost.Calls",
+  "encoding": "o200k_base",
+  "source": "examples/find-unmatte/overlap.svg",
+  "svgSHA256": "e8e806e8e470d5d974f32962427e5d3412a2d5ecf3bbc06a74c08674b1e42d62",
+  "lookup": [
+    {
+      "query": "胶合",
+      "field": "weights seam",
+      "topicIO": [
+        13,
+        693
+      ],
+      "fieldIO": [
+        16,
+        96
+      ],
+      "searchIO": [
+        17,
+        104
+      ]
+    },
+    {
+      "query": "控制柄",
+      "field": "find pointPage",
+      "topicIO": [
+        13,
+        768
+      ],
+      "fieldIO": [
+        16,
+        92
+      ],
+      "searchIO": [
+        17,
+        100
+      ]
+    },
+    {
+      "query": "反向循环",
+      "field": "dynamics instance",
+      "topicIO": [
+        14,
+        379
+      ],
+      "fieldIO": [
+        16,
+        77
+      ],
+      "searchIO": [
+        18,
+        86
+      ]
+    },
+    {
+      "query": "吸附",
+      "field": "keys snap",
+      "topicIO": [
+        13,
+        576
+      ],
+      "fieldIO": [
+        15,
+        60
+      ],
+      "searchIO": [
+        17,
+        68
+      ]
+    },
+    {
+      "query": "下衬",
+      "field": "pick under",
+      "topicIO": [
+        13,
+        276
+      ],
+      "fieldIO": [
+        15,
+        96
+      ],
+      "searchIO": [
+        18,
+        104
+      ]
+    },
+    {
+      "query": "去纸色",
+      "field": "svg unmatte",
+      "topicIO": [
+        13,
+        154
+      ],
+      "fieldIO": [
+        17,
+        90
+      ],
+      "searchIO": [
+        18,
+        98
+      ]
+    }
+  ],
+  "totals": {
+    "topicIO": [
+      79,
+      2846
+    ],
+    "fieldIO": [
+      95,
+      511
+    ],
+    "searchIO": [
+      105,
+      560
+    ]
+  },
+  "readRepair": {
+    "meter": {
+      "calls": 11,
+      "uiActions": 0,
+      "inputBytes": 1005,
+      "outputBytes": 1884,
+      "inputTokens": 344,
+      "outputTokens": 626,
+      "rawSVGPaths": 0,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 49,
+          "outputBytes": 354,
+          "inputTokens": 18,
+          "outputTokens": 104,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 119,
+          "outputBytes": 301,
+          "inputTokens": 42,
+          "outputTokens": 99,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 52,
+          "outputBytes": 296,
+          "inputTokens": 18,
+          "outputTokens": 98,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 130,
+          "outputBytes": 131,
+          "inputTokens": 46,
+          "outputTokens": 41,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 125,
+          "outputBytes": 70,
+          "inputTokens": 44,
+          "outputTokens": 21,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 208,
+          "outputBytes": 166,
+          "inputTokens": 68,
+          "outputTokens": 55,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 82,
+          "outputBytes": 166,
+          "inputTokens": 28,
+          "outputTokens": 59,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "inputTokens": 12,
+          "outputTokens": 16,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 82,
+          "outputBytes": 164,
+          "inputTokens": 28,
+          "outputTokens": 58,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "inputTokens": 12,
+          "outputTokens": 16,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 82,
+          "outputBytes": 166,
+          "inputTokens": 28,
+          "outputTokens": 59,
+          "rawSVGPaths": 0
+        }
+      ]
+    },
+    "proofSHA256": "d97fef48f3c3855150defdb4aaa0e449136d49204db621d0601d5c4a069077c7",
+    "commands": {
+      "op": "batch",
+      "expectRevision": 0,
+      "expectSourceFingerprint": "75387e62696c965c1849b7d269693c01abe21ef454c41c0b594616a2240547cf",
+      "commands": [
+        {
+          "op": "attr",
+          "id": "edge",
+          "name": "fill",
+          "value": "#ffe6ca5f"
+        }
+      ]
+    },
+    "steps": [
+      "ai help --find 下衬",
+      "ai overlap.svg pick {\"under\":\"edge\",\"points\":[[36,36],[76,36],[115,36]],\"side\":160}",
+      "ai help --find 去纸色",
+      "ai overlap.svg do {\"paint\":[{\"id\":\"edge\",\"unmatte\":\"#737a8a\"}]} --out bad.json --brief",
+      "ai overlap.svg do {\"paint\":[{\"id\":\"edge\",\"unmatte\":\"#203a64\"}],\"times\":[0]} --brief",
+      "ai overlap.svg do {\"paint\":[{\"id\":\"edge\",\"unmatte\":\"#203a64\"}],\"times\":[0]} --out test.json --commands ops.json --sheet proof.png --matte both --brief",
+      "ai test.json find {\"ids\":[\"edge\"],\"detail\":true}",
+      "undo test.json",
+      "ai test.json find {\"ids\":[\"edge\"],\"detail\":true}",
+      "redo test.json",
+      "ai test.json find {\"ids\":[\"edge\"],\"detail\":true}"
+    ],
+    "expectedFailure": 4,
+    "reopenedFill": [
+      "#ffe6ca5f",
+      "#737a8a",
+      "#ffe6ca5f"
+    ],
+    "limit": "覆盖实测三点。在深浅两种底上能看到红条透出。试算和撤回均保留原稿，不能由纸色推断唯一墨色。"
+  },
+  "scope": "IO 按输入、回执排序。每格一次独立 CLI，按短词、已知字段与整主题三种方式查询相同字段。未计图片或模型内部消耗。",
+  "after": {
+    "change": "条带保色和换稿短帮助加入后，重跑同六个查询",
+    "lookup": [
+      {
+        "query": "胶合",
+        "field": "weights seam",
+        "topicIO": [
+          13,
+          693
+        ],
+        "fieldIO": [
+          16,
+          96
+        ],
+        "searchIO": [
+          17,
+          104
+        ]
+      },
+      {
+        "query": "控制柄",
+        "field": "find pointPage",
+        "topicIO": [
+          13,
+          768
+        ],
+        "fieldIO": [
+          16,
+          92
+        ],
+        "searchIO": [
+          17,
+          100
+        ]
+      },
+      {
+        "query": "反向循环",
+        "field": "dynamics instance",
+        "topicIO": [
+          14,
+          379
+        ],
+        "fieldIO": [
+          16,
+          77
+        ],
+        "searchIO": [
+          18,
+          86
+        ]
+      },
+      {
+        "query": "吸附",
+        "field": "keys snap",
+        "topicIO": [
+          13,
+          576
+        ],
+        "fieldIO": [
+          15,
+          60
+        ],
+        "searchIO": [
+          17,
+          68
+        ]
+      },
+      {
+        "query": "下衬",
+        "field": "pick under",
+        "topicIO": [
+          13,
+          276
+        ],
+        "fieldIO": [
+          15,
+          96
+        ],
+        "searchIO": [
+          18,
+          104
+        ]
+      },
+      {
+        "query": "去纸色",
+        "field": "svg unmatte",
+        "topicIO": [
+          13,
+          238
+        ],
+        "fieldIO": [
+          17,
+          90
+        ],
+        "searchIO": [
+          18,
+          98
+        ]
+      }
+    ],
+    "totals": {
+      "topicIO": [
+        79,
+        2930
+      ],
+      "fieldIO": [
+        95,
+        511
+      ],
+      "searchIO": [
+        105,
+        560
+      ]
+    }
+  },
+  "unnamed": {
+    "change": "增加匿名绘片与关键形查改后，再测同六项。",
+    "lookup": [
+      {
+        "query": "胶合",
+        "field": "weights seam",
+        "topicIO": [
+          13,
+          693
+        ],
+        "fieldIO": [
+          16,
+          96
+        ],
+        "searchIO": [
+          17,
+          104
+        ]
+      },
+      {
+        "query": "控制柄",
+        "field": "find pointPage",
+        "topicIO": [
+          13,
+          863
+        ],
+        "fieldIO": [
+          16,
+          92
+        ],
+        "searchIO": [
+          17,
+          100
+        ]
+      },
+      {
+        "query": "反向循环",
+        "field": "dynamics instance",
+        "topicIO": [
+          14,
+          379
+        ],
+        "fieldIO": [
+          16,
+          77
+        ],
+        "searchIO": [
+          18,
+          86
+        ]
+      },
+      {
+        "query": "吸附",
+        "field": "keys snap",
+        "topicIO": [
+          13,
+          576
+        ],
+        "fieldIO": [
+          15,
+          60
+        ],
+        "searchIO": [
+          17,
+          68
+        ]
+      },
+      {
+        "query": "下衬",
+        "field": "pick under",
+        "topicIO": [
+          13,
+          276
+        ],
+        "fieldIO": [
+          15,
+          96
+        ],
+        "searchIO": [
+          18,
+          104
+        ]
+      },
+      {
+        "query": "去纸色",
+        "field": "svg unmatte",
+        "topicIO": [
+          13,
+          238
+        ],
+        "fieldIO": [
+          17,
+          90
+        ],
+        "searchIO": [
+          18,
+          98
+        ]
+      }
+    ],
+    "totals": {
+      "topicIO": [
+        79,
+        3025
+      ],
+      "fieldIO": [
+        95,
+        511
+      ],
+      "searchIO": [
+        105,
+        560
+      ]
+    }
+  }
+}

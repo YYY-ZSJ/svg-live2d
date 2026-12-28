@@ -13,6 +13,15 @@ from test_creation_chain import capture,read
 from verify_head import sheet
 
 
+def peak_scores(times,frames,label):
+    peaks={}
+    for key in ['displayMismatchFraction','largestConnectedHole','largestConnectedAlphaDeficit']:
+        i=max(range(len(times)),key=lambda i:frames[i][label][key]);peaks[key]={'value':frames[i][label][key],'time':times[i]}
+    area=peaks['displayMismatchFraction']['value']<=.01
+    return {**peaks,'withinAreaAndBinaryHole':area and peaks['largestConnectedHole']['value']<=4,
+                    'withinAreaAndSoftAlphaDeficit':area and peaks['largestConnectedAlphaDeficit']['value']<=4}
+
+
 def measure(browser,tmp,out,name,contour=None,*,case=None,make=None):
     c=case or FROZEN['cases'][name];view={'id':'roi','view':c['view'],'width':c['pixels'],'height':c['pixels']};times=rule(name,None,c)['times']
     source=make or (lambda missing:fixture(tmp,name,missing))
@@ -41,12 +50,7 @@ def measure(browser,tmp,out,name,contour=None,*,case=None,make=None):
         frames.append(row)
     summary={}
     for label,_,_ in conditions:
-        peaks={}
-        for key in ['displayMismatchFraction','largestConnectedHole','largestConnectedAlphaDeficit']:
-            i=max(range(len(times)),key=lambda i:frames[i][label][key]);peaks[key]={'value':frames[i][label][key],'time':times[i]}
-        area=peaks['displayMismatchFraction']['value']<=.01
-        summary[label]={**peaks,'withinAreaAndBinaryHole':area and peaks['largestConnectedHole']['value']<=4,
-                        'withinAreaAndSoftAlphaDeficit':area and peaks['largestConnectedAlphaDeficit']['value']<=4}
+        summary[label]=peak_scores(times,frames,label)
     for key in ['displayMismatchFraction','largestConnectedHole']:
         t=summary['Inferred'][key]['time'];i=times.index(t)
         gallery=[(label,seq) for label,seq,_ in conditions]+[('Author',truth)]

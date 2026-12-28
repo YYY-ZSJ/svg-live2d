@@ -1,0 +1,96 @@
+{
+  "sourceSHA256": "c6cf734e71c23774f8fe457bc2136afff76c4347e637c215382b839d05dc71de",
+  "savedSHA256": "73984799712a57e7230f4544252b4b642aaf54b02acbac9c5f50dc053f87d797",
+  "trial": {
+    "parts": 1,
+    "motion": {"samples":32,"parts":2,"folds":0,"id":"upper","time":2.583333333333333,"distance":4.606418,"material":[36,-26],"from":[84.38954,192.3796],"to":[83.63483,187.8354]},
+    "rows": [{"id":"upper","points":[58,43],"tracks":0,"lost":40,"maxOffsetError":0,"maxWeightError":0}]
+  },
+  "rejected": {"ok":false,"error":"upper 在 2.583333 秒材料点 [36,-26] 偏移 4.606418 个画布单位，超过 0.1","at":"mesh.maxDrift","hint":"原画布位置 [84.38954,192.3796]。可用 mesh.preserveMotion:true 保留原边，点数会增加"},
+  "kept": {
+    "parts": 1,
+    "motion": {"samples":319,"parts":2,"folds":0,"id":"upper","time":1.3166666666666667,"distance":2.681299e-13,"material":[78,-20.22222],"from":[114.633,199.6238],"to":[114.633,199.6238]},
+    "rows": [{"id":"upper","points":[58,265],"tracks":0,"lost":0,"maxOffsetError":0,"maxWeightError":0}]
+  },
+  "artCorner120": {"material":[39,-21],"coarse":3.705585044795608,"safe":3.1776437161565096e-14,"time":2.591666666666667,"from":[79.54374244846888,195.194793082427],"to":[79.07802962394163,191.5185895938693]},
+  "parts120": {
+    "catch": [{"from":0,"to":2.4,"safety":{"samples":307,"folds":0,"unresolved":0,"gap":0}},{"from":2.4,"to":4.8,"safety":{"samples":301,"folds":0,"unresolved":0,"gap":7.105427e-15,"at":2.6999999999999997}}],
+    "coarse": [
+      {
+        "from": 0,
+        "to": 2.4,
+        "safety": {"samples":307,"folds":0,"unresolved":0,"gap":0},
+        "motion": {"samples":307,"parts":2,"folds":0,"id":"upper","time":2.4,"distance":4.251567,"material":[36,-26],"from":[85.85878,190.733],"to":[84.99756,186.5695]}
+      },
+      {
+        "from": 2.4,
+        "to": 4.8,
+        "safety": {"samples":301,"folds":0,"unresolved":0,"gap":7.105427e-15,"at":2.6999999999999997},
+        "motion": {"samples":301,"parts":2,"folds":0,"id":"upper","time":2.591666666666667,"distance":4.6079,"material":[36,-26],"from":[84.10748,192.6775],"to":[83.39436,188.1251]}
+      }
+    ],
+    "fixed": [
+      {
+        "from": 0,
+        "to": 2.4,
+        "safety": {"samples":307,"folds":0,"unresolved":0,"gap":0},
+        "motion": {"samples":307,"parts":2,"folds":0,"id":"upper","time":1.3166666666666667,"distance":2.681299e-13,"material":[78,-20.22222],"from":[114.633,199.6238],"to":[114.633,199.6238]}
+      },
+      {
+        "from": 2.4,
+        "to": 4.8,
+        "safety": {"samples":301,"folds":0,"unresolved":0,"gap":7.105427e-15,"at":2.6999999999999997},
+        "motion": {"samples":301,"parts":2,"folds":0,"id":"upper","time":4.091666666666667,"distance":2.561898e-13,"material":[78,-20.22222],"from":[126.8293,170.0599],"to":[126.8293,170.0599]}
+      }
+    ]
+  },
+  "noBadFile": true,
+  "crops": {
+    "time": 2.59,
+    "view": [40,180,96,96],
+    "width": 768,
+    "supersample": 2,
+    "originalSHA256": "9af3d5bc0f199ae995e95c95b0530af0e71cb1d409016ea7e424b788b91e8ae1",
+    "keptSHA256": "9af3d5bc0f199ae995e95c95b0530af0e71cb1d409016ea7e424b788b91e8ae1",
+    "coarseSHA256": "a543a03331bff4673610a516e7134137446ab08d6dce50ab9e895ebb66b8712b"
+  },
+  "isolatedBefore": {
+    "region": [19,148,154,144],
+    "times": [2.47,2.59,2.78],
+    "pixels": [5540,5472,5571],
+    "alpha": [{"clear":97419,"partial":1761,"lost":708,"gained":166},{"clear":88645,"partial":8011,"lost":691,"gained":150},{"clear":59852,"partial":30107,"lost":707,"gained":186}],
+    "audit": {"passed":true,"frames":319,"groups":0,"findings":0,"first":[]}
+  },
+  "isolatedRetake": {
+    "region": [19,148,154,144],
+    "times": [2.47,2.59,2.78],
+    "pixels": [0,1,0],
+    "alpha": [{"clear":97044,"partial":1748,"lost":0,"gained":0},{"clear":88268,"partial":8005,"lost":0,"gained":1},{"clear":59473,"partial":30114,"lost":0,"gained":0}],
+    "audit": {"passed":true,"frames":319,"groups":0,"findings":0,"first":[]}
+  },
+  "fullScene": {"region":[19,148,154,144],"times":[2.47,2.59,2.78],"pixels":[0,0,0],"audit":{"passed":true,"frames":607,"groups":0,"findings":0,"first":[]}},
+  "seamStrip": {
+    "time": 2.59,
+    "glueGap": 0.0,
+    "base": {"pixels":780,"alphaMin":255,"partial":0,"low":0},
+    "noLiner": {"pixels":780,"alphaMin":230,"partial":269,"low":54},
+    "coarse": {"pixels":780,"alphaMin":255,"partial":0,"low":0},
+    "coarseShape": {"lost":1279,"gained":239,"rgbChanged":29833}
+  },
+  "control": {
+    "abutting": [[25,117,120,255],[24,116,120,192],[25,117,120,255]],
+    "undercoat": [[25,117,120,255],[25,97,106,255],[25,117,120,255]],
+    "separate": [[26,117,120,140],[25,117,119,203],[26,117,120,140]],
+    "group": [[24,117,120,140],[24,117,120,140],[24,117,120,140]],
+    "one": [[26,117,120,140],[26,117,120,140],[26,117,120,140]]
+  },
+  "editor": {"reopened":true,"undo":3,"redo":2,"badOutputBlocked":true,"offline":true,"editorPlayer":10,"times":[0,1.4,2.4,2.47,2.59,2.6,2.78,3.06,4.2,4.8],"loop":true,"errors":[],"sourceDifferences":[2.47,2.59,2.6,3.06]},
+  "regression": {"chrome":"159.0.8154.113","fps":24,"size":[600,360],"samples":[{"grid":[8,4],"frames":73,"maxRGB":0,"peakPixelsGT2":0,"allPixelsGT2":0},{"grid":[7,5],"frames":73,"maxRGB":0,"peakPixelsGT2":0,"allPixelsGT2":0}]},
+  "counter": "o200k_base",
+  "phases": {
+    "inspect": {"calls":8,"failed":0,"inputBytes":1341,"outputBytes":1960,"tokenizedCalls":8,"inputTokens":436,"outputTokens":761,"recipeCalls":1,"recipeBytes":247,"tokenizedRecipes":1,"recipeTokens":74},
+    "guard": {"calls":5,"failed":1,"inputBytes":928,"outputBytes":1702,"tokenizedCalls":5,"inputTokens":323,"outputTokens":635},
+    "sample": {"calls":3,"failed":1,"inputBytes":625,"outputBytes":808,"tokenizedCalls":3,"inputTokens":209,"outputTokens":289},
+    "proof": {"calls":3,"failed":1,"inputBytes":523,"outputBytes":974,"tokenizedCalls":3,"inputTokens":182,"outputTokens":344}
+  }
+}

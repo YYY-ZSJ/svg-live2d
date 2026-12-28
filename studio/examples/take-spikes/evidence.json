@@ -1,0 +1,1016 @@
+{
+  "task": "长录制里有一次闭眼时左眼突然睁开。只修这一帧，保留同时的转头、另一只眼、口型和前后键。复开再播，再给同参数角色一份动作。",
+  "source": "Studio 自制巡夜猫，独立双眼，合成轨道，未采集摄像头或麦克风。",
+  "artifacts": {
+    "eyes.json": {
+      "bytes": 332,
+      "sha256": "cdd1d08d26ebdd9a84adefb7e62205f8fca3e409fb9d706b6d9a3e5317a1d48e"
+    },
+    "cat.json": {
+      "bytes": 64768,
+      "sha256": "b66a1e18414ed1a41c08e5ca2576d8df19594910feb8e396a7363f47f5ea609b"
+    },
+    "capture.json": {
+      "bytes": 3832037,
+      "sha256": "7cc12ea3a573c2a01e081d015fd6662f35ae2b9540252600ad22fe81f28666b0",
+      "rawTokens": 1653730
+    },
+    "base.json": {
+      "bytes": 9323762,
+      "sha256": "5e44fa1d3b0fca55056a32189bd6582da830c82b7df6681f5a2992c82336280f"
+    },
+    "fixed.json": {
+      "bytes": 9324554,
+      "sha256": "2d38ca00d3231bd98caf1587f93e7ad5fc41de1affdb8b1d7d8244144bfe60bf"
+    },
+    "share.motion.json": {
+      "bytes": 4629012,
+      "sha256": "089f4e69beae55b0f71f0e68c8c3986d807def486357fb4e12cefbcdd4dce394"
+    },
+    "restored.json": {
+      "bytes": 9323419,
+      "sha256": "3495681f9751078663c9581a3ef3d12c9a5c27cb3017028c3a16bc05ffd469a5"
+    }
+  },
+  "tiny": {
+    "summary": {
+      "duration": 24,
+      "frames": 721,
+      "channels": [
+        "yaw",
+        "pitch",
+        "roll",
+        "open",
+        "blinkL",
+        "blinkR",
+        "gazeX",
+        "gazeY"
+      ],
+      "gaps": {
+        "above": 0.12,
+        "count": 0,
+        "ranges": []
+      },
+      "tracking": {
+        "states": [
+          "tracked"
+        ],
+        "missing": {
+          "count": 0,
+          "ranges": []
+        }
+      },
+      "peaks": {
+        "yaw": [
+          7.433333333,
+          -0.799994121
+        ],
+        "pitch": [
+          0,
+          0.3
+        ],
+        "roll": [
+          23.566666667,
+          -7.999967895
+        ],
+        "open": [
+          5.833333333,
+          0.859999255
+        ],
+        "blinkL": [
+          0.933333333,
+          1
+        ],
+        "blinkR": [
+          0.933333333,
+          1
+        ],
+        "gazeX": [
+          8.266666667,
+          0.399999916
+        ],
+        "gazeY": [
+          0,
+          0.22
+        ]
+      },
+      "closed": {
+        "count": 13,
+        "ranges": [
+          [
+            0.933333333,
+            1.066666667
+          ],
+          [
+            2.933333333,
+            3.066666667
+          ],
+          [
+            4.933333333,
+            5.066666667
+          ],
+          [
+            6.933333333,
+            7.066666667
+          ],
+          [
+            8.933333333,
+            9.066666667
+          ],
+          [
+            10.933333333,
+            11.066666667
+          ],
+          [
+            12.933333333,
+            13.066666667
+          ],
+          [
+            14.933333333,
+            15.066666667
+          ]
+        ]
+      }
+    },
+    "oppositeEye": {
+      "columns": [
+        "seconds",
+        "blinkL",
+        "blinkR",
+        "yaw",
+        "open"
+      ],
+      "rows": [
+        [
+          14.966666667,
+          1,
+          1,
+          0.642886611,
+          0.832665559
+        ],
+        [
+          15,
+          0,
+          1,
+          0.673176788,
+          0.793890705
+        ],
+        [
+          15.033333333,
+          1,
+          1,
+          0.700476176,
+          0.742262523
+        ]
+      ]
+    },
+    "verification": {
+      "changed": [
+        [
+          15,
+          "blinkL",
+          0,
+          1
+        ]
+      ],
+      "from": 14.966666666666669,
+      "to": 15.033333333333331,
+      "instants": 1445,
+      "channels": 8,
+      "sourceError": 0,
+      "replayError": 0,
+      "undoRedo": true
+    }
+  },
+  "initial": {
+    "duration": 600,
+    "frames": 18001,
+    "gaps": {
+      "above": 0.12,
+      "count": 0,
+      "ranges": []
+    },
+    "tracking": {
+      "states": [
+        "tracked"
+      ],
+      "missing": {
+        "count": 0,
+        "ranges": []
+      }
+    },
+    "closed": {
+      "count": 301,
+      "ranges": [
+        [
+          2.933,
+          3.067
+        ],
+        [
+          4.933,
+          5.067
+        ]
+      ]
+    }
+  },
+  "recording": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 2,
+    "changed": true,
+    "commands": 3,
+    "timeline": {
+      "duration": 600,
+      "loop": false,
+      "cleared": {
+        "rows": 0,
+        "keys": 0,
+        "layers": 0
+      }
+    },
+    "performance": {
+      "recording": {
+        "id": "take",
+        "frames": 18001,
+        "tracks": 8,
+        "keys": 112461
+      }
+    }
+  },
+  "candidates": {
+    "count": 3,
+    "items": [
+      {
+        "id": "blinkL",
+        "at": 375,
+        "anchors": [
+          374.967,
+          375.033
+        ],
+        "values": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "blinkR",
+        "at": 367.533,
+        "anchors": [
+          367.5,
+          367.567
+        ],
+        "values": [
+          0,
+          0.94,
+          0
+        ]
+      },
+      {
+        "id": "open",
+        "at": 378.4,
+        "anchors": [
+          378.367,
+          378.433
+        ],
+        "values": [
+          0.8508059373750252,
+          0.02,
+          0.8508059373749938
+        ]
+      }
+    ],
+    "hint": "仅供复核，可能是刻意动作。锚点按录制首帧计秒。"
+  },
+  "before": {
+    "revision": 2,
+    "columns": [
+      "seconds",
+      "blinkL",
+      "blinkR",
+      "yaw",
+      "open"
+    ],
+    "rows": [
+      [
+        367.533,
+        0,
+        0.94,
+        -0.783546,
+        0.45771
+      ],
+      [
+        374.967,
+        1,
+        1,
+        0.643204,
+        0.832354
+      ],
+      [
+        375,
+        0,
+        1,
+        0.673177,
+        0.793891
+      ],
+      [
+        375.033,
+        1,
+        1,
+        0.700218,
+        0.742828
+      ],
+      [
+        378.4,
+        0,
+        0,
+        0.798835,
+        0.02
+      ]
+    ]
+  },
+  "negative": {
+    "error": {
+      "ok": false,
+      "error": "375 秒的 yaw 期望 0.673177，合成后为 0.6717111409481068",
+      "at": "expect[0].values.yaw",
+      "hint": "用 sample 查目标时刻，再查叠加层权重与参数联动"
+    },
+    "written": false
+  },
+  "patch": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 3,
+    "changed": true,
+    "commands": 2,
+    "verified": 6,
+    "performance": {
+      "repair": {
+        "id": "repair",
+        "from": 374.967,
+        "to": 375.033,
+        "channels": [
+          "blinkL"
+        ],
+        "keys": 2
+      }
+    }
+  },
+  "clip": {
+    "clip": "take",
+    "samples": 144008,
+    "tolerance": 0,
+    "failed": 0,
+    "maxError": 0
+  },
+  "after": {
+    "revision": 3,
+    "columns": [
+      "seconds",
+      "blinkL",
+      "blinkR",
+      "yaw",
+      "open"
+    ],
+    "rows": [
+      [
+        367.533,
+        0,
+        0.94,
+        -0.783546,
+        0.45771
+      ],
+      [
+        374.967,
+        1,
+        1,
+        0.643204,
+        0.832354
+      ],
+      [
+        375,
+        1,
+        1,
+        0.673177,
+        0.793891
+      ],
+      [
+        375.033,
+        1,
+        1,
+        0.700218,
+        0.742828
+      ],
+      [
+        378.4,
+        0,
+        0,
+        0.798835,
+        0.02
+      ]
+    ]
+  },
+  "motion": {
+    "mode": "saved",
+    "out": "share.motion.json",
+    "duration": 600,
+    "loop": false,
+    "channels": 8,
+    "keys": 112460,
+    "copied": 7,
+    "baked": 1,
+    "samples": 10,
+    "checks": 25,
+    "maxError": 0,
+    "tolerance": 0.0001,
+    "losses": [],
+    "spliced": 1
+  },
+  "restored": {
+    "revision": 2,
+    "columns": [
+      "seconds",
+      "blinkL",
+      "blinkR",
+      "yaw",
+      "open"
+    ],
+    "rows": [
+      [
+        367.533,
+        0,
+        0.94,
+        -0.783546,
+        0.45771
+      ],
+      [
+        374.967,
+        1,
+        1,
+        0.643204,
+        0.832354
+      ],
+      [
+        375,
+        1,
+        1,
+        0.673177,
+        0.793891
+      ],
+      [
+        375.033,
+        1,
+        1,
+        0.700218,
+        0.742828
+      ],
+      [
+        378.4,
+        0,
+        0,
+        0.798835,
+        0.02
+      ]
+    ]
+  },
+  "verify": {
+    "changed": [
+      [
+        375,
+        "blinkL",
+        0,
+        1
+      ]
+    ],
+    "from": 374.967,
+    "to": 375.033,
+    "instants": 36005,
+    "channels": 8,
+    "sourceError": 0,
+    "replayError": 0,
+    "undoRedo": true
+  },
+  "reverse": {
+    "repair": {
+      "from": 224.96699999999998,
+      "to": 225.03300000000002,
+      "channels": [
+        "blinkL"
+      ]
+    },
+    "at": 225,
+    "sampleChanges": [
+      0,
+      1
+    ],
+    "probes": [
+      221.60000000000002,
+      224.96699999999998,
+      225,
+      225.03300000000002,
+      232.46699999999998
+    ],
+    "rejection": {
+      "at": "motion",
+      "error": "当前混合需要整段烘焙，超过 65534 个采样点",
+      "hint": "请缩短主轴、只选可直接保留或线性修补的通道，或保存完整工程"
+    }
+  },
+  "cost": {
+    "meter": "studio/verify_cli_cost.py --tokens · o200k_base",
+    "scope": "逐次计命令数组和实际回执。文件仅计路径。生成合成数据、本地 Node 检查、测试和说明未计入 CLI。",
+    "exploration": {
+      "calls": 4,
+      "failed": 0,
+      "inputBytes": 853,
+      "outputBytes": 1504,
+      "inputTokens": 246,
+      "outputTokens": 582,
+      "rows": [
+        {
+          "call": 1,
+          "args": "'face-plan' '../../../studio/examples/face-plan.svg' '../../../studio/examples/face-plan.json' 'cat.json'",
+          "exitCode": 0,
+          "inputBytes": 125,
+          "outputBytes": 304,
+          "inputTokens": 29,
+          "outputTokens": 108
+        },
+        {
+          "call": 2,
+          "args": "'face-plan' '../../../studio/examples/face-plan.svg' '{\"turn\":true,\"roll\":\"portrait\",\"eyes\":{\"L\":{\"blink\":\"blinkL\",\"white\":\"whiteL\",\"iris\":[\"irisL\",\"pupilL\"],\"light\":\"lightL\",\"upper\":\"upperL\",\"lower\":\"lowerL\",\"brow\":\"browL\"},\"R\":{\"blink\":\"blinkR\",\"white\":\"whiteR\",\"iris\":[\"irisR\",\"pupilR\"],\"light\":\"lightR\",\"upper\":\"upperR\",\"lower\":\"lowerR\",\"brow\":\"browR\"}},\"gaze\":true,\"mouth\":\"mouth\"}' 'split.json'",
+          "exitCode": 0,
+          "inputBytes": 498,
+          "outputBytes": 326,
+          "inputTokens": 141,
+          "outputTokens": 116
+        },
+        {
+          "call": 3,
+          "args": "'ai' 'split.json' 'take' 'tiny.json' '{\"limit\":8}'",
+          "exitCode": 0,
+          "inputBytes": 72,
+          "outputBytes": 691,
+          "inputTokens": 23,
+          "outputTokens": 276
+        },
+        {
+          "call": 4,
+          "args": "'ai' 'split.json' 'take' 'tiny.json' '{\"times\":[14.967,15,15.033],\"channels\":[\"blinkL\",\"blinkR\",\"yaw\",\"open\"],\"brief\":true}'",
+          "exitCode": 0,
+          "inputBytes": 158,
+          "outputBytes": 183,
+          "inputTokens": 53,
+          "outputTokens": 82
+        }
+      ]
+    },
+    "run": {
+      "prepare": {
+        "calls": 3,
+        "failed": 0,
+        "inputBytes": 367,
+        "outputBytes": 762,
+        "inputTokens": 99,
+        "outputTokens": 257
+      },
+      "repair": {
+        "calls": 6,
+        "failed": 0,
+        "inputBytes": 1201,
+        "outputBytes": 1269,
+        "inputTokens": 407,
+        "outputTokens": 507
+      },
+      "negative": {
+        "calls": 1,
+        "failed": 1,
+        "inputBytes": 371,
+        "outputBytes": 191,
+        "inputTokens": 122,
+        "outputTokens": 65
+      },
+      "motion": {
+        "calls": 3,
+        "failed": 0,
+        "inputBytes": 406,
+        "outputBytes": 604,
+        "inputTokens": 127,
+        "outputTokens": 235
+      },
+      "successful": {
+        "calls": 12,
+        "failed": 0,
+        "inputBytes": 1974,
+        "outputBytes": 2635,
+        "inputTokens": 633,
+        "outputTokens": 999
+      },
+      "all": {
+        "calls": 13,
+        "failed": 1,
+        "inputBytes": 2345,
+        "outputBytes": 2826,
+        "inputTokens": 755,
+        "outputTokens": 1064
+      },
+      "rows": [
+        {
+          "call": 1,
+          "args": "'face-plan' '../../../studio/examples/face-plan.svg' 'eyes.json' 'cat.json'",
+          "exitCode": 0,
+          "inputBytes": 95,
+          "outputBytes": 324,
+          "inputTokens": 24,
+          "outputTokens": 116
+        },
+        {
+          "call": 2,
+          "args": "'ai' 'cat.json' 'take' 'capture.json' '{\"brief\":true}'",
+          "exitCode": 0,
+          "inputBytes": 76,
+          "outputBytes": 206,
+          "inputTokens": 23,
+          "outputTokens": 70
+        },
+        {
+          "call": 3,
+          "args": "'ai' 'cat.json' 'do' '{\"timeline\":{\"reset\":true,\"duration\":600,\"loop\":false},\"performance\":{\"recording\":{\"file\":\"capture.json\"}}}' '--out' 'base.json' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 196,
+          "outputBytes": 232,
+          "inputTokens": 52,
+          "outputTokens": 71
+        },
+        {
+          "call": 4,
+          "args": "'ai' 'base.json' 'take' 'capture.json' '{\"spikes\":0.5,\"limit\":3,\"brief\":true}'",
+          "exitCode": 0,
+          "inputBytes": 104,
+          "outputBytes": 364,
+          "inputTokens": 34,
+          "outputTokens": 143
+        },
+        {
+          "call": 5,
+          "args": "'ai' 'base.json' 'sample' '{\"times\":[367.533,374.967,375,375.033,378.4],\"params\":[\"blinkL\",\"blinkR\",\"yaw\",\"open\"],\"digits\":6}'",
+          "exitCode": 0,
+          "inputBytes": 160,
+          "outputBytes": 230,
+          "inputTokens": 58,
+          "outputTokens": 113
+        },
+        {
+          "call": 6,
+          "args": "'ai' 'base.json' 'do' '{\"performance\":{\"repair\":{\"from\":374.967,\"to\":375.033,\"channels\":[\"blinkL\",\"yaw\",\"open\"]}},\"expect\":[{\"at\":375,\"values\":{\"blinkL\":1,\"blinkR\":1,\"yaw\":0.673177,\"open\":0.793891}},{\"at\":367.533,\"values\":{\"blinkR\":0.94}},{\"at\":378.4,\"values\":{\"open\":0.02}}]}' '--out' 'unsafe.json' '--brief'",
+          "exitCode": 1,
+          "inputBytes": 371,
+          "outputBytes": 191,
+          "inputTokens": 122,
+          "outputTokens": 65
+        },
+        {
+          "call": 7,
+          "args": "'ai' 'base.json' 'do' '{\"performance\":{\"repair\":{\"from\":374.967,\"to\":375.033,\"channels\":[\"blinkL\"]}},\"expect\":[{\"at\":375,\"values\":{\"blinkL\":1,\"blinkR\":1,\"yaw\":0.673177,\"open\":0.793891}},{\"at\":367.533,\"values\":{\"blinkR\":0.94}},{\"at\":378.4,\"values\":{\"open\":0.02}}]}' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 332,
+          "outputBytes": 183,
+          "inputTokens": 112,
+          "outputTokens": 56
+        },
+        {
+          "call": 8,
+          "args": "'ai' 'base.json' 'do' '{\"performance\":{\"repair\":{\"from\":374.967,\"to\":375.033,\"channels\":[\"blinkL\"]}},\"expect\":[{\"at\":375,\"values\":{\"blinkL\":1,\"blinkR\":1,\"yaw\":0.673177,\"open\":0.793891}},{\"at\":367.533,\"values\":{\"blinkR\":0.94}},{\"at\":378.4,\"values\":{\"open\":0.02}}]}' '--out' 'fixed.json' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 353,
+          "outputBytes": 181,
+          "inputTokens": 118,
+          "outputTokens": 56
+        },
+        {
+          "call": 9,
+          "args": "'ai' 'fixed.json' 'take' 'capture.json' '{\"check\":{},\"brief\":true}'",
+          "exitCode": 0,
+          "inputBytes": 91,
+          "outputBytes": 81,
+          "inputTokens": 27,
+          "outputTokens": 26
+        },
+        {
+          "call": 10,
+          "args": "'ai' 'fixed.json' 'sample' '{\"times\":[367.533,374.967,375,375.033,378.4],\"params\":[\"blinkL\",\"blinkR\",\"yaw\",\"open\"],\"digits\":6}'",
+          "exitCode": 0,
+          "inputBytes": 161,
+          "outputBytes": 230,
+          "inputTokens": 58,
+          "outputTokens": 113
+        },
+        {
+          "call": 11,
+          "args": "'ai' 'fixed.json' 'motion' '--out' 'share.motion.json'",
+          "exitCode": 0,
+          "inputBytes": 74,
+          "outputBytes": 200,
+          "inputTokens": 21,
+          "outputTokens": 68
+        },
+        {
+          "call": 12,
+          "args": "'ai' 'cat.json' 'do' '{\"timeline\":{\"reset\":true,\"fromKeys\":true},\"keys\":{\"from\":\"share.motion.json\"}}' '--out' 'restored.json' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 168,
+          "outputBytes": 174,
+          "inputTokens": 47,
+          "outputTokens": 54
+        },
+        {
+          "call": 13,
+          "args": "'ai' 'restored.json' 'sample' '{\"times\":[367.533,374.967,375,375.033,378.4],\"params\":[\"blinkL\",\"blinkR\",\"yaw\",\"open\"],\"digits\":6}'",
+          "exitCode": 0,
+          "inputBytes": 164,
+          "outputBytes": 230,
+          "inputTokens": 59,
+          "outputTokens": 113
+        }
+      ]
+    }
+  },
+  "reverseRetest": {
+    "clock": "原速反放，录制自零点的 375 秒映射至主轴 225 秒，完整 600 秒。",
+    "artifacts": {
+      "back.json": {
+        "bytes": 9324192,
+        "sha256": "da7415230e5e16af3af6d69a0e0e61664eb8dcb8a8e2c6f927dbb948ff29cb6d"
+      },
+      "back-fixed.json": {
+        "bytes": 9325028,
+        "sha256": "8a1aa7630d869349305fb50c9463d9dfc15b6bb336663d3b38bc4ccc2d53b345"
+      },
+      "back.motion.json": {
+        "bytes": 4740997,
+        "sha256": "231efcf28c6a1966bb1d53069cc8d1358325bbd67c8fbef38cac74af669fd526"
+      },
+      "back-restored.json": {
+        "bytes": 9547389,
+        "sha256": "d5e2b0db20491dd8731638c5c2580ffeb41cde09ba8c47cc1535df82efbeb98f"
+      }
+    },
+    "before": {
+      "revision": 3,
+      "columns": [
+        "seconds",
+        "blinkL",
+        "blinkR",
+        "yaw",
+        "open"
+      ],
+      "rows": [
+        [
+          221.6,
+          0,
+          0,
+          0.798835,
+          0.02
+        ],
+        [
+          224.967,
+          1,
+          1,
+          0.700218,
+          0.742828
+        ],
+        [
+          225,
+          0,
+          1,
+          0.673177,
+          0.793891
+        ],
+        [
+          225.033,
+          1,
+          1,
+          0.643204,
+          0.832354
+        ],
+        [
+          232.467,
+          0,
+          0.94,
+          -0.783546,
+          0.45771
+        ]
+      ]
+    },
+    "patch": {
+      "ok": true,
+      "mode": "saved",
+      "revision": 4,
+      "changed": true,
+      "commands": 2,
+      "verified": 6,
+      "performance": {
+        "repair": {
+          "id": "repair",
+          "from": 224.96699999999998,
+          "to": 225.03300000000002,
+          "channels": [
+            "blinkL"
+          ],
+          "keys": 2
+        }
+      }
+    },
+    "negative": {
+      "error": {
+        "ok": false,
+        "error": "当前混合需要整段烘焙，超过 65534 个采样点",
+        "at": "motion",
+        "hint": "yaw 反排在 27.599999999999966 秒的误差 9.094114350460814e-14 超过 1e-15。请缩短主轴、只选可直接保留或线性修补的通道，或保存完整工程"
+      },
+      "written": false
+    },
+    "motion": {
+      "mode": "saved",
+      "out": "back.motion.json",
+      "duration": 600,
+      "loop": false,
+      "channels": 8,
+      "keys": 112460,
+      "copied": 0,
+      "baked": 8,
+      "samples": 194753,
+      "checks": 951508,
+      "maxError": 8.096856518591267e-13,
+      "tolerance": 0.0001,
+      "losses": [],
+      "reversed": 8,
+      "spliced": 1
+    },
+    "restored": {
+      "revision": 2,
+      "columns": [
+        "seconds",
+        "blinkL",
+        "blinkR",
+        "yaw",
+        "open"
+      ],
+      "rows": [
+        [
+          221.6,
+          0,
+          0,
+          0.798835,
+          0.02
+        ],
+        [
+          224.967,
+          1,
+          1,
+          0.700218,
+          0.742828
+        ],
+        [
+          225,
+          1,
+          1,
+          0.673177,
+          0.793891
+        ],
+        [
+          225.033,
+          1,
+          1,
+          0.643204,
+          0.832354
+        ],
+        [
+          232.467,
+          0,
+          0.94,
+          -0.783546,
+          0.45771
+        ]
+      ]
+    },
+    "verify": {
+      "changed": [
+        [
+          225,
+          "blinkL",
+          0,
+          1
+        ]
+      ],
+      "from": 224.96699999999998,
+      "to": 225.03300000000002,
+      "instants": 72001,
+      "channels": 8,
+      "sourceError": 5.572764472105973e-13,
+      "replayError": 8.096856518591267e-13,
+      "undoRedo": true
+    },
+    "cost": {
+      "successful": {
+        "calls": 7,
+        "failed": 0,
+        "inputBytes": 1532,
+        "outputBytes": 1363,
+        "inputTokens": 504,
+        "outputTokens": 517
+      },
+      "negative": {
+        "calls": 1,
+        "failed": 1,
+        "inputBytes": 131,
+        "outputBytes": 276,
+        "inputTokens": 41,
+        "outputTokens": 95
+      },
+      "all": {
+        "calls": 8,
+        "failed": 1,
+        "inputBytes": 1663,
+        "outputBytes": 1639,
+        "inputTokens": 545,
+        "outputTokens": 612
+      },
+      "rows": [
+        {
+          "call": 1,
+          "args": "'ai' 'base.json' 'do' '{\"ops\":[{\"op\":\"motion-layer\",\"id\":\"take\",\"rate\":-1,\"offset\":600}],\"expect\":[{\"at\":225,\"values\":{\"blinkL\":0,\"blinkR\":1}}]}' '--out' 'back.json' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 219,
+          "outputBytes": 81,
+          "inputTokens": 69,
+          "outputTokens": 25
+        },
+        {
+          "call": 2,
+          "args": "'ai' 'back.json' 'sample' '{\"times\":[221.6,224.967,225,225.033,232.467],\"params\":[\"blinkL\",\"blinkR\",\"yaw\",\"open\"],\"digits\":6}'",
+          "exitCode": 0,
+          "inputBytes": 160,
+          "outputBytes": 230,
+          "inputTokens": 58,
+          "outputTokens": 113
+        },
+        {
+          "call": 3,
+          "args": "'ai' 'back.json' 'do' '{\"performance\":{\"repair\":{\"from\":224.96699999999998,\"to\":225.03300000000002,\"channels\":[\"blinkL\"]}},\"expect\":[{\"at\":225,\"values\":{\"blinkL\":1,\"blinkR\":1,\"yaw\":0.673177,\"open\":0.793891}},{\"at\":232.467,\"values\":{\"blinkR\":0.94}},{\"at\":221.6,\"values\":{\"open\":0.02}}]}' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 354,
+          "outputBytes": 205,
+          "inputTokens": 120,
+          "outputTokens": 64
+        },
+        {
+          "call": 4,
+          "args": "'ai' 'back.json' 'do' '{\"performance\":{\"repair\":{\"from\":224.96699999999998,\"to\":225.03300000000002,\"channels\":[\"blinkL\"]}},\"expect\":[{\"at\":225,\"values\":{\"blinkL\":1,\"blinkR\":1,\"yaw\":0.673177,\"open\":0.793891}},{\"at\":232.467,\"values\":{\"blinkR\":0.94}},{\"at\":221.6,\"values\":{\"open\":0.02}}]}' '--out' 'back-fixed.json' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 380,
+          "outputBytes": 203,
+          "inputTokens": 127,
+          "outputTokens": 64
+        },
+        {
+          "call": 5,
+          "args": "'ai' 'back-fixed.json' 'motion' '{\"channels\":[\"yaw\"],\"tolerance\":1e-15}' '--out' 'impossible.motion.json'",
+          "exitCode": 1,
+          "inputBytes": 131,
+          "outputBytes": 276,
+          "inputTokens": 41,
+          "outputTokens": 95
+        },
+        {
+          "call": 6,
+          "args": "'ai' 'back-fixed.json' 'motion' '--out' 'back.motion.json'",
+          "exitCode": 0,
+          "inputBytes": 78,
+          "outputBytes": 240,
+          "inputTokens": 22,
+          "outputTokens": 84
+        },
+        {
+          "call": 7,
+          "args": "'ai' 'cat.json' 'do' '{\"timeline\":{\"reset\":true,\"fromKeys\":true},\"keys\":{\"from\":\"back.motion.json\"}}' '--out' 'back-restored.json' '--brief'",
+          "exitCode": 0,
+          "inputBytes": 172,
+          "outputBytes": 174,
+          "inputTokens": 48,
+          "outputTokens": 54
+        },
+        {
+          "call": 8,
+          "args": "'ai' 'back-restored.json' 'sample' '{\"times\":[221.6,224.967,225,225.033,232.467],\"params\":[\"blinkL\",\"blinkR\",\"yaw\",\"open\"],\"digits\":6}'",
+          "exitCode": 0,
+          "inputBytes": 169,
+          "outputBytes": 230,
+          "inputTokens": 60,
+          "outputTokens": 113
+        }
+      ]
+    }
+  }
+}

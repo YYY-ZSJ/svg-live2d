@@ -1,0 +1,292 @@
+{
+  "art": "A Girl Dancing",
+  "by": "hotta",
+  "license": "CC0",
+  "url": "https://openclipart.org/detail/321883/a-girt-dancing",
+  "sha256": "c94d14d21205f4d78d2f72e18c3ff25061e2d276473dbb5d9f68ed88b014475c",
+  "method": "AI 自主观察陌生稿、选择控制和支点、看片返修，非算法盲测。",
+  "manualArtEdits": 0,
+  "revisionNotes": [
+    "首轮审计通过但腕部太贴边、踝部动作僵硬",
+    "先调动作并留边，再检查 RGBA，发现实绘白底一同形变",
+    "加独立同色纸，实底交付。结果会填充原先的半透明像素。"
+  ],
+  "cost": {
+    "encoder": "o200k_base",
+    "scope": "实底主线含帮助、失败、返修、重放和导出。命令和回执不含文件正文，配方和独立验证脚本另列。不含图像、思考和工具外围开销。透明实验独立计。",
+    "full": {
+      "calls": 70,
+      "failed": [
+        20,
+        35,
+        36,
+        50,
+        53,
+        56
+      ],
+      "inputTokens": 2459,
+      "outputTokens": 8393,
+      "inputBytes": 6991,
+      "outputBytes": 24266
+    },
+    "discoveryWithinFull": {
+      "calls": 17,
+      "failed": [
+        53
+      ],
+      "inputTokens": 221,
+      "outputTokens": 3398,
+      "inputBytes": 654,
+      "outputBytes": 11078
+    },
+    "replayWithinFull": {
+      "calls": 1,
+      "failed": [],
+      "inputTokens": 85,
+      "outputTokens": 129,
+      "inputBytes": 285,
+      "outputBytes": 396
+    },
+    "recipes": {
+      "超出网格上限.json": {
+        "bytes": 1728,
+        "tokens": 939
+      },
+      "试跳.json": {
+        "bytes": 1730,
+        "tokens": 939
+      },
+      "返修.json": {
+        "bytes": 1408,
+        "tokens": 643
+      },
+      "踏风.json": {
+        "bytes": 2466,
+        "tokens": 1274
+      },
+      "底板属性误用数字.json": {
+        "bytes": 2672,
+        "tokens": 1346
+      },
+      "踏风定稿.json": {
+        "bytes": 2637,
+        "tokens": 1332
+      },
+      "透明试验.json": {
+        "bytes": 102,
+        "tokens": 31
+      },
+      "透明定稿.json": {
+        "bytes": 2568,
+        "tokens": 1305
+      }
+    },
+    "expanded": {
+      "定稿原生命令.json": {
+        "bytes": 140176,
+        "tokens": 68206
+      }
+    },
+    "extraTools": {
+      "测量审计.ps1": {
+        "bytes": 2173,
+        "tokens": 613
+      },
+      "验底.py": {
+        "bytes": 997,
+        "tokens": 301
+      },
+      "验收离线.py": {
+        "bytes": 5140,
+        "tokens": 1406
+      },
+      "验成片.py": {
+        "bytes": 1981,
+        "tokens": 610
+      },
+      "整理计量.py": {
+        "bytes": 2561,
+        "tokens": 704
+      }
+    },
+    "additional": {
+      "paperToAlpha": {
+        "calls": 21,
+        "failed": [],
+        "inputTokens": 1083,
+        "outputTokens": 6805,
+        "inputBytes": 2969,
+        "outputBytes": 19563
+      },
+      "edgeInk": {
+        "calls": 20,
+        "inputTokens": 889,
+        "outputTokens": 3815
+      },
+      "wrist": {
+        "calls": 3,
+        "inputTokens": 207,
+        "outputTokens": 198
+      }
+    },
+    "allFour": {
+      "calls": 114,
+      "inputTokens": 4638,
+      "outputTokens": 19211
+    }
+  },
+  "recipeSha256": "b5a453e512b911006ea5ed9e6677f469602c53a20aa6488ee232e2cefe5fbfbc",
+  "replay": {
+    "projectMatches": true,
+    "commandsMatch": true
+  },
+  "counts": {
+    "params": 9,
+    "bones": 0,
+    "skins": 1,
+    "tracks": 9,
+    "clips": 0,
+    "layers": 0
+  },
+  "audit": {
+    "passed": true,
+    "frames": 306,
+    "groups": 0,
+    "findings": 0,
+    "first": []
+  },
+  "anchors": {
+    "times": 241,
+    "points": 11,
+    "calls": 2651,
+    "supportDrift": {
+      "足尖": 1.1368683772161603e-13,
+      "鞋背": 1.4210854715202004e-13,
+      "后跟": 0
+    },
+    "maxLoopError": 0
+  },
+  "movie": {
+    "decoded": 240,
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1252,
+      "height": 2000,
+      "r_frame_rate": "60/1",
+      "duration": "4.000000",
+      "nb_frames": "240"
+    },
+    "shoe": {
+      "min": [
+        336,
+        1820,
+        495,
+        1998
+      ],
+      "max": [
+        336,
+        1820,
+        495,
+        1998
+      ]
+    }
+  },
+  "rendering": {
+    "passed": true,
+    "frames": 195,
+    "kind": "rendering",
+    "issueGroups": 0,
+    "total": 1,
+    "items": [
+      {
+        "id": "dp_dp001",
+        "firstTime": 0,
+        "sampleCount": 195,
+        "triangles": 1536,
+        "method": "bezier-paths",
+        "paths": 623,
+        "nativePaths": 1,
+        "sampledPaths": 1,
+        "sampledFaces": 72,
+        "reason": "材质含原生描边或非实色填充",
+        "heaviest": {
+          "id": "dp_path357",
+          "faces": 72
+        },
+        "peakTime": 0.31
+      }
+    ]
+  },
+  "retouch": {
+    "times": [
+      1.75,
+      2.26,
+      2.49,
+      2.88
+    ],
+    "changedPixels": [
+      0,
+      24340,
+      18899,
+      0
+    ]
+  },
+  "svgVsWebGL": {
+    "browser": "159.0.8154.113",
+    "size": [
+      626,
+      1000
+    ],
+    "differences": {
+      "0": {
+        "mean": 1.1779,
+        "max": 155,
+        "ge4": 28634,
+        "ge24": 12507
+      },
+      "4": {
+        "mean": 1.1779,
+        "max": 155,
+        "ge4": 28634,
+        "ge24": 12507
+      },
+      "0.22": {
+        "mean": 1.158,
+        "max": 155,
+        "ge4": 28300,
+        "ge24": 12309
+      },
+      "0.56": {
+        "mean": 1.1629,
+        "max": 155,
+        "ge4": 28328,
+        "ge24": 12437
+      },
+      "1.69": {
+        "mean": 1.1691,
+        "max": 155,
+        "ge4": 28168,
+        "ge24": 12347
+      },
+      "2.26": {
+        "mean": 1.176,
+        "max": 157,
+        "ge4": 28402,
+        "ge24": 12548
+      },
+      "2.49": {
+        "mean": 1.1642,
+        "max": 155,
+        "ge4": 28319,
+        "ge24": 12404
+      },
+      "2.88": {
+        "mean": 1.1653,
+        "max": 155,
+        "ge4": 28167,
+        "ge24": 12499
+      }
+    }
+  }
+}

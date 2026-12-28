@@ -39,6 +39,37 @@ def check_binding_example(root,work):
     assert cli(root,'review-structure',draft,'review/drop')['targets']==part['targets']
 
 
+def check_recipes(root,work):
+    studio=root/'source/studio'
+    examples=studio/'examples'
+    for path in ('observatory-stage.html','artist-wave/answer.json','artist-wave/polish.json',
+                 'artist-parrot/pose.json','artist-parrot/detail.json','artist-parrot/audit.json','artist-parrot/evidence.json',
+                 'scene-instance/plan.json','scene-patch/revise.json','artist-owl/night2.svg','artist-owl/beats.json','artist-owl/beats-arc.json',
+                 'ai-local-repair.md','check-local-repair.py','ai-drawing.md','artist-catch28/replay.py',
+                 'artist-catch28/night.json','artist-catch28/cut.json','artist-catch28/mask.json',
+                 'artist-catch28/rig.json','artist-catch28/gesture.json','artist-catch28/repair.json',
+                 'ai-outline-query.md','ai-leaf-redraw.svg','ai-leaf.svg','ai-leaf-shift.svg',
+                 'find-points/clear.json','find-parts/calls.json','find-unmatte/edge.json',
+                 'find-unmatte/overlap.svg','find-unmatte/proof.json','find-unmatte/ribbon.json',
+                 'find-unmatte/ribbon-bend.json','find-unmatte/ribbon-ease.json','find-unmatte/ribbon-audit-short.json',
+                 'find-unmatte/ribbon-cuts.json','find-unmatte/ribbon-cuts-proof.json'):
+        assert (examples/path).is_file(),path
+    assert (studio/'art-desk/build.mjs').is_file()
+    portrait=root/'source/examples/portrait-acting'
+    assert (portrait/'story.webp').is_file() and (portrait/'detail.webp').is_file()
+    draft=work/'琥珀原稿'
+    subprocess.run(['node',portrait/'prepare.mjs',draft],check=True)
+    for recipe in [draft/'script.json',examples/'amber-eyes.json']:
+        assert cli(root,'ai',draft/'source.json','do',recipe,'--brief')['ok']
+    rig=work/'缎带试摆.json'
+    cli(root,'ai',examples/'ai-ribbon.svgrig.json','do',examples/'ai-ribbon.rig.json','--out',rig,'--brief')
+    saved=rig.read_bytes()
+    preview=cli(root,'ai',rig,'do',examples/'ai-ribbon.gust.json','--brief')
+    bake=preview['dynamics']['bake']
+    assert bake['maxError']<=bake['tolerance']<bake['refresh']['beforeError']
+    assert rig.read_bytes()==saved
+
+
 def run():
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp);src=tmp/'author';src.mkdir();assets=src/'paint';assets.mkdir()
@@ -71,6 +102,7 @@ def run():
             assert (dest/'source'/notice).read_bytes()==(HERE.parent/notice).read_bytes(),notice
         check_skill_links(dest)
         check_binding_example(dest,tmp)
+        check_recipes(dest,tmp)
         audit=subprocess.run(['node',str(dest/'source/studio/cli.mjs'),'diagnostics',str(dest/'projects/relative-image/project.svgrig.json'),'--pure-vector'],capture_output=True,text=True,encoding='utf-8')
         assert audit.returncode==1 and json.loads(audit.stdout)['issues'][0]['at']=='#sheet'
         with sync_playwright() as api,browser_for(api) as browser:

@@ -1,15 +1,16 @@
-import {mul,unit} from './geometry.mjs';
+import {paintChain,gradientMatrix} from './svg-dom.mjs';
 import {relativeSpace} from './exposure-render.mjs';
 import {localGradient} from './exposure-local-paint.mjs';
 
-function paintChain(svg,first) {
-  const chain=[],seen=new Set();let el=first;
-  while(el){
-    if(seen.has(el))throw Error('材质引用成环');seen.add(el);chain.push(el);
-    const href=el.getAttribute('href')??el.getAttribute('xlink:href');el=href?.startsWith('#')?svg.getElementById(href.slice(1)):null;
-  }
-  return chain;
-}
+export const materialStyle=(path,contour)=>{
+  const s=getComputedStyle(path);
+  const fill={fill:s.fill,opacity:s.opacity,fillOpacity:s.fillOpacity};
+  if(!contour)return fill;
+  return {...fill,fillRule:s.fillRule,paintOrder:s.paintOrder,stroke:s.stroke,...s.stroke!=='none'&&{strokeWidth:s.strokeWidth,strokeOpacity:s.strokeOpacity,
+    strokeDasharray:s.strokeDasharray,strokeLinejoin:s.strokeLinejoin,strokeLinecap:s.strokeLinecap,strokeMiterlimit:s.strokeMiterlimit,
+    vectorEffect:s.vectorEffect},markerStart:s.markerStart,markerMid:s.markerMid,markerEnd:s.markerEnd};
+};
+
 function referencedPaint(svg,path){
   const s=getComputedStyle(path),fill=s.fill,match=/^url\(\s*["']?[^#)]*#([^"')]+)["']?\s*\)/.exec(fill);
   if(fill==='none'||!(Number(s.fillOpacity)>0)||!(Number(s.opacity)>0))throw Error('请选择有可见填色的衣料路径');
@@ -42,13 +43,9 @@ export function exposurePaint(svg,path,patchId,allowAlpha=false) {
   if(!['linearGradient','radialGradient'].includes(el.localName))throw Error('请为补片指定纯色、渐变或用户坐标图案');
   const chain=paintChain(svg,el), attr=(k,fallback)=>chain.find(n=>n.hasAttribute(k))?.getAttribute(k)??fallback;
   if(attr('gradientUnits','objectBoundingBox')==='userSpaceOnUse')return paint;
-  const box=path.getBBox(),t=chain.find(n=>n.hasAttribute('gradientTransform'));
+  const box=path.getBBox();
   if(!box.width||!box.height)throw Error('材质路径包围框没有面积');
-  let matrix=unit;
-  if(t)for(let i=0;i<t.gradientTransform.baseVal.numberOfItems;i++){
-    const m=t.gradientTransform.baseVal.getItem(i).matrix;matrix=mul(matrix,[m.a,m.b,m.c,m.d,m.e,m.f]);
-  }
-  const id=patchId+'-paint',gradient=localGradient(el.localName,attr,matrix,[box.x,box.y,box.width,box.height],id,el.id);
+  const id=patchId+'-paint',gradient=localGradient(el.localName,attr,gradientMatrix(chain),[box.x,box.y,box.width,box.height],id,el.id);
   return {...paint,fill:'url(#'+id+')',gradient};
 }
 

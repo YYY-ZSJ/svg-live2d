@@ -1,0 +1,279 @@
+{
+  "sha256": "7b2cdce1c130da6f9a078dc91581f1528f0f8734aadfe24c43135cbf71563346",
+  "locate": {
+    "calls": 3,
+    "uiActions": 0,
+    "inputBytes": 453,
+    "outputBytes": 883,
+    "inputTokens": 175,
+    "outputTokens": 356,
+    "rawSVGPaths": 0
+  },
+  "write": {
+    "calls": 1,
+    "uiActions": 0,
+    "inputBytes": 1235,
+    "outputBytes": 102,
+    "inputTokens": 495,
+    "outputTokens": 31,
+    "rawSVGPaths": 0
+  },
+  "refused": {
+    "ok": false,
+    "error": "path8518 echoArch 1 处间距 -0.368708，段 1429/1439，需留足 0.2 及测量余量",
+    "at": "expect[3].contours",
+    "hint": "用 find 查询同一对 contours，按段号和原画位置查看最窄处。贴边时可收紧 tolerance 后复验"
+  },
+  "clearance": {
+    "echoArch": {
+      "before": {
+        "revision": 3,
+        "id": "path8518",
+        "space": "svg",
+        "pair": [
+          20,
+          21
+        ],
+        "tolerance": 0.05,
+        "cols": [
+          "echoArch",
+          "gap",
+          "state",
+          "opposite"
+        ],
+        "rows": [
+          [
+            0,
+            0.362884,
+            "inside",
+            true
+          ],
+          [
+            0.25,
+            0.196719,
+            "inside",
+            true
+          ],
+          [
+            0.5,
+            -0.002303,
+            "edge",
+            true
+          ],
+          [
+            0.75,
+            -0.19419,
+            "outside",
+            true
+          ],
+          [
+            1,
+            -0.368708,
+            "outside",
+            true
+          ]
+        ],
+        "firstOutside": 0.75,
+        "worst": {
+          "value": 1,
+          "segments": [
+            1429,
+            1439
+          ],
+          "point": [
+            587.782814,
+            392.457905
+          ]
+        }
+      },
+      "after": {
+        "revision": 4,
+        "id": "path8518",
+        "space": "svg",
+        "pair": [
+          20,
+          21
+        ],
+        "tolerance": 0.05,
+        "cols": [
+          "echoArch",
+          "gap",
+          "state",
+          "opposite"
+        ],
+        "rows": [
+          [
+            0,
+            0.362884,
+            "inside",
+            true
+          ],
+          [
+            0.25,
+            0.347784,
+            "inside",
+            true
+          ],
+          [
+            0.5,
+            0.332819,
+            "inside",
+            true
+          ],
+          [
+            0.75,
+            0.317959,
+            "inside",
+            true
+          ],
+          [
+            1,
+            0.303234,
+            "inside",
+            true
+          ]
+        ],
+        "worst": {
+          "value": 1,
+          "segments": [
+            1432,
+            1438
+          ],
+          "point": [
+            591.917194,
+            388.061094
+          ]
+        }
+      }
+    },
+    "listenArch": {
+      "before": {
+        "revision": 3,
+        "id": "path8518",
+        "space": "svg",
+        "pair": [
+          12,
+          13
+        ],
+        "tolerance": 0.05,
+        "cols": [
+          "listenArch",
+          "gap",
+          "state",
+          "opposite"
+        ],
+        "rows": [
+          [
+            0,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            0.25,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            0.5,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            0.75,
+            0.205623,
+            "inside",
+            true
+          ],
+          [
+            1,
+            0.011988,
+            "edge",
+            true
+          ]
+        ],
+        "worst": {
+          "value": 1,
+          "segments": [
+            641,
+            645
+          ],
+          "point": [
+            772.66,
+            332.25
+          ]
+        }
+      },
+      "after": {
+        "revision": 4,
+        "id": "path8518",
+        "space": "svg",
+        "pair": [
+          12,
+          13
+        ],
+        "tolerance": 0.05,
+        "cols": [
+          "listenArch",
+          "gap",
+          "state",
+          "opposite"
+        ],
+        "rows": [
+          [
+            0,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            0.25,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            0.5,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            0.75,
+            0.302567,
+            "inside",
+            true
+          ],
+          [
+            1,
+            0.302567,
+            "inside",
+            true
+          ]
+        ],
+        "worst": {
+          "value": 0,
+          "segments": [
+            634,
+            647
+          ],
+          "point": [
+            696.75,
+            353.38
+          ]
+        }
+      }
+    }
+  },
+  "audit": {
+    "calls": 11,
+    "uiActions": 0,
+    "inputBytes": 3820,
+    "outputBytes": 1986,
+    "inputTokens": 1460,
+    "outputTokens": 744,
+    "rawSVGPaths": 0
+  }
+}

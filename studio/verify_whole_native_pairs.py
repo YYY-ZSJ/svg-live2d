@@ -25,12 +25,12 @@ def independent(out):
     return [split_painted_outline(source,'path3768-4',t,out/f'arc-{i+1}') for i,t in enumerate([.24,.52,.80])]
 
 
-def observations(browser,scene,side,work,front=None):
+def observations(browser,scene,side,work,front=None,**options):
     project=work/'import.json';write_json(project,import_project(scene));page_path=work/'original.html';pack(project,page_path)
     page=open_page(browser,page_path,(720,640),False)
     try:
-        whole=propose_whole(page.evaluate('q=>studio.sourceStroke(q)',{'discoverForegrounds':True,'pixelSize':side}))
-        selected=propose(page.evaluate('q=>studio.sourceStroke(q)',{'foreground':front,'endpoints':True,'pixelSize':side})) if front else None
+        whole=propose_whole(page.evaluate('q=>studio.sourceStroke(q)',{'discoverForegrounds':True,'pixelSize':side,**options}))
+        selected=propose(page.evaluate('q=>studio.sourceStroke(q)',{'foreground':front,'endpoints':True,'pixelSize':side,**options})) if front else None
         return whole,selected
     finally:page.close()
 
@@ -58,14 +58,14 @@ def score_scene(browser,work,scene,front,side,truth):
             'automaticPairs':sorted(sources(r['automatic'])),'sourcesSuppliedToInference':[]},r
 
 
-def renamed_check(browser,work,scene,side,previous):
+def renamed_check(browser,work,scene,side,previous,**options):
     tree=ET.parse(scene).getroot();back={}
     for n in tree.iter():
         original=n.get('id','')
         if original=='front' or original.startswith('ink-'):
             name='shape-'+hashlib.sha256(original.encode()).hexdigest()[:12];back[name]=original;n.set('id',name)
     dest=work/'renamed.svg';dest.write_bytes(ET.tostring(tree,encoding='utf8',xml_declaration=True))
-    r,_=observations(browser,dest,side,work)
+    r,_=observations(browser,dest,side,work,**options)
     restore=lambda pair:tuple(sorted((back.get(id_,id_),side) for id_,side in pair))
     expected=set(tuple(tuple(x) for x in pair) for pair in previous)
     actual={restore(pair) for pair in sources(r['automatic'])}

@@ -61,11 +61,21 @@ def offline(api, working, folder):
         assert page.evaluate("studio.inspect('A').attrs.fill")=='#d43'
         page.evaluate("studio.dispatch({op:'redo'})")
         assert page.locator('#drawing').screenshot()==before
-        assert page.evaluate("studio.capabilities('group').fields")==['members','id']
+        assert page.evaluate("studio.capabilities('group').fields")==['members','id','splitRuns?']
         page.evaluate('studio.recovery.flush()')
+        page.get_by_role('button',name='刷新列表',exact=True).click()
+        page.wait_for_function('n=>document.querySelector("[data-delete-edit]").parentElement.querySelectorAll("option").length===n',arg=3)
+        select.select_option(first['id'])
+        remove=page.get_by_role('button',name='删除恢复记录',exact=True)
+        page.once('dialog',lambda d:d.dismiss());remove.click()
+        assert len(page.evaluate('studio.recovery.list()'))==3
+        page.once('dialog',lambda d:d.accept());remove.click()
+        rows=page.evaluate('studio.recovery.list()')
+        assert len(rows)==2 and all(row['id']!=first['id'] for row in rows)
+        assert page.locator('#drawing').screenshot()==before
     finally:
         ctx.close()
-    return {'separateDrafts':2,'browserRestart':True,'sourcePixelsRestored':True,'undoRedo':True}
+    return {'separateDrafts':2,'browserRestart':True,'sourcePixelsRestored':True,'undoRedo':True,'deleteOneAfterConfirmation':True}
 
 
 def live(api, working, folder):
@@ -94,7 +104,7 @@ def live(api, working, folder):
                 assert err.code==409
             assert cli('info',working)['historyCursor']==0
             fresh=browser.new_page();fresh.goto(url)
-            fresh.wait_for_function("studio.getSelection().join(',')==='A,B'")
+            fresh.wait_for_function("window.studio?.getSelection().join(',')==='A,B'")
             assert json.load(urlopen(url+'/api/selection'))['ids']==box
             assert json.load(urlopen(url+'/api/capabilities?op=selection.set'))['scope']=='workspace'
             raw=working.read_bytes()

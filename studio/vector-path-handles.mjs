@@ -1,10 +1,10 @@
 import {at} from './geometry.mjs';
-import {editPath,pointsOf} from './path-data.mjs';
+import {editPath,pathSegments,pointsOf,serializeSegments} from './path-data.mjs';
 import {element} from './svg-dom.mjs';
 
 const titles={end:'端点',c1:'起侧切线柄',c2:'末侧切线柄',q:'二次控制柄'};
 const display=p=>p.map(n=>+n.toFixed(3)).join(', ');
-export function mountPathHandles({view,nodes,panel,source,choose,commit,select,notify}){
+export function mountPathHandles({view,nodes,panel,source,choose,commit,select,notify,outline}){
   const tangents=element('g'),ghost=element('path',{fill:'none',stroke:'#d8792a','stroke-width':2,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
   view.insertBefore(tangents,nodes);view.append(ghost);
   const info=document.createElement('output');info.setAttribute('aria-label','源控制点坐标');panel.querySelector('[data-view]').after(info);
@@ -33,7 +33,8 @@ export function mountPathHandles({view,nodes,panel,source,choose,commit,select,n
     const i=Number(hit.dataset.segment??hit.dataset.node),role=hit.dataset.handle??'end';
     const data=pointsOf(s.d).find(p=>p.segment===i&&p.role===role);if(!data)return;
     choose(i);
-    drag={pointer:e.pointerId,id:s.id,d:s.d,revision:s.revision,index:i,role,origin:local(e),point:[data.x,data.y],client:[e.clientX,e.clientY]};
+    drag={pointer:e.pointerId,id:s.id,d:s.d,revision:s.revision,index:i,role,origin:local(e),point:[data.x,data.y],client:[e.clientX,e.clientY],keyed:outline?.active()};
+    if(drag.keyed)drag.segments=pathSegments(s.d);
     coords(drag.point,role);view.setPointerCapture(e.pointerId);e.preventDefault();
   });
   function moved(e){
@@ -43,17 +44,26 @@ export function mountPathHandles({view,nodes,panel,source,choose,commit,select,n
     if(!drag.edit&&Math.hypot(e.clientX-drag.client[0],e.clientY-drag.client[1])<2)return;
     const pos=local(e),p=drag.point.map((v,k)=>v+pos[k]-drag.origin[k]);
     drag.edit={op:'point',id:drag.id,segment:drag.index,role:drag.role,x:p[0],y:p[1]};
-    ghost.setAttribute('d',editPath(drag.d,drag.edit));coords(p,drag.role);
+    if(drag.keyed){
+      drag.segments[drag.index][drag.role]=p;
+      ghost.setAttribute('d',serializeSegments(drag.segments,true));
+    }else ghost.setAttribute('d',editPath(drag.d,drag.edit));
+    coords(p,drag.role);
   }
   view.addEventListener('pointermove',moved);
   view.addEventListener('pointerup',async e=>{
     if(!drag||e.pointerId!==drag.pointer)return;
     try{
       moved(e);if(!drag)return;
-      const {edit,revision,id,index,role}=drag;reset();
-      if(edit)await commit(edit,revision);
+      const {edit,revision,id,index,role,keyed}=drag;reset();
+      if(edit&&keyed!==outline?.active())throw Error('轮廓键编辑状态变化，请重新拖动');
+      if(edit&&!keyed)await commit(edit,revision);
       const s=source(),points=s.id===id?pointsOf(s.d):[],p=points.findIndex(v=>v.segment===index&&v.role===role);
-      if(p>=0){await select(id,p);const a=points[p];coords([a.x,a.y],role);}
+      if(p>=0){
+        await select(id,p);
+        if(edit&&keyed)outline.move(edit,revision);
+        const a=points[p];coords([a.x,a.y],role);
+      }
     }catch(err){reset();notify(err.message);}
   });
   view.addEventListener('pointercancel',reset);view.addEventListener('lostpointercapture',reset);

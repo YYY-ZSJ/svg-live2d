@@ -1,0 +1,943 @@
+{
+  "scene": {
+    "width": 1280,
+    "height": 720,
+    "title": "月下会合",
+    "fps": 24,
+    "shots": 3,
+    "models": 2,
+    "frames": 192
+  },
+  "chrome": "159.0.8154.113",
+  "videos": {
+    "film.mp4": {
+      "sha256": "a898d386489fe0b1c8fc506df845b828ce7539e6f41ee37aca101d832d768401",
+      "codec": "h264",
+      "rate": "24/1",
+      "averageRate": "24/1",
+      "first": 0,
+      "count": 192,
+      "maxTimestampError": 3.33333333379926e-7,
+      "audio": {
+        "samples": 384000,
+        "correlation": 0.9994873158129494,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 1.5133,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 4,
+          "rgb": 1.514,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 5,
+          "rgb": 1.5019,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 40,
+          "rgb": 1.5219,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 41,
+          "rgb": 1.5004,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 43,
+          "rgb": 1.5499,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 44,
+          "rgb": 1.5144,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 80,
+          "rgb": 1.5445,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 81,
+          "rgb": 1.5764,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 83,
+          "rgb": 1.6024,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 84,
+          "rgb": 1.5939,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 90,
+          "rgb": 1.5356,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 95,
+          "rgb": 1.4419,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 96,
+          "rgb": 1.4852,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 100,
+          "rgb": 1.4675,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 101,
+          "rgb": 1.4816,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 136,
+          "rgb": 1.605,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 137,
+          "rgb": 1.5776,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 143,
+          "rgb": 1.5424,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 144,
+          "rgb": 1.5811,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 148,
+          "rgb": 1.6026,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 151,
+          "rgb": 1.5789,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 152,
+          "rgb": 1.6279,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 158,
+          "rgb": 1.6237,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 159,
+          "rgb": 1.5865,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 184,
+          "rgb": 1.6249,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 185,
+          "rgb": 1.6199,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 188,
+          "rgb": 1.5026,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 191,
+          "rgb": 0.0001,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    "film.webm": {
+      "sha256": "3189bfd72dabb48bf21ff83d05c789a1fdcecedae2266da34815a58319fce2a0",
+      "codec": "vp9",
+      "rate": "24/1",
+      "averageRate": "24/1",
+      "first": 0,
+      "count": 192,
+      "maxTimestampError": 0.00033333333333340764,
+      "audio": {
+        "samples": 384000,
+        "correlation": 0.9916686057853594,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 0.5283,
+          "alpha": 0.0043,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 4,
+          "rgb": 0.5615,
+          "alpha": 0.0168,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 5,
+          "rgb": 0.5906,
+          "alpha": 0.0241,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 40,
+          "rgb": 0.5497,
+          "alpha": 0.0128,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 41,
+          "rgb": 0.5695,
+          "alpha": 0.0212,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 43,
+          "rgb": 0.6022,
+          "alpha": 0.0223,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 44,
+          "rgb": 0.5997,
+          "alpha": 0.0184,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 80,
+          "rgb": 0.6198,
+          "alpha": 0.0141,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 81,
+          "rgb": 0.6411,
+          "alpha": 0.0215,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 83,
+          "rgb": 0.6386,
+          "alpha": 0.0203,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 84,
+          "rgb": 0.4959,
+          "alpha": 0.333,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 90,
+          "rgb": 0.4119,
+          "alpha": 0.133,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 95,
+          "rgb": 0.3107,
+          "alpha": 0.1466,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 96,
+          "rgb": 0.2917,
+          "alpha": 0.0103,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 100,
+          "rgb": 0.2913,
+          "alpha": 0.0101,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 101,
+          "rgb": 0.3509,
+          "alpha": 0.0476,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 136,
+          "rgb": 0.4523,
+          "alpha": 0.0404,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 137,
+          "rgb": 0.4568,
+          "alpha": 0.0395,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 143,
+          "rgb": 0.4489,
+          "alpha": 0.0344,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 144,
+          "rgb": 0.4207,
+          "alpha": 0.021,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 148,
+          "rgb": 0.4404,
+          "alpha": 0.0206,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 151,
+          "rgb": 0.5389,
+          "alpha": 0.0397,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 152,
+          "rgb": 0.5022,
+          "alpha": 0.0223,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 158,
+          "rgb": 0.535,
+          "alpha": 0.0248,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 159,
+          "rgb": 0.5943,
+          "alpha": 0.0567,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 184,
+          "rgb": 0.5203,
+          "alpha": 0.0343,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 185,
+          "rgb": 0.5355,
+          "alpha": 0.035,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 188,
+          "rgb": 0.3008,
+          "alpha": 0.243,
+          "alphaRange": [
+            0,
+            173
+          ]
+        },
+        {
+          "frame": 191,
+          "rgb": 0,
+          "alpha": 0,
+          "alphaRange": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "film.mov": {
+      "sha256": "b0be8a553085cd957c640c639379ebfa0322819907689d82bfbcc77d4fce4a31",
+      "codec": "prores",
+      "rate": "24/1",
+      "averageRate": "24/1",
+      "first": 146,
+      "count": 21,
+      "maxTimestampError": 3.33333333379926e-7,
+      "audio": {
+        "samples": 42000,
+        "correlation": 1,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 146,
+          "rgb": 0.0073,
+          "alpha": 0.0027,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 148,
+          "rgb": 0.0073,
+          "alpha": 0.0027,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 151,
+          "rgb": 0.008,
+          "alpha": 0.0028,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 152,
+          "rgb": 0.0082,
+          "alpha": 0.0028,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 156,
+          "rgb": 0.0086,
+          "alpha": 0.0032,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 158,
+          "rgb": 0.0086,
+          "alpha": 0.0032,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 159,
+          "rgb": 0.0096,
+          "alpha": 0.0122,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 163,
+          "rgb": 0.0095,
+          "alpha": 0.0122,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 166,
+          "rgb": 0.0093,
+          "alpha": 0.0121,
+          "alphaRange": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "browser.webm": {
+      "sha256": "8a4da3d71d6658b88d28fd0b6d143ed8b62034f47d6ea52a3a66f796ece60fb1",
+      "codec": "vp9",
+      "rate": "24/1",
+      "averageRate": "24/1",
+      "first": 0,
+      "count": 192,
+      "maxTimestampError": 0.00033333333333340764,
+      "audio": {
+        "samples": 384000,
+        "correlation": 0.9916301422332674,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 0.5802,
+          "alpha": 0.027,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 4,
+          "rgb": 0.6222,
+          "alpha": 0.0456,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 5,
+          "rgb": 0.6249,
+          "alpha": 0.0461,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 40,
+          "rgb": 0.5491,
+          "alpha": 0.006,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 41,
+          "rgb": 0.5642,
+          "alpha": 0.0056,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 43,
+          "rgb": 0.5933,
+          "alpha": 0.0057,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 44,
+          "rgb": 0.5999,
+          "alpha": 0.0047,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 80,
+          "rgb": 0.606,
+          "alpha": 0.0072,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 81,
+          "rgb": 0.6307,
+          "alpha": 0.0073,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 83,
+          "rgb": 0.6335,
+          "alpha": 0.0087,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 84,
+          "rgb": 0.5793,
+          "alpha": 0.011,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 90,
+          "rgb": 0.4617,
+          "alpha": 0.0136,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 95,
+          "rgb": 0.3376,
+          "alpha": 0.0402,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 96,
+          "rgb": 0.2782,
+          "alpha": 0.006,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 100,
+          "rgb": 0.2887,
+          "alpha": 0.0051,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 101,
+          "rgb": 0.3193,
+          "alpha": 0.0162,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 136,
+          "rgb": 0.4488,
+          "alpha": 0.0365,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 137,
+          "rgb": 0.4219,
+          "alpha": 0.0286,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 143,
+          "rgb": 0.4237,
+          "alpha": 0.0286,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 144,
+          "rgb": 0.3803,
+          "alpha": 0.011,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 148,
+          "rgb": 0.4407,
+          "alpha": 0.0291,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 151,
+          "rgb": 0.5131,
+          "alpha": 0.0289,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 152,
+          "rgb": 0.524,
+          "alpha": 0.0328,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 158,
+          "rgb": 0.556,
+          "alpha": 0.0429,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 159,
+          "rgb": 0.5829,
+          "alpha": 0.0537,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 184,
+          "rgb": 0.4595,
+          "alpha": 0.0235,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 185,
+          "rgb": 0.4776,
+          "alpha": 0.0219,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 188,
+          "rgb": 0.3125,
+          "alpha": 0.0131,
+          "alphaRange": [
+            0,
+            169
+          ]
+        },
+        {
+          "frame": 191,
+          "rgb": 0,
+          "alpha": 0.0003,
+          "alphaRange": [
+            0,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "supersample": 2
+}

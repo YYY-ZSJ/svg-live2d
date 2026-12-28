@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "source": "examples/ai-arm.svgrig.json",
+  "revision": "examples/ai-arm.revised.svg",
+  "sha256": "ef6f5b64be607ff2e91f7fecbeb97630df23a8d994c0b16c514dbf6685ef7e53",
+  "meter": "verify_cli_cost.Calls",
+  "encoding": "o200k_base",
+  "recipe": "examples/ai-arm.revise.json",
+  "sheet": "roadmap-evidence/arm-reimport.png",
+  "sourceSetup": {
+    "calls": 1,
+    "uiActions": 0,
+    "inputBytes": 97,
+    "outputBytes": 112,
+    "inputTokens": 34,
+    "outputTokens": 36,
+    "rawSVGPaths": 0
+  },
+  "artist": {
+    "calls": 6,
+    "uiActions": 0,
+    "inputBytes": 829,
+    "outputBytes": 2946,
+    "inputTokens": 267,
+    "outputTokens": 959,
+    "rawSVGPaths": 0
+  },
+  "conflicts": [
+    {
+      "id": "sleeve",
+      "reason": "缺失、改名或拆层",
+      "missing": true
+    },
+    {
+      "id": "hand",
+      "reason": "缺失、改名或拆层",
+      "missing": true
+    },
+    {
+      "id": "elbowRivet",
+      "reason": "父层变化"
+    },
+    {
+      "id": "hub",
+      "reason": "缺失、改名或拆层",
+      "missing": true
+    }
+  ],
+  "trial": {
+    "total": 1,
+    "rows": [
+      {
+        "id": "arm.sleeve",
+        "target": "sleeve",
+        "reason": "轮廓越过网格"
+      }
+    ]
+  },
+  "final": {
+    "id": "arm.sleeve",
+    "extended": true,
+    "art": [
+      -4,
+      -24,
+      114,
+      38
+    ],
+    "before": [
+      -8.56,
+      -15.22650390625,
+      123.12,
+      33.786503906250005
+    ],
+    "bounds": [
+      -8.56,
+      -28.560000000000002,
+      123.12,
+      47.120000000000005
+    ]
+  },
+  "changes": 3,
+  "preserved": {
+    "vertices": [
+      28,
+      35
+    ],
+    "triangles": [
+      36,
+      48
+    ],
+    "vertexWeights": [
+      28,
+      35
+    ],
+    "input": "3211da6aaf7ceef9fb9b377abb52daf12c08602c47cfc860dfa5b28512cc5026",
+    "commands": "6c4c589cb3c1bfeb8691c90767f986295a1d6d484cf9b84e8930c37ca04a3cd1"
+  },
+  "review": {
+    "passed": true,
+    "frames": 121,
+    "groups": 0,
+    "findings": 0,
+    "first": []
+  },
+  "comparison": "d48b75077528a65cca7c30bbf4b39ce498a947dcf5612a35d8f9051094edab60",
+  "payload": {
+    "short": {
+      "bytes": 212,
+      "tokens": 78,
+      "fileTokens": 131
+    },
+    "native": {
+      "bytes": 3261,
+      "tokens": 1356
+    }
+  },
+  "workflow": [
+    {
+      "op": "ai",
+      "inputBytes": 49,
+      "outputBytes": 92,
+      "inputTokens": 17,
+      "outputTokens": 26,
+      "rawSVGPaths": 0
+    },
+    {
+      "op": "ai",
+      "inputBytes": 148,
+      "outputBytes": 813,
+      "inputTokens": 43,
+      "outputTokens": 249,
+      "rawSVGPaths": 0
+    },
+    {
+      "op": "ai",
+      "inputBytes": 300,
+      "outputBytes": 516,
+      "inputTokens": 104,
+      "outputTokens": 169,
+      "rawSVGPaths": 0
+    },
+    {
+      "op": "ai",
+      "inputBytes": 47,
+      "outputBytes": 258,
+      "inputTokens": 15,
+      "outputTokens": 80,
+      "rawSVGPaths": 0
+    },
+    {
+      "op": "ai",
+      "inputBytes": 71,
+      "outputBytes": 569,
+      "inputTokens": 23,
+      "outputTokens": 195,
+      "rawSVGPaths": 0
+    },
+    {
+      "op": "ai",
+      "inputBytes": 214,
+      "outputBytes": 698,
+      "inputTokens": 65,
+      "outputTokens": 240,
+      "rawSVGPaths": 0
+    }
+  ],
+  "replay": {
+    "calls": 5,
+    "uiActions": 0,
+    "inputBytes": 385,
+    "outputBytes": 568,
+    "inputTokens": 128,
+    "outputTokens": 225,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 143,
+        "outputBytes": 117,
+        "inputTokens": 52,
+        "outputTokens": 51,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 107,
+        "outputBytes": 346,
+        "inputTokens": 34,
+        "outputTokens": 126,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "apply",
+        "inputBytes": 53,
+        "outputBytes": 35,
+        "inputTokens": 16,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "undo",
+        "inputBytes": 41,
+        "outputBytes": 35,
+        "inputTokens": 13,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "redo",
+        "inputBytes": 41,
+        "outputBytes": 35,
+        "inputTokens": 13,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "expanded": {
+    "calls": 1,
+    "uiActions": 0,
+    "inputBytes": 3339,
+    "outputBytes": 68,
+    "inputTokens": 1381,
+    "outputTokens": 21,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 3339,
+        "outputBytes": 68,
+        "inputTokens": 1381,
+        "outputTokens": 21,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "scope": "六次查词、冲突、首稿、扩边查询、试算和交付包含受拒输入。模板建骨、另读文件、校样图像与验证步骤另计。静止轮廓越界只作提示。"
+}

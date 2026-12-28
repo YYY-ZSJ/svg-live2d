@@ -1,0 +1,628 @@
+{
+  "chrome": "159.0.8154.113",
+  "software": false,
+  "cases": [
+    {
+      "name": "cut",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 6,
+      "overlap": 12,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 6,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 6,
+          "max": 0,
+          "visible": 39492
+        },
+        {
+          "count": 4,
+          "drawCalls": 6,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 24,
+          "max": 0,
+          "visible": 38812
+        },
+        {
+          "count": 2,
+          "drawCalls": 12,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 12,
+          "max": 0,
+          "visible": 37578
+        },
+        {
+          "count": 4,
+          "drawCalls": 18,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 24,
+          "max": 1,
+          "visible": 39172
+        },
+        {
+          "count": 30,
+          "drawCalls": 6,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 180,
+          "max": 0,
+          "visible": 39030
+        },
+        {
+          "count": 33,
+          "drawCalls": 12,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 198,
+          "max": 0,
+          "visible": 39390
+        }
+      ]
+    },
+    {
+      "name": "veil",
+      "restored": true,
+      "width": 579,
+      "height": 348,
+      "adjacent": 8,
+      "overlap": 16,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 8,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 8,
+          "max": 0,
+          "visible": 297931
+        },
+        {
+          "count": 4,
+          "drawCalls": 8,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 32,
+          "max": 0,
+          "visible": 305662
+        },
+        {
+          "count": 2,
+          "drawCalls": 16,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 16,
+          "max": 1,
+          "visible": 469145
+        },
+        {
+          "count": 4,
+          "drawCalls": 24,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 32,
+          "max": 1,
+          "visible": 471019
+        },
+        {
+          "count": 30,
+          "drawCalls": 8,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 240,
+          "max": 0,
+          "visible": 373581
+        },
+        {
+          "count": 33,
+          "drawCalls": 16,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 264,
+          "max": 0,
+          "visible": 282164
+        }
+      ]
+    },
+    {
+      "name": "gate",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 7,
+      "overlap": 14,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 7,
+          "atlasPages": 1,
+          "one": 7,
+          "independent": 7,
+          "max": 0,
+          "visible": 182166
+        },
+        {
+          "count": 4,
+          "drawCalls": 7,
+          "atlasPages": 1,
+          "one": 7,
+          "independent": 28,
+          "max": 0,
+          "visible": 193889
+        },
+        {
+          "count": 2,
+          "drawCalls": 14,
+          "atlasPages": 1,
+          "one": 7,
+          "independent": 14,
+          "max": 1,
+          "visible": 160736
+        },
+        {
+          "count": 4,
+          "drawCalls": 21,
+          "atlasPages": 1,
+          "one": 7,
+          "independent": 28,
+          "max": 1,
+          "visible": 164201
+        }
+      ]
+    },
+    {
+      "name": "window",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 10,
+      "overlap": 20,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 10,
+          "atlasPages": 1,
+          "one": 10,
+          "independent": 10,
+          "max": 0,
+          "visible": 35132
+        },
+        {
+          "count": 4,
+          "drawCalls": 10,
+          "atlasPages": 1,
+          "one": 10,
+          "independent": 40,
+          "max": 0,
+          "visible": 42402
+        },
+        {
+          "count": 2,
+          "drawCalls": 20,
+          "atlasPages": 1,
+          "one": 10,
+          "independent": 20,
+          "max": 1,
+          "visible": 35708
+        },
+        {
+          "count": 4,
+          "drawCalls": 30,
+          "atlasPages": 1,
+          "one": 10,
+          "independent": 40,
+          "max": 1,
+          "visible": 39486
+        },
+        {
+          "count": 30,
+          "drawCalls": 10,
+          "atlasPages": 1,
+          "one": 10,
+          "independent": 300,
+          "max": 0,
+          "visible": 39662
+        },
+        {
+          "count": 33,
+          "drawCalls": 20,
+          "atlasPages": 1,
+          "one": 10,
+          "independent": 330,
+          "max": 0,
+          "visible": 43610
+        }
+      ]
+    },
+    {
+      "name": "ratio",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 5,
+      "overlap": 10,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 5,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 5,
+          "max": 0,
+          "visible": 52300
+        },
+        {
+          "count": 4,
+          "drawCalls": 5,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 20,
+          "max": 0,
+          "visible": 70537
+        },
+        {
+          "count": 2,
+          "drawCalls": 10,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 10,
+          "max": 1,
+          "visible": 48083
+        },
+        {
+          "count": 4,
+          "drawCalls": 15,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 20,
+          "max": 1,
+          "visible": 61579
+        },
+        {
+          "count": 30,
+          "drawCalls": 5,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 150,
+          "max": 0,
+          "visible": 61393
+        },
+        {
+          "count": 33,
+          "drawCalls": 10,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 165,
+          "max": 0,
+          "visible": 68362
+        }
+      ]
+    },
+    {
+      "name": "resource",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 6,
+      "overlap": 12,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 6,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 6,
+          "max": 0,
+          "visible": 282460
+        },
+        {
+          "count": 4,
+          "drawCalls": 6,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 24,
+          "max": 0,
+          "visible": 197073
+        },
+        {
+          "count": 2,
+          "drawCalls": 12,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 12,
+          "max": 1,
+          "visible": 227440
+        },
+        {
+          "count": 4,
+          "drawCalls": 18,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 24,
+          "max": 1,
+          "visible": 210882
+        },
+        {
+          "count": 30,
+          "drawCalls": 6,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 180,
+          "max": 0,
+          "visible": 220956
+        },
+        {
+          "count": 33,
+          "drawCalls": 12,
+          "atlasPages": 1,
+          "one": 6,
+          "independent": 198,
+          "max": 0,
+          "visible": 198239
+        }
+      ]
+    },
+    {
+      "name": "pages",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 12,
+      "overlap": 12,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 6,
+          "atlasPages": 3,
+          "one": 6,
+          "independent": 6,
+          "max": 0,
+          "visible": 282460
+        },
+        {
+          "count": 4,
+          "drawCalls": 12,
+          "atlasPages": 3,
+          "one": 6,
+          "independent": 24,
+          "max": 0,
+          "visible": 196668
+        },
+        {
+          "count": 2,
+          "drawCalls": 12,
+          "atlasPages": 3,
+          "one": 6,
+          "independent": 12,
+          "max": 1,
+          "visible": 227440
+        },
+        {
+          "count": 4,
+          "drawCalls": 24,
+          "atlasPages": 3,
+          "one": 6,
+          "independent": 24,
+          "max": 1,
+          "visible": 210547
+        },
+        {
+          "count": 30,
+          "drawCalls": 18,
+          "atlasPages": 3,
+          "one": 6,
+          "independent": 180,
+          "max": 0,
+          "visible": 219065
+        },
+        {
+          "count": 33,
+          "drawCalls": 18,
+          "atlasPages": 3,
+          "one": 6,
+          "independent": 198,
+          "max": 0,
+          "visible": 196191
+        }
+      ]
+    },
+    {
+      "name": "turn",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 12,
+      "overlap": 12,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 8,
+          "atlasPages": 1,
+          "one": 8,
+          "independent": 8,
+          "max": 0,
+          "visible": 144882
+        },
+        {
+          "count": 4,
+          "drawCalls": 12,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 25,
+          "max": 0,
+          "visible": 138446
+        },
+        {
+          "count": 2,
+          "drawCalls": 19,
+          "atlasPages": 1,
+          "one": 11,
+          "independent": 19,
+          "max": 1,
+          "visible": 227460
+        },
+        {
+          "count": 4,
+          "drawCalls": 25,
+          "atlasPages": 1,
+          "one": 5,
+          "independent": 25,
+          "max": 1,
+          "visible": 227118
+        },
+        {
+          "count": 30,
+          "drawCalls": 50,
+          "atlasPages": 1,
+          "one": 1,
+          "independent": 171,
+          "max": 0,
+          "visible": 168651
+        },
+        {
+          "count": 33,
+          "drawCalls": 50,
+          "atlasPages": 1,
+          "one": 1,
+          "independent": 178,
+          "max": 0,
+          "visible": 129391
+        }
+      ]
+    },
+    {
+      "name": "shade",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 8,
+      "overlap": 16,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 8,
+          "atlasPages": 6,
+          "one": 8,
+          "independent": 8,
+          "max": 0,
+          "visible": 217227
+        },
+        {
+          "count": 4,
+          "drawCalls": 8,
+          "atlasPages": 6,
+          "one": 8,
+          "independent": 32,
+          "max": 0,
+          "visible": 217864
+        },
+        {
+          "count": 2,
+          "drawCalls": 16,
+          "atlasPages": 6,
+          "one": 8,
+          "independent": 16,
+          "max": 1,
+          "visible": 229930
+        },
+        {
+          "count": 4,
+          "drawCalls": 24,
+          "atlasPages": 6,
+          "one": 8,
+          "independent": 32,
+          "max": 1,
+          "visible": 242604
+        },
+        {
+          "count": 30,
+          "drawCalls": 8,
+          "atlasPages": 6,
+          "one": 8,
+          "independent": 240,
+          "max": 0,
+          "visible": 226579
+        },
+        {
+          "count": 33,
+          "drawCalls": 16,
+          "atlasPages": 6,
+          "one": 8,
+          "independent": 264,
+          "max": 0,
+          "visible": 208337
+        }
+      ]
+    },
+    {
+      "name": "sleeve",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 4,
+      "overlap": 8,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 4,
+          "atlasPages": 2,
+          "one": 4,
+          "independent": 4,
+          "max": 0,
+          "visible": 379532
+        },
+        {
+          "count": 4,
+          "drawCalls": 4,
+          "atlasPages": 2,
+          "one": 4,
+          "independent": 16,
+          "max": 0,
+          "visible": 381332
+        },
+        {
+          "count": 2,
+          "drawCalls": 8,
+          "atlasPages": 2,
+          "one": 4,
+          "independent": 8,
+          "max": 1,
+          "visible": 262576
+        },
+        {
+          "count": 4,
+          "drawCalls": 12,
+          "atlasPages": 2,
+          "one": 4,
+          "independent": 16,
+          "max": 1,
+          "visible": 255168
+        },
+        {
+          "count": 30,
+          "drawCalls": 4,
+          "atlasPages": 2,
+          "one": 4,
+          "independent": 120,
+          "max": 0,
+          "visible": 322626
+        },
+        {
+          "count": 33,
+          "drawCalls": 4,
+          "atlasPages": 2,
+          "one": 4,
+          "independent": 132,
+          "max": 0,
+          "visible": 355790
+        }
+      ]
+    }
+  ]
+}

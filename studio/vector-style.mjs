@@ -30,7 +30,7 @@ function functionalColor(value) {
   return parts.length===3 && parts.every((v,i)=>(i===hue?angle:channel).test(v)) &&
     (!comma || !['hsl','hsla'].includes(fn) || parts.slice(1).every(v=>v.endsWith('%')));
 }
-function checkStyle(index,name,value) {
+export function checkStyle(index,name,value) {
   if (!editableStyles.includes(name)) throw Error('不支持的外观属性 '+name);
   if (value===null) return;
   if (typeof value!=='string' || !value.trim() || /[;{}<>]/.test(value)) throw Error('请输入单项有效样式值');

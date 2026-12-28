@@ -1,4 +1,4 @@
-import {regularCage} from './keyforms.mjs';
+import {gridSkin} from './material-grid.mjs';
 
 const tag=(name,text)=>{const n=document.createElement(name);if(text!==undefined)n.textContent=text;return n;};
 const neutral=(p)=>p.default??Math.max(p.min,Math.min(0,p.max));
@@ -18,21 +18,15 @@ export function gridCommands(model,{id,target,axes,bounds,pivot,cols=2,rows=2}){
     if(p&&(keys[0]<p.min||keys.at(-1)>p.max))throw Error('格点超出已有参数范围 '+parameter);
     if(!p)commands.push({op:'param.set',id:parameter,value:{min:keys[0],max:keys.at(-1)}});
   }
-  const skin=rig.skins?.find(s=>s.target===target);
-  if(!skin?.mesh){
-    if(rig.curves?.some(c=>c.target===target)||rig.meshLinks?.some(l=>l.target===target))throw Error('目标已有派生材质网格，请选择其主网格或独立的绘图对象');
-    if(![cols,rows].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=32))throw Error('控制笼每轴需要 1 到 32 个单元');
-    if(!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||bounds[2]<=0||bounds[3]<=0)throw Error('控制笼需要可测量的源对象边界');
-    const base='material-'+target;let skinId=skin?.id??base,k=2;
-    while(!skin&&rig.skins?.some(s=>s.id===skinId))skinId=base+'-'+k++;
-    commands.push({op:'skin.set',value:{...skin,id:skinId,target,mesh:regularCage(...bounds,cols,rows)}});
-  }
+  const skin=gridSkin(rig,target,bounds,cols,rows);
+  if(!rig.skins?.includes(skin))commands.push({op:'skin.set',value:skin});
   commands.push({op:'form.set',value:{id,target,axes,pivot,keys:[]}});
   return {op:'batch',expectRevision:model.revision,commands};
 }
 
 export function mountGridCreator(host,{model,selected,measure,dispatch,notify,onSaved}){
   const panel=tag('details'),summary=tag('summary','创建二维关键形状与控制笼');
+  panel.dataset.modelTool='form';panel.dataset.keywords='二维参数 关键形';
   panel.append(summary);host.append(panel);
   function field(title,value,type='text'){
     const label=tag('label',title),input=tag('input');

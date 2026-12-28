@@ -1,0 +1,253 @@
+{
+  "title": "在水晶精灵上迁移眼睑和转头，先检查输出损失，再验证事件和混合烘焙",
+  "workflow": "examples/ai-look.md",
+  "method": "从仓库根目录下四级临时目录逐条调用 cli.mjs，分别按 UTF-8 字节、o200k_base 计数后求和。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，请求文件按原始字节，重复调用逐次计入。只计命令、请求和实际短回执。图片、输入资产、工程文件、脚本和额外的验收步骤另计。",
+  "totals": {
+    "calls": 22,
+    "commands": {
+      "bytes": 1644,
+      "tokens": 366
+    },
+    "requests": {
+      "bytes": 750,
+      "tokens": 247
+    },
+    "totalInput": {
+      "bytes": 2394,
+      "tokens": 613
+    },
+    "replies": {
+      "bytes": 3838,
+      "tokens": 1224
+    },
+    "maxReplyBytes": 378
+  },
+  "columns": [
+    "stage",
+    "commandBytes",
+    "commandTokens",
+    "inputBytes",
+    "inputTokens",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "log": [
+    ["01-help", 57, 13, 0, 0, 378, 119],
+    ["02-issues", 78, 17, 0, 0, 153, 44],
+    ["03-lookup", 61, 13, 0, 0, 121, 41],
+    ["04-fixed", 86, 19, 129, 40, 251, 78],
+    ["05-import", 91, 20, 129, 40, 169, 58],
+    ["06-sample", 53, 13, 48, 20, 159, 68],
+    ["07-pair", 96, 23, 46, 24, 103, 43],
+    ["08-static", 79, 18, 46, 16, 252, 71],
+    ["09-value", 88, 20, 46, 16, 159, 49],
+    ["10-motion", 81, 18, 23, 6, 173, 59],
+    ["11-saved", 85, 19, 23, 6, 128, 38],
+    ["12-reopen", 61, 14, 0, 0, 137, 47],
+    ["13-alerts", 70, 15, 0, 0, 247, 73],
+    ["14-clip", 74, 16, 0, 0, 249, 80],
+    ["15-package", 71, 15, 0, 0, 252, 73],
+    ["16-import", 81, 16, 0, 0, 117, 35],
+    ["17-verify", 62, 13, 0, 0, 175, 54],
+    ["18-main", 82, 18, 35, 10, 163, 52],
+    ["19-placed", 59, 13, 0, 0, 151, 50],
+    ["20-bake", 74, 19, 191, 59, 68, 21],
+    ["21-mixed", 87, 19, 34, 10, 130, 39],
+    ["22-event", 68, 15, 0, 0, 103, 32]
+  ],
+  "comparison": {
+    "inputProjectBytes": 23294,
+    "motionBytes": 551,
+    "actionOutputBytes": 466,
+    "zipOutputBytes": 3136,
+    "mixedOutputBytes": 49433
+  },
+  "first": {
+    "format": "cubism-motion3",
+    "ready": true,
+    "issues": 1,
+    "topic": "issues",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "issue": "Openness 需要绑定到本工程参数"
+      }
+    ]
+  },
+  "mapped": {
+    "format": "cubism-motion3",
+    "ready": true,
+    "issues": 0,
+    "topic": "params",
+    "matched": 2,
+    "offset": 0,
+    "rows": [
+      {
+        "id": "ParamAngleX",
+        "target": "yaw",
+        "mode": "override",
+        "gain": 0.6,
+        "origin": 0
+      },
+      {
+        "id": "Openness",
+        "target": "blink",
+        "mode": "override",
+        "gain": -1,
+        "origin": 1
+      }
+    ]
+  },
+  "staticLosses": {
+    "topic": "issues",
+    "matched": 3,
+    "offset": 0,
+    "rows": [
+      {
+        "issue": "ParamAngleX 表情只保留一个时间点"
+      },
+      {
+        "issue": "Openness 表情只保留一个时间点"
+      },
+      {
+        "issue": "表情不包含事件"
+      }
+    ],
+    "format": "cubism-exp3",
+    "ready": false,
+    "bytes": 180,
+    "issues": 3
+  },
+  "clip": {
+    "format": "cubism-motion3",
+    "topic": "clips",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "duration": 1.2,
+        "loop": false,
+        "fps": 30,
+        "curves": 2,
+        "events": 1
+      }
+    ]
+  },
+  "zip": {
+    "format": "cubism-assets",
+    "topic": "clips",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "file": "motions/1.motion3.json",
+        "id": "look",
+        "label": "look",
+        "group": "Studio",
+        "duration": 1.2,
+        "loop": false,
+        "fps": 30,
+        "curves": 2,
+        "events": 1
+      }
+    ],
+    "ready": true,
+    "bytes": 3136,
+    "issues": 1
+  },
+  "loaded": {
+    "format": "studio",
+    "topic": "clips",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "id": "look",
+        "label": "look",
+        "source": "cubism-motion3",
+        "duration": 1.2,
+        "tracks": 2,
+        "properties": 0,
+        "events": 1
+      }
+    ]
+  },
+  "direct": {
+    "topic": "issues",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "issue": "shot 混合层未合入主轴直轨"
+      }
+    ],
+    "format": "cubism-motion3",
+    "ready": false,
+    "bytes": 1343,
+    "issues": 1
+  },
+  "placed": {
+    "format": "studio",
+    "topic": "events",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "clip": "look",
+        "id": "cubism-0",
+        "name": "look",
+        "time": 0.6,
+        "first": 2,
+        "layer": "shot"
+      }
+    ]
+  },
+  "event": {
+    "format": "cubism-motion3",
+    "topic": "events",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "time": 2,
+        "value": "look"
+      }
+    ]
+  },
+  "replay": {
+    "method": "从独立空目录复跑示例的 PowerShell 命令。以下产物与逐条计量时保存的对应文件逐字节相同。",
+    "files": ["edit.json","look.motion3.json","actions.zip","reopened.json","baked.json","mixed.motion3.json","look.png"]
+  },
+  "validation": {
+    "tests": [
+      "test_interop_asset.mjs",
+      "test_interop_asset_motion.mjs",
+      "test_interop_asset_cli.py"
+    ],
+    "zip": {
+      "samples": 241,
+      "tracks": 2,
+      "maxErrorBelow": 1e-10,
+      "event": true,
+      "undo": true
+    },
+    "main": {
+      "samples": 961,
+      "tracks": 4,
+      "maxErrorBelow": 2e-8,
+      "loop": true
+    },
+    "mixed": {
+      "samples": 1321,
+      "hz": 330,
+      "peaks": {
+        "yaw": 0.0021117221095057204,
+        "pitch": 0.0007643307428625533,
+        "roll": 0.0007455911719485009,
+        "blink": 0.0007422634442794118
+      }
+    },
+    "notes": "两个动作和 ZIP 只包含可读的交换数据。主轴直轨与混合烘焙均为原生参数名和单位。混合烘焙的事件由教程按首次命中补入。误差来自有限离散时刻，未核验官方工程或运行时。"
+  }
+}

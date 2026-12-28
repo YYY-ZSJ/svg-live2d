@@ -1,0 +1,395 @@
+{
+  "title": "姿态上调整已有的逐骨 Deform、驱动手腕的滑块和三片共用袖口",
+  "workflow": "examples/ai-weight-deform.md",
+  "method": "从仓库根目录下四级临时目录逐条调用 cli.mjs，分别按 UTF-8 字节、o200k_base 计数后求和。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，请求文件按原始字节，重复调用逐次计入。只计命令、请求和实际短回执。图片、输入资产、工程文件、脚本和额外的验收步骤另计。",
+  "totals": {
+    "calls": 13,
+    "commands": {
+      "bytes": 952,
+      "tokens": 231
+    },
+    "requests": {
+      "bytes": 875,
+      "tokens": 362
+    },
+    "totalInput": {
+      "bytes": 1827,
+      "tokens": 593
+    },
+    "replies": {
+      "bytes": 4213,
+      "tokens": 1514
+    },
+    "maxReplyBytes": 531
+  },
+  "columns": [
+    "stage",
+    "commandBytes",
+    "commandTokens",
+    "inputBytes",
+    "inputTokens",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "log": [
+    ["01-pick", 54, 13, 52, 21, 353, 135],
+    ["02-trial", 57, 15, 113, 41, 474, 177],
+    ["03-write", 88, 23, 113, 41, 492, 186],
+    ["04-loss", 71, 15, 0, 0, 306, 91],
+    ["05-spine", 73, 17, 0, 0, 405, 128],
+    ["06-event", 63, 15, 0, 0, 142, 51],
+    ["07-scout", 76, 19, 53, 28, 81, 36],
+    ["08-covered", 78, 19, 92, 37, 204, 58],
+    ["09-local", 55, 13, 55, 23, 358, 130],
+    ["10-peak", 55, 13, 55, 23, 338, 123],
+    ["11-change", 91, 23, 159, 68, 425, 160],
+    ["12-layer", 95, 23, 133, 52, 531, 191],
+    ["13-review", 96, 23, 50, 28, 104, 48]
+  ],
+  "comparison": {
+    "intent": {
+      "bytes": 133,
+      "tokens": 52
+    },
+    "nativeOps": {
+      "bytes": 3109,
+      "tokens": 1496
+    },
+    "equalProject": true,
+    "bytes": 24894,
+    "note": "第 12 步与取出 --commands 的两条指令、转成紧凑 ops 传入的额外命令对照。只比较 JSON 请求，单独核验生成工程逐字节相同。"
+  },
+  "band": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 2,
+    "changed": true,
+    "commands": 1,
+    "weights": {
+      "samples": 21,
+      "deform": {
+        "id": "SpineSkin.sleeve.band",
+        "span": [
+          0,
+          0.45028001070022583
+        ],
+        "key": 0.4,
+        "clock": 0.4000000059604645,
+        "track": "SpineDeform.SpineSkin-2e-sleeve-2e-band",
+        "at": 0.4,
+        "pick": [
+          120,
+          62
+        ],
+        "move": [
+          3,
+          -2
+        ],
+        "material": [
+          35.12674767583528,
+          15.22102590390795
+        ],
+        "bone": "arm",
+        "vertices": 1,
+        "skipped": 0,
+        "passes": 1
+      },
+      "final": {
+        "samples": 21,
+        "folds": 0,
+        "unresolved": 0,
+        "moved": [
+          3,
+          -2
+        ],
+        "error": 6.880447e-10
+      }
+    },
+    "pixels": [
+      0,
+      3111,
+      0
+    ]
+  },
+  "losses": [
+    {
+      "issue": "swing 的同名片段变形被当前主时间轴替代"
+    },
+    {
+      "issue": "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+    }
+  ],
+  "hit": {
+    "clip": "swing",
+    "name": "hit",
+    "time": 0.4,
+    "value": "",
+    "int": 7,
+    "float": 0
+  },
+  "blocked": {
+    "ok": false,
+    "error": "滑块片段 power-up 在局部 1 秒覆盖此前的修形",
+    "at": "weights.deform.key",
+    "hint": "用 weights 查局部键。key 填 power-up 可改已有键，影响所有复用时刻"
+  },
+  "sliderBefore": {
+    "clip": "power-up",
+    "local": 0.5384615384615384,
+    "weight": 1,
+    "mode": "override",
+    "slider": true,
+    "track": "cuff",
+    "keys": 2,
+    "prev": 0,
+    "next": 1
+  },
+  "slider": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 1,
+    "changed": true,
+    "commands": 1,
+    "weights": {
+      "samples": 97,
+      "deform": {
+        "id": "sleeve",
+        "span": [
+          0,
+          3.2
+        ],
+        "key": 1,
+        "track": "cuff",
+        "clip": "power-up",
+        "shared": true,
+        "at": 1.6,
+        "pick": [
+          182,
+          149
+        ],
+        "move": [
+          -5,
+          2
+        ],
+        "material": [
+          184.62384108982022,
+          151.3827559899923
+        ],
+        "vertices": 6,
+        "skipped": 0,
+        "passes": 1
+      },
+      "final": {
+        "samples": 97,
+        "folds": 0,
+        "unresolved": 0,
+        "moved": [
+          -5,
+          2
+        ],
+        "error": 1.122399e-9
+      }
+    },
+    "pixels": [
+      0,
+      3025,
+      5173,
+      1341
+    ]
+  },
+  "elbow": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 1,
+    "changed": true,
+    "commands": 2,
+    "weights": {
+      "samples": 15,
+      "deform": {
+        "id": "woven",
+        "span": [
+          0.8,
+          1.2
+        ],
+        "clip": "retouch1",
+        "at": 1,
+        "pick": [
+          56,
+          48
+        ],
+        "move": [
+          3,
+          -2
+        ],
+        "material": [
+          50.206767571050136,
+          0.02555318034738896
+        ],
+        "vertices": 39,
+        "skipped": 0,
+        "passes": 3,
+        "also": [
+          {
+            "id": "lining",
+            "material": [
+              50.206767571050136,
+              0.02555318034738896
+            ],
+            "vertices": 13
+          },
+          {
+            "id": "trim",
+            "material": [
+              50.206767571050136,
+              0.02555318034738896
+            ],
+            "vertices": 13
+          }
+        ]
+      },
+      "final": {
+        "samples": 15,
+        "folds": 0,
+        "unresolved": 0,
+        "moved": [
+          3,
+          -2
+        ],
+        "error": 5.942981e-9
+      }
+    }
+  },
+  "sheet": {
+    "ok": true,
+    "region": [
+      26,
+      20,
+      74,
+      74
+    ],
+    "times": [
+      0.8,
+      0.9,
+      1,
+      1.2
+    ],
+    "pixels": [
+      0,
+      3929,
+      6027,
+      0
+    ],
+    "sheet": "patch.png"
+  },
+  "validation": {
+    "browser": {
+      "band": {
+        "folds": 0,
+        "unresolved": 0,
+        "count": 61,
+        "locations": 61,
+        "moved": [
+          2.999999999525855,
+          -2.0000000004986447
+        ],
+        "peak": 4.986446811017231e-10,
+        "delta": 2.842170943040401e-14
+      },
+      "grip": {
+        "folds": 0,
+        "unresolved": 0,
+        "count": 193,
+        "locations": 193,
+        "moved": [
+          -5.0000000000805755,
+          2.0000000011195027
+        ],
+        "peak": 1.1195027127541834e-9,
+        "delta": 1.1368683772161603e-13
+      },
+      "cloth": {
+        "folds": 0,
+        "unresolved": 0,
+        "count": 181,
+        "locations": 181,
+        "moved": [
+          3.000000005109243,
+          -1.9999999969644406
+        ],
+        "peak": 5.109242806611292e-9,
+        "delta": 2.842170943040401e-14
+      },
+      "mirror": {
+        "folds": 0,
+        "unresolved": 0,
+        "count": 181,
+        "locations": 179,
+        "moved": [
+          1.999985401808786,
+          1.0000323902473127
+        ],
+        "peak": 0.00003239024731271911,
+        "delta": 5.684341886080802e-14
+      }
+    },
+    "reader": {
+      "command": "node interop-reader-mesh.mjs READER --retouch",
+      "versions": [
+        {
+          "package": "@esotericsoftware/spine-core 4.2.22",
+          "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890"
+        },
+        {
+          "package": "@esotericsoftware/spine-core 4.2.121",
+          "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66"
+        }
+      ],
+      "resultsEqual": true,
+      "byPass": [
+        {
+          "linked": false,
+          "detached": false,
+          "edited": false,
+          "comparisons": 726,
+          "points": 2904,
+          "maxVsStudio": 0.000001928851972365919,
+          "maxVsOriginal": 2.0540119294309989e-7,
+          "skinDifference": {
+            "default": 2.0540119294309989e-7,
+            "special": 0
+          },
+          "peak": {
+            "name": "swing",
+            "skin": "default",
+            "t": 0.4,
+            "k": 6,
+            "studio": 95.78696533358206,
+            "official": 95.78696340473009
+          }
+        },
+        {
+          "linked": false,
+          "detached": false,
+          "edited": true,
+          "comparisons": 726,
+          "points": 2904,
+          "maxVsStudio": 0.000001928851972365919,
+          "maxVsOriginal": 3.9419155783652684,
+          "skinDifference": {
+            "default": 3.9419155783652684,
+            "special": 0
+          },
+          "peak": {
+            "name": "swing",
+            "skin": "default",
+            "t": 0.4,
+            "k": 6,
+            "studio": 95.78696533358206,
+            "official": 95.78696340473009
+          }
+        }
+      ]
+    },
+    "notes": "编辑页和播放器分别按 60 Hz 复测。count 为检查时刻数，locations 对完全侧向的镜像跳过两帧。peak 是指定时刻的最大位移分量误差，delta 为全段编辑页和播放器的最大坐标分量差。外部读取器逐顶点核对数值，不验证商业编辑器、原始图集和其他版本。"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "X03 · 自定义口型组与眨眼组的独立编辑、表情取样和迁移包回读",
+  "fixture": "test_cubism_effects.mjs 中的原创数值动作，2 秒，4 个参数，混合阶跃、反向阶跃、线性与贝塞尔",
+  "before": {
+    "untouchedOffset": "非零基点在逆向换算后发生微小差异，未编辑的 LipSync 组拒绝导出",
+    "editedPeakPoseError": 0.5536511049131386,
+    "expressionBlinkLeft": {
+      "actual": 0.43953257456248573,
+      "expected": 0.7511788598512923
+    },
+    "zip": "单文件带自定义口型组导出后，呼吸参数对应的 Voice 从包内消失"
+  },
+  "after": {
+    "poseSampleTimesPerCase": 1925,
+    "sampleDescription": "0 至 2 秒每秒 960 个区间，另测 0.5 秒、1 秒的前后各 10 纳秒",
+    "peakAbsolutePoseError": {
+      "editOneEye": 0,
+      "editEyeAndVoice": 9.31598711395587e-7,
+      "forcedSharedEye": 3.675896208532592e-7
+    },
+    "expressionSampleTimes": [
+      0.35,
+      0.78,
+      1.25
+    ],
+    "expressionMaxErrorBound": 1e-7,
+    "sdk": "本项目 web-runtime.mjs 的独立播放器，经本地 ZIP 加载",
+    "sdkSamplesPerClip": 481,
+    "sdkPeakAbsolutePoseError": {
+      "piece": 0,
+      "solo": 0,
+      "edit": 8.705502202444038e-7
+    },
+    "browser": "原生面板导入，编辑右眼，导出动作和 0.35 秒表情，重开动作后对照 241 帧，最大姿态偏差小于 0.00001"
+  },
+  "commands": [
+    "node --test --test-concurrency=1 test_cubism_effects.mjs",
+    "python -B -X utf8 -m unittest -v test_cubism_browser.CubismPanel.test_independent_effects"
+  ],
+  "limits": [
+    "独立曲线拟合使用有限探针，非任意时间点的严格误差界。超出目标范围时给出限幅警告。",
+    "表情取样保留动作参数和模型组组合，不叠加淡变或其他主轴片段。",
+    "未接入官方 SDK，真实工程和专有模型二进制仍待验收。"
+  ]
+}

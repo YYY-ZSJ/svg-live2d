@@ -1,0 +1,189 @@
+{
+  "scope": "A01 同一角色修订 SVG 的轮廓点对应、控制柄偏移与撤销",
+  "example": "examples/ai-reimport-outlines.md",
+  "cwd": "studio",
+  "unit": "node test_reimport_outlines.mjs",
+  "unitPassed": 10,
+  "run": "node --test --test-concurrency=1 test_ai_reimport.mjs test_reimport*.mjs test_studio_revision.mjs test_ai_transfer*.mjs test_outline*.mjs test_interop_outline*.mjs test_ai_path_points.mjs",
+  "passed": 67,
+  "reference": "https://www.w3.org/TR/SVG2/paths.html",
+  "before": {
+    "d": "M10 30 C10 10 50 10 50 30 C50 50 10 50 10 30 Z",
+    "binding": "rise=1, [1,c1] += [0,-8]",
+    "pose": "rise=0.5",
+    "mismatch": "仅改闭合起点或方向时，原来零冲突但上柄 y=10 未动，下柄 y 从 50 变 46。上柄预期 y=6。",
+    "rescale": "局部坐标放大 2 倍并给父组 scale(.5)，静止画面相同。半程上提量从 4 误减到 2。"
+  },
+  "matched": {
+    "cases": [
+      "换起点",
+      "反向",
+      "镜像、剪切和非等比缩放移入反向路径",
+      "H、V 与 Z 闭边",
+      "S、T 与独立首尾锚点"
+    ],
+    "values": "每例 rise=i/64，i=0…64。含 0.5 的锁定手修键和 1 的自动键。",
+    "comparison": "重开后把新旧路径逐段转入画布坐标。含控制柄，忽略零长闭边及遍历方向，保留小数点后 7 位比对。",
+    "mismatched": 0,
+    "undoRedo": "重开后各一次，原画、参数绑定分别与操作前后深度相等。",
+    "twoAxes": "rise 与 breath 共用两处，增段并更换父组矩阵后各自锁键 [[1,-2],[2,-3]] 转为 [[-2,-1],[-3,-2]]。两参数均为 0.5 时新路径局部 [2,c1] 在 [6,7]。",
+    "blocked": "重复曲线 2048 组、跨子路径换序、独立首尾合并、CSS、目标非路径、两边同时 scale(0) 后换起点均阻止自动采纳。两个退化坐标系仅改填色仍可通过。",
+    "pagedRefs": 37
+  },
+  "browser": "本机静态编辑页，单窗 Chrome 禁用 GPU。换起点试放提示调整 1 处。另测增段未映射时禁用应用和直接确认。面板填入 [1,c1,1,c2] 应用后 studio.snapshot() 为 [1,c2]，一次撤销恢复 [1,c1]。该分支验证面板接线，未做像素对照。",
+  "limits": "仅核对静态 SVG 坐标中的路径几何与可编辑绑定。手动映射由制作人确认。遮罩、笔触、骨骼及最终像素另验。",
+  "counting": "o200k_base。逐命令计入空格拼接的 argv 与换行，紧凑 JSON 标准输入与换行，实际 stdout + stderr。UTF-8 字节数。不计工程文件与脚本。all 为 9 条命令，main 为第 2 至 5 条。",
+  "sampleRows": "原稿半位、换稿半位、局部改画静止、局部改画半位。每行 [段号,角色,画布 x,画布 y]。",
+  "commandsFormat": "命令、输入字节、输入 token、输出字节、输出 token。参数见示例。",
+  "sourceUnchanged": true,
+  "blockedFileCreated": false,
+  "all": {
+    "input": {
+      "bytes": 1447,
+      "tokens": 434
+    },
+    "output": {
+      "bytes": 2046,
+      "tokens": 663
+    }
+  },
+  "main": {
+    "input": {
+      "bytes": 581,
+      "tokens": 174
+    },
+    "output": {
+      "bytes": 878,
+      "tokens": 284
+    }
+  },
+  "samples": [
+    [
+      1,
+      "c1",
+      52,
+      23
+    ],
+    [
+      2,
+      "c1",
+      52,
+      23
+    ],
+    [
+      2,
+      "c1",
+      55,
+      23
+    ],
+    [
+      2,
+      "c1",
+      55,
+      19
+    ]
+  ],
+  "matchedReply": [
+    {
+      "id": "leaf",
+      "parameters": [
+        "rise"
+      ],
+      "points": 1,
+      "mode": "matched",
+      "moved": 1,
+      "space": true
+    }
+  ],
+  "manualReply": [
+    {
+      "id": "leaf",
+      "parameters": [
+        "rise"
+      ],
+      "points": 1,
+      "mode": "manual",
+      "moved": 1,
+      "space": false
+    }
+  ],
+  "conflict": [
+    {
+      "id": "leaf",
+      "reason": "轮廓 rise · 轮廓拓扑改变。请指定 refs 或 skip 保留旧绘片",
+      "refs": [
+        [
+          1,
+          "c1"
+        ]
+      ],
+      "points": 1,
+      "requiresRefs": true
+    }
+  ],
+  "commands": [
+    [
+      "node ../../../../studio/cli.mjs ai ../../../../studio/examples/ai-leaf.svg do - --brief --out rig.json",
+      250,
+      77,
+      68,
+      21
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai rig.json find -",
+      136,
+      44,
+      130,
+      49
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai rig.json do - --brief",
+      145,
+      41,
+      310,
+      93
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai rig.json do - --brief --out shift.json",
+      162,
+      45,
+      308,
+      93
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai shift.json find -",
+      138,
+      44,
+      130,
+      49
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai rig.json do - --brief --out blocked.json",
+      147,
+      39,
+      539,
+      169
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai ../../../../studio/examples/ai-leaf-redraw.svg find -",
+      154,
+      45,
+      130,
+      49
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai rig.json do - --brief --out leaf.json",
+      178,
+      55,
+      301,
+      91
+    ],
+    [
+      "node ../../../../studio/cli.mjs ai leaf.json find -",
+      137,
+      44,
+      130,
+      49
+    ]
+  ]
+}

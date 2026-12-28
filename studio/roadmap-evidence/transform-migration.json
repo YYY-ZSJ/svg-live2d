@@ -1,0 +1,106 @@
+{
+  "source": "test_interop_transform.json / https://github.com/EsotericSoftware/spine-runtimes/tree/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples/mix-and-match",
+  "command": "node interop-reader-constraints.mjs /path/to/spine-core.js file.json transform [--outfits] [--first-shear]",
+  "scope": "Only active transform targets and controlled bones. At 120 Hz plus property keys and both adjacent float32 times. No external artwork or runtime bundled. Warnings include unrelated features.",
+  "mixAndMatch": {
+    "4.2.22": {
+      "section": "transform",
+      "transformShear": "curve",
+      "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+      "clips": 48,
+      "frames": 7744,
+      "matrices": 151008,
+      "importWarnings": 77,
+      "exportWarnings": 1,
+      "vsStudio": 0.00004694919897474392,
+      "roundtrip": 0,
+      "peak": {
+        "id": "hat-control",
+        "time": 0.8333333333333334,
+        "clip": "aware",
+        "skin": "accessories/hat-pointy-blue-yellow"
+      },
+      "skinSets": 8
+    },
+    "4.2.121": {
+      "section": "transform",
+      "transformShear": "curve",
+      "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+      "clips": 48,
+      "frames": 7744,
+      "matrices": 151008,
+      "importWarnings": 77,
+      "exportWarnings": 1,
+      "vsStudio": 0.00004694919897474392,
+      "roundtrip": 0,
+      "peak": {
+        "id": "hat-control",
+        "time": 0.8333333333333334,
+        "clip": "aware",
+        "skin": "accessories/hat-pointy-blue-yellow"
+      },
+      "skinSets": 8
+    }
+  },
+  "studioFixture": {
+    "4.2.121": {
+      "section": "transform",
+      "transformShear": "curve",
+      "sha256": "675b52f4d3733eb0ce65b7bf09abeae3ef2b88cdbea718c375c1033b86251edc",
+      "clips": 2,
+      "frames": 250,
+      "matrices": 1500,
+      "importWarnings": 4,
+      "exportWarnings": 4,
+      "vsStudio": 0.0000023207239117084555,
+      "roundtrip": 0,
+      "peak": {
+        "id": "ear",
+        "time": 0,
+        "clip": "ease",
+        "skin": null
+      },
+      "skinSets": 1
+    },
+    "4.2.22, --first-shear": {
+      "section": "transform",
+      "transformShear": "first",
+      "sha256": "675b52f4d3733eb0ce65b7bf09abeae3ef2b88cdbea718c375c1033b86251edc",
+      "clips": 2,
+      "frames": 250,
+      "matrices": 1500,
+      "importWarnings": 4,
+      "exportWarnings": 0,
+      "vsStudio": 0.0000023207239117084555,
+      "roundtrip": 0,
+      "peak": {
+        "id": "ear",
+        "time": 0,
+        "clip": "ease",
+        "skin": null
+      },
+      "skinSets": 1
+    }
+  },
+  "versionDifference": {
+    "description": "Expected mismatch when the 4.2.22 reader holds the initial mixShearY on straight and stepped segments. Use --first-shear only to match the earlier playback. The default preserves every key for editing.",
+    "legacyComparedToDefault": {
+      "section": "transform",
+      "sha256": "675b52f4d3733eb0ce65b7bf09abeae3ef2b88cdbea718c375c1033b86251edc",
+      "clips": 2,
+      "frames": 250,
+      "matrices": 1500,
+      "importWarnings": 4,
+      "exportWarnings": 4,
+      "vsStudio": 0.32755722003584886,
+      "roundtrip": 0,
+      "peak": {
+        "id": "add",
+        "time": 1,
+        "clip": "ease",
+        "skin": null
+      },
+      "skinSets": 1
+    }
+  }
+}

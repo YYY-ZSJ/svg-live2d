@@ -1,9 +1,10 @@
+import {clipTargets} from './drawing-order.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {currentPaintSeeds} from './paint-suggestions.mjs';
 import {paintConflict,witnessKinds} from './paint-witness.mjs';
 import {boundsAxis} from './structure-commands.mjs';
 
-function candidates(part,structure,fingerprint,marks){
+export function partCandidates(part,structure,fingerprint,marks){
   const options=[],fallback=boundsAxis(part.bounds);
   const shape=(kind,owner,axis)=>JSON.stringify([kind,owner??null,axis?.root,axis?.tip]);
   function add(id,label,origin,kind,axis,evidence,fp,owner=part.owner){
@@ -52,7 +53,7 @@ export function relatedBindings(model,ids){
   for(const rule of rig.occlusion??[])add('occlusion',rule.id??rule.subject,[rule.subject,rule.foreground]);
   for(const rule of rig.crossings??[])add('crossing',rule.id,[rule.lower,rule.upper]);
   for(const slot of rig.slots??[])add('slot',slot.id,Object.values(slot.choices));
-  for(const a of rig.attachments??[])if(a.kind==='clip')add('attachment',a.id,[a.target,a.resource]);
+  for(const a of rig.attachments??[])if(a.kind==='clip')add('attachment',a.id,[...clipTargets(rig,a),a.resource]);
   for(const c of rig.constraints??[])if(c.type==='path')add('path',c.id,[c.path]);
   for(const r of rig.inkBindings??[])add('ink',r.id,[r.target,r.owner,r.piece,r.stencil]);
   for(const owner of [rig,model.animation,...model.animation.clips??[]])
@@ -62,14 +63,18 @@ export function relatedBindings(model,ids){
   return found;
 }
 
-// Include groups above a visible fragment and children below a selected source group,
-// without treating neighbouring objects in the same layer as members.
-function relatedSource(root,targets,rig){
-  const ids=new Set(),fragments=[],line=[];
+export function surfaceBindings(rig){
   const materials=new Map();
   for(const c of rig.curves??[])materials.set(c.target,{kind:'curve',id:c.id});
   for(const s of rig.skins??[])if(s.mesh)materials.set(s.target,{kind:'skin',id:s.id});
   for(const l of rig.meshLinks??[])materials.set(l.target,{kind:l.sourceKind??'skin',id:l.source,link:l.id});
+  return materials;
+}
+
+// Include groups above a visible fragment and children below a selected source group,
+// without treating neighbouring objects in the same layer as members.
+function relatedSource(root,targets,rig){
+  const ids=new Set(),fragments=[],line=[],materials=surfaceBindings(rig);
   function visit(n,inside,parent,position,ancestorMaterial){
     const id=n[1].id,selected=inside||targets.has(id);
     const binding=materials.get(id),material=binding?{...binding,sourceTarget:id}:ancestorMaterial;
@@ -109,7 +114,7 @@ export function inspectStructure(model,partId){
   const fingerprint=sourceFingerprint(model),{ids,fragments}=relatedSource(model.source.svg,new Set(part.targets),model.rig);
   const marks=witnessKinds(s.paintWitnesses,fingerprint,model.source.svg);
   return structuredClone({id:part.id,status:part.status,kind:part.kind,owner:part.owner??null,targets:part.targets,fragments,
-    bounds:part.bounds??null,visible:part.visible,completion:part.completion,candidates:candidates(part,s,fingerprint,marks),
+    bounds:part.bounds??null,visible:part.visible,completion:part.completion,candidates:partCandidates(part,s,fingerprint,marks),
     ...(s.paintWitnesses?.length?{paintWitnesses:s.paintWitnesses.filter(r=>ids.has(r.target))}:{}),
     relatedParts:s.parts.filter(p=>p.id!==part.id&&(p.owner===part.id||p.id===part.owner)).map(p=>p.id),
     connections:(s.connections??[]).filter(c=>c.part===part.id||c.owner===part.id),

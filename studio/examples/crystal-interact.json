@@ -1,0 +1,9 @@
+{
+  "pointer":true,"hint":"移动指针或轻触画面，点眼睛眨眼，点身体点头",
+  "inputs":{"侧倾":"roll"},
+  "actions":[
+    {"name":"眨眼","hit":"#eyes","face":{"blink":1}},
+    {"name":"点头","hit":"#body","face":{"pitch":0.8},"hold":0.35}
+  ],
+  "probe":{"steps":[["眨眼",0.1]],"params":["blink"]}
+}

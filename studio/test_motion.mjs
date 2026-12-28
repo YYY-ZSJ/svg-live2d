@@ -43,6 +43,26 @@ test('looping reverse clips start at their authored entrance and sample the corr
   assert.equal(sampleMotion(m,0).p,9);assert.equal(sampleMotion(m,1).p,9);assert.equal(sampleMotion(m,4).p,0);
 });
 
+test('变速只在切换方向且未指定入口时对调默认端点，已有偏移和旧反放原样保留',()=>{
+  const {m,issue}=fixture();
+  issue({op:'motion-clip',id:'look',duration:1,tracks:{p:[[0,-4,'linear'],[1,4]]}});
+  const edit=patch=>issue({op:'motion-layer',id:'play',...patch});
+  const pose=()=>[0,.25,.5,1,4].map(t=>sampleMotion(m,t).p);
+  edit({clip:'look',rate:-2});
+  assert.deepEqual(pose(),[4,0,-4,-4,-4]);
+  edit({rate:1});
+  assert.deepEqual(pose(),[-4,-2,0,4,4]);
+  edit({rate:-1,offset:0});
+  edit({rate:-2});
+  assert.deepEqual(pose(),[-4,-4,-4,-4,-4]);
+  edit({offset:.75,rate:1});
+  edit({rate:-1});
+  assert.deepEqual(pose(),[2,0,-2,-4,-4]);
+  edit({offset:0,rate:1});
+  edit({rate:-2,loop:true});
+  assert.deepEqual(pose(),[4,0,4,4,-4]);
+});
+
 test('author clips, move keys, reverse, repeat and mix two layers in order without editing the SVG',()=>{
   const {m,index,issue}=fixture();
   issue({op:'motion-clip',id:'swing',duration:1,tracks:{p:[[0,0,'linear'],[1,10]]}});

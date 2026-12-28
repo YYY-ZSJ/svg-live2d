@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>琥珀 · 表情试演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf4df;color:#492c38;font:16px system-ui}
+main{width:min(94%,900px);margin:5vh auto;display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:5%}
+#stage{width:100%;aspect-ratio:400/390;border-radius:50% 50% 24% 24%;background:#f7deaf;overflow:hidden;touch-action:none}
+small{color:#967161;letter-spacing:.12em}h1{font-size:32px;margin:8px 0}p{line-height:1.7}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 17px;background:#205c62;color:white;font:inherit}
+button+button{color:#472841;background:#f1deb8}section{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+b{background:#fff9ec;text-align:center;padding:12px 0;border-radius:10px;font-size:22px;font-weight:500}b.active{background:#ef7547;color:white}
+output{display:block;margin-top:16px;font-variant-numeric:tabular-nums}
+@media(max-width:650px){main{display:block;margin:12px auto}#stage{max-width:360px;margin:auto}article{margin:22px}}
+</style></head>
+<body><main><div id="stage"></div><article><small>SVG LIVE2D　/　表情与口形</small>
+<h1>琥珀</h1><p>拖动头像控制转头和视线。松开后继续自动表演，眨眼、微笑与说话独立混合。</p>
+<section><b>啊</b><b>衣</b><b>乌</b><b>妈</b></section>
+<button id="audio">播放语音</button> <button id="pause">暂停</button>
+<output></output></article></main>
+<script id="model" type="application/json">__MODEL__</script><script type="importmap">__IMPORTS__</script>
+<script type="module">
+import {loadModel,createInstance} from 'studio/web-runtime.mjs';
+import {performanceAudio} from 'studio/performance-audio.mjs';
+const get=id=>document.getElementById(id),model=loadModel(get('model').textContent),host=get('stage');
+const actor=createInstance(model,{host}),voice=performanceAudio(console.warn),syllables=document.querySelectorAll('b');
+let paused=false,sound=false,last;
+get('audio').disabled=!model.resources;
+function sync(){
+  if(sound&&!paused)voice.start(model,actor.elapsed);else voice.stop();
+  get('audio').textContent=sound?'关闭语音':'播放语音';get('pause').textContent=paused?'继续':'暂停';
+}
+get('audio').onclick=()=>{sound=!sound;if(sound)paused=false;sync();};
+get('pause').onclick=()=>{paused=!paused;sync();};
+function track(e){
+  const r=host.getBoundingClientRect(),unit=v=>Math.max(-1,Math.min(1,v*2-1));
+  const yaw=unit((e.clientX-r.left)/r.width),pitch=unit((e.clientY-r.top)/r.height);
+  actor.input('pointer',{yaw,pitch,gaze:yaw},{smoothing:.08,release:.22});
+}
+host.onpointerdown=e=>{host.setPointerCapture(e.pointerId);track(e);};
+host.onpointermove=e=>{if(host.hasPointerCapture(e.pointerId))track(e);};
+host.onlostpointercapture=()=>actor.release('pointer');
+function tick(now){
+  if(!paused){
+    actor.update((now-(last??now))/1000);
+    const time=actor.elapsed%4;
+    if(sound)voice.sync(model,actor.elapsed);
+    syllables.forEach((n,i)=>n.classList.toggle('active',i===Math.floor(time)&&time-i<.55));
+    document.querySelector('output').textContent=time.toFixed(2)+' / 4.00 秒';
+  }
+  last=now;requestAnimationFrame(tick);
+}
+window.avatar=actor;requestAnimationFrame(tick);
+</script></body></html>

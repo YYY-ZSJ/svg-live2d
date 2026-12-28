@@ -8,6 +8,8 @@
 
 ## 从当前源码打包
 
+当前源码重新生成的编辑器支持[原生独立交付](export.md#从当前工程独立交付)。无需安装 Spine 或 Cubism。上方历史发行包维持原状。[单工程便携包实测](roadmap-evidence/source-rebuild.json)从压缩包内的源码重新生成编辑器、播放器，再修改、撤销、下载和重开。
+
 在仓库根目录用 Python 3.11+ 和 Node.js 24 运行以下命令。输出使用新文件名，避免覆盖历史包。
 
 ```powershell
@@ -44,7 +46,7 @@ python -B -X utf8 studio/verify_release.py ../studio-verified
 
 推送、拉取请求和手动运行使用同一条命令。配置见 [GitHub Actions 工作流](../.github/workflows/studio-release.yml) 及[官方工作流语法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)。结果和日志分开留存，工作流不发布公开 Release。仓库是否要求合并前通过检查由 GitHub 分支规则决定。下文的自选工程打包与仅查哈希均不能代替固定检查。
 
-网格拆分同时记录与未拆原稿的四倍渲染差异。超过已复现的双路径峰值 6/255 会阻止发行。更严格的 2/255 外观检查单列在 `contour-surface.json` 的 `unsplitWithin2` 和总报告 `appearanceNotes`。请结合原稿复核。自动发行验证只确认已接入的回归条件，不能作为母版全像素还原或全部产品能力达标的结论。
+网格拆分同时记录与未拆原稿的四倍渲染差异。互不相交的实色轮廓样例在变形器和逐顶点权重两种情况下都须与未拆和手工分绑的 6 帧逐像素一致。`contour-surface.json` 仍记录 `unsplitWithin2` 供旧报告对照。请结合原稿复核。自动发行验证只确认已接入的回归条件，不能作为母版全像素还原或全部产品能力达标的结论。
 
 ## 单独打包与历史发行
 
@@ -85,6 +87,45 @@ python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip --hash-only
 ```powershell
 python -X utf8 studio/test_release_assets.py
 ```
+
+### 带成片的放映室
+
+在对应的工程条目中加入 `movie`。只有构建含影片的发行包时才用到 FFmpeg 和 FFprobe，看片、逐帧检查和回编都可离线完成。影片应来自该工程执行完配方后的完整主轴，从 0 秒起，不带片头或片尾补帧。
+
+```json
+{
+  "movie": {
+    "file": "角色/招手.mp4",
+    "category": "肩袖接线",
+    "note": "先看肩部，手抬起来时再看袖口。",
+    "cover": 1.56,
+    "markers": [[0.68,"抬臂"],[1.56,"挥手"],[1.89,"屈肘"],[3.13,"收臂"]]
+  }
+}
+```
+
+只填 `file` 即可。影片用 H.264 MP4，可有 AAC 音轨。封面和书签按秒取最近的画面，不能取到结束时间。默认按视频轨的标称帧率检查，若探测值不准确，可在 `movie` 内写 `"fps": "30000/1001"` 或数字。发行器解码每帧并比对显示时间戳、帧数和片尾，保留短尾帧。封面取自影片的实际帧。相同帧数和时长无法辨别两份画面内容不同的稿件，交付时仍需对照关键姿态。
+
+解压后从首页打开 `films.html`，用进度条的左右键逐帧移动，用「定位此帧」记下链接。比如 `films.html#mouse/47` 对应工程 `mouse` 的第 47 帧，首帧从 0 计数。「编辑这一帧」进入暂停的主轴，「实时预览」尝试从该帧用 WebGL 2 继续播，遇到不支持的效果会提示并切换为 SVG。「下载工程」保留编辑历史。影片另附于 `projects/<id>/film.mp4`，不写入工程。
+
+暂停后用「查绘片」定位单角色，勾选「同时查骨权重」查看笔刷附近的骨骼影响。分场片点「查演员」按前后顺序列出候选，勾选「同时查绘片」分别解析当前姿态下的绘片。可以连续选 24 点，逐个撤回。定位采用实际送显帧，排除黑边，换帧保留坐标，换片清空。
+
+点「复制命令」后，在解压目录的 PowerShell 7 执行。命令只读工程，演员几何查询只需 Node.js。绘片和权重还需要 Python、Playwright 与本机浏览器。参阅[局部返修](AI制作.md#从成片回到这一笔)。
+
+已经有多幕剪辑或自定义目录时，可单独运行 `node studio/build-films.mjs 展台/index.html`，从标准输入读取 JSON。所有路径相对输出页，文件要先放进展台目录。需要生成取点命令时在顶层加 `"cli":"source/studio/cli.mjs"`。单角色出片用过 `--view` 时，在对应片目加上 `"view":[342,86,682,682]` 等实际裁片参数，避免把特写中的像素误当整幅原稿的位置。分场片由镜头决定取景。以下示例对应一部含叠化的分场片。
+
+```json
+{
+  "title":"动画作品选",
+  "films":[{
+    "id":"scene","title":"月下会合",
+    "video":"scene/film.mp4","project":"scene/film.scene.json","editor":"scene/index.html",
+    "cover":5,"markers":[[3.75,"叠化"],[5,"会合"]]
+  }]
+}
+```
+
+分场用工程的画幅、帧率和扣除转场重叠后的总帧数，编辑器链接为 `?frame=90`。普通工程的链接为 `?time=3.75`，可再给 `player` 指向独立播放页。构建器将核验后的片单写入标准输出，并生成放映页和 `posters/` 封面，不覆盖同名文件。用 `python -m unittest test_release_films` 复验短尾帧、错误影片拒收和断网回编。
 
 ## 导入和管理工程内的资源
 

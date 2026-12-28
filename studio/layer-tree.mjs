@@ -4,7 +4,7 @@ export function indexLayers(root) {
   const rows=[],byId=new Map(),byPath=new Map();
   function visit(node,parent,path,depth) {
     const {id,'inkscape:label':name}=node[1];
-    const row={id:id??null,tag:node[0],label:name??id??node[0],parent:parent?.path??null,path,depth,children:[]};
+    const row={id:id??null,tag:node[0],label:name??node[1]['data-layer-name']??id??node[0],parent:parent?.path??null,path,depth,children:[]};
     rows.push(row);byPath.set(path,row);if(id)byId.set(id,row);
     for(let i=2;i<node.length;i++)if(Array.isArray(node[i]))row.children.push(visit(node[i],row,path+'/'+i,depth+1));
     return row;

@@ -11,6 +11,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 from urllib.request import url2pathname
 
+from verify_showcase_pages import check_downloads
+
 
 def validate_zip(archive,root):
     with zipfile.ZipFile(archive) as z:
@@ -200,6 +202,8 @@ def verify(archive,hash_only=False):
             ctx.on('request',request)
             menu=ctx.new_page();menu.goto((root/'index.html').as_uri())
             assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects'])
+            downloads=check_downloads(menu,root)
+            assert downloads==len(manifest['projects'])
             assert menu.evaluate('Array.from(document.images).every(img=>img.naturalWidth>0)'),'启动页预览图无法加载'
             labs=check_modeling(ctx, menu, root)
             if 'source/examples/previews/sunna-v14.gif' in manifest['files']:
@@ -210,7 +214,7 @@ def verify(archive,hash_only=False):
             menu.close()
             reports=[browser_project(ctx,root,p,work) for p in manifest['projects']]
             if external:raise ValueError('离线页面尝试加载外部依赖 '+str(external[:3]))
-    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'projects':reports,'modeling':labs}
+    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'downloads':downloads,'projects':reports,'modeling':labs}
 
 
 if __name__=='__main__':

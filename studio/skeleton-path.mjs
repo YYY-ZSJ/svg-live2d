@@ -1,10 +1,10 @@
-import {at,invert,unit} from './geometry.mjs';
+import {at,unit} from './geometry.mjs';
+import {checkWeightedPoints,posePoints} from './weighted-points.mjs';
 import {pathSegments} from './path-data.mjs';
 import {contourEdges} from './eye-fit.mjs';
-import {aimWorld} from './skeleton-transform.mjs';
+import {checkCubic,cubicGuide,cubicPoints} from './guide-cubic.mjs';
+import {degrees} from './skeleton-transform.mjs';
 
-const clamp=v=>Math.max(0,Math.min(1,v));
-const degrees=r=>r*180/Math.PI;
 
 function endpointTangent(segment,m,end,fallback){
   if(!segment||segment.arc)return fallback;
@@ -13,6 +13,13 @@ function endpointTangent(segment,m,end,fallback){
   if(!b)return fallback;
   const sign=end?-1:1,dx=(b[0]-a[0])*sign,dy=(b[1]-a[1])*sign,x=m[0]*dx+m[2]*dy,y=m[1]*dx+m[3]*dy,l=Math.hypot(x,y);
   return l?{x:x/l,y:y/l}:fallback;
+}
+
+export function updatedGuide(record,d,matrix,tolerance){
+  if(!record.guide||d!==record.d||matrix.some((v,i)=>Math.abs(v-record.matrix[i])>1e-10)){
+    record.guide=pathGuide(d,matrix,tolerance);record.matrix=matrix;record.d=d;
+  }
+  return record.guide;
 }
 
 export function pathGuide(d,matrix=unit,tolerance=.01) {
@@ -45,14 +52,48 @@ export function pathGuide(d,matrix=unit,tolerance=.01) {
   return {length,closed,sample};
 }
 
+// Keep the user's order for unrelated rules. A weighted guide must see the final transforms of its drivers.
+export function guideOrder(rules,byId){
+  if(!rules.some(r=>r.guide?.weights))return rules;
+  const writers=new Map(),done=new Set(),pending=new Set(),ordered=[];
+  for(const rule of rules)for(const id of rule.bones??[rule.bone]){
+    if(!writers.has(id))writers.set(id,[]);
+    writers.get(id).push(rule);
+  }
+  function visit(rule){
+    if(done.has(rule))return;
+    if(pending.has(rule))throw Error('路径导向依赖循环 '+[...pending,rule].map(r=>r.id).join(' → '));
+    pending.add(rule);
+    const ids=new Set((rule.guide?.weights??[]).flatMap(row=>Object.keys(row).filter(id=>row[id]>0)));
+    for(const id of ids)for(let b=byId.get(id);b;b=byId.get(b.parent))
+      for(const prior of writers.get(b.id)??[])visit(prior);
+    pending.delete(rule);done.add(rule);ordered.push(rule);
+  }
+  rules.forEach(visit);return ordered;
+}
+
 export function checkPathRule(c,bones,index,checkDrivers,rig){
-  if(index.get(c.path)?.[0]!=='path')throw Error('路径约束需要现有 SVG path 的稳定 ID');
+  if(!c.guide&&index.get(c.path)?.[0]!=='path')throw Error('路径约束需要现有 SVG path 的稳定 ID');
   if(!Array.isArray(c.bones)||!c.bones.length||new Set(c.bones).size!==c.bones.length||c.bones.some(id=>!bones.has(id)))throw Error('路径约束需要有序且不重复的骨骼');
   if(!['fixed','percent'].includes(c.positionMode??'fixed')||!['fixed','percent','length','proportional'].includes(c.spacingMode??'fixed'))throw Error('未知的路径位置或间距模式');
-  if(!['tangent','chain','none'].includes(c.rotate??'tangent'))throw Error('路径跟随方向应为 tangent、chain 或 none');
+  if(!['tangent','chain','chainScale','none'].includes(c.rotate??'tangent'))throw Error('路径跟随方向应为 tangent、chain、chainScale 或 none');
   if(![c.position??0,c.spacing??0,c.angleOffset??0].every(Number.isFinite)||![c.translateMix??1,c.rotateMix??1].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw Error('路径位置、间距、旋转偏移或混合无效');
+  if(!['inherit','world','display'].includes(c.space??'inherit'))throw Error('路径排布空间无效');
+  if(c.angleBone!==undefined&&!bones.has(c.angleBone))throw Error('路径角度参考骨无效');
+  if(c.translateMixY!==undefined&&(!Number.isFinite(c.translateMixY)||c.translateMixY<0||c.translateMixY>1))
+    throw Error('路径纵向混合无效');
+  if([c.connect,c.scaleSpacing].some(v=>v!==undefined&&typeof v!=='boolean'))throw Error('路径连接和距离开关无效');
   if(c.tolerance!=null&&(!Number.isFinite(c.tolerance)||c.tolerance<=0))throw Error('弧长采样误差需大于零');
-  checkDrivers(c.drivers,rig,['position','spacing','translateMix','rotateMix']);
+  if(c.drivers)checkDrivers(c.drivers,rig,['position','spacing','translateMix','translateMixY','rotateMix']);
+  if(c.fitLast!==undefined&&typeof c.fitLast!=='boolean')throw Error('末段跟随开关无效');
+  if(c.guide){
+    const {vertices,weights,bindOffsets,curve,closed}=c.guide;
+    checkWeightedPoints(vertices,weights,bones,bindOffsets);
+    if(curve==='cubic')checkCubic(c.guide);
+    else if((curve??'polyline')!=='polyline'||c.guide.endHandles||c.guide.sampling)throw Error('导向形状或采样方式无效');
+    if(closed!==undefined&&typeof closed!=='boolean')throw Error('路径闭合开关无效');
+    return;
+  }
   const guide=index.get(c.path),contains=n=>n===guide||n.slice(2).some(v=>Array.isArray(v)&&contains(v));
   if((rig.deformers??[]).some(d=>d.targets.some(id=>index.has(id)&&contains(index.get(id)))))throw Error('导向处于参数变形器内，请使用在骨骼求解前可确定的导向路径 '+c.path);
   for(const record of [...(rig.forms??[]),...(rig.curves??[]),...(rig.physics??[]),...(rig.meshLinks??[])]){
@@ -68,38 +109,14 @@ export function checkPathRule(c,bones,index,checkDrivers,rig){
   pathGuide(index.get(c.path)[1].d,unit,c.tolerance);
 }
 
-// Each bone blends in root space after its parent has been evaluated for this constraint.
-// A child with zero translation mix therefore inherits its actual moved parent as usual.
-export function pathTargets(c,guide,bones,driver) {
-  const factor=guide.length/100,position=(c.position??0)+driver(c.drivers?.position),step=(c.spacing??0)+driver(c.drivers?.spacing);
-  const lengths=c.bones.map(id=>bones.get(id).length),total=lengths.slice(0,-1).reduce((a,b)=>a+b,0);
-  let distance=position*(c.positionMode==='percent'?factor:1);
-  const poses=c.bones.map((id,i)=>{
-    const result=guide.sample(distance);
-    switch(c.spacingMode){
-      case 'percent':distance+=step*factor;break;
-      case 'proportional':distance+=total?step*factor*lengths[i]/total:0;break;
-      case 'length':distance+=step+lengths[i];break;
-      default:distance+=step;
-    }
-    return {id,...result};
-  });
-  const turnMix=clamp((c.rotateMix??1)+driver(c.drivers?.rotateMix))*(c.mix??1);
-  const moveMix=clamp((c.translateMix??1)+driver(c.drivers?.translateMix))*(c.mix??1);
-  const targets=new Map(poses.map((v,i)=>{
-    if(c.rotate==='chain'&&poses[i+1]){
-      const b=poses[i+1].point,dx=b[0]-v.point[0],dy=b[1]-v.point[1];
-      if(Math.hypot(dx,dy)>1e-10)v.angle=degrees(Math.atan2(dy,dx));
-    }
-    v.angle+=c.angleOffset??0;return [v.id,v];
-  }));
-  function apply(b,local,parent,axes){
-    const target=targets.get(b.id);if(!target)return;
-    if(moveMix){
-      const p=at(invert(parent),target.point);
-      local.x+=(p[0]-local.x)*moveMix;local.y+=(p[1]-local.y)*moveMix;
-    }
-    if(c.rotate!=='none')aimWorld(local,axes,target.angle,turnMix);
-  }
-  return {apply,report:{path:c.path,closed:guide.closed,length:guide.length,targets:poses}};
+export function guidePath(guide,points=guide.vertices){
+  const command=guide.curve==='cubic'?'C':'L';
+  if(guide.curve==='cubic')points=cubicPoints(guide,points);
+  return 'M'+points[0]+command+points.slice(1).join(' ')+(guide.closed?'Z':'');
+}
+
+export function weightedGuide({guide,offsets,tolerance},delta){
+  const points=posePoints(guide.vertices,offsets,guide.weights,delta,guide.bindOffsets);
+  if(guide.curve==='cubic')return cubicGuide(guide,points,tolerance);
+  return {...pathGuide(guidePath(guide,points),unit,tolerance),points};
 }

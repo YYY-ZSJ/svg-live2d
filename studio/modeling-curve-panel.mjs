@@ -1,5 +1,6 @@
 export function mountCurveSourcePanel(panel,{index,selected,dispatch,notify,draft,onSave}){
   const box=document.createElement('fieldset');
+  box.dataset.modelTool='curve';box.dataset.keywords='发丝 头发 曲线';
   box.innerHTML='<legend>原画中线与绘制表面</legend><label>中线来源<select aria-label="原画中线来源"></select></label><label>曲线绘制对象<input aria-label="曲线绘制对象"></label><button type="button">采用画布选择</button><button type="button">沿中线拟合全部笔触</button><label><input type="checkbox" aria-label="连续材料">主束和子束同属一块完整材质</label><button type="button">保存曲线的材料归属</button>';
   panel.append(box);
   const source=box.querySelector('select'),target=box.querySelector('input'),[pick,fit,bind]=box.querySelectorAll('button'),continuous=box.querySelector('[type=checkbox]');

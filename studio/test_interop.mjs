@@ -1,4 +1,7 @@
 import test from 'node:test';
+import fs from 'node:fs';
+import {animatedSkeleton} from './animated-skeleton.mjs';
+import {propertiesAt} from './property-tracks.mjs';
 import assert from 'node:assert/strict';
 import {prepareImport,exportFormat} from './interop.mjs';
 import {documentSession,sample} from './model.mjs';
@@ -66,7 +69,7 @@ test('Spine setup world pose, one-axis keys, discrete attachments, reopened sour
   assert.ok(Math.abs(a-cos)<1e-10&&Math.abs(b+sin)<1e-10&&Math.abs(c-sin)<1e-10&&Math.abs(d-cos)<1e-10);
   assert.ok(Math.hypot(x-(25+cos*8-sin*4),y-(20-sin*8-cos*4))<1e-9);
   const slot=m.rig.slots[0],choice=time=>slot.stops.findLast(k=>k.at<=sample(m,time)[slot.parameter]).choice;
-  assert.equal(choice(.599),'a');assert.equal(choice(.6),'b');assert.notEqual(choice(1),'a');
+  assert.equal(choice(.599),'a');assert.equal(choice(.6),'a');assert.equal(choice(Math.fround(.6)),'b');assert.notEqual(choice(1),'a');
   const out=exportFormat(m,'spine-4.2').data;
   assert.ok(out.bones[0].length===0&&out.bones[0].x===5&&out.bones[0].y===10);
   assert.deepEqual(out.slots,source.slots);
@@ -78,13 +81,38 @@ test('Spine setup world pose, one-axis keys, discrete attachments, reopened sour
   const again=fresh();imported(again,out);assert.deepEqual(sample(again.model,.5),p);
   reopened.dispatch({op:'undo'});assert.equal(reopened.model.rig.bones,undefined);
 });
+test('X02 · 两套装、三个片段、命中事件与关键时刻的骨姿态往返',()=>{
+  const data=structuredClone(source),opts={...options,skinAttachments:{red:{looks:{a:'redInk',b:'redPaper'}}}};
+  data.skins.push({name:'red',attachments:{looks:{a:{path:'redInk',width:8,height:8},b:{path:'redPaper',width:8,height:8}}}});
+  data.events={hit:{}};
+  data.animations.slash={...structuredClone(data.animations.turn),events:[{time:.3,name:'hit'}]};
+  data.animations.run={bones:{base:{rotate:[{value:0},{time:.25,value:11},{time:.5,value:0}]}}};
+  const setup=()=>{
+    const doc=fresh();
+    for(const id of ['redInk','redPaper'])doc.dispatch({op:'create',tag:'rect',id,attrs:{width:'8',height:'8'}});
+    return doc;
+  };
+  const a=setup(),info=imported(a,data,opts);
+  assert.equal(info.report.outfits,1);assert.deepEqual(info.report.losses,[]);
+  const out=exportFormat(a.model,'spine-4.2');
+  assert.equal(out.report.skins,2);assert.equal(out.report.animations,3);
+  const saved=JSON.parse(JSON.stringify(out.data));
+  assert.deepEqual(saved.skins,data.skins);assert.equal(out.data.animations.slash.events[0].time,.3);
+  assert.equal(out.data.animations.slash.events[0].name,'hit');
+  const b=setup();imported(b,saved,opts);
+  const read=(m,t)=>[...makeSkeleton(m.rig)(sample(m,t)).world];
+  for(const t of [0,.299,.3,.5,.6,1])assert.deepEqual(read(a.model,t),read(b.model,t));
+  b.dispatch({op:'outfit.use',ids:[b.model.rig.outfits[0].id]});
+  assert.equal(b.model.rig.outfitStack.length,1);
+});
+
 test('native smooth curve exports absolute Spine 4.2 cubic coordinates; unsupported fields are reported',()=>{
   const s=fresh();imported(s);const p=s.model.rig.bones[0].drivers.angle[0].parameter;
   s.dispatch({op:'track',name:p,keys:[[0,0,'smooth'],[1,-30]]});
   const ex=exportFormat(s.model,'spine-4.2').data;
   assert.deepEqual(ex.animations.turn.bones.base.rotate[0].curve,[1/3,0,2/3,30]);
   const r=fresh();imported(r,ex);assert.ok(Math.abs(sample(r.model,.25)[p]+4.8)<1e-6);
-  const broken=structuredClone(source);broken.bones[1].scaleX=2;broken.animations.turn.drawOrder=[{time:.5}];
+  const broken=structuredClone(source);broken.bones[1].scaleX=0;broken.animations.turn.drawOrder=[{time:.5}];
   const info=imported(fresh(),broken).report;
   assert.equal(info.bones,1);assert.equal(info.slots,0);
   assert.ok(info.losses.some(e=>e.includes('drawOrder')));assert.ok(info.losses.some(e=>e.includes('骨链')));
@@ -94,8 +122,11 @@ test('Spine export reports the affected bone, affine inheritance and each unmapp
   const s=fresh();imported(s);const b=s.model.rig.bones[1];
   Object.assign(b,{scaleX:1.2,scaleY:.8,shear:10,inherit:'orthogonal'});
   b.drivers.shear=[{parameter:'fold',gain:1}];b.drivers.scaleX=[{parameter:'wide',gain:1}];
-  const {losses}=exportFormat(s.model,'spine-4.2').report;
-  for(const channel of ['scaleX','scaleY','shear','inherit'])assert.ok(losses.some(line=>line.startsWith('tip/'+channel)));
+  const {data,report:{losses}}=exportFormat(s.model,'spine-4.2');
+  assert.ok(Math.abs(data.bones[1].scaleY*Math.cos(Math.PI/18)-.8)<1e-12);
+  assert.equal(data.bones[1].scaleX,1.2);
+  assert.equal(data.bones[1].shearY,10);
+  for(const channel of ['scaleX','shear','inherit'])assert.ok(losses.some(line=>line.startsWith('tip/'+channel)));
   assert.ok(losses.some(line=>line.includes('tip/scaleX 的驱动 wide')));
   assert.ok(losses.some(line=>line.includes('tip/shear 的驱动 fold')));
 });
@@ -106,4 +137,29 @@ test('Spine export names each unsupported outfit, material linkage and attachmen
   for(const field of fields)s.model.rig[field]=['fixture'];
   const {losses}=exportFormat(s.model,'spine-4.2').report;
   for(const field of fields)assert.ok(losses.some(line=>line.startsWith('原生 '+field+'（')));
+});
+
+test('X02 · 双轴翻面、镜像、大角度剪切与平移继承重开，编辑保持键后导回',()=>{
+  const s=fresh(),scene=JSON.parse(fs.readFileSync(new URL('./test_interop_affine.json',import.meta.url),'utf8'));
+  assert.equal(imported(s,scene).report.projections,7);
+  const m=s.model,id='Spine.fold.shearY';
+  const before=propertiesAt(m,.6696);
+  assert.equal(before.projection.fold.shearY,-9);
+  assert.equal(propertiesAt(m,Math.fround(.6696)).projection.fold.shearY,18);
+  s.dispatch({op:'property-key',id,time:.6696,value:12});
+  const {data,report}=exportFormat(m,'spine-4.2');
+  assert.deepEqual(report.losses,[]);
+  assert.equal(data.animations.flip.bones.fold.sheary[1].value,-12);
+  const b=fresh();imported(b,data);
+  const frames=doc=>{
+    const rig=animatedSkeleton(doc);
+    return t=>Array.from(rig(sample(doc,t),propertiesAt(doc,t)).world.values()).flat();
+  };
+  const original=frames(m),round=frames(b.model);
+  for(let i=0;i<=120;i++){
+    const a=original(i/120),copy=round(i/120);
+    assert.ok(a.every((v,j)=>Math.abs(v-copy[j])<1e-10));
+  }
+  s.dispatch({op:'undo'});
+  assert.equal(propertiesAt(m,Math.fround(.6696)).projection.fold.shearY,18);
 });

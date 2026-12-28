@@ -1,5 +1,4 @@
-import {sampleTrack} from './value-curve.mjs';
-import {listSplice,setValue} from './change-data.mjs';
+import {parameterTrack} from './parameter-cycle.mjs';
 
 function ordered(drivers) {
   const byTarget=new Map(drivers.map(d=>[d.target,d]));
@@ -41,18 +40,6 @@ export function validateDrivers(model) {
 export function resolveDrivers(rig,pose) {
   if(!rig.parameterDrivers?.length)return pose;
   const out={...pose};
-  for(const d of ordered(rig.parameterDrivers))out[d.target]=sampleTrack(d.keys,out[d.source], 'linear');
+  for(const d of ordered(rig.parameterDrivers))out[d.target]=parameterTrack(rig.parameters[d.target],d.keys,out[d.source], 'linear');
   return out;
-}
-
-export function planDriver(model,index,cmd){
-  if(!['driver.set','driver.remove'].includes(cmd.op))return null;
-  const path=['rig','parameterDrivers'],list=model.rig.parameterDrivers??[];
-  const i=list.findIndex(v=>v.target===cmd.target);
-  if(cmd.op==='driver.remove'){
-    if(i<0)throw Error('此参数没有驱动 '+cmd.target);
-    return [listSplice(model,path,i,1)];
-  }
-  const d={target:cmd.target,source:cmd.source,keys:structuredClone(cmd.keys)};
-  return [model.rig.parameterDrivers?listSplice(model,path,i<0?list.length:i,i<0?0:1,[d]):setValue(model,path,[d])];
 }

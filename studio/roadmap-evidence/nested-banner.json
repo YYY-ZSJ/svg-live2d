@@ -1,0 +1,257 @@
+{
+  "visuals": [
+    {
+      "name": "banner",
+      "count": 1,
+      "software": false,
+      "samples": 9,
+      "worst": {
+        "mae": 0.28079957561728397,
+        "strong": 0.002646604938271605,
+        "alphaMAE": 0.18000385802469135,
+        "alphaStrong": 0.0007388117283950617
+      },
+      "stats": {
+        "width": 960,
+        "height": 540,
+        "count": 1,
+        "vertices": 59,
+        "triangles": 56,
+        "uploadBytes": 1536,
+        "vertexUploadBytes": 1308,
+        "fullVertexBytes": 2124,
+        "bufferBytes": 21916,
+        "drawCalls": 1,
+        "textureBytes": 12664320,
+        "textures": 1,
+        "textureScale": 3.375,
+        "atlasPages": 1,
+        "sampling": "mipmap",
+        "prebuilt": false
+      }
+    },
+    {
+      "name": "banner",
+      "count": 30,
+      "software": false,
+      "samples": 9,
+      "worst": {
+        "mae": 1.4215562307098766,
+        "strong": 0.015661651234567902,
+        "alphaMAE": 0.8049710648148148,
+        "alphaStrong": 0.005198688271604938
+      },
+      "stats": {
+        "width": 960,
+        "height": 540,
+        "count": 30,
+        "vertices": 11001,
+        "triangles": 5370,
+        "uploadBytes": 453360,
+        "vertexUploadBytes": 421248,
+        "fullVertexBytes": 396036,
+        "bufferBytes": 696392,
+        "drawCalls": 1,
+        "textureBytes": 12664320,
+        "textures": 1,
+        "textureScale": 3.375,
+        "atlasPages": 1,
+        "sampling": "mipmap",
+        "prebuilt": false
+      }
+    },
+    {
+      "name": "banner",
+      "count": 1,
+      "software": true,
+      "samples": 9,
+      "worst": {
+        "mae": 0.2706187307098765,
+        "strong": 0.0017554012345679013,
+        "alphaMAE": 0.15469907407407407,
+        "alphaStrong": 0.0002951388888888889
+      },
+      "stats": {
+        "width": 960,
+        "height": 540,
+        "count": 1,
+        "vertices": 59,
+        "triangles": 56,
+        "uploadBytes": 1536,
+        "vertexUploadBytes": 1308,
+        "fullVertexBytes": 2124,
+        "bufferBytes": 21916,
+        "drawCalls": 1,
+        "textureBytes": 12664320,
+        "textures": 1,
+        "textureScale": 3.375,
+        "atlasPages": 1,
+        "sampling": "mipmap",
+        "prebuilt": false
+      }
+    },
+    {
+      "name": "banner",
+      "count": 30,
+      "software": true,
+      "samples": 9,
+      "worst": {
+        "mae": 1.3297135416666668,
+        "strong": 0.01318287037037037,
+        "alphaMAE": 0.4836168981481481,
+        "alphaStrong": 0.0005516975308641975
+      },
+      "stats": {
+        "width": 960,
+        "height": 540,
+        "count": 30,
+        "vertices": 11001,
+        "triangles": 5370,
+        "uploadBytes": 453360,
+        "vertexUploadBytes": 421248,
+        "fullVertexBytes": 396036,
+        "bufferBytes": 696392,
+        "drawCalls": 1,
+        "textureBytes": 12664320,
+        "textures": 1,
+        "textureScale": 3.375,
+        "atlasPages": 1,
+        "sampling": "mipmap",
+        "prebuilt": false
+      }
+    }
+  ],
+  "atlas": [
+    {
+      "chrome": "159.0.8154.113",
+      "software": false,
+      "pixels": {
+        "partial": 3430,
+        "expanded": 16515,
+        "worst": 0
+      },
+      "sha256": "4c28d7f02f04cdc6de15976fee44aeb414b8ef2a898f06d3600b3456491301e2",
+      "checks": 48,
+      "maxByteDifference": 1,
+      "maxMAE": 0.000046296296296296294
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "software": true,
+      "pixels": {
+        "partial": 3430,
+        "expanded": 16515,
+        "worst": 0
+      },
+      "sha256": "94e390d7ea19d626789e524542743083aa469e6619283a80d8b864d4f9f54bef",
+      "checks": 48,
+      "maxByteDifference": 0,
+      "maxMAE": 0
+    }
+  ],
+  "geometry": [
+    {
+      "version": "159.0.8154.113",
+      "software": false,
+      "samples": 16,
+      "maxVertices": 65544
+    },
+    {
+      "version": "159.0.8154.113",
+      "software": true,
+      "samples": 16,
+      "maxVertices": 65544
+    }
+  ],
+  "spine": {
+    "package": "banner.zip",
+    "sdk": "4.2.22",
+    "mode": "rig",
+    "duration": 3,
+    "bones": 7,
+    "slots": 6,
+    "pages": 1,
+    "regions": 6,
+    "samples": 72,
+    "maxAttachmentMotion": 23.40283203125,
+    "appearanceChanged": true,
+    "maxTintError": 0,
+    "meshes": 5,
+    "deformSamples": 360,
+    "sourceBones": 0,
+    "maxMeshError": 0.00005284798446325567
+  },
+  "proof": {
+    "width": 320,
+    "height": 214,
+    "comparison": "rig-check.png",
+    "frames": [
+      {
+        "time": 0,
+        "slots": 6,
+        "points": 549,
+        "pointError": 1.1368683772161603e-13,
+        "alphaError": 0,
+        "mae": 0.002811039719626168,
+        "peak": 1,
+        "pixelsOver16": 0,
+        "visiblePixels": 35324
+      },
+      {
+        "time": 0.375,
+        "slots": 6,
+        "points": 549,
+        "pointError": 2.842170943040401e-14,
+        "alphaError": 0,
+        "mae": 0.5586381167537131,
+        "peak": 132,
+        "pixelsOver16": 1754,
+        "visiblePixels": 35592
+      },
+      {
+        "time": 0.75,
+        "slots": 6,
+        "points": 549,
+        "pointError": 2.842170943040401e-14,
+        "alphaError": 0,
+        "mae": 0.14048992406542057,
+        "peak": 65,
+        "pixelsOver16": 357,
+        "visiblePixels": 35324
+      },
+      {
+        "time": 1.5,
+        "slots": 6,
+        "points": 549,
+        "pointError": 2.842170943040401e-14,
+        "alphaError": 0,
+        "mae": 0.1263653621495327,
+        "peak": 60,
+        "pixelsOver16": 294,
+        "visiblePixels": 35324
+      },
+      {
+        "time": 2.2083333333333335,
+        "slots": 6,
+        "points": 549,
+        "pointError": 2.842170943040401e-14,
+        "alphaError": 0,
+        "mae": 0.5088455338326993,
+        "peak": 81,
+        "pixelsOver16": 1526,
+        "visiblePixels": 35512
+      },
+      {
+        "time": 2.9583333333333335,
+        "slots": 6,
+        "points": 549,
+        "pointError": 2.842170943040401e-14,
+        "alphaError": 0,
+        "mae": 0.4901439807815688,
+        "peak": 78,
+        "pixelsOver16": 1418,
+        "visiblePixels": 35436
+      }
+    ]
+  }
+}

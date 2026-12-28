@@ -1,0 +1,16 @@
+{
+  "pointer":{"center":[176,108],"range":[92,75]},
+  "hint":"点头盔微笑，挥剑后立即按受击可打断",
+  "inputs":{"开口":"open"},"point":"blade","compare":true,
+  "actions":[
+    {"name":"微笑","hit":"helmet","clip":"smile","track":2},
+    {"name":"挥剑","clip":"slash","mask":["arm","torso","trail"],"mix":0.055},
+    {"name":"追击","clip":"slash","queue":true},
+    {"name":"受击","clip":"hurt","mix":0.055},
+    {"name":"收势","clear":1},
+    {"name":"冰刃","wear":["crimson","frost"]},
+    {"name":"金刃","wear":["steel"]},
+    {"name":"卸下","wear":[]}
+  ],
+  "probe":{"steps":[["冰刃",0],["挥剑",0.35]],"params":["stride"]}
+}

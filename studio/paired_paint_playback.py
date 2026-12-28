@@ -20,10 +20,14 @@ ISOLATE="""id=>{
 }"""
 
 
-def isolated_fill(page,target):
+def isolated_alpha(page,target):
     page.evaluate(ISOLATE,target)
-    try:return pixels(page.screenshot(omit_background=True))[:,:,3]==255
+    try:return pixels(page.screenshot(omit_background=True))[:,:,3]
     finally:page.evaluate('restoreIsolatedFill()')
+
+
+def isolated_fill(page,target):
+    return isolated_alpha(page,target)==255
 
 
 def measure_pose(page,full,ids,fill,allowance,baseline):

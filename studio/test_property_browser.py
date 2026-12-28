@@ -52,13 +52,14 @@ def edit(page):
         f('kind').select_option(kind);f('target').select_option(target);f('channel').select_option(channel)
         f('id').fill(key);f('time').fill(str(time))
         if kind=='slot':f('choice').select_option(value)
-        else:f('number' if kind=='bone' else 'order').fill(str(value))
+        else:f('number' if kind in ('bone','projection') else 'order').fill(str(value))
         f('write').click()
         page.wait_for_function("""([clip,id,t,v])=>{const a=studio.snapshot().animation,owner=clip?a.clips.find(c=>c.id===clip):a;
             return owner.propertyTracks?.find(r=>r.id===id)?.keys.some(k=>k[0]===t&&JSON.stringify(k[1])===JSON.stringify(v));}""",
             arg=[clip,key,time,value.split(',') if kind=='order' and value else None if value=='' else value])
 
     for at,v in [(0,0),(1,65),(2,0)]:write('turn','bone','pivot','angle',at,v)
+    for at,v in [(0,1),(.5,0),(1,-1),(2,1)]:write('flip','projection','end','scaleX',at,v)
     for at,v in [(.35,'ribbon'),(1,''),(1.6,'pin')]:write('jewel','slot','decor','attachment',at,v)
     for at,v in [(.5,'blue,red'),(1.5,'')]:write('stack','order','overlap','sequence',at,v)
     page.locator('#undo').click();assert page.evaluate('studio.propertiesAt(1.6).orders.overlap')==['blue','red']
@@ -83,6 +84,8 @@ def validate_scene(browser,tmp,out):
         angle=a['bones']['pivot']['angle'];drive=t if t<1 else 2-t
         tip=[16+4*drive+27*math.cos(math.radians(angle)),19+27*math.sin(math.radians(angle))]
         actual=diag['bones']['end'][4:6];assert np.max(np.abs(np.array(tip)-actual))<1e-8
+        x,y,*_=diag['bones']['end']
+        assert abs(x*math.cos(math.radians(angle))+y*math.sin(math.radians(angle))-(2*abs(t-1)-1))<1e-8
         slot=diag['slots']['decor'];slot_pixel=img[2*48,2*23].tolist()
         assert slot_pixel=={'pin':[221,160,40,255],'ribbon':[184,99,156,255],None:[0,0,0,0]}[slot],(t,slot,slot_pixel)
         overlap=img[2*33,2*77].tolist()

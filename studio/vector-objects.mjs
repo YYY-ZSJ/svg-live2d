@@ -125,8 +125,25 @@ function ungroup(model,index,id) {
   return [listSplice(model,src.parentPath,src.i,1,promoted)];
 }
 
+// at 只数元素子节点。不能跨过已命名的子树，也不能覆盖已有 ID。
+function identify(model,index,{parent,at:route,tag,id}){
+  if(!Array.isArray(route)||!route.length||!route.every(i=>Number.isSafeInteger(i)&&i>=0))
+    throw Error('identify.at 需要从 0 开始的子节点位置列表');
+  const path=parentPathFor(model,parent);
+  let node=at(model,path);
+  for(const n of route){
+    let ordinal=0;
+    const i=node.findIndex((c,k)=>k>=2&&Array.isArray(c)&&ordinal++===n);
+    if(i<2||node[i][1].id)throw Error('找不到该匿名节点或它已经命名，请重新查询');
+    node=node[i];path.push(i);
+  }
+  if(node[0]!==tag||!shapeTags.includes(tag))throw Error('匿名绘片类型不符，请核对原稿');
+  return [setValue(model,[...path,1,'id'],validNewId(index,id))];
+}
+
 export function planObjects(model,index,cmd) {
   switch(cmd.op) {
+    case 'identify':return identify(model,index,cmd);
     case 'create': {
       const path=parentPathFor(model,cmd.parent), parent=at(model,path), n=makeNode(index,cmd);
       parentAllows(parent,n[0]);

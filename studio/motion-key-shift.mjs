@@ -1,7 +1,7 @@
 import {setValue} from './change-data.mjs';
 import {timelineOwner} from './motion-owner.mjs';
 
-const near=(a,b)=>Math.abs(a-b)<=8*Number.EPSILON*Math.max(1,Math.abs(a),Math.abs(b));
+export const near=(a,b)=>Math.abs(a-b)<=8*Number.EPSILON*Math.max(1,Math.abs(a),Math.abs(b));
 function bounded(v,lo,hi){
   if(!Number.isFinite(v))throw Error('平移后的关键帧超出轨道范围');
   if(near(v,lo))return lo;if(near(v,hi))return hi;

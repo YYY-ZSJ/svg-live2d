@@ -46,14 +46,23 @@ def setup(browser,entry,folder):
     p.evaluate("()=>{const b=studio.snapshot().rig.bones.find(b=>b.id==='lower');studio.dispatch({op:'skeleton.set',value:{...b,scaleX:-1.3}});}")
     group.get_by_label('建模条目').select_option('lower')
     group.get_by_text('图上编辑骨点与网格',exact=True).click()
-    handle=group.locator('circle[data-handle="tip"]');handle.scroll_into_view_if_needed()
-    x,y,wanted=handle.evaluate("""e=>{const m=e.ownerSVGElement.getScreenCTM(),v=new DOMPoint(e.cx.baseVal.value,e.cy.baseVal.value).matrixTransform(m);
-      const q=new DOMPoint(v.x+13,v.y-11).matrixTransform(m.inverse());return [v.x,v.y,[q.x,q.y]];}""")
-    p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+13,y-11,steps=4);p.mouse.up()
-    pos=p.evaluate("""()=>{const m=studio.preview({turn:0,bend:0,flex:0}).modeling.bones.lower;
-      const len=studio.snapshot().rig.bones.find(b=>b.id==='lower').length;return [m[4]+len*m[0],m[5]+len*m[1]];}""")
-    drag_error=sum((a-b)**2 for a,b in zip(pos,wanted))**.5
-    assert drag_error<.01,(pos,wanted,drag_error);p.close();return saved,drag_error
+    errors={}
+    for mode in ('normal','direction','directionUpright','worldStretch'):
+        group.get_by_label('父变换继承方式').select_option(mode)
+        if mode.startswith('direction'):
+            group.get_by_label('定长方向偏角').fill('11')
+        group.get_by_role('button',name='应用骨骼局部变换').click()
+        handle=group.locator('circle[data-handle="tip"]');handle.scroll_into_view_if_needed()
+        x,y,wanted=handle.evaluate("""e=>{const m=e.ownerSVGElement.getScreenCTM(),v=new DOMPoint(e.cx.baseVal.value,e.cy.baseVal.value).matrixTransform(m);
+          const q=new DOMPoint(v.x+13,v.y-11).matrixTransform(m.inverse());return [v.x,v.y,[q.x,q.y]];}""")
+        p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+13,y-11,steps=4);p.mouse.up()
+        pos=p.evaluate("""()=>{const m=studio.preview({turn:0,bend:0,flex:0}).modeling.bones.lower;
+          const len=studio.snapshot().rig.bones.find(b=>b.id==='lower').length;return [m[4]+len*m[0],m[5]+len*m[1]];}""")
+        drag_error=sum((a-b)**2 for a,b in zip(pos,wanted))**.5
+        assert drag_error<.01,(mode,pos,wanted,drag_error)
+        errors[mode]=drag_error
+        p.locator('#undo').click()
+    p.close();return saved,errors
 
 
 # DOMMatrix native transform primitives and independently specified stretch-only inheritance:
@@ -125,7 +134,8 @@ def main():
     args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp,sync_playwright() as api,browser_for(api) as browser:
         root=Path(tmp);original,entry=prepare(root);saved,drag_error=setup(browser,entry,root);report=verify(browser,original,saved,root,args.output)
-        report['reflectedTipDragError']=drag_error
+        report['reflectedTipDragError']=drag_error['normal']
+        report['tipDragByMode']=drag_error
         if args.project:args.project.write_bytes(saved.read_bytes())
         report['browser']=browser.version
     data=json.dumps(report,ensure_ascii=False,indent=2);(args.output/'affine-browser.json').write_text(data,encoding='utf8',newline='\n');print(data)

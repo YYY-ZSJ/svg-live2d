@@ -1,19 +1,12 @@
 // Browser SVG import mirrors import_svg.py; documentSession validates and migrates the resulting project.
 import {requireVectorArt} from '../svg-live2d/template/vector-art.mjs';
-import {passiveSvgIssue} from './svg-support.mjs';
+import {passiveSvgIssue,svgCanvas} from './svg-support.mjs';
 const editable=new Set(['svg','g','path','polygon','polyline','rect','circle','ellipse','line','use','text','tspan','image','clipPath','mask','linearGradient','radialGradient','pattern']);
-function size(el,name,defaultPx) {
-  const match=/^([\d.]+)(px|in|mm|cm|pt|pc)?$/.exec(el.getAttribute(name)?.trim()??String(defaultPx));
-  if(!match)throw Error('相对画幅需要 SVG viewBox');
-  const scale={'':1,px:1,in:96,mm:96/25.4,cm:96/2.54,pt:96/72,pc:16};
-  return Number(match[1])*scale[match[2]??''];
-}
-export async function importSvgFile(file) {
+export async function importSvgFile(file,generatedIds) {
   const bytes=await file.arrayBuffer(),raw=new TextDecoder().decode(bytes);
   const dom=new DOMParser().parseFromString(raw,'image/svg+xml'),root=dom.documentElement;
   if(root.localName!=='svg'||dom.querySelector('parsererror'))throw Error('无法解析 SVG 文件');
-  const view=root.hasAttribute('viewBox')?root.getAttribute('viewBox').trim().split(/[\s,]+/).map(Number):[0,0,size(root,'width',300),size(root,'height',150)];
-  if(view.length!==4||!view.every(Number.isFinite)||Math.min(...view.slice(2))<=0)throw Error('SVG 画幅无效');
+  const view=svgCanvas({viewBox:root.getAttribute('viewBox'),width:root.getAttribute('width'),height:root.getAttribute('height')});
   const used=new Set(),counters=new Map();
   for(const n of [root,...root.querySelectorAll('[id]')])if(n.id){if(used.has(n.id))throw Error('原 SVG 中存在重复 ID '+n.id);used.add(n.id);}
   function tree(el,path){
@@ -25,7 +18,7 @@ export async function importSvgFile(file) {
     if(editable.has(tag)&&!a.id){
       let i=counters.get(tag)??0;
       do {a.id='native-'+tag+'-'+(++i);} while(used.has(a.id));
-      counters.set(tag,i);used.add(a.id);
+      counters.set(tag,i);used.add(a.id);generatedIds?.push(a.id);
     }
     const children=[];let ordinal=0;
     for(const n of el.childNodes){
@@ -50,4 +43,12 @@ export function readBase64File(file) {
     reader.onerror=()=>reject(reader.error);
     reader.readAsDataURL(file);
   });
+}
+
+export async function readProjectFile(file){
+  if(/\.svg$/i.test(file.name))return importSvgFile(file);
+  if(!/\.(json|svgrig)$/i.test(file.name))throw Error('请选择 SVG 或 Studio 工程文件');
+  const text=await file.text();
+  try{return JSON.parse(text.replace(/^\uFEFF/,''));}
+  catch{throw Error('无法解析工程文件 '+file.name+'，请检查文件是否完整');}
 }

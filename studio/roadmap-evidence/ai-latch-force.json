@@ -1,0 +1,170 @@
+{
+  "title": "A08 调整父空间外力并局部重烘约束后世界姿态",
+  "source": "examples/ai-latch.svgrig.json",
+  "example": "examples/ai-latch.md",
+  "setup": "用绶带扣示例的第一次烘焙保存 baked.json。执行下面五次命令，第四次从磁盘重开，最后一次只试算对末节 forceX 恢复默认值。",
+  "prior": "14d125c 试算 dynamics:{bones:\"end\",count:2,forceX:0} 会报告 dynamics.forceX 未识别。",
+  "actual": {
+    "boneCount": 2,
+    "bones": [
+      "fold",
+      "end"
+    ],
+    "constraints": 2,
+    "baseForces": [
+      {
+        "id": "drag.fold",
+        "space": "parent",
+        "forceX": -1450,
+        "forceY": 90
+      },
+      {
+        "id": "drag.end",
+        "space": "parent",
+        "forceX": -1450,
+        "forceY": 90
+      }
+    ],
+    "bake": {
+      "id": "shine",
+      "space": "world",
+      "from": 0.43333333333333335,
+      "to": 0.5666666666666667,
+      "fps": 30,
+      "checkHz": 480,
+      "tolerance": 0.08,
+      "layer": "take-shine",
+      "keys": 51,
+      "samples": 73,
+      "holds": 4,
+      "checks": 151,
+      "maxError": 0.05006449,
+      "worst": {
+        "bone": "end",
+        "time": 0.45,
+        "between": false
+      },
+      "boneSliders": 1,
+      "boneSliderKeys": 4,
+      "boneSliderProbes": 430,
+      "refresh": {
+        "range": [
+          0.4,
+          0.6
+        ],
+        "bridgeFrames": 1,
+        "tracks": 2,
+        "beforeError": 5.97229,
+        "beforeWorst": {
+          "bone": "end",
+          "time": 0.5006999999999999,
+          "between": false,
+          "boundary": true
+        },
+        "outsideChecks": 4,
+        "outsideError": 5.826291e-14
+      }
+    }
+  },
+  "resetPreview": {
+    "boneCount": 1,
+    "bones": [
+      "end"
+    ],
+    "constraints": 1,
+    "baseForces": [
+      {
+        "id": "drag.end",
+        "space": "parent",
+        "forceX": 0,
+        "forceY": 90
+      }
+    ]
+  },
+  "sdk": {
+    "method": "复用独立 SDK 时间轴播放器。0.4 至 0.6 秒内侧各保留一帧，核心区与禁用旧成片层后的同一物理驱动比较，选区外与改力前成片比较。测骨原点、末端与横轴，取最大距离。另核实世界、父、骨空间下镜像非均匀缩放外力与世界风重力相加的分量。",
+    "inside": 244,
+    "peak": 0.05006449111100117,
+    "outside": 8,
+    "outer": 7.065924145173782e-14,
+    "before": 5.97229
+  },
+  "cli": {
+    "method": "同目录下复用绶带扣第一阶段保存的 baked.json，调用命令以 node ../../../../studio/cli.mjs 加空格开头，参数用单空格连接，末尾 LF。原始 stdout 和 stderr 按 UTF-8 字节及 o200k_base token 计量。",
+    "calls": 5,
+    "input": {
+      "bytes": 768,
+      "tokens": 246
+    },
+    "output": {
+      "bytes": 2265,
+      "tokens": 787
+    },
+    "records": [
+      {
+        "command": "ai baked.json find {\"kind\":\"constraints\",\"q\":\"drag\"}",
+        "input": {
+          "bytes": 85,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 175,
+          "tokens": 47
+        }
+      },
+      {
+        "command": "ai baked.json do {\"dynamics\":{\"bones\":\"end\",\"count\":2,\"id\":\"drag\",\"space\":\"parent\",\"forceX\":-1450,\"bake\":{\"id\":\"shine\",\"refresh\":true,\"from\":0.4,\"to\":0.6,\"bridgeFrames\":1,\"tolerance\":0.08}}} --brief",
+        "input": {
+          "bytes": 231,
+          "tokens": 78
+        },
+        "output": {
+          "bytes": 816,
+          "tokens": 276
+        }
+      },
+      {
+        "command": "ai baked.json do {\"dynamics\":{\"bones\":\"end\",\"count\":2,\"id\":\"drag\",\"space\":\"parent\",\"forceX\":-1450,\"bake\":{\"id\":\"shine\",\"refresh\":true,\"from\":0.4,\"to\":0.6,\"bridgeFrames\":1,\"tolerance\":0.08}}} --brief --out wind.json",
+        "input": {
+          "bytes": 247,
+          "tokens": 82
+        },
+        "output": {
+          "bytes": 814,
+          "tokens": 276
+        }
+      },
+      {
+        "command": "ai wind.json sample {\"times\":[0.4,0.5005,0.6],\"bones\":[\"end\"],\"digits\":6}",
+        "input": {
+          "bytes": 106,
+          "tokens": 37
+        },
+        "output": {
+          "bytes": 258,
+          "tokens": 125
+        }
+      },
+      {
+        "command": "ai wind.json do {\"dynamics\":{\"bones\":\"end\",\"forceX\":null}} --brief",
+        "input": {
+          "bytes": 99,
+          "tokens": 28
+        },
+        "output": {
+          "bytes": 202,
+          "tokens": 63
+        }
+      }
+    ],
+    "fileBytes": {
+      "baked.json": 19224,
+      "wind.json": 35227
+    }
+  },
+  "test": {
+    "command": "node --test --test-concurrency=1 test_ai_dynamics*.mjs test_ai_sliders.mjs test_slider.mjs test_dynamics_groups.mjs test_studio_bone_physics.mjs test_*bake*.mjs test_interop_slider_bones.mjs test_interop_bone*.mjs test_ai_timeline.mjs",
+    "passed": 106
+  },
+  "limits": "修改的是已有约束的静态值。属性键可覆盖该值。重烘区间只限制成片键替换，衔接段不计入核心误差限。回执仅列前三条修改后的静态外力。"
+}

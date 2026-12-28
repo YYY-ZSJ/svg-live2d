@@ -1,0 +1,104 @@
+{
+  "warp": {
+    "maxVertexError": 0,
+    "editedPixelsOver8": 4281,
+    "vsIndependentMax": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unsplitWithin2": true,
+    "vsUnsplit": [
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      }
+    ]
+  },
+  "vertexWeights": {
+    "maxVertexError": 0,
+    "editedPixelsOver8": 3177,
+    "vsIndependentMax": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unsplitWithin2": true,
+    "vsUnsplit": [
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      },
+      {
+        "max": 0,
+        "over2": 0,
+        "over8": 0,
+        "mean": 0
+      }
+    ]
+  }
+}

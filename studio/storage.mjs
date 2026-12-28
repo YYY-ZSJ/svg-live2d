@@ -1,14 +1,15 @@
+import {releaseDocument,scriptJson} from './release-document.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {documentSession} from './model.mjs';
+import {runtimeModel} from './web-runtime.mjs';
 import {writeSelection} from './workspace-selection.mjs';
 export const home=path.dirname(fileURLToPath(import.meta.url));
 const read=name=>fs.readFileSync(path.join(home,name),'utf8');
 // Native modules keep their own scopes, including cycles. The map travels inside the offline document.
-function browserImports(entry) {
-  const imports={}, pending=[entry];
+function addModules(imports,...pending){
   while(pending.length) {
     const name=pending.pop(), key='studio/'+name;
     if(Object.hasOwn(imports,key)) continue;
@@ -26,13 +27,71 @@ function browserImports(entry) {
     });
     imports[key]='data:text/javascript;base64,'+Buffer.from(source).toString('base64');
   }
-  return JSON.stringify({imports});
+  return imports;
 }
-export function pack(model,mode,live=false) {
-  if(!['editor','player'].includes(mode)) throw Error('模式应为 editor 或 player');
-  const json=JSON.stringify(model).replaceAll('<','\\u003c');
-  return read('shell.html').replace('__MODE__',mode).replace('__LIVE__',String(live)).replace('/*__STUDIO_CSS__*/',()=>read('studio.css'))
-    .replace('__PROJECT_JSON__',()=>json).replace('__STUDIO_IMPORTS__',()=>browserImports('ui.mjs'));
+export function browserImports(...entries){
+  return JSON.stringify({imports:addModules({},...entries)});
+}
+const sdkEntries=['web-runtime.mjs','batch-stage.mjs','batch-parallel.mjs','batch-worker.mjs'];
+export const phaserEntries=['phaser-plugin.mjs','phaser-actor.mjs'];
+const pages={release:['release-player.mjs'],scene:['scene-page.mjs'],stream:['stream-page.mjs'],sdk:sdkEntries};
+
+export function outputTemplate(name,entries=[]){
+  const imports=addModules({},...pages[name],...entries);
+  let template=read(name+'.html');
+  if(name==='stream'||name==='scene')template=template.replace('__CSS__',()=>read(name+'.css'));
+  if(name==='stream')template=template.replace('__WORKER__',()=>scriptJson(read('face-worker.js')));
+  const config={template,modules:Object.keys(imports)};
+  if(name==='sdk'&&fs.existsSync(path.join(home,'../LICENSE')))config.license=read('../LICENSE');
+  return {config,imports};
+}
+
+export function exportSdk(model,folder,entries=[]){
+  const {config,imports}=outputTemplate('sdk',entries);
+  const page=releaseDocument(model,config,imports);
+  fs.mkdirSync(folder);
+  for(const key of config.modules){
+    if(!key.startsWith('studio/'))throw Error('运行库包含工作区外部依赖 '+key);
+    const name=key.slice('studio/'.length);
+    fs.copyFileSync(path.join(home,name),path.join(folder,name));
+  }
+  if(config.license)fs.writeFileSync(path.join(folder,'LICENSE'),config.license);
+  fs.writeFileSync(path.join(folder,'model.json'),JSON.stringify(runtimeModel(model)));
+  fs.writeFileSync(path.join(folder,'index.html'),page);
+  return {folder,modules:config.modules.length,entry:'web-runtime.mjs'};
+}
+
+function editorManifest(imports){
+  function include(name,entries){
+    const output=outputTemplate(name,entries);
+    Object.assign(imports,output.imports);
+    return output.config;
+  }
+  const config=include('release');
+  config.scene=include('scene');
+  config.stream=include('stream');
+  config.sdk=include('sdk',phaserEntries);
+  return '<script type="application/json" id="releaseManifest">'+scriptJson(config)+'</script>';
+}
+
+export function pack(model,mode,live=false,extraEditors=[]) {
+  if(!['editor','player','release'].includes(mode))throw Error('模式应为 editor、player 或 release');
+  if(mode==='release'){
+    const {config,imports}=outputTemplate('release');
+    return releaseDocument(model,config,imports);
+  }
+  const editor=mode==='editor',imports={};
+  const manifest=editor?editorManifest(imports):'';
+  addModules(imports,'ui.mjs');
+  if(editor)addModules(imports,'editor-tools.mjs',...extraEditors);
+  const data={
+    MODE:mode,LIVE:String(live),RELEASE_MANIFEST:manifest,
+    PROJECT_JSON:scriptJson(editor?model:{...model,history:{cursor:0,entries:[]}}),
+    STUDIO_IMPORTS:JSON.stringify({imports})
+  };
+  const css=read('studio.css')+(editor?'\n'+read('timeline-sheet.css')+'\n'+read('project-entry.css'):'');
+  return read('shell.html').replace('/*__STUDIO_CSS__*/',()=>css)
+    .replace(/__(MODE|LIVE|RELEASE_MANIFEST|PROJECT_JSON|STUDIO_IMPORTS)__/g,(_,key)=>data[key]);
 }
 export function mutateFile(file,command) {
   const lock=file+'.lock';
@@ -60,6 +119,8 @@ export function mutateFile(file,command) {
     fs.closeSync(fd);fs.rmSync(lock,{force:true});
   }
 }
+
+export function createFile(file,data){replaceFile(file,data,true);}
 
 function replaceFile(file,data,exclusive=false) {
   const tmp=file+'.'+randomUUID()+'.tmp';

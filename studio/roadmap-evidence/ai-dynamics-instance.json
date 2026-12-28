@@ -1,0 +1,176 @@
+{
+  "title": "A08 / S06 · 保留原片段的单次返修，独立主轴覆盖反向循环接缝",
+  "recipe": "examples/ai-ribbon.return.json",
+  "commands": [
+    "node cli.mjs ai examples/ai-ribbon.svgrig.json do examples/ai-ribbon.rig.json --brief --out ribbon.json",
+    "node cli.mjs ai ribbon.json do examples/ai-ribbon.repeat.json --brief --out shared.json",
+    "node cli.mjs ai shared.json do examples/ai-ribbon.return.json --brief",
+    "node cli.mjs ai shared.json do examples/ai-ribbon.return.json --brief --out gust2.json --html gust2.html --player gust2.player.html --sheet gust2.png"
+  ],
+  "method": "返修图层只写入主轴上的选区，原层和原片段结构不变。原始角色仅用仓库缎带样例。新层使用原速，不随源层的后续移动而移动。主轴每秒 480 个基础核验点，附加标记、中点及切换的紧邻时刻。返修峰差按原点和两条等长骨轴测量，单位为 SVG 坐标，覆盖求解及投影结果。衔接段不计入核心核验。边缘检查在主轴选区外向前后各取最近边界和一帧。",
+  "bake": {
+    "id": "gust2",
+    "space": "local",
+    "from": 2.216666666666667,
+    "to": 2.783333333333333,
+    "fps": 30,
+    "checkHz": 480,
+    "tolerance": 0.1,
+    "layer": "fix.return.gust2",
+    "keys": 29,
+    "samples": 314,
+    "holds": 2,
+    "checks": 629,
+    "maxError": 0.06258564,
+    "worst": {
+      "bone": "r3",
+      "time": 2.5114583333333336,
+      "between": true
+    },
+    "refresh": {
+      "range": [
+        2.15,
+        2.85
+      ],
+      "bridgeFrames": 2,
+      "tracks": 1,
+      "instance": {
+        "layer": "return",
+        "clip": "sway",
+        "rate": -1.5,
+        "loop": true,
+        "local": [
+          0.5250000000000001,
+          0.9749999999999996
+        ],
+        "wraps": 1,
+        "clock": "master",
+        "followsSource": false
+      },
+      "beforeError": 16.60298,
+      "beforeWorst": {
+        "bone": "r3",
+        "time": 2.236111111111111,
+        "between": false
+      },
+      "outsideChecks": 4,
+      "outsideError": 0
+    }
+  },
+  "costs": {
+    "encoding": "o200k_base",
+    "previewCmd": {
+      "utf8": 69,
+      "tokens": 17
+    },
+    "applyCmd": {
+      "utf8": 149,
+      "tokens": 38
+    },
+    "recipe": {
+      "utf8": 285,
+      "tokens": 103
+    },
+    "expandedOps": {
+      "utf8": 2837,
+      "tokens": 1272
+    },
+    "trial": {
+      "utf8": 764,
+      "tokens": 262
+    },
+    "saved": {
+      "utf8": 844,
+      "tokens": 301
+    },
+    "baseBytes": 56896,
+    "outputBytes": 62887,
+    "equalNative": true
+  },
+  "costMethod": "已有 shared.json 后试算一次、保存一次。命令按 studio 下相对路径计量，用隔离目录实际执行。配方含行末换行，短回执取原始 UTF-8 输出。另取 --commands 展开为紧凑 ops 后原生重放，动画、绑定、原画和姿态一致。分词仅用于本地检验。",
+  "review": {
+    "times": [
+      2.15,
+      2.236111111111111,
+      2.5114583333333336,
+      2.85
+    ],
+    "pixels": [
+      0,
+      7649,
+      6048,
+      0
+    ],
+    "imageSha256": "20d95e62b18d759e9adeb650dbfd3309081bfe8abc4e36a9d248be37f0a0a297"
+  },
+  "browser": {
+    "times": 112,
+    "changed": 24,
+    "method": "断网重开原播放器、修后编辑页和独立播放器。逐时刻比较实际 SVG 前后顺序、父骨和选区外的末骨。编辑页与独立播放结果一致，撤销到原动作再重做，所测时刻未出现网格翻面。"
+  },
+  "sdk": [
+    {
+      "space": "local",
+      "samples": 196,
+      "peak": 0.05351377331972707,
+      "outside": 0,
+      "moved": 16.42586769506671,
+      "events": 12,
+      "checks": 629,
+      "before": 16.60298,
+      "after": 0.06258564
+    },
+    {
+      "space": "world",
+      "samples": 196,
+      "peak": 0.037512451564945974,
+      "outside": 0,
+      "moved": 16.427458370553087,
+      "events": 12,
+      "checks": 609,
+      "before": 16.61522,
+      "after": 0.04613171
+    }
+  ],
+  "sdkMethod": "test_ai_dynamics_instance.mjs 另行移除所选骨轨作为期望，乱序和切换两侧抽查物理状态、绘序和骨端。世界姿态还加了翻面投影。samples 为重复跳帧次数，peak 为独立重开后抽样最大偏差，before 与 after 为 CLI 计划核验的峰差。正放半速、非零偏移与二次更新另有回归。",
+  "callbacks": {
+    "method": "SDK 使用 onEvent 顺序推进至 0、1.5、2.38、2.5、3.5 秒。修前与修后回调逐项相同。另用正反向事件区间查询核验。",
+    "fields": [
+      "主轴秒",
+      "片段秒",
+      "事件",
+      "原层",
+      "原片段",
+      "方向",
+      "载荷"
+    ],
+    "events": [
+      [0,0,"entry","take-sway","sway",1,null],
+      [0.18,0.18,"tap","take-sway","sway",1,{"force":0.8}],
+      [0.18,0.18,"bright","take-sway","sway",1,null],
+      [1.5,1.5,"exit","take-sway","sway",1,null],
+      [1.5,1.5,"exit","return","sway",-1,null],
+      [2.38,0.18,"tap","return","sway",-1,{"force":0.8}],
+      [2.38,0.18,"bright","return","sway",-1,null],
+      [2.5,0,"entry","return","sway",-1,null],
+      [2.5,1.5,"exit","return","sway",-1,null],
+      [3.38,0.18,"tap","return","sway",-1,{"force":0.8}],
+      [3.38,0.18,"bright","return","sway",-1,null],
+      [3.5,0,"entry","return","sway",-1,null]
+    ]
+  },
+  "precision": {
+    "test": "投影 scaleX 在 0.811 秒设置逆阶跃。起点 0.07 秒使两个相邻主轴时刻落在同一片段时刻，拒绝写入。起点 0.08 秒可分辨，验证切换两侧。",
+    "rejectedAt": 0.8110000000000002,
+    "rejectedError": 28.8,
+    "recoveredAt": [
+      0.811,
+      0.8110000000000002
+    ],
+    "scaleX": [
+      1,
+      0.2
+    ]
+  },
+  "limits": "只接受在所选区间有效、满权覆盖且骨已启用的原生双精度最终姿态层。拒绝其他同骨接管、越界持帧、过密循环及无法表达的边界。修正层独立，不跟随源层变速或移动。"
+}

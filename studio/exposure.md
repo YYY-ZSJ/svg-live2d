@@ -25,6 +25,47 @@ python -X utf8 studio/test_exposure.py ./直边验收 --shape straight
 
 浏览器端调用 `await studio.exposure(rule)` 得到报告，`studio.previewCommand({op:"exposure.apply",candidate:report,note:"确认依据"})` 可在提交前预览。`studio.dispatch` 接收同一命令，`{"op":"exposure.remove","id":"接触ID"}` 移除已确认的补片。命令行检查也可加 `--apply-to ./修正副本.svgrig.json --confirm "确认说明"`，仅在有候选时写出新文件。
 
+## AI 从局部图复核补画
+
+`node studio/cli.mjs exposure --help` 列出参数。在项目根目录运行下面的[印花衣料实例](examples/exposure-evidence/cloth/assistant-review/README.md)。普通检查使用 Studio 的 Python、Playwright 和 Chrome。局部像素比对还使用 NumPy 和 Pillow。
+
+```powershell
+New-Item -ItemType Directory -Path .out -Force | Out-Null
+$cloth = 'studio/examples/exposure-evidence/cloth/assistant-review'
+node studio/cli.mjs exposure "$cloth/input.json" "$cloth/rule.json" .out/held.json --brief
+node studio/cli.mjs exposure "$cloth/input.json" .out/held.json .out/review.json --keep-visible --sheet .out/trial.png --metrics .out/trial.json --reference "$cloth/reference.json" --brief
+```
+
+先看 `trial.png`。这个图案按物件包围框平铺，补全折角会扩大包围框。已确认可见波纹应留在原位置，第二条才选用 `--keep-visible`。检查其他素材时应自行判断花纹该固定还是随形变化。工具不改原稿。
+
+```powershell
+node studio/cli.mjs exposure "$cloth/input.json" .out/review.json --apply-to .out/saved.json --confirm '搭片下两段直边属于同一块印花布，保留露出的波纹位置和上方薄纱。' --reference "$cloth/reference.json" --sheet .out/saved.png --metrics .out/saved-check.json --brief
+node studio/cli.mjs exposure .out/saved.json '@textile' --reference "$cloth/reference.json" --sheet .out/detail.png --sample 6 --brief
+```
+
+- 按帧率检查整段时可写 `"fps":24`，也可用 `"from":0.5,"to":1.5,"fps":24` 指定区间。采样与面板共用导出时钟，包含终点。另列的 `times` 作为补采，时刻去重后再加命名姿态。完整报告保留展开的时间表，可原样用于复核。
+- 接触规则可来自内联 JSON、文件、`-` 标准输入、上一轮完整报告或 `'@接触ID'`。从报告读取规则后会重新采样。若工程指纹或候选已变化，用旧报告直接另存会被拒绝。有歧义的同名接触记录需明确给出规则。
+- `region:[左,上,宽,高]` 取**检查参考姿态的画幅坐标**。参考姿态从各参数默认值开始，叠加规则的 `rest`。`ai find` 按原画几何定位。两者位置相同时可以复用同一个框。默认绑定、骨骼或参数已移动物件时，先在参考姿态取景，不能照抄原画框。刚性变换下，程序把四角转换成后件局部 `roi` 并保存该多边形。非线性网格要直接圈定材料上的 `roi`。两种输入只给一种。
+- `--sheet` 自动取覆盖所有姿态的局部镜头。弯曲网格保守地包含整个网格。可用 `--view X Y W H --width 360` 明确取景及采样宽度。无候选且无对照时展示静止和运动画面。有候选时展示输入和试放。另存时对照临时重开的真实工程。独立完整工程 `--reference` 仅用于同画幅、同姿态的像素比对，需自行确保材料和活动时间一致。
+- `--metrics` 保留静止和所有姿态。`proof.peak` 按输入与独立稿的差异选取。无独立稿时按候选变化量或运动量选取。`proof.residual` 给出修后与独立稿的累计超差像素次。无候选时比较输入和独立稿。`indices` 只列前八个超差样本序号，`worst.index` 可直接传 `--sample` 换图。序号从 0 开始，先排升序时间，再列命名姿态。`maxAt` 是采样图上最大差异处的像素坐标。换图仍测全部样本。指定样本且提供独立稿时，最下行在透明度轮廓上用红色标出超差位置，精确数量以原采样图的统计为准。
+- `light`、`dark`、`alpha` 分别统计白底、黑底、透明度绝对差大于 8/255 的像素，`over8` 是三者并集。`restChanged` 是静止全图被改变的像素数，`proof.restMaximum` 是局部静止画面变化的最大色阶。`missingUnion` 和 `unsupported` 按后件接触网格计数，与成图像素的单位不同。
+- `ok:true` 表示检查运行完成。`candidate:null` 时查看 `withheld` 和缺口数，此时不会写出新工程。报告、证据、指标及另存目标都使用独立的新文件名。旧版 Python 三个位置参数仍可使用，已有报告不会再被覆盖。
+
+## 单条接缝的只读校样
+
+在 `exposure` 加 `--seam`。给两件的 ID、一个窄框和检查时刻即可。选区跟随 `back` 移动，在该件材料坐标里比较静止参考和各个姿态。可直接用刚做完 `pin` 的工程，或复用已确认的轮廓检查条件。运行[换回袖扣支点的实作](examples/exposure-evidence/cloth/assistant-review/joint.md)后可按相同局部区域重查。
+
+```powershell
+'{"front":"sleeve","back":"upper","region":[56,33,10,14],"times":[0,0.5,1]}' | node studio/cli.mjs exposure .out/offset.json - .out/seam.json --seam --sheet .out/gap.png --brief
+node studio/cli.mjs exposure .out/center.json .out/seam.json --seam --sample 1 --reference .out/offset.json --sheet .out/join.png --brief
+node studio/cli.mjs exposure .out/saved.json '@textile' --seam --metrics .out/contour.json --brief
+```
+
+- 前两条独立检查一条袖口。第三条复用上节已保存的印花接触条件。`--seam` 只读，不接受 `--apply-to`、`--keep-visible` 或额外的全局 `--view`。取样长边用 `resolution` 指定，默认 192。`--width` 也可覆盖它，范围为 16 到 1024。
+- `startEmpty` 是参考姿态中两件都没覆盖的网格数。`opened` 是在参考中有覆盖、当前两件叠合后 alpha 不超过 4/255 的格数。若整幅实际合成的 alpha 也不超过 4/255，计为 `transparent`，图上标红。仍有其他绘图的格子计为 `otherPaint`，标橙。另将仍有覆盖但两件叠合的 alpha 降低超过 8/255 的格子计为 `thinner`，标蓝。静止已有的空白不会被报成新增开口。
+- `peak` 先按新增开口格数，再按透底、覆盖减弱和最大透明度降幅选择。`firstLocal` 指向后件局部坐标中首个新增开口格的中心。`--metrics` 保留逐姿态数字。独立对照也按同一后件局部坐标取样，需保留该 ID 与材料坐标系。
+- 颜色提示只反映指定区域的覆盖变化。第三件可能位于缝的上面或下面。是否需要改画，应结合原画和动作意图判断。骨骼接触位置与 IK 误差另用 `ai help audit` 查看。
+
 ## 四种观察结果
 
 在后件局部坐标生成固定采样网格。静止姿态中前件 alpha 至少为 254/255，且当前姿态前件 alpha 至多为 4/255 的单元属于显露检查范围。下表按每个实际采样姿态记录像素。

@@ -1,0 +1,149 @@
+{
+  "case": "loopedDial",
+  "encoding": "o200k_base",
+  "clock": {
+    "revision": 2,
+    "total": 1,
+    "items": [
+      {
+        "kind": "layers",
+        "id": "counter",
+        "clip": "echo",
+        "start": 0.125,
+        "end": 1.875,
+        "enabled": true,
+        "weight": 0.65,
+        "fadeIn": 0.125,
+        "fadeOut": 0.25,
+        "rate": -2,
+        "offset": 0.75,
+        "loop": true,
+        "mode": "add",
+        "fadeCurve": "sine"
+      }
+    ]
+  },
+  "before": {
+    "revision": 2,
+    "columns": [
+      "seconds",
+      "slider.hold"
+    ],
+    "rows": [
+      [
+        0.1173,
+        [
+          0.087975,
+          0.280063,
+          0.719937,
+          0.8
+        ]
+      ],
+      [
+        0.1174,
+        [
+          0.08805,
+          0.279875,
+          0.720125,
+          0.8
+        ]
+      ]
+    ],
+    "sliderFields": [
+      "value",
+      "local",
+      "fraction",
+      "weight"
+    ],
+    "sliderClips": {
+      "hold": "grip"
+    }
+  },
+  "after": {
+    "revision": 3,
+    "columns": [
+      "seconds",
+      "slider.hold"
+    ],
+    "rows": [
+      [
+        0.1173,
+        [
+          0.087975,
+          0.280063,
+          0.719937,
+          0.65
+        ]
+      ],
+      [
+        0.1174,
+        [
+          0.08805,
+          0.279875,
+          0.720125,
+          0.65
+        ]
+      ]
+    ],
+    "sliderFields": [
+      "value",
+      "local",
+      "fraction",
+      "weight"
+    ],
+    "sliderClips": {
+      "hold": "grip"
+    }
+  },
+  "count": {
+    "calls": 5,
+    "uiActions": 0,
+    "inputBytes": 668,
+    "outputBytes": 907,
+    "inputTokens": 225,
+    "outputTokens": 341,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 84,
+        "outputBytes": 150,
+        "inputTokens": 26,
+        "outputTokens": 56,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 86,
+        "outputBytes": 235,
+        "inputTokens": 25,
+        "outputTokens": 86,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 112,
+        "outputBytes": 226,
+        "inputTokens": 43,
+        "outputTokens": 89,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 275,
+        "outputBytes": 68,
+        "inputTokens": 88,
+        "outputTokens": 21,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 111,
+        "outputBytes": 228,
+        "inputTokens": 43,
+        "outputTokens": 89,
+        "rawSVGPaths": 0
+      }
+    ]
+  }
+}

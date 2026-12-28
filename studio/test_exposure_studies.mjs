@@ -4,6 +4,18 @@ import {documentSession} from './model.mjs';
 import {blankProject} from './project-settings.mjs';
 import {checkStudyTargets,exposureSamples} from './exposure-studies.mjs';
 import {limitPoses} from './exposure-range.mjs';
+import {prepareArea} from './exposure-area.mjs';
+
+test('contact checks share export timing, include the endpoint and retain extra samples',()=>{
+  const input={from:.25,to:.8,fps:4,times:[.6,.5],poses:{left:{angle:-4}}};
+  const result=prepareArea(input,1),samples=exposureSamples(result,{});
+  assert.deepEqual(samples.slice(0,-1).map(s=>s.time),[.25,.5,.6,.75,.8]);
+  assert.deepEqual(samples.at(-1),{name:'left',pose:{angle:-4}});
+  assert.deepEqual(input.times,[.6,.5]);
+  assert.equal(result.fps,undefined);
+  assert.throws(()=>prepareArea({from:.5},1),/fps/);
+  assert.throws(()=>prepareArea({...input,to:2},1),/帧率/);
+});
 
 function scene(){
   const model=blankProject('Garment',32,32);

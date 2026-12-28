@@ -1,3 +1,5 @@
+import {sineFade} from './motion-channel-mix.mjs';
+
 // Transport intervals use elapsed seconds before the master clock wraps.
 const compare=(a,b)=>Math.abs(a-b)<=8*Number.EPSILON*Math.max(1,Math.abs(a),Math.abs(b))?0:Math.sign(a-b);
 const integerEdge=n=>compare(n,Math.round(n))===0?Math.round(n):n;
@@ -5,10 +7,12 @@ const limit=10000;
 const tooMany=()=>{throw Error('事件查询超出单次 10000 个，按较短时间段查询');};
 
 // Find all instances of a clip key in a restricted section of one layer.
-function clipHits(layer,key,duration,low,high,visit) {
+export function clipHits(layer,key,clip,low,high,visit) {
+  const {duration,mix}=clip;
   const threshold=layer.eventMinWeight??0;
   if(!layer.enabled||!layer.weight||threshold>layer.weight)return;
-  const fraction=threshold/layer.weight;
+  const ratio=threshold/layer.weight;
+  const fraction=mix||layer.fadeCurve==='sine'?Math.acos(1-2*ratio)/Math.PI:ratio;
   low=Math.max(low,layer.start+layer.fadeIn*fraction);
   high=Math.min(high,layer.end-layer.fadeOut*fraction);
   if(compare(low,high)>0)return;
@@ -21,6 +25,10 @@ function clipHits(layer,key,duration,low,high,visit) {
     const n=layer.rate>0?first+pass:last-pass;
     let t=layer.start+(key.time+n*duration-layer.offset)/layer.rate;
     if(compare(t,low)<0||compare(t,high)>0)continue;
+    if(mix&&threshold>0){
+      const weight=layer.weight*sineFade(t-layer.start,layer.fadeIn)*sineFade(layer.end-t,layer.fadeOut);
+      if(compare(weight,threshold)<0)continue;
+    }
     const atEntry=compare(t,layer.start)===0,atExit=compare(t,layer.end)===0;
     if(atEntry){if(compare(key.time,layer.offset)!==0)continue;t=layer.start;}
     if(atExit){
@@ -40,7 +48,7 @@ export function firstEventTime(model,clipId,id) {
   if(!clipId)return key.time;
   let first=Infinity;
   for(const layer of a.layers??[])if(layer.clip===clipId){
-    clipHits(layer,key,clip.duration,layer.start,layer.end,t=>{first=Math.min(first,t);return false;});
+    clipHits(layer,key,clip,layer.start,layer.end,t=>{first=Math.min(first,t);return false;});
   }
   if(!Number.isFinite(first))throw Error('该事件未排入可触发的混合层');
   return first;
@@ -70,10 +78,10 @@ export function motionEventsBetween(model,from,to,{includeStart=false}={}) {
     for(const key of clip.events??[]){
       if(last-first>limit+1){
         // Avoid enumerating huge intervals even when this key never occurs in the active range.
-        let reachable=false;clipHits(layer,key,clip.duration,layer.start,layer.end,()=>{reachable=true;return false;});
+        let reachable=false;clipHits(layer,key,clip,layer.start,layer.end,()=>{reachable=true;return false;});
         if(reachable)tooMany();continue;
       }
-      for(let c=first;c<=last;c++)clipHits(layer,key,clip.duration,low-c*D,high-c*D,(t,edge)=>add(c,t,key,clip,layer,i+1,edge));
+      for(let c=first;c<=last;c++)clipHits(layer,key,clip,low-c*D,high-c*D,(t,edge)=>add(c,t,key,clip,layer,i+1,edge));
     }
   }
   out.sort((x,y)=>compare(x.elapsed,y.elapsed)||x.cycle-y.cycle||x.rank-y.rank||x.edge-y.edge);

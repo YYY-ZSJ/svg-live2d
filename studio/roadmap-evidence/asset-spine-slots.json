@@ -1,0 +1,464 @@
+{
+  "scope": "X02 · 共享网格袖套换帧、皮肤替换、短暂隐藏、附件键、绘序和分骨修形",
+  "run": "从仓库根目录按 studio/examples/ai-bake-slots.md 运行。外部读取器只供独立核对，Studio 不加载它们。",
+  "fixture": {
+    "file": "test_interop_slot_fixture.mjs",
+    "source": "pulseScene()",
+    "duration": 3,
+    "slots": 2,
+    "event": "0.375 秒的 hit，整数 3。原生事件键 ID 在导回时重新生成。",
+    "layers": "spark 两周换帧循环、turn 调整绘序、veil 双槽淡入淡出和空附件",
+    "nativeBefore": {
+      "duration": 2.5,
+      "step": "1/240s，含首尾",
+      "samples": 601,
+      "anyMismatch": 407,
+      "firstMismatch": 0.25,
+      "expected": "spark04",
+      "actual": "spark03"
+    },
+    "nativeAfter": {
+      "duration": 3,
+      "step": "1/240s 和切换前后相邻的单精度时刻",
+      "outfits": 2,
+      "anyMismatch": 0
+    }
+  },
+  "outputSha256": {
+    "old.spine.json": "9cb6cf888b54eda6f0d01f8bc7c1b8f94e025fa1b6d254de7c624bf1616a9c09",
+    "take.spine.json": "9e0de97837714ed3b562e8dce66f0f1137ad9990a45505ae02ecb1ed57e8df74"
+  },
+  "tests": [
+    {
+      "cmd": "node --test --test-concurrency=1 test_interop*.mjs test_bake*.mjs test_ai_weights*.mjs test_motion*.mjs test_spine*.mjs test_parameter*.mjs test_skeleton_path.mjs test_ik_keys.mjs",
+      "passed": 173,
+      "failed": 0
+    },
+    {
+      "cmd": "python -B -X utf8 -m unittest -v test_interop_asset_cli",
+      "passed": 13,
+      "failed": 0
+    }
+  ],
+  "sweep": {
+    "test": "test_interop_slot_layers.mjs",
+    "seed": 1349,
+    "cases": 96,
+    "accepted": 63,
+    "refused": 33,
+    "checks": 35431,
+    "collision": 33,
+    "reordered": 0,
+    "mismatch": 0
+  },
+  "extended": {
+    "cmd": "node test_interop_slot_layers.mjs --extended",
+    "seed": 1349,
+    "cases": 1200,
+    "accepted": 904,
+    "refused": 296,
+    "checks": 500347,
+    "collision": 293,
+    "reordered": 3,
+    "mismatch": 0
+  },
+  "parameterRename": {
+    "test": "test_parameter_constraint_references.mjs",
+    "samples": 73,
+    "old": {
+      "constraints": 0,
+      "wrong": 73,
+      "maxTip": 21.54847307775055,
+      "maxDistance": 21.6
+    },
+    "corrected": {
+      "constraints": 4,
+      "wrong": 0,
+      "maxTip": 0,
+      "maxDistance": 0
+    }
+  },
+  "combined": {
+    "test": "test_interop_slot_layers.mjs",
+    "sourceTimes": [
+      0.300000001,
+      0.300000003
+    ],
+    "singleTick": 0.30000001192092896,
+    "oldMaxError": 10,
+    "tolerance": 0.0001,
+    "note": "换图与绘序分别测试。相隔 2 ns 的修形阶跃合并会丢中间姿态，两种先后都已拒写。同刻保持通过，反向保持在写出后提前的情况拒写。"
+  },
+  "browser": {
+    "note": "Studio 的 AI see 按同一矩形复核主轴和重开工程。上排原主轴，下排重开。仅保留本机校样。",
+    "checks": [
+      {
+        "file": "old.json",
+        "compare": "short.json",
+        "region": [
+          44,
+          44,
+          94,
+          60
+        ],
+        "times": [
+          0.25,
+          0.625,
+          0.95,
+          1,
+          1.375,
+          2.25
+        ],
+        "pixelsPerFrame": 112560,
+        "changedPixels": [
+          66237,
+          0,
+          62703,
+          63378,
+          57839,
+          59472
+        ],
+        "peakAt": 0.25,
+        "sheet": "only-mesh.png",
+        "sha256": "c50a9396ae59b45834c15fdeb54f5098f997fb8ae9509e94247c13250d93f235"
+      },
+      {
+        "file": "replay.json",
+        "compare": "pulse.json",
+        "region": [
+          44,
+          44,
+          94,
+          60
+        ],
+        "times": [
+          0.25,
+          0.625,
+          0.95,
+          1,
+          1.375,
+          2.25
+        ],
+        "pixelsPerFrame": 112560,
+        "changedPixels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peakAt": null,
+        "sheet": "slots.png",
+        "sha256": "c5a8b5737aec9a04dd41050ce4e96824737bc38ffb78bd39f8028136251b23fc"
+      }
+    ]
+  },
+  "method": "两版本地读取器分别按 960 Hz 含首尾及输出附件和绘序键的单精度相邻时刻，逐套装读取真实附件 path 或空值、绘序和事件。每次跳转先重置，连续播放只在首帧重置。比较两侧均可见且相同的加权网格顶点。顶点误差为世界坐标换算至 Studio 画布单位的欧氏距离峰值。",
+  "compare": "node interop-reader-slots.mjs <本地读取器目录>/dist/iife/spine-core.js",
+  "readers": [
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890",
+      "skins": [
+        "default",
+        "special"
+      ],
+      "withoutSlots": {
+        "samples": 4916,
+        "sleeveMismatch": 3330,
+        "badgeMismatch": 728,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 6344,
+        "maxWorldError": 0.000012928543621197581
+      },
+      "mixed": {
+        "samples": 5902,
+        "sleeveMismatch": 0,
+        "badgeMismatch": 0,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 15832,
+        "maxWorldError": 0.000012138661889849258
+      },
+      "continuous": {
+        "samples": 5902,
+        "sleeveMismatch": 0,
+        "badgeMismatch": 0,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 15832,
+        "maxWorldError": 0.000012138661889849258
+      },
+      "reopened": {
+        "samples": 5902,
+        "sleeveMismatch": 0,
+        "badgeMismatch": 0,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 15832,
+        "maxWorldError": 0.000012138661889849258
+      }
+    },
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66",
+      "skins": [
+        "default",
+        "special"
+      ],
+      "withoutSlots": {
+        "samples": 4916,
+        "sleeveMismatch": 3330,
+        "badgeMismatch": 728,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 6344,
+        "maxWorldError": 0.000012928543621197581
+      },
+      "mixed": {
+        "samples": 5902,
+        "sleeveMismatch": 0,
+        "badgeMismatch": 0,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 15832,
+        "maxWorldError": 0.000012138661889849258
+      },
+      "continuous": {
+        "samples": 5902,
+        "sleeveMismatch": 0,
+        "badgeMismatch": 0,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 15832,
+        "maxWorldError": 0.000012138661889849258
+      },
+      "reopened": {
+        "samples": 5902,
+        "sleeveMismatch": 0,
+        "badgeMismatch": 0,
+        "orderMismatch": 0,
+        "eventMismatch": 0,
+        "vertices": 15832,
+        "maxWorldError": 0.000012138661889849258
+      }
+    }
+  ],
+  "bake": {
+    "from": 0,
+    "to": 3,
+    "fps": 30,
+    "tolerance": 0.0002,
+    "targets": 1,
+    "keys": 42,
+    "samples": 1469,
+    "added": 0,
+    "firstError": 0.00001874999972060323,
+    "maxError": 0.00001874999972060323,
+    "checks": 5873,
+    "target": "SpineSkin.sleeve.band",
+    "time": 2.5e-7,
+    "snapped": 0,
+    "maxShift": 0,
+    "rawMaxError": 0.00001874999972060323,
+    "rawTime": 2.5e-7,
+    "rawTarget": "SpineSkin.sleeve.band",
+    "switchChecks": 58,
+    "switchMaxError": 0.000009667652317107022,
+    "unit": "local",
+    "orderSnapped": 0,
+    "orderMaxShift": 0,
+    "orderChecks": 114,
+    "orderKeys": 4,
+    "slotTargets": 2,
+    "slotKeys": 33,
+    "slotChecks": 1458,
+    "slotSnapped": 9,
+    "slotEarlier": 0,
+    "slotMaxShift": 1.1920928932873665e-7,
+    "slotSourceTime": 1.1875000000000002,
+    "slotSnappedTime": 1.1875001192092896,
+    "slotWorst": "sleeve",
+    "clock": "float32"
+  },
+  "nominal24": {
+    "from": 0,
+    "to": 2,
+    "slotTargets": 1,
+    "slotKeys": 49,
+    "slotChecks": 2413,
+    "slotSnapped": 48,
+    "slotEarlier": 32,
+    "slotMaxShift": 7.943119317843639e-8,
+    "slotSourceTime": 1.0833333332916668,
+    "slotSnappedTime": 1.0833332538604736,
+    "slotWorst": "badge",
+    "clock": "float32"
+  },
+  "cost": "每条命令按 node ../../../../studio/cli.mjs asset 加参数和 LF，选项每次经标准输入传紧凑 JSON 和 LF。回执计标准输出和错误流。词表 o200k_base 只在验证环境使用。夹具和校样命令另计，映射文件单列。",
+  "cli": {
+    "options": {
+      "animation": "take",
+      "bake": {
+        "slots": true,
+        "orders": true,
+        "deforms": true,
+        "tolerance": 0.0002,
+        "snapSteps": true
+      }
+    },
+    "calls": 5,
+    "records": [
+      {
+        "args": "pulse.json clips loop",
+        "input": {
+          "bytes": 60,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 195,
+          "tokens": 61
+        }
+      },
+      {
+        "args": "plan-export pulse.json spine --stdin issues",
+        "input": {
+          "bytes": 190,
+          "tokens": 52
+        },
+        "output": {
+          "bytes": 437,
+          "tokens": 132
+        }
+      },
+      {
+        "args": "export pulse.json spine take.spine.json --stdin",
+        "input": {
+          "bytes": 194,
+          "tokens": 54
+        },
+        "output": {
+          "bytes": 1174,
+          "tokens": 413
+        }
+      },
+      {
+        "args": "import art.json take.spine.json replay.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 293,
+          "tokens": 104
+        }
+      },
+      {
+        "args": "replay.json clips take",
+        "input": {
+          "bytes": 61,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 207,
+          "tokens": 64
+        }
+      }
+    ],
+    "separateMapFile": {
+      "bytes": 318,
+      "tokens": 111
+    },
+    "issues": {
+      "topic": "issues",
+      "matched": 3,
+      "offset": 0,
+      "rows": [
+        {
+          "issue": "单精度时钟对齐 9 次附件切换，其中提前 0 次，最大偏移 1.1920928932873665e-7 秒，槽位 sleeve"
+        },
+        {
+          "issue": "take/hit 的原生事件键 ID 在导回时重新生成"
+        },
+        {
+          "issue": "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+        }
+      ],
+      "format": "spine-4.2",
+      "ready": true,
+      "bytes": 9444,
+      "issues": 3
+    },
+    "reopened": {
+      "format": "studio",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "id": "SpineClip.take",
+          "label": "take",
+          "duration": 3,
+          "tracks": 2,
+          "properties": 2,
+          "events": 1,
+          "orderKeys": 4,
+          "deformKeys": 42,
+          "attachmentKeys": 33
+        }
+      ]
+    },
+    "input": {
+      "bytes": 596,
+      "tokens": 155
+    },
+    "output": {
+      "bytes": 2306,
+      "tokens": 774
+    },
+    "bytes": {
+      "pulse.json": 25670,
+      "take.spine.json": 9444,
+      "replay.json": 53971
+    }
+  },
+  "failures": {
+    "strict": {
+      "message": "槽位「sleeve」切换 1.1875000000000002 秒需要延迟到单精度时刻 1.1875001192092896",
+      "at": "asset.options.bake.snapSteps",
+      "hint": "可显式设 bake.snapSteps:true 后核对槽位「sleeve」偏移与事件"
+    },
+    "oldClock": {
+      "message": "单精度时钟无法分离两个切换时刻 2.9999988079071045、3"
+    },
+    "event": {
+      "message": "槽位「sleeve」切换 0.374999999 与事件 hit @ 0.375 的先后在单精度下改变",
+      "at": "asset.options.bake.slots",
+      "hint": "请分开事件和槽位「sleeve」切换后再导出"
+    },
+    "order": {
+      "message": "槽位「sleeve」 0.187499999 秒与绘序 0.1875 秒的先后在单精度下改变",
+      "at": "asset.options.bake.slots",
+      "hint": "请分开两个切换，或在主轴同一时刻切换"
+    },
+    "flash": {
+      "message": "单精度时钟无法分离 0.300000002 秒附近的两次槽位「sleeve」切换",
+      "at": "asset.options.bake.slots",
+      "hint": "请拉开槽位「sleeve」切换时间，不能丢弃中间状态"
+    },
+    "pair": {
+      "message": "槽位「badge」 0.300000002 秒与槽位「sleeve」 0.300000001 秒的先后在单精度下改变",
+      "at": "asset.options.bake.slots",
+      "hint": "请分开两个切换，或在主轴同一时刻切换"
+    },
+    "overlap": {
+      "message": "sleeve 的附件参数 SpineSlot.sleeve 在主轴 0.06249999999999999 秒附近循环取值或有多项同时连续变化",
+      "at": "asset.options.bake.slots",
+      "hint": "请错开连续淡变，或先将该槽位换装转为 slot 直接附件键"
+    }
+  }
+}

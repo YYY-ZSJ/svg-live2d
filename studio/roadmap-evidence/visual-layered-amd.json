@@ -1,0 +1,3459 @@
+[
+  {
+    "name": "banner",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 59,
+      "triangles": 56,
+      "uploadBytes": 1536,
+      "vertexUploadBytes": 1308,
+      "fullVertexBytes": 2124,
+      "bufferBytes": 21916,
+      "drawCalls": 1,
+      "textureBytes": 12664320,
+      "textures": 1,
+      "textureScale": 3.375,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.28512586805555556,
+      "strong": 0.00271412037037037,
+      "alphaMAE": 0.18095871913580247,
+      "alphaStrong": 0.0007523148148148148
+    },
+    "frames": [
+      {
+        "mae": 0.24640335648148148,
+        "strong": 0.0009201388888888889,
+        "alphaMAE": 0.1287403549382716,
+        "alphaStrong": 0.0001388888888888889
+      },
+      {
+        "mae": 0.2828370949074074,
+        "strong": 0.0025733024691358027,
+        "alphaMAE": 0.17901234567901234,
+        "alphaStrong": 0.0007040895061728395
+      },
+      {
+        "mae": 0.2835595100308642,
+        "strong": 0.00265625,
+        "alphaMAE": 0.18095871913580247,
+        "alphaStrong": 0.0007523148148148148
+      },
+      {
+        "mae": 0.27595823688271603,
+        "strong": 0.002243441358024691,
+        "alphaMAE": 0.15967399691358025,
+        "alphaStrong": 0.00040316358024691356
+      },
+      {
+        "mae": 0.2822405478395062,
+        "strong": 0.002536651234567901,
+        "alphaMAE": 0.16489583333333332,
+        "alphaStrong": 0.0004571759259259259
+      },
+      {
+        "mae": 0.2800684799382716,
+        "strong": 0.002368827160493827,
+        "alphaMAE": 0.16197723765432098,
+        "alphaStrong": 0.00044367283950617285
+      },
+      {
+        "mae": 0.28512586805555556,
+        "strong": 0.00271412037037037,
+        "alphaMAE": 0.18095871913580247,
+        "alphaStrong": 0.0007523148148148148
+      },
+      {
+        "mae": 0.2826610725308642,
+        "strong": 0.002521219135802469,
+        "alphaMAE": 0.16489583333333332,
+        "alphaStrong": 0.0004571759259259259
+      },
+      {
+        "mae": 0.24640335648148148,
+        "strong": 0.0009201388888888889,
+        "alphaMAE": 0.1287403549382716,
+        "alphaStrong": 0.0001388888888888889
+      }
+    ]
+  },
+  {
+    "name": "banner",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 11001,
+      "triangles": 5370,
+      "uploadBytes": 453360,
+      "vertexUploadBytes": 421248,
+      "fullVertexBytes": 396036,
+      "bufferBytes": 696392,
+      "drawCalls": 1,
+      "textureBytes": 12664320,
+      "textures": 1,
+      "textureScale": 3.375,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 1.4697405478395063,
+      "strong": 0.013138503086419753,
+      "alphaMAE": 0.9798726851851852,
+      "alphaStrong": 0.00501929012345679
+    },
+    "frames": [
+      {
+        "mae": 1.4595828510802469,
+        "strong": 0.012982253086419752,
+        "alphaMAE": 0.9797164351851851,
+        "alphaStrong": 0.004911265432098765
+      },
+      {
+        "mae": 1.455935088734568,
+        "strong": 0.012814429012345679,
+        "alphaMAE": 0.9750289351851852,
+        "alphaStrong": 0.004805169753086419
+      },
+      {
+        "mae": 1.4697405478395063,
+        "strong": 0.013138503086419753,
+        "alphaMAE": 0.9798726851851852,
+        "alphaStrong": 0.004959490740740741
+      },
+      {
+        "mae": 1.4657764274691358,
+        "strong": 0.01304591049382716,
+        "alphaMAE": 0.9717052469135803,
+        "alphaStrong": 0.00501929012345679
+      },
+      {
+        "mae": 1.4652690972222222,
+        "strong": 0.012993827160493828,
+        "alphaMAE": 0.9689776234567902,
+        "alphaStrong": 0.004963348765432099
+      },
+      {
+        "mae": 1.4658429783950617,
+        "strong": 0.012961033950617283,
+        "alphaMAE": 0.9723726851851852,
+        "alphaStrong": 0.004812885802469136
+      },
+      {
+        "mae": 1.4682952353395062,
+        "strong": 0.013080632716049383,
+        "alphaMAE": 0.9780979938271605,
+        "alphaStrong": 0.00492091049382716
+      },
+      {
+        "mae": 1.4669782021604938,
+        "strong": 0.013061342592592593,
+        "alphaMAE": 0.9717920524691358,
+        "alphaStrong": 0.005017361111111111
+      },
+      {
+        "mae": 1.4595828510802469,
+        "strong": 0.012982253086419752,
+        "alphaMAE": 0.9797164351851851,
+        "alphaStrong": 0.004911265432098765
+      }
+    ]
+  },
+  {
+    "name": "sleeve",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 47,
+      "triangles": 32,
+      "uploadBytes": 612,
+      "vertexUploadBytes": 612,
+      "fullVertexBytes": 1692,
+      "bufferBytes": 2040,
+      "drawCalls": 1,
+      "textureBytes": 14002560,
+      "textures": 1,
+      "textureScale": 6.75,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.10912953317901235,
+      "strong": 0.0008719135802469135,
+      "alphaMAE": 0.00011574074074074075,
+      "alphaStrong": 0.0000019290123456790124
+    },
+    "frames": [
+      {
+        "mae": 0.09259114583333333,
+        "strong": 0.00036651234567901237,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.0950072337962963,
+        "strong": 0.0005381944444444444,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.10912953317901235,
+        "strong": 0.0008719135802469135,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.10497347608024692,
+        "strong": 0.0007523148148148148,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.10156442901234568,
+        "strong": 0.0007156635802469136,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.09259114583333333,
+        "strong": 0.00036651234567901237,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      }
+    ]
+  },
+  {
+    "name": "sleeve",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 1410,
+      "triangles": 960,
+      "uploadBytes": 22620,
+      "vertexUploadBytes": 18360,
+      "fullVertexBytes": 50760,
+      "bufferBytes": 61200,
+      "drawCalls": 1,
+      "textureBytes": 14002560,
+      "textures": 1,
+      "textureScale": 6.75,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.9457614776234567,
+      "strong": 0.004579475308641975,
+      "alphaMAE": 0.5003240740740741,
+      "alphaStrong": 0.00014274691358024693
+    },
+    "frames": [
+      {
+        "mae": 0.9457614776234567,
+        "strong": 0.004477237654320987,
+        "alphaMAE": 0.4994733796296296,
+        "alphaStrong": 0.00013695987654320987
+      },
+      {
+        "mae": 0.9446826774691358,
+        "strong": 0.004558256172839506,
+        "alphaMAE": 0.5003240740740741,
+        "alphaStrong": 0.00014274691358024693
+      },
+      {
+        "mae": 0.945183738425926,
+        "strong": 0.004579475308641975,
+        "alphaMAE": 0.49949845679012345,
+        "alphaStrong": 0.00013117283950617284
+      },
+      {
+        "mae": 0.9457547260802469,
+        "strong": 0.004473379629629629,
+        "alphaMAE": 0.4994733796296296,
+        "alphaStrong": 0.00013695987654320987
+      },
+      {
+        "mae": 0.9451388888888889,
+        "strong": 0.004573688271604938,
+        "alphaMAE": 0.49949652777777775,
+        "alphaStrong": 0.00013117283950617284
+      },
+      {
+        "mae": 0.9457614776234567,
+        "strong": 0.004477237654320987,
+        "alphaMAE": 0.4994733796296296,
+        "alphaStrong": 0.00013695987654320987
+      }
+    ]
+  },
+  {
+    "name": "projection",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 47,
+      "triangles": 32,
+      "uploadBytes": 612,
+      "vertexUploadBytes": 612,
+      "fullVertexBytes": 1692,
+      "bufferBytes": 2040,
+      "drawCalls": 1,
+      "textureBytes": 14002560,
+      "textures": 1,
+      "textureScale": 6.75,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.11140673225308642,
+      "strong": 0.0008236882716049382,
+      "alphaMAE": 0.004054783950617284,
+      "alphaStrong": 0.000021219135802469135
+    },
+    "frames": [
+      {
+        "mae": 0.09493778935185185,
+        "strong": 0.0005594135802469136,
+        "alphaMAE": 0.00037229938271604937,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.08644965277777777,
+        "strong": 0.0004880401234567901,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.09677758487654321,
+        "strong": 0.000628858024691358,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.11140673225308642,
+        "strong": 0.0008236882716049382,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.10556037808641976,
+        "strong": 0.0007947530864197531,
+        "alphaMAE": 0.004054783950617284,
+        "alphaStrong": 0.000021219135802469135
+      },
+      {
+        "mae": 0.1040649112654321,
+        "strong": 0.0007098765432098765,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.09248505015432099,
+        "strong": 0.00046103395061728396,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      }
+    ]
+  },
+  {
+    "name": "projection",
+    "count": 10,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 10,
+      "vertices": 470,
+      "triangles": 320,
+      "uploadBytes": 7500,
+      "vertexUploadBytes": 6120,
+      "fullVertexBytes": 16920,
+      "bufferBytes": 20400,
+      "drawCalls": 1,
+      "textureBytes": 14002560,
+      "textures": 1,
+      "textureScale": 6.75,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.44981963734567904,
+      "strong": 0.0018923611111111112,
+      "alphaMAE": 0.22095871913580248,
+      "alphaStrong": 0.00004050925925925926
+    },
+    "frames": [
+      {
+        "mae": 0.4449744405864198,
+        "strong": 0.001878858024691358,
+        "alphaMAE": 0.22095871913580248,
+        "alphaStrong": 0.00004050925925925926
+      },
+      {
+        "mae": 0.44501880787037035,
+        "strong": 0.0018325617283950616,
+        "alphaMAE": 0.22058256172839505,
+        "alphaStrong": 0.000028935185185185186
+      },
+      {
+        "mae": 0.4474787808641975,
+        "strong": 0.0018171296296296297,
+        "alphaMAE": 0.2202025462962963,
+        "alphaStrong": 0.000027006172839506174
+      },
+      {
+        "mae": 0.44981963734567904,
+        "strong": 0.001851851851851852,
+        "alphaMAE": 0.2205979938271605,
+        "alphaStrong": 0.000027006172839506174
+      },
+      {
+        "mae": 0.4495442708333333,
+        "strong": 0.0018537808641975308,
+        "alphaMAE": 0.22050733024691357,
+        "alphaStrong": 0.000027006172839506174
+      },
+      {
+        "mae": 0.44860918209876544,
+        "strong": 0.0018441358024691358,
+        "alphaMAE": 0.2209182098765432,
+        "alphaStrong": 0.00003279320987654321
+      },
+      {
+        "mae": 0.4488884066358025,
+        "strong": 0.0018923611111111112,
+        "alphaMAE": 0.22035493827160493,
+        "alphaStrong": 0.0000308641975308642
+      }
+    ]
+  },
+  {
+    "name": "elbow",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 193,
+      "triangles": 254,
+      "uploadBytes": 2376,
+      "vertexUploadBytes": 2364,
+      "fullVertexBytes": 6948,
+      "bufferBytes": 8628,
+      "drawCalls": 1,
+      "textureBytes": 10908900,
+      "textures": 1,
+      "textureScale": 7.788461538461538,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.1530025077160494,
+      "strong": 0.0010378086419753087,
+      "alphaMAE": 0.11135223765432099,
+      "alphaStrong": 0.0004224537037037037
+    },
+    "frames": [
+      {
+        "mae": 0.14926697530864197,
+        "strong": 0.0009780092592592592,
+        "alphaMAE": 0.11135223765432099,
+        "alphaStrong": 0.00038194444444444446
+      },
+      {
+        "mae": 0.14650800540123457,
+        "strong": 0.0010378086419753087,
+        "alphaMAE": 0.10985339506172839,
+        "alphaStrong": 0.0004224537037037037
+      },
+      {
+        "mae": 0.13405140817901234,
+        "strong": 0.0008699845679012346,
+        "alphaMAE": 0.1007542438271605,
+        "alphaStrong": 0.00034722222222222224
+      },
+      {
+        "mae": 0.1530025077160494,
+        "strong": 0.0009722222222222222,
+        "alphaMAE": 0.1103221450617284,
+        "alphaStrong": 0.00036651234567901237
+      },
+      {
+        "mae": 0.1258179012345679,
+        "strong": 0.0007310956790123457,
+        "alphaMAE": 0.09713348765432099,
+        "alphaStrong": 0.00033179012345679014
+      },
+      {
+        "mae": 0.14926697530864197,
+        "strong": 0.0009780092592592592,
+        "alphaMAE": 0.11135223765432099,
+        "alphaStrong": 0.00038194444444444446
+      }
+    ]
+  },
+  {
+    "name": "elbow",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 5790,
+      "triangles": 7620,
+      "uploadBytes": 115128,
+      "vertexUploadBytes": 70920,
+      "fullVertexBytes": 208440,
+      "bufferBytes": 258840,
+      "drawCalls": 1,
+      "textureBytes": 10908900,
+      "textures": 1,
+      "textureScale": 7.788461538461538,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.729263599537037,
+      "strong": 0.006657021604938271,
+      "alphaMAE": 0.617914737654321,
+      "alphaStrong": 0.0025810185185185185
+    },
+    "frames": [
+      {
+        "mae": 0.7292283950617284,
+        "strong": 0.006657021604938271,
+        "alphaMAE": 0.6179012345679012,
+        "alphaStrong": 0.0025810185185185185
+      },
+      {
+        "mae": 0.7292631172839507,
+        "strong": 0.006657021604938271,
+        "alphaMAE": 0.6178935185185185,
+        "alphaStrong": 0.0025810185185185185
+      },
+      {
+        "mae": 0.729263599537037,
+        "strong": 0.006657021604938271,
+        "alphaMAE": 0.617914737654321,
+        "alphaStrong": 0.0025810185185185185
+      },
+      {
+        "mae": 0.729248649691358,
+        "strong": 0.006653163580246913,
+        "alphaMAE": 0.617914737654321,
+        "alphaStrong": 0.0025810185185185185
+      },
+      {
+        "mae": 0.729194637345679,
+        "strong": 0.006657021604938271,
+        "alphaMAE": 0.6179070216049383,
+        "alphaStrong": 0.0025810185185185185
+      },
+      {
+        "mae": 0.7292283950617284,
+        "strong": 0.006657021604938271,
+        "alphaMAE": 0.6179012345679012,
+        "alphaStrong": 0.0025810185185185185
+      }
+    ]
+  },
+  {
+    "name": "garb",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 64,
+      "triangles": 50,
+      "uploadBytes": 3996,
+      "vertexUploadBytes": 3984,
+      "fullVertexBytes": 5376,
+      "bufferBytes": 12504,
+      "drawCalls": 1,
+      "textureBytes": 8928400,
+      "textures": 1,
+      "textureScale": 2.53125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.15807339891975308,
+      "strong": 0.0010358796296296297,
+      "alphaMAE": 0.15365162037037036,
+      "alphaStrong": 0.0007156635802469136
+    },
+    "frames": [
+      {
+        "mae": 0.15740933641975308,
+        "strong": 0.0010358796296296297,
+        "alphaMAE": 0.15365162037037036,
+        "alphaStrong": 0.0007156635802469136
+      },
+      {
+        "mae": 0.15008246527777777,
+        "strong": 0.000777391975308642,
+        "alphaMAE": 0.15069251543209877,
+        "alphaStrong": 0.0005729166666666667
+      },
+      {
+        "mae": 0.15722077546296295,
+        "strong": 0.0007658179012345679,
+        "alphaMAE": 0.14908757716049384,
+        "alphaStrong": 0.0006057098765432098
+      },
+      {
+        "mae": 0.1486549961419753,
+        "strong": 0.000939429012345679,
+        "alphaMAE": 0.13214891975308643,
+        "alphaStrong": 0.0006230709876543209
+      },
+      {
+        "mae": 0.14828269675925926,
+        "strong": 0.0008468364197530865,
+        "alphaMAE": 0.14408564814814814,
+        "alphaStrong": 0.0006481481481481481
+      },
+      {
+        "mae": 0.15807339891975308,
+        "strong": 0.000783179012345679,
+        "alphaMAE": 0.15029899691358026,
+        "alphaStrong": 0.0006230709876543209
+      },
+      {
+        "mae": 0.14699411651234567,
+        "strong": 0.0009047067901234568,
+        "alphaMAE": 0.14840277777777777,
+        "alphaStrong": 0.0006770833333333334
+      }
+    ]
+  },
+  {
+    "name": "garb",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 1920,
+      "triangles": 1500,
+      "uploadBytes": 353736,
+      "vertexUploadBytes": 345024,
+      "fullVertexBytes": 161280,
+      "bufferBytes": 375120,
+      "drawCalls": 1,
+      "textureBytes": 8928400,
+      "textures": 1,
+      "textureScale": 2.53125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.836640625,
+      "strong": 0.005260416666666667,
+      "alphaMAE": 0.8799729938271605,
+      "alphaStrong": 0.003746141975308642
+    },
+    "frames": [
+      {
+        "mae": 0.836640625,
+        "strong": 0.005260416666666667,
+        "alphaMAE": 0.8799729938271605,
+        "alphaStrong": 0.003746141975308642
+      },
+      {
+        "mae": 0.7845973186728395,
+        "strong": 0.004266975308641975,
+        "alphaMAE": 0.8535416666666666,
+        "alphaStrong": 0.003312114197530864
+      },
+      {
+        "mae": 0.7939925733024691,
+        "strong": 0.004560185185185185,
+        "alphaMAE": 0.8705902777777778,
+        "alphaStrong": 0.003601466049382716
+      },
+      {
+        "mae": 0.7838946759259259,
+        "strong": 0.0047627314814814815,
+        "alphaMAE": 0.753701774691358,
+        "alphaStrong": 0.0029610339506172837
+      },
+      {
+        "mae": 0.7837504822530864,
+        "strong": 0.004623842592592593,
+        "alphaMAE": 0.8758680555555556,
+        "alphaStrong": 0.0036882716049382717
+      },
+      {
+        "mae": 0.7913710455246914,
+        "strong": 0.0045042438271604935,
+        "alphaMAE": 0.8665586419753086,
+        "alphaStrong": 0.0035474537037037037
+      },
+      {
+        "mae": 0.7927083333333333,
+        "strong": 0.0045871913580246915,
+        "alphaMAE": 0.8687538580246914,
+        "alphaStrong": 0.0036304012345679012
+      }
+    ]
+  },
+  {
+    "name": "river",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 36,
+      "triangles": 18,
+      "uploadBytes": 432,
+      "vertexUploadBytes": 432,
+      "fullVertexBytes": 1296,
+      "bufferBytes": 1404,
+      "drawCalls": 1,
+      "textureBytes": 4918100,
+      "textures": 1,
+      "textureScale": 3.6923076923076925,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.35401427469135804,
+      "strong": 0.002752700617283951,
+      "alphaMAE": 0.24639274691358024,
+      "alphaStrong": 0.0013715277777777777
+    },
+    "frames": [
+      {
+        "mae": 0.32154851466049383,
+        "strong": 0.0023861882716049382,
+        "alphaMAE": 0.22046296296296297,
+        "alphaStrong": 0.0011805555555555556
+      },
+      {
+        "mae": 0.3145524691358025,
+        "strong": 0.002525077160493827,
+        "alphaMAE": 0.21774884259259258,
+        "alphaStrong": 0.0012172067901234569
+      },
+      {
+        "mae": 0.31852527006172837,
+        "strong": 0.002689043209876543,
+        "alphaMAE": 0.21757908950617283,
+        "alphaStrong": 0.0012905092592592593
+      },
+      {
+        "mae": 0.32960407021604937,
+        "strong": 0.0026195987654320987,
+        "alphaMAE": 0.22485532407407408,
+        "alphaStrong": 0.0012345679012345679
+      },
+      {
+        "mae": 0.35401427469135804,
+        "strong": 0.002752700617283951,
+        "alphaMAE": 0.24639274691358024,
+        "alphaStrong": 0.0013715277777777777
+      },
+      {
+        "mae": 0.314819637345679,
+        "strong": 0.002370756172839506,
+        "alphaMAE": 0.21458333333333332,
+        "alphaStrong": 0.0011766975308641976
+      },
+      {
+        "mae": 0.3186762152777778,
+        "strong": 0.002447916666666667,
+        "alphaMAE": 0.21556327160493827,
+        "alphaStrong": 0.0012017746913580247
+      }
+    ]
+  },
+  {
+    "name": "flip",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 47,
+      "triangles": 32,
+      "uploadBytes": 624,
+      "vertexUploadBytes": 612,
+      "fullVertexBytes": 1692,
+      "bufferBytes": 2040,
+      "drawCalls": 1,
+      "textureBytes": 14002560,
+      "textures": 1,
+      "textureScale": 6.75,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.09719666280864198,
+      "strong": 0.0006423611111111111,
+      "alphaMAE": 0.00011574074074074075,
+      "alphaStrong": 0.0000019290123456790124
+    },
+    "frames": [
+      {
+        "mae": 0.09259114583333333,
+        "strong": 0.00036651234567901237,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.06918836805555556,
+        "strong": 0.00034915123456790125,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.009760320216049383,
+        "strong": 0.000003858024691358025,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.07675733024691359,
+        "strong": 0.0003915895061728395,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.09719666280864198,
+        "strong": 0.0006423611111111111,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.009760320216049383,
+        "strong": 0.000003858024691358025,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      },
+      {
+        "mae": 0.06713927469135803,
+        "strong": 0.0002951388888888889,
+        "alphaMAE": 0.00011574074074074075,
+        "alphaStrong": 0.0000019290123456790124
+      }
+    ]
+  },
+  {
+    "name": "avatar",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 60,
+      "triangles": 30,
+      "uploadBytes": 1680,
+      "vertexUploadBytes": 1536,
+      "fullVertexBytes": 2160,
+      "bufferBytes": 3120,
+      "drawCalls": 1,
+      "textureBytes": 11021780,
+      "textures": 1,
+      "textureScale": 2.0769230769230766,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.18781298225308643,
+      "strong": 0.000779320987654321,
+      "alphaMAE": 0.13349729938271604,
+      "alphaStrong": 0.0005015432098765432
+    },
+    "frames": [
+      {
+        "mae": 0.18781298225308643,
+        "strong": 0.0006172839506172839,
+        "alphaMAE": 0.13349729938271604,
+        "alphaStrong": 0.0004050925925925926
+      },
+      {
+        "mae": 0.1834307484567901,
+        "strong": 0.0007368827160493827,
+        "alphaMAE": 0.1330054012345679,
+        "alphaStrong": 0.0005015432098765432
+      },
+      {
+        "mae": 0.18584008487654322,
+        "strong": 0.000779320987654321,
+        "alphaMAE": 0.13144097222222223,
+        "alphaStrong": 0.0004918981481481481
+      },
+      {
+        "mae": 0.17266107253086418,
+        "strong": 0.0007233796296296296,
+        "alphaMAE": 0.1269039351851852,
+        "alphaStrong": 0.0004089506172839506
+      }
+    ]
+  },
+  {
+    "name": "strike",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 56,
+      "triangles": 46,
+      "uploadBytes": 2796,
+      "vertexUploadBytes": 2784,
+      "fullVertexBytes": 4704,
+      "bufferBytes": 8112,
+      "drawCalls": 1,
+      "textureBytes": 8769280,
+      "textures": 1,
+      "textureScale": 2.53125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.14523823302469135,
+      "strong": 0.0009008487654320988,
+      "alphaMAE": 0.14365547839506174,
+      "alphaStrong": 0.0007079475308641975
+    },
+    "frames": [
+      {
+        "mae": 0.1333251350308642,
+        "strong": 0.0008680555555555555,
+        "alphaMAE": 0.13483217592592592,
+        "alphaStrong": 0.0006327160493827161
+      },
+      {
+        "mae": 0.133193962191358,
+        "strong": 0.0006597222222222222,
+        "alphaMAE": 0.12971836419753086,
+        "alphaStrong": 0.000464891975308642
+      },
+      {
+        "mae": 0.13722849151234567,
+        "strong": 0.0006462191358024692,
+        "alphaMAE": 0.12800925925925927,
+        "alphaStrong": 0.000464891975308642
+      },
+      {
+        "mae": 0.14523823302469135,
+        "strong": 0.0009008487654320988,
+        "alphaMAE": 0.14365547839506174,
+        "alphaStrong": 0.0007079475308641975
+      },
+      {
+        "mae": 0.1426784336419753,
+        "strong": 0.0007638888888888889,
+        "alphaMAE": 0.13119212962962962,
+        "alphaStrong": 0.0005304783950617284
+      },
+      {
+        "mae": 0.13438850308641975,
+        "strong": 0.0007002314814814815,
+        "alphaMAE": 0.13223765432098766,
+        "alphaStrong": 0.0005054012345679013
+      },
+      {
+        "mae": 0.14184606481481482,
+        "strong": 0.0008063271604938271,
+        "alphaMAE": 0.13682677469135804,
+        "alphaStrong": 0.0005941358024691358
+      }
+    ]
+  },
+  {
+    "name": "cape",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 36,
+      "triangles": 18,
+      "uploadBytes": 480,
+      "vertexUploadBytes": 480,
+      "fullVertexBytes": 2160,
+      "bufferBytes": 2520,
+      "drawCalls": 1,
+      "textureBytes": 4614480,
+      "textures": 1,
+      "textureScale": 2.7,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.1529962384259259,
+      "strong": 0.0009182098765432099,
+      "alphaMAE": 0.16755401234567902,
+      "alphaStrong": 0.0007716049382716049
+    },
+    "frames": [
+      {
+        "mae": 0.14959056712962962,
+        "strong": 0.0008179012345679012,
+        "alphaMAE": 0.1603202160493827,
+        "alphaStrong": 0.0006577932098765432
+      },
+      {
+        "mae": 0.15197096836419752,
+        "strong": 0.0008179012345679012,
+        "alphaMAE": 0.16262731481481482,
+        "alphaStrong": 0.0006790123456790123
+      },
+      {
+        "mae": 0.15155092592592592,
+        "strong": 0.0008719135802469135,
+        "alphaMAE": 0.16320408950617285,
+        "alphaStrong": 0.0007214506172839506
+      },
+      {
+        "mae": 0.15220052083333332,
+        "strong": 0.0008603395061728395,
+        "alphaMAE": 0.16370563271604938,
+        "alphaStrong": 0.0007098765432098765
+      },
+      {
+        "mae": 0.15155092592592592,
+        "strong": 0.0008719135802469135,
+        "alphaMAE": 0.16320408950617285,
+        "alphaStrong": 0.0007214506172839506
+      },
+      {
+        "mae": 0.15277199074074074,
+        "strong": 0.0009182098765432099,
+        "alphaMAE": 0.16719907407407408,
+        "alphaStrong": 0.0007716049382716049
+      },
+      {
+        "mae": 0.1529962384259259,
+        "strong": 0.0009162808641975308,
+        "alphaMAE": 0.16755401234567902,
+        "alphaStrong": 0.0007696759259259259
+      }
+    ]
+  },
+  {
+    "name": "hair",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 72,
+      "triangles": 36,
+      "uploadBytes": 1188,
+      "vertexUploadBytes": 1008,
+      "fullVertexBytes": 2592,
+      "bufferBytes": 3276,
+      "drawCalls": 1,
+      "textureBytes": 11335940,
+      "textures": 1,
+      "textureScale": 2.0769230769230766,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.1921899112654321,
+      "strong": 0.0007542438271604938,
+      "alphaMAE": 0.13434220679012346,
+      "alphaStrong": 0.0004976851851851852
+    },
+    "frames": [
+      {
+        "mae": 0.1921899112654321,
+        "strong": 0.0006172839506172839,
+        "alphaMAE": 0.13349344135802468,
+        "alphaStrong": 0.0004050925925925926
+      },
+      {
+        "mae": 0.1914674961419753,
+        "strong": 0.0007002314814814815,
+        "alphaMAE": 0.13045524691358024,
+        "alphaStrong": 0.00048225308641975306
+      },
+      {
+        "mae": 0.19073929398148148,
+        "strong": 0.0007465277777777778,
+        "alphaMAE": 0.1285108024691358,
+        "alphaStrong": 0.0004320987654320988
+      },
+      {
+        "mae": 0.18709924768518518,
+        "strong": 0.000630787037037037,
+        "alphaMAE": 0.13281635802469136,
+        "alphaStrong": 0.00039544753086419754
+      },
+      {
+        "mae": 0.19202690972222222,
+        "strong": 0.0007542438271604938,
+        "alphaMAE": 0.13273726851851853,
+        "alphaStrong": 0.0004976851851851852
+      },
+      {
+        "mae": 0.17645833333333333,
+        "strong": 0.0006944444444444445,
+        "alphaMAE": 0.13412229938271605,
+        "alphaStrong": 0.00040123456790123454
+      },
+      {
+        "mae": 0.1835570987654321,
+        "strong": 0.0006847993827160494,
+        "alphaMAE": 0.13434220679012346,
+        "alphaStrong": 0.000462962962962963
+      }
+    ]
+  },
+  {
+    "name": "face",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 94,
+      "triangles": 64,
+      "uploadBytes": 1692,
+      "vertexUploadBytes": 1368,
+      "fullVertexBytes": 3384,
+      "bufferBytes": 4548,
+      "drawCalls": 8,
+      "textureBytes": 21253500,
+      "textures": 5,
+      "textureScale": 2.0769230769230766,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.24778935185185186,
+      "strong": 0.0006963734567901234,
+      "alphaMAE": 0.14119020061728396,
+      "alphaStrong": 0.0005208333333333333
+    },
+    "frames": [
+      {
+        "mae": 0.24778935185185186,
+        "strong": 0.0006404320987654321,
+        "alphaMAE": 0.1363348765432099,
+        "alphaStrong": 0.00040316358024691356
+      },
+      {
+        "mae": 0.2090625,
+        "strong": 0.0006635802469135803,
+        "alphaMAE": 0.13026234567901235,
+        "alphaStrong": 0.00043595679012345677
+      },
+      {
+        "mae": 0.1969338348765432,
+        "strong": 0.0006404320987654321,
+        "alphaMAE": 0.1359664351851852,
+        "alphaStrong": 0.00044560185185185187
+      },
+      {
+        "mae": 0.2000848765432099,
+        "strong": 0.0006963734567901234,
+        "alphaMAE": 0.14119020061728396,
+        "alphaStrong": 0.0005208333333333333
+      },
+      {
+        "mae": 0.2036747685185185,
+        "strong": 0.0006886574074074074,
+        "alphaMAE": 0.1371489197530864,
+        "alphaStrong": 0.00044560185185185187
+      },
+      {
+        "mae": 0.1987229938271605,
+        "strong": 0.0006558641975308642,
+        "alphaMAE": 0.1329050925925926,
+        "alphaStrong": 0.0004475308641975309
+      },
+      {
+        "mae": 0.20445987654320988,
+        "strong": 0.0006616512345679012,
+        "alphaMAE": 0.12938850308641975,
+        "alphaStrong": 0.00041280864197530866
+      }
+    ]
+  },
+  {
+    "name": "veil",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 80,
+      "triangles": 40,
+      "uploadBytes": 1116,
+      "vertexUploadBytes": 1104,
+      "fullVertexBytes": 2880,
+      "bufferBytes": 3588,
+      "drawCalls": 8,
+      "textureBytes": 21201140,
+      "textures": 5,
+      "textureScale": 2.0769230769230766,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.24780864197530864,
+      "strong": 0.0007233796296296296,
+      "alphaMAE": 0.13935956790123458,
+      "alphaStrong": 0.0004861111111111111
+    },
+    "frames": [
+      {
+        "mae": 0.24780864197530864,
+        "strong": 0.0006404320987654321,
+        "alphaMAE": 0.13633680555555555,
+        "alphaStrong": 0.00040316358024691356
+      },
+      {
+        "mae": 0.20260561342592592,
+        "strong": 0.0005941358024691358,
+        "alphaMAE": 0.12904128086419753,
+        "alphaStrong": 0.00042824074074074075
+      },
+      {
+        "mae": 0.20589988425925926,
+        "strong": 0.0007079475308641975,
+        "alphaMAE": 0.13284529320987654,
+        "alphaStrong": 0.0004147376543209877
+      },
+      {
+        "mae": 0.2011207561728395,
+        "strong": 0.0007175925925925926,
+        "alphaMAE": 0.1334278549382716,
+        "alphaStrong": 0.000462962962962963
+      },
+      {
+        "mae": 0.210342399691358,
+        "strong": 0.0007233796296296296,
+        "alphaMAE": 0.13935956790123458,
+        "alphaStrong": 0.0004841820987654321
+      },
+      {
+        "mae": 0.2010672260802469,
+        "strong": 0.0006520061728395062,
+        "alphaMAE": 0.1379513888888889,
+        "alphaStrong": 0.0004861111111111111
+      }
+    ]
+  },
+  {
+    "name": "veil",
+    "count": 10,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 10,
+      "vertices": 800,
+      "triangles": 400,
+      "uploadBytes": 12852,
+      "vertexUploadBytes": 11040,
+      "fullVertexBytes": 28800,
+      "bufferBytes": 35880,
+      "drawCalls": 8,
+      "textureBytes": 21201140,
+      "textures": 5,
+      "textureScale": 2.0769230769230766,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.6257561728395061,
+      "strong": 0.002476851851851852,
+      "alphaMAE": 0.4191801697530864,
+      "alphaStrong": 0.001876929012345679
+    },
+    "frames": [
+      {
+        "mae": 0.6003597608024691,
+        "strong": 0.0024112654320987653,
+        "alphaMAE": 0.4153317901234568,
+        "alphaStrong": 0.001873070987654321
+      },
+      {
+        "mae": 0.6220712770061728,
+        "strong": 0.0024691358024691358,
+        "alphaMAE": 0.4191801697530864,
+        "alphaStrong": 0.001876929012345679
+      },
+      {
+        "mae": 0.6137138310185185,
+        "strong": 0.002476851851851852,
+        "alphaMAE": 0.4145871913580247,
+        "alphaStrong": 0.001859567901234568
+      },
+      {
+        "mae": 0.6257561728395061,
+        "strong": 0.0023765432098765433,
+        "alphaMAE": 0.41367862654320986,
+        "alphaStrong": 0.0017920524691358024
+      },
+      {
+        "mae": 0.6020953896604938,
+        "strong": 0.0023668981481481484,
+        "alphaMAE": 0.4136381172839506,
+        "alphaStrong": 0.0017959104938271605
+      },
+      {
+        "mae": 0.6109510030864198,
+        "strong": 0.00236304012345679,
+        "alphaMAE": 0.4146855709876543,
+        "alphaStrong": 0.0017341820987654322
+      }
+    ]
+  },
+  {
+    "name": "veil",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 2404,
+      "triangles": 1202,
+      "uploadBytes": 38784,
+      "vertexUploadBytes": 33120,
+      "fullVertexBytes": 86544,
+      "bufferBytes": 107640,
+      "drawCalls": 8,
+      "textureBytes": 21201140,
+      "textures": 5,
+      "textureScale": 2.0769230769230766,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.9641271219135803,
+      "strong": 0.003780864197530864,
+      "alphaMAE": 0.7378452932098766,
+      "alphaStrong": 0.0027121913580246916
+    },
+    "frames": [
+      {
+        "mae": 0.909209587191358,
+        "strong": 0.003420138888888889,
+        "alphaMAE": 0.679230324074074,
+        "alphaStrong": 0.002521219135802469
+      },
+      {
+        "mae": 0.9641271219135803,
+        "strong": 0.003780864197530864,
+        "alphaMAE": 0.7378452932098766,
+        "alphaStrong": 0.0027121913580246916
+      },
+      {
+        "mae": 0.9313083526234568,
+        "strong": 0.0034799382716049383,
+        "alphaMAE": 0.7116898148148149,
+        "alphaStrong": 0.0026311728395061727
+      },
+      {
+        "mae": 0.9141271219135803,
+        "strong": 0.0033757716049382714,
+        "alphaMAE": 0.6812326388888889,
+        "alphaStrong": 0.0025
+      },
+      {
+        "mae": 0.9395953896604938,
+        "strong": 0.003586033950617284,
+        "alphaMAE": 0.7105902777777777,
+        "alphaStrong": 0.002625385802469136
+      },
+      {
+        "mae": 0.9140909529320987,
+        "strong": 0.003445216049382716,
+        "alphaMAE": 0.6799324845679012,
+        "alphaStrong": 0.002482638888888889
+      }
+    ]
+  },
+  {
+    "name": "window",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 24,
+      "triangles": 12,
+      "uploadBytes": 288,
+      "vertexUploadBytes": 288,
+      "fullVertexBytes": 864,
+      "bufferBytes": 936,
+      "drawCalls": 10,
+      "textureBytes": 12850800,
+      "textures": 4,
+      "textureScale": 4.5,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.08084346064814815,
+      "strong": 0.000046296296296296294,
+      "alphaMAE": 0.12513310185185186,
+      "alphaStrong": 0.000046296296296296294,
+      "interior": 1.2480000000000189,
+      "coverage": 0.005372951084498244
+    },
+    "frames": [
+      {
+        "mae": 0.08084346064814815,
+        "strong": 0,
+        "alphaMAE": 0.12513310185185186,
+        "alphaStrong": 0,
+        "interior": 0.7280000000000015,
+        "coverage": 0.0018817194062291365
+      },
+      {
+        "mae": 0.044150752314814815,
+        "strong": 0.0000019290123456790124,
+        "alphaMAE": 0.07123649691358025,
+        "alphaStrong": 0.0000019290123456790124,
+        "interior": 0.8238906250000042,
+        "coverage": 0.003105848842061414
+      },
+      {
+        "mae": 0.07354938271604938,
+        "strong": 0.00002507716049382716,
+        "alphaMAE": 0.11647183641975309,
+        "alphaStrong": 0.00002507716049382716,
+        "interior": 0.8319999999999936,
+        "coverage": 0.0023061861458568483
+      },
+      {
+        "mae": 0.06781057098765432,
+        "strong": 0.000046296296296296294,
+        "alphaMAE": 0.10674961419753086,
+        "alphaStrong": 0.000046296296296296294,
+        "interior": 1.165890625000003,
+        "coverage": 0.005372951084498244
+      },
+      {
+        "mae": 0.07397858796296296,
+        "strong": 0.00001736111111111111,
+        "alphaMAE": 0.12391203703703704,
+        "alphaStrong": 0.00001736111111111111,
+        "interior": 1.2480000000000189,
+        "coverage": 0.0025218161599788905
+      },
+      {
+        "mae": 0.06126157407407407,
+        "strong": 0.000023148148148148147,
+        "alphaMAE": 0.09386766975308641,
+        "alphaStrong": 0.000023148148148148147,
+        "interior": 1.0620822753906225,
+        "coverage": 0.001916729024337308
+      },
+      {
+        "mae": 0.08084346064814815,
+        "strong": 0,
+        "alphaMAE": 0.12513310185185186,
+        "alphaStrong": 0,
+        "interior": 0.7280000000000015,
+        "coverage": 0.0018817194062291365
+      }
+    ]
+  },
+  {
+    "name": "window",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 720,
+      "triangles": 360,
+      "uploadBytes": 8640,
+      "vertexUploadBytes": 8640,
+      "fullVertexBytes": 25920,
+      "bufferBytes": 28080,
+      "drawCalls": 10,
+      "textureBytes": 12850800,
+      "textures": 4,
+      "textureScale": 4.5,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.3172916666666667,
+      "strong": 0.0003915895061728395,
+      "alphaMAE": 0.5151041666666667,
+      "alphaStrong": 0.0003915895061728395
+    },
+    "frames": [
+      {
+        "mae": 0.3123022762345679,
+        "strong": 0.0003915895061728395,
+        "alphaMAE": 0.507409336419753,
+        "alphaStrong": 0.0003915895061728395
+      },
+      {
+        "mae": 0.312202449845679,
+        "strong": 0.0002353395061728395,
+        "alphaMAE": 0.5070003858024691,
+        "alphaStrong": 0.0002353395061728395
+      },
+      {
+        "mae": 0.3150848765432099,
+        "strong": 0.00017361111111111112,
+        "alphaMAE": 0.5124922839506173,
+        "alphaStrong": 0.00017361111111111112
+      },
+      {
+        "mae": 0.3121899112654321,
+        "strong": 0.0002353395061728395,
+        "alphaMAE": 0.5069560185185186,
+        "alphaStrong": 0.0002353395061728395
+      },
+      {
+        "mae": 0.31230854552469134,
+        "strong": 0.0003915895061728395,
+        "alphaMAE": 0.5074112654320988,
+        "alphaStrong": 0.0003915895061728395
+      },
+      {
+        "mae": 0.3172916666666667,
+        "strong": 0.00016975308641975308,
+        "alphaMAE": 0.5151041666666667,
+        "alphaStrong": 0.00016975308641975308
+      },
+      {
+        "mae": 0.3123022762345679,
+        "strong": 0.0003915895061728395,
+        "alphaMAE": 0.507409336419753,
+        "alphaStrong": 0.0003915895061728395
+      }
+    ]
+  },
+  {
+    "name": "gate",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 12,
+      "triangles": 6,
+      "uploadBytes": 180,
+      "vertexUploadBytes": 144,
+      "fullVertexBytes": 432,
+      "bufferBytes": 468,
+      "drawCalls": 7,
+      "textureBytes": 8213600,
+      "textures": 3,
+      "textureScale": 10.125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.19826099537037037,
+      "strong": 0.000048225308641975306,
+      "alphaMAE": 0.3192168209876543,
+      "alphaStrong": 0.000048225308641975306
+    },
+    "frames": [
+      {
+        "mae": 0.16041087962962963,
+        "strong": 0.000038580246913580246,
+        "alphaMAE": 0.25299961419753086,
+        "alphaStrong": 0.000038580246913580246
+      },
+      {
+        "mae": 0.15610725308641976,
+        "strong": 0.000038580246913580246,
+        "alphaMAE": 0.25299961419753086,
+        "alphaStrong": 0.000038580246913580246
+      },
+      {
+        "mae": 0.19826099537037037,
+        "strong": 0.000048225308641975306,
+        "alphaMAE": 0.3192168209876543,
+        "alphaStrong": 0.000048225308641975306
+      },
+      {
+        "mae": 0.16041087962962963,
+        "strong": 0.000038580246913580246,
+        "alphaMAE": 0.25299961419753086,
+        "alphaStrong": 0.000038580246913580246
+      }
+    ]
+  },
+  {
+    "name": "resource",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 480,
+      "height": 720,
+      "count": 1,
+      "vertices": 16,
+      "triangles": 8,
+      "uploadBytes": 192,
+      "vertexUploadBytes": 192,
+      "fullVertexBytes": 576,
+      "bufferBytes": 624,
+      "drawCalls": 6,
+      "textureBytes": 33774500,
+      "textures": 3,
+      "textureScale": 6,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.1816912615740741,
+      "strong": 0.001574074074074074,
+      "alphaMAE": 0.23804108796296297,
+      "alphaStrong": 0.001574074074074074
+    },
+    "frames": [
+      {
+        "mae": 0.11374131944444445,
+        "strong": 0.001574074074074074,
+        "alphaMAE": 0.1912962962962963,
+        "alphaStrong": 0.001574074074074074
+      },
+      {
+        "mae": 0.14934172453703703,
+        "strong": 0.001574074074074074,
+        "alphaMAE": 0.23804108796296297,
+        "alphaStrong": 0.001574074074074074
+      },
+      {
+        "mae": 0.052022569444444444,
+        "strong": 0.0003761574074074074,
+        "alphaMAE": 0.08038194444444445,
+        "alphaStrong": 0.0003761574074074074
+      },
+      {
+        "mae": 0.08237123842592593,
+        "strong": 0.0004600694444444444,
+        "alphaMAE": 0.12653645833333332,
+        "alphaStrong": 0.0004600694444444444
+      },
+      {
+        "mae": 0.1023191550925926,
+        "strong": 0.00013020833333333333,
+        "alphaMAE": 0.13900462962962962,
+        "alphaStrong": 0.00013020833333333333
+      },
+      {
+        "mae": 0.13134693287037036,
+        "strong": 0.00010127314814814815,
+        "alphaMAE": 0.16506076388888888,
+        "alphaStrong": 0.00010127314814814815
+      },
+      {
+        "mae": 0.1596607349537037,
+        "strong": 0.0005497685185185186,
+        "alphaMAE": 0.2227025462962963,
+        "alphaStrong": 0.0005497685185185186
+      },
+      {
+        "mae": 0.1816912615740741,
+        "strong": 0.00035300925925925924,
+        "alphaMAE": 0.22170717592592593,
+        "alphaStrong": 0.00035300925925925924
+      },
+      {
+        "mae": 0.10232638888888888,
+        "strong": 0.0001273148148148148,
+        "alphaMAE": 0.138984375,
+        "alphaStrong": 0.0001273148148148148
+      },
+      {
+        "mae": 0.13128761574074074,
+        "strong": 0.00010416666666666667,
+        "alphaMAE": 0.16495659722222222,
+        "alphaStrong": 0.00010416666666666667
+      },
+      {
+        "mae": 0.11374131944444445,
+        "strong": 0.001574074074074074,
+        "alphaMAE": 0.1912962962962963,
+        "alphaStrong": 0.001574074074074074
+      }
+    ]
+  },
+  {
+    "name": "resource",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 16,
+      "triangles": 8,
+      "uploadBytes": 192,
+      "vertexUploadBytes": 192,
+      "fullVertexBytes": 576,
+      "bufferBytes": 624,
+      "drawCalls": 6,
+      "textureBytes": 96442580,
+      "textures": 4,
+      "textureScale": 10.125,
+      "atlasPages": 2,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.14566502700617284,
+      "strong": 0.0017708333333333332,
+      "alphaMAE": 0.24383873456790123,
+      "alphaStrong": 0.0017708333333333332
+    },
+    "frames": [
+      {
+        "mae": 0.14258391203703705,
+        "strong": 0.0017708333333333332,
+        "alphaMAE": 0.24383873456790123,
+        "alphaStrong": 0.0017708333333333332
+      },
+      {
+        "mae": 0.13966483410493827,
+        "strong": 0.0017708333333333332,
+        "alphaMAE": 0.22792824074074075,
+        "alphaStrong": 0.0017708333333333332
+      },
+      {
+        "mae": 0.023289930555555557,
+        "strong": 0.00016589506172839507,
+        "alphaMAE": 0.040692515432098765,
+        "alphaStrong": 0.00016589506172839507
+      },
+      {
+        "mae": 0.036282310956790124,
+        "strong": 0.0003028549382716049,
+        "alphaMAE": 0.05279128086419753,
+        "alphaStrong": 0.0003028549382716049
+      },
+      {
+        "mae": 0.11966531635802469,
+        "strong": 0.0001253858024691358,
+        "alphaMAE": 0.1658912037037037,
+        "alphaStrong": 0.0001253858024691358
+      },
+      {
+        "mae": 0.11145640432098765,
+        "strong": 0.00010609567901234568,
+        "alphaMAE": 0.12977430555555555,
+        "alphaStrong": 0.00010609567901234568
+      },
+      {
+        "mae": 0.14566502700617284,
+        "strong": 0.00039737654320987656,
+        "alphaMAE": 0.19315779320987655,
+        "alphaStrong": 0.00039737654320987656
+      },
+      {
+        "mae": 0.14051408179012345,
+        "strong": 0.0003780864197530864,
+        "alphaMAE": 0.18052854938271604,
+        "alphaStrong": 0.0003780864197530864
+      },
+      {
+        "mae": 0.11964023919753086,
+        "strong": 0.0001253858024691358,
+        "alphaMAE": 0.1654610339506173,
+        "alphaStrong": 0.0001253858024691358
+      },
+      {
+        "mae": 0.11144627700617284,
+        "strong": 0.00010609567901234568,
+        "alphaMAE": 0.13004243827160494,
+        "alphaStrong": 0.00010609567901234568
+      },
+      {
+        "mae": 0.14258391203703705,
+        "strong": 0.0017708333333333332,
+        "alphaMAE": 0.24383873456790123,
+        "alphaStrong": 0.0017708333333333332
+      }
+    ]
+  },
+  {
+    "name": "resource",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 480,
+      "triangles": 240,
+      "uploadBytes": 6996,
+      "vertexUploadBytes": 5760,
+      "fullVertexBytes": 17280,
+      "bufferBytes": 18720,
+      "drawCalls": 12,
+      "textureBytes": 96442580,
+      "textures": 4,
+      "textureScale": 10.125,
+      "atlasPages": 2,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.5718315972222222,
+      "strong": 0.0029224537037037036,
+      "alphaMAE": 0.8127353395061728,
+      "alphaStrong": 0.0029147376543209877
+    },
+    "frames": [
+      {
+        "mae": 0.5714973958333334,
+        "strong": 0.0029205246913580245,
+        "alphaMAE": 0.8126639660493827,
+        "alphaStrong": 0.0029147376543209877
+      },
+      {
+        "mae": 0.5718315972222222,
+        "strong": 0.0029224537037037036,
+        "alphaMAE": 0.8127353395061728,
+        "alphaStrong": 0.0029147376543209877
+      },
+      {
+        "mae": 0.5717308063271604,
+        "strong": 0.0029128086419753087,
+        "alphaMAE": 0.8126446759259259,
+        "alphaStrong": 0.0028993055555555556
+      },
+      {
+        "mae": 0.5717303240740741,
+        "strong": 0.002916666666666667,
+        "alphaMAE": 0.8126041666666667,
+        "alphaStrong": 0.0029031635802469137
+      },
+      {
+        "mae": 0.5717173032407408,
+        "strong": 0.0029128086419753087,
+        "alphaMAE": 0.8125405092592592,
+        "alphaStrong": 0.0028993055555555556
+      },
+      {
+        "mae": 0.5716864390432099,
+        "strong": 0.002916666666666667,
+        "alphaMAE": 0.8126060956790123,
+        "alphaStrong": 0.0029031635802469137
+      },
+      {
+        "mae": 0.5717119984567901,
+        "strong": 0.0029128086419753087,
+        "alphaMAE": 0.8125752314814815,
+        "alphaStrong": 0.0028993055555555556
+      },
+      {
+        "mae": 0.5718036265432099,
+        "strong": 0.002916666666666667,
+        "alphaMAE": 0.8126543209876543,
+        "alphaStrong": 0.0029031635802469137
+      },
+      {
+        "mae": 0.5717100694444445,
+        "strong": 0.0029128086419753087,
+        "alphaMAE": 0.8125906635802469,
+        "alphaStrong": 0.0028993055555555556
+      },
+      {
+        "mae": 0.5717115162037038,
+        "strong": 0.002918595679012346,
+        "alphaMAE": 0.8126523919753087,
+        "alphaStrong": 0.0029070216049382714
+      },
+      {
+        "mae": 0.5714973958333334,
+        "strong": 0.0029205246913580245,
+        "alphaMAE": 0.8126639660493827,
+        "alphaStrong": 0.0029147376543209877
+      }
+    ]
+  },
+  {
+    "name": "cut",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 16,
+      "triangles": 8,
+      "uploadBytes": 192,
+      "vertexUploadBytes": 192,
+      "fullVertexBytes": 576,
+      "bufferBytes": 624,
+      "drawCalls": 6,
+      "textureBytes": 54521600,
+      "textures": 3,
+      "textureScale": 10.125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.03889226466049383,
+      "strong": 0.0007581018518518518,
+      "alphaMAE": 0.06713541666666667,
+      "alphaStrong": 0.0007581018518518518
+    },
+    "frames": [
+      {
+        "mae": 0.022639853395061728,
+        "strong": 0.00039544753086419754,
+        "alphaMAE": 0.038802083333333334,
+        "alphaStrong": 0.00039544753086419754
+      },
+      {
+        "mae": 0.038647762345679015,
+        "strong": 0.0007465277777777778,
+        "alphaMAE": 0.0664795524691358,
+        "alphaStrong": 0.0007465277777777778
+      },
+      {
+        "mae": 0.021410590277777777,
+        "strong": 0.00036844135802469133,
+        "alphaMAE": 0.03728973765432099,
+        "alphaStrong": 0.00036844135802469133
+      },
+      {
+        "mae": 0.03889226466049383,
+        "strong": 0.0007581018518518518,
+        "alphaMAE": 0.06713541666666667,
+        "alphaStrong": 0.0007581018518518518
+      }
+    ]
+  },
+  {
+    "name": "cut",
+    "count": 4,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 4,
+      "vertices": 64,
+      "triangles": 32,
+      "uploadBytes": 768,
+      "vertexUploadBytes": 768,
+      "fullVertexBytes": 2304,
+      "bufferBytes": 2496,
+      "drawCalls": 6,
+      "textureBytes": 54521600,
+      "textures": 3,
+      "textureScale": 10.125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.06041087962962963,
+      "strong": 0.001236496913580247,
+      "alphaMAE": 0.1025096450617284,
+      "alphaStrong": 0.001236496913580247
+    },
+    "frames": [
+      {
+        "mae": 0.06041087962962963,
+        "strong": 0.0011959876543209877,
+        "alphaMAE": 0.1025096450617284,
+        "alphaStrong": 0.0011959876543209877
+      },
+      {
+        "mae": 0.05240933641975309,
+        "strong": 0.001101466049382716,
+        "alphaMAE": 0.0887326388888889,
+        "alphaStrong": 0.001101466049382716
+      },
+      {
+        "mae": 0.05786795910493827,
+        "strong": 0.001236496913580247,
+        "alphaMAE": 0.09817515432098765,
+        "alphaStrong": 0.001236496913580247
+      },
+      {
+        "mae": 0.06041087962962963,
+        "strong": 0.0011959876543209877,
+        "alphaMAE": 0.1025096450617284,
+        "alphaStrong": 0.0011959876543209877
+      }
+    ]
+  },
+  {
+    "name": "cut",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 480,
+      "triangles": 240,
+      "uploadBytes": 5760,
+      "vertexUploadBytes": 5760,
+      "fullVertexBytes": 17280,
+      "bufferBytes": 18720,
+      "drawCalls": 6,
+      "textureBytes": 54521600,
+      "textures": 3,
+      "textureScale": 10.125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.17688946759259258,
+      "strong": 0.00375,
+      "alphaMAE": 0.2998090277777778,
+      "alphaStrong": 0.00375
+    },
+    "frames": [
+      {
+        "mae": 0.16980516975308643,
+        "strong": 0.0036188271604938272,
+        "alphaMAE": 0.28739583333333335,
+        "alphaStrong": 0.0036188271604938272
+      },
+      {
+        "mae": 0.17043306327160493,
+        "strong": 0.0036304012345679012,
+        "alphaMAE": 0.2887133487654321,
+        "alphaStrong": 0.0036304012345679012
+      },
+      {
+        "mae": 0.17688946759259258,
+        "strong": 0.00375,
+        "alphaMAE": 0.2998090277777778,
+        "alphaStrong": 0.00375
+      },
+      {
+        "mae": 0.17688946759259258,
+        "strong": 0.00375,
+        "alphaMAE": 0.2998090277777778,
+        "alphaStrong": 0.00375
+      }
+    ]
+  },
+  {
+    "name": "slash",
+    "count": 1,
+    "hits": 1,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 32,
+      "triangles": 16,
+      "uploadBytes": 1932,
+      "vertexUploadBytes": 1920,
+      "fullVertexBytes": 2688,
+      "bufferBytes": 5916,
+      "drawCalls": 1,
+      "textureBytes": 9462880,
+      "textures": 1,
+      "textureScale": 2.7,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.18237847222222223,
+      "strong": 0.0009760802469135802,
+      "alphaMAE": 0.1527758487654321,
+      "alphaStrong": 0.0006616512345679012
+    },
+    "frames": [
+      {
+        "mae": 0.13946277006172839,
+        "strong": 0.0007330246913580247,
+        "alphaMAE": 0.14486689814814815,
+        "alphaStrong": 0.0005806327160493827
+      },
+      {
+        "mae": 0.1327073688271605,
+        "strong": 0.000783179012345679,
+        "alphaMAE": 0.13142361111111112,
+        "alphaStrong": 0.0006114969135802469
+      },
+      {
+        "mae": 0.14155189043209876,
+        "strong": 0.0006847993827160494,
+        "alphaMAE": 0.1418094135802469,
+        "alphaStrong": 0.0005401234567901234
+      },
+      {
+        "mae": 0.16255738811728396,
+        "strong": 0.0009760802469135802,
+        "alphaMAE": 0.1527758487654321,
+        "alphaStrong": 0.0006500771604938272
+      },
+      {
+        "mae": 0.1619044174382716,
+        "strong": 0.0009606481481481482,
+        "alphaMAE": 0.15205054012345678,
+        "alphaStrong": 0.0006365740740740741
+      },
+      {
+        "mae": 0.18237847222222223,
+        "strong": 0.0007291666666666667,
+        "alphaMAE": 0.14769483024691357,
+        "alphaStrong": 0.0005652006172839506
+      },
+      {
+        "mae": 0.14427662037037037,
+        "strong": 0.0009239969135802469,
+        "alphaMAE": 0.14451774691358024,
+        "alphaStrong": 0.0006616512345679012
+      }
+    ]
+  },
+  {
+    "name": "collar",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 144,
+      "triangles": 132,
+      "uploadBytes": 1872,
+      "vertexUploadBytes": 1872,
+      "fullVertexBytes": 5184,
+      "bufferBytes": 6444,
+      "drawCalls": 1,
+      "textureBytes": 10342800,
+      "textures": 1,
+      "textureScale": 1.7307692307692306,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.2022362075617284,
+      "strong": 0.0009124228395061729,
+      "alphaMAE": 0.13086805555555556,
+      "alphaStrong": 0.0005864197530864197
+    },
+    "frames": [
+      {
+        "mae": 0.2022362075617284,
+        "strong": 0.0008024691358024691,
+        "alphaMAE": 0.13044753086419753,
+        "alphaStrong": 0.0004861111111111111
+      },
+      {
+        "mae": 0.19625048225308642,
+        "strong": 0.0008796296296296296,
+        "alphaMAE": 0.1297800925925926,
+        "alphaStrong": 0.0005574845679012345
+      },
+      {
+        "mae": 0.1814477237654321,
+        "strong": 0.0008429783950617284,
+        "alphaMAE": 0.12402777777777778,
+        "alphaStrong": 0.0005189043209876544
+      },
+      {
+        "mae": 0.19950713734567901,
+        "strong": 0.0008352623456790124,
+        "alphaMAE": 0.12973765432098766,
+        "alphaStrong": 0.0004938271604938272
+      },
+      {
+        "mae": 0.20099247685185184,
+        "strong": 0.0009124228395061729,
+        "alphaMAE": 0.13086805555555556,
+        "alphaStrong": 0.0005536265432098766
+      },
+      {
+        "mae": 0.19485001929012347,
+        "strong": 0.0008834876543209877,
+        "alphaMAE": 0.12931134259259258,
+        "alphaStrong": 0.0005613425925925926
+      },
+      {
+        "mae": 0.19547019675925925,
+        "strong": 0.0008912037037037037,
+        "alphaMAE": 0.13006172839506172,
+        "alphaStrong": 0.0005864197530864197
+      },
+      {
+        "mae": 0.20185860339506173,
+        "strong": 0.0008275462962962963,
+        "alphaMAE": 0.13054591049382716,
+        "alphaStrong": 0.0004996141975308642
+      }
+    ]
+  },
+  {
+    "name": "step",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 76,
+      "triangles": 56,
+      "uploadBytes": 2496,
+      "vertexUploadBytes": 2496,
+      "fullVertexBytes": 6384,
+      "bufferBytes": 9852,
+      "drawCalls": 1,
+      "textureBytes": 8733920,
+      "textures": 1,
+      "textureScale": 2.53125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.20734953703703704,
+      "strong": 0.0012808641975308641,
+      "alphaMAE": 0.2132156635802469,
+      "alphaStrong": 0.0010108024691358026
+    },
+    "frames": [
+      {
+        "mae": 0.20734953703703704,
+        "strong": 0.0011824845679012346,
+        "alphaMAE": 0.2132156635802469,
+        "alphaStrong": 0.0009953703703703704
+      },
+      {
+        "mae": 0.19804880401234567,
+        "strong": 0.001253858024691358,
+        "alphaMAE": 0.19261574074074075,
+        "alphaStrong": 0.0010108024691358026
+      },
+      {
+        "mae": 0.19437692901234568,
+        "strong": 0.0012172067901234569,
+        "alphaMAE": 0.1864795524691358,
+        "alphaStrong": 0.0009915123456790123
+      },
+      {
+        "mae": 0.19166136188271604,
+        "strong": 0.0011516203703703703,
+        "alphaMAE": 0.18073881172839507,
+        "alphaStrong": 0.0009201388888888889
+      },
+      {
+        "mae": 0.19722077546296296,
+        "strong": 0.001255787037037037,
+        "alphaMAE": 0.18353395061728395,
+        "alphaStrong": 0.0009567901234567902
+      },
+      {
+        "mae": 0.1977464313271605,
+        "strong": 0.0012808641975308641,
+        "alphaMAE": 0.18550733024691357,
+        "alphaStrong": 0.0009876543209876543
+      },
+      {
+        "mae": 0.19911554783950616,
+        "strong": 0.0011381172839506173,
+        "alphaMAE": 0.1884008487654321,
+        "alphaStrong": 0.0008506944444444444
+      },
+      {
+        "mae": 0.2007224151234568,
+        "strong": 0.001114969135802469,
+        "alphaMAE": 0.19201003086419752,
+        "alphaStrong": 0.0008834876543209877
+      },
+      {
+        "mae": 0.19622010030864198,
+        "strong": 0.0011670524691358025,
+        "alphaMAE": 0.190414737654321,
+        "alphaStrong": 0.0009625771604938272
+      }
+    ]
+  },
+  {
+    "name": "dial",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 48,
+      "triangles": 24,
+      "uploadBytes": 912,
+      "vertexUploadBytes": 912,
+      "fullVertexBytes": 2880,
+      "bufferBytes": 3780,
+      "drawCalls": 1,
+      "textureBytes": 15893640,
+      "textures": 1,
+      "textureScale": 2.8235294117647056,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.2938546489197531,
+      "strong": 0.0010609567901234567,
+      "alphaMAE": 0.20937692901234567,
+      "alphaStrong": 0.0005652006172839506
+    },
+    "frames": [
+      {
+        "mae": 0.2901509452160494,
+        "strong": 0.0010146604938271605,
+        "alphaMAE": 0.19869984567901233,
+        "alphaStrong": 0.0005536265432098766
+      },
+      {
+        "mae": 0.2938546489197531,
+        "strong": 0.0010416666666666667,
+        "alphaMAE": 0.20937692901234567,
+        "alphaStrong": 0.0005652006172839506
+      },
+      {
+        "mae": 0.28521170910493826,
+        "strong": 0.0010146604938271605,
+        "alphaMAE": 0.19409722222222223,
+        "alphaStrong": 0.0005401234567901234
+      },
+      {
+        "mae": 0.2818142361111111,
+        "strong": 0.0010146604938271605,
+        "alphaMAE": 0.1970486111111111,
+        "alphaStrong": 0.0005497685185185186
+      },
+      {
+        "mae": 0.2862789351851852,
+        "strong": 0.0010146604938271605,
+        "alphaMAE": 0.19539737654320988,
+        "alphaStrong": 0.0005420524691358025
+      },
+      {
+        "mae": 0.2923177083333333,
+        "strong": 0.0010609567901234567,
+        "alphaMAE": 0.19698109567901234,
+        "alphaStrong": 0.0005208333333333333
+      },
+      {
+        "mae": 0.2818142361111111,
+        "strong": 0.0010146604938271605,
+        "alphaMAE": 0.1970486111111111,
+        "alphaStrong": 0.0005497685185185186
+      },
+      {
+        "mae": 0.2938546489197531,
+        "strong": 0.0010416666666666667,
+        "alphaMAE": 0.20937692901234567,
+        "alphaStrong": 0.0005652006172839506
+      }
+    ]
+  },
+  {
+    "name": "grip",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 64,
+      "triangles": 50,
+      "uploadBytes": 2952,
+      "vertexUploadBytes": 2928,
+      "fullVertexBytes": 5376,
+      "bufferBytes": 8808,
+      "drawCalls": 1,
+      "textureBytes": 8769280,
+      "textures": 1,
+      "textureScale": 2.53125,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.13251060956790123,
+      "strong": 0.0008950617283950618,
+      "alphaMAE": 0.12814043209876544,
+      "alphaStrong": 0.0006520061728395062
+    },
+    "frames": [
+      {
+        "mae": 0.13141300154320987,
+        "strong": 0.0008506944444444444,
+        "alphaMAE": 0.1274807098765432,
+        "alphaStrong": 0.0006134259259259259
+      },
+      {
+        "mae": 0.13203462577160494,
+        "strong": 0.0008564814814814815,
+        "alphaMAE": 0.12805748456790123,
+        "alphaStrong": 0.0006520061728395062
+      },
+      {
+        "mae": 0.1318340084876543,
+        "strong": 0.0008468364197530865,
+        "alphaMAE": 0.12745177469135802,
+        "alphaStrong": 0.000621141975308642
+      },
+      {
+        "mae": 0.1303129822530864,
+        "strong": 0.0007986111111111112,
+        "alphaMAE": 0.12012538580246913,
+        "alphaStrong": 0.0005960648148148148
+      },
+      {
+        "mae": 0.13233796296296296,
+        "strong": 0.0008777006172839507,
+        "alphaMAE": 0.12814043209876544,
+        "alphaStrong": 0.000634645061728395
+      },
+      {
+        "mae": 0.13000434027777777,
+        "strong": 0.000779320987654321,
+        "alphaMAE": 0.1190817901234568,
+        "alphaStrong": 0.0005748456790123456
+      },
+      {
+        "mae": 0.13251060956790123,
+        "strong": 0.0008950617283950618,
+        "alphaMAE": 0.12788966049382716,
+        "alphaStrong": 0.0006500771604938272
+      },
+      {
+        "mae": 0.13064621913580246,
+        "strong": 0.0008236882716049382,
+        "alphaMAE": 0.12573688271604938,
+        "alphaStrong": 0.000615354938271605
+      }
+    ]
+  },
+  {
+    "name": "watch",
+    "count": 1,
+    "hits": 1,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 40,
+      "triangles": 20,
+      "uploadBytes": 2940,
+      "vertexUploadBytes": 2928,
+      "fullVertexBytes": 3360,
+      "bufferBytes": 7308,
+      "drawCalls": 1,
+      "textureBytes": 9462880,
+      "textures": 1,
+      "textureScale": 2.7,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.16774257330246914,
+      "strong": 0.0011304012345679012,
+      "alphaMAE": 0.16421489197530864,
+      "alphaStrong": 0.0007407407407407407
+    },
+    "frames": [
+      {
+        "mae": 0.13991030092592593,
+        "strong": 0.0007484567901234568,
+        "alphaMAE": 0.1448630401234568,
+        "alphaStrong": 0.0005806327160493827
+      },
+      {
+        "mae": 0.12676408179012347,
+        "strong": 0.0006577932098765432,
+        "alphaMAE": 0.13901813271604938,
+        "alphaStrong": 0.0005439814814814814
+      },
+      {
+        "mae": 0.14085744598765432,
+        "strong": 0.0008140432098765432,
+        "alphaMAE": 0.13120949074074073,
+        "alphaStrong": 0.0005825617283950617
+      },
+      {
+        "mae": 0.14867283950617283,
+        "strong": 0.0009625771604938272,
+        "alphaMAE": 0.13617283950617284,
+        "alphaStrong": 0.000619212962962963
+      },
+      {
+        "mae": 0.15491560570987653,
+        "strong": 0.0008622685185185185,
+        "alphaMAE": 0.14810185185185185,
+        "alphaStrong": 0.0005922067901234567
+      },
+      {
+        "mae": 0.16774257330246914,
+        "strong": 0.0011304012345679012,
+        "alphaMAE": 0.16421489197530864,
+        "alphaStrong": 0.0007407407407407407
+      },
+      {
+        "mae": 0.1478472222222222,
+        "strong": 0.0008796296296296296,
+        "alphaMAE": 0.1315798611111111,
+        "alphaStrong": 0.0006481481481481481
+      },
+      {
+        "mae": 0.1425786072530864,
+        "strong": 0.0007349537037037037,
+        "alphaMAE": 0.14203510802469135,
+        "alphaStrong": 0.0005266203703703703
+      }
+    ]
+  },
+  {
+    "name": "watch",
+    "count": 30,
+    "hits": 30,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 1200,
+      "triangles": 600,
+      "uploadBytes": 210756,
+      "vertexUploadBytes": 207264,
+      "fullVertexBytes": 100800,
+      "bufferBytes": 219240,
+      "drawCalls": 1,
+      "textureBytes": 9462880,
+      "textures": 1,
+      "textureScale": 2.7,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.8607108410493827,
+      "strong": 0.004596836419753086,
+      "alphaMAE": 0.8851195987654321,
+      "alphaStrong": 0.003287037037037037
+    },
+    "frames": [
+      {
+        "mae": 0.69921875,
+        "strong": 0.00400462962962963,
+        "alphaMAE": 0.7826851851851852,
+        "alphaStrong": 0.0031925154320987656
+      },
+      {
+        "mae": 0.6459230324074074,
+        "strong": 0.0036651234567901233,
+        "alphaMAE": 0.7472453703703704,
+        "alphaStrong": 0.003003472222222222
+      },
+      {
+        "mae": 0.7334534143518519,
+        "strong": 0.004276620370370371,
+        "alphaMAE": 0.7848688271604938,
+        "alphaStrong": 0.003248456790123457
+      },
+      {
+        "mae": 0.7563908179012345,
+        "strong": 0.004596836419753086,
+        "alphaMAE": 0.7844656635802469,
+        "alphaStrong": 0.003134645061728395
+      },
+      {
+        "mae": 0.7551142939814814,
+        "strong": 0.0039872685185185185,
+        "alphaMAE": 0.7876273148148148,
+        "alphaStrong": 0.0028356481481481483
+      },
+      {
+        "mae": 0.8607108410493827,
+        "strong": 0.004519675925925926,
+        "alphaMAE": 0.8851195987654321,
+        "alphaStrong": 0.003287037037037037
+      },
+      {
+        "mae": 0.6920732060185185,
+        "strong": 0.0038503086419753086,
+        "alphaMAE": 0.7367997685185185,
+        "alphaStrong": 0.002966820987654321
+      },
+      {
+        "mae": 0.728046875,
+        "strong": 0.004108796296296296,
+        "alphaMAE": 0.7811998456790124,
+        "alphaStrong": 0.0031751543209876543
+      }
+    ]
+  },
+  {
+    "name": "game",
+    "count": 1,
+    "hits": 1,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 36,
+      "triangles": 18,
+      "uploadBytes": 672,
+      "vertexUploadBytes": 672,
+      "fullVertexBytes": 2160,
+      "bufferBytes": 2520,
+      "drawCalls": 1,
+      "textureBytes": 4614480,
+      "textures": 1,
+      "textureScale": 2.7,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.15286554783950618,
+      "strong": 0.0008989197530864198,
+      "alphaMAE": 0.16266975308641976,
+      "alphaStrong": 0.0007079475308641975
+    },
+    "frames": [
+      {
+        "mae": 0.1394507137345679,
+        "strong": 0.0007330246913580247,
+        "alphaMAE": 0.1448804012345679,
+        "alphaStrong": 0.0005806327160493827
+      },
+      {
+        "mae": 0.15286554783950618,
+        "strong": 0.0008217592592592593,
+        "alphaMAE": 0.16266975308641976,
+        "alphaStrong": 0.0006809413580246914
+      },
+      {
+        "mae": 0.14211467978395062,
+        "strong": 0.0008989197530864198,
+        "alphaMAE": 0.14433449074074073,
+        "alphaStrong": 0.0007079475308641975
+      },
+      {
+        "mae": 0.15124083719135803,
+        "strong": 0.0008950617283950618,
+        "alphaMAE": 0.1522704475308642,
+        "alphaStrong": 0.0007040895061728395
+      },
+      {
+        "mae": 0.15272810570987655,
+        "strong": 0.00078125,
+        "alphaMAE": 0.1509297839506173,
+        "alphaStrong": 0.0006732253086419753
+      },
+      {
+        "mae": 0.15021315586419753,
+        "strong": 0.0008159722222222223,
+        "alphaMAE": 0.15733796296296296,
+        "alphaStrong": 0.0006886574074074074
+      }
+    ]
+  },
+  {
+    "name": "flower",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 24,
+      "triangles": 12,
+      "uploadBytes": 288,
+      "vertexUploadBytes": 288,
+      "fullVertexBytes": 864,
+      "bufferBytes": 936,
+      "drawCalls": 1,
+      "textureBytes": 7507200,
+      "textures": 1,
+      "textureScale": 2.57753864724853,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.18177758487654322,
+      "strong": 0.0016493055555555556,
+      "alphaMAE": 0.09519097222222223,
+      "alphaStrong": 0.0005092592592592592
+    },
+    "frames": [
+      {
+        "mae": 0.18177758487654322,
+        "strong": 0.0015952932098765432,
+        "alphaMAE": 0.09437114197530865,
+        "alphaStrong": 0.0004938271604938272
+      },
+      {
+        "mae": 0.17919849537037036,
+        "strong": 0.0015817901234567902,
+        "alphaMAE": 0.09497685185185185,
+        "alphaStrong": 0.0004996141975308642
+      },
+      {
+        "mae": 0.17727816358024692,
+        "strong": 0.0016493055555555556,
+        "alphaMAE": 0.09463348765432099,
+        "alphaStrong": 0.0004957561728395061
+      },
+      {
+        "mae": 0.17854600694444445,
+        "strong": 0.0015432098765432098,
+        "alphaMAE": 0.09519097222222223,
+        "alphaStrong": 0.0005092592592592592
+      },
+      {
+        "mae": 0.17727816358024692,
+        "strong": 0.0016493055555555556,
+        "alphaMAE": 0.09463348765432099,
+        "alphaStrong": 0.0004957561728395061
+      },
+      {
+        "mae": 0.18177758487654322,
+        "strong": 0.0015952932098765432,
+        "alphaMAE": 0.09437114197530865,
+        "alphaStrong": 0.0004938271604938272
+      }
+    ]
+  },
+  {
+    "name": "flower",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 720,
+      "triangles": 360,
+      "uploadBytes": 8640,
+      "vertexUploadBytes": 8640,
+      "fullVertexBytes": 25920,
+      "bufferBytes": 28080,
+      "drawCalls": 1,
+      "textureBytes": 7507200,
+      "textures": 1,
+      "textureScale": 2.57753864724853,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.9036308834876543,
+      "strong": 0.008564814814814815,
+      "alphaMAE": 0.5554861111111111,
+      "alphaStrong": 0.0026195987654320987
+    },
+    "frames": [
+      {
+        "mae": 0.9023611111111111,
+        "strong": 0.008445216049382717,
+        "alphaMAE": 0.5546566358024692,
+        "alphaStrong": 0.0025906635802469134
+      },
+      {
+        "mae": 0.9036308834876543,
+        "strong": 0.008564814814814815,
+        "alphaMAE": 0.5549131944444444,
+        "alphaStrong": 0.0026195987654320987
+      },
+      {
+        "mae": 0.9036053240740741,
+        "strong": 0.008518518518518519,
+        "alphaMAE": 0.5554861111111111,
+        "alphaStrong": 0.0025964506172839507
+      },
+      {
+        "mae": 0.9023601466049382,
+        "strong": 0.008445216049382717,
+        "alphaMAE": 0.5546566358024692,
+        "alphaStrong": 0.0025906635802469134
+      },
+      {
+        "mae": 0.9036072530864198,
+        "strong": 0.008518518518518519,
+        "alphaMAE": 0.5554861111111111,
+        "alphaStrong": 0.0025964506172839507
+      },
+      {
+        "mae": 0.9023611111111111,
+        "strong": 0.008445216049382717,
+        "alphaMAE": 0.5546566358024692,
+        "alphaStrong": 0.0025906635802469134
+      }
+    ]
+  },
+  {
+    "name": "shade",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 736,
+      "triangles": 1240,
+      "uploadBytes": 8832,
+      "vertexUploadBytes": 8832,
+      "fullVertexBytes": 26496,
+      "bufferBytes": 33936,
+      "drawCalls": 4,
+      "textureBytes": 59553200,
+      "textures": 4,
+      "textureScale": 11.25,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.1685180362654321,
+      "strong": 0.0007137345679012345,
+      "alphaMAE": 0.23597029320987653,
+      "alphaStrong": 0.0006944444444444445
+    },
+    "frames": [
+      {
+        "mae": 0.15134596836419753,
+        "strong": 0.00036651234567901237,
+        "alphaMAE": 0.15851851851851853,
+        "alphaStrong": 0.00034915123456790125
+      },
+      {
+        "mae": 0.16408709490740742,
+        "strong": 0.0005497685185185186,
+        "alphaMAE": 0.21215470679012347,
+        "alphaStrong": 0.0005304783950617284
+      },
+      {
+        "mae": 0.1685180362654321,
+        "strong": 0.0007137345679012345,
+        "alphaMAE": 0.23597029320987653,
+        "alphaStrong": 0.0006944444444444445
+      },
+      {
+        "mae": 0.15134596836419753,
+        "strong": 0.00036651234567901237,
+        "alphaMAE": 0.15851851851851853,
+        "alphaStrong": 0.00034915123456790125
+      },
+      {
+        "mae": 0.15422743055555554,
+        "strong": 0.00041280864197530866,
+        "alphaMAE": 0.16526813271604937,
+        "alphaStrong": 0.0003935185185185185
+      },
+      {
+        "mae": 0.15134596836419753,
+        "strong": 0.00036651234567901237,
+        "alphaMAE": 0.15851851851851853,
+        "alphaStrong": 0.00034915123456790125
+      }
+    ]
+  },
+  {
+    "name": "shade",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 22080,
+      "triangles": 37200,
+      "uploadBytes": 264960,
+      "vertexUploadBytes": 264960,
+      "fullVertexBytes": 794880,
+      "bufferBytes": 1018080,
+      "drawCalls": 4,
+      "textureBytes": 59553200,
+      "textures": 4,
+      "textureScale": 11.25,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.5383174189814814,
+      "strong": 0.004461805555555556,
+      "alphaMAE": 0.7061265432098766,
+      "alphaStrong": 0.004048996913580247
+    },
+    "frames": [
+      {
+        "mae": 0.5383174189814814,
+        "strong": 0.004461805555555556,
+        "alphaMAE": 0.7060069444444445,
+        "alphaStrong": 0.004048996913580247
+      },
+      {
+        "mae": 0.5376167052469136,
+        "strong": 0.004459876543209876,
+        "alphaMAE": 0.7045235339506173,
+        "alphaStrong": 0.0040470679012345676
+      },
+      {
+        "mae": 0.5367293595679012,
+        "strong": 0.00433449074074074,
+        "alphaMAE": 0.7002932098765432,
+        "alphaStrong": 0.003923611111111111
+      },
+      {
+        "mae": 0.5382995756172839,
+        "strong": 0.004459876543209876,
+        "alphaMAE": 0.7061265432098766,
+        "alphaStrong": 0.004048996913580247
+      },
+      {
+        "mae": 0.5366502700617284,
+        "strong": 0.004330632716049383,
+        "alphaMAE": 0.6996720679012346,
+        "alphaStrong": 0.003921682098765432
+      },
+      {
+        "mae": 0.5383174189814814,
+        "strong": 0.004461805555555556,
+        "alphaMAE": 0.7060069444444445,
+        "alphaStrong": 0.004048996913580247
+      }
+    ]
+  },
+  {
+    "name": "ratio",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 16,
+      "triangles": 8,
+      "uploadBytes": 192,
+      "vertexUploadBytes": 192,
+      "fullVertexBytes": 576,
+      "bufferBytes": 780,
+      "drawCalls": 5,
+      "textureBytes": 8902440,
+      "textures": 3,
+      "textureScale": 4.5,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.09015287422839506,
+      "strong": 0.0002874228395061728,
+      "alphaMAE": 0.12883487654320988,
+      "alphaStrong": 0.0002874228395061728
+    },
+    "frames": [
+      {
+        "mae": 0.08473042052469136,
+        "strong": 0.0002874228395061728,
+        "alphaMAE": 0.12883487654320988,
+        "alphaStrong": 0.0002874228395061728
+      },
+      {
+        "mae": 0.0673900462962963,
+        "strong": 0.00013117283950617284,
+        "alphaMAE": 0.09211805555555555,
+        "alphaStrong": 0.00013117283950617284
+      },
+      {
+        "mae": 0.07817997685185185,
+        "strong": 0.00013117283950617284,
+        "alphaMAE": 0.10895447530864198,
+        "alphaStrong": 0.00012924382716049382
+      },
+      {
+        "mae": 0.08607011959876543,
+        "strong": 0.00008294753086419753,
+        "alphaMAE": 0.12015046296296296,
+        "alphaStrong": 0.00008294753086419753
+      },
+      {
+        "mae": 0.09015287422839506,
+        "strong": 0.00007716049382716049,
+        "alphaMAE": 0.12604166666666666,
+        "alphaStrong": 0.00007716049382716049
+      },
+      {
+        "mae": 0.08947000385802469,
+        "strong": 0.00008101851851851852,
+        "alphaMAE": 0.12361882716049383,
+        "alphaStrong": 0.00008101851851851852
+      },
+      {
+        "mae": 0.08473042052469136,
+        "strong": 0.0002874228395061728,
+        "alphaMAE": 0.12883487654320988,
+        "alphaStrong": 0.0002874228395061728
+      }
+    ]
+  },
+  {
+    "name": "ratio",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 536,
+      "triangles": 268,
+      "uploadBytes": 7992,
+      "vertexUploadBytes": 7152,
+      "fullVertexBytes": 19296,
+      "bufferBytes": 23400,
+      "drawCalls": 5,
+      "textureBytes": 8902440,
+      "textures": 3,
+      "textureScale": 4.5,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.22231529706790124,
+      "strong": 0.0006500771604938272,
+      "alphaMAE": 0.33238618827160493,
+      "alphaStrong": 0.0006481481481481481
+    },
+    "frames": [
+      {
+        "mae": 0.21871624228395062,
+        "strong": 0.0005979938271604939,
+        "alphaMAE": 0.3264081790123457,
+        "alphaStrong": 0.0005979938271604939
+      },
+      {
+        "mae": 0.22231529706790124,
+        "strong": 0.0006500771604938272,
+        "alphaMAE": 0.33238618827160493,
+        "alphaStrong": 0.0006481481481481481
+      },
+      {
+        "mae": 0.22065489969135801,
+        "strong": 0.0006365740740740741,
+        "alphaMAE": 0.3293306327160494,
+        "alphaStrong": 0.0006365740740740741
+      },
+      {
+        "mae": 0.2223022762345679,
+        "strong": 0.0006500771604938272,
+        "alphaMAE": 0.3323553240740741,
+        "alphaStrong": 0.0006481481481481481
+      },
+      {
+        "mae": 0.21874180169753085,
+        "strong": 0.0005979938271604939,
+        "alphaMAE": 0.3263888888888889,
+        "alphaStrong": 0.0005979938271604939
+      },
+      {
+        "mae": 0.22166666666666668,
+        "strong": 0.0006481481481481481,
+        "alphaMAE": 0.33143711419753086,
+        "alphaStrong": 0.0006481481481481481
+      },
+      {
+        "mae": 0.21871624228395062,
+        "strong": 0.0005979938271604939,
+        "alphaMAE": 0.3264081790123457,
+        "alphaStrong": 0.0005979938271604939
+      }
+    ]
+  },
+  {
+    "name": "turn",
+    "count": 1,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 1,
+      "vertices": 330,
+      "triangles": 408,
+      "uploadBytes": 4344,
+      "vertexUploadBytes": 4296,
+      "fullVertexBytes": 11880,
+      "bufferBytes": 15576,
+      "drawCalls": 8,
+      "textureBytes": 27202200,
+      "textures": 4,
+      "textureScale": 1.4781021897810218,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 0.32969762731481483,
+      "strong": 0.0016165123456790124,
+      "alphaMAE": 0.1671045524691358,
+      "alphaStrong": 0.000935570987654321
+    },
+    "frames": [
+      {
+        "mae": 0.32426359953703704,
+        "strong": 0.0015972222222222223,
+        "alphaMAE": 0.14561149691358025,
+        "alphaStrong": 0.0008063271604938271
+      },
+      {
+        "mae": 0.31559992283950616,
+        "strong": 0.0014544753086419753,
+        "alphaMAE": 0.14350501543209876,
+        "alphaStrong": 0.0006655092592592592
+      },
+      {
+        "mae": 0.3148910108024691,
+        "strong": 0.0014525462962962964,
+        "alphaMAE": 0.14313657407407407,
+        "alphaStrong": 0.0006539351851851851
+      },
+      {
+        "mae": 0.32969762731481483,
+        "strong": 0.001552854938271605,
+        "alphaMAE": 0.1476099537037037,
+        "alphaStrong": 0.000788966049382716
+      },
+      {
+        "mae": 0.3013454861111111,
+        "strong": 0.0016010802469135802,
+        "alphaMAE": 0.1504494598765432,
+        "alphaStrong": 0.0008989197530864198
+      },
+      {
+        "mae": 0.2782084297839506,
+        "strong": 0.0013020833333333333,
+        "alphaMAE": 0.16523341049382717,
+        "alphaStrong": 0.0008352623456790124
+      },
+      {
+        "mae": 0.2715885416666667,
+        "strong": 0.0011844135802469135,
+        "alphaMAE": 0.16290316358024692,
+        "alphaStrong": 0.0007561728395061729
+      },
+      {
+        "mae": 0.280414737654321,
+        "strong": 0.001084104938271605,
+        "alphaMAE": 0.1449151234567901,
+        "alphaStrong": 0.0007002314814814815
+      },
+      {
+        "mae": 0.2538310185185185,
+        "strong": 0.0010455246913580248,
+        "alphaMAE": 0.13875771604938272,
+        "alphaStrong": 0.0007368827160493827
+      },
+      {
+        "mae": 0.23805073302469135,
+        "strong": 0.0010146604938271605,
+        "alphaMAE": 0.13881172839506173,
+        "alphaStrong": 0.0007658179012345679
+      },
+      {
+        "mae": 0.23200327932098766,
+        "strong": 0.0009490740740740741,
+        "alphaMAE": 0.1400192901234568,
+        "alphaStrong": 0.0007156635802469136
+      },
+      {
+        "mae": 0.23369357638888888,
+        "strong": 0.0009336419753086419,
+        "alphaMAE": 0.13962962962962963,
+        "alphaStrong": 0.0006983024691358025
+      },
+      {
+        "mae": 0.23596981095679012,
+        "strong": 0.0010609567901234567,
+        "alphaMAE": 0.1387673611111111,
+        "alphaStrong": 0.0007445987654320987
+      },
+      {
+        "mae": 0.23508921682098766,
+        "strong": 0.0010050154320987654,
+        "alphaMAE": 0.1420949074074074,
+        "alphaStrong": 0.0007349537037037037
+      },
+      {
+        "mae": 0.2334447337962963,
+        "strong": 0.0009895833333333334,
+        "alphaMAE": 0.13976851851851851,
+        "alphaStrong": 0.0007445987654320987
+      },
+      {
+        "mae": 0.24671199845679012,
+        "strong": 0.0009683641975308642,
+        "alphaMAE": 0.13425925925925927,
+        "alphaStrong": 0.0007098765432098765
+      },
+      {
+        "mae": 0.2744487847222222,
+        "strong": 0.0013001543209876544,
+        "alphaMAE": 0.1671045524691358,
+        "alphaStrong": 0.000777391975308642
+      },
+      {
+        "mae": 0.2890600887345679,
+        "strong": 0.001572145061728395,
+        "alphaMAE": 0.16250192901234567,
+        "alphaStrong": 0.000935570987654321
+      },
+      {
+        "mae": 0.3091657021604938,
+        "strong": 0.0015297067901234567,
+        "alphaMAE": 0.15276041666666668,
+        "alphaStrong": 0.0007986111111111112
+      },
+      {
+        "mae": 0.31284577546296294,
+        "strong": 0.0014699074074074074,
+        "alphaMAE": 0.14704861111111112,
+        "alphaStrong": 0.0006905864197530864
+      },
+      {
+        "mae": 0.31102864583333334,
+        "strong": 0.0013985339506172839,
+        "alphaMAE": 0.14672260802469136,
+        "alphaStrong": 0.0006712962962962962
+      },
+      {
+        "mae": 0.3243349729938272,
+        "strong": 0.0016165123456790124,
+        "alphaMAE": 0.14561149691358025,
+        "alphaStrong": 0.0008063271604938271
+      }
+    ]
+  },
+  {
+    "name": "turn",
+    "count": 30,
+    "hits": 0,
+    "stats": {
+      "width": 960,
+      "height": 540,
+      "count": 30,
+      "vertices": 6529,
+      "triangles": 7956,
+      "uploadBytes": 171996,
+      "vertexUploadBytes": 130272,
+      "fullVertexBytes": 235044,
+      "bufferBytes": 467280,
+      "drawCalls": 50,
+      "textureBytes": 27202200,
+      "textures": 4,
+      "textureScale": 1.4781021897810218,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    },
+    "worst": {
+      "mae": 1.2320177469135802,
+      "strong": 0.010015432098765433,
+      "alphaMAE": 0.9543499228395061,
+      "alphaStrong": 0.0067476851851851856
+    },
+    "frames": [
+      {
+        "mae": 1.223612075617284,
+        "strong": 0.009851466049382716,
+        "alphaMAE": 0.9457195216049382,
+        "alphaStrong": 0.00664158950617284
+      },
+      {
+        "mae": 1.2250376157407408,
+        "strong": 0.00986304012345679,
+        "alphaMAE": 0.9456462191358025,
+        "alphaStrong": 0.006668595679012346
+      },
+      {
+        "mae": 1.2209529320987655,
+        "strong": 0.009791666666666667,
+        "alphaMAE": 0.9388638117283951,
+        "alphaStrong": 0.006516203703703704
+      },
+      {
+        "mae": 1.2248630401234568,
+        "strong": 0.00988233024691358,
+        "alphaMAE": 0.9496103395061728,
+        "alphaStrong": 0.0067476851851851856
+      },
+      {
+        "mae": 1.2260320216049383,
+        "strong": 0.009809027777777778,
+        "alphaMAE": 0.9487577160493827,
+        "alphaStrong": 0.006520061728395062
+      },
+      {
+        "mae": 1.2320177469135802,
+        "strong": 0.009934413580246914,
+        "alphaMAE": 0.9524286265432099,
+        "alphaStrong": 0.0065219907407407405
+      },
+      {
+        "mae": 1.2310059799382715,
+        "strong": 0.010015432098765433,
+        "alphaMAE": 0.9543499228395061,
+        "alphaStrong": 0.006579861111111111
+      },
+      {
+        "mae": 1.2303303433641974,
+        "strong": 0.009988425925925927,
+        "alphaMAE": 0.9530459104938271,
+        "alphaStrong": 0.006564429012345679
+      },
+      {
+        "mae": 1.2253554205246913,
+        "strong": 0.009890046296296296,
+        "alphaMAE": 0.945979938271605,
+        "alphaStrong": 0.006672453703703704
+      },
+      {
+        "mae": 1.2258521412037038,
+        "strong": 0.009905478395061729,
+        "alphaMAE": 0.940943287037037,
+        "alphaStrong": 0.006668595679012346
+      },
+      {
+        "mae": 1.2244058641975308,
+        "strong": 0.009855324074074074,
+        "alphaMAE": 0.9448321759259259,
+        "alphaStrong": 0.006653163580246913
+      },
+      {
+        "mae": 1.2202281057098765,
+        "strong": 0.009793595679012345,
+        "alphaMAE": 0.9383005401234568,
+        "alphaStrong": 0.006504629629629629
+      },
+      {
+        "mae": 1.222298900462963,
+        "strong": 0.009766589506172839,
+        "alphaMAE": 0.9423996913580247,
+        "alphaStrong": 0.006547067901234568
+      },
+      {
+        "mae": 1.2251393711419754,
+        "strong": 0.00986111111111111,
+        "alphaMAE": 0.9464313271604938,
+        "alphaStrong": 0.006666666666666667
+      },
+      {
+        "mae": 1.2206544174382716,
+        "strong": 0.009789737654320988,
+        "alphaMAE": 0.9387210648148148,
+        "alphaStrong": 0.006506558641975309
+      },
+      {
+        "mae": 1.2238652584876544,
+        "strong": 0.009857253086419753,
+        "alphaMAE": 0.9481616512345679,
+        "alphaStrong": 0.00671875
+      },
+      {
+        "mae": 1.2270876736111112,
+        "strong": 0.009899691358024692,
+        "alphaMAE": 0.946838348765432,
+        "alphaStrong": 0.006479552469135803
+      },
+      {
+        "mae": 1.229976851851852,
+        "strong": 0.009851466049382716,
+        "alphaMAE": 0.9484548611111111,
+        "alphaStrong": 0.006462191358024691
+      },
+      {
+        "mae": 1.2237543402777777,
+        "strong": 0.009749228395061729,
+        "alphaMAE": 0.9376871141975308,
+        "alphaStrong": 0.006554783950617284
+      },
+      {
+        "mae": 1.2257262731481482,
+        "strong": 0.009874614197530864,
+        "alphaMAE": 0.9462114197530864,
+        "alphaStrong": 0.0066743827160493825
+      },
+      {
+        "mae": 1.2218103780864198,
+        "strong": 0.00982253086419753,
+        "alphaMAE": 0.9405902777777778,
+        "alphaStrong": 0.006535493827160494
+      },
+      {
+        "mae": 1.222903163580247,
+        "strong": 0.009849537037037037,
+        "alphaMAE": 0.9454726080246914,
+        "alphaStrong": 0.0066377314814814814
+      }
+    ]
+  }
+]

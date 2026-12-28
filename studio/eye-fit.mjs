@@ -1,3 +1,6 @@
+import {bezierParameter,curveValid} from './value-curve.mjs';
+import {bezierValue} from './bezier-polynomial.mjs';
+import {shapePath} from './mesh-shape-path.mjs';
 import {pathSegments,pointsOf} from './path-data.mjs';
 import {centerArc,pointOnArc} from './path-arc.mjs';
 const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
@@ -29,31 +32,75 @@ export function segmentPolyline(s,tol,strict=false){
   else pts.push(s.end);
   return pts;
 }
+// A moving lid needs the actual upper edge. Elevate a Q to C for the
+// monotone x solver. Curves that double back use the existing polyline path.
+function ordinate(s){
+  const start=s.from[0],span=s.end[0]-start;
+  if(!(s.q||s.c1)||!span)return;
+  const x=p=>(p[0]-start)/span;
+  const x1=s.q?x(s.q)*2/3:x(s.c1),x2=s.q?x1+1/3:x(s.c2);
+  if(!curveValid([x1,0,x2,1]))return;
+  const y=s.q?[s.from[1],s.q[1],s.end[1]]:[s.from[1],s.c1[1],s.c2[1],s.end[1]];
+  return px=>bezierValue(y,bezierParameter((px-start)/span,x1,x2));
+}
 export function contourEdges(d,tol){
+  return collectEdges(d,tol,false);
+}
+function collectEdges(d,tol,live){
   const edges=[];
   for(const s of pathSegments(d)){
     if(s.type==='M')continue;
+    const y=live&&ordinate(s);
+    if(y){edges.push([s.from,s.end,y]);continue;}
     const pts=segmentPolyline(s,tol);
     for(let i=1;i<pts.length;i++)edges.push([pts[i-1],pts[i]]);
   }
   return edges;
 }
+export function aperturePath(node){
+  if(node?.[0]==='path')return node[1].d;
+  if(node?.[0]==='ellipse'||node?.[0]==='circle')return shapePath(node[0],node[1]);
+}
+
+// 按角度等距采样，给陡峭的内外眼角多留一些控制点。
+function ovalSamples(xs,ys){
+  const left=Math.min(...xs),top=Math.min(...ys);
+  const rx=(Math.max(...xs)-left)/2,ry=(Math.max(...ys)-top)/2;
+  return Array.from({length:25},(_,i)=>{
+    const angle=Math.PI*i/24,dy=ry*Math.sin(angle);
+    return [left+rx*(1-Math.cos(angle)),top+ry-dy,top+ry+dy];
+  });
+}
+
+export function apertureSamples(d,tol,{steps=24,live=false}={}){
+  const edges=collectEdges(d,tol,live);
+  let min=Infinity,max=-Infinity;
+  for(const [a,b] of edges){
+    min=Math.min(min,a[0],b[0]);
+    max=Math.max(max,a[0],b[0]);
+  }
+  const samples=[];
+  // Sample slightly inside both corners, where the closed boundary has a well-defined vertical chord.
+  for(let i=0;i<=steps;i++){
+    const x=min+(max-min)*(.001+.998*i/steps),crossings=[];
+    for(const [a,b,y] of edges){
+      if((a[0]<=x&&x<b[0])||(b[0]<=x&&x<a[0]))crossings.push(y?y(x):a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]));
+    }
+    if(live&&crossings.length<2)continue;
+    if(!live&&crossings.length!==2)throw Error('眼白不构成单一横向开口，请指定人工眼睑关键点');
+    samples.push([x,Math.min(...crossings),Math.max(...crossings)]);
+  }
+  return samples;
+}
+
 export function fitEye(index,value) {
-  const d=index.get(value.aperture)?.[1].d;
-  if(!d)throw Error('拟合眼睑需要已选眼白 path');
+  const node=index.get(value.aperture),d=aperturePath(node);
+  if(!d)throw Error('拟合眼睑需要眼白 path、ellipse 或 circle');
   const points=pointsOf(d),xs=points.map(p=>p.x),ys=points.map(p=>p.y);
   const extent=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
   const tol=value.tolerance??extent*.001;
   if(!Number.isFinite(tol)||tol<=0)throw Error('眼白尺寸或采样容差无效');
-  const edges=contourEdges(d,tol),ends=edges.flatMap(([a,b])=>[a[0],b[0]]),min=Math.min(...ends),max=Math.max(...ends);
-  const samples=[];
-  // Sample slightly inside both corners, where the closed boundary has a well-defined vertical chord.
-  for(let i=0;i<=24;i++){
-    const x=min+(max-min)*(.001+.998*i/24),crossings=[];
-    for(const [a,b] of edges)if((a[0]<=x&&x<b[0])||(b[0]<=x&&x<a[0]))crossings.push(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]));
-    if(crossings.length!==2)throw Error('眼白不构成单一横向开口，请指定人工眼睑关键点');
-    samples.push([x,Math.min(...crossings),Math.max(...crossings)]);
-  }
+  const samples=node[0]==='path'?apertureSamples(d,tol):ovalSamples(xs,ys);
   const fraction=value.closedFraction??.70;
   if(!Number.isFinite(fraction)||fraction<0||fraction>1)throw Error('闭合位置应在眼白高度的 0–1 之间');
   const keys=[samples[0],samples[12],samples[24]].map(([x,upper,lower])=>[x,upper,upper+fraction*(lower-upper)]);

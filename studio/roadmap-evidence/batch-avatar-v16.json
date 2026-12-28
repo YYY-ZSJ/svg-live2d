@@ -1,0 +1,156 @@
+{
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "fixture": "avatar",
+  "stagger": true,
+  "fullViewport": true,
+  "modelSHA256": "a1fca1e6eb1c728f9d461e9911165be76a71b9f9a14c66c77932a1a60b9cb547",
+  "sdkHTML": "eb8467d280a0c43196ee6477b5edf6ad8dddbf76b5be694c56c583f7fb100519",
+  "samples": [
+    {
+      "count": 30,
+      "seconds": 300.00429999999983,
+      "firstMs": 683.3999999999069,
+      "delays": {
+        "budgetMs": 33.333333333333336,
+        "count": 0,
+        "groups": {
+          "initial": 0,
+          "update": 0,
+          "callback": 0,
+          "between": 0,
+          "mixed": 0
+        },
+        "maxConsecutive": 0,
+        "worst": []
+      },
+      "frames": 49425,
+      "updates": 1482750,
+      "meanFps": 164.74763861717992,
+      "p95Ms": 6.2000000001862645,
+      "p99Ms": 6.300000000279397,
+      "p95UpdateMs": 1.8999999999068677,
+      "budgetMet": true,
+      "peakJSBytes": 48196368,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 4,
+      "maxDraws": 1,
+      "width": 1280,
+      "height": 720,
+      "vertices": 2040,
+      "triangles": 1020,
+      "uploadBytes": 28800,
+      "vertexUploadBytes": 28800,
+      "fullVertexBytes": 73440,
+      "bufferBytes": 93600,
+      "drawCalls": 1,
+      "textureBytes": 18690480,
+      "textures": 1,
+      "textureScale": 2.769230769230769,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false,
+      "phases": {
+        "advanceMs": {
+          "mean": 0.979799696510035,
+          "p50": 0.900000000372529,
+          "p95": 1.400000000372529,
+          "p99": 1.7999999998137355
+        },
+        "layoutMs": {
+          "mean": 0.0076681841176227455,
+          "p50": 0,
+          "p95": 0.10000000009313226,
+          "p99": 0.10000000009313226
+        },
+        "geometryMs": {
+          "mean": 0.2279150227606617,
+          "p50": 0.20000000018626451,
+          "p95": 0.39999999990686774,
+          "p99": 0.5
+        },
+        "submitMs": {
+          "mean": 0.042391502276424756,
+          "p50": 0,
+          "p95": 0.10000000009313226,
+          "p99": 0.20000000018626451
+        }
+      },
+      "glErrors": 0,
+      "meanGeometryUploadBytes": 30703.488679817907,
+      "meanVertexUploadBytes": 28809.251350531107,
+      "meanFullVertexBytes": 73398.6544461305,
+      "vertexUploadFraction": 0.3925038077050185,
+      "minDistinctClocks": 30,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0,
+      "replayIndices": [
+        0,
+        15,
+        29
+      ],
+      "comparisonCount": 823,
+      "eventCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replayedEvents": 0,
+      "reloadMs": 143.20000000018626,
+      "remainingNodes": 0,
+      "processPeakBytes": {
+        "browser": 141242368,
+        "renderer": 234094592,
+        "GPU": 228032512,
+        "network.mojom.NetworkService": 40808448,
+        "storage.mojom.StorageService": 20373504
+      }
+    }
+  ],
+  "profile": true,
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  }
+}

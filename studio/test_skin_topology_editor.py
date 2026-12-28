@@ -66,8 +66,10 @@ def repair(browser,tmp,out,original):
     a,b,c=[open_page(browser,q,(600,360)) for q in paths]
     for page in [a,b]:page.evaluate("studio.preview({fold:1,turn:0,bend:0})")
     first=picture(screenshot(a));last=picture(screenshot(b));delta=diff(first,last);assert delta['pixels_gt2']>300
-    b.evaluate("studio.dispatch({op:'undo'})");b.evaluate("studio.preview({fold:1,turn:0,bend:0})");assert diff(first,picture(screenshot(b)))['max_rgb']==0
-    b.evaluate("studio.dispatch({op:'redo'})")
+    assert b.evaluate('studio.snapshot().history') == {'cursor':0,'entries':[]}
+    c.evaluate("studio.dispatch({op:'undo'})");c.evaluate("studio.preview({fold:1,turn:0,bend:0})")
+    assert diff(first,picture(screenshot(c)))['max_rgb']==0
+    c.evaluate("studio.dispatch({op:'redo'})")
     for t in [0,.5,.9,1.5,2.2,2.65,3]:
         for page in [b,c]:assert not page.evaluate('t=>studio.seek(t).modeling.foldDetails',t)
         assert diff(picture(screenshot(b)),picture(screenshot(c)))['max_rgb']==0

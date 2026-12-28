@@ -40,7 +40,7 @@ def paint(browser,tmp,out):
     assert p.evaluate(GET+'.weightLocks')=={'cloth-pull':[7]}
     assert '1/15' in group.get_by_label('当前权重锁').inner_text()
     group.get_by_label('画布工具').select_option('set');group.get_by_label('笔刷衰减').select_option('constant')
-    group.get_by_label('笔刷权重').fill('.65');a,b=handles(group,[5,9]);previous=p.evaluate('studio.snapshot().revision')
+    group.get_by_label('笔刷权重',exact=True).fill('.65');a,b=handles(group,[5,9]);previous=p.evaluate('studio.snapshot().revision')
     p.mouse.move(*a);p.mouse.down();p.mouse.move(*b,steps=9);p.mouse.up()
     after=p.evaluate(GET);assert p.evaluate('studio.snapshot().revision')==previous+1
     changed=[i for i,w in enumerate(after['vertexWeights']) if w.get('cloth-pull',0)>0]

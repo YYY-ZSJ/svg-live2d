@@ -1,0 +1,14 @@
+{
+  "revision": 3,
+  "paint": [
+    {"id":"path8518","points":{"regions":[[776,340,29,19],[805,340,11,19],[816,340,10,19]],"by":[[0,-11.75],[0,-8.3],[0,-4.45]],"counts":[[8,2,2]],"key":{"parameter":"listenArch","at":1}}},
+    {"id":"path8518","points":{"regions":[[562,391,20,30],[582,391,7,10],[589,386,12,10]],"by":[[0,-5],[0,-5.15],[0,-5.5]],"counts":[[8,5,5]],"key":{"parameter":"echoArch","at":1}}}
+  ],
+  "expect": [
+    {"at":0.445,"values":{"listenArch":1}},
+    {"at":0.56,"values":{"echoArch":1}},
+    {"at":1.68,"values":{"listenArch":0,"echoArch":0}},
+    {"contours":"path8518","pair":[20,21],"parameter":"echoArch","values":[0,0.25,0.5,0.75,1],"minGap":0.2},
+    {"contours":"path8518","pair":[12,13],"parameter":"listenArch","values":[0,0.25,0.5,0.75,1],"minGap":0.2}
+  ]
+}

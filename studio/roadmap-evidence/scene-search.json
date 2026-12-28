@@ -1,0 +1,94 @@
+{
+  "guide": "分场剪辑.md",
+  "method": "Node 24 中央 scene-plan 命令。输入计紧凑的标准流 JSON，回执含行尾。按 UTF-8 字节和 tiktoken o200k_base 分词。原工程、命令本身、校样图片或 HTML 另计。",
+  "columns": [
+    "task",
+    "calls",
+    "inputBytes",
+    "inputTokens",
+    "replyBytes",
+    "replyTokens"
+  ],
+  "rows": [
+    ["overlay",1,74,18,229,78],
+    ["prepare",1,203,66,285,92],
+    ["locate",1,56,14,272,91],
+    ["patch",1,136,45,278,92],
+    ["reopen",1,69,17,199,68],
+    ["invalid",1,74,25,141,52],
+    ["locateOriginal",1,78,20,262,89],
+    ["revise",1,96,32,289,99],
+    ["recheck",1,61,18,241,89]
+  ],
+  "checks": {
+    "public": {
+      "sourceBytes": 2116877,
+      "before": [
+        68,
+        92
+      ],
+      "after": [
+        66,
+        90
+      ],
+      "proof": [
+        40,
+        76,
+        111
+      ],
+      "overlay": [
+        53,
+        120
+      ],
+      "untouchedOtherFields": true,
+      "proofPixels": {
+        "size": [
+          1960,
+          412
+        ],
+        "changedPixels": 3129,
+        "box": [
+          907,
+          317,
+          1055,
+          350
+        ],
+        "firstUnchanged": true,
+        "lastUnchanged": true
+      }
+    },
+    "long": {
+      "sourceBytes": 17539551,
+      "proof": [
+        64,
+        98,
+        131
+      ],
+      "originalUnchanged": true,
+      "proofPixels": {
+        "size": [
+          1960,
+          412
+        ],
+        "changedPixels": 202623,
+        "box": [
+          660,
+          10,
+          1300,
+          370
+        ],
+        "firstUnchanged": true,
+        "lastUnchanged": true
+      }
+    }
+  },
+  "cases": {
+    "public": "以 examples/scene-plan.json 生成影片。查找叠加，加入 8 帧叠化及两行字幕，按字词定位第二句，局部提前 2 帧并改文案。另存复读。重叠字幕被拒绝，at 为 edits[0]，无工程或 PNG 残留。",
+    "long": "另取一段本机双角色四幕工程副本，仅按幕名定位，取首、中、尾三帧。插入一枚居中的变焦键，再读该帧确认。按原文件 SHA-256 复核没有写回，删去插入键后其余工程字段逐项相同。未分发用户资产。"
+  },
+  "proof": "Chrome 159 离线，使用影片主合成器的默认采样。画面按 3 格缩放，比较两张 PNG 解码后的 RGB 像素，计数包含每个有任一色道差异的像素。首尾一致不代表镜头内其他帧都未变化。",
+  "tests": [
+    "node --test studio/test_scene_search.mjs studio/test_scene_plan.mjs",
+    "python -B -X utf8 -m unittest test_scene_sheet （在 studio 目录运行）"
+  ]
+}

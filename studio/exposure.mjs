@@ -1,29 +1,21 @@
-import {mountDrawing} from './runtime.mjs';
+import {openExportFrame} from './export-frame.mjs';
 import {sampleAuthoredMotion} from './motion-runtime.mjs';
-import {exposureGrid,classifyExposure,orderCandidates,supportedPixels,traceExposure} from './exposure-grid.mjs';
+import {classifyExposure,orderCandidates,supportedPixels,traceExposure} from './exposure-grid.mjs';
 import {foregroundNeighbors,visibleInstance,viewOfBack,sampleAlpha,sampleComposite,sampleWithoutFront,hasLocalClip,relativeSpace} from './exposure-render.mjs';
-import {exposurePaint,patchFrame} from './exposure-paint.mjs';
+import {exposurePaint,patchFrame,materialStyle} from './exposure-paint.mjs';
 import {exposureInput,exposureFingerprint,reusedExposureMaterial,contactOrderRules} from './exposure-input.mjs';
 import {indexTree} from './model.mjs';
 import {nodePath} from './change-data.mjs';
 import {bridgeMaterial} from './exposure-bridge.mjs';
-import {nativeContour} from './exposure-contour-dom.mjs';
+import {nativeContour,spanWindowFor} from './exposure-contour-dom.mjs';
 import {wholeNeutral,exposureDraft,verifyRest} from './exposure-verification.mjs';
 import {groupCoverage} from './exposure-composition.mjs';
 import {transmittedMaterial} from './exposure-transmission.mjs';
 import {checkExposureRule,checkExposureMotion,exposureSamples} from './exposure-studies.mjs';
 import {unit} from './geometry.mjs';
+import {prepareArea,contactArea} from './exposure-area.mjs';
 
 const gap=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
-const materialStyle=(path,contour)=>{
-  const s=getComputedStyle(path);
-  const fill={fill:s.fill,opacity:s.opacity,fillOpacity:s.fillOpacity};
-  if(!contour)return fill;
-  return {...fill,stroke:s.stroke,...s.stroke!=='none'&&{strokeWidth:s.strokeWidth,strokeOpacity:s.strokeOpacity,
-    strokeDasharray:s.strokeDasharray,strokeLinejoin:s.strokeLinejoin,strokeLinecap:s.strokeLinecap,strokeMiterlimit:s.strokeMiterlimit,
-    vectorEffect:s.vectorEffect},markerStart:s.markerStart,markerMid:s.markerMid,markerEnd:s.markerEnd};
-};
-
 function siblingsOfMaterial(back,material) {
   const exclude=[];
   for(let n=material;n!==back;n=n.parentElement)for(const other of n.parentElement.children){
@@ -33,16 +25,15 @@ function siblingsOfMaterial(back,material) {
 }
 
 export async function analyzeExposure(model,rule) {
+  rule=prepareArea(rule,model.animation.duration);
   checkExposureRule(rule);checkExposureMotion(model,rule);
   const contour=rule.coverage==='material-contour',bridge=contour||rule.coverage==='material-bridge';
-  const footprint=bridge?[rule.material,...(model.exposures??[]).filter(r=>!r.contour&&r.rule.material===rule.material&&r.rule.back===rule.back).map(r=>r.id+'-completion')]:[];
-  model=structuredClone(exposureInput(model));rule=structuredClone(rule);
-  const grid=exposureGrid(rule),iframe=document.createElement('iframe');
-  iframe.setAttribute('aria-hidden','true');iframe.style.cssText=`position:fixed;left:-100000px;top:0;width:${Math.ceil(model.view[2])}px;height:${Math.ceil(model.view[3])}px;opacity:0;pointer-events:none;border:0`;
-  document.body.append(iframe);
+  const footprint=bridge?[rule.material,...(model.exposures??[]).filter(r=>(!r.contour||r.contour.localSpan)&&r.rule.material===rule.material&&r.rule.back===rule.back).map(r=>r.id+'-completion')]:[];
+  model=structuredClone(exposureInput(model));
+  // Both sides of the comparison need the exporter's viewport rounding and pixel ratio.
+  const drawing=await openExportFrame(model,{});
   try {
-    const doc=iframe.contentDocument;doc.body.style.cssText='margin:0;width:100vw;height:100vh';
-    const drawing=mountDrawing(doc.body,model),{svg}=drawing,get=id=>{const el=svg.getElementById(id);if(!el)throw Error('接触对象不存在 '+id);return el;};
+    const {svg}=drawing,get=id=>{const el=svg.getElementById(id);if(!el)throw Error('接触对象不存在 '+id);return el;};
     const front=get(rule.front),back=get(rule.back),material=get(rule.material),outline=rule.outline?get(rule.outline):null;
     if(outline&&(outline.localName!=='path'||front.contains(outline)))throw Error('请选属于后件表面的独立描边路径');
     if(back.localName!=='g'||material.localName!=='path'||!back.contains(material)||front.contains(back)||back.contains(front))throw Error('前后件须相互独立；后件组内需有指定材质路径');
@@ -54,8 +45,8 @@ export async function analyzeExposure(model,rule) {
       if(s.filter!=='none'||(n!==material&&Number(s.opacity)!==1))throw Error('带滤镜或祖先透明合成的衣料请先单独核实材质覆盖');
       if(n===svg)break;
     }
-    const rest={};for(const [id,p] of Object.entries(model.rig.parameters))rest[id]=p.default??Math.max(p.min,Math.min(0,p.max));
-    Object.assign(rest,rule.rest??{});const neutral=drawing.draw(rest,{inspectGeometry:true});
+    const area=contactArea(model,drawing,back,rule),{rest,neutral,grid}=area;
+    rule=area.rule;
     const sourcePaint=materialStyle(material,contour),paintBox=rule.paintFrame==='keep-visible'?material.getBBox():null;
     let stablePaintBox=true;
     const sourceParent=nodePath(model,rule.material).slice(0,-1).reduce((v,key)=>v[key],model),parentId=sourceParent[1].id;
@@ -148,12 +139,18 @@ export async function analyzeExposure(model,rule) {
       const baseline=await sampleComposite(svg,back,grid,initial.surface),whole=contour?await wholeNeutral(model,rest):null;
       Object.assign(report,await verifyRest(baseline,model,report,grid,whole));
       const altered=()=>report.restCheck.changedPixels||report.fullRestCheck?.changedPixels;
-      if(altered()&&report.proposal.evidence?.representation==='pitch-bounded'){
-        report.rejectedRepresentation={name:'pitch-bounded',local:report.restCheck,whole:report.fullRestCheck};
-        const retry=continuation(searchMask,false);
-        if(retry.proposal){report.proposal=retry.proposal;Object.assign(report,await verifyRest(baseline,model,report,grid,whole));}
+      const name=report.proposal.evidence?.representation;
+      if(altered()&&(name==='pitch-bounded'||name==='source-span')){
+        report.rejectedRepresentation={name,local:report.restCheck,whole:report.fullRestCheck};
+        const spanWindow=name==='source-span'&&spanWindowFor(svg,material,grid,restFront,report.proposal);
+        const retry=name==='pitch-bounded'?continuation(searchMask,false).proposal:spanWindow&&{...report.proposal,spanWindow};
+        if(retry){
+          report.proposal=retry;
+          Object.assign(report,await verifyRest(baseline,model,report,grid,whole,sourcePaint));
+        }
       }
-      if(altered()){report.proposal=null;report.withheld='候选改变了静止画面，请细化接触轮廓';}
+      if(report.spanStyleMismatch){report.proposal=null;report.withheld='原路径与局部补绘受不同样式控制，请先统一材质和遮罩';}
+      else if(altered()){report.proposal=null;report.withheld='候选改变了静止画面，请细化接触轮廓';}
     }
     if(report.proposal&&report.transmission){
       const readSource=async(sample,eligible)=>{
@@ -169,7 +166,7 @@ export async function analyzeExposure(model,rule) {
       if(evidence.additionalCells)report.missingRegion=traceExposure(grid,witnessed,unit).d;
       drawing.draw(rest);
       const verified=continuation(witnessed,report.proposal.evidence.representation!=='gap-only');
-      if(verified.proposal?.d===report.proposal.d){report.proposal=verified.proposal;}
+      if(verified.proposal?.d===report.proposal.d){report.proposal.evidence=verified.proposal.evidence;}
       else{
         report.proposal=null;
         if(verified.rejectedContours)report.rejectedContours=verified.rejectedContours;
@@ -178,5 +175,5 @@ export async function analyzeExposure(model,rule) {
     }
     if(contour)report.unsupported=report.missingUnion-(report.proposal?.evidence.witnessed??0);
     return report;
-  }finally{iframe.remove();}
+  }finally{drawing.close();}
 }

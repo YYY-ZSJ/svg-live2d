@@ -13,6 +13,7 @@ from observe import browser_for
 from test_cloth_exposure import check_in_panel, player
 from test_cloth_transfer import read
 from test_creation_chain import capture
+from verify_cloth_contact_points import narrow_sleeve
 
 
 def field(page,key):
@@ -26,6 +27,11 @@ def verify(browser,tmp,out):
     spec={**rule(name,'material-contour',case),'contourMode':'source-span'}
     view={'id':name,'view':case['view'],'width':case['pixels'],'height':case['pixels']}
     page=player(browser,tmp,'unsaved',raw,'editor')
+    full=page.evaluate('r=>studio.exposure(r)',spec)
+    assert full['proposal']['spanWindow'] and not full['fullRestCheck']['changedPixels']
+    spec=narrow_sleeve(spec)
+    first=page.evaluate('r=>studio.exposure(r)',spec)
+    assert first['rejectedContours'][0]['code']=='grid-edge'
     check_in_panel(page,spec)
     assert not field(page,'apply').is_enabled()
     _,before=capture(page,tmp/'before.zip',view,spec['times'])
@@ -62,7 +68,6 @@ def verify(browser,tmp,out):
     field(editor,'diagnosis').wait_for()
     with editor.expect_download() as download:field(editor,'report').click()
     downloaded=tmp/'recheck.json';download.value.save_as(downloaded);report=read(downloaded)
-    first=read(EVIDENCE/'contact-diagnosis'/'result.json')[name]
     assert report['proposal'] is None and report['rejectedContours']==first['rejectedContours']
     assert report['rule']==spec and len(report['samples'])==len(spec['times'])
     field(editor,'forget-study').click()

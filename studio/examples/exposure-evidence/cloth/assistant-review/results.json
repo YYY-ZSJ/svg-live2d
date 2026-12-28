@@ -1,0 +1,555 @@
+{
+  "encoding": "o200k_base",
+  "request": "UTF-8 JSON argv + LF + stdin",
+  "reply": "stdout UTF-8",
+  "workflow": {
+    "calls": 7,
+    "uiActions": 0,
+    "inputBytes": 1230,
+    "outputBytes": 4531,
+    "inputTokens": 371,
+    "outputTokens": 1470,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 92,
+        "outputBytes": 137,
+        "inputTokens": 35,
+        "outputTokens": 50,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 99,
+        "outputBytes": 604,
+        "inputTokens": 35,
+        "outputTokens": 197,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 96,
+        "outputBytes": 491,
+        "inputTokens": 35,
+        "outputTokens": 161,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "exposure",
+        "inputBytes": 334,
+        "outputBytes": 425,
+        "inputTokens": 101,
+        "outputTokens": 121,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "exposure",
+        "inputBytes": 174,
+        "outputBytes": 1026,
+        "inputTokens": 44,
+        "outputTokens": 335,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "exposure",
+        "inputBytes": 279,
+        "outputBytes": 1028,
+        "inputTokens": 77,
+        "outputTokens": 337,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "exposure",
+        "inputBytes": 156,
+        "outputBytes": 820,
+        "inputTokens": 44,
+        "outputTokens": 269,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "case": {
+    "held": "修正会改变源包围框与材质坐标；如要保持现有花纹的位置，请勾选固定可见材质坐标",
+    "cells": 8915,
+    "unsupported": 57,
+    "transmission": {
+      "directCells": 0,
+      "additionalCells": 8915,
+      "peakDelta": 96
+    },
+    "proof": {
+      "view": [
+        41.75,
+        49.75,
+        31.5,
+        31.5
+      ],
+      "width": 360,
+      "height": 360,
+      "mode": "reopened",
+      "peak": {
+        "index": 7,
+        "sample": "0.875 s",
+        "changed": {
+          "over8": 21011,
+          "maximum": 96,
+          "light": 20929,
+          "dark": 20724,
+          "alpha": 21011,
+          "maxAt": [
+            185,
+            126
+          ]
+        },
+        "inputError": {
+          "over8": 21012,
+          "maximum": 96,
+          "light": 20931,
+          "dark": 20734,
+          "alpha": 21012,
+          "maxAt": [
+            185,
+            126
+          ]
+        },
+        "outputError": {
+          "over8": 0,
+          "maximum": 5,
+          "light": 0,
+          "dark": 0,
+          "alpha": 0
+        }
+      },
+      "sheetIndex": 7,
+      "restMaximum": 0,
+      "residual": {
+        "metric": "outputError",
+        "frames": 2,
+        "over8": 18,
+        "maximum": 11,
+        "indices": [
+          6,
+          10
+        ],
+        "worst": {
+          "index": 6,
+          "sample": "0.75 s",
+          "over8": 9,
+          "maximum": 11,
+          "light": 0,
+          "dark": 6,
+          "alpha": 9,
+          "maxAt": [
+            288,
+            195
+          ]
+        }
+      }
+    },
+    "rechecked": 0
+  },
+  "columns": [
+    "time",
+    "input>8",
+    "output>8",
+    "outputMax"
+  ],
+  "rows": [
+    [
+      "0 s",
+      0,
+      0,
+      2
+    ],
+    [
+      "0.125 s",
+      0,
+      0,
+      6
+    ],
+    [
+      "0.25 s",
+      1562,
+      0,
+      2
+    ],
+    [
+      "0.375 s",
+      9058,
+      0,
+      2
+    ],
+    [
+      "0.5 s",
+      19168,
+      0,
+      3
+    ],
+    [
+      "0.625 s",
+      20918,
+      0,
+      4
+    ],
+    [
+      "0.75 s",
+      21010,
+      9,
+      11
+    ],
+    [
+      "0.875 s",
+      21012,
+      0,
+      5
+    ],
+    [
+      "1 s",
+      20862,
+      0,
+      5
+    ],
+    [
+      "1.125 s",
+      21012,
+      0,
+      5
+    ],
+    [
+      "1.25 s",
+      21010,
+      9,
+      11
+    ],
+    [
+      "1.375 s",
+      20918,
+      0,
+      4
+    ],
+    [
+      "1.5 s",
+      19168,
+      0,
+      3
+    ],
+    [
+      "1.625 s",
+      9058,
+      0,
+      2
+    ],
+    [
+      "1.75 s",
+      1562,
+      0,
+      2
+    ],
+    [
+      "1.875 s",
+      0,
+      0,
+      6
+    ],
+    [
+      "2 s",
+      0,
+      0,
+      2
+    ]
+  ],
+  "undo": true,
+  "redo": true,
+  "regionChecks": [
+    "translation",
+    "rotation",
+    "rest",
+    "mesh"
+  ],
+  "negative": {
+    "held": "指定前件在默认姿态只部分覆盖此区域，没有完全遮住后件的证据",
+    "rejected": 10
+  },
+  "savedStudy": {
+    "workflow": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 193,
+      "outputBytes": 957,
+      "inputTokens": 58,
+      "outputTokens": 322,
+      "rawSVGPaths": 0,
+      "steps": [
+        {
+          "op": "exposure",
+          "inputBytes": 193,
+          "outputBytes": 957,
+          "inputTokens": 58,
+          "outputTokens": 322,
+          "rawSVGPaths": 0
+        }
+      ]
+    },
+    "proof": {
+      "view": [
+        9,
+        209,
+        32,
+        32
+      ],
+      "width": 256,
+      "height": 256,
+      "mode": "preview",
+      "peak": {
+        "index": 8,
+        "sample": "1 s",
+        "changed": {
+          "over8": 1163,
+          "maximum": 255,
+          "light": 1163,
+          "dark": 855,
+          "alpha": 683,
+          "maxAt": [
+            79,
+            104
+          ]
+        },
+        "inputError": {
+          "over8": 1297,
+          "maximum": 255,
+          "light": 1297,
+          "dark": 895,
+          "alpha": 749,
+          "maxAt": [
+            79,
+            104
+          ]
+        },
+        "outputError": {
+          "over8": 191,
+          "maximum": 40,
+          "light": 191,
+          "dark": 97,
+          "alpha": 122,
+          "maxAt": [
+            50,
+            195
+          ]
+        }
+      },
+      "sheetIndex": 8,
+      "restMaximum": 0,
+      "residual": {
+        "metric": "outputError",
+        "frames": 17,
+        "over8": 2453,
+        "maximum": 40,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "worst": {
+          "index": 8,
+          "sample": "1 s",
+          "over8": 191,
+          "maximum": 40,
+          "light": 191,
+          "dark": 97,
+          "alpha": 122,
+          "maxAt": [
+            50,
+            195
+          ]
+        }
+      }
+    }
+  },
+  "contourSeam": {
+    "ok": true,
+    "mode": "seam",
+    "front": "moving-detail",
+    "back": "reviewed-garment",
+    "sourceRevision": 1,
+    "cells": 20250,
+    "samples": 17,
+    "startEmpty": 0,
+    "peak": {
+      "index": 5,
+      "sample": "0.625 s",
+      "frontInk": 0,
+      "backInk": 13797,
+      "overlap": 0,
+      "empty": 6453,
+      "opened": 6453,
+      "transparent": 0,
+      "otherPaint": 6453,
+      "thinner": 13797,
+      "maxDrop": 184,
+      "firstLocal": [
+        45.06667,
+        54.06667
+      ]
+    },
+    "openedFrames": 13,
+    "files": {
+      "metrics": "contour.json"
+    }
+  },
+  "reviewCost": {
+    "fullReportBytes": 12200,
+    "briefBytes": 1026,
+    "fullReportTokens": 4216,
+    "briefTokens": 335
+  },
+  "refinement": {
+    "workflow": {
+      "calls": 3,
+      "uiActions": 0,
+      "inputBytes": 359,
+      "outputBytes": 1763,
+      "inputTokens": 105,
+      "outputTokens": 666,
+      "rawSVGPaths": 1,
+      "steps": [
+        {
+          "op": "points",
+          "inputBytes": 48,
+          "outputBytes": 1010,
+          "inputTokens": 15,
+          "outputTokens": 432,
+          "rawSVGPaths": 1
+        },
+        {
+          "op": "ai",
+          "inputBytes": 145,
+          "outputBytes": 68,
+          "inputTokens": 45,
+          "outputTokens": 21,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "exposure",
+          "inputBytes": 166,
+          "outputBytes": 685,
+          "inputTokens": 45,
+          "outputTokens": 213,
+          "rawSVGPaths": 0
+        }
+      ]
+    },
+    "status": {
+      "sourceRevision": 2,
+      "grid": {
+        "width": 150,
+        "height": 135,
+        "unitsPerPixel": 0.13333333333333333
+      },
+      "missingUnion": 0,
+      "unsupported": 0,
+      "ok": true,
+      "front": "moving-detail",
+      "back": "reviewed-garment",
+      "material": "silk",
+      "samples": 17,
+      "candidate": null,
+      "withheld": "缺口两端没有相互吻合的曲线证据，或没有完整的内孔",
+      "transmission": {
+        "directCells": 0
+      },
+      "proof": {
+        "view": [
+          41.75,
+          49.75,
+          31.5,
+          31.5
+        ],
+        "width": 360,
+        "height": 360,
+        "mode": "original",
+        "peak": {
+          "index": 6,
+          "sample": "0.75 s",
+          "inputError": {
+            "over8": 0,
+            "maximum": 7,
+            "light": 0,
+            "dark": 0,
+            "alpha": 0
+          }
+        },
+        "sheetIndex": 6,
+        "residual": {
+          "metric": "inputError",
+          "frames": 0,
+          "over8": 0,
+          "maximum": 7
+        }
+      },
+      "files": {
+        "sheet": "edge-check.png",
+        "metrics": "edge-check.json"
+      }
+    },
+    "fullRestUnchanged": false,
+    "rest": {
+      "changed": 19,
+      "maxRGBA": 5,
+      "matte": {
+        "over8": 0,
+        "maximum": 4,
+        "light": 0,
+        "dark": 0,
+        "alpha": 0
+      }
+    },
+    "accepted": false,
+    "selected": "saved.json",
+    "undo": true,
+    "redo": true,
+    "over8": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "maximum": [
+      2,
+      6,
+      2,
+      2,
+      3,
+      4,
+      7,
+      5,
+      3,
+      5,
+      7,
+      4,
+      3,
+      2,
+      2,
+      6,
+      2
+    ]
+  }
+}

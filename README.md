@@ -2,7 +2,11 @@
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-把立绘拆成可编辑的 SVG 图层，在浏览器里调整发束、绑定关节、编排动作，再导出 MP4、循环 GIF 或 Spine 4.2 动画。
+用分层 SVG 制作会转头、眨眼、说话的头像，为全身角色装骨和蒙皮，编排动作和镜头，交付网页、视频和动画工程。自有创作与播放无需第三方角色 SDK。
+
+**从本分支开始**　运行 `node studio/cli.mjs ai`，按任务查询需要的字段，用短配方编辑原生工程。可以先试算、只看局部对照、整批撤销。[AI 制作与返修](studio/AI制作.md) · [制作分层头像](studio/头像制作.md) · [手臂与 IK](studio/examples/ai-arm.md) · [分场影片](studio/分场剪辑.md) · [逐项进度和限制](studio/对照清单.md)。下方已发布的下载保持原有版本。
+
+**离线试作**　用 `node studio/build-showcase.mjs "制作练习" --workshop` 构建[本机制作台](studio/离线创作台.md)。从原稿看表演，改一小段配方，对照同一时刻后保存试算稿。浏览器页面无需连接模型或打开摄像头。
 
 **[下载 Studio 离线版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [六项建模工具](#modeling) · [可编辑教程](#tutorial) · [Spine 4.2](#spine) · [全部下载](#downloads)
 

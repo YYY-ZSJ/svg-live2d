@@ -1,5 +1,7 @@
 import {contourCandidates,contourModeFor,witnessedAdditions} from './exposure-contour.mjs';
 import {nativePaintFrame} from './exposure-paint.mjs';
+import {at,invert} from './geometry.mjs';
+import {relativeSpace} from './exposure-render.mjs';
 import {sharedOutline} from './exposure-outline.mjs';
 
 function setSourceStroke(ctx,css){
@@ -9,6 +11,42 @@ function setSourceStroke(ctx,css){
   ctx.lineWidth=width;ctx.lineJoin=css.strokeLinejoin;ctx.lineCap=css.strokeLinecap;
   ctx.miterLimit=Number(css.strokeMiterlimit);
   return true;
+}
+
+// Canvas flattens thin curves at its own resolution. Test the stroke at the sampling grid's
+// resolution, applying one uniform scale so rotation or shear cannot distort its width.
+function strokeTest(ctx,grid,toMaterial,original){
+  const [a,b,c,d]=invert(toMaterial),scale=Math.max(1,Math.hypot(a,b)/grid.step,Math.hypot(c,d)/grid.step);
+  const [x,y]=at(toMaterial,[grid.x,grid.y]),matrix=new DOMMatrix().scale(scale).translate(-x,-y);
+  const scaled=path=>{const result=new Path2D();result.addPath(path,matrix);return result;};
+  ctx.lineWidth*=scale;
+  const prior=scaled(original);
+  return path=>{
+    const next=scaled(path);
+    return (u,v)=>{
+      const i=(u-x)*scale,j=(v-y)*scale;
+      return ctx.isPointInStroke(prior,i,j)!==ctx.isPointInStroke(next,i,j);
+    };
+  };
+}
+
+const opaque=color=>/^rgb\(\d+,\s*\d+,\s*\d+\)$/.test(color);
+
+export function spanWindowFor(svg,material,grid,restFront,proposal){
+  const s=getComputedStyle(material);
+  if(proposal.paintBinding.kind!=='color'||proposal.paintBox||proposal.outline||
+     !opaque(s.fill)||!opaque(s.stroke)||[s.opacity,s.fillOpacity,s.strokeOpacity].some(v=>v!=='1')||
+     s.filter!=='none'||s.clipPath!=='none'||s.maskImage!=='none'||material.hasAttribute('mask')||
+     s.mixBlendMode!=='normal'||material.children.length||grid.inside.some((v,i)=>v&&restFront[i]!==255))return null;
+  // A screen-sized offscreen surface keeps the original raster origin. Cropping the
+  // retained mask to the path box can move unrelated subpixel contours in the same SVG.
+  const toMaterial=relativeSpace(material,svg),view=svg.viewBox.baseVal,box=material.getBBox();
+  const corners=[view.x,view.x+view.width].flatMap(x=>[view.y,view.y+view.height].map(y=>at(toMaterial,[x,y])));
+  const pad=parseFloat(s.strokeWidth)*Math.max(1,Number(s.strokeMiterlimit));
+  const x=Math.min(box.x,...corners.map(p=>p[0]))-pad,y=Math.min(box.y,...corners.map(p=>p[1]))-pad;
+  const right=Math.max(box.x+box.width,...corners.map(p=>p[0]))+pad;
+  const bottom=Math.max(box.y+box.height,...corners.map(p=>p[1]))+pad;
+  return [x,y,right-x,bottom-y];
 }
 
 export function nativeContour(material,svg,rule,grid,frame,restFront,missing,refine=true,otherVisibility=null) {
@@ -22,10 +60,11 @@ export function nativeContour(material,svg,rule,grid,frame,restFront,missing,ref
   if(choices.length>16)return {withheld:'局部候选过多，请收紧接触多边形'};
   const fill=css.fillRule,original=new Path2D(prior);
   const accepts=path=>(x,y)=>ctx.isPointInPath(path,x,y,fill);
+  const stroke=stroked?strokeTest(ctx,grid,frame.backToMaterial,original):null;
   const checked=[],rejectedContours=[];
   for(const choice of choices){
     const hidden=choice.method==='enclosed-void'?null:otherVisibility,candidate=new Path2D(choice.d);
-    const strokeChanged=stroked?(x,y)=>ctx.isPointInStroke(original,x,y)!==ctx.isPointInStroke(candidate,x,y):null;
+    const strokeChanged=stroke?.(candidate);
     const seen=witnessedAdditions(grid,restFront,missing,accepts(original),accepts(candidate),frame.backToMaterial,hidden,strokeChanged,
       reason=>rejectedContours.push({method:choice.method,representation:choice.representation,...reason}));
     if(seen)checked.push({...choice,...seen});

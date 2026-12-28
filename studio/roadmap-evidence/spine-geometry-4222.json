@@ -1,0 +1,130 @@
+{
+  "hiyori": {
+    "parameters": 70,
+    "pendingRanges": 70,
+    "groups": 12,
+    "parts": 26,
+    "metadataEqual": true
+  },
+  "coin": {
+    "bones": 7,
+    "slots": 6,
+    "outfits": 0,
+    "clips": 1,
+    "master": "animation",
+    "images": 0,
+    "meshes": 0,
+    "geometry": 2,
+    "bounds": 0,
+    "deforms": 0,
+    "projections": 4,
+    "tints": 11,
+    "orders": 1,
+    "losses": []
+  },
+  "exported": {
+    "bones": 7,
+    "slots": 6,
+    "skins": 1,
+    "meshes": 0,
+    "geometry": 2,
+    "animations": 1,
+    "losses": [
+      "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+    ]
+  },
+  "reader": {
+    "officialRuntime": "4.2.22",
+    "bones": 7,
+    "regions": 7,
+    "samples": 732,
+    "source": {
+      "maxError": 0.00001464843751364242,
+      "maxTintError": 2.8516731975791743e-8,
+      "switches": 4392,
+      "orderChecks": 732,
+      "maxVertexError": 0.00001347723627986852,
+      "vertices": 28548
+    },
+    "roundTrip": {
+      "maxError": 0.00001464843751364242,
+      "maxTintError": 0.0018917478763356144,
+      "switches": 4392,
+      "orderChecks": 732,
+      "maxVertexError": 0.00001347723627986852,
+      "vertices": 28548
+    }
+  },
+  "affine": {
+    "officialRuntime": "4.2.22",
+    "bones": 3,
+    "regions": 0,
+    "samples": 141,
+    "source": {
+      "maxError": 0.0000012456676223848717,
+      "maxTintError": 0,
+      "switches": 0,
+      "orderChecks": 0,
+      "maxVertexError": 0,
+      "vertices": 0
+    },
+    "roundTrip": {
+      "maxError": 0.000001245667618832158,
+      "maxTintError": 0,
+      "switches": 0,
+      "orderChecks": 0,
+      "maxVertexError": 0,
+      "vertices": 0
+    }
+  },
+  "bounds": {
+    "officialRuntime": "4.2.22",
+    "bones": 2,
+    "regions": 0,
+    "samples": 141,
+    "source": {
+      "maxError": 1.6357418530787982e-7,
+      "maxTintError": 0,
+      "switches": 423,
+      "orderChecks": 141,
+      "maxVertexError": 8.639908566440242e-7,
+      "vertices": 1269
+    },
+    "roundTrip": {
+      "maxError": 1.6357418530787982e-7,
+      "maxTintError": 0,
+      "switches": 423,
+      "orderChecks": 141,
+      "maxVertexError": 8.639908566440242e-7,
+      "vertices": 1269
+    }
+  },
+  "edited": {
+    "officialRuntime": "4.2.22",
+    "bones": 2,
+    "regions": 0,
+    "samples": 141,
+    "source": {
+      "maxError": 1.6357418530787982e-7,
+      "maxTintError": 0,
+      "switches": 423,
+      "orderChecks": 141,
+      "maxVertexError": 8.639908566440242e-7,
+      "vertices": 1269
+    },
+    "roundTrip": {
+      "maxError": 1.6357418530787982e-7,
+      "maxTintError": 0,
+      "switches": 423,
+      "orderChecks": 141,
+      "maxVertexError": 8.639908566440242e-7,
+      "vertices": 1269
+    }
+  },
+  "events": {
+    "sdk": "4.2.22",
+    "events": 4,
+    "officialReaderEqual": true,
+    "studioPlaybackEqual": true
+  }
+}

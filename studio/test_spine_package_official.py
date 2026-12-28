@@ -43,7 +43,24 @@ def reference(project, tmp, manifest):
           const {openExportFrame}=await import('studio/export-frame.mjs');
           const model=studio.snapshot(),frame=await openExportFrame(model,spec);
           try {
-            const stage=new DOMMatrix([1,0,0,-1,-spec.width/2,spec.height/2]).multiply(frame.svg.getScreenCTM());
+            const toStage=new DOMMatrix([1,0,0,-1,-spec.width/2,spec.height/2]);
+            const root=frame.svg.getScreenCTM(),stage=toStage.multiply(root);
+            // Independent check against the browser's material <use> transforms.
+            function outer(el,mesh,point){
+              const p=point.matrixTransform(el.getScreenCTM().inverse());
+              const {source,triangles}=mesh.surfaceMap;
+              const hit=triangles.findIndex(face=>{
+                const signs=face.map((i,k)=>{
+                  const [x,y]=source[i],[u,v]=source[face[(k+1)%3]];
+                  return (u-x)*(p.y-y)-(v-y)*(p.x-x);
+                });
+                return signs.every(d=>d>=-1e-4)||signs.every(d=>d<=1e-4);
+              });
+              const tiles=frame.svg.querySelectorAll('[data-model-triangle="'+CSS.escape(el.id)+'"]');
+              if(hit<0||!tiles[hit])throw Error('缺少父网格实际绘制面 '+el.id);
+              return p.matrixTransform(el.getScreenCTM()).matrixTransform(el.parentElement.getScreenCTM().inverse())
+                .matrixTransform(tiles[hit].querySelector('use').getScreenCTM());
+            }
             return spec.frames.map(f=>{
               const {bones,meshes}=frame.render(spec.start+f.time,undefined,true).modeling;
               const world={},points={};
@@ -51,9 +68,17 @@ def reference(project, tmp, manifest):
                 const m=stage.multiply(new DOMMatrix(local)).scale(1,-1);
                 world[id]=[m.a,m.b,m.c,m.d,m.e,m.f];
               }
-              for(const {slot,target,mesh} of spec.layers)if(mesh){
-                points[slot]=meshes[target].surfaceMap.svg.map(([x,y])=>{
-                  const p=stage.transformPoint({x,y});return [p.x,p.y];
+              for(const {slot,target,mesh,surface=target,splits=[],embedded} of spec.layers)if(mesh){
+                const owner=frame.svg.getElementById(embedded?target:surface);
+                const vertices=[...embedded??meshes[surface].surfaceMap.svg];
+                for(const [a,b] of splits)vertices.push(vertices[a].map((x,k)=>(x+vertices[b][k])/2));
+                points[slot]=vertices.map(([x,y])=>{
+                  let p=new DOMPoint(x,y).matrixTransform(embedded?owner.getScreenCTM():root);
+                  for(let el=owner.parentElement;el&&el!==frame.svg;el=el.parentElement){
+                    const parent=meshes[el.id];
+                    if(parent&&!parent.affine)p=outer(el,parent,p);
+                  }
+                  p=p.matrixTransform(toStage);return [p.x,p.y];
                 });
               }
               let order;

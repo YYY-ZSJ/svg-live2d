@@ -1,0 +1,309 @@
+{
+  "scope": "X02 · 加权镜像路径中最短转向跨过半圈的两个不连续点。仅在显式 snapSteps:true 时定位并交接。",
+  "fixture": "test_interop_arm_fixture.mjs 的 belt(true)，由 test_interop_path_fixture.mjs 与仓库合成原稿生成。",
+  "run": "参见 studio/examples/ai-bake-path-turns.md。读取器命令为 node interop-reader-path-bake.mjs <可信本地读取器目录>/dist/iife/spine-core.js。",
+  "baseline": {
+    "ready": false,
+    "at": "asset.options.bake.bones",
+    "bone": "a",
+    "time": 0.7953125,
+    "error": 43.21612706493376,
+    "tolerance": 0.01
+  },
+  "comparison": "在 960 Hz 以外补查输出骨键及邻近单精度刻、两次转向前后各 32 刻。每版各 1351 刻 × 6 骨 × 3 条路径。source 为直接读取原始文件、output 为合成主轴、round 为重开再次导回，other 单独统计未选中的骨轴。各数字均为与原生同刻之间的画布距离。两版连线方向与切换测量结果一致，cuts 共用同一份明细。",
+  "threshold": "c 在双精度分界附近几个 ULP 内出现方向抖动。nativeAt 为按骨朝向搜索的阈值，boneRawTime 为按骨轴距离定位的原始误差刻。两个相邻单精度刻之间未承诺双精度一致性。",
+  "tests": [
+    {
+      "cmd": "node --test --test-concurrency=1 test_interop*.mjs test_bake_grid.mjs test_ai_dynamics_path.mjs test_skeleton_path.mjs",
+      "passed": 148,
+      "failed": 0
+    },
+    {
+      "cmd": "node --test --test-concurrency=1 test_interop_path_steps.mjs test_interop_bone_clock.mjs test_interop_event_clock.mjs test_interop_asset_spine_bones.mjs",
+      "passed": 23,
+      "failed": 0
+    }
+  ],
+  "regression": "后 23 项为追加逐骨损失摘要和重开单键编辑后的复测，与前 148 项有重合。通过同刻事件、上一可表示刻事件、未选骨、原片段、撤销重做、重开再导出和 requireClean 不写入。拒绝间隔内不同事件、切换碰撞、未选全路径链和漏掉的作者窄峰。",
+  "readers": [
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890",
+      "samples": 1351,
+      "matrices": 24318,
+      "source": 0.000005079066289469418,
+      "output": 0.00611950965574044,
+      "round": 0.00611950965574044,
+      "other": 4.40896968145414e-7
+    },
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66",
+      "samples": 1351,
+      "matrices": 24318,
+      "source": 0.000005079066289469418,
+      "output": 0.00611950965574044,
+      "round": 0.00611950965574044,
+      "other": 4.40896968145414e-7
+    }
+  ],
+  "cuts": [
+    {
+      "id": "a",
+      "from": -7,
+      "nativeAt": 0.7956663724921098,
+      "readerAt": 0.7956663732539445,
+      "before": {
+        "time": 0.7956663370132446,
+        "origin": [
+          164.04416419856062,
+          107.5641766103975
+        ],
+        "length": 108.08830816640386,
+        "chord": 28.56087849246332,
+        "target": 173.00000440180375,
+        "turn": -179.99999559819628,
+        "weight": 0.6548917023079709,
+        "angle": -124.88050353273003,
+        "source": -124.88050286700788,
+        "output": -124.88050353304334
+      },
+      "after": {
+        "time": 0.7956663966178894,
+        "origin": [
+          164.0441634430248,
+          107.56417666106695
+        ],
+        "length": 108.08830728642792,
+        "chord": 28.560878562240628,
+        "target": 172.99999700675454,
+        "turn": 179.99999700675448,
+        "weight": 0.6548916764553534,
+        "angle": 110.88049980171206,
+        "source": 110.88049901347695,
+        "output": 110.8805035819981
+      }
+    },
+    {
+      "id": "c",
+      "from": 2.804463046794804,
+      "nativeAt": 0.7450024892874401,
+      "readerAt": 0.745002500256571,
+      "before": {
+        "time": 0.7450024485588074,
+        "origin": [
+          122.71705099392128,
+          118.23161263683629
+        ],
+        "length": 108.88168962137564,
+        "chord": 34.65527840170427,
+        "target": -177.19554247097517,
+        "turn": 179.99999448223002,
+        "weight": 0.676866401356573,
+        "angle": 124.64041155618479,
+        "source": 124.64041004007383,
+        "output": 124.6404025079059
+      },
+      "after": {
+        "time": 0.7450025081634521,
+        "origin": [
+          122.71704549534547,
+          118.23161321108311
+        ],
+        "length": 108.88168863494244,
+        "chord": 34.65527952159401,
+        "target": -177.19553439595055,
+        "turn": -179.99999744274533,
+        "weight": 0.6768663755039555,
+        "angle": -119.03148281299745,
+        "source": -119.03148330636778,
+        "output": -119.03148902627589
+      }
+    }
+  ],
+  "bake": {
+    "from": 0,
+    "to": 1,
+    "boneTargets": 3,
+    "boneDirect": 2,
+    "fps": 30,
+    "boneTolerance": 0.01,
+    "boneChecks": 2230,
+    "boneMaxError": 0.00611666037415281,
+    "boneRawError": 63.98920751428417,
+    "boneMatrixError": 0.005773497238905634,
+    "boneSnapped": 2,
+    "boneMaxShift": 2.4125779596317898e-8,
+    "bonePathCuts": 2,
+    "bonePathProbes": 96,
+    "boneSourceTime": 0.7956663724921098,
+    "boneSnappedTime": 0.7956663966178894,
+    "boneShiftTarget": "a",
+    "boneKeys": 1504,
+    "boneSamples": 487,
+    "boneMuted": 1,
+    "boneTarget": "c",
+    "boneTime": 0.246875,
+    "boneRawTarget": "c",
+    "boneRawTime": 0.7450024892874395,
+    "clock": "float32"
+  },
+  "cli": {
+    "options": {
+      "animation": "take",
+      "bake": {
+        "bones": [
+          "a",
+          "b",
+          "c"
+        ],
+        "snapSteps": true
+      }
+    },
+    "calls": 5,
+    "records": [
+      {
+        "args": "plan-export scene.json spine bake.json clips take",
+        "input": {
+          "bytes": 88,
+          "tokens": 19
+        },
+        "output": {
+          "bytes": 187,
+          "tokens": 67
+        }
+      },
+      {
+        "args": "plan-export scene.json spine bake.json issues",
+        "input": {
+          "bytes": 84,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 544,
+          "tokens": 196
+        }
+      },
+      {
+        "args": "export scene.json spine take.spine.json bake.json",
+        "input": {
+          "bytes": 88,
+          "tokens": 20
+        },
+        "output": {
+          "bytes": 1025,
+          "tokens": 365
+        }
+      },
+      {
+        "args": "import art.json take.spine.json replay.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 294,
+          "tokens": 104
+        }
+      },
+      {
+        "args": "replay.json clips take",
+        "input": {
+          "bytes": 61,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 159,
+          "tokens": 48
+        }
+      }
+    ],
+    "separateMapFile": {
+      "bytes": 39,
+      "tokens": 11
+    },
+    "optionsFile": {
+      "bytes": 68,
+      "tokens": 22
+    },
+    "planned": {
+      "format": "spine-4.2",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "clip": "take",
+          "bones": 5,
+          "boneKeys": 1510,
+          "slots": 0,
+          "events": 0,
+          "deformKeys": 3
+        }
+      ],
+      "ready": true,
+      "bytes": 80551,
+      "issues": 3
+    },
+    "issues": {
+      "topic": "issues",
+      "matched": 3,
+      "offset": 0,
+      "rows": [
+        {
+          "issue": "局部骨轨按混合结果减键，抽检最大世界骨轴误差 0.00611666037415281，位置 c @ 0.246875 秒"
+        },
+        {
+          "issue": "单精度时钟对齐 2 次骨切换，最大偏移 2.4125779596317898e-8 秒，原时钟世界骨轴误差 63.98920751428417"
+        },
+        {
+          "issue": "按相邻单精度时刻保留 2 处路径急转，请核对 c 0.7450024892874395 → 0.7450025081634521 秒、a 0.7956663724921098 → 0.7956663966178894 秒"
+        }
+      ],
+      "format": "spine-4.2",
+      "ready": true,
+      "bytes": 80551,
+      "issues": 3
+    },
+    "reopened": {
+      "format": "studio",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "id": "SpineClip.take",
+          "label": "take",
+          "duration": 1,
+          "tracks": 12,
+          "properties": 11,
+          "events": 0
+        }
+      ]
+    },
+    "input": {
+      "bytes": 412,
+      "tokens": 92
+    },
+    "output": {
+      "bytes": 2209,
+      "tokens": 780
+    },
+    "bytes": {
+      "scene.json": 15974,
+      "take.spine.json": 80551,
+      "replay.json": 301335
+    }
+  },
+  "cost": "计量包 o200k_base 离线运行，输入包括命令及换行，输出合计标准输出与标准错误。生成、预先拒写、自动测试和离线读取器均另计。",
+  "outputSha256": {
+    "scene.json": "86e3e0d63cd29679727a13ca3a10e7a9299496aee744fe4e135920ffb27c021e",
+    "bake.json": "7f5d91dfc93f8eb7fbe24e5ec682897bad9397caac4cd4868160406c59d7a42d",
+    "map.json": "baf3f96fba60518f6fb6df775a70ae4bfd71d00a719023536f4ea03d5fc3be7f",
+    "take.spine.json": "687fc12690ff024466608e2b4d437ca4e8f27095fbd22d0702a6ec5caec5f897",
+    "replay.json": "f241bc42d300e3e13f5debcefd3bc92d4ae3478b0250a675d6684e7995c4bb28"
+  },
+  "limits": "仅核验本机原生数值和独立外部读取器。未试验第三方编辑器或渲染设备。真实运动未被平滑化，原生求值器未改动。"
+}

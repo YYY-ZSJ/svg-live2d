@@ -1,0 +1,10 @@
+{
+  "pointer":{"center":[256,268],"range":[125,110]},
+  "inputs":{"开口":"open"},
+  "actions":[
+    {"name":"眨眼","hit":["#eyeL","#eyeR"],"face":{"blink":1},"hold":0.18},
+    {"name":"歪头","hit":["#earL","#earR"],"face":{"roll":-0.4,"yaw":0.6},"hold":0.55},
+    {"name":"回应","hit":["#mouth","#face"],"face":{"mouth":1,"blink":1,"pitch":-0.4},"hold":0.3}
+  ],
+  "probe":{"steps":[["眨眼",0.08],[{"开口":0.65},0.05]],"params":["blink","open"]}
+}

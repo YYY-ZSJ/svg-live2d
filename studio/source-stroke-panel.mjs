@@ -11,9 +11,12 @@ export function mountSourceStrokePanel({host,model,selected,select,dispatch,prev
   const el=k=>host.querySelector('[data-ss="'+k+'"]'),box=host.firstElementChild;
   const refreshRidges=mountRidgePanel({host,model,select,dispatch,service,notify,size:()=>el('size').valueAsNumber});
   const refreshSpans=mountSurfaceSpanPanel({host,model,select,dispatch,service,notify});
-  const refreshContour=mountContourPanel(host,{model,selected,dispatch,notify});
+  const refreshContour=mountContourPanel(host,{model,selected,dispatch,preview,restore,notify});
   if(document.body.dataset.live==='true'){
     const guide=document.createElement('input'),label=document.createElement('label');guide.type='checkbox';label.append(guide,'核对现有色片的轮廓');el('measure').after(label);
+    const guideNote=document.createElement('small');
+    guideNote.textContent='勾选后保留端点附近的原始方向，核对实色描边的颜色、透明度和宽度。渐变、虚线及非等比缩放跳过样式比较。';
+    label.after(guideNote);
     const pairs=document.createElement('button');pairs.textContent='从前件两侧的原稿端点寻找配对';
     el('measure').after(pairs);
     const scan=document.createElement('button'),choice=document.createElement('select'),record=document.createElement('button');

@@ -1,0 +1,132 @@
+{
+  "method": "CLI see --audit，原画十进制点对照手算后四舍五入到五位小数的本地点。每项均核实时间、ID、固定位置和该帧异常序列。",
+  "sourceSha256": "741ec355536c1eba84a3d8e099b766eec5e07d5ba4695de42bea27f160090f4a",
+  "before": {
+    "model": "f829237869e17bc54572e57aff10861a42d5e4580c5e21454ee6abca2e832a40",
+    "request": {
+      "fps": 5,
+      "tolerance": 0.015,
+      "contacts": [
+        {
+          "id": "perch",
+          "a": {
+            "target": "g8078",
+            "space": "svg"
+          },
+          "b": {
+            "world": true
+          },
+          "points": [
+            [51.8,48.1],
+            [54.6,67.7],
+            [58.9,84.8],
+            [57.8,97.6],
+            [61.5,107.6],
+            [57.5,98.6],
+            [60.7,136.2],
+            [64.7,139.3],
+            [74.7,132.4],
+            [96.7,77.9],
+            [105.5,82.4],
+            [110.2,95],
+            [116,107],
+            [113,175],
+            [109,184],
+            [106,181],
+            [127,193],
+            [83,161],
+            [148,199],
+            [66,109],
+            [65.1,97.5],
+            [103,79.7],
+            [59.1,86.2],
+            [55.8,69.5],
+            [78.6,131],
+            [59,103.5],
+            [51.35,47.7],
+            [122.4,112],
+            [120.4,124],
+            [101,180],
+            [114,188],
+            [20.5,164]
+          ]
+        }
+      ]
+    },
+    "localExample": [
+      -54.49346,
+      60.35605,
+      51.8,
+      48.1
+    ],
+    "frames": 55,
+    "count": 1760,
+    "peakDelta": 0.000008082749585006297,
+    "local": [
+      {
+        "code": "contact-gap",
+        "id": "perch13",
+        "firstTime": 1.54,
+        "peakTime": 1.73,
+        "peakError": 0.05220436591425349,
+        "unit": "svg",
+        "sampleCount": 15
+      },
+      {
+        "code": "contact-gap",
+        "id": "perch16",
+        "firstTime": 1.6,
+        "peakTime": 1.73,
+        "peakError": 0.029253796085537628,
+        "unit": "svg",
+        "sampleCount": 13
+      }
+    ],
+    "svg": [
+      {
+        "code": "contact-gap",
+        "id": "perch13",
+        "firstTime": 1.54,
+        "peakTime": 1.73,
+        "peakError": 0.05221155909845947,
+        "unit": "svg",
+        "sampleCount": 15
+      },
+      {
+        "code": "contact-gap",
+        "id": "perch16",
+        "firstTime": 1.6,
+        "peakTime": 1.73,
+        "peakError": 0.029261789114006714,
+        "unit": "svg",
+        "sampleCount": 13
+      }
+    ]
+  },
+  "cost": {
+    "encoding": "o200k_base",
+    "args": "ai draft.json see --audit [压紧的内联 JSON] --report results.json --brief",
+    "local": {
+      "bytes": 1083,
+      "inline": 584,
+      "args": 596
+    },
+    "svg": {
+      "bytes": 485,
+      "inline": 246,
+      "args": 258
+    }
+  },
+  "rechecked": {
+    "model": "01e6fdc319589b398955ddb70c3627e8e168b9f169f367333634d309a5941b5a",
+    "tolerance": 0.015,
+    "frames": 278,
+    "contacts": 8896,
+    "peak": {
+      "time": 1.73,
+      "id": "perch24",
+      "error": 0.0004926336381219239
+    },
+    "passed": true
+  }
+}

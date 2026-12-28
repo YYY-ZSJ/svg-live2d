@@ -1,0 +1,298 @@
+{
+  "scope": "Studio 迁移 ZIP 的原生摆链交接。自建场景、调校、交接命令及复验见 examples/ai-cubism-physics.md。",
+  "before": "在隔离副本使用 017f398 的 cubism-assets、cubism-files、interop-cubism-motion、interop-cubism-export、cubism-physics、cubism-physics-export 生成并读取旧 ZIP。同一份带初态、预热、限角和独立重力的原生源工程。标准 physics3 按 JSON 逐项一致。",
+  "method": "Studio 原生统一 2 秒主轴与 turn 层，0 至 2 秒每秒 240 次，含首尾共 481 刻，求输出绝对峰值与同刻最大绝对差。耳坠差值依次对应 yaw、pitch、swing。单轴和动态风依次对应 driver、tail、tip。映射后换算回原单位对照。",
+  "comparison": {
+    "oldBytes": 5418,
+    "independentPhysicsEqual": true,
+    "sourcePeak": 1.9111296546240966,
+    "oldPeak": 18.30893692273855,
+    "oldDelta": [
+      0,
+      0,
+      16.39824482282794
+    ],
+    "firstPeak": 1.9111296546240966,
+    "firstDelta": [
+      0,
+      0,
+      0
+    ],
+    "editedPeak": 1.4295832056495335,
+    "secondPeak": 1.4295832056495335,
+    "secondDelta": [
+      0,
+      0,
+      0
+    ],
+    "spring": {
+      "peak": 0.9641275886768986,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "mappedDelta": [
+        0,
+        0,
+        0
+      ],
+      "standard": false
+    },
+    "gust": {
+      "peak": 0.049320092599040466,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "mappedDelta": [
+        0,
+        0,
+        0
+      ],
+      "standard": false
+    }
+  },
+  "edit": "原生转头片段 1 秒的 yaw 从 1 改到 0.35。重新导出、严格导入，读取二次真实文件核对当次源稿。额外的 pendulum.set 调校、撤销与重做见 test_cubism_pendulum_zip.mjs。",
+  "panel": {
+    "browser": "159.0.8154.113",
+    "workflow": "用空白工程打包离线 editor。外部格式交换中选择 Cubism 清单目录或迁移 ZIP，载入 first.zip。检查可转换内容时未改变工程，导入后 Ring 与源摆链字段逐项一致。导出动作、表情与参数包，核对索引中只有一条原生链，标准副本路径为 dynamics.physics3.json。撤销后无摆链，重做恢复同一份数据。",
+    "passed": true
+  },
+  "tests": [
+    "node --test --test-concurrency=1 test_cubism_pendulum_zip.mjs test_cubism_physics.mjs test_cubism_channel_zip.mjs",
+    "python -B -X utf8 -m unittest -v test_interop_asset_cli test_cubism_browser"
+  ],
+  "limits": [
+    "旧包、单独 physics3 和外部清单仍采用小角度近似。单独改过的标准物理副本应作为独立文件读取。",
+    "没有原生输入、发生反馈、混合控制权重的单位变化或单轴共用外力无法按统一比例转换时，按链报告。二维摆动缺一路输出时可保留其余有效输出。",
+    "仅核验本地 Studio 与自建数据，未对照第三方编辑器或专有二进制。"
+  ],
+  "measurement": "只计正式交接命令。每条 command 前加 node ../../../../studio/cli.mjs 与空格，参数以空格分隔并加 LF。输出计原 stdout 与 stderr。分别记录 UTF-8 字节和本机离线 o200k_base Token。",
+  "cli": {
+    "calls": 11,
+    "input": {
+      "bytes": 1036,
+      "tokens": 267
+    },
+    "output": {
+      "bytes": 2599,
+      "tokens": 782
+    },
+    "files": {
+      "tuned.json": 5561,
+      "first.zip": 6363,
+      "replay.json": 4844,
+      "edit.json": 5072,
+      "second.zip": 6365,
+      "restored.json": 4850
+    },
+    "records": [
+      {
+        "command": "asset plan-export tuned.json zip issues",
+        "input": {
+          "bytes": 72,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 643,
+          "tokens": 185
+        }
+      },
+      {
+        "command": "asset export tuned.json zip first.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 333,
+          "tokens": 96
+        }
+      },
+      {
+        "command": "asset first.zip params assets.json",
+        "input": {
+          "bytes": 67,
+          "tokens": 15
+        },
+        "output": {
+          "bytes": 349,
+          "tokens": 103
+        }
+      },
+      {
+        "command": "asset plan blank.json first.zip {\"requireClean\":true} issues",
+        "input": {
+          "bytes": 93,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 101,
+          "tokens": 31
+        }
+      },
+      {
+        "command": "asset import blank.json first.zip replay.json {\"requireClean\":true}",
+        "input": {
+          "bytes": 100,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai replay.json find {\"kind\":\"pendulums\",\"q\":\"Ring\"}",
+        "input": {
+          "bytes": 84,
+          "tokens": 23
+        },
+        "output": {
+          "bytes": 84,
+          "tokens": 28
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"clip\":\"turn\",\"snap\":0,\"params\":{\"yaw\":[[1,0.35,\"linear\"]]}}} --brief",
+        "input": {
+          "bytes": 129,
+          "tokens": 41
+        },
+        "output": {
+          "bytes": 163,
+          "tokens": 51
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"clip\":\"turn\",\"snap\":0,\"params\":{\"yaw\":[[1,0.35,\"linear\"]]}}} --brief --out edit.json",
+        "input": {
+          "bytes": 145,
+          "tokens": 45
+        },
+        "output": {
+          "bytes": 161,
+          "tokens": 51
+        }
+      },
+      {
+        "command": "asset export edit.json zip second.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 334,
+          "tokens": 96
+        }
+      },
+      {
+        "command": "asset import blank.json second.zip restored.json {\"requireClean\":true}",
+        "input": {
+          "bytes": 103,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 116,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai restored.json find {\"kind\":\"tracks\",\"clip\":\"turn\",\"q\":\"yaw\",\"at\":1}",
+        "input": {
+          "bytes": 103,
+          "tokens": 29
+        },
+        "output": {
+          "bytes": 201,
+          "tokens": 71
+        }
+      }
+    ],
+    "params": [
+      {
+        "file": "assets.json",
+        "chain": "Ring",
+        "id": "pitch",
+        "role": "Mix"
+      },
+      {
+        "file": "assets.json",
+        "chain": "Ring",
+        "id": "yaw",
+        "role": "Input",
+        "type": "angle",
+        "gain": 24
+      },
+      {
+        "file": "assets.json",
+        "chain": "Ring",
+        "id": "swing",
+        "role": "Output",
+        "segment": 1,
+        "type": "angle",
+        "gain": 0.8377580409572782
+      }
+    ],
+    "original": [
+      {
+        "kind": "pendulums",
+        "id": "Ring",
+        "type": "planar"
+      }
+    ],
+    "edited": [
+      {
+        "kind": "tracks",
+        "id": "yaw",
+        "keys": 3,
+        "type": "param",
+        "clip": "turn",
+        "span": [
+          0,
+          2
+        ],
+        "around": [
+          [
+            0,
+            -1,
+            "linear"
+          ],
+          [
+            1,
+            0.35,
+            "linear"
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "ease": "smooth",
+        "mode": "override"
+      }
+    ]
+  },
+  "channelRetest": {
+    "note": "另按 examples/ai-cubism-channels.md 重跑原有耳坠的 11 条命令。原始计量仍见 asset-cubism-channels.json。",
+    "calls": 11,
+    "input": {
+      "bytes": 989,
+      "tokens": 261
+    },
+    "output": {
+      "bytes": 2492,
+      "tokens": 759
+    },
+    "files": {
+      "scene.json": 4643,
+      "first.zip": 6004,
+      "replay.json": 4738,
+      "edit.json": 4966,
+      "second.zip": 6006,
+      "reopen.json": 4744
+    }
+  }
+}

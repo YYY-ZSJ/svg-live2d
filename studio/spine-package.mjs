@@ -1,4 +1,9 @@
-// One full PNG per page keeps region pixels untouched in both Spine and the image folder.
+export function describeAtlas({pages,pma}){
+  return pages.map(p=>[p.name,'size: '+p.width+','+p.height,'filter: Linear,Linear','pma: '+pma,
+    ...p.regions.flatMap(r=>[r.name,'bounds: '+[r.x,r.y,r.width,r.height].join(',')])].join('\n')+'\n').join('\n');
+}
+
+// Unpacked export keeps the original per-region PNGs.
 function atlasText(regions,mode){
   const filter=mode==='rig'?'Linear':'Nearest';
   return regions.map(({name,width,height})=>
@@ -29,7 +34,7 @@ export function packageFiles(data,regions,manifest){
     previous=t;
   }
   if(frames[0].time!==0||!Number.isFinite(duration)||Math.fround(duration)<=previous)throw Error('Spine 动画结束时刻无效');
-  return {'skeleton.json':JSON.stringify(data),'skeleton.atlas':atlasText(regions,manifest.mode),
+  return {'skeleton.json':JSON.stringify(data),'skeleton.atlas':manifest.atlas?describeAtlas(manifest.atlas):atlasText(regions,manifest.mode),
     'manifest.json':JSON.stringify({...manifest,duration,audio:false},null,2)};
 }
 

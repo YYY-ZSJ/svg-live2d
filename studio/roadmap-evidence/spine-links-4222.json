@@ -1,0 +1,114 @@
+{
+  "sdk": "@esotericsoftware/spine-core 4.2.22 (external)",
+  "source": "https://github.com/EsotericSoftware/spine-runtimes/blob/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples/goblins/export/goblins-pro.json",
+  "publicData": {
+    "sha256": "64321cf1cc5864d9c23bb92bc355b9f7f80f61710de413a2bf65e94c734a3472",
+    "reader": "4.2.22",
+    "imported": {
+      "bones": 21,
+      "slots": 23,
+      "outfits": 2,
+      "clips": 1,
+      "master": null,
+      "images": 0,
+      "links": 2,
+      "meshes": 23,
+      "geometry": 0,
+      "bounds": 0,
+      "deforms": 11,
+      "projections": 0,
+      "tints": 0,
+      "orders": 0,
+      "losses": []
+    },
+    "exported": {
+      "bones": 21,
+      "slots": 23,
+      "skins": 3,
+      "links": 2,
+      "meshes": 23,
+      "geometry": 0,
+      "animations": 1,
+      "losses": [
+        "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+      ]
+    },
+    "source": {
+      "frames": 2046,
+      "slots": 47058,
+      "points": 224378,
+      "linkedPoints": 19096,
+      "maxBone": 0.000026918686558019544,
+      "maxPoint": 0.000039690716973461566,
+      "peak": {
+        "time": 0.28187501430511475,
+        "id": "left-hand-item",
+        "i": 13
+      }
+    },
+    "roundtrip": {
+      "frames": 2046,
+      "slots": 47058,
+      "points": 224378,
+      "linkedPoints": 19096,
+      "maxBone": 0.000026918686558019544,
+      "maxPoint": 0.000039690716973461566,
+      "peak": {
+        "time": 0.28187501430511475,
+        "id": "left-hand-item",
+        "i": 13
+      }
+    }
+  },
+  "studioBands": [
+    {
+      "linked": true,
+      "edited": false,
+      "comparisons": 1089,
+      "maxVsStudio": 0.000001928851972365919,
+      "maxVsOriginal": 2.0540119294309989e-7,
+      "skinDifference": {
+        "default": 2.0540119294309989e-7,
+        "special": 0,
+        "jade": 2.0540119294309989e-7
+      },
+      "peak": {
+        "name": "swing",
+        "skin": "default",
+        "t": 0.4,
+        "k": 6,
+        "studio": 95.78696533358206,
+        "official": 95.78696340473009
+      }
+    },
+    {
+      "linked": true,
+      "edited": true,
+      "comparisons": 1089,
+      "maxVsStudio": 0.000001928851972365919,
+      "maxVsOriginal": 11.140910047686774,
+      "skinDifference": {
+        "default": 8.44959679520366,
+        "special": 11.140910047686774,
+        "jade": 8.44959679520366
+      },
+      "peak": {
+        "name": "swing",
+        "skin": "default",
+        "t": 0.4,
+        "k": 6,
+        "studio": 95.78696533358206,
+        "official": 95.78696340473009
+      }
+    }
+  ],
+  "imageExchange": {
+    "test": "test_interop_links_browser.py",
+    "frames": 61,
+    "skins": 3,
+    "sourceImages": 3,
+    "uvTriangles": 6,
+    "coordinateTolerance": 0.0001,
+    "reopened": true
+  }
+}

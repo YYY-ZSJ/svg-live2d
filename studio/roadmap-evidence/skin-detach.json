@@ -1,0 +1,61 @@
+{
+  "test": "node interop-reader-mesh.mjs /path/to/spine-core.js --links --detach",
+  "reader": "@esotericsoftware/spine-core 4.2.22 (external)",
+  "scope": "Vertices compared by original vertex index, before and after independent weight and deform edits",
+  "poses": [
+    {
+      "linked": true,
+      "detached": true,
+      "edited": false,
+      "comparisons": 1089,
+      "maxVsStudio": 0.000001928851972365919,
+      "maxVsOriginal": 2.0540119294309989e-7,
+      "skinDifference": {
+        "default": 2.0540119294309989e-7,
+        "special": 0,
+        "jade": 2.0540119294309989e-7
+      },
+      "peak": {
+        "name": "swing",
+        "skin": "default",
+        "t": 0.4,
+        "k": 6,
+        "studio": 95.78696533358206,
+        "official": 95.78696340473009
+      }
+    },
+    {
+      "linked": true,
+      "detached": true,
+      "edited": true,
+      "comparisons": 1089,
+      "maxVsStudio": 0.000001928851972365919,
+      "maxVsOriginal": 8.44959679520366,
+      "skinDifference": {
+        "default": 8.44959679520366,
+        "special": 1.9722222418144852,
+        "jade": 2.0540119294309989e-7
+      },
+      "peak": {
+        "name": "swing",
+        "skin": "default",
+        "t": 0.4,
+        "k": 6,
+        "studio": 95.78696533358206,
+        "official": 95.78696340473009
+      }
+    }
+  ],
+  "nativeBrowser": {
+    "fixture": "test_linked_deform_browser.py",
+    "poses": 121,
+    "tolerance": 0.0001
+  },
+  "independentImages": {
+    "fixture": "test_interop_links_browser.py",
+    "frames": 61,
+    "skins": 3,
+    "uvPairs": 12,
+    "tolerance": 0.0001
+  }
+}

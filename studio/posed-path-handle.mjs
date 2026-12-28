@@ -1,15 +1,7 @@
-import {inverseSurfaceMap,materialPoint,posedSurfacePoint} from './exposure-mesh.mjs';
+import {materialSpace,project} from './material-space.mjs';
 import {pointsOf} from './path-data.mjs';
 import {clipLocalMap} from './clip-instance.mjs';
 
-const project=(matrix,[x,y])=>{
-  const p=new DOMPoint(x,y).matrixTransform(matrix);
-  if(!Number.isFinite(p.x)||!Number.isFinite(p.y))throw Error('当前坐标系退化');
-  return [p.x,p.y];
-};
-
-// Each mesh observation maps its material into the root SVG coordinates of its source
-// instance. A surrounding mesh then samples that posed result in its own bind space.
 export function pointSpace(svg,id,observation,instance) {
   if(instance){
     const local=clipLocalMap(svg,id,instance),owner=pointSpace(svg,instance.owner,observation);
@@ -19,35 +11,7 @@ export function pointSpace(svg,id,observation,instance) {
   }
   const node=svg.getElementById(id);
   if(!node||node.closest('defs,symbol,pattern,marker,mask,clipPath'))throw Error('此源对象需要选择绘制实例');
-  const {meshes,folded}=observation.modeling,screen=svg.getScreenCTM(),stack=[];
-  let from=node.getScreenCTM();
-  if(!from)throw Error('当前对象没有绘制坐标');
-  for(let el=node;el&&el!==svg;el=el.parentElement){
-    const mesh=meshes[el.id];
-    if(!mesh||mesh.affine)continue;
-    const local=el.getScreenCTM().inverse().multiply(from);
-    stack.push({id:el.id,local,map:mesh.surfaceMap});
-    from=screen;
-  }
-  if(!stack.length)return {screen:p=>project(from,p),inverse:()=>p=>project(from.inverse(),p)};
-  return {
-    screen(p){
-      for(const {local,map} of stack)p=posedSurfacePoint(map,project(local,p));
-      return project(screen,p);
-    },
-    inverse(){
-      const back=stack.map(({id,local,map})=>{
-        try{return {cells:inverseSurfaceMap(map,folded[id]),source:local.inverse()};}
-        catch{throw Error('此姿态的网格折叠、重叠或退化，无法唯一定位源点（'+id+'）');}
-      }).reverse(),root=screen.inverse();
-      return p=>{
-        p=project(root,p);
-        try{for(const {cells,source} of back)p=project(source,materialPoint(cells,p));}
-        catch{throw Error('拖动位置超出当前材料网格');}
-        return p;
-      };
-    }
-  };
+  return materialSpace(svg,node,observation.modeling);
 }
 
 // The pointer is compared to projected authored endpoints, including paths with relative SVG commands.

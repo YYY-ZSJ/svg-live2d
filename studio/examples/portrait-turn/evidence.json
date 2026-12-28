@@ -1,0 +1,240 @@
+{
+  "source": {
+    "artist": "DG-RA",
+    "openclipart": 344306,
+    "license": "CC0-1.0"
+  },
+  "project": {
+    "source": "e1cc45d56641aa8ee5846444cf3f31c6ecd29e14d90cff34733e71ad0f0866bb",
+    "work": "83014eb38187a629afbe7c7309948b88664bdb4809088bc7428c0823448ea150",
+    "updated": "a343f7dcc709433db9f4b652531955962bf7a6705d55a7e98f065ad90e82a50b",
+    "model": "638fd94b05bd61fab7092f10303f99501e7786ee97a12fc8c5e933e514e2f0d5",
+    "parameters": 18,
+    "forms": 82,
+    "outlines": 26,
+    "bones": 4,
+    "keys": 534,
+    "propertyKeys": 412,
+    "duration": 8.8,
+    "undoEntries": 6
+  },
+  "snapshotSHA256": "0d0b1d4ac569dfff755998812c2f09bbcf3d0ce251383b998d82d5f6af0461a2",
+  "audit": {
+    "tail-bad": {
+      "samples": 145,
+      "peakSVG": 11.836477720593091,
+      "seconds": 6.766666666666667,
+      "passed": false
+    },
+    "tail-second": {
+      "samples": 154,
+      "peakSVG": 0.07872732834714906,
+      "seconds": 6.916666666666667,
+      "passed": true
+    },
+    "tail-third": {
+      "samples": 154,
+      "peakSVG": 0.07872732834714906,
+      "seconds": 6.916666666666667,
+      "passed": true
+    },
+    "polished/landing": {
+      "samples": 154,
+      "peakSVG": 0.07872732834714906,
+      "seconds": 6.916666666666667,
+      "passed": true
+    }
+  },
+  "offline": {
+    "chrome": "159.0.8154.113",
+    "distinct": 18,
+    "frames": 18,
+    "repeatAndReload": true,
+    "playAdvanced": true,
+    "editorMaxSVG": 1.7112135109858138e-13,
+    "editorColdSVG": 9.099386826154683e-14,
+    "contacts": 129,
+    "landingPeakSVG": 0.07873618511138328,
+    "landingPeakFrame": 415,
+    "externalRequests": [],
+    "errors": []
+  },
+  "firstIndependentPeakSVG": 11.836484204819826,
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1600,
+        "height": 1600,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "60/1",
+        "duration": "8.800000",
+        "nb_frames": "528"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "8.800000",
+        "nb_frames": "414"
+      }
+    ],
+    "decoded": 528,
+    "distinct": 528,
+    "maxErrorSeconds": 3.333333342681044e-07,
+    "silent": true,
+    "bytes": 6362009,
+    "sha256": "a97dc50bf1f0f699a3d7d161ebd4f855835ebdd3a3414ba4645e4cfe84c91ed0"
+  },
+  "comparedFrames": 18,
+  "maxMeanAbsoluteRGB": 1.59139,
+  "priorFilm": "083c2c67afb17f0933240638d3709f567f607810a1a9accdf5768f06355521bd",
+  "priorProject": "48bc2a95489333c8ad16ad027fca897fd04e713e200c827364b628e3e9bdc691",
+  "eyes": {
+    "frames": 528,
+    "cacheOrder": "single writer, distinct file modification times",
+    "comparison": "decoded RGBA before H264, half-open bounds and intervals",
+    "changedFrames": 158,
+    "equalFrames": 370,
+    "frameIntervals": [
+      [
+        20,
+        31
+      ],
+      [
+        117,
+        131
+      ],
+      [
+        226,
+        259
+      ],
+      [
+        278,
+        321
+      ],
+      [
+        398,
+        411
+      ],
+      [
+        444,
+        488
+      ]
+    ],
+    "bounds": [
+      570,
+      744,
+      1064,
+      889
+    ],
+    "darkPixelScope": "decoded MP4 pixels max(R,G,B)<105, y=[744,819), x=[655,785) and [905,1022)"
+  },
+  "eye406": {
+    "original": [
+      367,
+      317
+    ],
+    "revised": [
+      1603,
+      1391
+    ]
+  },
+  "meter": "o200k_base",
+  "scope": "首访为逐条 CLI 的 argv、标准输入和标准输出与错误。配方文件单列，包含重复试算。未计图像、联网选稿、对话和零散终端操作。辅助程序按保存的静态文本计，不代表实际推理词元。",
+  "firstVisit": {
+    "calls": 109,
+    "failed": 7,
+    "inputBytes": 10511,
+    "outputBytes": 38547,
+    "inputTokens": 3558,
+    "outputTokens": 12527,
+    "recipeBytes": 724481,
+    "recipeTokens": 399289
+  },
+  "eyelashCorrection": {
+    "calls": 16,
+    "failed": 2,
+    "inputBytes": 3105,
+    "outputBytes": 2158,
+    "inputTokens": 1265,
+    "outputTokens": 848,
+    "recipeBytes": 34460,
+    "recipeTokens": 18016
+  },
+  "allStudioCalls": {
+    "calls": 125,
+    "failed": 9,
+    "inputBytes": 13616,
+    "outputBytes": 40705,
+    "inputTokens": 4823,
+    "outputTokens": 13375,
+    "recipeBytes": 758941,
+    "recipeTokens": 417305
+  },
+  "helpOnly": {
+    "calls": 65,
+    "failed": 3,
+    "inputBytes": 3784,
+    "outputBytes": 25995,
+    "inputTokens": 1204,
+    "outputTokens": 7982,
+    "recipeBytes": 0,
+    "recipeTokens": 0
+  },
+  "failedCalls": [
+    16,
+    39,
+    49,
+    56,
+    95,
+    97,
+    100,
+    111,
+    120
+  ],
+  "uniqueFileTokens": 293449,
+  "selectedFileTokens": 82770,
+  "creativeScripts": {
+    "art.py": 4052,
+    "contours.mjs": 952,
+    "bind.mjs": 1916,
+    "action.mjs": 2711,
+    "touch.py": 588,
+    "breeze.py": 835,
+    "lashes.py": 1059
+  },
+  "sourceRequested": {
+    "pathInterfaceRows": 196,
+    "export_media.py[1:54]": 604,
+    "verify_cli_cost.py[89:104]": 164,
+    "release_source.py[54:95]": 922,
+    "import_svg.py[1:34]": 403,
+    "eyelids.mjs[1:140]": 1677,
+    "geometry.mjs[43:59]": 124,
+    "vector-commands.mjs[1:63]": 786,
+    "path-data.mjs[1:75]": 1098,
+    "export_frame_cache.py[1:104]": 921,
+    "verify_cli_cost.py[61:98]": 377
+  },
+  "build": {
+    "calls": 10,
+    "uiActions": 0,
+    "inputBytes": 834,
+    "outputBytes": 986,
+    "inputTokens": 275,
+    "outputTokens": 320
+  },
+  "replayWithBrowser": {
+    "calls": 16,
+    "uiActions": 0,
+    "inputBytes": 2302,
+    "outputBytes": 2060,
+    "inputTokens": 841,
+    "outputTokens": 737
+  },
+  "artistInterventions": 0,
+  "manualBrowserActions": 0,
+  "assistance": "另一位 AI 提醒审片可查 target，审阅首片时又指出第 406 帧睫线偏细。导演、拆件、关键形和返修由本代理完成。新 pin 和动态眼窗没有参与制作。"
+}

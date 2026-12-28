@@ -1,0 +1,11 @@
+{
+  "width":240, "height":190, "fps":24, "models":{"latch":"../ai-latch.svgrig.json"},
+  "shots":[
+    {"name":"抬起","frames":24,"actors":[{"model":"latch","scale":1}]},
+    {"name":"翻扣","frames":25,"transition":{"kind":"dissolve","frames":12},
+     "actors":[{"model":"latch","scale":1,"start":1,"clip":"flip","offset":0.057,"rate":1.25,
+       "overlay":{"start":0.13,"end":0.89,"offset":0.85,"rate":-1.5,"fadeIn":0.08,"fadeOut":0.15}}]}
+  ],
+  "edits":[{"shot":1,"actor":0,"fork":"free","do":{"revision":0,"ops":[{"op":"slider.remove","id":"dial"}]}}],
+  "focus":{"shot":1,"actor":0,"absolute":22}
+}

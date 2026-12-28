@@ -1,0 +1,163 @@
+{
+  "example": "../examples/ai-spine-deform-pixels.md",
+  "test": "../test_interop_deform_pixels.py",
+  "method": "Studio Chrome --disable-gpu. CPU premultiplied RGBA reference from two local spine-core IIFEs. No external renderer.",
+  "readers": [
+    {
+      "version": "4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890"
+    },
+    {
+      "version": "4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66"
+    }
+  ],
+  "phases": [
+    "original",
+    "weighted",
+    "edited",
+    "reopened"
+  ],
+  "motions": [
+    "swing",
+    "ripple"
+  ],
+  "skins": [
+    "default",
+    "special",
+    "jade"
+  ],
+  "pixels": [
+    360,
+    280
+  ],
+  "atlas": [
+    288,
+    112
+  ],
+  "reimport": [
+    332,
+    84
+  ],
+  "browser": "159.0.8154.113",
+  "poses": 78,
+  "nativeFrames": 624,
+  "times": [
+    0,
+    0.125,
+    0.222,
+    0.25,
+    0.375,
+    0.4,
+    0.5,
+    0.625,
+    0.685,
+    0.87499994,
+    0.875,
+    0.99999994,
+    1
+  ],
+  "filtering": [
+    {
+      "texture": "gold",
+      "t": 0.222,
+      "xy": [
+        202,
+        147
+      ],
+      "studio": 79,
+      "ideal": 95.51049041748047,
+      "low": 79,
+      "high": 79,
+      "svg": 79
+    },
+    {
+      "texture": "blue",
+      "t": 0.875,
+      "xy": [
+        123,
+        108
+      ],
+      "studio": 207,
+      "ideal": 219.03851318359375,
+      "low": 207,
+      "high": 207,
+      "svg": 207
+    }
+  ],
+  "aperture": {
+    "t": 0.222,
+    "xy": [
+      231,
+      122
+    ],
+    "studio": 104,
+    "ideal8": 131.484375,
+    "svg": 105
+  },
+  "repackedPeak": 0.5176467895507812,
+  "bothReaders": {
+    "metrics": {
+      "leak": 0,
+      "inside": 0,
+      "interior": 16.51049041748047,
+      "maskError": 27.484375,
+      "bare.peak": 16.51049041748047,
+      "bare.over16": 4,
+      "bare.mean": 0.3470948338508606,
+      "bare.alphaRel": 0.0011081178672611713,
+      "hard.peak": 151,
+      "hard.over16": 309,
+      "hard.mean": 1.5644521713256836,
+      "hard.alphaRel": 0.0010860600741580129,
+      "area8.peak": 27.484375,
+      "area8.over16": 9,
+      "area8.mean": 0.3226243555545807,
+      "area8.alphaRel": 0.0007655963418073952,
+      "native.weighted": 255,
+      "native.weightedArea": 2470,
+      "reader.weighted": 255,
+      "reader.weightedArea": 2452,
+      "native.unchanged": 0,
+      "native.unchangedArea": 0,
+      "reader.unchanged": 0,
+      "reader.unchangedArea": 0,
+      "native.reopened": 0,
+      "native.reopenedArea": 0,
+      "native.reopenBare": 0,
+      "reader.reopened": 0.5176467895507812,
+      "reader.reopenedArea": 0,
+      "reader.reopenBare": 0.5179824829101562,
+      "native.edited": 255,
+      "native.editedArea": 619,
+      "reader.edited": 255,
+      "reader.editedArea": 620
+    },
+    "peaks": {
+      "bare.peak": [
+        "original",
+        "ripple",
+        "special",
+        0.222
+      ],
+      "hard.peak": [
+        "original",
+        "ripple",
+        "default",
+        0.222
+      ],
+      "area8.peak": [
+        "original",
+        "ripple",
+        "default",
+        0.222
+      ],
+      "native.editedArea": [
+        "edited",
+        "ripple",
+        "special",
+        0.625
+      ]
+    }
+  }
+}

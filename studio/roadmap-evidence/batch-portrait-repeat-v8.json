@@ -1,0 +1,85 @@
+{
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "fixture": "project",
+  "stagger": true,
+  "fullViewport": true,
+  "modelSHA256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+  "sdkHTML": "a3b13a3c42c469f49cc4f77d148d03a016cbb059899d1676873c4d208b8f17f7",
+  "samples": [
+    {
+      "count": 1,
+      "seconds": 300.0035,
+      "firstMs": 1592.5,
+      "frames": 49427,
+      "updates": 49427,
+      "meanFps": 164.75474452798053,
+      "p95Ms": 6.200000017881393,
+      "p99Ms": 6.299999982118607,
+      "p95UpdateMs": 1.0999999940395355,
+      "budgetMet": true,
+      "peakJSBytes": 26361855,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 4,
+      "maxDraws": 1,
+      "width": 1280,
+      "height": 720,
+      "vertices": 1465,
+      "triangles": 1948,
+      "uploadBytes": 19884,
+      "vertexUploadBytes": 19884,
+      "fullVertexBytes": 52740,
+      "bufferBytes": 72936,
+      "drawCalls": 1,
+      "textureBytes": 21680100,
+      "textures": 2,
+      "textureScale": 1.3516896120150188,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false,
+      "glErrors": 0,
+      "meanGeometryUploadBytes": 21185.76243753414,
+      "meanVertexUploadBytes": 19884.395735124526,
+      "meanFullVertexBytes": 55474.21992028648,
+      "vertexUploadFraction": 0.35844389995384074,
+      "minDistinctClocks": 1,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0,
+      "replayIndices": [
+        0
+      ],
+      "comparisonCount": 823,
+      "eventCounts": [
+        0
+      ],
+      "replayedEvents": 0,
+      "reloadMs": 456.59999999403954,
+      "remainingNodes": 0,
+      "processPeakBytes": {
+        "browser": 143691776,
+        "renderer": 391004160,
+        "GPU": 357097472,
+        "network.mojom.NetworkService": 42848256,
+        "storage.mojom.StorageService": 22687744
+      }
+    }
+  ],
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  }
+}

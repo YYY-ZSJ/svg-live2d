@@ -10,7 +10,13 @@ assert.ok(texture.regions.length>0 && ['frames','rig'].includes(manifest.mode));
 assert.deepEqual(Array.from(texture.pages,p=>p.name).sort(),Object.keys(pages).sort());
 for(const page of texture.pages) assert.deepEqual([page.width,page.height],pages[page.name],page.name);
 for(const r of texture.regions) {
-  assert.equal(r.page.name,'images/'+r.name+'.png');
+  const page=manifest.atlas?.pages.find(p=>p.regions.some(entry=>entry.name===r.name));
+  assert.equal(r.page.name,page?.name??'images/'+r.name+'.png');
+  if(page){
+    const entry=page.regions.find(v=>v.name===r.name);
+    assert.deepEqual([r.x,r.y,r.width,r.height],[entry.x,entry.y,entry.width,entry.height]);
+    assert.equal(r.page.pma,manifest.atlas.pma);
+  }
   assert.ok(r.x>=0 && r.y>=0 && r.width>0 && r.height>0 && r.x+r.width<=r.page.width && r.y+r.height<=r.page.height,r.name);
 }
 
@@ -86,17 +92,35 @@ function meshDelta(actual,expected,order){
   return Math.max(...points.map((p,i)=>maxDelta(p,expected[order[i]])));
 }
 
+function tint(slot){
+  const channels=c=>[c?.r??0,c?.g??0,c?.b??0];
+  return [...channels(slot.color),...channels(slot.darkColor)];
+}
+function checkTint(slot,index){
+  const name=slot.data.name,keys=skeleton.animations.animation.slots[name];
+  const def=skeleton.slots[slot.data.index];
+  const light=keys?.rgb2?.[index].light??keys?.rgb?.[index].color??def.color?.slice(0,6)??'ffffff';
+  const dark=keys?.rgb2?.[index].dark??def.dark??'000000';
+  const expected=(light+dark).match(/../g).map(c=>parseInt(c,16)/255);
+  return maxDelta(expected,tint(slot));
+}
+
 function checkRig(){
   const {layers,frames}=manifest,tracks=skeleton.animations.animation.attachments?.default;
   assert.deepEqual(Array.from(sk.slots,s=>s.data.name),layers.map(l=>l.slot));
   const orders=layers.map(()=>[]);
-  let deformSamples=0,maxBoneError=0,maxMeshError=0;
+  let maxTintError=0,deformSamples=0,maxBoneError=0,maxMeshError=0,maxAttachmentMotion=0,appearanceChanged=false;
+  const first=[],initialOrder=()=>Array.from(sk.drawOrder,s=>s.data.name).join('/');
+  let baseOrder;
   for(const [i,{time}] of frames.entries()){
     pose(time);
     const ref=reference?.[i];
+    if(!i)baseOrder=initialOrder();
+    else if(baseOrder!==initialOrder())appearanceChanged=true;
     if(ref?.order)assert.deepEqual(Array.from(sk.drawOrder,s=>s.data.name),ref.order,'绘序不一致 @ '+time);
     for(const slot of sk.slots){
       const alpha=skeleton.animations.animation.slots[slot.data.name]?.alpha;
+      maxTintError=Math.max(maxTintError,checkTint(slot,i));
       if(alpha)assert.ok(Math.abs(slot.color.a-alpha[i].value)<spatialTolerance,'透明度不一致 '+slot.data.name+' @ '+time);
     }
     if(ref)for(const [id,matrix] of Object.entries(ref.world)){
@@ -110,12 +134,18 @@ function checkRig(){
       assert.equal(a?.region?.name,layer.slot);
       assert.equal(a instanceof core.MeshAttachment,layer.mesh);
       const points=vertices(slot,a),deform=tracks?.[layer.slot]?.[layer.slot]?.deform;
+      if(!i)first.push({points:[...points],alpha:slot.color.a,tint:tint(slot)});
+      else{
+        maxAttachmentMotion=Math.max(maxAttachmentMotion,maxDelta(points,first[j].points));
+        if(Math.abs(first[j].alpha-slot.color.a)>1e-6||maxDelta(first[j].tint,tint(slot))>1e-6)appearanceChanged=true;
+      }
       if(deform){verifyDeform(slot,a,deform,i,time);deformSamples++;}
       if(ref && layer.mesh)maxMeshError=Math.max(maxMeshError,meshDelta(points,ref.points[layer.slot],orders[j]));
     }
   }
   assert.ok(maxBoneError<spatialTolerance && maxMeshError<spatialTolerance,'世界坐标超差 '+JSON.stringify({maxBoneError,maxMeshError}));
-  const result={meshes:layers.filter(l=>l.mesh).length,deformSamples};
+  assert.ok(maxTintError<spatialTolerance,'双色读取超差 '+maxTintError);
+  const result={maxAttachmentMotion,appearanceChanged,maxTintError,meshes:layers.filter(l=>l.mesh).length,deformSamples};
   if(reference){
     result.sourceBones=Object.keys(reference[0].world).length;
     if(result.sourceBones)result.maxBoneError=maxBoneError;

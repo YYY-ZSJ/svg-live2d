@@ -1,0 +1,156 @@
+{
+  "encoding": "o200k_base",
+  "measure": "Four compact UTF-8 JSON requests, original and beats. CLI labels, JSON filenames, and replies separately under cli. Replaying known decisions. No script, image, search, or reasoning costs.",
+  "op": [
+    "first",
+    "gaze",
+    "arc",
+    "light"
+  ],
+  "before": [
+    20918,
+    267,
+    5447,
+    155
+  ],
+  "after": [
+    3994,
+    197,
+    1349,
+    147
+  ],
+  "cli": {
+    "calls": 4,
+    "uiActions": 0,
+    "inputBytes": 432,
+    "outputBytes": 731,
+    "inputTokens": 147,
+    "outputTokens": 224,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 93,
+        "outputBytes": 465,
+        "inputTokens": 31,
+        "outputTokens": 143,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 110,
+        "outputBytes": 88,
+        "inputTokens": 38,
+        "outputTokens": 27,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 113,
+        "outputBytes": 90,
+        "inputTokens": 40,
+        "outputTokens": 27,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 116,
+        "outputBytes": 88,
+        "inputTokens": 38,
+        "outputTokens": 27,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "result": "577b653c9244b52f5e7bcbcea9ac3629a934718b018adc375d95cd93f49ef4eb",
+  "draft": {
+    "tracks": 40,
+    "keys": 1093,
+    "seconds": {
+      "delta": 3.33333333379926e-7,
+      "time": 0.5333333333333333,
+      "id": "upperR"
+    },
+    "values": {
+      "delta": 0
+    },
+    "origins": {
+      "delta": 0.005898541979280688,
+      "time": 1.8083333333333333,
+      "id": "trail0"
+    },
+    "basis": {
+      "delta": 0.000016185851654942907,
+      "time": 3.2125,
+      "id": "wingL"
+    },
+    "params": {
+      "delta": 0.000002599374565814827,
+      "time": 0.5208333333333334,
+      "id": "lowerL"
+    },
+    "times": 1921,
+    "bones": 19,
+    "parameters": 4
+  },
+  "master": {
+    "tracks": 40,
+    "keys": 1133,
+    "seconds": {
+      "delta": 3.33333333379926e-7,
+      "time": 0.5333333333333333,
+      "id": "upperR"
+    },
+    "values": {
+      "delta": 0
+    },
+    "origins": {
+      "delta": 0.0049884462221817276,
+      "time": 1.8166666666666667,
+      "id": "trail0"
+    },
+    "basis": {
+      "delta": 0.000024651711089507256,
+      "time": 4.304166666666666,
+      "id": "wingR"
+    },
+    "params": {
+      "delta": 0.000002599374565814827,
+      "time": 0.5208333333333334,
+      "id": "lowerL"
+    },
+    "times": 1921,
+    "bones": 19,
+    "parameters": 4
+  },
+  "proof": {
+    "sha256": "577b653c9244b52f5e7bcbcea9ac3629a934718b018adc375d95cd93f49ef4eb",
+    "full": {
+      "samples": 481,
+      "contacts": 6,
+      "maxError": 0.00014340561979128677
+    },
+    "landing": {
+      "samples": 95,
+      "contacts": 2,
+      "maxError": 0.000003814697265625
+    },
+    "history": true
+  },
+  "failureBeforeHoldFix": {
+    "delta": 0.09622673307082728,
+    "time": 0.7541666666666667,
+    "id": "lookL"
+  },
+  "files": {
+    "night2.svg": "0a8aa559ba2380f961d0ec2fc00032f87d8b749e090a46bc1405be8785c182d7",
+    "first.json": "4646d87b06fe75d802f3525e2ee0bc9e602c06484997cdd3191822fb70382ccb",
+    "gaze-shared.json": "bb4ed63765baccfa11da4feb0b12891230050b48fc94f5834f1a1e322714fe07",
+    "arc.json": "0f3cb6680ca0fac0bb13df2c2ffe3abfa3fed3e3e3f19989b4a2a331a42783fd",
+    "resolve2.json": "3e5cfc45baa07be7183dacddb3906afa549ffa254e934cf2a29d90fcc39fef2c",
+    "beats.json": "dd068f819a53271518e4892111563c833b819420d0cc345ef87669181daf881c",
+    "beats-gaze.json": "5152f16f0d100655f586814cf1e35024ff8f3cf8013f6857065ca3ddea8d8ae3",
+    "beats-arc.json": "98b4b7cbcec2f4496aebbc16af70b1daee163ee1d5892bd30f62663685e5257d",
+    "beats-light.json": "c4c5fb8149a13605ed246c31e725eae0c30d263abba260d240de298fdf57ff40"
+  }
+}

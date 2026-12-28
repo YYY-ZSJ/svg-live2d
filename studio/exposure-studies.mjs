@@ -5,22 +5,26 @@ function parameterMap(values){
   return values&&typeof values==='object'&&!Array.isArray(values)&&Object.values(values).every(Number.isFinite);
 }
 
-export function checkExposureRule(r){
-  for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
-  if(!/^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(r.id))throw Error('接触 ID 无效');
+export function checkExposureSchedule(r){
   if(r.times!==undefined&&(!Array.isArray(r.times)||r.times.some(t=>!Number.isFinite(t)||t<0)))throw Error('请提供时间轴内需要检查的秒数');
   if(r.poses!==undefined&&(!r.poses||typeof r.poses!=='object'||Array.isArray(r.poses)))throw Error('极限姿态应按名称填写参数');
   for(const [name,values] of Object.entries(r.poses??{})){
     if(!name.trim()||!parameterMap(values)||!Object.keys(values).length)throw Error('每个极限姿态需要名称和有限的参数值');
   }
   if(!r.times?.length&&!Object.keys(r.poses??{}).length)throw Error('请提供采样秒数或至少一个极限姿态');
+  if(r.rest!=null&&!parameterMap(r.rest))throw Error('参考姿态需要参数名与有限数值');
+}
+
+export function checkExposureRule(r){
+  for(const k of ['id','front','back','material','evidence'])if(typeof r?.[k]!=='string'||!r[k].trim())throw Error('接触检查缺少 '+k);
+  if(!/^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(r.id))throw Error('接触 ID 无效');
+  checkExposureSchedule(r);
   if(r.coverage!=null&&!['material-bridge','material-contour'].includes(r.coverage))throw Error('显露材质检查方式无效');
   if(r.contourMode!=null&&(r.coverage!=='material-contour'||!['adaptive','unsplit','corner','source-span'].includes(r.contourMode)))throw Error('衣纹轮廓模式无效');
   if(r.contourMode==='corner'&&r.outline)throw Error('折角的独立描边需要单独确认');
   if(r.contourMode==='source-span'&&r.outline)throw Error('恢复完整曲段时，独立描边需要另外确认');
   if(r.paintFrame!=null&&(r.coverage!=='material-contour'||r.paintFrame!=='keep-visible'))throw Error('材质参考方式无效');
   if(r.outline!=null&&(r.coverage!=='material-contour'||typeof r.outline!=='string'||!r.outline.trim()||r.outline===r.material))throw Error('共同描边需要独立的已确认源对象');
-  if(r.rest!=null&&!parameterMap(r.rest))throw Error('参考姿态需要参数名与有限数值');
   exposureBounds(r);
 }
 export function checkExposureMotion(model,r){

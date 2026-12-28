@@ -1,0 +1,82 @@
+{
+  "scope": "X03 片段静态表情的短跨边和单精度时钟",
+  "run": "node --test --test-concurrency=1 test_cubism*.mjs test_interop_asset.mjs test_interop_asset_motion.mjs test_interop_asset_bake.mjs test_performance.mjs",
+  "passed": 89,
+  "unit": "node test_cubism_parameter_clock.mjs",
+  "method": "241 个常规时刻加单精度跳变的前一侧、正点和后一侧，取 Web 运行库 seek 与 exp3 取值绝对误差。",
+  "samples": 244,
+  "source": {
+    "spin": 0,
+    "badge": 0
+  },
+  "reopened": {
+    "spin": 0,
+    "badge": 0
+  },
+  "before": {
+    "spinAtHalf": 0,
+    "badgeAt300ms": 1
+  },
+  "preview": [
+    {
+      "time": 0.3,
+      "rows": [
+        {
+          "id": "spin",
+          "blend": "Overwrite",
+          "value": 176
+        },
+        {
+          "id": "badge",
+          "blend": "Overwrite",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "time": 0.30000001192092896,
+      "rows": [
+        {
+          "id": "spin",
+          "blend": "Overwrite",
+          "value": 176.00000023841858
+        },
+        {
+          "id": "badge",
+          "blend": "Overwrite",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "time": 0.5,
+      "rows": [
+        {
+          "id": "spin",
+          "blend": "Overwrite",
+          "value": 180
+        },
+        {
+          "id": "badge",
+          "blend": "Overwrite",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "strict": {
+    "topic": "issues",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "issue": "spin 仅导出关键值，跨边界的循环插值需目标参数同周期，建议保留原生工程或迁移包"
+      }
+    ],
+    "format": "cubism-motion3",
+    "ready": false,
+    "bytes": 363,
+    "issues": 1
+  },
+  "wrote": false
+}
