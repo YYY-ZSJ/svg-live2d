@@ -1,0 +1,35 @@
+{
+  "source": [
+    [
+      105,
+      207
+    ],
+    [
+      133,
+      307
+    ]
+  ],
+  "target": [
+    [
+      159,
+      168
+    ],
+    [
+      111,
+      246
+    ]
+  ],
+  "mirror": true,
+  "overrides": {
+    "fold": {
+      "clip": "forearm",
+      "color": "#BD4646",
+      "gain": 1.16
+    },
+    "muscles": {
+      "clip": "forearm",
+      "color": "#B85141",
+      "gain": 0.91
+    }
+  }
+}

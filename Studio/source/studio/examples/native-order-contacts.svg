@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 244 124" width="488" height="248">
+  <defs>
+    <linearGradient id="cloth-color"><stop stop-color="#344b70"/><stop offset="1" stop-color="#809eb6"/></linearGradient>
+    <clipPath id="two-windows"><path d="M148 17h28v46h-28z M185 17h28v46h-28z"/></clipPath>
+  </defs>
+  <g transform="translate(10 14)">
+    <rect id="cloth" x="5" y="8" width="46" height="38" rx="3" fill="#4d6a85"/>
+    <path id="sleeve" d="M34 4H62V54H34Z" fill="#4d6a85"/>
+    <rect id="edge-a" x="72" y="14" width="17" height="25" fill="#d9836d"/>
+    <rect id="edge-b" x="89" y="14" width="19" height="25" fill="#b7bc9a"/>
+    <path id="inner-hidden" d="M18 75h6v6h-6z" fill="#f8e087"/>
+    <rect id="closed-coat" x="9" y="64" width="28" height="29" fill="#4d6a85"/>
+    <rect id="covered" x="49" y="65" width="45" height="41" fill="#aa817c"/>
+    <rect id="gauze" x="73" y="59" width="32" height="46" fill="rgba(77,106,133,.65)"/>
+  </g>
+  <path id="behind-windows" d="M139 31h84v31h-84z" fill="url(#cloth-color)"/>
+  <path id="clipped-strip" d="M135 20h89v21h-89z" fill="#e0a26a" clip-path="url(#two-windows)"/>
+  <g transform="translate(144 86)">
+    <path id="braid-back-left" d="M0 0h21v19H0z" fill="#7764a0"/>
+    <path id="ribbon-front-left" d="M11 -7h18v31h-18z" fill="#d5a755"/>
+    <path id="ribbon-back-right" d="M49 -6h18v33H49z" fill="#d5a755"/>
+    <path id="braid-front-right" d="M43 2h34v16H43z" fill="#7764a0"/>
+  </g>
+</svg>

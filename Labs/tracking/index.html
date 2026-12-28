@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>转头和发梢 · 三路同帧对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#101923;--ink:#fff7eb;--surface:#192a3b;--stroke:#344c61;--faint:#b4c6d7;--mint:#75e1c9;--gold:#ffca79;--pink:#ff9b85}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 10% 6%,#243c52a6,transparent 55%),var(--paper);font:16px/1.68 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1210px,93%);margin:auto;padding-bottom:48px}
+a{color:var(--mint);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button,input,a{touch-action:manipulation}
+nav,.row,.tabs,.controls,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid var(--stroke);font-size:14px}
+nav span{color:var(--faint)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,38px);line-height:1.4;letter-spacing:-.02em}
+h2{font-size:clamp(15px,2vw,18px)}
+p{color:var(--faint)}
+.head{padding:20px 0 14px}
+.head p{padding-top:5px}
+.tabs,.controls{gap:7px}
+button{font:inherit;font-weight:550;padding:7px 16px;border:1px solid var(--stroke);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{background:#284158;border-color:#476780}
+button[aria-pressed="true"]{border-color:#57b7a1;color:var(--mint);background:#193b3d}
+button#play{background:var(--gold);color:var(--paper);min-width:105px;border-color:transparent}
+.triple{border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:var(--surface)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.cols>*{min-width:0;padding:10px 5px}
+.cols>*+*{border-left:1px solid var(--stroke)}
+.label{font-size:clamp(13px,1.45vw,17px);font-weight:650}
+.cols :nth-child(2){color:var(--gold)}
+.cols :nth-child(3){color:var(--mint)}
+.stage{position:relative}
+.stage:after{content:"";position:absolute;inset:0 33.333%;border-left:1px solid #12223721;border-right:1px solid #12223721;pointer-events:none}
+video{display:block;background:white;aspect-ratio:1200/390;width:100%;cursor:pointer}
+.values{font-size:clamp(12px,1.3vw,15px)}
+.values b{font:650 1.14em/1.3 Consolas,monospace;margin-left:4px}
+.control{padding:14px 0 16px}
+#frame{display:block;color:var(--mint);font-family:Consolas,"Microsoft YaHei UI",sans-serif}
+input[type="range"]{display:block;accent-color:var(--mint);width:100%;margin:8px 0 3px;cursor:pointer;height:20px}
+.scope{position:relative;background:#253a4d;height:5px;border-radius:6px}
+#mark{position:absolute;top:0;height:100%;background:var(--mint);border-radius:4px}
+.key{color:var(--faint);font-size:13px;display:flex;justify-content:space-between;margin-top:2px;gap:8px}
+#extent{color:var(--mint);text-align:center}
+section{padding:16px 22px;border-radius:14px;border:1px solid var(--stroke);background:var(--surface)}
+section p{margin-top:6px;font-size:14px}
+footer{padding-top:16px;font-size:15px;column-gap:24px}
+#alert{color:var(--pink)}
+@media(max-width:710px){
+ main{width:94%}
+ .head{padding:14px 0 12px}
+ .tabs{margin:0}
+ .head p{font-size:14px}
+ .row{gap:8px}
+ nav span{display:none}
+ .control{padding:12px 0}
+ .controls{gap:4px}
+ button{font-size:14px;padding:6px 9px}
+ button#play{min-width:80px}
+ .values b{display:block;margin-left:0}
+ .key{font-size:12px}
+ section{padding:12px}
+ footer{gap:12px;font-size:14px}
+}
+@media(max-width:385px){.label{font-size:12px}.cols>*{padding:6px 2px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../index.html#labs">← 专项练习</a><span>SVG Live2D Studio　 /　 分场动画　 /　 60 fps</span><a id="practice">打开修补调音台 ↗</a></nav>
+<div class="head">
+<div class="row"><h1>转头改了，发梢要不要跟着动？</h1>
+<div class="tabs" role="group" aria-label="选择对照样本"><button id="mini" type="button">短例 · 1 秒</button><button id="recording" type="button">断线录制 · 2 秒</button></div></div>
+<p>本机合成录制，无需相机和麦克风。先看脸侧的金色发饰。中、右两列的转头动作相同，只有右侧发束保留了原录制的惯性。</p>
+</div>
+<div class="triple">
+<div class="cols label"><div>原录制</div><div>修补带动发束</div><div>保留原发梢</div></div>
+<div class="stage"><video id="strip" muted playsinline preload="auto" aria-label="同一帧的三种转头动作" tabindex="0"></video></div>
+<div class="cols values"><div>转头参数差<b id="yaw"></b></div><div>发梢最大差<b id="follow"></b></div><div>发梢最大差<b id="keep"></b></div></div>
+</div>
+<div class="control">
+<div class="row">
+<div class="controls"><button id="play" type="button">慢放 ¼×</button><button id="prev" aria-label="后退一帧" type="button">−1 帧</button><button id="next" aria-label="前进一帧" type="button">+1 帧</button><button id="peak" type="button">看转头</button><button id="tail" type="button">看回摆</button></div>
+<output id="frame" for="scrub"></output>
+</div>
+<input type="range" id="scrub" min="0" step="1" aria-label="逐帧定位">
+<div class="scope"><div id="mark"></div></div>
+<div class="key"><span>第 0 帧</span><span id="extent"></span><span id="last"></span></div>
+<p id="alert" role="alert"></p>
+</div>
+<section>
+<div class="row"><h2>对照同一画布位置，数一数哪些像素改变了</h2><span id="result"></span></div>
+<p id="details"></p>
+<p>转头差取修补前后的绝对差。发梢差取三段发束与原稿之间的最大参数差。像素数来自同一位置的修前、修后原生渲染图，按任一 RGB 通道有变化计数，视频只用来看片。</p>
+</section>
+<p>在调音台只选 yaw，勾选“让修补动作带动摆链”后点“预览桥接”。取消勾选，再预览一次，比较两版发梢回摆。短例和断线例各有自己的录制与配方。</p>
+    <p>继续编辑请保存完整工程。单独导出合并后的参数动作，会丢失驱动发梢的分层设置。</p><footer><a id="edit">打开分场</a><a id="videoLink">原速视频</a><a id="plan">制作指令</a><a id="recipe" download>修补配方</a><a id="project">打开修补工程</a></footer>
+</main>
+<script>
+'use strict';
+const input={"mini":{"path":"short/","offset":0,"peak":21,"tail":34,"first":13,"last":32,"data":[[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.4166667,0.1075918,0.0,34040,34050],[0.8333333,0.7603609,0.0,46006,46056],[1.25,2.2592947,0.0,52531,52657],[1.2666667,4.5996615,0.0,52639,52866],[1.2833333,7.3228573,0.0,52817,53044],[1.3,10.0197491,0.0,53069,53211],[1.3166667,12.437198,0.0,53284,53335],[1.3333333,14.4464868,0.0,53576,53523],[1.35,16.0103771,0.0,53875,53713],[1.3666667,17.1528022,0.0,53922,53713],[1.3833333,17.9334231,0.0,53939,53647],[1.4,18.4279236,0.0,54023,53670],[1.4166667,18.7139853,0.0,53906,53523],[1.4333333,18.8623025,0.0,53726,53334],[1.45,18.9317028,0.0,53593,53197],[1.4666667,18.9673528,0.0,53675,53265],[1.4833333,19.0010849,0.0,53711,53295],[1.5,19.3759571,0.0,53721,53303],[1.0,19.6871803,0.0,48221,47278],[0.5,19.8335559,0.0,37873,36149],[0.0,19.7963078,0.0,4103,0],[0.0,19.4979418,0.0,3911,0],[0.0,18.9981372,0.0,3601,0],[0.0,19.5665741,0.0,3230,0],[0.0,19.8613957,0.0,2848,0],[0.0,19.8523988,0.0,2449,0],[0.0,19.5129833,0.0,2074,0],[0.0,18.8270806,0.0,1754,0],[0.0,17.7952342,0.0,1483,0],[0.0,16.4383458,0.0,1245,0],[0.0,14.7983867,0.0,1044,0],[0.0,12.9361006,0.0,917,0],[0.0,10.9262733,0.0,782,0],[0.0,8.8514621,0.0,682,0],[0.0,6.7951707,0.0,629,0],[0.0,4.8353777,0.0,589,0],[0.0,3.0391316,0.0,615,0],[0.0,1.9948723,0.0,619,0],[0.0,1.7797941,0.0,546,0],[0.0,1.4920519,0.0,583,0],[0.0,1.7217371,0.0,588,0],[0.0,2.2548957,0.0,561,0],[0.0,2.555167,0.0,548,0],[0.0,2.6549883,0.0,511,0],[0.0,2.5915473,0.0,458,0],[0.0,2.4036841,0.0,469,0],[0.0,2.1292357,0.0,428,0]],"note":"右侧只改变了 20 帧，窗口外 40 帧都与原稿逐像素相同。中间的发梢沿着新动作回摆，窗口外还有 27 帧变化。"},"recording":{"path":"","offset":156,"peak":52,"tail":68,"first":43,"last":62,"data":[[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0,0.0,0.0,0,0],[0.0057503,0.001361,0.0,5595,5597],[0.0121537,0.0103721,0.0,6408,6414],[0.0133492,0.0261932,0.0,6559,6544],[0.0516325,0.0122255,0.0,10575,10573],[0.0765401,0.0678906,0.0,12895,12905],[0.0998952,0.2175013,0.0,15013,15052],[0.1147347,0.4254425,0.0,16264,16305],[0.1261298,0.6690113,0.0,17307,17382],[0.1291476,0.9229506,0.0,17472,17553],[0.1311088,1.1620125,0.0,17600,17664],[0.1277583,1.3682258,0.0,17358,17384],[0.1221746,1.5278393,0.0,16878,16875],[0.1113537,1.6325724,0.0,16044,16020],[0.0998186,1.6778153,0.0,15157,15054],[0.084975,1.6646012,0.0,13836,13674],[0.0686863,1.5960137,0.0,12437,12240],[0.0491047,1.4769139,0.0,10612,10380],[0.0290655,1.5549476,0.0,8588,8291],[0.0141789,1.5925877,0.0,7035,6718],[0.0015642,1.5781087,0.0,4972,4449],[0.0,1.5118846,0.0,782,0],[0.0,1.3980063,0.0,724,0],[0.0,1.3880081,0.0,672,0],[0.0,1.4435296,0.0,621,0],[0.0,1.4607611,0.0,543,0],[0.0,1.4382196,0.0,503,0],[0.0,1.377012,0.0,511,0],[0.0,1.280707,0.0,455,0],[0.0,1.154968,0.0,496,0],[0.0,1.0070047,0.0,448,0],[0.0,0.8449197,0.0,419,0],[0.0,0.6770314,0.0,415,0],[0.0,0.5112468,0.0,386,0],[0.0,0.3545398,0.0,312,0],[0.0,0.2125721,0.0,382,0],[0.0,0.1477005,0.0,339,0],[0.0,0.1270097,0.0,364,0],[0.0,0.1027193,0.0,337,0],[0.0,0.1489269,0.0,306,0],[0.0,0.1857939,0.0,266,0],[0.0,0.2045267,0.0,260,0],[0.0,0.2080181,0.0,225,0],[0.0,0.1994282,0.0,219,0],[0.0,0.1819399,0.0,223,0],[0.0,0.1585607,0.0,231,0],[0.0,0.131976,0.0,204,0],[0.0,0.1044537,0.0,185,0],[0.0,0.0777971,0.0,156,0],[0.0,0.053338,0.0,143,0],[0.0,0.0319624,0.0,163,0],[0.0,0.0141595,0.0,59,0],[0.0,0.0066233,0.0,91,0],[0.0,0.0103678,0.0,98,0],[0.0,0.0174992,0.0,118,0],[0.0,0.0217351,0.0,156,0],[0.0,0.0235701,0.0,104,0],[0.0,0.0235188,0.0,106,0],[0.0,0.0220785,0.0,96,0],[0.0,0.0197028,0.0,78,0],[0.0,0.0167836,0.0,72,0],[0.0,0.0136434,0.0,60,0],[0.0,0.0105325,0.0,52,0],[0.0,0.0076326,0.0,41,0],[0.0,0.0050637,0.0,54,0],[0.0,0.0028927,0.0,3,0],[0.0,0.0011437,0.0,59,0],[0.0,0.0001919,0.0,65,0],[0.0,0.001146,0.0,41,0],[0.0,0.0017655,0.0,8,0],[0.0,0.0021052,0.0,51,0],[0.0,0.0022221,0.0,58,0],[0.0,0.0021712,0.0,17,0],[0.0,0.0020025,0.0,71,0],[0.0,0.0017595,0.0,5,0],[0.0,0.001478,0.0,17,0],[0.0,0.0011861,0.0,3,0],[0.0,0.0009048,0.0,21,0]],"note":"右侧只改变了 20 帧，窗口外 100 帧都与原稿逐像素相同。中间的发梢沿着新动作回摆，窗口外还有 57 帧变化。"}};
+const get=id=>document.getElementById(id);
+const movie=get('strip'),scrub=get('scrub');
+const fps=60;
+let source,n=0,tick=0;
+function show(frame){
+  n=Math.max(0,Math.min(source.data.length-1,frame));
+  const [yaw,follow,keep,affected,spared]=source.data[n];
+  scrub.value=n;
+  get('frame').textContent='第 '+n+' 帧 · 录制 '+((source.offset+n)/fps).toFixed(3)+' 秒';
+  get('yaw').textContent=yaw.toFixed(4);
+  get('follow').textContent=follow.toFixed(4);
+  get('keep').textContent=keep.toFixed(4);
+  get('result').textContent='中间 '+affected.toLocaleString('zh-CN')+'　 /　 右侧 '+spared.toLocaleString('zh-CN')+' 像素';
+  get('edit').href=source.path+'three.html?frame='+n;
+  get('project').href=source.path+'fixed-editor.html?time='+((source.offset+n)/fps).toFixed(7);
+}
+function jump(frame){
+  movie.pause();
+  show(frame);
+  if(movie.readyState>=1)movie.currentTime=(n+.25)/fps;
+}
+function select(key){
+  movie.pause();
+  source=input[key];
+  for(const id of Object.keys(input))get(id).setAttribute('aria-pressed',String(key===id));
+  const size=source.data.length;
+  scrub.max=size-1;
+  get('last').textContent='第 '+(size-1)+' 帧';
+  get('extent').textContent='第 '+source.first+'–'+source.last+' 帧改变转头';
+  get('details').textContent=source.note;
+  get('mark').style.left=(source.first/size*100)+'%';
+  get('mark').style.width=((source.last-source.first+1)/size*100)+'%';
+  for(const [link,file] of Object.entries({practice:'take-lab.html',videoLink:'three.mp4',plan:'three.json',recipe:'repair.json'}))get(link).href=source.path+file;
+  get('alert').textContent='';
+  movie.onloadedmetadata=()=>{movie.playbackRate=.25;jump(n)};
+  movie.src=source.path+'three.mp4';
+  movie.load();
+  show(source.peak);
+}
+function toggle(){
+  if(movie.paused){
+    if(n===source.data.length-1)jump(0);
+    movie.playbackRate=.25;
+    movie.play().catch(e=>{if(e.name!=='AbortError')get('alert').textContent='请打开下方的原速视频查看。'});
+  }else movie.pause();
+}
+function sync(){
+  if(movie.paused)return;
+  if('requestVideoFrameCallback' in movie){
+    tick=movie.requestVideoFrameCallback((now,info)=>{
+      if(movie.paused)return;
+      show(Math.round(info.mediaTime*fps));
+      sync();
+    });
+  }else{
+    show(Math.floor(movie.currentTime*fps));
+    tick=requestAnimationFrame(sync);
+  }
+}
+movie.onerror=()=>{get('alert').textContent='未能读取视频，请保留本文件与两份视频的相对位置。'};
+movie.onplay=()=>{get('play').textContent='暂停';sync()};
+movie.onpause=()=>{
+  if('cancelVideoFrameCallback' in movie)movie.cancelVideoFrameCallback(tick);else cancelAnimationFrame(tick);
+  get('play').textContent='慢放 ¼×';
+};
+movie.onended=()=>jump(source.data.length-1);
+movie.onclick=get('play').onclick=toggle;
+get('prev').onclick=()=>jump(n-1);
+get('next').onclick=()=>jump(n+1);
+get('peak').onclick=()=>jump(source.peak);
+get('tail').onclick=()=>jump(source.tail);
+scrub.oninput=()=>jump(Number(scrub.value));
+for(const key of Object.keys(input))get(key).onclick=()=>select(key);
+movie.onkeydown=e=>{
+  if([' ','Enter','ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    if(e.key.startsWith('Arrow'))jump(n+(e.key==='ArrowLeft'?-1:1));else toggle();
+  }
+};
+select(location.hash==='#recording'?'recording':'mini');
+</script>
+</body>
+</html>

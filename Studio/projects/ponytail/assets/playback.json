@@ -1,0 +1,163 @@
+{
+  "camera": [
+    611,
+    864
+  ],
+  "allowancePx": 1.3961946528960882,
+  "before": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 3.1622776985168457,
+        "maxInteriorPx": 1.0,
+        "outside": 141,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 502,
+        "opaqueFillPixels": 6616,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 0,
+          "ink-1": 0,
+          "path180": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 16.124515533447266,
+        "maxInteriorPx": 8.246211051940918,
+        "outside": 240,
+        "newOutside": 204,
+        "newInside": 204,
+        "inkPixels": 519,
+        "opaqueFillPixels": 6616,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 678,
+          "ink-1": 247,
+          "path180": 589
+        }
+      },
+      "36": {
+        "maxExteriorPx": 7.0,
+        "maxInteriorPx": 11.0,
+        "outside": 221,
+        "newOutside": 204,
+        "newInside": 133,
+        "inkPixels": 477,
+        "opaqueFillPixels": 6616,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 640,
+          "ink-1": 237,
+          "path180": 542
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 5.684341886080802e-14,
+    "maxTravelSvg": 23.92964908825901,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "after": {
+    "poses": {
+      "0": {
+        "maxExteriorPx": 3.1622776985168457,
+        "maxInteriorPx": 1.0,
+        "outside": 141,
+        "newOutside": 0,
+        "newInside": 0,
+        "inkPixels": 502,
+        "opaqueFillPixels": 6616,
+        "changedFillSilhouettePixels": 0,
+        "changedContributionsOver8": {
+          "ink-0": 0,
+          "ink-1": 0,
+          "path180": 0
+        }
+      },
+      "12": {
+        "maxExteriorPx": 3.1622776985168457,
+        "maxInteriorPx": 1.0,
+        "outside": 148,
+        "newOutside": 146,
+        "newInside": 0,
+        "inkPixels": 514,
+        "opaqueFillPixels": 6788,
+        "changedFillSilhouettePixels": 1108,
+        "changedContributionsOver8": {
+          "ink-0": 680,
+          "ink-1": 235,
+          "path180": 1479
+        }
+      },
+      "36": {
+        "maxExteriorPx": 3.1622776985168457,
+        "maxInteriorPx": 1.0,
+        "outside": 149,
+        "newOutside": 144,
+        "newInside": 0,
+        "inkPixels": 486,
+        "opaqueFillPixels": 6439,
+        "changedFillSilhouettePixels": 1075,
+        "changedContributionsOver8": {
+          "ink-0": 639,
+          "ink-1": 233,
+          "path180": 1414
+        }
+      }
+    },
+    "neutral": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "loop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0.0
+    },
+    "folded": {},
+    "frontDelta": 0,
+    "meshDeltaSvg": 8.526512829121202e-14,
+    "maxTravelSvg": 24.020289667243038,
+    "frames": 49,
+    "repeatSeekFrames": [
+      36,
+      12,
+      0
+    ],
+    "repeatSeeksExact": true
+  },
+  "gates": {
+    "worstBaselineFrame": 12,
+    "before": 204,
+    "after": 146,
+    "outsideReduction": 0.28431372549019607,
+    "sameRegisteredRange": [
+      -14,
+      14
+    ],
+    "outerEdgeGate": false,
+    "playbackGate": true
+  }
+}

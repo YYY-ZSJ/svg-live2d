@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>输出随网格运动的原画笔触 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--原画笔触校样.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>输出随网格运动的原画笔触</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E5%8E%9F%E7%94%BB%E7%AC%94%E8%A7%A6%E6%A0%A1%E6%A0%B7.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/原画笔触校样.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">输出一个时刻或一段动画</a><a href="#s2" class="l2">检查原尺寸的细纹和透明间隙</a><a href="#s3" class="l2">适用范围</a></details><div class="prose"><p>当透明发纹、衣料花纹或笔触在转动时反复闪灭，可以在相同的原画取景范围固定一次材料采样，再把它映射到每帧网格。校样导出独立透明 PNG，可与整片在合成软件里叠看。原画仍是工程里的矢量对象，校样不会改写源文件或把纹理存入 SVG。</p>
+<h2 id="s1">输出一个时刻或一段动画<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录使用 Studio 的 Node、Chrome 和 <a class="asset" href="../../Studio/source/studio/requirements-release.txt" target="_blank" rel="noopener">Python 环境</a>。输出目录须为新目录。以下示例使用已绑定的<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/separate-layers.svgrig.json">鼠耳发纹工程<small>原文路径</small><code>studio/examples/hair-hand-evidence/separate-layers.svgrig.json</code></span>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$project = &quot;studio/examples/hair-hand-evidence/separate-layers.svgrig.json&quot;
+python -B -X utf8 studio/ink_proof.py $project &quot;./发纹单笔&quot; --surface strand-paint-lines --stroke native-path-13 --width 2048 --material-width 2048 --start 0.5
+python -B -X utf8 studio/ink_proof.py $project &quot;./发纹组&quot; --surface strand-paint-lines --width 3072 --material-width 2048 --fps 24 --start 0 --end 2</code></pre></section>
+<ul>
+<li><code>--surface</code> 使用已绑定网格、曲面或链接材质的 <strong>SVG 对象 ID</strong>。用 <code>--stroke</code> 指定里面的一笔或子组，省略则输出表面中的整组静止画色。</li>
+<li><code>--width</code> 指定目标透明 PNG 宽度，高度按工程取景比例计算。保持与整片相同的宽高才能直接对位。</li>
+<li><code>--material-width</code> 指定静止原稿按整幅取景采样的宽度，可以先与目标等宽。它决定细节的初始覆盖精度。增加输出宽度无法再现最初采样就丢失的细节。缩小到原尺寸后仍要按最终尺寸复核。</li>
+<li><code>--start</code> 使用秒数，默认 0。未给出 <code>--fps</code> 时只导出这一帧。给出帧率后，从起点起逐帧导出至 <code>--end</code>，默认上限为主轴时长。落在帧格上的终点也会导出，适合检查循环。合成无缝循环时可以省去重复的末帧。</li>
+</ul>
+<p><code>ink-proof.json</code> 保存选定图层、画幅、取样范围、每帧时刻和文件名。<code>uncoveredSourcePixels</code> 是采样范围内有画色、中心落在所有原网格三角形之外的像素数。出现非零值时先检查网格覆盖及外沿。校样仅保留网格内的部分。</p>
+<h2 id="s2">检查原尺寸的细纹和透明间隙<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>希望检查窄线在原尺寸随动作移动的位置时，可以指定 <code>--contour</code>。将材料采样宽度设为目标宽度的两倍。加上 <code>--check</code> 会在同一个输出目录的 <code>reference</code> 下独立导出双倍宽高的常规校样，重新读入两组 PNG，并把覆盖检查写到 <code>coverage-check.json</code>。屏幕只回一行摘要。以下命令从秒数 0 到 2 共生成两组各 49 帧。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/ink_proof.py $project &quot;./原尺寸&quot; --surface strand-paint-lines --width 1024 --material-width 2048 --fps 24 --contour --check</code></pre></section>
+<p>可以省略 <code>--check</code> 只生成轮廓校样。要复核已有文件，使用下面的命令。两组需要有一致的工程标识、表面、笔触范围、采样网格、原画最大 alpha、时间序列和帧率，参考宽高都要正好翻倍。如果取整后高度相差一行，选择能保持工程宽高比的整数画幅后再导出。工具不会拉伸或裁剪对照。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/ink_proof_check.py &quot;./原尺寸&quot; &quot;./原尺寸/reference&quot;</code></pre></section>
+<ul>
+<li><code>coverageChecks</code> 检查每个像素对应的双倍画幅四个采样。四个点全透明处不得新增画色，平均 alpha 达到 1 的位置不能消失，四点均达到原画最大 alpha 时也要保持。另查透明像素的残余颜色、超出原峰值以及每帧总 alpha 与参考总量四分之一取整的偏差。任一项失败返回退出码 1。</li>
+<li><code>subunitRoundedAway</code> 单列平均 alpha 大于 0、低于 1 且输出透明的像素数。这样的覆盖低于 8 位 alpha 的最小单位。即使总量相等，边缘的明暗和透明量仍可能重新分配。</li>
+<li><code>alphaL1</code> 是所有帧的逐像素 alpha 绝对误差之和除以参考总 alpha。<code>premultipliedRGBL1</code> 在预乘颜色上按三个通道、满值 255 和参考总 alpha 归一化。两项越低越接近双倍参考的面积平均，独立列出供判断。<code>worstAlphaFrame</code> 和 <code>worstTime</code> 定位相对 alpha 差异最大的帧和秒数。通过覆盖检查仍需对照原画和整片。</li>
+</ul>
+<p>轮廓模式从双倍投影找局部峰谷，沿原画边缘方向重建紧邻的明暗变化。另以四倍位置采样估计单调边缘的中心。只调整 alpha，颜色使用同一位置双倍投影的局部预乘颜色平均。这样能改善部分细线的位置表现，也会增加局部覆盖差异。细节位置和画色保真分别报告，默认校样仍使用原三次插值。参见 <span class="external" title="外部资料，网址见原文">ETH Zurich 的图像缩小研究</span> 和本项目<a href="studio--examples--hair-hand-evidence--README.html#top">实测数据</a>。</p>
+<h2 id="s3">适用范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>输入取自原画静态颜色，保留源笔触自身的透明度、渐变和静态蒙版。几何由离线播放器按主时间轴求值。每个目标像素的中心逆映射回原画，用三次插值重建预乘颜色，再将透明度限制在相邻四个样点的范围内，避免透明区域出现额外光晕。改变取样和重建方式会改变边缘像素，应把原生整画与独立校样分开比较。滤波取舍见 <span class="external" title="外部资料，网址见原文">PBRT 第四版的图像重建章节</span>。</p>
+<p>工具面向单一变形表面。它不合成动画中的前后遮挡、动态变色、材质替换或其他图层。多层嵌套变形、重叠、翻折或退化导致取样位置不明确时会停止，并保留原工程。确认最终画面仍需在 Studio 检查全套动画和遮挡。可复核<a href="studio--examples--hair-hand-evidence--README.html#top">透明发纹的实际差异</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--分层PSD.html"><small>上一章</small>分层 PSD 与绑定复用</a><a href="../read/studio--参数管理.html"><small>下一章</small>参数管理与循环插值</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">输出一个时刻或一段动画</a><a href="#s2" class="l2">检查原尺寸的细纹和透明间隙</a><a href="#s3" class="l2">适用范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

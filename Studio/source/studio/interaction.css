@@ -1,0 +1,24 @@
+body:not(.clean){grid-template-rows:auto minmax(0,1fr) auto auto}
+#stage>:first-child{touch-action:none}
+#stage.compare{grid-template-columns:1fr 1fr}
+#stage.compare>section{border-left:1px solid #73949970}
+#stage .tag{position:absolute;top:12px;left:12px;color:#f5fffc;background:#142430cb;font-size:12px;padding:3px 10px;border-radius:1em;pointer-events:none}
+#stage .reference{left:calc(50% + 12px)}
+#stage .marker{position:fixed;left:0;top:0;pointer-events:none;font-size:24px;line-height:1;color:#fff5a8;text-shadow:0 0 2px #612803,0 0 9px #f58c2d}
+#interactionBar{display:flex;align-items:center;gap:10px 18px;padding:9px clamp(12px,3.5vw,52px);background:var(--ink);border-top:1px solid var(--edge);overflow:auto;max-height:25dvh}
+#interactionBar .choices,#interactionBar label{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+#interactionBar button,#interactionBar label{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#interactionBar label{padding-inline:6px;color:var(--mint)}
+#interactionBar input{flex:1 0 100px}
+#interactionBar output{color:var(--sub);font-size:12px;overflow-wrap:anywhere;flex:0 1 190px;text-align:right;margin-left:auto}
+.clean #interactionBar,.clean #stage .tag{display:none}
+@media(max-width:730px){
+  #interactionBar{display:block;padding-block:7px}
+  #interactionBar output{display:block;text-align:left;margin-top:4px}
+  #interactionBar button{padding:6px 10px}
+}
+@media(max-width:560px) and (orientation:portrait){
+  #stage.compare{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  #stage.compare>section{border-left:none;border-top:1px solid #73949970}
+  #stage .reference{left:12px;top:calc(50% + 12px)}
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>玉饰换稿后，控制柄还能抬起同样的距离吗 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-reimport-outlines.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>玉饰换稿后，控制柄还能抬起同样的距离吗</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-reimport-outlines.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-reimport-outlines.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">从仓库根目录复跑</a><a href="#s2" class="l2">冲突怎样处理</a><a href="#s3" class="l2">自动处理的范围</a></details><div class="prose"><p><code>reimport</code> 用于同一角色的 SVG 修订。原有参数、动作、手修键和历史随工程保留。跨角色复制绑定和动作请用 <code>transfer</code>。网格的 <code>keepSpace</code> 处理蒙皮坐标，路径锚点与控制柄用下文的 <code>refs</code>。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/ai-leaf.svg" target="_blank" rel="noopener">原稿</a>给上边缘的控制柄绑一个 <code>rise</code> 参数。画家给出两份独立修订稿。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>新稿</th>
+  <th>操作</th>
+  <th>画布坐标复核</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/ai-leaf-shift.svg" target="_blank" rel="noopener">改名并换起点</a></td>
+  <td>绘片 <code>leaf</code> 改名为 <code>jade</code>，路径坐标翻倍，父组缩半，闭合起点换到另一端。传 <code>map:&quot;jade=leaf&quot;</code>，先试算，再另存。</td>
+  <td><code>rise=0.5</code> 时，原来的第 1 段 <code>c1</code> 和新第 2 段 <code>c1</code> 均在 <code>(52,23)</code>。回执 <code>matched</code>，改 1 个地址，<code>space:true</code> 表示已换算键位移。</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/ai-leaf-redraw.svg" target="_blank" rel="noopener">增段并改画</a></td>
+  <td>从旧工程另起分支，首次试存会拒写。查新稿局部点，指定 <code>refs:{&quot;leaf&quot;:[[1,&quot;c1&quot;,2,&quot;c1&quot;]]}</code>，另存后再查半位。</td>
+  <td>新稿第 2 段 <code>c1</code> 静止在 <code>(55,23)</code>，半位在 <code>(55,19)</code>，仍上提 4。回执 <code>manual</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s1">从仓库根目录复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>使用 PowerShell 7.4 或更新版本，首次运行需确保输出目录尚不存在。若已有绑好的原稿，可从第一次 <code>find</code> 开始。第六条 CLI 命令专门检查失败时没有写出文件。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory -Path .out/next/spine26/leaf-demo | Out-Null
+Push-Location .out/next/spine26/leaf-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+$file = &#x27;../../../../studio/examples/ai-leaf&#x27;
+$point = &#x27;{&quot;ids&quot;:[&quot;leaf&quot;],&quot;points&quot;:{&quot;pose&quot;:{&quot;rise&quot;:0.5},&quot;region&quot;:[47,17,14,15],&quot;space&quot;:&quot;svg&quot;}}&#x27;
+$revise = &#x27;{&quot;reimport&quot;:{&quot;from&quot;:&quot;../../../../studio/examples/ai-leaf-shift.svg&quot;,&quot;map&quot;:&quot;jade=leaf&quot;}}&#x27;
+
+&#x27;{&quot;paint&quot;:[{&quot;id&quot;:&quot;leaf&quot;,&quot;points&quot;:{&quot;region&quot;:[51,26,2,2],&quot;kind&quot;:&quot;handle&quot;,&quot;counts&quot;:[1],&quot;by&quot;:[0,-8],&quot;key&quot;:{&quot;parameter&quot;:&quot;rise&quot;,&quot;at&quot;:1,&quot;create&quot;:true}}}]}&#x27; | node $cli ai &quot;$file.svg&quot; do - --brief --out rig.json
+$point | node $cli ai rig.json find -
+$revise | node $cli ai rig.json do - --brief
+$revise | node $cli ai rig.json do - --brief --out shift.json
+$point | node $cli ai shift.json find -
+
+# 独立验证局部改画，首次应拒写。
+$PSNativeCommandUseErrorActionPreference = $false
+&#x27;{&quot;reimport&quot;:{&quot;from&quot;:&quot;../../../../studio/examples/ai-leaf-redraw.svg&quot;}}&#x27; | node $cli ai rig.json do - --brief --out blocked.json
+$code = $LASTEXITCODE
+$PSNativeCommandUseErrorActionPreference = $true
+if ($code -eq 0 -or (Test-Path blocked.json)) { throw &#x27;增段未被拦住&#x27; }
+&#x27;{&quot;ids&quot;:[&quot;leaf&quot;],&quot;points&quot;:{&quot;region&quot;:[47,17,14,15],&quot;space&quot;:&quot;svg&quot;}}&#x27; | node $cli ai &quot;$file-redraw.svg&quot; find -
+&#x27;{&quot;reimport&quot;:{&quot;from&quot;:&quot;../../../../studio/examples/ai-leaf-redraw.svg&quot;,&quot;refs&quot;:{&quot;leaf&quot;:[[1,&quot;c1&quot;,2,&quot;c1&quot;]]}}}&#x27; | node $cli ai rig.json do - --brief --out leaf.json
+$point | node $cli ai leaf.json find -
+Pop-Location</code></pre></section>
+<h2 id="s2">冲突怎样处理<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>map</code> 每行写 <code>新 ID = 原 ID</code>。先看 <code>reimport.issues</code> 的原绘片 ID、参数和 <code>refs</code>。每个冲突先列出最多四个旧地址，其余在 <code>extraRefs</code>，每项为 <code>[原绘片 ID,段号,角色]</code>。有 <code>next</code> 时带上 <code>reimport.cursor</code> 续查。</li>
+<li>用 <code>find</code> 的 <code>points</code> 局部查看新稿。行格式为 <code>[点号,段号,角色,x,y]</code>。对应表选第二列段号，从 0 起，<code>M</code> 占第 0 段。角色为锚点 <code>end</code>、三次控制柄 <code>c1/c2</code> 或二次控制柄 <code>q</code>。<code>Z</code> 无独立可写地址。坐标使用 SVG 画布单位，此处只检查轮廓参数和静态父组变换。</li>
+<li>在 <code>reimport.refs</code> 下按<strong>原绘片 ID</strong> 列出全部已绑定点，逐行写 <code>[旧段号,旧角色,新段号,新角色]</code>。多套形态共用同一地址只写一次。缺行、重复目标、锚点与控制柄互换会拒写。换稿面板的轮廓对应框也能填这份对象。</li>
+<li>选择 <code>skip:[&quot;leaf&quot;]</code> 保留原绘片。若父组变换也要保留，改为跳过对应的父组，例如 <code>skip:[&quot;stem&quot;]</code>。拓扑相同且确认要沿用旧段号和<strong>旧局部位移</strong>时才能用 <code>accept:[&quot;leaf&quot;]</code>。若 <code>requiresRefs:true</code>，需解决对应或变换问题，或保留旧绘片。原画和绑定一同撤销、重做。</li>
+</ul>
+<h2 id="s3">自动处理的范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>按<span class="external" title="外部资料，网址见原文">SVG 2 路径规范</span>展开隐式控制柄，按静止画布上的整条边、端点与控制柄核对。单条闭合折线、二次及三次曲线可在同段数且对应唯一时换起点或反向。反向时互换三次控制柄，计入实际的闭边。父组坐标变换时，键位移按新旧线性变换换算，平移只作用于静止原画。保留锁和手修键。</p>
+<p>重复图案、零长闭缝两端各自绑定、开放路径或多子路径换序、改段数、弧线反向均可能需要明确对应。变换退化或 CSS 影响坐标而无法核验时，先整理原稿再换。试算和本例的复核对象是路径几何，颜色、描边方向、遮罩与最终像素仍须另看校样。</p>
+<p>在 <code>studio</code> 下运行 <code>node test_reimport_outlines.mjs</code>。已有绑定的自动换稿 4 次调用共 174 个输入 token，284 个输出 token。含建绑、预期拒写、增段修正与查询共 9 次调用，输入 434、输出 663 个 token。按本机 <code>o200k_base</code> 统计 CLI 参数和紧凑 JSON 输入、实际命令回执，不含文件内容与脚本。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/reimport-outlines.json" target="_blank" rel="noopener">逐次计量和验收边界</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-part-sheet.html"><small>上一章</small>找出眼白和上下眼线</a><a href="../read/studio--examples--ai-ribbon-instance.html"><small>下一章</small>只返修共用片段里的一次出场</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从仓库根目录复跑</a><a href="#s2" class="l2">冲突怎样处理</a><a href="#s3" class="l2">自动处理的范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

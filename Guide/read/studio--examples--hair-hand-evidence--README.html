@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>同一束头发在手前和手后 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--hair-hand-evidence--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>同一束头发在手前和手后</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/hair-hand-evidence/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/hair-hand-evidence/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">可见内纹的逐帧定位</a><a href="#s2" class="l2">成片覆盖与原交点定位</a><a href="#s3" class="l2">实际画幅与水平定位</a><a href="#s4" class="l2">固定原画材料的透明笔触校样</a><a href="#s5" class="l2">原尺寸细纹定位与覆盖的取舍</a></details><div class="prose"><p><span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/hair-hand.svgrig.json">共同绘制表面<small>原文路径</small><code>studio/examples/hair-hand-evidence/hair-hand.svgrig.json</code></span>保留鼠耳原稿后发 <code>hair_back_L2</code> 的底色与 15 条可编辑笔触。将原手 <code>hand_right</code> 移到两处穿插的构图，分别指定两处有限区域的前后顺序。原轮廓、透明线、渐变、源中线均来自开发原画。这次编排由制作人指定。可查看<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/source.svg">原 SVG<small>原文路径</small><code>studio/examples/hair-hand-evidence/source.svg</code></span>、<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/hair-hand.mp4">动作视频<small>原文路径</small><code>studio/examples/hair-hand-evidence/hair-hand.mp4</code></span>、<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/hair-hand.png">三个姿态<small>原文路径</small><code>studio/examples/hair-hand-evidence/hair-hand.png</code></span>和<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/commands.json">可执行命令<small>原文路径</small><code>studio/examples/hair-hand-evidence/commands.json</code></span>。</p>
+<p>在建模面板的“原画中线与绘制表面”中，可以选择一条已给出的中线，指定共同绘制组，按该组全部笔触拟合，再编辑任一原始笔触。另一份<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/separate-layers.svgrig.json">独立绘片工程<small>原文路径</small><code>studio/examples/hair-hand-evidence/separate-layers.svgrig.json</code></span>让主片与细线组分别绘制，通过同一中线曲面共享每个材料点。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/separate-commands.json">独立绘片命令<small>原文路径</small><code>studio/examples/hair-hand-evidence/separate-commands.json</code></span></p>
+<p>以 1024 × 768 像素，在 ±14° 范围用 24 fps 核对 49 帧、两次极限及三次倒跳。两种工程各自与关闭遮罩、直接采用前后两种原生 SVG 绘序的分区参照逐像素相同，切换绘序的两端分别影响 42,108 和 47,098 个像素。两片各顶点的最终位置相差 0，重开和组织父的撤销重做均保持画面。两种画法之间，单独绘制的透明线与整组一次绘制相比，最坏一帧有 9 个像素的预乘通道差超过 8/255，最大 31/255。需要复现原稿混色的相邻笔触可以采用共同绘制组。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/checks.json">全量数值<small>原文路径</small><code>studio/examples/hair-hand-evidence/checks.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_hair_fragments.py ./发束验收
+node studio/cli.mjs pack ./发束验收/hair-hand.svgrig.json ./发束编辑器.html editor
+node studio/cli.mjs export-media ./发束验收/hair-hand.svgrig.json ./发束.mp4 --width 512 --height 384 --fps 24</code></pre></section>
+<h2 id="s1">可见内纹的逐帧定位<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在同一原画、原网格和原动作上，分别隔离原画最后四支可编辑内纹。以 2048×1536 的原生静止 SVG 寻找 108 个带方向的透明度穿越点，再在实际 1024×768 的变形画面逐帧定位。原路径 13、14、15、16 的定位漏次数分别为 45/1960、131/2058、30/882、0/392。找到的位置最大偏差分别为 4.402、7.983、5.844、1.671 显示像素。三支内纹超出 2 像素线。多解、静止即漏测的样本，以及水平故意偏移 5 像素的阴性条件均保留。需要进一步鉴别亚像素覆盖和实际形变误差。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-position-protocol.json">登记<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-position-protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-positions.json">完整逐笔坐标、漏点及对照<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-positions.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_visible_ink_motion.py ./鼠耳内纹定位.json</code></pre></section>
+<p>相同密度的原生 SVG 仿射小视窗复现了 206 个水平漏测中的 203 个。另有 3 个只在 Studio 消失，14 个只在独立对照消失。按距三角边至少 1 像素、距锚点至多 2 像素取样，四支笔的 alpha 绝对差第 95 百分位分别为 28、6、3、19，最大值为 86、25、11、42（满量程 255）。多个水平取样窗跨越不同材质三角，细笔自身也会出现多次穿越。此对照用于定位误差来源，原 2 像素线保留。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-density-protocol.json">取样协议<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-density-protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-density.json">逐支逐帧诊断<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-density.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_ink_density.py ./原笔触同密度诊断.json</code></pre></section>
+<p><strong>全画幅复核与矢量导出。</strong> 在四个各自差异最大的原画点，改用实际 1024×768 的完整视窗，只对原画作该三角的仿射，再读取同一组 5、14、10、11 个内点。原采样与完整视窗的最大 alpha 差全为 0；小视窗与完整视窗相差 86、25、11、42。先前的这四个峰值由对照取景产生，此结果只覆盖登记的极值帧与点。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/vector-ink/full-view.json">完整视窗逐项对照<small>原文路径</small><code>studio/examples/hair-hand-evidence/vector-ink/full-view.json</code></span></p>
+<p>新选项按原画贝塞尔曲线与各条实际网格边的交点精确拆段。实色笔触的姿态导出保留原 ID 和可编辑的 d。在原材质组实测 15 支笔，保存重开和撤销重做通过，编辑过的笔触导出后独立打开与运行时逐像素一致。渐变退回 SVG 采样并在建模面板说明原因。用同一 108 个锚、同一组 49 姿态比较，分段绘制漏测 220/5,292（原采样 206），四支笔峰差 6.764、7.998、5.901、1.529 像素，前三支仍超出 2 像素。分段画法作为单独的姿态路径输出选项，默认仍使用原方式。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/vector-ink/edited-ink.svgrig.json">已编辑工程<small>原文路径</small><code>studio/examples/hair-hand-evidence/vector-ink/edited-ink.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/vector-ink/editor.json">编辑和导出验收<small>原文路径</small><code>studio/examples/hair-hand-evidence/vector-ink/editor.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/vector-ink/positions.json">同条件定位<small>原文路径</small><code>studio/examples/hair-hand-evidence/vector-ink/positions.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/vector-ink/density.json">采样明细<small>原文路径</small><code>studio/examples/hair-hand-evidence/vector-ink/density.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_mesh_bezier.mjs
+python -B -X utf8 studio/test_mesh_path_editor.py ./发纹编辑
+python -B -X utf8 studio/test_ink_full_view.py ./全视窗原画对照.json
+python -B -X utf8 studio/test_visible_ink_motion.py ./分段矢量定位.json --render path</code></pre></section>
+<p>扩展到同一批全部 49 帧和 108 个锚后，全画幅原生仿射也缺少原渲染的全部 206 个水平交点。四支原笔各自有 19,002、21,515、8,403、4,923 个符合三角内部与锚距约束的像素，alpha 峰差分别为 0、0、0、1/255。跨过三角的搜索窗仍包含非仿射变化。第二支的法向搜索会遇到多条邻线，仍有 6.731 像素最大匹配差；原先三支超限的定位成绩完整保留。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/full-viewport-density.json">全画幅 5,292 次诊断<small>原文路径</small><code>studio/examples/hair-hand-evidence/full-viewport-density.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_ink_density.py ./完整视窗原画.json --full</code></pre></section>
+<h2 id="s2">成片覆盖与原交点定位<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>沿用原画、同一组 49 帧和 1024 × 768 透明输出。用便携页实际导出 PNG，按 <span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-area-protocol.json">独立积分登记<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-area-protocol.json</code></span> 复核每一笔原稿。原笔在静止 SVG 中按弧长展开，用固定三角材料坐标投到各姿态。横向计算每个像素内被填色的长度，纵向用 32 个等距中点积分。第 0、12、36 帧把轮廓和纵向采样各加密一倍，参照量的相对变化最高 0.0312%。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/png-area.json">全帧覆盖误差、画色量差和偏移对照<small>原文路径</small><code>studio/examples/hair-hand-evidence/png-area.json</code></span></p>
+<p>下表前三列是每帧各像素 alpha 绝对差总和除以该笔参照 alpha 总和，再按帧平均。最后三列单列原协议的水平穿越漏点。三档画幅和时刻相同。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原笔</th>
+  <th class="numeric">原尺寸误差</th>
+  <th class="numeric">2× 误差</th>
+  <th class="numeric">4× 误差</th>
+  <th class="numeric">原尺寸漏点</th>
+  <th class="numeric">2× 漏点</th>
+  <th class="numeric">4× 漏点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>13</td>
+  <td class="numeric">2.771%</td>
+  <td class="numeric">1.412%</td>
+  <td class="numeric">0.772%</td>
+  <td class="numeric">53</td>
+  <td class="numeric">51</td>
+  <td class="numeric">54</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td class="numeric">1.583%</td>
+  <td class="numeric">0.859%</td>
+  <td class="numeric">0.515%</td>
+  <td class="numeric">145</td>
+  <td class="numeric">143</td>
+  <td class="numeric">145</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td class="numeric">1.655%</td>
+  <td class="numeric">0.825%</td>
+  <td class="numeric">0.395%</td>
+  <td class="numeric">30</td>
+  <td class="numeric">32</td>
+  <td class="numeric">32</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td class="numeric">4.479%</td>
+  <td class="numeric">2.332%</td>
+  <td class="numeric">1.196%</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>四笔等权，漏点合计</td>
+  <td class="numeric">2.622%</td>
+  <td class="numeric">1.357%</td>
+  <td class="numeric">0.719%</td>
+  <td class="numeric">228</td>
+  <td class="numeric">226</td>
+  <td class="numeric">231</td>
+</tr>
+</tbody>
+</table></div>
+<p>196 个笔触姿态的面积误差均随采样增大而降低，单像素峰差从 52.40 降到 14.18/255。36 组水平偏移 5 px 的对照误差至少增至原样的 11.58 倍。原定位程序仍在每档检查 5,292 个点，<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/png-1x.json">原尺寸<small>原文路径</small><code>studio/examples/hair-hand-evidence/png-1x.json</code></span>、<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/png-2x.json">2×<small>原文路径</small><code>studio/examples/hair-hand-evidence/png-2x.json</code></span>、<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/png-4x.json">4×<small>原文路径</small><code>studio/examples/hair-hand-evidence/png-4x.json</code></span> 都有三支笔超过 2 px，未通过。上文的 206 次漏点来自舞台截图。需要保留稀薄的原色时，可用<a href="studio--export.html#s6">高精度输出</a>改善覆盖，不能据此认定全部交点合格。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_ink_area.py ./实际覆盖.json
+python -B -X utf8 studio/test_visible_ink_motion.py ./原尺寸.json --export-samples 1
+python -B -X utf8 studio/test_visible_ink_motion.py ./两倍采样.json --export-samples 2
+python -B -X utf8 studio/test_visible_ink_motion.py ./四倍采样.json --export-samples 4</code></pre></section>
+<p>后三条复现未通过的定位项，保留非零退出码。</p>
+<h2 id="s3">实际画幅与水平定位<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>单独提高输出分辨率，保留原始透明度、登记锚点和 1024 宽显示单位。两档均测 5,292 个点，均无漏点，四笔都能拒绝人为移位。原笔 13 仍超过 2 px，增大画幅没有消除横截面多个交点之间的跳动。原始画幅仍按前文结果判定。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>实际画幅</th>
+  <th class="numeric">13 峰差</th>
+  <th class="numeric">14 峰差</th>
+  <th class="numeric">15 峰差</th>
+  <th class="numeric">16 峰差</th>
+  <th class="numeric">达标笔数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-screen-2x.json">2048 × 1536<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-screen-2x.json</code></span></td>
+  <td class="numeric">3.598</td>
+  <td class="numeric">0.860</td>
+  <td class="numeric">0.621</td>
+  <td class="numeric">0.994</td>
+  <td class="numeric">3/4</td>
+</tr>
+<tr>
+  <td><span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-screen-4x.json">4096 × 3072<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-screen-4x.json</code></span></td>
+  <td class="numeric">5.524</td>
+  <td class="numeric">1.148</td>
+  <td class="numeric">0.803</td>
+  <td class="numeric">0.952</td>
+  <td class="numeric">3/4</td>
+</tr>
+</tbody>
+</table></div>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_visible_ink_motion.py ./两倍画幅.json --output-scale 2
+python -B -X utf8 studio/test_visible_ink_motion.py ./四倍画幅.json --output-scale 4</code></pre></section>
+<p>每条命令会先写出结果，再以退出码 1 报告超限项。</p>
+<h2 id="s4">固定原画材料的透明笔触校样<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="studio--原画笔触校样.html#top">笔触校样工具</a>在 2048 × 1536 的原画范围内固定一次材料采样，逐帧按 Studio 的实际三角网格求取原画位置。使用三次插值重建预乘颜色，限制局部透明度。上表的原生播放器结果与判定均保留。这个独立输出适合比较细线和对位，未合成手、头发底色、动态换色或其他图层。</p>
+<p>逐笔写出再重新读取 784 张透明 PNG。每档共 108 个原登记锚、49 个时刻、5,292 次定位。下表每格的两个数值为漏点数和已定位交点的最大偏差，单位仍按 1024 宽画面计算。16 组水平错移对照都能拒绝。所有原笔在静止网格外的有色像素中心数为 0。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-proof.json">完整登记结果<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-proof.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>实际 PNG 画幅</th>
+  <th class="numeric">13</th>
+  <th class="numeric">14</th>
+  <th class="numeric">15</th>
+  <th class="numeric">16</th>
+  <th class="numeric">达到 2 px 的笔数</th>
+  <th class="numeric">覆盖相对误差均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1024 × 768</td>
+  <td class="numeric">46 / 5.436</td>
+  <td class="numeric">89 / 7.966</td>
+  <td class="numeric">16 / 5.873</td>
+  <td class="numeric">0 / 1.191</td>
+  <td class="numeric">1/4</td>
+  <td class="numeric">3.622%</td>
+</tr>
+<tr>
+  <td>2048 × 1536</td>
+  <td class="numeric">0 / 1.109</td>
+  <td class="numeric">0 / 0.322</td>
+  <td class="numeric">0 / 0.204</td>
+  <td class="numeric">0 / 0.545</td>
+  <td class="numeric">4/4</td>
+  <td class="numeric">2.228%</td>
+</tr>
+<tr>
+  <td>3072 × 2304</td>
+  <td class="numeric">0 / 0.467</td>
+  <td class="numeric">0 / 0.327</td>
+  <td class="numeric">0 / 0.180</td>
+  <td class="numeric">0 / 0.348</td>
+  <td class="numeric">4/4</td>
+  <td class="numeric">4.012%</td>
+</tr>
+<tr>
+  <td>4096 × 3072</td>
+  <td class="numeric">0 / 0.477</td>
+  <td class="numeric">0 / 0.332</td>
+  <td class="numeric">0 / 0.169</td>
+  <td class="numeric">0 / 0.322</td>
+  <td class="numeric">4/4</td>
+  <td class="numeric">4.842%</td>
+</tr>
+</tbody>
+</table></div>
+<p>在第 0、12、36 帧，用前文独立面积积分对照同画幅 PNG，最后一列是每档 12 次 alpha 绝对误差相对于参照画色量的均值。固定材料宽度再放大输出也会放大初次采样留下的边缘误差。四档中 2048 × 1536 更适合这四笔的对位和覆盖检查。1× 漏点合计 151，13 号单笔比原生多漏 1 次，1× 仍未通过。只把原生输出替换成独立面积积分，使用完全相同的 1× 定位器和原动作再测 49 帧，四笔仍分别漏 57、137、32、0 次。这一项排除了 PNG 滤波的影响，保留了原网格映射和固定的水平穿越标准。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 -m unittest discover -s studio -p test_ink_proof.py
+python -B -X utf8 studio/test_ink_proof_visible.py &quot;./原画校样四档&quot;</code></pre></section>
+<p>另用同一 CLI 省略 <code>--stroke</code>，取 <code>--surface strand-paint-lines --width 2048 --material-width 2048 --fps 24 --start 0 --end 2</code> 导出整组 15 支笔。49 帧原画网格外有色像素中心均为 0，首尾 PNG 字节一致，第 12 和 36 帧的两端姿态不同。整组结果只检查覆盖和循环，单笔定位结果见上表。</p>
+<p>第二条命令的完整四档记录包含原尺寸失败，退出码为 1。单独检查 2× 至 4× 时可追加 <code>--scales 2 3 4</code>。</p>
+<h2 id="s5">原尺寸细纹定位与覆盖的取舍<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>在原登记工程上另测 <a href="studio--原画笔触校样.html#top">轮廓校样</a>。原稿、网格、动画和冻结的定位器保持不变。该模式仅从原画取材，按双倍宽度的材料投影估计局部明暗峰谷，以四倍宽度采样边缘位置。成图只重分配透明量，颜色取自同一像素范围的预乘颜色。输出器不读登记位置、交点阈值和定位结果。</p>
+<p>四笔各 49 帧的 1024 × 768 PNG 均重新读取。108 个原登记锚、5,292 次定位，4 个水平错移对照都能拒绝。全部位置都找得到交点，其中 428 次有多个候选，使用原规则挑选。默认校样的对应多解次数为 480。<span class="historic" tabindex="0" title="studio/examples/hair-hand-evidence/ink-contours.json">逐笔登记、漏点与覆盖对照<small>原文路径</small><code>studio/examples/hair-hand-evidence/ink-contours.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>笔</th>
+  <th class="numeric">定位 / 尝试</th>
+  <th class="numeric">多解</th>
+  <th class="numeric">P95 偏差 px</th>
+  <th class="numeric">峰值偏差 px</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>13</td>
+  <td class="numeric">1960 / 1960</td>
+  <td class="numeric">1</td>
+  <td class="numeric">1.126</td>
+  <td class="numeric">1.727</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td class="numeric">2058 / 2058</td>
+  <td class="numeric">131</td>
+  <td class="numeric">0.960</td>
+  <td class="numeric">1.372</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td class="numeric">882 / 882</td>
+  <td class="numeric">296</td>
+  <td class="numeric">0.818</td>
+  <td class="numeric">1.140</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td class="numeric">392 / 392</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0.841</td>
+  <td class="numeric">1.149</td>
+</tr>
+</tbody>
+</table></div>
+<p>仍以第 0、12、36 帧共 12 次独立面积积分为参照，透明总量最大偏差由默认的 0.835% 降到 0.359%，逐像素绝对覆盖误差相对均值由 <strong>3.622% 升到 5.167%</strong>。试过按投影的局部对比损失减弱修正，均值降至 4.880%，但 14 号在第 0、24、48 帧各漏一处，因此未采用。面积积分本身沿用原定位器仍漏 226 个位置。以上四笔用于研发，未作为独立盲测。原生播放器、遮挡合成以及其他原稿都需要分别评估。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_ink_proof_visible.py &quot;./原尺寸轮廓复测&quot; --scales 1 --contour
+python -B -X utf8 -m unittest discover -s studio -p test_ink_contours.py
+python -B -X utf8 -m unittest discover -s studio -p test_ink_proof_check.py</code></pre></section>
+<p>另读回整组 15 笔及一支低透明度的 8 号笔，每种各 49 对 PNG。这里比较的是<strong>双倍投影在 2 × 2 像素上的面积平均</strong>。两组的新增覆盖、已达 1 单位却消失、原峰值实色改变、零透明度处残色、超峰值及每帧总透明量取整偏差均为 0。两档均首尾一致，12 和 36 帧不同，网格外有色像素中心为 0。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>范围</th>
+  <th class="numeric">源峰值 alpha</th>
+  <th class="numeric">低于 1 单位被舍去的像素次</th>
+  <th class="numeric">alpha 相对误差</th>
+  <th class="numeric">预乘色归一化误差</th>
+  <th class="numeric">alpha 差异最大帧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>整组</td>
+  <td class="numeric">238</td>
+  <td class="numeric">29,963</td>
+  <td class="numeric">0.3202%</td>
+  <td class="numeric">0.2290%</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>8 号</td>
+  <td class="numeric">11</td>
+  <td class="numeric">15,606</td>
+  <td class="numeric">0.4950%</td>
+  <td class="numeric">0.0395%</td>
+  <td class="numeric">7</td>
+</tr>
+</tbody>
+</table></div>
+<p>将相同工程副本命名为 <code>project.json</code>，以 2 fps 导出 8 号笔的 0 至 2 秒。单独导出 <code>low</code>、<code>high</code> 再运行 <code>ink_proof_check.py</code> 共 3 次调用。使用 <code>--contour --check</code> 直接输出到 <code>pair</code> 为 1 次调用。两种方式的 10 张 PNG 逐字节一致，各项检查相同，均无手动界面步骤。以 UTF-8 压缩 JSON 参数数组加 LF 计请求，以标准输出计回执，输入 / 回执从 433 / 537 字节降到 202 / 260 字节。<code>o200k_base</code> 计数从 138 / 185 Token 降到 63 / 91 Token，未计图像、运行环境与说明文档。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--hair-fork-evidence--README.html"><small>上一章</small>H04 原生渐变发束的分叉与透明接缝</a><a href="../read/studio--examples--holdout--README.html"><small>下一章</small>封存样本 Animegirl</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">可见内纹的逐帧定位</a><a href="#s2" class="l2">成片覆盖与原交点定位</a><a href="#s3" class="l2">实际画幅与水平定位</a><a href="#s4" class="l2">固定原画材料的透明笔触校样</a><a href="#s5" class="l2">原尺寸细纹定位与覆盖的取舍</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

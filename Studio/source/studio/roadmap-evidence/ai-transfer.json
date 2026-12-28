@@ -1,0 +1,133 @@
+{
+  "title": "把挥剑动作镜像到提灯，保留原有控制和目标网格",
+  "workflow": "examples/ai-transfer.md",
+  "method": "在项目根目录下四级临时目录逐条调用 cli.mjs。按 UTF-8 字节、o200k_base 计数。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，take.json 与 ops.json 为紧凑 JSON 加 LF。只计每条命令、请求和实际短回执，重复读取相同请求仍逐次计数。不计图片、源工程、输出文件、示例生成器和验收脚本的文本成本。",
+  "comparison": {
+    "source": {
+      "bytes": 16374,
+      "tokens": 6815
+    },
+    "target": {
+      "bytes": 9038,
+      "tokens": 4117
+    },
+    "recipe": {
+      "bytes": 279,
+      "tokens": 88
+    },
+    "expandedOps": {
+      "bytes": 5956,
+      "tokens": 2634
+    },
+    "verification": "用保存时导出的 8 条命令和相同 times 组成 ops 请求，独立重放到原稿。此条验收命令不在 12 步创作成本内。",
+    "byteIdentical": true,
+    "outputBytes": 21231
+  },
+  "totals": {
+    "calls": 12,
+    "commands": {
+      "bytes": 953,
+      "tokens": 219
+    },
+    "requests": {
+      "bytes": 1250,
+      "tokens": 407
+    },
+    "totalInput": {
+      "bytes": 2203,
+      "tokens": 626
+    },
+    "replies": {
+      "bytes": 2152,
+      "tokens": 678
+    }
+  },
+  "columns": [
+    "stage",
+    "commandBytes",
+    "commandTokens",
+    "inputBytes",
+    "inputTokens",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "log": [
+    ["source", 77, 19, 29, 18, 85, 37],
+    ["sleeve", 52, 13, 31, 12, 96, 33],
+    ["mitten", 54, 13, 18, 6, 333, 95],
+    ["locate", 54, 13, 18, 6, 313, 90],
+    ["constraints", 54, 13, 24, 6, 102, 30],
+    ["attachments", 54, 13, 24, 6, 104, 30],
+    ["missing", 80, 19, 237, 69, 178, 42],
+    ["overlap", 80, 19, 253, 72, 157, 43],
+    ["review", 95, 21, 279, 88, 288, 95],
+    ["save", 134, 28, 279, 88, 251, 81],
+    ["pair", 112, 25, 29, 18, 128, 52],
+    ["repeat", 107, 23, 29, 18, 117, 50]
+  ],
+  "firstFailure": {
+    "ok": false,
+    "error": "缺少 attachments 映射 blade → blade",
+    "at": "transfer.attachments.blade",
+    "hint": "目标候选 compass。请在 transfer.attachments 中指定对应名"
+  },
+  "secondFailure": {
+    "ok": false,
+    "error": "bones 映射重合，arm 和 wrist 都指向 reach",
+    "at": "transfer.bones.wrist",
+    "hint": "请给两个来源分别指定独立的目标"
+  },
+  "preview": {
+    "ok": true,
+    "mode": "preview",
+    "revision": 1,
+    "changed": true,
+    "commands": 8,
+    "transfer": {
+      "skins": 1,
+      "forms": 0,
+      "clips": 1,
+      "layer": "take-copy-main",
+      "samples": 38,
+      "skipped": 0,
+      "omitted": 7,
+      "firstBinding": {
+        "from": "sleeve",
+        "to": "mitt",
+        "mode": "rebind",
+        "points": [
+          24,
+          45
+        ]
+      }
+    },
+    "pixels": [
+      11676,
+      38337,
+      10970,
+      33387
+    ]
+  },
+  "reloadedProofMatchesPreviewPNG": true,
+  "validation": {
+    "node": {
+      "poses": 241,
+      "maxLanternError": 2.034684749684793e-13,
+      "measuredHorizontalDeformPoints": 8145,
+      "maxHorizontalError": 1.3322676295501878e-15
+    },
+    "chromium": {
+      "posesPerViewer": 121,
+      "viewers": [
+        "editor",
+        "player"
+      ],
+      "maxLanternError": 2.1645329030274947e-13,
+      "minCircleMargin": 12.248228273966916,
+      "folds": 0,
+      "undoRedo": true
+    },
+    "controls": "蒙皮网格不换，骨、参数、约束、挂点、原有参数轨与原画保持原值。原稿文件不变。",
+    "limits": "仅核验本例和离散时刻，未自动推断角色的解剖对应关系。主轴直接键不含混合图层、声音、非选区事件。"
+  }
+}

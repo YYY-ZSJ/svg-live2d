@@ -1,0 +1,27 @@
+{
+  "rig": [
+    {"id":"head","root":[248,412],"targets":["rect6486-6-2-2-3","rect6486-6-2-2-3-4","path4212","path6488-2-8-8-2","path6490-9-9-9-0","rect6492-1-7-7-6","path6494-2-3-3-1","rect3868-9-7","use3855-4-7"],"tip":[312,412]},
+    {"id":"eyes","root":[247,264],"parent":"head","targets":["g3972"],"tip":[311,264]},
+    {"id":"smile","root":[247,298],"parent":"head","targets":["path10-4-6"],"tip":[311,298]},
+    {"id":"rise","root":[120,466],"targets":["path6506-0-1-2-0"],"tip":[184,466]},
+    {"id":"palm","root":[83,588],"parent":"rise","targets":["path6504-6-3-1-5"],"tip":[147,588]},
+    {"id":"balance","root":[377,466],"targets":["use4200","use4204"],"tip":[441,466]}
+  ],
+  "ops": [
+    {"op":"project.set","title":"看，左上角！","view":[-113,-46,680,890]},
+    {"op":"motion-settings","duration":3.2,"loop":true}
+  ],
+  "cues": [
+    {"id":"look","at":0.37,"in":0.15,"hold":2.1,"out":0.29,"bones":{"eyes":{"x":-42,"y":-179}}},
+    {"id":"listen","at":0.67,"in":0.39,"hold":1.84,"out":0.5,"bones":{"head":{"angle":-6},"smile":{"x":-21,"y":-129,"scaleX":1.07,"scaleY":1.1}}},
+    {"id":"blink","at":0.23,"in":0.076,"hold":0.018,"out":0.09,"bones":{"eyes":{"scaleY":0.19}}},
+    {"id":"prep","at":0.725,"in":0.18,"hold":0,"out":0.17,"bones":{"rise":{"angle":-6}}},
+    {"id":"lift","at":1.19,"in":0.44,"hold":0.86,"out":0.55,"bones":{"rise":{"angle":46},"palm":{"angle":28},"balance":{"angle":-6}}},
+    {"id":"hello","at":1.315,"in":0.19,"hold":0.052,"out":0.22,"bones":{"palm":{"angle":89},"rise":{"angle":56},"smile":{"scaleY":1.25}}},
+    {"id":"again","at":1.855,"in":0.213,"hold":0.04,"out":0.2,"bones":{"palm":{"angle":98},"rise":{"angle":51}}},
+    {"id":"settle","at":2.55,"in":0.065,"hold":0.02,"out":0.1,"bones":{"eyes":{"scaleY":0.2}}},
+    {"id":"answer","at":1.17,"in":0.52,"hold":0.92,"out":0.45,"bones":{"head":{"angle":0.5,"y":409},"eyes":{"x":-56,"y":-177}}},
+    {"id":"nod","at":1.44,"in":0.21,"hold":0.025,"out":0.26,"bones":{"head":{"angle":3,"y":415},"smile":{"scaleX":0.86}}}
+  ],
+  "times": [0,0.235,0.48,0.71,1.32,1.855,2.55,3.2]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>Purple girl 衣料迁移首测 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--third-author--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>Purple girl 衣料迁移首测</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/third-author/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/third-author/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">首测后的两项对照</a></details><div class="prose"><p>dcatcherex 创作的红裙与腰带为独立角色。原画在 Openclipart 声明为公有领域。下载的 65,999 字节原稿保留作者和许可元数据。<span class="external" title="外部资料，网址见原文">作者页面</span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/Purple-girl.svg">原始 SVG<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/Purple-girl.svg</code></span></p>
+<p>先在提交 c193b92 登记源文件、动作、相机、评分区与固定指标。原作者又以另一条路径描了完全相同的裙边，只在结尾多一个闭合指令；首次求解前，提交 92dcfa7 将描边位于相同遮挡圆内的弧段也从输入中剔除。画面其余部分与动作规则照旧。冻结的程序提交为 3a1ff96，五个运行文件同时以 SHA-256 校验。原作者完整填色与描边路径均未传入求解器。部件归属与接触范围由 Codex 观察原画、检查作者的分层后指定。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/freeze.json">登记资料<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/freeze.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/damaged-paths.json">实际剪缺的两条路径<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/damaged-paths.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>17 个姿态的峰值</th>
+  <th class="numeric">显示超差面积</th>
+  <th class="numeric">最大二值洞</th>
+  <th class="numeric">最大软 alpha 欠绘连通区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺损输入</td>
+  <td class="numeric">16.609%</td>
+  <td class="numeric">183 px</td>
+  <td class="numeric">190 px</td>
+</tr>
+<tr>
+  <td>相邻补片</td>
+  <td class="numeric">51.422%</td>
+  <td class="numeric">0 px</td>
+  <td class="numeric">5 px</td>
+</tr>
+<tr>
+  <td>48 方向延续</td>
+  <td class="numeric">16.609%</td>
+  <td class="numeric">0 px</td>
+  <td class="numeric">5 px</td>
+</tr>
+<tr>
+  <td>原生轮廓首测，拒判</td>
+  <td class="numeric">16.609%</td>
+  <td class="numeric">183 px</td>
+  <td class="numeric">190 px</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际衣纹几何给出一个两侧吻合的候选。4,899 个新增采样均位于登记区且由腰带在初态完全遮住。2,759 个实际缺色，2,010 个在腰带移开时一直由另一片衣物挡住。冻结版本要求至少 80% 的全部新增区域被观测为缺色，因而拒判。68 个相对完整图超出 8/255 的静止像素均在登记区以外，来自独立原描边剪开后的抗锯齿；登记区内静止时各通道逐像素相同。输入准备误差和拒判分开记录，比较结果包含这张失败样本。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/first-run/first-score.json">独立结果<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/first-run/first-score.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/first-run/diagnosis.json">拒判诊断<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/first-run/diagnosis.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/first-run/purple-skirt-motion.mp4">回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/first-run/purple-skirt-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/first-run/purple-skirt-roi.json">逐帧误差<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/first-run/purple-skirt-roi.json</code></span></p>
+<p>冻结测试与首测证据同在提交 ff94ca6。可用 <code>git archive -o frozen-cloth.zip ff94ca6</code> 将该版本导出至独立目录，在解压版的 studio 中执行下面两行。首测超出阈值时，程序先保存工程和回放，再以非零状态退出。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python test_cloth_transfer.py /path/to/frozen-output
+python test_cloth_transfer_diagnosis.py /path/to/diagnosis.json</code></pre></section>
+<h2 id="s1">首测后的两项对照<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>两项对照继续使用原输入、动作、分辨率、ROI 和作者真值。改进后的衣纹证据按每一帧的前景覆盖分类，只在前件移开时始终被其他不透明物体盖住的格子，才从可观测分母扣除。至少一半的新增几何必须直接显露，可观测部分仍需 80% 实测支持。这个规则只适用于轮廓两侧吻合的曲线延续。单独补填色时把最大二值洞和软 alpha 欠绘连通区都降到了 0，整幅成品的登记区超差面积峰值仍为 16.609%，对应缺失的黑线。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/visible-support/first-score.json">只补裙面的回放和评分<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/visible-support/first-score.json</code></span></p>
+<p>另做一次有局部协助的实验。Codex 在面板填入独立黑描边对象 path5717。求解器检验两端附近已有的八个贝塞尔控制点，并在动作中核对局部坐标。原描边方向与填色相反，八个控制点的最大差为 0.000518 个材质单位。求解器将缺失弧段添加到原描边的同一条 SVG path 上。17 个姿态的显示超差峰值为 0.859375%，最大二值洞 0，最大软 alpha 欠绘连通区 0。原有其他描边、抗锯齿误差和拒判首测均保留。229×315 全图静止各通道相同，保存重开、移除和撤销可复现。观察者提供了共边归属；这是首测后的协助结果。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt-motion.mp4">共享描边回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt.svgrig.json">工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt-roi.json">逐帧误差<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/third-author/shared-outline/purple-skirt-roi.json</code></span></p>
+<p>在当前版本的 studio 目录执行两项对照，第一条预期返回非零。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python test_cloth_transfer.py /path/to/visible-support --current
+python test_cloth_transfer.py /path/to/shared-outline --current --outline</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--sobek-flower--README.html"><small>上一章</small>作者原稿中的双袖、花瓣与服身</a><a href="../read/studio--examples--find-parts--README.html"><small>下一章</small>从一块画面找到一层可绑定对象</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">首测后的两项对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

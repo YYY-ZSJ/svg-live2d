@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>肢体分件 · 八个观察任务 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-limbs--references--八组分件练习.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>肢体分件 · 八个观察任务</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-limbs/references/%E5%85%AB%E7%BB%84%E5%88%86%E4%BB%B6%E7%BB%83%E4%B9%A0.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-limbs/references/八组分件练习.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 9</summary><a href="#s1" class="l2">01 屈膝时，先看膝窝</a><a href="#s2" class="l2">02 肘尖和肘窝分开看</a><a href="#s3" class="l2">03 拇指能说明掌面的朝向</a><a href="#s4" class="l2">04 转过去，内侧线会消失</a><a href="#s5" class="l2">05 提膝时要看前后关系</a><a href="#s6" class="l2">06 直立时保留连续长线</a><a href="#s7" class="l2">07 鞋跟和裸足各有落点</a><a href="#s8" class="l2">08 看抬腿与支撑如何交替</a><a href="#s9" class="l2">十一组实拍的观察点</a></details><div class="prose"><p>先在观察页选择右或左侧，再选手臂、腿或脚与鞋。锁住镜头，在起点、中点、终点逐段对照。旧教材里的动作名是观察目标，按实际工程的通道复现相同关节关系即可。</p>
+<h2 id="s1">01　屈膝时，先看膝窝<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>固定侧面机位。大腿下缘和小腿上缘在内侧靠拢，外侧膝盖仍有一小段向前的转折。</p>
+<p><strong>屈膝往复</strong>　对照站立、屈膝和起身时的轮廓，留意膝窝收拢的位置，以及小腿与大腿的前后关系。</p>
+<p><span class="external" title="外部资料，网址见原文">屈膝的三处转折</span>　 · 　<span class="external" title="外部资料，网址见原文">《四女神 Online》的法线、角色灯与分色</span></p>
+<h2 id="s2">02　肘尖和肘窝分开看<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>伸臂时顺着肩到腕读长线。弯起来后，外侧由肘尖转向尺骨，内侧的两块肌肉互相靠拢。</p>
+<p><strong>屈肘往复</strong>　先看半屈图，再看深屈。内侧应留出自然空间，转折处的暗部只需提示弯曲方向。</p>
+<p><span class="external" title="外部资料，网址见原文">肘尖和肘窝的正反面</span>　 · 　<span class="external" title="外部资料，网址见原文">动画手臂的伸直、弯折与抬高</span></p>
+<h2 id="s3">03　拇指能说明掌面的朝向<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>保持肩肘和观察角度不变，只让手掌从朝前转向侧面，再转到手背。中间一幅里，手指应该彼此遮挡。</p>
+<p><strong>试调翻掌</strong>　沿着腕部两侧向上追到掌根。手掌变窄时腕部要连续，掌纹和指甲随朝向出现或消失。</p>
+<p><span class="external" title="外部资料，网址见原文">腕部骨点如何随翻掌改变</span>　 · 　<span class="external" title="外部资料，网址见原文">用简单形块代替掌心</span></p>
+<h2 id="s4">04　转过去，内侧线会消失<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>这三张使用同一帧挥手。看前臂在第一张怎样遮住上臂，再对比最后一张肘后的外轮廓。</p>
+<p><strong>观察肘尖</strong>　把转面拖过前后重叠的位置。遮挡线只应出现在线面切换的地方，转回正面时应随之缩短。</p>
+<p><span class="external" title="外部资料，网址见原文">完整手臂的骨点、肌群与体积</span>　 · 　<span class="external" title="外部资料，网址见原文">动画线稿的轻重</span></p>
+<h2 id="s5">05　提膝时要看前后关系<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>同一条腿从正面转到侧面，原先很短的大腿显出长度。斜后方能同时看见膝窝、跟腱方向和靴跟。</p>
+<p><strong>观察膝后</strong>　先比较大腿与小腿的遮挡，再看腿弯。用实际动作确定最明显的折点，保留原有膝盖造型。</p>
+<p><span class="external" title="外部资料，网址见原文">动画女性腿形的正面与侧面</span>　 · 　<span class="external" title="外部资料，网址见原文">腿部与脚部的结构</span></p>
+<h2 id="s6">06　直立时保留连续长线<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>看膝上收窄、膝下再展开的节奏。内外侧的小腿最宽处略有高低差，脚踝处再次收住。</p>
+<p><strong>观察膝前</strong>　先从正面观察腿形，再从侧面辨认膝盖与小腿前缘的转折。</p>
+<p><span class="external" title="外部资料，网址见原文">下半身的重心与前后轮廓</span>　 · 　<span class="external" title="外部资料，网址见原文">侧面骨架与整腿倾角</span></p>
+<h2 id="s7">07　鞋跟和裸足各有落点<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p>三幅共用角度与比例。裸足放平，穿靴时脚随鞋跟抬起。脚背与鞋面各自保持厚度。</p>
+<p><strong>检查足靴</strong>　到模型台切换分开看、只看脚、只看靴和穿着。脚和鞋使用各自的网格。</p>
+<p><span class="external" title="外部资料，网址见原文">从不同视角画脚</span>　 · 　<span class="external" title="外部资料，网址见原文">长靴与短靴的七步画法</span></p>
+<h2 id="s8">08　看抬腿与支撑如何交替<a href="#s8" class="hash" aria-label="本节链接">#</a></h2>
+<p>同一条腿从离地、落下到承重。先比较膝盖的前移，再看足跟和前掌的朝向。</p>
+<p><strong>查看实测步态</strong>　把这三幅当作角色的踏步造型。需要检查实际接地时间和左右脚轮换时，打开实测步态逐帧看。</p>
+<p><span class="external" title="外部资料，网址见原文">走、跑、跳、坐的重心</span>　 · 　<span class="external" title="外部资料，网址见原文">动画师演示行走与奔跑</span></p>
+<h2 id="s9">十一组实拍的观察点<a href="#s9" class="hash" aria-label="本节链接">#</a></h2>
+<p>按标题打开原始记录。拍摄署名与许可对应源图。借鉴动作时保留目标角色的比例。</p>
+<ul>
+<li><span class="external" title="外部资料，网址见原文">伸臂与腕掌</span>　沿手臂上下缘分别看。肘窝靠近前臂的一侧丰满，靠近腕部逐渐收窄，掌根自然展开。　Genusfotografen (Tomas Gunnarsson) / Wikimedia Sverige · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+<li><span class="external" title="外部资料，网址见原文">屈肘 · 旋前</span>　和下一张对照。上臂位置相近，拇指转向，前臂最宽处也会移动。　EncycloPetey（文件页推定） · <span class="external" title="外部资料，网址见原文">CC BY 2.5</span></li>
+<li><span class="external" title="外部资料，网址见原文">屈肘 · 旋后</span>　观察上臂接近肘窝时的收势。这里只比较旋转前后，角色保留原本的纤细比例。　EncycloPetey（文件页推定） · <span class="external" title="外部资料，网址见原文">CC BY 2.5</span></li>
+<li><span class="external" title="外部资料，网址见原文">肘尖与前臂</span>　从背侧看肘尖的位置。顺着骨点把外轮廓转入前臂，避免用一个圆球连接两段。　David Shankbone / DavidShankbone · <span class="external" title="外部资料，网址见原文">CC BY-SA 2.5</span></li>
+<li><span class="external" title="外部资料，网址见原文">肘外侧近看</span>　注意短而圆的外侧转折。动作更大时保留肘尖的体积，绘制时省去皮肤细纹。　Genusfotografen (Tommas Gunnarsson) / Wikimedia Sverige · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+<li><span class="external" title="外部资料，网址见原文">腕根与手背</span>　小臂从肘端收向腕端，掌根向两侧展开。转腕时检查拇指一侧的接续。　Mikael Häggström · <span class="external" title="外部资料，网址见原文">公有领域</span></li>
+<li><span class="external" title="外部资料，网址见原文">屈膝与足尖</span>　从侧面同时看大腿、膝盖、小腿和踝。膝前绕弧，膝后收拢，脚尖随重心变化。　Genusfotografen (Tomas Gunnarsson) / Wikimedia Sverige · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+<li><span class="external" title="外部资料，网址见原文">膝盖侧面</span>　对照两膝前侧的短弧与胫骨方向。让髌骨随腿一起转，避免正好在关节中心形成尖角。　Genusfotografen (Tomas Gunnarsson) / Wikimedia Sverige · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+<li><span class="external" title="外部资料，网址见原文">足背与脚趾</span>　从踝前沿足背过渡到脚趾。靴面另留空间，抬脚时观察脚背是否穿出靴面。　Genusfotografen (Tomas Gunnarsson) / Wikimedia · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+<li><span class="external" title="外部资料，网址见原文">踝与足跟</span>　比较踝部转折和足跟圆弧的位置。脚跟与鞋跟分别检查。　Correogsk · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+<li><span class="external" title="外部资料，网址见原文">足跟后侧</span>　比较两侧跟腱接入足跟的弧度。在模型台把脚和靴子分开，转到后面检查。　Correogsk · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span></li>
+</ul>
+</div><footer class="prevnext"><a href="../read/svg-live2d-hands--references--检索指南.html"><small>上一章</small>双手与接腕 · 检索指南</a><a href="../read/svg-live2d-limbs--references--分件与接入.html"><small>下一章</small>分件与接入</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">01 屈膝时，先看膝窝</a><a href="#s2" class="l2">02 肘尖和肘窝分开看</a><a href="#s3" class="l2">03 拇指能说明掌面的朝向</a><a href="#s4" class="l2">04 转过去，内侧线会消失</a><a href="#s5" class="l2">05 提膝时要看前后关系</a><a href="#s6" class="l2">06 直立时保留连续长线</a><a href="#s7" class="l2">07 鞋跟和裸足各有落点</a><a href="#s8" class="l2">08 看抬腿与支撑如何交替</a><a href="#s9" class="l2">十一组实拍的观察点</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把接星动作借给另一侧袖甲 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--transfer-seams--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把接星动作借给另一侧袖甲</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/transfer-seams/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/transfer-seams/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">复跑</a><a href="#s2" class="l2">看哪里</a></details><div class="prose"><blockquote>
+<p>把接星的抬肩、折肘借给放大四分之一的袖甲，再做一份左侧镜像。金线、双菱纹、修过的缝和压感笔迹都留下。只借两片袖甲，不带星核、掌钳和布景。</p>
+</blockquote>
+<p>沿用<a href="studio--examples--artist-star-catch--README.html#top">《接住一颗星》</a>的原创画稿和 4.8 秒主轴。这里验证换比例时动作与材料能否对齐。要把同一份描边搬到新对象，先在目标 SVG 保留相应路径和图层。绑定库只携带绑定、动作和手修数据。</p>
+<h2 id="s1">复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在源码仓库根目录用 PowerShell 7 操作。先将<a href="studio--examples--mesh-simplify--README.html#top">保形减点</a>的 <code>reduced.svgrig.json</code> 复制为 <code>source.json</code>。输出请用新文件名。第一行额外给胶合来源侧刷一笔，改变 13 个点的邻域影响。第二行从这份副本截取模板，原样复用双袖笔触，准备四张可对照的 SVG。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai source.json do &#x27;{&quot;weights&quot;:{&quot;seam&quot;:{&quot;id&quot;:&quot;joint&quot;,&quot;brush&quot;:{&quot;side&quot;:&quot;source&quot;,&quot;field&quot;:&quot;influence&quot;,&quot;path&quot;:[[78,-13],[106,-13]],&quot;radius&quot;:16,&quot;value&quot;:0.68,&quot;pressures&quot;:[0.25,0.9]},&quot;maxGap&quot;:0.001},&quot;strict&quot;:true,&quot;fps&quot;:60}}&#x27; --out ink.json --brief
+node studio/examples/transfer-seams/prepare.mjs ink.json .</code></pre></section>
+<p>有了目标图，可以直接借源工程，也可以拿同一份库反复用。下面第一条直接取工程。第二条用库做镜像，目标图已经左右翻转，<code>mirror</code> 负责骨、网格及动作。想先试算时去掉 <code>--out 文件名</code>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai east.svg do &#x27;{&quot;timeline&quot;:{&quot;duration&quot;:4.8},&quot;transfer&quot;:{&quot;from&quot;:&quot;ink.json&quot;,&quot;parts&quot;:{&quot;upper&quot;:&quot;crest&quot;,&quot;fore&quot;:&quot;gauntlet&quot;},&quot;motion&quot;:&quot;main&quot;,&quot;create&quot;:true,&quot;play&quot;:true,&quot;check&quot;:{&quot;fps&quot;:60}}}&#x27; --out direct.json --brief
+node studio/cli.mjs ai west.svg do &#x27;{&quot;timeline&quot;:{&quot;duration&quot;:4.8},&quot;transfer&quot;:{&quot;from&quot;:&quot;ink.library.json&quot;,&quot;parts&quot;:{&quot;upper&quot;:&quot;crest&quot;,&quot;fore&quot;:&quot;gauntlet&quot;},&quot;create&quot;:true,&quot;play&quot;:true,&quot;check&quot;:{&quot;fps&quot;:60},&quot;mirror&quot;:true}}&#x27; --out west-ink.json --brief
+node studio/cli.mjs ai west-ink.json do &#x27;{&quot;transfer&quot;:{&quot;from&quot;:&quot;ink.library.json&quot;,&quot;parts&quot;:{&quot;upper&quot;:&quot;crest&quot;,&quot;fore&quot;:&quot;gauntlet&quot;},&quot;bones&quot;:{&quot;shoulder&quot;:&quot;copy-shoulder&quot;,&quot;elbow&quot;:&quot;copy-elbow&quot;},&quot;prefix&quot;:&quot;again-&quot;,&quot;mirror&quot;:true,&quot;check&quot;:{&quot;fps&quot;:24}}}&#x27; --brief</code></pre></section>
+<ul>
+<li>两次保存均应看到 <code>seams:1</code>、<code>skins:2</code>、<code>clips:1</code>、<code>samples:305</code>，每次保存都能一次撤销。直接取工程的 <code>omitted:13</code> 是另两条参数轨、六条约束及骨轨、五条材质轨。模板预先只取 <code>lift</code> 和 <code>bend</code>，所以 <code>omitted:0</code>。</li>
+<li>第三条试算把片段另存，沿用已有骨与手修。预期 <code>keptSeams:1</code> 和 <code>storedOnly:true</code>，不会再叠播一次。强制 <code>rebind:true</code> 遇到重叠接缝时拒写。</li>
+<li>仅将源工程的 <code>upper</code> 映射到 <code>crest</code> 时，跨界接缝计入 <code>omitted</code>。单侧库和早期不含 <code>sharedEdges</code> 的库仍可读。需要带缝时，从源工程同时选两片重新取库。</li>
+<li>在<a class="asset" href="../../Studio/source/studio/examples/transfer-seams/prepare.mjs" download title="保存随包原件">试件脚本</a>生成的 <code>wide.svg</code> 上，横向 1.25 倍、纵向 1.125 倍的材料无法用一个非零半径保持邻域。默认整批拒写。先检查部件的局部边界和父组。明确接受缺缝时才设置 <code>allowPartial:true</code>，核对 <code>skipped</code> 和 <code>first</code>。</li>
+<li>换了网格时，截点必须在新外边上有唯一对应点，原有顺序仍能连成边。笔迹按材料面插值，检查新旧分面交集的每个角点。改对角线会改变笔迹、截点错位、贴合参数区间改变，都会给出诊断。可用 <code>node --test studio/test_ai_transfer_seams.mjs</code> 复查可松扣立领的重编号和拒写对照。</li>
+</ul>
+<h2 id="s2">看哪里<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><strong>2.59 秒看肘内侧，4.21 秒看接缝两端。</strong> 旧版迁移两路都能保存，4.21 秒却相距 10.7397 个画布单位。只补回 13 对胶合点会合缝，2.5833 秒仍有顶点偏离原动作 15.4399。弧弯的跨度按两根关联骨中较短者缩放，从 80 变成 100。此时若继续用半径 56，仍偏 0.9859。</p>
+<p>两侧胶合半径分别按各自的材料坐标缩放。普通放大和镜像两侧都用 70。<code>outer.svg</code> 的上袖改由父组放大，上袖局部半径应为 56，前袖仍为 70。两种正向摆法在九个时刻的 PNG 逐帧相同。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>目标</th>
+  <th class="numeric">最大顶点偏移</th>
+  <th class="numeric">最大缝隙</th>
+  <th class="numeric">与参照不同的像素次数</th>
+  <th class="numeric">轮廓相差超过 1 像素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>正向</td>
+  <td class="numeric">2.85 × 10⁻¹³</td>
+  <td class="numeric">1.42 × 10⁻¹⁴</td>
+  <td class="numeric">18,932</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>镜像</td>
+  <td class="numeric">4.56 × 10⁻¹³</td>
+  <td class="numeric">0</td>
+  <td class="numeric">9,402</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>父组放大上袖</td>
+  <td class="numeric">2.86 × 10⁻¹³</td>
+  <td class="numeric">6.36 × 10⁻¹⁴</td>
+  <td class="numeric">18,932</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>几何比较在目标画布中进行。源点 <code>[x,y]</code> 对应正向 <code>[1.25x,1.25y]</code> 或镜像 <code>[1.25(334−x),1.25y]</code>。源画幅中心横坐标 167，目标为 208.75。按 120 fps 分两段复核，合入两版的关键时刻，共 608 个时刻，各检查 227 个点和 13 对接缝。两段均无翻折和面积不足。结果只覆盖这些采样。</p>
+<p>离线关闭 GPU，按 1200 × 1200 透明画面在 9 个时刻拍摄 45 张 PNG。源工程仅显示双袖，镜像参照另将其画面水平翻转。按预乘透明度的 RGBA 比较，正向和镜像的单通道差值峰值分别为 80、55，差异都在参照色边附近一像素内。透明度以 128 为轮廓阈值，用八邻域检测。保留了原画压在面边上的 <code>seam-facing</code> 描边。镜像工程在编辑页下载后可一次撤销、重做并重开，核对了原画、绑定、动画、画幅与历史。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/transfer-seams/evidence.json" target="_blank" rel="noopener">实测记录</a>列出两轮实际短指令和回执计量。正式复跑 9 次，含两次预期拒写。采用 <code>verify_cli_cost.py --tokens</code> 和 <code>o200k_base</code>，输入 680 个词元，输出 815 个。镜像单次输入 77，输出 95。探索另计 12 次。准备脚本、SDK 打包、图像、测试和对话均未计入 CLI。两轮的压感副本、模板和三份工程逐份比对了 SHA-256。</p>
+<p>材料插值可参考 <span class="external" title="外部资料，网址见原文">Blender 的 Data Transfer</span>。这里复用 Studio 的材料映射和重叠面检查，不需安装 Blender。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--take-spikes--README.html"><small>上一章</small>只修一次反眨</a><a href="../read/modeling--README.html"><small>下一章</small>六项建模试摆</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">复跑</a><a href="#s2" class="l2">看哪里</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

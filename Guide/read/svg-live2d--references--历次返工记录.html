@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>历次返工记录 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--历次返工记录.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>历次返工记录</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/%E5%8E%86%E6%AC%A1%E8%BF%94%E5%B7%A5%E8%AE%B0%E5%BD%95.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/历次返工记录.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">正面脸、跟踪与材质</a><a href="#s2" class="l2">头发、发饰和特效</a><a href="#s3" class="l2">手脚、躯干与装配</a><a href="#s4" class="l2">服装与实际回放</a></details><div class="prose"><p>以下是从多个项目中归纳出来的定位顺序。白羽的历史版本用作对照，保留或撤销的风格选择只对原角色有效。面对新角色先复现症状，再决定采用哪种方法。</p>
+<h2 id="s1">正面脸、跟踪与材质<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>现象</th>
+  <th>先做什么试验</th>
+  <th>有用的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高清头像很美，转正后不像本人</td>
+  <td>对齐三视图正面眼线与下巴，去掉发饰</td>
+  <td>用户认可的正面决定五官。斜面补结构，不能把远侧眼压缩照搬到正面</td>
+</tr>
+<tr>
+  <td>戴眼镜眼皮一直跳</td>
+  <td>对比无眼镜、镜片反光、正常眨眼的开度曲线</td>
+  <td>睁闭单独标定，加入滞回和掉点恢复。保存单眼表情，另测延迟</td>
+</tr>
+<tr>
+  <td>音量只带动一条缝上下开</td>
+  <td>静音推开度与宽窄，再回放五个单音</td>
+  <td>嘴角、开度、圆唇独立，齿舌只在唇内出现</td>
+</tr>
+<tr>
+  <td>画面油亮</td>
+  <td>同一帧分别关高光、腮色和眸内细光</td>
+  <td>明暗集中在脸的关键面。先保留大色块，再从原图找必要的细光</td>
+</tr>
+<tr>
+  <td>灯关了仍有灰块</td>
+  <td>固定灯位转角色，再固定角色转灯</td>
+  <td>拆开固有色、固定折面、局部血色和投影。只有要求受光变化的层响应灯</td>
+</tr>
+<tr>
+  <td>渐变一动就滑</td>
+  <td>贴一条试色线跨过发束，转头</td>
+  <td>按局部坐标和曲面控制点共同变形。颜色取样密集，最终笔触仍应归属部件</td>
+</tr>
+<tr>
+  <td>线条看着生硬</td>
+  <td>同尺寸看细线起止和转角</td>
+  <td>粗细交给闭合路径的宽度，尖端和遮挡收短。母版细节与播放精简版分开</td>
+</tr>
+</tbody>
+</table></div>
+<p>V3 的镜片干扰和口型演示适合说明输入与表情分离。V4 至 V7 用同帧换光排查底色残影。V8 至 V12 的取舍说明更密的细节有时反而削弱发束方向。分析高质量成品时统一到相同头高和帧率，分别比较轮廓、停顿和次级运动，不按图层数判断。</p>
+<h2 id="s2">头发、发饰和特效<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><strong>发束粘成一团</strong>　只看黑白剪影，给各主束编号。先确认缝和负形，再开内线。多条同相位、同长度、高亮的细带会一起闪。把分叉收回主束，保持发根接入点。</li>
+<li><strong>两侧像硬带或圈圈</strong>　从额角沿根到梢追踪，背向的边缘按遮挡消失。改变同一片两侧的弯曲和收束速度。能从正面看到眼睛时仍需核对后脑体积。</li>
+<li><strong>辫子和发髻归属不清</strong>　查绑带的接入与出发位置，按角色设定决定编发、盘发或放发。发簇、翅片和冠饰独立设根。撤回的头发三维试验可用于负例研究。</li>
+<li><strong>没有输入仍持续摆风</strong>　分开呼吸、外风、跟随、惯性和用户指定的待机动作。无风时动作结束要能收住。向外展开指左右两侧沿自身外向运动，后摆的前后深度要独立。</li>
+<li><strong>绕身光效像贴纸</strong>　按同一轨道分出前后深度，尾迹衰减与主体遮挡独立。白羽 V14 用于看虚影和全身轨迹。其他角色没有这一需求时不要附带效果。</li>
+</ul>
+<h2 id="s3">手脚、躯干与装配<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>现象</th>
+  <th>对照动作</th>
+  <th>保留的方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>侧掌看起来很小</td>
+  <td>舒展、侧托、下压、转回掌心</td>
+  <td>用腕到中指尖比例定整体大小。转腕和翻掌分开。侧掌保厚度与指缝</td>
+</tr>
+<tr>
+  <td>换手势时拇指换边</td>
+  <td>挥手与交臂慢放</td>
+  <td>角色左右固定。越过中线仍用同一条臂。握拳要留虎口</td>
+</tr>
+<tr>
+  <td>肘窝凹坑、肘边长出尖块</td>
+  <td>屈肘侧视和敬礼</td>
+  <td>先查骨轴与截面次序，再修内外缘。关节处硬描整条线会破坏平涂</td>
+</tr>
+<tr>
+  <td>肘膝很糊或红成一块</td>
+  <td>结构光、平涂、局部血色三图</td>
+  <td>轮廓先成立，血色只提示转折。保留髌骨、肘尖中心和掌指区的留白</td>
+</tr>
+<tr>
+  <td>穿脱鞋后踝口分离</td>
+  <td>侧立、抬踵、脱鞋落地</td>
+  <td>脚与鞋分件，共用踝轴。分别还原足底、鞋楦和跟高</td>
+</tr>
+<tr>
+  <td>身体接缝越磨越僵</td>
+  <td>临时独显肩髋，查自然站立、下蹲与提膝</td>
+  <td>先保留原有非平滑过渡。只消除明确裂口或穿插，不统一抹平肌群边界</td>
+</tr>
+<tr>
+  <td>身材换了，仍像原模板</td>
+  <td>对照肩腰髋高度和臂腿总长</td>
+  <td>横向截面、纵向标尺和四段骨长都需独立量，脚底重新落地</td>
+</tr>
+</tbody>
+</table></div>
+<p>V15 至 V22 由侧掌轮廓走到连续翻掌。V23 至 V24 处理腕踝与关节。V25 至 V26 重点是服装开口与接缝。V27 至 V28.2 分开处理局部血色、整件合体与惯性。阶段性的退回代表设计取舍。新角色不必重走所有版本。</p>
+<h2 id="s4">服装与实际回放<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>成衣图侧面有洞，背面没洞。用八个机位验证同一拓扑。先标开衩起点、袖口和穿手孔，区分真开口、反面和交叠。生成图中冲突的片段不能强行拼接。</li>
+<li>去掉了袖尾，腰下长带也没了。追根检查是从腰带还是袖边发出，按归属精确处理。不要按颜色或轮廓相似同时删两片。</li>
+<li>抬手套袖缩成小帽。看三维收边长度、逐段伸缩率和袖身余量。先给压缩的布安排肘边回褶，再投影。模型观察窗、实时 SVG 与导出结果都要查。</li>
+<li>深蹲时腿露到整片裙子前。前片、翻边、后衬分别试遮挡。只将应被腿盖住的后衬置后，保留外裙前缘。避免为了改层序重建已正确的腿。</li>
+<li>静态图对，动作台左边突然换形。用相邻帧检查父组、显示阈值、深度排序和缓存。优先做连续参数过渡，找出触发突变的那一帧复测。</li>
+<li>工程打开很旧。检查实际 HTML 入口、打包脚本、被引用文件及版本标记。只更新实装所需内容，保留用户认可的旧版和回退路径。</li>
+</ol>
+<p>有同批问题时，先由原稿和动作找到最小失败案例，再查看对应专项的教程与检索表。把新项目的实测结果追加到项目复现单。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--动作迁移.html"><small>上一章</small>把一段动作迁移给另一角色</a><a href="../read/svg-live2d--references--发组与发片观察.html"><small>下一章</small>发型拆解 · 从样例读出可以迁移的关系</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">正面脸、跟踪与材质</a><a href="#s2" class="l2">头发、发饰和特效</a><a href="#s3" class="l2">手脚、躯干与装配</a><a href="#s4" class="l2">服装与实际回放</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

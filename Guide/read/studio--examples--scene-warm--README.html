@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只让第二幕的琥珀回应一次 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--scene-warm--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只让第二幕的琥珀回应一次</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/scene-warm/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/scene-warm/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">从发行包重放</a><a href="#s2" class="l2">换时刻或部位时怎样做</a><a href="#s3" class="l2">实际制作与重放分别计量</a></details><div class="prose"><p>《月下会合》有三幕，琥珀共用一份模型。第二幕的巡卫露面后，琥珀的耳内从珊瑚红亮到暖金，跟着第二声铃响再淡去。保留原画填色、其余出场和原声。</p>
+<h2 id="s1">从发行包重放<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录运行，替换为解压后的原片路径，输出目录必须是新目录。使用 Studio 原有的 Node.js、Python、Pillow 和 Playwright 浏览器环境。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/scene-warm/replay.py --source &quot;D:\体验包\Studio\scene\film.scene.json&quot; --out &quot;.out/warm&quot;</code></pre></section>
+<p>当前目录已有 <code>Studio/scene/film.scene.json</code> 时可以省略 <code>--source</code>。加 <code>--tokens</code> 使用本地 tiktoken 的 <code>o200k_base</code>，缺少它时省略该选项，仍有字节计量。</p>
+<p>打开输出目录的 <code>index.html</code> 看整段。可在地址末尾加 <code>?frame=121</code>。保留 <code>warm.scene.json</code> 和 <code>warm.json</code>，前者是整片工程，后者保存这次出场的两步可撤销历史。<code>before.png</code>、<code>trial.png</code> 和 <code>peak.png</code> 是同一帧的原片、试算和返修。另存三张重开校样及 <code>evidence.json</code>。</p>
+<h2 id="s2">换时刻或部位时怎样做<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li><strong>看片后取点。</strong> 先观察真实构图。用 <a href="studio--examples--scene-pick.html#top">scene-plan 的像素查询</a> 传绝对帧、画幅和点，检查命中、演员、片段时钟及修订号。片头和片尾有叠化时，同一点可能命中多幕。本例 [414,417] 在三个时刻都落在耳内。左耳附近的 [160,404] 到第 132 帧已经落在外轮廓。</li>
+<li><strong>只分离一次。</strong> 从 <code>hit.unnamed</code> 取得绘片位置，在同一条 <code>do</code> 中用 <code>identify</code> 命名，再用 <code>material-set</code> 加中性、峰值、中性三键。先带 <code>--sheet</code> 试算，再用同一计划另存影片并带 <code>--model</code> 保留独立角色。已有名字时直接引用。共用角色要先 <code>fork</code>。</li>
+<li><strong>看试算，只改目标键。</strong> <a class="asset" href="../../Studio/source/studio/examples/scene-warm/replay.py" download title="保存随包原件">重放脚本</a> 复用定稿节奏，只调峰值。把刚保存的角色文件作为 <code>resume</code>，沿用原模型 ID 和当前修订号。用 <code>material-key</code> 传回执中的原始 <code>at</code>，同时保留 <code>curve</code>。舍入时刻可能多插一键。换片段、改起播点、变速或循环后要重取局部时间。</li>
+<li><strong>复查起落和历史。</strong> 重开第 109、121、132 帧。耳内 RGB 应为 [243,106,73] → [255,196,98] → [243,106,73]。核对峰值校样，再在角色副本上撤销、重做，分别对照试算版和成稿。脚本还会核对峰值增色以外的工程内容。</li>
+</ol>
+<p><code>node studio/cli.mjs ai help --find 暖光</code> 可以找颜色键示例。只查一条已有轨用 <code>ai 工程 find</code> 和 <code>{&quot;kind&quot;:&quot;materials&quot;,&quot;q&quot;:&quot;insideEars&quot;,&quot;at&quot;:1.54}</code>。<code>add</code> 是线性光的通道增量，屏幕上取到的 8 位色值不能直接相减填入。参见 <a href="studio--material.html#top">Studio 材质轨</a> 和 <span class="external" title="外部资料，网址见原文">W3C 分量传递函数</span>。</p>
+<h2 id="s3">实际制作与重放分别计量<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>过程</th>
+  <th class="numeric">Studio 调用</th>
+  <th class="numeric">输入词元</th>
+  <th class="numeric">回执词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>初次查找、试算、另存及局部查询</td>
+  <td class="numeric">25</td>
+  <td class="numeric">1,043</td>
+  <td class="numeric">2,951</td>
+</tr>
+<tr>
+  <td>帮助与继续返修入口复测</td>
+  <td class="numeric">8</td>
+  <td class="numeric">452</td>
+  <td class="numeric">1,083</td>
+</tr>
+<tr>
+  <td>三版影片、混音和视觉返修</td>
+  <td class="numeric">9</td>
+  <td class="numeric">727</td>
+  <td class="numeric">1,491</td>
+</tr>
+<tr>
+  <td>双层撤销重做、反例、重开取点</td>
+  <td class="numeric">10</td>
+  <td class="numeric">900</td>
+  <td class="numeric">1,350</td>
+</tr>
+<tr>
+  <td>首访合计</td>
+  <td class="numeric">52</td>
+  <td class="numeric">3,122</td>
+  <td class="numeric">6,875</td>
+</tr>
+<tr>
+  <td>固定节奏后从原片重放单键返修</td>
+  <td class="numeric">9</td>
+  <td class="numeric">738</td>
+  <td class="numeric">1,616</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="asset" href="../../Studio/source/studio/examples/scene-warm/evidence.json" target="_blank" rel="noopener">小型记录</a>用仓库的 <code>verify_cli_cost</code> 口径，计命令参数数组、标准输入和回执。首访保留 14 次帮助查询、3 次意外失败和 3 次预期拒绝。文档检索所选片段按工具折叠前另计 15,730 词元。未计图片、辅助检查脚本和开发工作，不能当作整段会话开销。</p>
+<p>初访借用了公开取点例和材质说明。旧版材质查询两次拒绝，已有轨只显示占位值。直接返修独用模型也曾被拒。制作期间补了颜色帮助、材质查询和 <code>resume</code>，复测包括过期角色、同修订不同内容、共用模型未分离三次拦截。无需查看引擎源码或人工改稿。首访属 AI 制作和工具迭代，重放已知取点与节奏，二者都不代表算法盲测成绩。</p>
+<p>首访查询分场和取点说明用去 6,318 词元。已有取点后，重放无需操作界面。试算和另存重复传入计划，两次占 350 个输入词元。三次重开取点重复列出演员和时钟，占 795 个回执词元。换新片仍需看片判断时机和材料，不能照抄此处的画面坐标。</p>
+<p>看片时发现初稿第 105 帧只见剑尖，峰色又接近额头高光。返修把首次可见变化延至第 110 帧，峰色靠近巡卫头盔金色。首访完整比对原片与成稿 192 张母版 PNG，只有第 110–131 帧变化，第 121 帧单峰，另外 170 张、WAV 混音和 AAC 声轨逐字节相同。重放工程与首访定稿逐字段相同，JSON 对象字段顺序不同。</p>
+<p>短重放只检查三帧和工程差异。需要成片时，可在原目录继续运行以下命令，使用 FFmpeg 完整解码并抽查画面。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs scene-render .out/warm/warm.scene.json .out/warm/warm.mp4 --frames-dir .out/warm/frames
+python -B -X utf8 studio/verify_scene.py .out/warm/warm.scene.json .out/warm/decoded.json .out/warm/warm.mp4</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--scene-pick.html"><small>上一章</small>从影片上的一个像素定位到演员和动作</a><a href="../read/studio--examples--sewn-elbow--README.html"><small>下一章</small>绣锦机械臂 · 双向缝袖与局部返修</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从发行包重放</a><a href="#s2" class="l2">换时刻或部位时怎样做</a><a href="#s3" class="l2">实际制作与重放分别计量</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

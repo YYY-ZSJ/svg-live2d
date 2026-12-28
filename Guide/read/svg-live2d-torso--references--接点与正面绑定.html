@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>让躯干、衣物和四肢一起动 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-torso--references--接点与正面绑定.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>让躯干、衣物和四肢一起动</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-torso/references/%E6%8E%A5%E7%82%B9%E4%B8%8E%E6%AD%A3%E9%9D%A2%E7%BB%91%E5%AE%9A.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-torso/references/接点与正面绑定.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">求一个姿势</a><a href="#s2" class="l2">衣服怎样跟上</a><a href="#s3" class="l2">接入现有 SVG Live2D Studio 工程</a></details><div class="prose"><h2 id="s1">求一个姿势<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th>V26 动作范围</th>
+  <th>本地含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>twist</code>、<code>pelvis</code></td>
+  <td>±24°、±14°</td>
+  <td>胸廓和骨盆各自绕纵轴转</td>
+</tr>
+<tr>
+  <td><code>waist</code>、<code>hipRoll</code></td>
+  <td>±20°、±9°</td>
+  <td>腰侧弯、两髋高低</td>
+</tr>
+<tr>
+  <td><code>bow</code></td>
+  <td>0 至 1</td>
+  <td>躯干前倾，模型台上限 44°</td>
+</tr>
+<tr>
+  <td><code>hipX</code>、<code>hipY</code></td>
+  <td>−120 至 120、−60 至 175</td>
+  <td>移重心、升降，单位同母版</td>
+</tr>
+<tr>
+  <td><code>shrugR</code>、<code>shrugL</code></td>
+  <td>−1 至 1</td>
+  <td>角色左肩、右肩局部抬落</td>
+</tr>
+<tr>
+  <td><code>sway</code>、<code>trainLift</code></td>
+  <td>−1 至 1、0 至 1</td>
+  <td>裙片送摆、后披帛扬起</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85/spine.mjs" download title="保存随包原件">脊柱</a>以腰封中心为起点，先从骨盆给出平移和朝向，再沿高度用平滑曲线过渡到胸廓。局部依次前倾、转身、侧弯。沿变形后的纵轴每 4 个单位在段中点取方向，向上、向下分别累计，避免鞠躬时直接压扁身体。脊柱点与截面一起走，同一高度上的局部宽深留在截面内。</li>
+<li>肩胛影响集中在肩外侧，越靠近中线越弱。肩窝随胸廓向前，上臂只继承部分前倾。V26 用鞠躬角的 14% 传给上臂方向。改形体时确认手臂仍能自然垂下。呼吸和头部跟随属于皮套的附加驱动，模型台姿势通道与之分开。</li>
+<li><a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85/fit.mjs" download title="保存随包原件">手脚接合</a>从同侧的肩窝和髋心出发。手臂用肩窝作为原点。髋附近跟随骨盆，向下逐渐恢复腿部解算结果，承重脚保留地面目标。侧别始终按角色固定。画面 L 对应角色右、Blender 的 .R。图像翻转或交叉动作只改变观察结果。</li>
+<li><a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85%E5%8F%96%E6%A0%B7/%E9%A9%B1%E5%8A%A8%E9%AA%A8.mjs" download title="保存随包原件">控制骨</a>按骨盆 → 腰椎 → 胸廓 → 颈肩 → 左右锁骨建立父子关系。<a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85%E5%8F%96%E6%A0%B7/%E8%92%99%E7%9A%AE.mjs" download title="保存随包原件">蒙皮</a>在相邻骨之间平滑分配权重。独立躯干增加两侧锁骨对肩峰的影响。全身版沿用原权重和姿态校正。角度变化时保持点序、骨名和面索引不变。</li>
+</ol>
+<h2 id="s2">衣服怎样跟上<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85/bodice.mjs" download title="保存随包原件">衣身</a>沿躯干截面留出松量。白羽的衣身向外 5.3 个单位，腰封 14 个单位。领口跟颈肩，胸章跟胸廓，吊坠另设摆轴，腰封跟骨盆。相邻装饰和底布从同一高度与经线取样。新角色要重定饰件的深度、弧度及松量。</li>
+<li><a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85/sleeves.mjs" download title="保存随包原件">广袖</a>由肩、肘与前臂确定方向。跟随皮套将浅紫内衬、手臂和前侧袖面分层。前缘收向肘部，后缘保留开口。白羽删掉了袖尾，金边下方没有垂片。腰封下带星纹的<a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9F%BA%E5%87%86/%E5%88%B6%E4%BD%9C/%E8%A1%A3%E8%A3%85/trains.mjs" download title="保存随包原件">裙侧摆</a>接在第二道翻褶上，左右各共享 33 个缝点。</li>
+<li>先固定腰封处，远离腰线再逐步受重力与摆动影响。V26 从大腿和膝部的截线估计各方向支撑范围，先修裙摆穿腿，再加入惯性和风。关闭风后单看挥手、敬礼、举臂、抱臂、抚胸、提膝，最后再检查前后风。模型台使用姿态约束，直播另有随时间变化的风与弹簧。</li>
+</ul>
+<h2 id="s3">接入现有 SVG Live2D Studio 工程<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>独立观察页可载入或导出 <code>.motion.json</code>。姿势文件携带 67 个身体参数，保持画面机位、尺寸、原稿和骨架独立。独立体型回到白羽动作台只迁移姿势。需要新角色真正穿上衣物时，在其工程副本重设图层和接点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>V26 源文件，均相对原工程的 <code>制作</code></th>
+  <th>应核对的接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>动作/joints.mjs</code>、<code>衣装/form.mjs</code>、<code>衣装/spine.mjs</code></td>
+  <td>站姿中线、肩髋中心、量体尺寸和沿脊柱的变换。复建输出的 <code>立体/sections.json</code> 含每圈 64 对轮廓点，可用于同拓扑的工作副本。需同步新肩髋半距、关节位置与裁片。<code>量体.json</code> 只有尺寸，不可替代截面。</td>
+</tr>
+<tr>
+  <td><code>绑定/outfit-art.mjs</code>、<code>绑定/layers.mjs</code></td>
+  <td>从站姿投影出衣身、领、胸章、吊坠与腰封。保留 <code>body</code>、<code>bodice</code>、<code>collar</code>、<code>badge</code>、<code>drop</code>、<code>belt</code> 及剪裁引用。独立包中的 <code>矢量/站姿上衣分层.svg</code> 可对照这些层。</td>
+</tr>
+<tr>
+  <td><code>绑定/garment-rig.mjs</code>、<code>绑定/joint-rig.mjs</code></td>
+  <td>先由网格恢复正面深度，再算局部位移。白羽按 <code>turn</code> 的 −1、0、1 和 <code>twist</code> 的 −24、−12、0、12、24 取 15 个组合，骨盆另取 5 档。腰部下缘按髋倾与侧弯的角差补偿，防止重复旋转。</td>
+</tr>
+<tr>
+  <td><code>肢体/cuff.mjs</code>、<code>绑定/sleeve-fall.mjs</code>、<code>动作/cloth.mjs</code>、<code>动作/wind.mjs</code></td>
+  <td>肘腕决定袖口，动作加减速驱动惯性。前后风单独控制。动态预览和关键帧回放用同一组驱动值。</td>
+</tr>
+<tr>
+  <td><code>绑定/build.mjs</code>、<code>跟随/pack.mjs</code>、<code>衣装/pack.mjs</code></td>
+  <td>仅在需要改实际角色时，按项目复建说明重建受影响的画稿、播放器、动作台和模型台。打开实际网页后再导出并回读一帧。修改独立 Blender 文件不会自动更新 SVG。</td>
+</tr>
+</tbody>
+</table></div>
+<p>原工程的 <code>检查/并行试摆.py</code>、<code>检查/逐帧接点.py</code>、<code>检查/Studio双手.py</code> 用于复查实际接入。先确认模板和目标版使用相同的部件命名及通道。保持已认可的手掌、膝盖和脚靴分件，只有接点或比例需要时再调整相关四肢。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-torso--references--图纸量体实作.html"><small>上一章</small>图纸量体实作</a><a href="../read/svg-live2d-torso--references--来源.html"><small>下一章</small>复现基准和资料</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">求一个姿势</a><a href="#s2" class="l2">衣服怎样跟上</a><a href="#s3" class="l2">接入现有 SVG Live2D Studio 工程</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

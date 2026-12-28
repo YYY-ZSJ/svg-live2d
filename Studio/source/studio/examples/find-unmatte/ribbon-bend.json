@@ -1,0 +1,6 @@
+{
+  "timeline":{"duration":1.5,"loop":true},
+  "sculpt":{"target":"sleeve","grid":[8,4],"forms":{"bow":[[255,96,220,220,1,-36]],"recover":[[255,96,220,220,0,24]]}},
+  "keys":{"params":{"bow":[[0,0],[0.5,1],[1,0],[1.5,0]],"recover":[[0,0],[0.5,0],[1,1],[1.5,0]]}},
+  "paint":[{"id":"hem","unmatte":{"paper":"#f5efe1","keepBand":[202.5,133,251.5,133]}}]
+}

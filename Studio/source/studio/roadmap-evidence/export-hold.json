@@ -1,0 +1,207 @@
+{
+  "bridge": {
+    "scope": "同一浏览器内依次记录启动前、主动关闭、原尺寸截图失败、超采样截图失败、普通序列截图失败、写进度失败后的 iframe 数。before 使用仅处理 GeneratorExit 的版本，after 额外中止待确认及已入队请求。",
+    "before": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "custom": {
+    "scope": "仅提供 pixels(time,pose) 和画幅的异步 Canvas。接收方声明支持重复帧，实际仍逐张交付。colors 为解码 PNG 左上角的红色通道值。",
+    "checks": [
+      {
+        "samples": 1,
+        "times": [
+          0.125,
+          0.375,
+          0.625,
+          0.875
+        ],
+        "colors": [
+          45,
+          90,
+          135,
+          180
+        ],
+        "packets": [
+          "info",
+          "png",
+          "png",
+          "png",
+          "png"
+        ]
+      },
+      {
+        "samples": 2,
+        "times": [
+          0.125,
+          0.375,
+          0.625,
+          0.875
+        ],
+        "colors": [
+          45,
+          90,
+          135,
+          180
+        ],
+        "packets": [
+          "info",
+          "png",
+          "png",
+          "png",
+          "png"
+        ]
+      },
+      {
+        "samples": 4,
+        "times": [
+          0.125,
+          0.375,
+          0.625,
+          0.875
+        ],
+        "colors": [
+          45,
+          90,
+          135,
+          180
+        ],
+        "packets": [
+          "info",
+          "png",
+          "png",
+          "png",
+          "png"
+        ]
+      }
+    ]
+  },
+  "legacy": {
+    "scope": "复用 test_export_media.py 的 PNG、SVG、帧序列、GIF、透明度、独立画面、原稿和覆盖保护断言。将独立 mouse-head 裁剪命令提前到编辑器打开前，浏览器串行运行。",
+    "uiMatches": [
+      "png",
+      "svg",
+      "png-sequence",
+      "gif"
+    ],
+    "sequenceFrames": 9,
+    "maxDiff": 0,
+    "staticSvg": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0
+    },
+    "mouseCrop": {
+      "max": 0,
+      "over2": 0,
+      "over8": 0,
+      "mean": 0
+    },
+    "gifFrames": 8,
+    "gifAlphaThresholdExact": true,
+    "gifOpaqueMeanError": 0.9025936599423631,
+    "unchangedSource": true,
+    "noClobberOrPartial": true
+  },
+  "fixture": "test_export_media.setup 的透明遮罩袖口及工程内嵌静态 PNG。主轴设为 6 秒，bend 在 0 秒、2 秒、4 秒、5 秒、6 秒取 0、0.9、0.2、0.55、0.6。仅 4 到 5 秒使用线性过渡，其他间隔持帧。每一时刻仍执行动画和物理。",
+  "scope": "与 f2dbfd3 旧版导出工具同机串行比较。逐帧比原始 RGBA、解码 RGBA、解码 PCM 及完整 MP4 文件字节。新路径未写 ZIP、逐张 PNG 和静音 WAV。reused 为相邻两帧复用同一份 PNG 字节时计数。不同时间的负载可能差异较大，单次耗时不可直接推广。",
+  "cases": [
+    {
+      "options": {
+        "format": "mp4",
+        "start": 0,
+        "end": 5.966,
+        "width": 456,
+        "height": 342,
+        "fps": 12,
+        "supersample": 2
+      },
+      "sourceFrames": 72,
+      "reused": 57,
+      "painted": 15,
+      "oldPngBytes": 5321629,
+      "oldZipBytes": 5337891,
+      "oldSeconds": 11.2808,
+      "newSeconds": 3.7317,
+      "sha256": "36f6c5911a41547061cf24516d8072b281bbfdaa5abdcbef0ef26f26280cf211",
+      "bytes": 47044,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 456,
+          "height": 342,
+          "time_base": "1/48000",
+          "duration_ts": 286368,
+          "duration": "5.966000",
+          "nb_frames": "72",
+          "raw": "a016f25076748a3dd4191af2f9455eec3e016874efd5c0348b3138c031c831c7"
+        },
+        {
+          "codec_name": "aac",
+          "time_base": "1/48000",
+          "duration_ts": 286368,
+          "duration": "5.966000",
+          "nb_frames": "281",
+          "raw": "19fad945e19ea9935a75d329feefdea329550b35bcfbcdf709c7304bb168edad",
+          "nonzero": false
+        }
+      ]
+    },
+    {
+      "options": {
+        "format": "mp4",
+        "start": 1.83,
+        "end": 2.16,
+        "width": 1280,
+        "height": 720,
+        "fps": 12,
+        "supersample": 4
+      },
+      "sourceFrames": 4,
+      "reused": 2,
+      "painted": 2,
+      "oldPngBytes": 839352,
+      "oldZipBytes": 840525,
+      "oldSeconds": 6.5338,
+      "newSeconds": 3.8958,
+      "sha256": "517dfba3aaefb674cb3caae6de09dfbe7672989a94469183a8a5f0db1dc7885d",
+      "bytes": 27972,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "time_base": "1/48000",
+          "duration_ts": 15840,
+          "duration": "0.330000",
+          "nb_frames": "4",
+          "raw": "4896b2714bce0221203633bd6efa8397417622eaf542292ce7bcc26b645ec63b"
+        },
+        {
+          "codec_name": "aac",
+          "time_base": "1/48000",
+          "duration_ts": 15840,
+          "duration": "0.330000",
+          "nb_frames": "17",
+          "raw": "ae72a8a11504cd0968766ba348af8a0b951054952143ee5605f2968d59b0de5b",
+          "nonzero": false
+        }
+      ]
+    }
+  ],
+  "limits": "只有调用方确认能接收复用标记，且原生舞台使用纯矢量或能确认静态的内嵌 PNG、JPEG 时才尝试。动态位图、未知资源、仅提供 pixels 的自定义导帧器和普通 PNG 序列没有该快捷路径。"
+}

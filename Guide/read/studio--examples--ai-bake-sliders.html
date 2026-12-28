@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把滑块控制的握持动作交给骨轨 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bake-sliders.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把滑块控制的握持动作交给骨轨</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bake-sliders.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bake-sliders.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">先看多层实际姿态</a><a href="#s2" class="l2">预演、写出、重开</a><a href="#s3" class="l2">只修一个骨键</a><a href="#s4" class="l2">复查范围与边界</a><a href="#s5" class="l2">只改握拳力度</a></details><div class="prose"><p>先在 Studio 中调手腕、滑块窗口与叠加权重。定下表演后，用 <code>asset plan-export</code> 查看实际取样和损失，再把这次表演写成可编辑骨键。原工程保留交互控制。Spine 4.2 JSON 接收的是该时段的姿态，重开后可以单独修改某一个骨键。</p>
+<h2 id="s1">先看多层实际姿态<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>示例从仓库的原创小场景开始。手腕角度选取 <code>phase</code> 中的时间，其输出参数 <code>drive</code> 再选取 <code>gain</code>。获得 <code>flex</code> 后，滑块 <code>hold</code> 倒放 <code>grip</code> 的窗口并循环折返。三只滑块的声明顺序恰好相反。反向两倍速的 <code>counter</code> 层同时转动上游手腕和下游手掌，还带正弦淡入淡出。</p>
+<p>在仓库根目录打开 PowerShell。使用空目录，写入命令只接受新文件。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/dial-demo -ErrorAction Stop | Out-Null
+Push-Location .out/next/spine26/dial-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {loopedDial,dialSpec} from &#x27;../../../../studio/test_interop_slider_fixture.mjs&#x27;;
+import {blankProject} from &#x27;../../../../studio/project-settings.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const scene=loopedDial().model,art=blankProject(&#x27;copy&#x27;,160,120),map={animation:&#x27;take&#x27;};
+for(const [name,v] of Object.entries({scene,art,map,bake:dialSpec}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(v),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;bones&quot;:true,&quot;events&quot;:true}}&#x27; | node $cli asset plan-export scene.json spine --stdin issues</code></pre></section>
+<p>第一条预演会在 0.1173333333333334 秒拒写。目标时钟需要将手部切换放在 0.11733333766460419 秒。若允许这个量级的时移，可沿用示例的 <code>bake.json</code>。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;bones&quot;:true,&quot;events&quot;:true,&quot;snapSteps&quot;:true}}</code></pre></section>
+<p><code>bones:true</code> 自动选出混合骨。要缩小范围可改为 <code>bones:[&quot;wrist&quot;,&quot;hand&quot;]</code>。滑块的选时由实际控制值反查。普通主轴直轨和源片段保留原键。滑块只按值访问片段，不会触发片段里的 <code>click</code>。主轴的 <code>cue</code> 和反放层的五次 <code>tick</code> 都进入 <code>take</code>。</p>
+<p>若要定位是哪一个局部键触发切换，在写文件前先运行这三条查询。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai scene.json find &#x27;{&quot;kind&quot;:&quot;sliders&quot;,&quot;q&quot;:&quot;hold&quot;}&#x27;
+node $cli ai scene.json sample &#x27;{&quot;times&quot;:[0.1173,0.1174],&quot;sliders&quot;:[&quot;hold&quot;],&quot;digits&quot;:6}&#x27;
+node $cli ai scene.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;grip&quot;,&quot;q&quot;:&quot;hand&quot;,&quot;at&quot;:0.28}&#x27;</code></pre></section>
+<p>第一条显示 <code>hold</code> 用 <code>flex</code> 驱动，窗口为 <code>[1,0]</code>。第二条的 <code>local</code> 从 0.280063 秒倒退到 0.279875 秒。第三条显示 <code>grip</code> 里手部在 0.28 秒从 −10° 阶跃到 40°。主轴正走时恰好反向跨过这一键。要改握持节奏，可改 <code>hold</code> 的输入范围。要改握姿，可改 <code>grip</code> 里的这枚角度键。</p>
+<h2 id="s2">预演、写出、重开<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset plan-export scene.json spine bake.json clips take
+node $cli asset plan-export scene.json spine bake.json issues
+node $cli asset export scene.json spine take.spine.json bake.json
+node $cli asset import art.json take.spine.json replay.json map.json
+node $cli asset replay.json clips take</code></pre></section>
+<p>预演返回 174 个骨键，其中混合骨键 172 个，未选择的挂件直轨 2 个。写出的回执含以下数字。</p>
+<ul>
+<li><code>boneSliders</code> 为 3。滑块带来 <code>boneSliderKeys</code> 21 个额外或升级为切换的时间点，<code>boneSliderProbes</code> 5,003 次实际求值。</li>
+<li><code>boneSnapped</code> 为 12。最大时移约 0.078 微秒，位于手部 1.1425581395348838 秒。原时钟的 <code>boneRawError</code> 为 20.52121 个画布单位，对齐后的 <code>boneMaxError</code> 为 0.005919。需要严格同步时，保留原生工程或调整控制键。加 <code>requireClean:true</code> 会在有损失时拒绝写入。</li>
+<li>重开会提示 <code>phase</code> 和 <code>gain</code> 无可用动画轨。这两个片段只写原生参数，驱动出的手部姿态已进入 <code>take</code>。对应控制器及参数片段仍在 <code>scene.json</code>。用 <code>node $cli asset plan art.json take.spine.json map.json issues</code> 可单独核对回读提示。</li>
+</ul>
+<h2 id="s3">只修一个骨键<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>将预期的 0.32 秒吸附到附近已有键。先核对 <code>snapped.first</code>，需要的实际时刻是 0.3235294117647058 秒。保留线性出段。修改另存到 <code>edit.json</code>，原工程和首次重开副本原样保留。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai replay.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;q&quot;:&quot;hand&quot;,&quot;at&quot;:0.34}&#x27;
+$edit = &#x27;{&quot;keys&quot;:{&quot;snap&quot;:0.02,&quot;params&quot;:{&quot;Spine.hand.angle&quot;:[[0.32,18,&quot;linear&quot;]]}}}&#x27;
+node $cli ai replay.json do $edit --brief
+node $cli ai replay.json do $edit --brief --out edit.json
+node $cli asset export edit.json spine edit.spine.json
+node $cli asset import art.json edit.spine.json reopen.json map.json
+node $cli ai reopen.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;q&quot;:&quot;hand&quot;,&quot;at&quot;:0.34}&#x27;
+Pop-Location</code></pre></section>
+<p>手部 88 个键中的目标值从 15.762229° 改成 18°，其余键与 6 次事件经过重开逐项一致。要改整段的手感，在源稿中改 <code>slider.set</code> 的 <code>range</code> 或 <code>window</code> 后重新预演。相反，单次表演中的局部问题可以直接改交接后的骨键。</p>
+<h2 id="s4">复查范围与边界<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>公开样例</th>
+  <th class="numeric">每版取样时刻数</th>
+  <th class="numeric">直轨峰差</th>
+  <th class="numeric">混合后峰差</th>
+  <th class="numeric">重开再交接峰差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>反向三层滑块和手部叠层</td>
+  <td class="numeric">2,040</td>
+  <td class="numeric">18.930994</td>
+  <td class="numeric">0.005453</td>
+  <td class="numeric">0.005453</td>
+</tr>
+<tr>
+  <td>滑块循环，上游手腕和手部同时叠层</td>
+  <td class="numeric">2,121</td>
+  <td class="numeric">19.238002</td>
+  <td class="numeric">0.005918</td>
+  <td class="numeric">0.005918</td>
+</tr>
+<tr>
+  <td>金羽巡卫的限角手腕与蓄力骨</td>
+  <td class="numeric">3,639</td>
+  <td class="numeric">62.913257</td>
+  <td class="numeric">0.006217</td>
+  <td class="numeric">0.006217</td>
+</tr>
+</tbody>
+</table></div>
+<p>两版本机读取器 4.2.22 和 4.2.121 各核对 159,102 份矩阵。表中比较原生与各读取路径在相同单精度时刻的世界骨轴距离。除 960 Hz 网格，还查每个输出键和相邻两个时刻。金羽巡卫仅交接 <code>wrist</code>、<code>power</code>，换刃、袖口修形与材质都列在损失里。没有验证第三方编辑器或像素渲染。</p>
+<p>滑块自身可以循环，控制参数若使用周期量程，需要先展开为普通参数键。反查保留主轴、原片段局部键、变速层与可定位的阈值。每四分之一采样间隔检查一次，仍属有限采样。超过 262,144 次反查时请拆分动作。两个独立切换无法分离、事件先后颠倒或邻近采样吞掉超过容差的峰值都会拒写。</p>
+<p>在 <code>studio</code> 目录运行 <code>node --test --test-concurrency=1 test_slider.mjs test_interop_slider_bones.mjs test_interop_bone_clock.mjs</code>。可选独立复核命令为 <code>node interop-reader-slider-bones.mjs &lt;可信本地读取器目录&gt;/dist/iife/spine-core.js</code>。日常制作与交接无需安装该读取器。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-bone-sliders.json" target="_blank" rel="noopener">本机实测记录</a>包含五条交接命令和六条局部返修命令的分项用量。离线按 o200k_base 计量，前者输入 92、输出 915 个 Token，后者输入 181、输出 506 个 Token。两个选项文件另计 26 个 Token。样例生成、额外诊断、测试和读取器不计入这两组。</p>
+<h2 id="s5">只改握拳力度<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>仍用开头的 <code>scene.json</code>，在 <code>Pop-Location</code> 前执行这一组命令。新工程叫 <code>soft.json</code>。查询只读指定的滑块、叠层和两个时刻。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$found = node $cli ai scene.json find &#x27;{&quot;kind&quot;:&quot;sliders&quot;,&quot;q&quot;:&quot;hold&quot;}&#x27; | ConvertFrom-Json
+node $cli ai scene.json find &#x27;{&quot;kind&quot;:&quot;layers&quot;,&quot;q&quot;:&quot;counter&quot;}&#x27;
+$probe = &#x27;{&quot;times&quot;:[0.1173,0.1174],&quot;sliders&quot;:[&quot;hold&quot;],&quot;digits&quot;:6}&#x27;
+node $cli ai scene.json sample $probe
+$item = $found.items[0]
+$item.mix = 0.65
+@{revision=$found.revision; ops=@(@{op=&#x27;slider.set&#x27;; value=$item})} |
+    ConvertTo-Json -Depth 8 -Compress | node $cli ai scene.json do - --out soft.json --brief
+node $cli ai soft.json sample $probe</code></pre></section>
+<p><code>hold</code> 的局部时间从 0.280063 秒退至 0.279875 秒，跨过原片段 0.28 秒的阶跃。返修后 <code>weight</code> 从 0.8 降到 0.65。驱动值、比例、选时和时间轴逐项相同。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-slider-probe.json" target="_blank" rel="noopener">实测请求统计</a>从已经建好的小场景开始，内联五次 CLI 请求，按 <code>o200k_base</code> 共 225 个输入词元、341 个返回词元。上面为了复用读到的对象，修改命令改从 PowerShell 管道传入。统计不含建稿、图片、文档与外部测试。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-bake-path-turns.html"><small>上一章</small>将加权路径的突然转向写回动作</a><a href="../read/studio--examples--ai-bake-slots.html"><small>下一章</small>让袖套换帧、徽章换装和网格变形按同一条主轴播放</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先看多层实际姿态</a><a href="#s2" class="l2">预演、写出、重开</a><a href="#s3" class="l2">只修一个骨键</a><a href="#s4" class="l2">复查范围与边界</a><a href="#s5" class="l2">只改握拳力度</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,2078 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>Studio 分阶段验收记录 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--roadmap-evidence--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>研发记录</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">研发记录</p><h1>Studio 分阶段验收记录</h1>
+      <div class="meta"><a href="../../Studio/source/studio/roadmap-evidence/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/roadmap-evidence/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 59</summary><a href="#s1" class="l2">如何复核当前版本</a><a href="#s2" class="l2">2026-12-23 初轮功能摘要</a><a href="#s3" class="l2">本地复跑</a><a href="#s4" class="l2">交付骨架</a><a href="#s5" class="l2">贴图与 UV</a><a href="#s6" class="l2">包体和多实例</a><a href="#s7" class="l3">发行页和实例回收</a><a href="#s8" class="l2">R05 · 《回声》滤镜与曲线的原生对照</a><a href="#s9" class="l2">R05 · 独立批绘与硬件长测</a><a href="#s10" class="l3">压力复测 v6</a><a href="#s11" class="l2">部件混合、动态裁剪和双色</a><a href="#s12" class="l2">A07 · Studio 原生图集与三种采样</a><a href="#s13" class="l2">R04 · Phaser 场景插件</a><a href="#s14" class="l3">守望试场的联调</a><a href="#s15" class="l2">4.2 几何附件和世界姿态</a><a href="#s16" class="l2">会移动的父组和透明窗</a><a href="#s17" class="l2">编辑器与播放器的接缝</a><a href="#s18" class="l2">39 组冻结长测 v8</a><a href="#s19" class="l2">三轴头稿的真实编辑器预览</a><a href="#s20" class="l2">同版本复测</a><a href="#s21" class="l2">骨架 ZIP 的动作、槽位和外观复核</a><a href="#s22" class="l2">三层独立变形与贴花</a><a href="#s23" class="l2">R05 · 多实例切换遮罩</a><a href="#s24" class="l2">X04 · 星岚本机识别与丢脸恢复</a><a href="#s25" class="l2">缩小采样与错相转身</a><a href="#s26" class="l2">36 组冻结长测 v9</a><a href="#s27" class="l2">A02 · 大工程的跨轨编辑</a><a href="#s28" class="l2">A06 · 固定辅助骨与极限屈肘</a><a href="#s29" class="l2">A06 · 沿主轴试刷</a><a href="#s30" class="l2">离线创作台 · 双构建断网复验</a><a href="#s31" class="l2">L08 / R04 / R05 · 图集与画面坐标</a><a href="#s32" class="l2">42 组冻结长测 v10</a><a href="#s33" class="l2">L08 / R05 · 原稿混色与缩小采样</a><a href="#s34" class="l2">A08 / S06 · 帧间运动、瞬移与换向</a><a href="#s35" class="l2">R05 · 独立线程与共享画布</a><a href="#s36" class="l2">2026-12-26 · A08 / X04 · 两份工程的试播动作回编</a><a href="#s37" class="l2">2026-12-26 · 双稿定位刚性支点</a><a href="#s38" class="l2">2026-12-26 · 并行舞台连续存储与笔触输出</a><a href="#s39" class="l3">并行传输进行中的上下文丢失</a><a href="#s40" class="l3">双后端整套画面与透明图集</a><a href="#s41" class="l3">分层眼睛的共享绘片</a><a href="#s42" class="l3">多人局部交叉绘序</a><a href="#s43" class="l3">局部渐变遮挡与全图回归</a><a href="#s44" class="l3">93 组冻结长测 v11</a><a href="#s45" class="l3">同版五组复测 v11</a><a href="#s46" class="l3">眼睛贴图和两个整稿的五分钟复测</a><a href="#s47" class="l2">暂缓其他浏览器和重测试后的同版复测 v14</a><a href="#s48" class="l2">R03 与 R05 · SVG 路径约束</a><a href="#s49" class="l2">R05 · 独立时钟和同表主轴通道</a><a href="#s50" class="l2">A06 · 密集网格的材料逆映射</a><a href="#s51" class="l2">三十人同屏并行复测 v15</a><a href="#s52" class="l2">八点采样与三十实例 v17</a><a href="#s53" class="l2">三十人错相与分段耗时 v16</a><a href="#s54" class="l2">眉线局部纹理与三十实例</a><a href="#s55" class="l3">同一条路径上的动静笔触</a><a href="#s56" class="l3">复跑眉线压测</a><a href="#s57" class="l2">全透明网格面和实际上传量</a><a href="#s58" class="l3">画面与回放</a><a href="#s59" class="l3">线性渐变轮廓和隐藏加载</a></details><div class="prose"><ul>
+<li><a href="studio--roadmap-evidence--2026-12-28-workflow.html#top">2026-12-28 · 陌生画稿、选择性改键和实际成片复核</a>列出制作时的首次失败、局部复查、可重放操作、低成本查询与验收边界。</li>
+</ul>
+<p>以下命令均在源码仓库的 studio 目录执行。离线体验包只包含结果、模型和可运行模块。回归依赖与原工程一致，使用 Node.js、Chrome 和 Python Playwright。Windows 中文环境使用 Python UTF-8 模式读取工程。输入清单为桌面任务表中的 36 个编号，源码对照基线为 fb0042b。</p>
+<h2 id="s1">如何复核当前版本<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="studio--对照清单.html#top">逐项对照</a>记录当前适用范围。下列实测按版本保留。原生编辑、SDK、视频、直播与外部格式分别验收。早期软件渲染、硬件长测与同版本复测的机器负载和代码版本不同，应分开读。完整结果以各表的实测值为准。</p>
+<h2 id="s2">2026-12-23 初轮功能摘要<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>Node.js 全量脚本执行 190 项，均通过。包含 32 项 test_studio 用例。</li>
+<li>浏览器、Spine 导出和交换界面三个 unittest 模块共 11 项通过。页面测试包含源稿更新、跨轨、修形、透明轮廓、部件透明度、跨槽剪裁、离线资源与回收。接口检查得到离线 170 项操作、HTTP 188 项。</li>
+<li>独立的属性、曲线、换装、附件、共享边和变形器界面复核通过。附件旧脚本在 Windows 默认 GBK 下读取 UTF-8 样本失败，用下列 UTF-8 模式复跑通过。</li>
+<li>断网打开入口、两个试演页、各自的编辑器、播放器和 SDK 页面。检查拖动、口形、眨眼、键盘、命中、披风骨启停和剑尖坐标。测试覆盖触发语音和口形参数，没有人工听辨质量评分。</li>
+<li>以上功能测试不包含帧率准入。30 实例的三轮实测均超预算，见下文。</li>
+</ul>
+<h2 id="s3">本地复跑<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test --test-reporter=spec &quot;test_*.mjs&quot;
+python -X utf8 -m unittest test_studio_browser test_spine_export test_interop_ui
+python -X utf8 test_capability_surfaces.py
+python -X utf8 test_property_browser.py ../.out/property-check
+python -X utf8 test_motion_graph.py ../.out/curve-check
+python -X utf8 test_modeling_outfits.py ../.out/outfit-check
+python -X utf8 test_modeling_attachments.py ../.out/attachment-check
+python -X utf8 test_modeling_seam_editor.py ../.out/seam-check
+python -X utf8 test_modeling_deformers_editor.py ../.out/warp-check
+python -X utf8 verify_studio_spine.py ../.out/spine-check
+python -X utf8 benchmark_instances.py ../.out/benchmark.json</code></pre></section>
+<p>verify_studio_spine.py 默认在线获取经仓库固定摘要验证的 Spine Core 4.2.22，也可传入 <code>--assets 资源目录</code> 复用本地 spine-core.tgz。需为复核指定新目录。没有把外部读取器集成到交付运行库。</p>
+<h2 id="s4">交付骨架<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-core.json" target="_blank" rel="noopener">完整读回数据</a>来自 examples/creator-release.json 的七个项目，长边 640，12 fps，canvas。位移为各附件顶点相对首帧的世界坐标分量最大变化，单位为像素。网格误差为读回后和原生采样间的最大坐标差。缺少该字段表示没有网格对照项。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>输入</th>
+  <th class="numeric">样本</th>
+  <th class="numeric">最大位移</th>
+  <th class="numeric">网格数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Neko</td>
+  <td class="numeric">24</td>
+  <td class="numeric">55.798536</td>
+  <td class="numeric">2</td>
+</tr>
+<tr>
+  <td>Kimono</td>
+  <td class="numeric">24</td>
+  <td class="numeric">8.842308</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>Ponytail</td>
+  <td class="numeric">24</td>
+  <td class="numeric">11.071710</td>
+  <td class="numeric">3</td>
+</tr>
+<tr>
+  <td>Wuhon</td>
+  <td class="numeric">24</td>
+  <td class="numeric">6.124172</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>Tux</td>
+  <td class="numeric">48</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>Julio</td>
+  <td class="numeric">24</td>
+  <td class="numeric">60.150877</td>
+  <td class="numeric">4</td>
+</tr>
+<tr>
+  <td>Sobek</td>
+  <td class="numeric">24</td>
+  <td class="numeric">20.354946</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neko 和 Julio 的最大网格误差分别为 0.000030 与 0.000039 像素以内。验证目标是避免整体动作消失，未把几何误差解释为完全等像素渲染。动态穿插、局部混色和复杂遮挡需核对 warnings，必要时使用逐帧保真版。</p>
+<h2 id="s5">贴图与 UV<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 export_media.py examples/export-evidence/sleeve.svgrig.json small.zip --format spine-rig --rasterizer canvas --width 320 --fps 12 --atlas-size 1024 --pma
+python -X utf8 export_media.py examples/export-evidence/sleeve.svgrig.json large.zip --format spine-rig --rasterizer canvas --width 640 --fps 12 --atlas-size 2048 --pma
+python -X utf8 test_spine_package_official.py --online --project examples/export-evidence/sleeve.svgrig.json small.zip large.zip</code></pre></section>
+<p>解压后打开 uv-preview.html 显示三角形与区域框。两档均为两件一页，12 个样本。原始 RGBA 估算 346480 / 1359072 字节，未计驱动、对齐和多级纹理。最大坐标误差分别为 0.000006 / 0.000012 像素以内。640 档在同机重新构建所得两个 ZIP 的 SHA-256 均为 <code>ef68914a796158ec727e50f73f719658c6fcaaa8b760fa2556b8388a2c7af9f9</code>。</p>
+<h2 id="s6">包体和多实例<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>brooch.svgrig.json 紧凑 JSON 为 6152 字节，编辑历史 14 项。候选版未压缩 HTML 的静态大小如下。编辑器 2114905 字节，兼容播放器 1450928 字节，独立 SDK 演示页 494841 字节。兼容播放器移除编辑记录，导入映射不含以 -panel.mjs 结尾的模块。SDK 的模型没有 history 字段。</p>
+<p>固定输入为 test_modeling_fixture.mjs。报告含模型及 HTML 的 SHA-256。系统为 Windows 11，Chrome 159.0.8154.113，关闭 GPU，1280 × 720，设备倍率 1，实例组分别连续运行 300 秒。考核 P95 实际帧间隔是否在 1000/30 毫秒内。每 30 次更新对比首末实例骨矩阵，卸载后检查舞台子节点数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>记录</th>
+  <th class="numeric">实例</th>
+  <th class="numeric">平均 fps</th>
+  <th class="numeric">P95 帧间隔 ms</th>
+  <th class="numeric">P95 更新与布局 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/instances.json" target="_blank" rel="noopener">首轮</a></td>
+  <td class="numeric">1</td>
+  <td class="numeric">58.76</td>
+  <td class="numeric">18.3</td>
+  <td class="numeric">1.2</td>
+</tr>
+<tr>
+  <td>首轮</td>
+  <td class="numeric">10</td>
+  <td class="numeric">50.36</td>
+  <td class="numeric">32.7</td>
+  <td class="numeric">6.7</td>
+</tr>
+<tr>
+  <td>首轮</td>
+  <td class="numeric">30</td>
+  <td class="numeric">38.51</td>
+  <td class="numeric">34.1</td>
+  <td class="numeric">13.9</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/instances-v2.json" target="_blank" rel="noopener">复测</a></td>
+  <td class="numeric">1</td>
+  <td class="numeric">59.83</td>
+  <td class="numeric">17.7</td>
+  <td class="numeric">0.9</td>
+</tr>
+<tr>
+  <td>复测</td>
+  <td class="numeric">10</td>
+  <td class="numeric">58.89</td>
+  <td class="numeric">19.2</td>
+  <td class="numeric">4.9</td>
+</tr>
+<tr>
+  <td>复测</td>
+  <td class="numeric">30</td>
+  <td class="numeric">33.55</td>
+  <td class="numeric">40.7</td>
+  <td class="numeric">15.4</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/instances-final30.json" target="_blank" rel="noopener">候选版单独复测</a></td>
+  <td class="numeric">30</td>
+  <td class="numeric">31.28</td>
+  <td class="numeric">46.7</td>
+  <td class="numeric">17.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>候选版复测 300.008 秒，共 9385 帧，抽样最高 JS 堆为 39379836 字节，首次绘制 138.3 毫秒，重新加载 36.6 毫秒，卸载后舞台子节点为零，抽查矩阵差为零。三次测试都没有达到 30 实例的帧间隔目标。请以多次复测区间评估稳定性。</p>
+<p>首轮内存读数被 Chrome 分桶，不能作为峰值证据。复测启用更细粒度读数，抽样的最高 JS 堆占用约为 11.8、33.6、38.4 MB。此值不含 GPU、浏览器原生对象和全部进程内存。三个版本使用同一模型和尺寸，运行期间系统存在其他负载。30 实例需处理 3210 个 SVG 元素，逐三角形遮罩与合成是需要单独剖析的部分。帧间隔还包含浏览器调度，单靠 JS 更新时间无法归因。以上结果不能外推为移动设备或受控实验室的帧率。</p>
+<h3 id="s7">发行页和实例回收<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p><code>python -X utf8 -m unittest test_release_browser test_sdk_screen</code> 验证断网下载、命令行与网页字节一致、七刻主轴白底逐像素对照、透明通道、全屏以外的播放控件、声音、换装、镜像和 WebGL 降级。挂点参考在同一阴影树中用独立 HTML 标记测量，六次组合变换均命中头盔，最大位置偏差 0.027 CSS 像素，反变换偏差 0.037 个源单位，方向偏差 0.011°。这是在桌面浏览器改变视口后的实测。</p>
+<p><code>python -X utf8 test_sdk_lifecycle.py sdk-lifecycle.json --groups 100</code> 使用 Chrome 运行公开金羽试件，SVG 与 WebGL 2 分开测。每组连续五轮，每轮创建十名角色，只有一名换装、播放动作、发出命中并受击。每轮销毁全部角色，每组再销毁容器和共享画布，浏览器执行两次回收并<a class="asset" href="../../Studio/source/studio/roadmap-evidence/sdk-lifecycle.json" target="_blank" rel="noopener">记录数据</a>。合计一万名角色，20400 个弱引用在检查点皆已回收，监听器稳定在 35。后五十组 SVG 堆用量 3729292 至 3739784 字节，WebGL 2 为 4088972 至 4126408 字节。两后端的缓冲区计数各自稳定，属于这一组样本的寿命检查，未测驱动常驻内存或长时间未执行回收的应用。</p>
+<h2 id="s8">R05 · 《回声》滤镜与曲线的原生对照<a href="#s8" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/portrait-blur.json" target="_blank" rel="noopener">26 帧和差异位置</a>使用<a href="studio--examples--portrait-echo--README.html#top">精修稿</a>，角色材质指定 <code>render:&quot;path&quot;</code>。14 个实色路径按曲线变形，两条高光保留原生滤镜。以 1600 方幅、2 倍超采样对照运行库 <code>dcb5935</code> 的整组原生绘制，26 帧的预乘 RGBA 平均绝对差约 0.052/255，最大 52，12 个像素超过 48。旧片仍用原无损帧。两种方法的曲线边缘有差异。分别只显示高光时，三档尺寸、八个姿态、两条原件的 48 组颜色与透明度均无差异。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node examples/portrait-echo/prepare.mjs echo-run
+node --test test_mesh_blur_region.mjs
+python -B -X utf8 -m unittest test_mesh_blur
+$times = 20,88,111,168,214,288,350,411 | ForEach-Object { ($_ / 60).ToString(&#x27;R&#x27;,[CultureInfo]::InvariantCulture) }
+$hide = &#x27;layer14&#x27;,&#x27;lidGate1&#x27;,&#x27;lidGate2&#x27;,&#x27;lidGate3&#x27;,&#x27;lidGate4&#x27;,&#x27;lidGate5&#x27;,&#x27;lidGate6&#x27;,&#x27;lidGate7&#x27;,&#x27;lidGate8&#x27;,&#x27;lidGate9&#x27;,&#x27;mouthGate&#x27;,&#x27;flushGate&#x27;
+python -B -X utf8 test_native_layer.py echo-run/echo.svgrig.json portrait path3633 glow-a.json --times $times --hide $hide path16504
+python -B -X utf8 test_native_layer.py echo-run/echo.svgrig.json portrait path16504 glow-b.json --times $times --hide $hide path3633</code></pre></section>
+<p>只在原件单独引用一个可定界的本地高斯滤镜时使用分层绘制。先按 <span class="external" title="外部资料，网址见原文">SVG 滤镜区域</span>保留总范围。多个不含圆弧的无描边子路径，只有在使用本地长度标准差、透明边缘等条件满足时，才能继续跳过远离所有轮廓的面。各方向外扩八倍<span class="external" title="外部资料，网址见原文">标准差</span>并留出三个设备像素。此项依据 8 位光栅精度，浏览器高斯实现允许近似。含描边或无法确定轮廓范围时保留整个滤镜区。复合滤镜或无法确定总范围时保留整组原生采样。</p>
+<h2 id="s9">R05 · 独立批绘与硬件长测<a href="#s9" class="hash" aria-label="本节链接">#</a></h2>
+<p>在提交 <code>0de5fb3</code> 的干净快照运行。Windows 11，Chrome 159，1280 × 720 全视口，4 倍多重采样，错开动画相位。每组持续至少 300 秒，每组新建浏览器进程，按实际帧间隔 P95 不高于 33.33 ms 验收。软件组关闭 GPU 并使用 SwiftShader，其余使用 AMD Radeon Graphics、ANGLE D3D11。以前几轮直接挂载独立 SVG 实例的超时记录仍在上文。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>输入</th>
+  <th class="numeric">30 个实例 P95 ms</th>
+  <th class="numeric">10 个</th>
+  <th class="numeric">1 个</th>
+  <th class="numeric">30 个平均 fps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-software-v4.json" target="_blank" rel="noopener">软件 · 三片袖口</a></td>
+  <td class="numeric">25.4</td>
+  <td class="numeric">18.7</td>
+  <td class="numeric">22.2</td>
+  <td class="numeric">44.89</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-sleeve-v4.json" target="_blank" rel="noopener">硬件 · 三片袖口</a></td>
+  <td class="numeric">11.5</td>
+  <td class="numeric">9.0</td>
+  <td class="numeric">17.3</td>
+  <td class="numeric">119.85</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v4.json" target="_blank" rel="noopener">硬件 · 三轴头稿</a></td>
+  <td class="numeric">23.2</td>
+  <td class="numeric">15.0</td>
+  <td class="numeric">12.8</td>
+  <td class="numeric">66.61</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v4.json" target="_blank" rel="noopener">硬件 · 琥珀</a></td>
+  <td class="numeric">12.0</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">118.31</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-game-v4.json" target="_blank" rel="noopener">硬件 · 金羽</a></td>
+  <td class="numeric">24.1</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">84.05</td>
+</tr>
+</tbody>
+</table></div>
+<p>全部 11 组达到目标。30 个三轴头稿实例共用一次绘制，纹理分配 22,681,400 字节，缓冲区 1,209,600 字节。这些是 WebGL 资源分配量，不代表驱动实际峰值显存。真实头稿只在本机使用，公开记录仅含摘要、渲染计数与哈希。静态和动态视觉对照见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/visual-amd-v4.json" target="_blank" rel="noopener">样本</a>与<a class="asset" href="../../Studio/source/studio/roadmap-evidence/visual-portrait-v4.json" target="_blank" rel="noopener">头稿</a>。结果不外推到不支持批绘的任意工程、手机或其他显卡。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 benchmark_batch.py 软件.json --software --counts 30 10 1
+python -X utf8 benchmark_batch.py 袖口.json --counts 30 10 1
+python -X utf8 benchmark_batch.py 头稿.json --project 本机头稿.svgrig.json --counts 30 10 1
+python -X utf8 benchmark_batch.py 琥珀.json --fixture avatar --counts 30
+python -X utf8 benchmark_batch.py 金羽.json --fixture game --counts 30</code></pre></section>
+<h3 id="s10">压力复测 v6<a href="#s10" class="hash" aria-label="本节链接">#</a></h3>
+<p>冻结 <code>7fa3d47</code> 的运行库，19 组各测至少 300 秒，累计 5702.16 秒。机器上有其他运行负载，袖口硬件组在部分时段调低了本测试进程的调度优先级。新三轴头稿 SHA-256 前八位 <code>00a5a5a2</code>，包含 42 个网格和 73 个修形。上一轮 v4 的头稿前缀为 <code>5614a285</code>，两者不是同一份测例。下方只提供脱敏计数和哈希。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>输入</th>
+  <th class="numeric">30 人 P95 ms</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">30 人更新耗时 P95 ms</th>
+  <th class="numeric">30 人平均 fps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-veil-v6.json" target="_blank" rel="noopener">发束隔离 veil</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.4</td>
+  <td class="numeric">2.2</td>
+  <td class="numeric">164.76</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-cut-v6.json" target="_blank" rel="noopener">动态裁剪 cut</a></td>
+  <td class="numeric">12.9</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">3.6</td>
+  <td class="numeric">117.59</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-sleeve-v6.json" target="_blank" rel="noopener">袖口 sleeve</a></td>
+  <td class="numeric">20.9</td>
+  <td class="numeric">13.4</td>
+  <td class="numeric">13.8</td>
+  <td class="numeric">8.9</td>
+  <td class="numeric">77.30</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v6.json" target="_blank" rel="noopener">本机新版头稿</a></td>
+  <td class="numeric"><strong>49.6</strong></td>
+  <td class="numeric">22.4</td>
+  <td class="numeric">12.8</td>
+  <td class="numeric">46.0</td>
+  <td class="numeric">35.24</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-v6.json" target="_blank" rel="noopener">回锋 strike</a></td>
+  <td class="numeric">11.6</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">132.91</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-cape-v6.json" target="_blank" rel="noopener">披风 cape</a></td>
+  <td class="numeric">14.0</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">9.0</td>
+  <td class="numeric">116.61</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-river-v6.json" target="_blank" rel="noopener">游尾 river</a></td>
+  <td class="numeric">24.4</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">20.1</td>
+  <td class="numeric">73.99</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v6.json" target="_blank" rel="noopener">琥珀 avatar</a></td>
+  <td class="numeric"><strong>47.6</strong></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">5.8</td>
+  <td class="numeric">79.09</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-game-v6.json" target="_blank" rel="noopener">金羽 game</a></td>
+  <td class="numeric"><strong>37.5</strong></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">2.8</td>
+  <td class="numeric">97.57</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-slash-v6.json" target="_blank" rel="noopener">六帧刀光 slash</a></td>
+  <td class="numeric">11.8</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">3.7</td>
+  <td class="numeric">128.57</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-software-v6.json" target="_blank" rel="noopener">袖口 SwiftShader</a></td>
+  <td class="numeric">33.1</td>
+  <td class="numeric">26.8</td>
+  <td class="numeric"><strong>36.8</strong></td>
+  <td class="numeric">3.5</td>
+  <td class="numeric">39.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>15 组达到 30 fps 帧间隔预算，粗体四组超过 33.33 ms。全部组绘制错误为零，清理后宿主残留为零，9474 个抽查时刻的骨矩阵、参数与同输入重放一致。回锋 30 人累计触发 18030 次事件，抽查第 1、16、30 个实例的 1804 个事件，时刻和顺序全部相同。帧间隔含浏览器调度、提交和等待。高平均帧率仍可能伴随卡顿，表中以帧间隔而非均值判定。用前述命令的 <code>--fixture</code> 替换为表中的名称即可复跑相应公开试件。</p>
+<h2 id="s11">部件混合、动态裁剪和双色<a href="#s11" class="hash" aria-label="本节链接">#</a></h2>
+<p>颜色计算参考 <span class="external" title="外部资料，网址见原文">W3C 混合规范</span>，覆盖率与部件用途参考 <span class="external" title="外部资料，网址见原文">Cubism 混合模式</span>。插槽色与裁剪范围参考 <span class="external" title="外部资料，网址见原文">Spine 插槽</span>及<span class="external" title="外部资料，网址见原文">裁剪附件</span>。实现和测试场景独立。没有用官方软件截图作为真值。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 test_parts_browser.py 本机硬件.json
+python -X utf8 test_parts_browser.py 本机软件.json --software
+python -X utf8 -m unittest test_parts_browser test_clip_browser test_tint_browser
+python -X utf8 test_batch_browser.py 画面对照.json --capture</code></pre></section>
+<p>两档覆盖率 × 17 种颜色 × 5 种 Alpha。在每个 240 × 160 画面里取单撮、交叠、空底、开孔等 6 个位置，跟独立计算的预乘 RGBA 对比。共 1020 个位置。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/parts-amd.json" target="_blank" rel="noopener">硬件</a>和<a class="asset" href="../../Studio/source/studio/roadmap-evidence/parts-software.json" target="_blank" rel="noopener">软件</a>最大取样通道误差均低于 3.89/255。全帧逐像素取最大通道误差后平均，最差画面低于 0.739/255。单个像素可因抗锯齿偏离更多。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/visual-parts.json" target="_blank" rel="noopener">角色与袖口</a>另含两层发束、逆向星形孔、双槽剑气和七时刻换刃。10 个带合成的角色最差单帧 RGBA 平均误差 0.731/255，4 个带裁剪的角色低于 0.075/255。换装重建时检查隐藏容器的选中附件仍继承隐藏状态。合成与普通合批的绘制调用和纹理预算不能混用。</p>
+<h2 id="s12">A07 · Studio 原生图集与三种采样<a href="#s12" class="hash" aria-label="本节链接">#</a></h2>
+<p>用同一倍率、页上限、时间和输入，比较现场栅格化与预制包的 WebGL RGBA 读回。以参考画面透明度在 1 至 254 之间的像素单独计算边缘平均误差。浏览器为 Chrome 159.0.8154.113。每例两档、两种 Alpha 存储、三种采样，每组四个视口，含缩小和放大。纹理和缓冲按已上传格式估计，未含驱动层开销。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 test_atlas_browser.py results/atlas.json --summary results/atlas-amd.json
+python -X utf8 test_atlas_browser.py results/atlas-sw.json --software --summary results/atlas-software.json
+node --test test_studio_atlas.mjs</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/atlas-amd.json" target="_blank" rel="noopener">AMD D3D11</a> 240 组，最大单通道误差 2/255，最差边缘平均 0.03572/255。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/atlas-software.json" target="_blank" rel="noopener">SwiftShader</a> 192 组，逐字节一致。AMD 额外传入 <code>--project</code> 做本机三轴工程的半倍及原大测试，只保留数值。下表为多级纹理模式，取四个视口中最大纹理开销。袖口故意将页边长限制为 424，确认多页时的绘制顺序。直通和预乘两种 PNG 逐像素预乘关系完全一致。同环境重复生成的预乘 ZIP 逐字节相等，跨浏览器版本及跨显卡未承诺相同字节。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>样例</th>
+  <th>倍率</th>
+  <th>页数</th>
+  <th>绘制次数</th>
+  <th>纹理字节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>袖口</td>
+  <td>1 / 2</td>
+  <td>1 / 2</td>
+  <td>1 / 4</td>
+  <td>416160 / 1006060</td>
+</tr>
+<tr>
+  <td>刀光</td>
+  <td>1 / 2</td>
+  <td>1 / 1</td>
+  <td>1 / 1</td>
+  <td>1305600 / 3873280</td>
+</tr>
+<tr>
+  <td>发束合成</td>
+  <td>1 / 2</td>
+  <td>1 / 1</td>
+  <td>8 / 8</td>
+  <td>23521680 / 31919000</td>
+</tr>
+<tr>
+  <td>琥珀</td>
+  <td>1 / 2</td>
+  <td>1 / 1</td>
+  <td>1 / 1</td>
+  <td>3036540 / 10214960</td>
+</tr>
+<tr>
+  <td>本机三轴头稿</td>
+  <td>0.5 / 1</td>
+  <td>1 / 1</td>
+  <td>1 / 1</td>
+  <td>4516560 / 13478960</td>
+</tr>
+</tbody>
+</table></div>
+<p>上文旧版 Spine 图集哈希保留作历史对照。新版本直接编码 RGBA，保留透明像素的边缘颜色，避免预乘后再经过一次 Canvas 量化。沿用上面的 320 和 640 命令复测，后者重复两次 SHA-256 均为 <code>518b87d48e9768e41aac1cfde0d83d7e2f84c92aa62ad1e12784af17aca8050</code>。额外测试 640 直通透明度包。三包均用 4.2.22 采样 12 个时刻，最大网格误差小于 0.000012。</p>
+<h2 id="s13">R04 · Phaser 场景插件<a href="#s13" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/phaser-390.json" target="_blank" rel="noopener">硬件测量</a> 使用 Phaser 3.90.0 的 WebGL 和 Canvas 场景，角色池内部为 WebGL 2。用试场内嵌的 ZIP 经过 Phaser binary 加载、三人共享纹理。逐帧核对命中前后打断、穿脱披风、换刃、刀光、闪色、跑步双腿相位、停用实例、重复回收 20 次、场景关闭后纹理清理。检查钢盔的两处渐变采样点、裁剪内外和场景前景覆盖。镜像、改原点、滚动、变焦、旋转、父容器非均匀缩放共四个状态，实际截图标记中心与挂点投影相差最多 0.393 个 CSS 像素，双向坐标还原误差低于 0.00001。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 test_phaser_plugin.py 体验目录/game/demo.html results/phaser
+python -X utf8 benchmark_phaser.py 体验目录/game/demo.html results/phaser-5min.json</code></pre></section>
+<p>测试要求使用带 game.atlas.zip 的体验包。制作方法见 <a href="studio--Web运行库.html#top">Web 运行库</a>。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/phaser-5min.json" target="_blank" rel="noopener">三人五分钟</a> 于 Windows Chrome 159.0.8154.113、AMD Radeon D3D11、1280 × 800 视口运行。每轮穿脱披风、换刃和挥剑，隔轮在命中前受击。300.4195 秒、49410 次动画帧回调，P50 / P95 / P99 为 6.1 / 6.6 / 6.9 毫秒，最慢 139.6 毫秒，7 帧超过 33.33 毫秒。165 次打断和 165 次完整播放共计 165 次命中。角色池单次场景合批，未计 Phaser 自身的背景、图像和纹理传输。没有 GL 或页面报错。</p>
+<h3 id="s14">守望试场的联调<a href="#s14" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/watch-control.json" target="_blank" rel="noopener">金羽 · 守望</a> 将主轴的奔跑和呼吸、指针注视、外部转头和嘴形、攻击受击、披风和表情放在同一个模型上。运行 <code>python -X utf8 test_watch_browser.py 体验目录/game/demo.html results/watch</code>。三种入口在本机 Chrome 断网测试，分别持续输入 30 秒，撤去输入后再运行两秒。WebGL、Canvas 与 SVG 分别记录 5273、5273、5270 帧。每种入口打断和换装 15 轮，8 次提前取消、7 次过命中点、共触发 7 次命中，全部帧双腿矩阵与空载参考一致。零停时和回跳，收剑后剑尖消失，头转、口形和视线回中。包含 0.8 倍显示、镜像后点击头盔和模拟口形切换。未调用摄像头、麦克风。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/phaser-watch.json" target="_blank" rel="noopener">相机、容器和渐变遮罩</a> 使用两种 Phaser 渲染方式，位置参考由独立的色点成像获得，最大偏差不超过 0.356 像素。另将<a class="asset" href="../../Studio/source/studio/roadmap-evidence/watch-one.json" target="_blank" rel="noopener">一人</a>和<a class="asset" href="../../Studio/source/studio/roadmap-evidence/watch-thirty.json" target="_blank" rel="noopener">三十人</a>逐一卸剑、换刃、微笑、挥剑、受击，比较两种渲染的八个时刻。最差平均通道差分别为 0.168 和 0.851 阶，按 255 阶计。专项回归用 <code>node --test test_watch.mjs</code>，一次持续 1920 步。</p>
+<h2 id="s15">4.2 几何附件和世界姿态<a href="#s15" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-geometry-4222.json" target="_blank" rel="noopener">4.2.22 读取结果</a> 可用 <code>python -X utf8 test_interop_official.py --online</code> 在 studio 目录复测。已缓存的三个校验文件也可用 <code>--assets 目录</code>。运行时、参考模型和纹理不随库分发。读取器只供独立测试。coin 检查两个方向各 732 刻的世界骨、颜色、混合、附件、绘序和动态裁剪。另测带剪切的骨和两骨权重不等的边界，按相同操作修改实际工程与期望文件，核对挂点方向及逐点位移。矩形代替原始图集，不据此推断像素一致。</p>
+<h2 id="s16">会移动的父组和透明窗<a href="#s16" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/mask-window-amd.json" target="_blank" rel="noopener">硬件</a> 和 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/mask-window-software.json" target="_blank" rel="noopener">软件</a> 记录镜像滑窗七个时刻，对照 SVG 和 WebGL 2 各一人、三十人。运行 <code>python -X utf8 test_batch_browser.py results/batch.json</code>，软件模式追加 <code>--software</code>。单人窗口按画稿坐标独立计算每个像素的期望值。interior 统计离边界超过一个画稿单位的预乘通道最大误差，coverage 统计含轮廓在内最差单区总覆盖量相对误差。空窗所有像素必须为零。合批、相交、移除、上下文恢复另用 <code>python -X utf8 test_batch_parts.py results/parts.json</code>。预制图集对照用 <code>python -X utf8 test_atlas_browser.py results/atlas.json --fixtures window</code>。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/clip-asset-amd.json" target="_blank" rel="noopener">资源附件硬件回归</a> 与 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/clip-asset-software.json" target="_blank" rel="noopener">软件回归</a> 在 960 × 540 单人、480 × 720 单人、960 × 540 三十人下切换整幅、随骨、对象局部、按包围框和亮度遮罩，每种测试正向与反向。第十一帧回到首个组合。复测沿用 test_batch_browser.py 的 resource 项。ratio 另查父子反向旋转，透明和隐藏切换对 objectBoundingBox 的影响。用 <code>python -X utf8 test_atlas_browser.py results/atlas.json --fixtures resource ratio</code> 核对正向反向共用的纹理与首帧预制的一致性。</p>
+<h2 id="s17">编辑器与播放器的接缝<a href="#s17" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/inline-tiles.json" target="_blank" rel="noopener">六档编辑窗口与四档净屏结果</a> 使用 <code>test_tile_coverage.py</code> 的 <code>probe(output, editor, hardware)</code>，后两个布尔量的四种组合分别运行。每档六帧，包含回到旧姿态的一帧。检测实色和 0.5 透明度蒙皮的平坦内部区域。hardwareEnabled 表示允许浏览器使用硬件加速。离屏遮罩加入后用 <code>python -X utf8 -m unittest test_tile_coverage test_clip_browser test_stage_mesh_picking test_nested_posed_handles</code> 比较保留区、选点与保存重开。按 <span class="external" title="外部资料，网址见原文">Blink 的 SVG 根绘制逻辑</span> 区分布局与绘制原点，实测以本机 Chrome 为准。含额外 CSS 旋转或非整数比例变换的外部宿主仍需按目标显示环境复核。</p>
+<h2 id="s18">39 组冻结长测 v8<a href="#s18" class="hash" aria-label="本节链接">#</a></h2>
+<p>取本地版本 <code>34b0f4d</code> 的完整 studio 和 svg-live2d/template/vector-art.mjs。Chrome 159，Windows 11，1280 × 720，AMD Radeon 集成显卡，ANGLE D3D11。软件行用 SwiftShader。在本机前台持续记录真实 rAF 间隔，每个实例的时间相位不同，逐帧提交后另行比较 SVG。按 30 fps 的 33.33 毫秒预算衡量。每组不少于 300 秒，合计 11,700 秒，1,742,752 帧，29,022 次抽查的骨矩阵和姿态最大差为零，WebGL 错误和残留宿主节点均为零。38 组满足预算。表中三个帧间隔及更新耗时使用 P95 毫秒。更新覆盖计算与提交，不含等待下一次屏幕刷新。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>试件</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">30 人平均 fps</th>
+  <th class="numeric">30 人更新</th>
+  <th class="numeric">30 人最多绘制次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v8.json" target="_blank" rel="noopener">琥珀 avatar</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">1.6</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-game-v8.json" target="_blank" rel="noopener">金羽 game</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">1.5</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v8.json" target="_blank" rel="noopener">本机三轴头稿 portrait</a></td>
+  <td class="numeric">15.6</td>
+  <td class="numeric">7.2</td>
+  <td class="numeric">33.3</td>
+  <td class="numeric">99.74</td>
+  <td class="numeric">14.7</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-sleeve-v8.json" target="_blank" rel="noopener">袖口 sleeve</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">1.6</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-software-v8.json" target="_blank" rel="noopener">袖口 SwiftShader software</a></td>
+  <td class="numeric">18.3</td>
+  <td class="numeric">17.7</td>
+  <td class="numeric">17.8</td>
+  <td class="numeric">59.42</td>
+  <td class="numeric">1.7</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-veil-v8.json" target="_blank" rel="noopener">发束合成 veil</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.4</td>
+  <td class="numeric">164.23</td>
+  <td class="numeric">2.8</td>
+  <td class="numeric">8</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-cut-v8.json" target="_blank" rel="noopener">跨槽裁剪 cut</a></td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">137.26</td>
+  <td class="numeric">1.6</td>
+  <td class="numeric">6</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-river-v8.json" target="_blank" rel="noopener">沧鳞 river</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.49</td>
+  <td class="numeric">5.5</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-projection-v8.json" target="_blank" rel="noopener">织物换视角 projection</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.74</td>
+  <td class="numeric">2.3</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-v8.json" target="_blank" rel="noopener">回锋 strike</a></td>
+  <td class="numeric"><strong>41.5</strong></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">8.3</td>
+  <td class="numeric">111.10</td>
+  <td class="numeric">5.2</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-slash-v8.json" target="_blank" rel="noopener">六帧刀光 slash</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">2.0</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-watch-v8.json" target="_blank" rel="noopener">金羽守望 watch</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.50</td>
+  <td class="numeric">2.7</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-cape-v8.json" target="_blank" rel="noopener">骨物理披风 cape</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">143.20</td>
+  <td class="numeric">4.0</td>
+  <td class="numeric">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>回锋 30 人有超过预算的长帧。三轴单人也接近阈值。两者的计算与提交耗时低于总间隔，不能只凭这项指标判断长帧原因。测试同时存在其他桌面负载，与 v6 的差距不可全部归因于代码变化。没有独立显卡或移动设备的验收结论。三轴为本机数据，模型哈希以 00a5a5a2 开头，与 v6 相同，与 v4 不同。仅保留汇总，未发布原稿和音视频。</p>
+<p>在冻结版 studio 中将 strike 替换成表中英文试件名可复测其他公开场景。软件行使用 sleeve 加 --software。三轴头稿需提供对应的本机快照。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 benchmark_batch.py results/strike.json --fixture strike --counts 30 10 1
+python -X utf8 benchmark_batch.py results/portrait.json --project 文件.svgrig.json --counts 30 10 1</code></pre></section>
+<h2 id="s19">三轴头稿的真实编辑器预览<a href="#s19" class="hash" aria-label="本节链接">#</a></h2>
+<p>冻结版 <code>5922a24</code>，同一份 00a5a5a2 开头的本机头稿。图集编译单列，开始播放后分别记录 300 秒。显示为本机 AMD 集显，Chrome 159，4 倍多重采样。完整编辑窗口 1600 × 1000 的画板约为 855 × 785，另一组保留面板回调并让画板占满 900 × 827。两组各由独立 SVG 重放抽查 60 刻，姿态和骨矩阵最大差为零。无隐藏帧或 WebGL 错误。pauseMs 计入切回可编辑 SVG 的同步工作，pauseTwoFramesMs 另计直到后两个浏览器帧。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原始数据</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">平均 fps</th>
+  <th class="numeric">P95 间隔 ms</th>
+  <th class="numeric">最长间隔 ms</th>
+  <th class="numeric">停播同步 ms</th>
+  <th class="numeric">停播至后两帧 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/editor-preview-amd.json" target="_blank" rel="noopener">完整编辑器</a></td>
+  <td class="numeric">49368</td>
+  <td class="numeric">164.56</td>
+  <td class="numeric">6.5</td>
+  <td class="numeric">18.0</td>
+  <td class="numeric">22.6</td>
+  <td class="numeric">71.4</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/editor-preview-stage-amd.json" target="_blank" rel="noopener">画布占满</a></td>
+  <td class="numeric">49385</td>
+  <td class="numeric">164.62</td>
+  <td class="numeric">6.5</td>
+  <td class="numeric">24.1</td>
+  <td class="numeric">14.4</td>
+  <td class="numeric">53.5</td>
+</tr>
+</tbody>
+</table></div>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 benchmark_preview.py 头稿.svgrig.json results/editor.json
+python -X utf8 benchmark_preview.py 头稿.svgrig.json results/stage.json --size 900 827 --stage</code></pre></section>
+<p>本地工程及识别模型不随仓库分发。可换成本机工程复测不同内容的结果。</p>
+<h2 id="s20">同版本复测<a href="#s20" class="hash" aria-label="本节链接">#</a></h2>
+<p>固定 <code>34b0f4d</code>，逐项核对 SDK HTML、工程 SHA-256、浏览器、启动参数、画幅、错相配置与原轮一致。每组 300 秒。保留回锋 30 人第一次 P95 为 41.5 ms 的未达标记录及三轴头稿单人 33.3 ms 的临界记录。三次复测都低于 33.33 ms，说明波动需要结合机器当时的负载复查，无法由这些记录单独确定原因。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>复测顺序与对象</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">平均 fps</th>
+  <th class="numeric">P95 间隔 ms</th>
+  <th class="numeric">P95 更新 ms</th>
+  <th class="numeric">P99 间隔 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-repeat-v8.json" target="_blank" rel="noopener">回锋 30 人</a></td>
+  <td class="numeric">49429</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">2.7</td>
+  <td class="numeric">6.2</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-repeat-v8.json" target="_blank" rel="noopener">三轴头稿 1 人</a></td>
+  <td class="numeric">49427</td>
+  <td class="numeric">164.75</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">1.1</td>
+  <td class="numeric">6.3</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-repeat2-v8.json" target="_blank" rel="noopener">回锋 30 人再次复测</a></td>
+  <td class="numeric">49426</td>
+  <td class="numeric">164.75</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">3.2</td>
+  <td class="numeric">6.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>合计 148282 帧，2469 次独立抽查，姿态和骨矩阵差、WebGL 错误及销毁后剩余节点均为零。</p>
+<h2 id="s21">骨架 ZIP 的动作、槽位和外观复核<a href="#s21" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-rig-proof.json" target="_blank" rel="noopener">十二个实测包</a>用可选的 Spine 4.2.22 读取器按原时间检查 356 次，绘序、骨架、附件、网格和透明度已核对。最大网格顶点偏差 0.000116 像素，双色读回分量最大差 0.000000467。Neko 围巾的内层网格补了 140 个共享点，通过实际 SVG 父网格的三角片变换核对。两盏灯分别覆盖画幅外入场与纯双色变化。纯变色和静态 Tux 都没有几何位移，前者读出外观变化，后者没有误报。</p>
+<p>Studio 离线导出器按成品数据自行复画 69 个代表帧，共 12461 个附件点。各帧缩图最高平均通道差 0.856/255。该指标没有承诺局部像素一致。例如回锋的剑在 0.4167 秒处，线性光校色转双色的局部色阶误差达 28.34/255。 <code>warnings</code> 列出需复核的材质、动态遮挡和原画空层。保持完整画面可用逐帧保真。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 verify_studio_spine.py results/rig --assets 校验资源目录
+python -X utf8 -m unittest test_spine_export test_nested_posed_handles
+node --test test_spine_motion.mjs test_spine_mesh.mjs test_spine_package.mjs</code></pre></section>
+<p>首七例使用原项目清单、长边 640、12 fps。其余五例使用 <code>entryShot()</code>、<code>entryShot({stationary:true})</code>、<code>strike()</code>、<code>slash()</code> 和 <code>modelingFixture()</code>，宽 480、24 fps、1024 图集，均用 canvas。骨架文件读取和 Studio 重画分别验收，官方编辑器内显示尚待实测。</p>
+<h2 id="s22">三层独立变形与贴花<a href="#s22" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/nested-banner.json" target="_blank" rel="noopener">游鲤旗测试数据</a>覆盖旗面、带旋转的鱼身、独立鱼鳍和移动高光。Chrome 159 的 AMD 与软件 WebGL2 分别对照单人、30 人各 9 刻，最大预乘 RGBA 平均差 1.422/255，两种规模均为 1 次绘制。两端各对照 48 个预制图集与实时采样组合，硬件最大字节差 1，软件逐字节相同。另跑 16 帧的窄索引、宽索引、拓扑变化、清空和重新出现测试。可选官方 4.2.22 读取器复核本例 72 刻 360 个网格采样，最大点误差 0.000053 像素。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test test_batch_nested.mjs
+python -X utf8 test_batch_uploads.py results/streams.json
+python -X utf8 test_atlas_browser.py results/atlas.json --fixtures banner
+python -X utf8 benchmark_batch.py results/banner.json --fixture banner --counts 30 10 1</code></pre></section>
+<h2 id="s23">R05 · 多实例切换遮罩<a href="#s23" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>node --test test_batch_order.mjs test_batch_nested.mjs</code> 核对 250 组各 50 个随机窗口的遮挡次序、混合算法与容量上限，以及嵌套面片的 UV 和面积。执行 <code>python -X utf8 test_batch_parts.py mask-pass-amd.json</code>，再加 <code>--software</code> 更换输出路径重跑。每端 7 个夹具共 40 组，覆盖相交窗口、33 个窗口、同页和跨页切换、上下文恢复。与每次只画一个角色的同一后端画布比较，<a class="asset" href="../../Studio/source/studio/roadmap-evidence/mask-pass-amd.json" target="_blank" rel="noopener">AMD</a> 最大通道差 1/255，<a class="asset" href="../../Studio/source/studio/roadmap-evidence/mask-pass-soft.json" target="_blank" rel="noopener">SwiftShader</a> 为 0。</p>
+<p>30 个角色混用十种遮罩时，单页 6 次绘制，强制三页 18 次。resource 夹具的 15 秒对照中，最大绘制次数 66 → 18，平均帧率 164.28 → 163.92，P95 帧间隔均 6.3 ms。这里只能确定绘制调用减少，不能据此声称帧率提升。五分钟稳定性另测。</p>
+<h2 id="s24">X04 · 星岚本机识别与丢脸恢复<a href="#s24" class="hash" aria-label="本节链接">#</a></h2>
+<p>同一离线直播页（SHA-256 前缀 <code>79f8de4492</code>），Chrome 159，WebGL 2。用 <span class="external" title="外部资料，网址见原文">Xiph Foreman</span> 的 120 帧和 300 帧两段文件循环，经浏览器虚拟摄像头、真实本机识别器、虚拟麦克风、九通道映射和动画引擎完整运行。<a href="studio--直播面捕.html#s6">复现方法</a>与本机实体设备短测分开。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>序列和日志</th>
+  <th class="numeric">识别人脸 / 已处理摄像头帧</th>
+  <th class="numeric">双输入 / 动画帧</th>
+  <th class="numeric">超 33.33 ms</th>
+  <th class="numeric">最长间隔 ms</th>
+  <th class="numeric">丢失 / 恢复</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/camera-follow-1.json" target="_blank" rel="noopener">连续初测</a></td>
+  <td class="numeric">10108 / 10108</td>
+  <td class="numeric">98683 / 98686</td>
+  <td class="numeric">8</td>
+  <td class="numeric">540.2</td>
+  <td class="numeric">1 / 1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/camera-follow-2.json" target="_blank" rel="noopener">连续复测</a></td>
+  <td class="numeric">10190 / 10190</td>
+  <td class="numeric">98809 / 98809</td>
+  <td class="numeric">2</td>
+  <td class="numeric">85.1</td>
+  <td class="numeric">0 / 0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/camera-return-1.json" target="_blank" rel="noopener">移开初测</a></td>
+  <td class="numeric">6273 / 10164</td>
+  <td class="numeric">62722 / 98841</td>
+  <td class="numeric">0</td>
+  <td class="numeric">18.2</td>
+  <td class="numeric">58 / 57</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/camera-return-2.json" target="_blank" rel="noopener">移开复测</a></td>
+  <td class="numeric">6289 / 10148</td>
+  <td class="numeric">62795 / 98719</td>
+  <td class="numeric">2</td>
+  <td class="numeric">78.9</td>
+  <td class="numeric">58 / 57</td>
+</tr>
+</tbody>
+</table></div>
+<p>每一行只计连续 600 秒窗口。人脸跟踪有效期按动画帧检查。两次移开在计时结束时都没有看到人脸。复测另外记录了 <code>afterWindow</code> 的 343 帧，其中观察到最后一次恢复。合计 58 次离开、58 次恢复。每一轮模拟断开、回中、重启后再关，两条音轨与两条视频轨均 ended，回中误差均为 0。两轮复测各分钟帧间隔 P95 最高 6.2 ms。长动画帧观察器各记录 1 次事件，均未记录可归因的脚本耗时。保留长帧，不推断原因。动画帧可以多次使用同一识别结果，不能将渲染帧率当作检测帧率。</p>
+<h2 id="s25">缩小采样与错相转身<a href="#s25" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/sampling-turn.json" target="_blank" rel="noopener">完整数据</a>按后端记录。直接绘制的三角形在像素中心之外仍可能有覆盖。着色器在覆盖区内插值纹理坐标，另保留中心导数；缩小时在四个旋转网格点取色，在可能影响邻块之前收回偏移。参考 <span class="external" title="外部资料，网址见原文">Microsoft 多重采样规则</span>与 <span class="external" title="外部资料，网址见原文">WebGL 纹理过滤</span>。</p>
+<ul>
+<li><code>python test_batch_sampling.py ../.out/sample.json</code>，加 <code>--software</code> 换目录复测。三种采样器 × 24 档倍率 × 4 种旋转 × 8 个对齐位置，每端 2,304 帧。在周围全部为绿色的红色图块上取样，旧插值首次污染在 48、32、16 倍缩小处，最大 128/255。变更后两端绿色通道均为 0。</li>
+<li><code>test_batch_browser.py</code> 每端 37 组 291 帧。30 人错相转身、960 × 540、22 个时刻，AMD 最差平均通道误差从 1.314 降到 1.233 以内，Alpha 差大于 48 的像素占比从 1.0056% 降至 0.6748%。SwiftShader 最差占比 0.2659%。另用三轴头稿测 5 帧，最差平均误差小于 0.52/255。</li>
+<li><code>test_batch_parts.py</code> 每端 46 组，记录依次为人数、合批绘制次数、逐人绘制合计、同后端最大通道差。30 人转身 50 次对 171 次，差为 0。全部组差至多 1/255。</li>
+<li><code>test_atlas_browser.py --fixtures sleeve slash veil avatar banner turn watch</code>，AMD 另测指定本机头稿。预制和实时图集逐帧比较，AMD 共 384 组最大 2/255，软件共 336 组完全相等。头稿图集包摘要与工程源文件摘要分别保留。</li>
+<li><code>turnProbes</code> 依次为原采样 15 秒、四点采样改动中 15 秒、覆盖区坐标版 30 秒。30 人帧间隔 P95 分别为 6.9、23.8、6.2 ms，并行负载有差异，不能据此推断加速比例。</li>
+</ul>
+<h2 id="s26">36 组冻结长测 v9<a href="#s26" class="hash" aria-label="本节链接">#</a></h2>
+<p>本地版本 <code>9badde2</code>，Windows 11、Chrome 159、AMD Radeon 集成显卡、ANGLE D3D11，1280 × 720。每组至少 300 秒，实例分时起播。按 30 fps 的 33.33 ms 帧间隔预算，36 组达标，共 1,758,567 帧。29,283 次骨矩阵和姿态抽查最大差为零，WebGL 错误、残留宿主节点均为零。前三列为帧间隔 P95 毫秒，更新列为求值和提交的 P95 毫秒。十图块这版还使用 66 次绘制。星岚是保存后重开的独立工程。三轴头稿仅收录数值。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>试件</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">30 人平均 fps</th>
+  <th class="numeric">30 人更新</th>
+  <th class="numeric">30 人最多绘制次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-collar-v9.json" target="_blank" rel="noopener">松扣立领 collar</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.52</td>
+  <td class="numeric">3.2</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-dial-v9.json" target="_blank" rel="noopener">潮汐钟楼 dial</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">2.3</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-face-v9.json" target="_blank" rel="noopener">换瞳练习 face</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">3.0</td>
+  <td class="numeric">8</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-grip-v9.json" target="_blank" rel="noopener">蓄力换刃 grip</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">3.1</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-hair-v9.json" target="_blank" rel="noopener">发梢星坠 hair</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">1.7</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-lantern-v9.json" target="_blank" rel="noopener">星岚 lantern</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">164.60</td>
+  <td class="numeric">3.0</td>
+  <td class="numeric">28</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v9.json" target="_blank" rel="noopener">本机三轴头稿 portrait</a></td>
+  <td class="numeric">13.9</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">102.70</td>
+  <td class="numeric">12.6</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-ratio-v9.json" target="_blank" rel="noopener">包围框比例裁剪 ratio</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">164.73</td>
+  <td class="numeric">1.1</td>
+  <td class="numeric">5</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-resource-v9.json" target="_blank" rel="noopener">十图块 resource</a></td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">6.5</td>
+  <td class="numeric">6.4</td>
+  <td class="numeric">162.52</td>
+  <td class="numeric">2.4</td>
+  <td class="numeric">66</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-step-v9.json" target="_blank" rel="noopener">踏板 step</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.56</td>
+  <td class="numeric">5.1</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-v9.json" target="_blank" rel="noopener">回锋 strike</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.74</td>
+  <td class="numeric">3.3</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-window-v9.json" target="_blank" rel="noopener">镜像移动遮罩 window</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">1.1</td>
+  <td class="numeric">10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s27">A02 · 大工程的跨轨编辑<a href="#s27" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 目录执行 <code>python -X utf8 benchmark_sheet.py measurements.json</code>。比较旧版时，给 <code>--baseline</code> 指定用同一脚本的 <code>build_sheet</code> 在旧源码中生成的编辑器单页。每轮交替新旧顺序，系统同时在跑独立的硬件测试。本项仅测编辑器，时间包括等候浏览器绘制。复核操作用 <code>python -X utf8 -m unittest test_sheet_density test_timeline_sheet_browser</code>。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/sheet-density.json" target="_blank" rel="noopener">五轮数据</a>使用同一份 180 轨、43,380 键的十秒工程，固定 1320 × 850。窗口按轴向分别保留余量，展开时生成的交互点从 43,380 个降到 2,410 个。展开、三档缩放、末键点击中位数从 1388.3、761.4、881.4 ms 降到 114.2、49.8、100.9 ms。首个大跳从 48.6 增至 52.7 ms，三种跳转的合计中位数从 43.3 降到 37.1 ms。连续滚动每轮 180 步，每版 900 次定位全部命中，帧间隔 P95 的中位数为 34.3 和 18.8 ms。</p>
+<h2 id="s28">A06 · 固定辅助骨与极限屈肘<a href="#s28" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 <code>node test_elbow_auxiliary.mjs</code> 复核<a class="asset" href="../../Studio/source/studio/roadmap-evidence/elbow-auxiliary.json" target="_blank" rel="noopener">逐度结果</a>。肩部锁一个点，中线沿固定在世界空间的辅助骨刷 80%，原来的两骨仍驱动圆弧。旧版单层放开手腕后有 149 个姿态未达标，余下 430 处翻面。新版两组各 241 姿态、三层、57,840 个三角形。保护和放开腕口两组分别从 2,511 和 3,096 处翻面降至 0，均满足 4% 面积下限（容差 0.000001）。仅放开腕口时有 149 个姿态进入联合求解。锁死三点的反向三角仍须由作者处理。</p>
+<p>联合求解按静止面积归一化，使用短历史 L-BFGS 减小所有面低于阈值的损失，保留朝向原姿态的弱约束。细分点的梯度按插值权重回传。相关研究参阅 <span class="external" title="外部资料，网址见原文">LANL 的网格解缠</span>和 <span class="external" title="外部资料，网址见原文">ETH 的局部可逆映射</span>。本例自由腕口最大校正量达到 43.32 个材料单位，转动一度可移动 10.54 个单位。零翻面仍可能伴随尖角和拉伸。</p>
+<h2 id="s29">A06 · 沿主轴试刷<a href="#s29" class="hash" aria-label="本节链接">#</a></h2>
+<p>运行 <code>node --test test_weight_motion.mjs</code> 和 <code>python -X utf8 -m unittest test_weight_stroke_browser</code>。三秒袖子原稿按编辑器设定的 24 帧/秒检查含首尾的 73 个时刻，每刻 3 张网格，各 80 面。实际浏览器在绘图板上沿点 22 到 32 画笔，目标为 80% 的固定辅助骨。强笔迹先在副本上测量，不经过播放时的防翻校正。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>保留固定边</th>
+  <th class="numeric">原笔迹翻面次数</th>
+  <th class="numeric">原笔迹最低面积比</th>
+  <th>限制时刻及面号</th>
+  <th class="numeric">建议保留的改动</th>
+  <th class="numeric">复测最低比</th>
+  <th class="numeric">复测翻面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>是</td>
+  <td class="numeric">876</td>
+  <td class="numeric">−305.067%</td>
+  <td>2 秒，woven 36</td>
+  <td class="numeric">6.539%</td>
+  <td class="numeric">4.123%</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>否</td>
+  <td class="numeric">1047</td>
+  <td class="numeric">−391.954%</td>
+  <td>2 秒，woven 38</td>
+  <td class="numeric">5.182%</td>
+  <td class="numeric">4.123%</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>放开固定边时 32 号点落笔后的辅助骨为 0.0414564745。另查 1% 轻笔迹原量提交，Esc 不改工程，改姿态会取消旧建议，多片同步改动只需一次撤销。结果描述离散时刻的局部几何，未覆盖所有外轮廓自交。</p>
+<h2 id="s30">离线创作台 · 双构建断网复验<a href="#s30" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/showcase.json" target="_blank" rel="noopener">页面和工程结果</a>来自 Chrome 159 断网运行。按<a href="studio--离线创作台.html#top">构建说明</a>生成原生包和带有可选资源的版本，并对两者执行 <code>verify_showcase.py --gpu</code>。原生包 51 页 89 次访问，完整包 54 页 92 次访问。首页按 320、390、760、940、1180 像素宽度检查，全部链接目标存在。18 个工程在编辑器下载、从空白页重开、SVG 和 WebGL 2 播放，检查起点、预演时刻、70% 处、终点和回跳。参数、骨矩阵、插槽、翻面记录一致，检查时刻未见翻面。验证主动阻止页面调起设备，直播输入的实际测试请另看 X04。</p>
+<h2 id="s31">L08 / R04 / R05 · 图集与画面坐标<a href="#s31" class="hash" aria-label="本节链接">#</a></h2>
+<p>用原生 SVG 的屏幕矩阵核对 <code>preserveAspectRatio</code>。缺省、非等比和 9 种锚点各自的等比保留与填充裁切，共 20 种设置，含偏移画幅和横竖屏切换。直接检查剑尖位置角度、头盔顶点和区域命中，逐帧比对预乘颜色和覆盖率。最大坐标偏差小于 0.00003 像素，最大角度差小于 0.000002 度。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/view-fit-amd.json" target="_blank" rel="noopener">AMD</a> · <a class="asset" href="../../Studio/source/studio/roadmap-evidence/view-fit-software.json" target="_blank" rel="noopener">软件</a></p>
+<p>Phaser 3.90.0 断网使用本地角色池。保留原纹理检查，再以 816 × 600 纹理对 360 × 300 原稿检查 <code>none</code>、<code>xMaxYMin meet</code> 和 <code>xMinYMax slice</code>，镜像、相机和容器变化后逐次截屏找出标记中心。WebGL 与 Canvas 各 16 组中最大偏差 0.416 像素。两者的角色池内部均使用 WebGL 2。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/phaser-fit-amd.json" target="_blank" rel="noopener">挂点、命中和场景释放</a></p>
+<p><code>python test_atlas_browser.py capture.json --summary report.json --fixtures shade flower garb elbow</code> 复测已确认的整片发色、局部补绘后的花袖、组合穿戴和三层屈肘。两档倍率、三种采样、预乘或直通透明度、四档缩放，总计 192 次画面对照。发色页边长限制为 352，在高档位拆成 6 页。与现场生成相比，集显实测所有样本单通道差不超过 1/255，边缘平均差最大 0.00424/255。页内颜色、绘制次数和纹理字节数另行核对。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/atlas-layered-amd.json" target="_blank" rel="noopener">图集复核</a></p>
+<h2 id="s32">42 组冻结长测 v10<a href="#s32" class="hash" aria-label="本节链接">#</a></h2>
+<p>本地版本 <code>f9e5be5</code>，Windows 11、Chrome 159、AMD Radeon 集成显卡、ANGLE D3D11，1280 × 720。每组至少 300 秒，实例分时起播。按 30 fps 的 33.33 ms 帧间隔预算，39 组达标，共 1,921,660 帧。31,997 次骨矩阵和姿态抽查最大差为零，WebGL 错误、残留宿主节点均为零。前三列为帧间隔 P95 毫秒，更新列为求值和提交的 P95 毫秒。其中硬件为 13 项场景各 3 组，全部达标。硬件共 1,906,075 帧，仍有 18 个单帧超过 33.33 ms。末列为合成和主体的总绘制次数。单列的袖口软件行是 SwiftShader，3 组都超预算，延迟均出现在浏览器回调之间，30 人更新 P95 为 2.0 ms。机器上同期另有开发回归，结果用于记录当次真实负载。新加入的四个画稿和图集跨页合批尚未进入这一版。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>试件</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">30 人平均 fps</th>
+  <th class="numeric">30 人更新</th>
+  <th class="numeric">30 人最多绘制次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v10.json" target="_blank" rel="noopener">琥珀 avatar</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">1.6</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-banner-v10.json" target="_blank" rel="noopener">踏浪游鲤旗 banner</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">3.1</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-game-v10.json" target="_blank" rel="noopener">金羽 game</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">1.4</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-lantern-v10.json" target="_blank" rel="noopener">星岚 lantern</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.72</td>
+  <td class="numeric">3.0</td>
+  <td class="numeric">9</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v10.json" target="_blank" rel="noopener">本机三轴头稿 portrait</a></td>
+  <td class="numeric">13.3</td>
+  <td class="numeric">6.4</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">109.20</td>
+  <td class="numeric">11.9</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-ratio-v10.json" target="_blank" rel="noopener">包围框比例裁剪 ratio</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.52</td>
+  <td class="numeric">1.0</td>
+  <td class="numeric">5</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-resource-v10.json" target="_blank" rel="noopener">十图块 resource</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">8.6</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.74</td>
+  <td class="numeric">1.8</td>
+  <td class="numeric">18</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-sleeve-v10.json" target="_blank" rel="noopener">袖口 sleeve</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.76</td>
+  <td class="numeric">1.7</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-software-v10.json" target="_blank" rel="noopener">袖口 SwiftShader software</a></td>
+  <td class="numeric"><strong>96.6</strong></td>
+  <td class="numeric"><strong>73.5</strong></td>
+  <td class="numeric"><strong>41.9</strong></td>
+  <td class="numeric">11.25</td>
+  <td class="numeric">2.0</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-v10.json" target="_blank" rel="noopener">回锋 strike</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.73</td>
+  <td class="numeric">3.5</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-turn-v10.json" target="_blank" rel="noopener">回眸 turn</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.74</td>
+  <td class="numeric">3.8</td>
+  <td class="numeric">50</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-veil-v10.json" target="_blank" rel="noopener">发束合成 veil</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.71</td>
+  <td class="numeric">2.7</td>
+  <td class="numeric">8</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-watch-v10.json" target="_blank" rel="noopener">金羽守望 watch</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.75</td>
+  <td class="numeric">2.5</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-window-v10.json" target="_blank" rel="noopener">镜像移动遮罩 window</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">164.77</td>
+  <td class="numeric">1.0</td>
+  <td class="numeric">10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s33">L08 / R05 · 原稿混色与缩小采样<a href="#s33" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 Windows 11、Chrome 159.0.8154.113 上检查实际像素。硬件为 AMD 集显 D3D11，软件为 SwiftShader。参考 <span class="external" title="外部资料，网址见原文">W3C 合成与隔离</span>、<span class="external" title="外部资料，网址见原文">SVG 绘制顺序</span> 及 <span class="external" title="外部资料，网址见原文">GLSL ES 3.00 纹理查询</span>。</p>
+<ul>
+<li><code>test_parts_browser.py</code> 的 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/original-blends-amd.json" target="_blank" rel="noopener">集显</a> 和 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/original-blends-software.json" target="_blank" rel="noopener">软件</a> 各 246 组，六处取色对独立公式。20 × 5 × 2 组 Studio 规则，加上 46 组行内和样式表、无 ID、隔离或半透明父组等原稿情况。按 255 计，WebGL 峰差分别为 3.713、3.686，SVG 均为 3.886。整图逐像素最大通道差的平均值最差约 0.86。</li>
+<li><code>test_batch_parts.py</code> 的 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/blended-pages-amd.json" target="_blank" rel="noopener">集显</a> 和 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/blended-pages-software.json" target="_blank" rel="noopener">软件</a> 各 10 场景 58 组。涵盖 30 与 33 个实例、跨页、重叠、上下文丢失后恢复和释放。分开画的对照最大通道差为 0，交叠时为 1。</li>
+<li><a class="asset" href="../../Studio/source/studio/roadmap-evidence/shade-page-passes.json" target="_blank" rel="noopener">原稿两页合批开关</a> 从 ed8516a 分出对照，只在对照关闭跨页的连续绘片合批。30 人、1280 × 720、15 倍纹理、95,957,880 字节纹理、每帧顶点上传 264,960 字节。开、关、关、开各 10 秒，绘制次数 7、123、123、7，P95 帧间隔分别为 9.4、9.7、8.9、8.8 ms。绘制调用下降，短测的时间差很小。</li>
+<li><code>test_batch_sampling.py</code> 的 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/solid-sampling-amd.json" target="_blank" rel="noopener">集显</a> 和 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/solid-sampling-software.json" target="_blank" rel="noopener">软件</a> 各 2,304 帧查邻块串色，污染均为零。四点共用缩小层级后再单独开关纯色优化，两端各 180 帧逐字节一致。原页和预制位图中，单像素孔洞、一级色差和半透明细线都令该块保留完整采样。</li>
+<li><code>test_batch_browser.py --capture</code> 的 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/visual-layered-amd.json" target="_blank" rel="noopener">集显</a> 和 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/visual-layered-software.json" target="_blank" rel="noopener">软件</a> 各 45 组 341 帧。与 SVG 对照，各自最差帧 MAE 1.470、1.276，最大通道差超过 48 的像素占比最高 1.314%、0.973%，Alpha 大差最高 0.675%、0.309%。沿用小于 2、2.5%、1% 三条限制。两套命令使用各自的输出路径，软件端追加 <code>--software</code>。</li>
+</ul>
+<h2 id="s34">A08 / S06 · 帧间运动、瞬移与换向<a href="#s34" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/bone-bake-subframes.json" target="_blank" rel="noopener">十秒披风的四组数据</a>使用相同原稿、九骨、同一播放区间及 0.04 的容差。30 fps 下原 301 个输出时刻依然有用。若在 8.01 秒把髋从 207 瞬移至 95，并在 8.01、8.02 秒复位三组披风物理，单按整帧记录会在 8.00 到 8.0333 秒之间引入大幅滑动。参考 <span class="external" title="外部资料，网址见原文">Autodesk 的子帧烘焙与容差</span>及 <span class="external" title="外部资料，网址见原文">Spine 的物理复位</span>。</p>
+<p>烘焙后 JSON 重开，停用原约束、控制骨驱动、摆链、主轴参数和属性轨道。在 960 Hz 的 9,601 个时刻及两个复位动作的前一微秒、当刻、后一微秒，检查九骨根部、骨端和等长侧轴，并比对原摆链输出参数。加密组以 480 Hz 检查，另取输出帧、源键和阶跃两侧，按容差的 75% 减键。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>记录方式</th>
+  <th class="numeric">骨键数</th>
+  <th class="numeric">9,607 次检查的峰差</th>
+  <th class="numeric">超 0.04 次数</th>
+  <th class="numeric">摆链参数峰差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>世界，按帧</td>
+  <td class="numeric">652</td>
+  <td class="numeric">79.112916</td>
+  <td class="numeric">2,247</td>
+  <td class="numeric">0.085393</td>
+</tr>
+<tr>
+  <td>世界，加密</td>
+  <td class="numeric">1,894</td>
+  <td class="numeric">0.033576</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0.029981</td>
+</tr>
+<tr>
+  <td>局部，按帧</td>
+  <td class="numeric">1,278</td>
+  <td class="numeric">79.111200</td>
+  <td class="numeric">2,258</td>
+  <td class="numeric">0.085393</td>
+</tr>
+<tr>
+  <td>局部，加密</td>
+  <td class="numeric">4,122</td>
+  <td class="numeric">0.033576</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0.029981</td>
+</tr>
+</tbody>
+</table></div>
+<p>加密组六个复位检查点的峰差小于 1.2 × 10⁻¹³。另用 0.85 权重的 IK 方向片段测试线性和正弦淡变，按实际有效权重查离散开关。线性进入的前一千万分之一秒，原错误为 58.904 个源单位，修正后进入、退出两侧和当刻骨矩阵均一致。使用 <code>node verify_bake_grid.mjs 输出.json</code>、<code>node --test test_bake_grid.mjs test_studio_final_pose.mjs</code> 和 <code>python -m unittest test_bone_physics_browser</code> 复测。独立录制文件保留实际已有时刻。</p>
+<h2 id="s35">R05 · 独立线程与共享画布<a href="#s35" class="hash" aria-label="本节链接">#</a></h2>
+<p>使用 <code>d047e5d</code>、Chrome 159.0.8154.113 在本机离线打开 SDK。同步和并行端各创建一个独立 WebGL 2 上下文，保持视口、演员矩形与相位一致。两套画布直接读回完整 RGBA。还用屏幕挂点、骨矩阵、活动骨、翻面索引、换装、事件和时间戳逐项比较。渲染正确性与帧间隔分别验收。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/parallel-frames-v1.json" target="_blank" rel="noopener">双后端逐例报告与引用回收</a>包含 31 个公开案例、两份个人工程的摘要及采样计数。两份工程各测 1、10、30 人。个人原稿与图像不随报告提供。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>后端</th>
+  <th class="numeric">组合</th>
+  <th class="numeric">536 × 318 整帧</th>
+  <th class="numeric">角色对照</th>
+  <th class="numeric">事件</th>
+  <th class="numeric">最大通道差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AMD D3D11</td>
+  <td class="numeric">37</td>
+  <td class="numeric">398</td>
+  <td class="numeric">2,193</td>
+  <td class="numeric">108</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>SwiftShader</td>
+  <td class="numeric">37</td>
+  <td class="numeric">398</td>
+  <td class="numeric">2,193</td>
+  <td class="numeric">108</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>test_batch_parallel.py</code> 使用 3 个线程测公开案例，另以 <code>--workers 4 --counts 1 10 30 --project 工程路径</code> 测两份用户稿。加 <code>--software</code> 复测软件路径。覆盖交替移除和添加演员、重复提交拦截、求值时销毁及两端同步丢失和恢复显卡上下文。离屏纹理池取历史最大使用量，恢复前和恢复后分别比较两端显存统计。</li>
+<li><code>test_sdk_lifecycle.py</code> 的 SVG、同步、并行各 500 个实例，跟踪 1,510、530、530 个弱引用，回收后均为零。<code>test_sdk_screen.py</code> 使用独立 HTML 锚点核对双层阴影树、非整数缩放、倾斜和镜像。同步与并行的最大屏幕误差均约 0.0265 px，反算约 0.0364 源单位，角度误差小于 0.0102°，6 次命中均通过。</li>
+<li><code>test_workspace_export.py</code> 对照编辑器下载和 CLI，148 个 SDK 文件、交互、分场和直播页字节一致。断网切换同步、并行、采样与实例数。另用本机同源 HTTP 加载导出的独立模块，10 人 7 帧共 69 次角色对照，通道峰差 0。</li>
+</ul>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/parallel-short-v1.json" target="_blank" rel="noopener">白羽全身稿四轮短测</a>按 SDK 文件摘要区分，1280 × 720、独立相位，使用本机 AMD 集显。每轮的耗时和超预算帧均保留。表中为帧间隔 P95，单位毫秒，空格表示该轮未测。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th class="numeric">每组时长</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">30 人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原动态眼部数组</td>
+  <td class="numeric">16 秒</td>
+  <td class="numeric">7.3</td>
+  <td class="numeric">23.3</td>
+  <td class="numeric">64.0</td>
+</tr>
+<tr>
+  <td>显卡内复制更新层</td>
+  <td class="numeric">16 秒</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">20.2</td>
+  <td class="numeric">53.0</td>
+</tr>
+<tr>
+  <td>四线程首版</td>
+  <td class="numeric">24 秒</td>
+  <td class="numeric">19.6</td>
+  <td class="numeric">16.4</td>
+  <td class="numeric">57.3</td>
+</tr>
+<tr>
+  <td>四线程统一提交</td>
+  <td class="numeric">78 秒</td>
+  <td class="numeric"></td>
+  <td class="numeric"></td>
+  <td class="numeric">41.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>30 人最后一轮 2,644 帧、平均 33.89 fps。431 帧超出 33.33 ms，未通过 P95 门槛。较轻负载下同步路径开销可能更低。每轮都另行重放输入间隔，姿态和骨矩阵最大误差为零。短测与冻结版五分钟结果分开，未将同一台机器可变负载下的差异全部归因于实现。</p>
+<h2 id="s36">2026-12-26 · A08 / X04 · 两份工程的试播动作回编<a href="#s36" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/stream-takes.json" target="_blank" rel="noopener">原始统计和抽查时刻</a>只含文件指纹和数值。实稿与动作留在本机。测试使用 Chrome 离线直播台、WebGL 2 和内置示范动作，禁止访问摄像头与麦克风。在渲染原频率下按 30 Hz 上限留取实际姿态，最后保留停止时刻。白羽的 17 个目标含两个常量，三轴头的 7 个均有变化。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>工程指纹前八位</th>
+  <th class="numeric">时长（秒）</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">最长间隔（毫秒）</th>
+  <th class="numeric">录制值 → 线性键</th>
+  <th class="numeric">逐点最大绝对差</th>
+  <th class="numeric">编辑器抽查峰差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>de5554e8</td>
+  <td class="numeric">600.1079</td>
+  <td class="numeric">17,979</td>
+  <td class="numeric">230.6</td>
+  <td class="numeric">305,643 → 155,119</td>
+  <td class="numeric">0.00099994</td>
+  <td class="numeric">0.00097226</td>
+</tr>
+<tr>
+  <td>00a5a5a2</td>
+  <td class="numeric">15.0391</td>
+  <td class="numeric">451</td>
+  <td class="numeric">66.7</td>
+  <td class="numeric">3,157 → 2,033</td>
+  <td class="numeric">0.00099442</td>
+  <td class="numeric">0.00098665</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一份与多实例长测同时执行。采样有停顿，文件中存储实际时间，未补造中间样本。比较只覆盖采集到的数值。试放不改修订号，应用覆盖后第一份主轴从 24 秒延长至录制末尾，第二份保留原来 30 秒。重新下载、撤销、离线重开后逐一对比回放姿态。覆盖层结束点处于主轴内部时，结束时刻归给底层，因此第二份回放抽查 6 点，第一份含末帧共 7 点。</p>
+<p>自备工程及对应的直播预设，两个输出目录均需使用新名称。可用 <code>python -B -X utf8 test_stream_take.py model.svgrig.json take --profile settings.json --seconds 600</code> 生成动作，再用 <code>python -B -X utf8 verify_recorded_take.py model.svgrig.json take/take.json check</code> 核验。两项脚本无需设备权限。</p>
+<h2 id="s37">2026-12-26 · 双稿定位刚性支点<a href="#s37" class="hash" aria-label="本节链接">#</a></h2>
+<p>在<a href="studio--roadmap-evidence--pin-window--README.html#top">原有七组</a>中，从登记支点生成旋转 −13.25° 的第二稿。测试用浏览器原生矩阵折回局部坐标，保留 8 位小数。求解器只接触两份静态 SVG 和画幅，自行确定移动绘片、旋转轴和角度。原有归属类别仅用于后续建模。再使用 ±6° 的登记曲线，按长边 1,024 像素、每秒 24 帧播放含首尾的两秒动作。</p>
+<ul>
+<li><a class="asset" href="../../Studio/source/studio/roadmap-evidence/pose-axis.json" target="_blank" rel="noopener">23 份历史原稿</a>均选中登记绘片，支点最大距离为 0.000050005 个根坐标单位，角度误差低于 0.000000072°。1,127 对画面最大通道差为 8/255，超出 8/255 的像素数为 0，所有样例满足原来的局部动作评分。</li>
+<li><a class="asset" href="../../Studio/source/studio/roadmap-evidence/pose-group.json" target="_blank" rel="noopener">跨组联动</a>用同一个按钮从空选区寻找衣片和扣件。两件之间和最前方各有一个静止件。转角 −32.5°，新参数范围 ±33°，另以 ±20° 的动作与两种原生变换对照 49 帧，逐像素一致。含文件迟到、错误稿、不兼容图形保轴和手机窗口回读。</li>
+<li>初测 13/23。十份 Inkscape 视图信息曾被当成绘片，修复后重测全组。历史测试均使用合成的第二稿，不能推算单图自动建骨、未知作者的识别率或实际修正工时。操作、复测和算法限制见<a href="studio--structure.html#s6">双稿求轴</a>。</li>
+</ul>
+<h2 id="s38">2026-12-26 · 并行舞台连续存储与笔触输出<a href="#s38" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/shared-points-short.json" target="_blank" rel="noopener">四轮间隔记录</a>采用 b9befe8 临时 SDK、浏览器独立页面和 30 个错相实例，按 A/B/C、C/B/A 交替，4 个线程，每页预热 32 帧后每次测量舍弃 3 帧，保留 110 帧。每种方式 440 帧。白羽工程指纹见数据。原来逐点拆包、普通网格直读、再合并重复笔触的中位数分别为 26.3、24.2、22.4 毫秒，P95 为 31.4、30.1、28.4 毫秒。混合负载下的定帧步长实验，仅用于决定实现，不计作 300 秒稳定基线。</p>
+<p><code>test_batch_buffer.mjs</code> 逐点独立计算笔触和角色矩阵。另在 <code>test_batch_parallel.py</code> 中通过真实转移缓冲后暂缓消息交付，模拟下一帧未到便恢复上下文，要求本帧在恢复事件内就与同步画布一致。</p>
+<h3 id="s39">并行传输进行中的上下文丢失<a href="#s39" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/parallel-frames-v2.json" target="_blank" rel="noopener">9f1efd8 双后端逐例与回收</a>使用上文相同命令。额外在工作线程已取得下一帧缓冲、主线程还没收到返回值时触发丢失和恢复。恢复回调内立即比较最后一帧，再放行新帧。集显与软件各 37 组、398 帧、2,193 次角色对照及 108 个事件，峰差 0。SVG、同步和并行各销毁 500 个实例，垃圾回收后 2,570 个弱引用无存活。</p>
+<h3 id="s40">双后端整套画面与透明图集<a href="#s40" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/gpu-images-v13.json" target="_blank" rel="noopener">两版和两种后端的逐场景数据</a>包括 b9befe8 和 9f1efd8。每种组合运行 <code>test_batch_browser.py --capture</code> 共 51 组 403 帧，集显与软件后端的整幅平均绝对差峰值分别为 1.470 和 1.276 以内。均通过原有的颜色和透明度检查。</p>
+<p>每种组合另跑 <code>test_batch_parts.py</code> 的 88 次分组与独立绘制，最大通道差 1，恢复上下文 15 次。<code>test_parts_browser.py</code> 检查 246 个合成状态。<code>test_batch_sampling.py</code> 以三种采样器各对照 768 帧，另测 180 帧纯色内部，峰差 0。</p>
+<p><code>test_atlas_browser.py</code> 按两种透明存储、两级倍率与三种采样器导出和加载。两份本机个人稿每份 48 帧，集显峰差 2，软件峰差 0。早期版本 1bf3f60 的阴影、花袖、换装和屈肘四份独立样例每个后端 192 帧，集显峰差 1，软件峰差 0。记录只包含工程摘要与统计，不随库分发个人画稿。</p>
+<h3 id="s41">分层眼睛的共享绘片<a href="#s41" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/eye-paints.json" target="_blank" rel="noopener">画面、上传和并行结果</a>。用 <code>test_batch_browser.py --capture</code> 对照眼白、瞳孔、高光、闭眼漏色和前景遮挡。每个后端各 1 与 30 人、各 17 帧。集显在 960 × 540 的 30 人纹理估算由 365,202,252 降至 28,176,652 字节，最大整帧平均差由 0.61048 到 0.61637 以内，未改变验收阈值。</p>
+<p><code>test_batch_parts.py</code> 直接记录两人首次、静止、仅第二人更新、全部释放的控制数据，三种采样器和两种后端分别为 512、0、256、0 字节。另测小容量回退、独立合成和真实上下文恢复。分开的绘片使用程序内静态数组与顶点和片元参数，合在一个绘图组的眼睛仍可逐实例画入离屏页。</p>
+<p><code>test_batch_parallel.py --workers 4 --counts 1 10 30 --fixtures eyes face</code>，再分别加 <code>--project</code> 测两份本机角色。集显和软件各 12 组、156 帧、2,120 次角色对照，逐像素一致。并行对照使用清理重复状态前的版本，其后重跑三种采样、画面和释放测试。</p>
+<h3 id="s42">多人局部交叉绘序<a href="#s42" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/local-crossing-gpu.json" target="_blank" rel="noopener">局部交换实测</a>中，硬件和软件分别对照 28 帧矩形、带孔曲线与叠加色块，98 帧原稿，12 组独立分层和 20 帧双工作线程。两个后端的单线程及双工作线程逐通道差 0。AMD 集显，30 个错相实例单独绘制时，发束 145 次、曲线区 228 次，合批为 7 次、11 次。重叠窗口仍保持顺序，合成与分开读取再合并最大差 1 级。以保护半透明覆盖为先，分区重叠时用遮罩并集，参数区间互斥的矩形使用四角直接裁剪。</p>
+<p>以 1024 × 768 实播开发原画，24 fps 共 49 帧，两版共同绘面和独立绘片最大整帧 MAE 分别为 0.22655、0.21296 以内。同一集显把矩形改为直接裁剪后，绘制 10 次降至 6 次，纹理从 35,823,612、53,372,712 字节降至 23,152,832、30,054,832 字节。独立绘片在软件后端再做普通及预乘图集预编译对照，最大差 0。</p>
+<h3 id="s43">局部渐变遮挡与全图回归<a href="#s43" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/local-matte-gpu.json" target="_blank" rel="noopener">遮挡回归</a>对照前景透明度 65%、表面透明度 72% 的交点。参数从中立走到两侧极值再返回，在每个交点上用实际权重独立计算透明度，允许差 2 级。两种后端各用 28 帧核对刚性表面、正负深度和同层发束摆动，另测 12 组独立合成和 20 帧双工作线程。集显和软件端大色差像素峰值均低于 0.11%。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/gpu-images-v15.json" target="_blank" rel="noopener">版本 55f1cf6 的全图回归</a>在此前局部绘序版本冻结后运行。两种后端分别通过 51 组 403 帧、15 种合成的 88 次比较、246 处局部读数及三类采样。独立合成的单通道峰差 1 级，15 组均恢复上下文。两份本机工程每种后端各取 12 档共 48 帧，原始图像与源码留在本机。</p>
+<h3 id="s44">93 组冻结长测 v11<a href="#s44" class="hash" aria-label="本节链接">#</a></h3>
+<p>快照 <code>1bf3f60</code>，2026-12-24 与 12-26 分两次完成。同一台 Windows 11 电脑、Chrome 159、1280 × 720，实例动作错开。每个数量单独运行至少 300 秒，P95 帧间隔不超过 33.33 ms 计为达到 30 fps 预算。AMD 集成显卡 ANGLE D3D11 为 85/90，软件后端同一份袖子 3/3。总计 4,141,687 帧，其中 32,285 帧超预算。68,976 次对照的姿态与矩阵差异为 0，各组未报告 GL 错误或释放后残留节点。</p>
+<p>各组含独立原始记录。cape 的 30 人与后两档跨两次试跑，工程、SDK、浏览器、设备与启动参数字段相同。lantern 为星岚九格头稿，portrait 为本机绯翼三轴头稿。加粗项超预算。测试期间同时有开发与浏览器负载，不能把此次测量当成空闲机器性能。后续复测单列，保留这五项的失败。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>场景与版本</th>
+  <th class="numeric">1 人 P95 ms</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">对照</th>
+  <th class="numeric">超时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v11.json" target="_blank" rel="noopener">avatar v11</a></td>
+  <td class="numeric">9.9</td>
+  <td class="numeric">10.2</td>
+  <td class="numeric">8.2</td>
+  <td class="numeric">126905</td>
+  <td class="numeric">2113</td>
+  <td class="numeric">1895</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-banner-v11.json" target="_blank" rel="noopener">banner v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">146263</td>
+  <td class="numeric">2436</td>
+  <td class="numeric">80</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-cape-v11.json" target="_blank" rel="noopener">cape v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148195</td>
+  <td class="numeric">2468</td>
+  <td class="numeric">5</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-collar-v11.json" target="_blank" rel="noopener">collar v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148105</td>
+  <td class="numeric">2467</td>
+  <td class="numeric">3</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-cut-v11.json" target="_blank" rel="noopener">cut v11</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">15.5</td>
+  <td class="numeric">10.4</td>
+  <td class="numeric">128148</td>
+  <td class="numeric">2135</td>
+  <td class="numeric">27</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-dial-v11.json" target="_blank" rel="noopener">dial v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148168</td>
+  <td class="numeric">2468</td>
+  <td class="numeric">3</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-elbow-v11.json" target="_blank" rel="noopener">elbow v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">8.4</td>
+  <td class="numeric">146093</td>
+  <td class="numeric">2433</td>
+  <td class="numeric">6</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-face-v11.json" target="_blank" rel="noopener">face v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">146537</td>
+  <td class="numeric">2441</td>
+  <td class="numeric">213</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-flip-v11.json" target="_blank" rel="noopener">flip v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">146722</td>
+  <td class="numeric">2444</td>
+  <td class="numeric">161</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-flower-v11.json" target="_blank" rel="noopener">flower v11</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148277</td>
+  <td class="numeric">2469</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-game-v11.json" target="_blank" rel="noopener">game v11</a></td>
+  <td class="numeric">6.7</td>
+  <td class="numeric">7.1</td>
+  <td class="numeric">7.6</td>
+  <td class="numeric">143794</td>
+  <td class="numeric">2395</td>
+  <td class="numeric">238</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-garb-v11.json" target="_blank" rel="noopener">garb v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">7.6</td>
+  <td class="numeric">138312</td>
+  <td class="numeric">2304</td>
+  <td class="numeric">1260</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-gate-v11.json" target="_blank" rel="noopener">gate v11</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148092</td>
+  <td class="numeric">2466</td>
+  <td class="numeric">8</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-grip-v11.json" target="_blank" rel="noopener">grip v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148256</td>
+  <td class="numeric">2469</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-hair-v11.json" target="_blank" rel="noopener">hair v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148250</td>
+  <td class="numeric">2469</td>
+  <td class="numeric">2</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-lantern-v11.json" target="_blank" rel="noopener">lantern v11</a></td>
+  <td class="numeric">22.1</td>
+  <td class="numeric">32.4</td>
+  <td class="numeric"><strong>127.7</strong></td>
+  <td class="numeric">83718</td>
+  <td class="numeric">1394</td>
+  <td class="numeric">5880</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v11.json" target="_blank" rel="noopener">portrait v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">12.9</td>
+  <td class="numeric"><strong>38.5</strong></td>
+  <td class="numeric">109639</td>
+  <td class="numeric">1825</td>
+  <td class="numeric">3399</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-projection-v11.json" target="_blank" rel="noopener">projection v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.5</td>
+  <td class="numeric">133325</td>
+  <td class="numeric">2220</td>
+  <td class="numeric">1729</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-ratio-v11.json" target="_blank" rel="noopener">ratio v11</a></td>
+  <td class="numeric">6.8</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">140408</td>
+  <td class="numeric">2338</td>
+  <td class="numeric">946</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-resource-v11.json" target="_blank" rel="noopener">resource v11</a></td>
+  <td class="numeric">24.3</td>
+  <td class="numeric"><strong>68.4</strong></td>
+  <td class="numeric">24.2</td>
+  <td class="numeric">81524</td>
+  <td class="numeric">1357</td>
+  <td class="numeric">5603</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-river-v11.json" target="_blank" rel="noopener">river v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148248</td>
+  <td class="numeric">2469</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-shade-v11.json" target="_blank" rel="noopener">shade v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">10.3</td>
+  <td class="numeric">135279</td>
+  <td class="numeric">2253</td>
+  <td class="numeric">3</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-slash-v11.json" target="_blank" rel="noopener">slash v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">148064</td>
+  <td class="numeric">2466</td>
+  <td class="numeric">7</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-sleeve-v11.json" target="_blank" rel="noopener">sleeve v11</a></td>
+  <td class="numeric">7.4</td>
+  <td class="numeric">6.9</td>
+  <td class="numeric">6.8</td>
+  <td class="numeric">145928</td>
+  <td class="numeric">2430</td>
+  <td class="numeric">90</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-software-v11.json" target="_blank" rel="noopener">software v11</a></td>
+  <td class="numeric">22.6</td>
+  <td class="numeric">23.5</td>
+  <td class="numeric">29.1</td>
+  <td class="numeric">39743</td>
+  <td class="numeric">662</td>
+  <td class="numeric">7</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-step-v11.json" target="_blank" rel="noopener">step v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148274</td>
+  <td class="numeric">2469</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-v11.json" target="_blank" rel="noopener">strike v11</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric"><strong>42.5</strong></td>
+  <td class="numeric">113260</td>
+  <td class="numeric">1886</td>
+  <td class="numeric">5814</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-turn-v11.json" target="_blank" rel="noopener">turn v11</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">148034</td>
+  <td class="numeric">2466</td>
+  <td class="numeric">6</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-veil-v11.json" target="_blank" rel="noopener">veil v11</a></td>
+  <td class="numeric">6.5</td>
+  <td class="numeric">6.4</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">146663</td>
+  <td class="numeric">2443</td>
+  <td class="numeric">137</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-watch-v11.json" target="_blank" rel="noopener">watch v11</a></td>
+  <td class="numeric"><strong>36.4</strong></td>
+  <td class="numeric">7.1</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">112232</td>
+  <td class="numeric">1869</td>
+  <td class="numeric">4734</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-window-v11.json" target="_blank" rel="noopener">window v11</a></td>
+  <td class="numeric">6.7</td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">147231</td>
+  <td class="numeric">2452</td>
+  <td class="numeric">29</td>
+</tr>
+</tbody>
+</table></div>
+<p>其余内置样例使用 <code>python -B -X utf8 benchmark_batch.py 输出.json --fixture strike --counts 30 10 1</code>，将 strike 换成场景名。software 使用 <code>--fixture sleeve --software</code>，两份独立工程用 <code>--project</code> 替代 <code>--fixture</code>。原始记录中的 modelSHA256 与 sdkHTML 用于核对实际输入和构建。</p>
+<h3 id="s45">同版五组复测 v11<a href="#s45" class="hash" aria-label="本节链接">#</a></h3>
+<p>仅复测前表超预算的 5 档。2026-12-26 10:05 至 10:30 UTC，快照 <code>1bf3f60</code>。逐一比较了工程和 SDK 哈希、Chrome、启动参数、硬件等所有非采样字段，以及采样内的显卡标识。各项一致。复测期间暂停团队的并行浏览器与重负载批测试，保留日常开发和机器上的其他活动。</p>
+<p>原先的星岚 30 人、绯翼 30 人、resource 10 人、strike 30 人、watch 1 人 P95 依次为 127.7、38.5、68.4、42.5、36.4 ms。本次 212,612 帧有 1,240 帧超预算。5 档 P95 均在预算内，3,540 次姿态和矩阵抽查差为 0，无 GL 错误及残留节点。只对同机并发环境变化提供观察，不能归因于算法提速，也不保证其他机器的帧率。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>场景与版本</th>
+  <th class="numeric">1 人 P95 ms</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">对照</th>
+  <th class="numeric">超时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-lantern-v11-idle.json" target="_blank" rel="noopener">lantern v11-idle</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">45119</td>
+  <td class="numeric">751</td>
+  <td class="numeric">510</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-portrait-v11-idle.json" target="_blank" rel="noopener">portrait v11-idle</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">21.8</td>
+  <td class="numeric">21115</td>
+  <td class="numeric">351</td>
+  <td class="numeric">641</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-resource-v11-idle.json" target="_blank" rel="noopener">resource v11-idle</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">7.2</td>
+  <td class="numeric">—</td>
+  <td class="numeric">48232</td>
+  <td class="numeric">803</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-strike-v11-idle.json" target="_blank" rel="noopener">strike v11-idle</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">49039</td>
+  <td class="numeric">817</td>
+  <td class="numeric">48</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-watch-v11-idle.json" target="_blank" rel="noopener">watch v11-idle</a></td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">49107</td>
+  <td class="numeric">818</td>
+  <td class="numeric">40</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s46">眼睛贴图和两个整稿的五分钟复测<a href="#s46" class="hash" aria-label="本节链接">#</a></h3>
+<p>v13 对应 <code>9f1efd8</code>，v14 对应 <code>a22fcfc</code>。Windows 11、AMD 集显、Chrome 159、ANGLE D3D11、1280 × 720，各实例错开动作。每个数量单独运行至少 300 秒，以帧间隔的 P95 不超过 33.33 ms 为 30 fps 预算。加粗的样本超预算，破折号表示未测。对照列按帧抽查姿势与矩阵，超时列为各档超过单帧预算的总次数。测量期间有其他任务并发，两轮系统负载不同，结果不作为严格隔离的提速倍数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>场景与版本</th>
+  <th class="numeric">1 人 P95 ms</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">对照</th>
+  <th class="numeric">超时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-eyes-v13.json" target="_blank" rel="noopener">eyes v13</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric"><strong>41.2</strong></td>
+  <td class="numeric"><strong>116.6</strong></td>
+  <td class="numeric">61348</td>
+  <td class="numeric">1022</td>
+  <td class="numeric">5910</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-snow-p4-v13.json" target="_blank" rel="noopener">snow-p4 v13</a></td>
+  <td class="numeric">9.1</td>
+  <td class="numeric">27.3</td>
+  <td class="numeric"><strong>61.0</strong></td>
+  <td class="numeric">71822</td>
+  <td class="numeric">1195</td>
+  <td class="numeric">6556</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-snow-v13.json" target="_blank" rel="noopener">snow v13</a></td>
+  <td class="numeric">24.6</td>
+  <td class="numeric"><strong>44.8</strong></td>
+  <td class="numeric">—</td>
+  <td class="numeric">43368</td>
+  <td class="numeric">722</td>
+  <td class="numeric">2422</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-trails-v13.json" target="_blank" rel="noopener">trails v13</a></td>
+  <td class="numeric">6.7</td>
+  <td class="numeric">6.8</td>
+  <td class="numeric">6.5</td>
+  <td class="numeric">147186</td>
+  <td class="numeric">2452</td>
+  <td class="numeric">33</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-warped-v13.json" target="_blank" rel="noopener">warped v13</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.6</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">140587</td>
+  <td class="numeric">2341</td>
+  <td class="numeric">911</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-v13.json" target="_blank" rel="noopener">wing v13</a></td>
+  <td class="numeric">7.6</td>
+  <td class="numeric">16.7</td>
+  <td class="numeric">33.3</td>
+  <td class="numeric">93514</td>
+  <td class="numeric">1557</td>
+  <td class="numeric">875</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-eyes-v14.json" target="_blank" rel="noopener">eyes v14</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">6.9</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">139397</td>
+  <td class="numeric">2322</td>
+  <td class="numeric">1222</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-snow-p4-v14.json" target="_blank" rel="noopener">snow-p4 v14</a></td>
+  <td class="numeric">9.9</td>
+  <td class="numeric">14.6</td>
+  <td class="numeric">30.1</td>
+  <td class="numeric">89140</td>
+  <td class="numeric">1484</td>
+  <td class="numeric">410</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-v14.json" target="_blank" rel="noopener">wing v14</a></td>
+  <td class="numeric">8.2</td>
+  <td class="numeric">16.5</td>
+  <td class="numeric">31.3</td>
+  <td class="numeric">93503</td>
+  <td class="numeric">1557</td>
+  <td class="numeric">788</td>
+</tr>
+</tbody>
+</table></div>
+<p>v13 共 17 组 557,825 帧，4 组 P95 超预算。v14 共 9 组 322,040 帧，均在预算内，仍有 2,420 次单帧超时。14,652 次抽查的姿势和矩阵偏差均为零，无 GL 错误，退出后未残留挂载节点。</p>
+<p><strong>eyes</strong> 为动态虹膜与眼睑。30 实例用同一份模型，贴图占用由 636,822,800 降到 50,348,752 字节，v14 的眼睛控制数据为 7,680 字节。<strong>warped</strong> 与 <strong>trails</strong> 用来检查形变和多图层合批。<strong>wing</strong> 是本机三轴头像。<strong>snow</strong> 与 <strong>snow-p4</strong> 分别用主线程及四个独立工作线程求解本机全身模型。整稿只保留内容摘要和统计数据。v14 的三轴头与全身 30 人 P95 分别为 31.3 和 30.1 ms，仍靠近预算。</p>
+<p>复核时使用 <code>benchmark_batch.py</code>，传入对应的样例或自有工程，沿用默认错相，指定 <code>--counts 30 10 1 --seconds 300</code>，白羽并行组再加 <code>--workers 4</code>。SDK 文档摘要、硬件后端、帧数、延迟、显存和进程峰值见每行链接。</p>
+<h2 id="s47">暂缓其他浏览器和重测试后的同版复测 v14<a href="#s47" class="hash" aria-label="本节链接">#</a></h2>
+<p>再次冻结在 <code>a22fcfc</code>。白羽用四条 Worker，绯翼用同步合批。逐项比对原始报告头、SDK 文件摘要和实际图形后端，两边一致。各组在同机串行 300 秒，P95 列为毫秒。暂缓的是本项目的其他浏览器与重型测试，未控制整机调度和外部活动。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>整稿</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">实测帧数</th>
+  <th class="numeric">姿态与矩阵抽样</th>
+  <th class="numeric">单帧超预算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-snow-p4-v14-idle.json" target="_blank" rel="noopener">snow-p4 v14-idle</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">10.6</td>
+  <td class="numeric"><strong>53.6</strong></td>
+  <td class="numeric">99802</td>
+  <td class="numeric">1662</td>
+  <td class="numeric">3826</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-v14-idle.json" target="_blank" rel="noopener">wing v14-idle</a></td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">8.3</td>
+  <td class="numeric">15.3</td>
+  <td class="numeric">125806</td>
+  <td class="numeric">2096</td>
+  <td class="numeric">26</td>
+</tr>
+</tbody>
+</table></div>
+<p>本轮 6 组 225,608 帧，3,758 次对照均为零差。没有 GL 报错或残留节点。共 3,852 帧超过 33.33 ms。绯翼 30 人 P95 从 31.3 降至 15.3 ms，白羽同期从 30.1 升至 53.6 ms，未达标。白羽 30 人更新耗时的 P95 为 46.0 ms，3,511 次超时里有 2,740 次上一帧的更新本身已超预算。这个计时包括等待 Worker、求值、裁剪和提交，不能单凭它判定瓶颈。保留两轮结果。</p>
+<h2 id="s48">R03 与 R05 · SVG 路径约束<a href="#s48" class="hash" aria-label="本节链接">#</a></h2>
+<p>沿父骨运动的原稿路径分别在 SVG、无界面 SDK、合批和独立 Worker 实例中复测。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/moving-guides.json" target="_blank" rel="noopener">硬件与软件两组数据</a>各 8 个错序时刻。无界面和同步合批的世界矩阵相同，和浏览器 SVG 的矩阵元素最大差低于 0.000001。两种后端与 SVG 的最坏单帧平均差分别为 0.174 和 0.135 个色阶以内。各以四人两线程测 9 帧、35 次角色对照，经过画布丢失与恢复，和同步画布逐通道相同。</p>
+<p>在 <code>studio</code> 运行 <code>python test_batch_guides.py 新目录</code>，另一次加 <code>--software</code>。无法独立解析几何坐标的样式不在此范围。</p>
+<h2 id="s49">R05 · 独立时钟和同表主轴通道<a href="#s49" class="hash" aria-label="本节链接">#</a></h2>
+<p>SDK 只在载入不可变模型时拆出姿势底值。时间、插值曲线及浮点精度一致的主轴通道共用一次关键段搜索。循环角度、越界限制和数值仍逐通道处理。新工作区播放和用户编辑的文档互相隔离。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/master-clock.json" target="_blank" rel="noopener">独立求值原始数据</a>使用 9ce0844 为基准。取原生 SDK 工作线程初始化时传入的模型和画幅测量，在不同 Node 进程中复用 <code>batch-worker.mjs</code> 的收发入口，跳过跨线程通信与绘制。每批 8 个错相实例，预热 90 帧，白羽每轮取 280 次更新，绯翼取 560 次。6 轮交替先后次序，逐轮 P50 的中位数分别由 3.778 降至 3.476 ms、0.924 降至 0.913 ms。绯翼差值很小。不能由此推算整屏帧率。</p>
+<p>另在同一进程给两版传入相同的不等步长，共 10,880 个角色帧，表面缓冲 52,716,800 个 Float64 逐字节一致，观察结果序列化后相同。同进程计时中白羽候选为基线的 1.102 倍，相同代码对照也达 1.130 倍，因此同时保留独立进程测量。可用 <code>node --test test_studio_runtime.mjs</code> 复核同表通道、相同时间不同曲线、浮点键和循环端点。</p>
+<h2 id="s50">A06 · 密集网格的材料逆映射<a href="#s50" class="hash" aria-label="本节链接">#</a></h2>
+<p><span class="external" title="外部资料，网址见原文">分离轴投影</span>用来判断两个三角形是否穿过彼此。改动将三条边的法向量和本面的区间按面计算一次，仍检查邻面投影和相切点对应的原画位置。交叉但无内含顶点、同一点对应两套材料和退化三角形继续拒绝，详见 <code>test_exposure_mesh.mjs</code>。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/inverse-cost.json" target="_blank" rel="noopener">本地试验</a>取 <span class="external" title="外部资料，网址见原文">hotta 舞者</span>的 24 × 32 格、1,536 个三角形。对同一组 195 个变形网格交替调用 9ce0844 和新版 <code>inverseSurfaceMap</code> 三轮，整组中位耗时从 8,339 降到 1,073 毫秒。另取 30,000 组异向、随机旋转、跨尺度和紧邻样本，成功或错误类型与原版一致。只统计逆向检查，不含渲染、播放、封装和命令行开销。</p>
+<h2 id="s51">三十人同屏并行复测 v15<a href="#s51" class="hash" aria-label="本节链接">#</a></h2>
+<p>冻结 <code>18a5c2b</code>，Chrome 通过 ANGLE D3D11 使用本机 AMD 集显，1280 × 720。每次在新的浏览器里运行 300 秒，只测三十人错相整稿。白羽依次使用四条、六条 Worker，绯翼用同步合批。期间本机另有制作和浏览器回归在运行。下表为帧间隔 P95，单位毫秒，破折号表示本轮没有采集。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>整稿</th>
+  <th class="numeric">1 人</th>
+  <th class="numeric">10 人</th>
+  <th class="numeric">30 人</th>
+  <th class="numeric">实测帧数</th>
+  <th class="numeric">姿态与矩阵抽样</th>
+  <th class="numeric">单帧超预算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-snow-p4-v15.json" target="_blank" rel="noopener">snow-p4 v15</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric"><strong>43.2</strong></td>
+  <td class="numeric">11381</td>
+  <td class="numeric">189</td>
+  <td class="numeric">1567</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-snow-p6-v15.json" target="_blank" rel="noopener">snow-p6 v15</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">27.3</td>
+  <td class="numeric">15747</td>
+  <td class="numeric">262</td>
+  <td class="numeric">204</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-v15.json" target="_blank" rel="noopener">wing v15</a></td>
+  <td class="numeric">—</td>
+  <td class="numeric">—</td>
+  <td class="numeric">21.4</td>
+  <td class="numeric">25604</td>
+  <td class="numeric">426</td>
+  <td class="numeric">153</td>
+</tr>
+</tbody>
+</table></div>
+<p>共 52,732 帧、877 次抽查。各组最大参数及骨矩阵误差均为零，GL 错误与残留节点均为零。共 1,924 帧超过 33.33 毫秒。白羽四、六线程更新 P95 分别为 42.7 和 27.0 毫秒，各有 1,500 和 196 个超预算帧可以由上次更新超时解释。六线程 P99 仍为 35.1 毫秒，最慢 98.0 毫秒。绯翼同步更新 P95 为 17.0 毫秒，最慢帧间隔 97.4 毫秒。各轮并非同一负载，不能从这三次测量推出所有设备都适合六线程。命令同前，用 <code>--counts 30</code>，按表设 <code>--workers 4</code>、<code>--workers 6</code> 或省略线程参数。</p>
+<h2 id="s52">八点采样与三十实例 v17<a href="#s52" class="hash" aria-label="本节链接">#</a></h2>
+<p>冻结 <code>a894320</code>。Chrome 159.0.8154.113，AMD 集显 ANGLE D3D11，1280 × 720，30 个时钟错相。沿用 <a href="#s53">v16 的复跑命令和口径</a>。每组独立启动浏览器，连续 300 秒，四组串行。测量期间暂停其他浏览器测试与重负载回归，桌面程序及轻量文件、单线程测试保留。单位为毫秒，33.33 毫秒是 30 fps 预算。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>内容</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">间隔 P95</th>
+  <th class="numeric">间隔 P99</th>
+  <th class="numeric">更新 P95</th>
+  <th class="numeric">单帧最多绘制</th>
+  <th class="numeric">重放抽样</th>
+  <th class="numeric">超预算帧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-p4-v17.json" target="_blank" rel="noopener">绯翼，四线程</a></td>
+  <td class="numeric">34765</td>
+  <td class="numeric">10.8</td>
+  <td class="numeric">22.3</td>
+  <td class="numeric">8.6</td>
+  <td class="numeric">1</td>
+  <td class="numeric">579</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-v17.json" target="_blank" rel="noopener">绯翼，同步</a></td>
+  <td class="numeric">24042</td>
+  <td class="numeric">19.4</td>
+  <td class="numeric">24.1</td>
+  <td class="numeric">18.4</td>
+  <td class="numeric">1</td>
+  <td class="numeric">400</td>
+  <td class="numeric">57</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-veil-v17.json" target="_blank" rel="noopener">发束隔离合成 veil</a></td>
+  <td class="numeric">49430</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">2.4</td>
+  <td class="numeric">8</td>
+  <td class="numeric">823</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v17.json" target="_blank" rel="noopener">眼部联动 avatar</a></td>
+  <td class="numeric">49431</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">1.9</td>
+  <td class="numeric">1</td>
+  <td class="numeric">823</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>共 157,668 帧、4,730,040 次角色更新，取样重放 2,625 次。参数与骨矩阵峰差、GL 错误、销毁后残留均为零。绯翼四线程中最慢线程 P95 为 3.6 毫秒，主线程等待整组的 P95 为 4.1 毫秒，二者重叠。同步求值 P95 为 10.8 毫秒。两种方式均有长帧。整稿只在本机，发行材料保留内容指纹。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/mirror-sampling.json" target="_blank" rel="noopener">镜像图样</a>检验了八点采样的方向性。不同提交之间还存在其他变动，表中耗时不能单独归因于采样点数。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-filter-v17.json" target="_blank" rel="noopener">四点和八点的同版对照</a>只换 <code>paintSample</code> 的滤波分支。两套各 55 组、431 帧，其中 18 组各 30 实例。与 SVG 对照，预乘 RGBA 帧均误差从 0.359 降到 0.353，单帧最高值从 1.470 降到 1.424，最大强差像素占比从 1.314% 降到 1.198%。196 帧平均误差降低、200 帧持平、35 帧升高。单帧最大增量为 0.000029，仍满足原画质阈值。这一组仅比较图像。</p>
+<h2 id="s53">三十人错相与分段耗时 v16<a href="#s53" class="hash" aria-label="本节链接">#</a></h2>
+<p>冻结 <code>8bd2bd8</code>，Chrome 159.0.8154.113 通过 ANGLE D3D11 使用 AMD 集成显卡，1280 × 720，30 个独立时钟，每组在新的浏览器运行 300 秒。四组串行，暂停其他浏览器回归与重负载测试，保留后台软件和轻量文件工作。每帧更新全部角色，帧间隔含浏览器调度与提交。30 fps 的单帧预算为 33.33 毫秒，表中耗时单位为毫秒。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>内容</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">间隔 P95</th>
+  <th class="numeric">间隔 P99</th>
+  <th class="numeric">更新 P95</th>
+  <th class="numeric">单帧最多绘制</th>
+  <th class="numeric">重放抽样</th>
+  <th class="numeric">超预算帧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-p4-v16.json" target="_blank" rel="noopener">绯翼，四线程</a></td>
+  <td class="numeric">31880</td>
+  <td class="numeric">12.6</td>
+  <td class="numeric">23.6</td>
+  <td class="numeric">9.7</td>
+  <td class="numeric">1</td>
+  <td class="numeric">531</td>
+  <td class="numeric">17</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-wing-v16.json" target="_blank" rel="noopener">绯翼，同步</a></td>
+  <td class="numeric">24345</td>
+  <td class="numeric">19.6</td>
+  <td class="numeric">24.3</td>
+  <td class="numeric">18.3</td>
+  <td class="numeric">1</td>
+  <td class="numeric">405</td>
+  <td class="numeric">57</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-veil-v16.json" target="_blank" rel="noopener">发束隔离合成 veil</a></td>
+  <td class="numeric">49421</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">3.0</td>
+  <td class="numeric">8</td>
+  <td class="numeric">823</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-avatar-v16.json" target="_blank" rel="noopener">眼部联动 avatar</a></td>
+  <td class="numeric">49425</td>
+  <td class="numeric">6.2</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">1.9</td>
+  <td class="numeric">1</td>
+  <td class="numeric">823</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>共 155,071 帧、4,652,130 次角色更新。第 1、16、30 名轮流取样，共 2,582 次，最大参数和骨矩阵误差、GL 错误及销毁残留均为零。绯翼四线程的最长 Worker 和等待全部线程返回的 P95 分别为 4.0 与 4.7 毫秒。两项时间相互包含。同步方式求值 P95 为 10.7 毫秒。单轮中四线程的超时帧数较少。不同系统负载和原稿不可照搬这次的线程选择。</p>
+<p>在冻结版 <code>studio</code> 运行 <code>python -B -X utf8 benchmark_batch.py 复测.json --fixture veil --seconds 300 --counts 30 --profile</code>。眼部试件将 <code>veil</code> 换成 <code>avatar</code>。本机整稿将 <code>--fixture veil</code> 换成 <code>--project 输入.svgrig.json</code>，四线程追加 <code>--workers 4</code>。原稿只留本机，按报告中的文件指纹匹配。历次 snow 记录是旧 SVG 基准，仅保留原测量，不能用于当前角色演示或推算 06 的帧率。</p>
+<h2 id="s54">眉线局部纹理与三十实例<a href="#s54" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-echo-split.json" target="_blank" rel="noopener">原始数据和两条建稿请求</a>。Chrome 159.0.8154.113，AMD Radeon 集显，ANGLE D3D11。1280 × 720，30 个完整视窗、错相时钟，同步更新。每次测量另开浏览器。保留桌面进程和其他轻量操作，测试期间没有同时启动其他重负载。P95 和 P99 统计实际帧间隔，33.33 毫秒为 30 fps 预算。提交计时包含驱动等待，并非 GPU 核心执行时间。纹理字节是渲染器按分配量的统计，不等于驱动总驻留量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th class="numeric">时长</th>
+  <th class="numeric">帧数</th>
+  <th class="numeric">P95 毫秒</th>
+  <th class="numeric">P99 毫秒</th>
+  <th class="numeric">提交 P95 毫秒</th>
+  <th class="numeric">纹理字节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原始每片独立求值</td>
+  <td class="numeric">12 秒</td>
+  <td class="numeric">46</td>
+  <td class="numeric">318.0</td>
+  <td class="numeric">387.5</td>
+  <td class="numeric">6.3</td>
+  <td class="numeric">424,490,444</td>
+</tr>
+<tr>
+  <td>同位网格复用</td>
+  <td class="numeric">12 秒</td>
+  <td class="numeric">552</td>
+  <td class="numeric">42.3</td>
+  <td class="numeric">60.0</td>
+  <td class="numeric">35.0</td>
+  <td class="numeric">424,490,444</td>
+</tr>
+<tr>
+  <td>眉线局部刷新</td>
+  <td class="numeric">16 秒</td>
+  <td class="numeric">1,607</td>
+  <td class="numeric">19.6</td>
+  <td class="numeric">25.7</td>
+  <td class="numeric">14.7</td>
+  <td class="numeric">124,869,260</td>
+</tr>
+<tr>
+  <td>局部刷新长测</td>
+  <td class="numeric">300 秒</td>
+  <td class="numeric">29,857</td>
+  <td class="numeric">20.2</td>
+  <td class="numeric">27.3</td>
+  <td class="numeric">15.3</td>
+  <td class="numeric">124,869,260</td>
+</tr>
+</tbody>
+</table></div>
+<p>前三行仅用于定位开销。长测更新 895,710 次，497 组重放的参数与骨矩阵峰差均为零。24 帧超预算，最长连续一次。GL 错误和销毁后的残留节点均为零。帧率和延迟依赖模型、画幅、驱动和硬件。</p>
+<h3 id="s55">同一条路径上的动静笔触<a href="#s55" class="hash" aria-label="本节链接">#</a></h3>
+<p>实色轮廓使用 <span class="external" title="外部资料，网址见原文">Canvas Path2D</span> 重建当前路径，遵循 <span class="external" title="外部资料，网址见原文">SVG 的填充规则</span>。每个有移动控制点的子路径都取整条边界，计入曲线的隐式柄、闭合边、所有动作的位移范围和描边。按原始三角面分给每个角色的动态纹理或共用的静止纹理。小纹理仍绘制整条路径在该区域内的结果，内孔和相交的其他笔触都保留。图集不够、嵌套或划分不划算时保持整张。<a href="#s59">线性渐变范围</a>另列。其余不支持的动态笔触继续使用 SVG。内孔、镜像与端点另验单实例和四实例。集显预制与即时图集 48 个对照逐像素一致。原生 SVG 与批绘仍有栅格化差别。</p>
+<h3 id="s56">复跑眉线压测<a href="#s56" class="hash" aria-label="本节链接">#</a></h3>
+<p>从仓库根按<a href="studio--examples--portrait-echo--README.html#s1">原稿重建</a>得到 <code>echo-run/echo.svgrig.json</code>。下列命令使用 PowerShell 7。这个版本保留逐框的两次撤销顺序。<a href="studio--examples--portrait-echo--brows.html#top">多框短请求</a>按地址比较两根眉毛的 118 点位移均一致，工程顺序和文件散列会不同。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$shots = (Get-Content -LiteralPath &#x27;studio/roadmap-evidence/batch-echo-split.json&#x27; -Raw -Encoding utf8 | ConvertFrom-Json -Depth 80).requests
+$shots[0] | ConvertTo-Json -Depth 80 -Compress | node studio/cli.mjs ai &quot;echo-run/echo.svgrig.json&quot; do - --out &quot;echo-run/trial-batch.json&quot; --brief
+if ($LASTEXITCODE) {throw &#x27;未能建立基准工程&#x27;}
+$shots[1] | ConvertTo-Json -Depth 80 -Compress | node studio/cli.mjs ai &quot;echo-run/trial-batch.json&quot; do - --out &quot;echo-run/arch-batch.json&quot; --brief
+if ($LASTEXITCODE) {throw &#x27;未能建立基准工程&#x27;}
+(Get-FileHash -LiteralPath &quot;echo-run/arch-batch.json&quot;).Hash
+python -B -X utf8 studio/benchmark_batch.py echo-run/split.json --project echo-run/arch-batch.json --profile --counts 30 --seconds 300 --workers 0
+python -B -X utf8 studio/test_batch_outlines.py echo-run/check --echo echo-run/arch-batch.json</code></pre></section>
+<p>基准工程 SHA-256 为 <code>1d4100fec0abbe52f0c84856bbb8c26e908dd88a040f0591058fba5af1d7fd03</code>。</p>
+<h2 id="s57">全透明网格面和实际上传量<a href="#s57" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-echo-ink.json" target="_blank" rel="noopener">独立五分钟与画面复查</a>沿用<a href="#s56">同一个《回声》工程和启动参数</a>。在材质坐标中查贴图原有的非零 Alpha 范围。向外多留 19 个纹素，容纳缩小过滤、偏移采样和舍入。三角形三个角都在范围同一侧，才可以省略这张绘片的该面。画面中一条移动的长边可能划过笔触，不能仅凭顶点取样为透明就剔除。动态轮廓分区后只压紧各自需要的点。嵌套投影仍走全网格。原始顶点顺序、碰撞、编辑数据和工作线程的输出保持不变。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>30 个实例</th>
+  <th class="numeric">分片</th>
+  <th class="numeric">分片并去掉全透明面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五分钟实绘帧数</td>
+  <td class="numeric">29,857</td>
+  <td class="numeric">43,097</td>
+</tr>
+<tr>
+  <td>帧间隔 P95 / P99，毫秒</td>
+  <td class="numeric">20.2 / 27.3</td>
+  <td class="numeric">9.1 / 16.2</td>
+</tr>
+<tr>
+  <td>每帧几何上传均值，字节</td>
+  <td class="numeric">6,727,603</td>
+  <td class="numeric">2,933,110</td>
+</tr>
+<tr>
+  <td>几何缓冲区，字节</td>
+  <td class="numeric">29,929,440</td>
+  <td class="numeric">13,420,800</td>
+</tr>
+<tr>
+  <td>纹理，字节</td>
+  <td class="numeric">124,869,260</td>
+  <td class="numeric">124,869,260</td>
+</tr>
+<tr>
+  <td>超 33.33 毫秒帧数</td>
+  <td class="numeric">24</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>共更新 1,292,910 次，取第 0、15、29 号实例，718 组重放的参数与骨矩阵差均为零。首帧另计 619.1 毫秒。该片没有动画事件。卡顿与负载和设备有关，只能据此确认这一次运行的表现。</p>
+<h3 id="s58">画面与回放<a href="#s58" class="hash" aria-label="本节链接">#</a></h3>
+<ul>
+<li>对照 <code>12baa9c</code>，55 组 431 姿态的 WebGL 帧解码后 RGBA 全同，含原脚本不自动留图的 11 张 480 × 720 资源图，另取内孔、镜像和眉线等 22 帧复查。独立 SVG 对照图在 420 张中有 8 张、16 个像素次不同，15 次仅差 1，另一次透明度差 64。</li>
+<li>单看 <code>hair</code> 的 0.2 秒，960 × 540 的 (298,249)。集显下两版各新开 30 个页面，各自出现相同的三种整图摘要、同样的 64 和 128 两种 Alpha。SVG 宿主内容逐字一致。加 <code>--disable-gpu-rasterization</code> 后 12 次都是 87。单独用软件绘制两版发束和薄纱，64 张 SVG 画面全部相同。硬件原生 SVG 逐次重绘可能有差别，做交付像素对照请沿用软件路径。</li>
+<li>预制与即时图集在两种后端各测 192 帧，涉及 4 稿、2 倍率、2 种 Alpha、3 种过滤和 4 种显示尺寸。峰差集显 1、软件 0。去掉图集的可选 <code>ink</code> 字段后按完整网格播放，两个后端各自新旧图集逐像素一致。两种后端各测 33 稿、4 实例、3 工作线程，352 帧共 1,375 组对照无差异，另测《回声》11 帧 43 组。各验 2,304 帧采样、180 帧纯色内部、36 对镜像。</li>
+<li>在仓库根运行下列命令。使用另一个新目录保存其他版本结果。除长测外，给脚本追加 <code>--software</code> 可复查软件路径。硬件结果要先核对实际渲染器。</li>
+</ul>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_batch_browser.py echo-run/frames/compare.json --capture
+python -B -X utf8 studio/test_atlas_browser.py echo-run/atlas.json --fixtures banner elbow shade --project echo-run/arch-batch.json
+python -B -X utf8 studio/test_batch_parallel.py echo-run/parallel.json --counts 4 --workers 3
+python -B -X utf8 studio/test_batch_parallel.py echo-run/parallel-echo.json --project echo-run/arch-batch.json --counts 4 --workers 3
+python -B -X utf8 studio/test_batch_sampling.py echo-run/filter.json</code></pre></section>
+<h3 id="s59">线性渐变轮廓和隐藏加载<a href="#s59" class="hash" aria-label="本节链接">#</a></h3>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-films.json" target="_blank" rel="noopener">三份工程逐项数据</a>固定工程哈希、视口、单人和四人各自的时刻表。取独立 SVG 播放器与 WebGL 2 合批的截图比较，校验时钟对应姿态和事件。MAE 是每张预乘 RGBA 截图所有通道绝对差的均值，下表列组内最高值，末位向上取整，满量程 255。强差是任一通道相差超过 48 的像素占全图比例。列内峰值可以在不同帧。Chrome 159 的两个后端各取 84 张对照，尺寸和帧号见 JSON。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>工程</th>
+  <th>单人及四人图数</th>
+  <th>SwiftShader 最差 MAE</th>
+  <th>AMD D3D11 最差 MAE</th>
+  <th>AMD 最大强差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>借一页月光 · 眼睑</td>
+  <td>19 + 5</td>
+  <td>0.7091</td>
+  <td>0.8411</td>
+  <td>0.1631%</td>
+</tr>
+<tr>
+  <td>纸蝶 · 头发</td>
+  <td>37 + 10</td>
+  <td>0.4693</td>
+  <td>0.6595</td>
+  <td>0.0653%</td>
+</tr>
+<tr>
+  <td>回声 · 挑眉</td>
+  <td>10 + 3</td>
+  <td>0.5710</td>
+  <td>0.9242</td>
+  <td>0.2694%</td>
+</tr>
+</tbody>
+</table></div>
+<p>复跑用离线合集里的 <code>projects</code>，在 Studio 源码目录运行 <code>python -B -X utf8 verify_batch_films.py 路径/projects 新目录</code>，硬件另用新目录加 <code>--hardware</code>。结果保留浏览器报告的实际适配器。旧作品若缺修睫版或哈希不同会拒跑。此处仅比较画面，帧率见上方单独的持续测量。</p>
+<p><code>python -B -X utf8 -m unittest test_batch_gradient test_batch_strokes</code> 独立检查镜像、斜切、停色透明度、倒序色标、起止重合、实色描边、隐藏启动与主动隐藏。渐变的 48 张预制和即时图集对照一致。实时绘制遵循 <span class="external" title="外部资料，网址见原文">SVG 渐变</span>及<span class="external" title="外部资料，网址见原文">对象包围盒的坐标系</span>，对非正方形包围盒按色带法向反推 <span class="external" title="外部资料，网址见原文">Canvas 渐变端点</span>。矩形内切片只用于不会随远处轮廓变色的材质。</p>
+</div><footer class="prevnext"><a href="../read/studio--roadmap-evidence--2026-12-28-workflow.html"><small>上一章</small>从分件图到整片复验</a><a href="../read/studio--roadmap-evidence--pin-window--README.html"><small>下一章</small>在原稿上框选动作和指定支点</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">如何复核当前版本</a><a href="#s2" class="l2">2026-12-23 初轮功能摘要</a><a href="#s3" class="l2">本地复跑</a><a href="#s4" class="l2">交付骨架</a><a href="#s5" class="l2">贴图与 UV</a><a href="#s6" class="l2">包体和多实例</a><a href="#s7" class="l3">发行页和实例回收</a><a href="#s8" class="l2">R05 · 《回声》滤镜与曲线的原生对照</a><a href="#s9" class="l2">R05 · 独立批绘与硬件长测</a><a href="#s10" class="l3">压力复测 v6</a><a href="#s11" class="l2">部件混合、动态裁剪和双色</a><a href="#s12" class="l2">A07 · Studio 原生图集与三种采样</a><a href="#s13" class="l2">R04 · Phaser 场景插件</a><a href="#s14" class="l3">守望试场的联调</a><a href="#s15" class="l2">4.2 几何附件和世界姿态</a><a href="#s16" class="l2">会移动的父组和透明窗</a><a href="#s17" class="l2">编辑器与播放器的接缝</a><a href="#s18" class="l2">39 组冻结长测 v8</a><a href="#s19" class="l2">三轴头稿的真实编辑器预览</a><a href="#s20" class="l2">同版本复测</a><a href="#s21" class="l2">骨架 ZIP 的动作、槽位和外观复核</a><a href="#s22" class="l2">三层独立变形与贴花</a><a href="#s23" class="l2">R05 · 多实例切换遮罩</a><a href="#s24" class="l2">X04 · 星岚本机识别与丢脸恢复</a><a href="#s25" class="l2">缩小采样与错相转身</a><a href="#s26" class="l2">36 组冻结长测 v9</a><a href="#s27" class="l2">A02 · 大工程的跨轨编辑</a><a href="#s28" class="l2">A06 · 固定辅助骨与极限屈肘</a><a href="#s29" class="l2">A06 · 沿主轴试刷</a><a href="#s30" class="l2">离线创作台 · 双构建断网复验</a><a href="#s31" class="l2">L08 / R04 / R05 · 图集与画面坐标</a><a href="#s32" class="l2">42 组冻结长测 v10</a><a href="#s33" class="l2">L08 / R05 · 原稿混色与缩小采样</a><a href="#s34" class="l2">A08 / S06 · 帧间运动、瞬移与换向</a><a href="#s35" class="l2">R05 · 独立线程与共享画布</a><a href="#s36" class="l2">2026-12-26 · A08 / X04 · 两份工程的试播动作回编</a><a href="#s37" class="l2">2026-12-26 · 双稿定位刚性支点</a><a href="#s38" class="l2">2026-12-26 · 并行舞台连续存储与笔触输出</a><a href="#s39" class="l3">并行传输进行中的上下文丢失</a><a href="#s40" class="l3">双后端整套画面与透明图集</a><a href="#s41" class="l3">分层眼睛的共享绘片</a><a href="#s42" class="l3">多人局部交叉绘序</a><a href="#s43" class="l3">局部渐变遮挡与全图回归</a><a href="#s44" class="l3">93 组冻结长测 v11</a><a href="#s45" class="l3">同版五组复测 v11</a><a href="#s46" class="l3">眼睛贴图和两个整稿的五分钟复测</a><a href="#s47" class="l2">暂缓其他浏览器和重测试后的同版复测 v14</a><a href="#s48" class="l2">R03 与 R05 · SVG 路径约束</a><a href="#s49" class="l2">R05 · 独立时钟和同表主轴通道</a><a href="#s50" class="l2">A06 · 密集网格的材料逆映射</a><a href="#s51" class="l2">三十人同屏并行复测 v15</a><a href="#s52" class="l2">八点采样与三十实例 v17</a><a href="#s53" class="l2">三十人错相与分段耗时 v16</a><a href="#s54" class="l2">眉线局部纹理与三十实例</a><a href="#s55" class="l3">同一条路径上的动静笔触</a><a href="#s56" class="l3">复跑眉线压测</a><a href="#s57" class="l2">全透明网格面和实际上传量</a><a href="#s58" class="l3">画面与回放</a><a href="#s59" class="l3">线性渐变轮廓和隐藏加载</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

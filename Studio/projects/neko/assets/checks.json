@@ -1,0 +1,24 @@
+{
+  "project": "creation-evidence/stilg4r.svgrig.json",
+  "mesh": [
+    "detail-cage",
+    "g3956"
+  ],
+  "endpoint": 6,
+  "editTime": 0.375,
+  "samples": [
+    0,
+    0.375,
+    1.375,
+    2
+  ],
+  "size": [
+    576,
+    640
+  ],
+  "markerErrorCssPx": 4.64364501087381e-05,
+  "dragErrorCssPx": 6.06125932052118e-05,
+  "peakChangedPixels": 503,
+  "reopenedEditorMax": 0,
+  "savedPlayerMax": 0
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>弯曲姿态中的舞台节点 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--posed-edit-evidence--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>弯曲姿态中的舞台节点</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/posed-edit-evidence/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/posed-edit-evidence/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l3">从弯曲网格里点选原画</a><a href="#s2" class="l3">两个非线性网格下编辑同一条原路径</a></details><div class="prose"><p>在动画暂停时，主舞台原先只用 SVG 元素的屏幕变换矩阵显示和拖动源节点。非线性蒙皮把同一个源图形按三角形分别绘制，完整路径的矩阵缺少每片的形变。Chibi Neko 围巾的节点因此标到了原画另一条边上。浏览器的屏幕变换矩阵定义见 <span class="external" title="外部资料，网址见原文">W3C SVG 2</span>。</p>
+<p>舞台现在用求值后的材料网格将源点投影到画幅。拖动则在鼠标覆盖的变形三角形上反算源路径局部坐标。编辑命令记录原稿段号，以及该点是端点还是切线柄。松开写一次历史。选区、姿态或工程版本发生变化时需重新拖动。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>完整工程与部位</th>
+  <th class="numeric">修复前标记偏差</th>
+  <th class="numeric">修复后标记偏差</th>
+  <th>相同视角、姿态及裁切</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chibi Neko，围巾底色 <code>path3954</code>，第 6 号点</td>
+  <td class="numeric">48.59294 CSS px</td>
+  <td class="numeric">0.000010 CSS px</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/stilg4r-before.png">原版<small>原文路径</small><code>studio/examples/posed-edit-evidence/stilg4r-before.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/stilg4r-after.png">修复版<small>原文路径</small><code>studio/examples/posed-edit-evidence/stilg4r-after.png</code></span></td>
+</tr>
+<tr>
+  <td>Chibi boy01，鞋带 <code>path4420-0</code>，第 12 号点</td>
+  <td class="numeric">6.54870 CSS px</td>
+  <td class="numeric">0.000021 CSS px</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/allorge-before.png">原版<small>原文路径</small><code>studio/examples/posed-edit-evidence/allorge-before.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/allorge-after.png">修复版<small>原文路径</small><code>studio/examples/posed-edit-evidence/allorge-after.png</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>原版为 <code>effb5ab6</code>，交互修复为 <code>baf3a9f</code>。截图取自 1480 × 900、设备像素比 1 的 Chrome 编辑器，时间为 0.375 秒。独立测量读取浏览器实际绘制的 SVG 三角实例和蒙版，以被该蒙版覆盖的实例计算对应端点在屏幕上的坐标。两版原画端点的屏幕位置相同。图片上的圆圈是各版编辑器自己的可拖动标记。<span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/peaks.json">精确坐标、工程摘要与裁切区域<small>原文路径</small><code>studio/examples/posed-edit-evidence/peaks.json</code></span></p>
+<p>两份验证工程沿用已保存的 2 秒骨骼、关键形和惯性动画，脚本在目标路径局部包围盒上加入同一比例的四三角形网格。网格中心在峰值向右移动包围盒宽的 16%，向上移动高的 14%。受测端点按到包围盒中心的归一化距离选定。围巾用于复现和开发，鞋带在开发前指定，用相同的网格及判定条件复核。两幅作品此前均参与过项目其他功能的开发。<a href="studio--examples--creation-evidence--README.html#top">角色工程与来源</a></p>
+<p>实际鼠标拖动后，围巾与鞋带在对应 576 × 640 和 288 × 640 的峰值 PNG 分别有 348、16 个像素的最大通道变化超过 8。一次撤销恢复原始 SVG 及峰值像素，一次重做恢复编辑后的 SVG。关闭页面，从磁盘重开后，在 0、0.375、1.375 和 2 秒，编辑器与独立播放器的视口截图逐像素一致，两者的 PNG 输出也都与修改后保存前的对应帧逐像素一致。另用嵌套变换的测试稿检查了点选最近端点、拖动中改变姿态、移出网格和折叠后的编辑反馈。</p>
+<p>从仓库根目录运行以下命令。旧版对照图的重建需要本地 Git 对象中含上述提交，浏览器回归可在当前源码包上单独执行。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_posed_path_handle.py -v
+python -B -X utf8 studio/test_vector_handles_ui.py -v
+python -B -X utf8 studio/record_posed_edit.py studio/examples/posed-edit-evidence</code></pre></section>
+<p>当前舞台覆盖一般仿射祖先及下列单层、双层材料网格。原生裁剪路径也可以在引用它的可见部件上编辑，其他资源的路径使用原稿分段画布。在折叠或多值映射处，舞台提示具体网格，作者可切换姿态或编辑原稿。上述偏差度量的是交互坐标。角色结构和绑定来自已有工程，本实验没有测量自动识别准确率或真人修正用时。<a href="studio--examples--posed-edit-evidence--clip-instances--README.html#top">裁剪实例的实测坐标与画面</a></p>
+<h3 id="s1">从弯曲网格里点选原画<a href="#s1" class="hash" aria-label="本节链接">#</a></h3>
+<p>普通选择模式点中网格时选中组。打开“显示控制点”后，直接点可见的轮廓、线稿或填色可以选中组内源路径。拾取先按当前局部绘序和三角覆盖确定绘制实例，再借助浏览器在同一实例变换下定位具体元素。单击只改变选区，拖动并松开才写入一次原稿编辑。按住 Shift 或 Ctrl 时可按组多选。</p>
+<p>回归用带裁剪的上层色片分别点窗内、窗外，核对在同一弯曲网格中分别选中上层色片和下层轮廓。完整角色测试给原来的绑定组增加四三角局部弯曲，暂停在 0.375 秒实际点选并拖动。Chibi Neko 的围巾 <code>path3954</code> 在 576×640 下改变 439 个像素，《Girl in Kimono》的末珠 <code>native-path-994</code> 在 260×682 下改变 20 个像素，阈值均为 8/255。两件都通过撤销、重做、保存后关闭编辑器、打开独立播放器以及连续播放检查。独立播放器在相同峰值姿态与编辑后导出逐像素一致。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_stage_mesh_picking.py -v</code></pre></section>
+<h3 id="s2">两个非线性网格下编辑同一条原路径<a href="#s2" class="hash" aria-label="本节链接">#</a></h3>
+<p>自内向外依次应用各网格的实际三角映射，并在相邻网格间转换坐标。拖动时按相反顺序还原到源路径。浏览器测试先用双层变形、带旋转和缩放的图稿，在实画像素中寻找两个独立颜色的圆点，实际点击和拖到对应位置，并检查内层折叠的诊断。再分别将完整角色的围巾底色和末珠编入局部细节网格，同时保留外层组已有的参数、骨骼及动作。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>可继续编辑的完整角色</th>
+  <th class="numeric">标记与原生绘制片的位置差</th>
+  <th class="numeric">拖动落点误差</th>
+  <th class="numeric">0.375 秒改稿影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/nested/g3956/character.svgrig.json">Chibi Neko<small>原文路径</small><code>studio/examples/posed-edit-evidence/nested/g3956/character.svgrig.json</code></span></td>
+  <td class="numeric">0.000047 CSS px</td>
+  <td class="numeric">0.000061 CSS px</td>
+  <td class="numeric">503 像素，<span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/nested/g3956/peak.png">实帧<small>原文路径</small><code>studio/examples/posed-edit-evidence/nested/g3956/peak.png</code></span></td>
+</tr>
+<tr>
+  <td><span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/nested/hanging-beads/character.svgrig.json">Girl in Kimono<small>原文路径</small><code>studio/examples/posed-edit-evidence/nested/hanging-beads/character.svgrig.json</code></span></td>
+  <td class="numeric">0.000027 CSS px</td>
+  <td class="numeric">0.000005 CSS px</td>
+  <td class="numeric">9 像素，<span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/nested/hanging-beads/peak.png">实帧<small>原文路径</small><code>studio/examples/posed-edit-evidence/nested/hanging-beads/peak.png</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>两件均由实际舞台拖动提交，撤销后回到原图，重做后保存并重新打开编辑器。独立播放器的 0、0.375、1.375、2 秒与保存前四帧逐像素相同。两例只覆盖各自登记的位移。超出材料网格或逆映射不唯一时，原稿仍可编辑。<span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/nested/g3956/checks.json">围巾检查<small>原文路径</small><code>studio/examples/posed-edit-evidence/nested/g3956/checks.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/nested/hanging-beads/checks.json">串珠检查<small>原文路径</small><code>studio/examples/posed-edit-evidence/nested/hanging-beads/checks.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_nested_posed_handles.py --evidence results/nested-stage -v</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--pose-evidence--README.html"><small>上一章</small>头身投影与关键视角修形</a><a href="../read/studio--examples--posed-edit-evidence--clip-instances--README.html"><small>下一章</small>在角色上编辑原生裁剪边界</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l3">从弯曲网格里点选原画</a><a href="#s2" class="l3">两个非线性网格下编辑同一条原路径</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG Live2D · Web 运行库</title>
+<style>
+body{background:#eef2f2;color:#192e3a;font:15px system-ui;margin:0}
+header,footer{display:flex;align-items:center;gap:12px;padding:16px 4vw;flex-wrap:wrap}
+h1{font-size:18px;margin:0 auto 0 0}
+button,select{font:inherit;padding:6px 12px;background:white;border:1px solid #adc1c4;border-radius:6px;color:inherit}
+#stage{display:grid;grid-template-columns:repeat(var(--columns,1),1fr);grid-auto-rows:1fr;height:72vh;background:white}
+#stage>div{min-height:0;min-width:0}
+</style></head><body>
+<header><h1></h1><label>实例数 <select id="count"><option>1</option><option>10</option><option>30</option></select></label>
+<label>渲染 <select id="renderer"><option value="svg">SVG</option><option value="batch">WebGL 2 纹理合批</option><option value="parallel">WebGL 2 并行求值</option></select></label>
+<label>采样 <select id="sampling"><option value="mipmap">多级纹理</option><option value="linear">双线性</option><option value="nearest">最近邻</option></select></label>
+<button id="open">加载图集</button><input hidden id="atlas" type="file" accept=".zip"><button hidden id="clear">卸载图集</button>
+<button id="toggle">暂停</button></header>
+<div id="stage"></div>
+<footer><span id="status" role="status"></span><span>首个角色</span><select id="clips"></select><button id="trigger">播放动作</button><select id="outfits"></select><output></output></footer>
+<script id="model" type="application/json">__MODEL__</script>
+<script type="importmap">__IMPORTS__</script><script type="module">
+import {openAtlas} from 'studio/atlas-reader.mjs';
+import {createBatch,gridCell} from 'studio/batch-stage.mjs';
+import {createParallelBatch} from 'studio/batch-parallel.mjs';
+import {loadModel,createInstance} from 'studio/web-runtime.mjs';
+const get=id=>document.getElementById(id),model=loadModel(get('model').textContent),actors=[];
+document.querySelector('h1').textContent=model.title;
+const stage=get('stage'),count=get('count'),log=document.querySelector('output');
+let batch,atlas,pending,generation=0;
+const renderer=get('renderer'),status=get('status');
+async function mount(){
+  const current=++generation,n=Number(count.value);
+  pending?.abort();pending=new AbortController();
+  actors.splice(0).forEach(a=>a.dispose());batch?.dispose();batch=null;
+  stage.style.setProperty('--columns',Math.ceil(Math.sqrt(n)));
+  status.textContent='';
+  const events=i=>e=>{if(i===0)log.textContent=[e.clip,e.name??e.type].join(' · ');};
+  if(renderer.value!=='svg'){
+    const parallel=renderer.value==='parallel',create=parallel?createParallelBatch:createBatch;
+    status.textContent=atlas?'正在加载预制图集…':'正在生成图集…';
+    let next;
+    try{
+      const workers=Math.min(4,n,navigator.hardwareConcurrency||1);
+      next=await create(model,{host:stage,atlas,workers,sampling:get('sampling').value,signal:pending.signal});
+      if(generation!==current){next.dispose();return;}
+      const list=Array.from({length:n},(_,i)=>next.add({rect:gridCell(i,n),onEvent:events(i)}));
+      const s=parallel?await next.update(0):next.render();
+      if(generation!==current){next.dispose();return;}
+      actors.push(...list);batch=next;
+      status.textContent=(parallel?workers+' 个求值线程 · ':'')+(s.prebuilt?'预制 '+s.textureScale+'× · ':'')+
+        s.textures+' 张纹理 · '+s.drawCalls+' 次绘制';
+      return;
+    }catch(e){
+      next?.dispose();
+      if(generation!==current)return;
+      renderer.value='svg';status.textContent='已切回 SVG · '+e.message;
+    }
+  }
+  for(let i=0;i<n;i++)actors.push(createInstance(model,{host:stage,onEvent:events(i)}));
+}
+mount();count.onchange=renderer.onchange=mount;
+function refreshAtlas(){if(renderer.value==='svg')renderer.value='batch';return mount();}
+get('sampling').onchange=refreshAtlas;
+get('open').onclick=()=>get('atlas').click();
+get('atlas').onchange=async e=>{
+  const [file]=e.target.files;if(!file)return;
+  e.target.value='';get('open').disabled=true;
+  try{
+    atlas=await openAtlas(file);
+    get('clear').hidden=false;await refreshAtlas();
+  }catch(error){status.textContent=error.message;}
+  finally{get('open').disabled=false;}
+};
+get('clear').onclick=()=>{atlas=null;get('clear').hidden=true;mount();};
+for(const clip of model.animation.clips??[])get('clips').add(new Option(clip.label??clip.id,clip.id));
+get('trigger').disabled=!get('clips').length;
+get('trigger').onclick=()=>actors[0]?.play(1,get('clips').value,{mix:.08});
+get('outfits').add(new Option('默认穿戴',''));
+for(const o of model.rig.outfits??[])get('outfits').add(new Option(o.id,o.id));
+get('outfits').onchange=e=>{
+  actors[0]?.wear(e.target.value?[e.target.value]:model.rig.outfitStack??[]);
+  refresh=true;
+};
+let previous,playing=true,refresh=false;
+get('toggle').onclick=()=>{playing=!playing;get('toggle').textContent=playing?'暂停':'播放';};
+async function tick(now){
+  const current=generation;
+  try{
+    if(playing||refresh){
+      const dt=playing?(now-(previous??now))/1000:0;
+      refresh=false;
+      if(batch)await batch.update(dt);else for(const actor of actors)actor.update(dt);
+    }
+  }catch(error){
+    if(current===generation){
+      playing=false;get('toggle').textContent='播放';status.textContent=error.message;
+    }
+  }
+  previous=now;requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.svgLive2D={model,actors,createInstance,createBatch,createParallelBatch,openAtlas,gridCell,get batch(){return batch;}};
+</script></body></html>

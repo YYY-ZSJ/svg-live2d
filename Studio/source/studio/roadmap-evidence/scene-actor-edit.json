@@ -1,0 +1,426 @@
+{
+  "title": "L09 分离同一角色的单次出场、局部返修、独立回编与再装回",
+  "source": [
+    "examples/ai-latch.svgrig.json",
+    "examples/scene-plan.json"
+  ],
+  "example": "examples/scene-pick.md",
+  "prior": "6a8c0ed 的同名模型替换会改动所有引用。edits[0].fork 会报告未知字段 fork。",
+  "geometry": {
+    "shot": 1,
+    "actor": 0,
+    "name": "绶带扣",
+    "model": "a",
+    "local": 12,
+    "mode": "master",
+    "time": 0.5,
+    "weight": 1,
+    "point": [
+      172.5,
+      89.5
+    ]
+  },
+  "before": {
+    "revision": 0,
+    "gem": "#fff2d5",
+    "physics": {
+      "id": "drag.end",
+      "forceX": -248,
+      "forceY": 90,
+      "space": "bone"
+    }
+  },
+  "fork": {
+    "shot": 1,
+    "actor": 0,
+    "from": "a",
+    "model": "night",
+    "base": 0,
+    "revision": 1,
+    "commands": 2
+  },
+  "reopened": {
+    "revision": 1,
+    "gem": "#33ddff",
+    "physics": {
+      "id": "drag.end",
+      "forceX": -1450,
+      "forceY": 90,
+      "space": "bone"
+    }
+  },
+  "physical": {
+    "method": "用原生 SDK 的 timeline 时钟逐帧求两幕末骨 end 世界矩阵。按骨长计算原点及两轴端点最大位移，单位为原画单位。独立播放器按 actorTime 从各自演员开始的时刻求值。",
+    "fps": 24,
+    "framesPerShot": 24,
+    "unchangedShot": 0,
+    "maxUnchanged": 0,
+    "changedShot": 1,
+    "maxChanged": 1.3583507772306729,
+    "localFrame": 6,
+    "absoluteFrame": 30
+  },
+  "revisions": {
+    "firstProjectHistory": 1,
+    "fromMovieHistory": 0,
+    "undoRedo": "原画、动画与骨架分别和旧版、新版相同",
+    "unique": [
+      {
+        "kind": "actor",
+        "shot": 1,
+        "actor": 0,
+        "model": "night",
+        "name": "绶带扣",
+        "frames": [
+          24,
+          48
+        ],
+        "seconds": [
+          1,
+          2
+        ]
+      }
+    ],
+    "secondProjectHistory": 2,
+    "final": {
+      "revision": 2,
+      "forceX": -735,
+      "forceY": 90,
+      "space": "bone"
+    }
+  },
+  "attachments": "微光第二幕 b 从修订号 11 分离到 12，仍选 dialogue 叠加，起点 0.2。音频附件 audio/line.wav、完整角色主轴、角色叠加配置与原版本一致。",
+  "rejected": [
+    "未明确幕或演员、演员名不唯一、模型 ID 冲突或版本过期",
+    "同一待分离来源被 models 全局替换",
+    "缺失绘片、无效参数修改、删除仍被演员选中的片段",
+    "重复输出、文件已存在、目标父目录不存在，后续写入失败回退先前新文件"
+  ],
+  "cost": {
+    "method": "在独立临时目录运行 13 次 Node CLI，命令参数用空格连接并加 LF，另计紧凑标准输入 JSON 和 LF，输出计 stdout 与 stderr 原字节。UTF-8 与 o200k_base，不计生成文件或解释文本。复用示例，在 PowerShell 7 以同样相对路径再运行 13 次，最终文件散列相同。",
+    "calls": 13,
+    "input": {
+      "bytes": 2211,
+      "tokens": 636
+    },
+    "output": {
+      "bytes": 3267,
+      "tokens": 1121
+    },
+    "fileBytes": {
+      "ribbon.scene.json": 5114,
+      "retouch.scene.json": 9414,
+      "night.json": 4962,
+      "again.json": 4308,
+      "night2.json": 5538,
+      "final.scene.json": 9413
+    },
+    "finalSha256": "b8113b57238bc52829c64a82bd3fe7a86e970f479ddbfc2ef5810503e56312d9",
+    "records": [
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan - ribbon.scene.json",
+        "stdin": {
+          "width": 240,
+          "height": 190,
+          "models": {
+            "a": "../../../../studio/examples/ai-latch.svgrig.json"
+          },
+          "shots": [
+            {
+              "frames": 24,
+              "actors": [
+                {
+                  "model": "a",
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "frames": 24,
+              "actors": [
+                {
+                  "model": "a",
+                  "scale": 1
+                }
+              ]
+            }
+          ]
+        },
+        "input": {
+          "bytes": 264,
+          "tokens": 79
+        },
+        "output": {
+          "bytes": 269,
+          "tokens": 90
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "ribbon.scene.json",
+          "focus": {
+            "pick": {
+              "frame": 36,
+              "pixels": [
+                240,
+                190
+              ],
+              "points": [
+                [
+                  172,
+                  89
+                ]
+              ]
+            }
+          }
+        },
+        "input": {
+          "bytes": 145,
+          "tokens": 42
+        },
+        "output": {
+          "bytes": 460,
+          "tokens": 164
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan - --model a.json",
+        "stdin": {
+          "source": "ribbon.scene.json",
+          "focus": {
+            "shot": 1,
+            "actor": 0,
+            "frame": 12
+          }
+        },
+        "input": {
+          "bytes": 131,
+          "tokens": 38
+        },
+        "output": {
+          "bytes": 276,
+          "tokens": 95
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai a.json find {\"ids\":[\"gem\"],\"detail\":true}",
+        "stdin": null,
+        "input": {
+          "bytes": 77,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 228,
+          "tokens": 82
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai a.json find {\"kind\":\"constraints\",\"ids\":[\"drag.end\"],\"select\":[\"forceX\",\"forceY\",\"space\"]}",
+        "stdin": null,
+        "input": {
+          "bytes": 126,
+          "tokens": 33
+        },
+        "output": {
+          "bytes": 94,
+          "tokens": 33
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "ribbon.scene.json",
+          "edits": [
+            {
+              "shot": 1,
+              "actor": 0,
+              "model": "a",
+              "fork": "night",
+              "do": {
+                "revision": 0,
+                "paint": [
+                  {
+                    "id": "gem",
+                    "attrs": {
+                      "fill": "#33ddff"
+                    }
+                  }
+                ],
+                "adjust": {
+                  "kind": "constraints",
+                  "ids": [
+                    "drag.end"
+                  ],
+                  "set": {
+                    "forceX": -1450
+                  }
+                }
+              }
+            }
+          ],
+          "focus": {
+            "shot": 1,
+            "actor": 0,
+            "frame": 12
+          }
+        },
+        "input": {
+          "bytes": 318,
+          "tokens": 99
+        },
+        "output": {
+          "bytes": 356,
+          "tokens": 123
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan - retouch.scene.json --model night.json",
+        "stdin": {
+          "source": "ribbon.scene.json",
+          "edits": [
+            {
+              "shot": 1,
+              "actor": 0,
+              "model": "a",
+              "fork": "night",
+              "do": {
+                "revision": 0,
+                "paint": [
+                  {
+                    "id": "gem",
+                    "attrs": {
+                      "fill": "#33ddff"
+                    }
+                  }
+                ],
+                "adjust": {
+                  "kind": "constraints",
+                  "ids": [
+                    "drag.end"
+                  ],
+                  "set": {
+                    "forceX": -1450
+                  }
+                }
+              }
+            }
+          ],
+          "focus": {
+            "shot": 1,
+            "actor": 0,
+            "frame": 12
+          }
+        },
+        "input": {
+          "bytes": 356,
+          "tokens": 108
+        },
+        "output": {
+          "bytes": 405,
+          "tokens": 135
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan - --model again.json",
+        "stdin": {
+          "source": "retouch.scene.json",
+          "focus": {
+            "shot": 1,
+            "actor": 0,
+            "frame": 12
+          }
+        },
+        "input": {
+          "bytes": 136,
+          "tokens": 38
+        },
+        "output": {
+          "bytes": 284,
+          "tokens": 95
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai again.json find {\"ids\":[\"gem\"],\"detail\":true}",
+        "stdin": null,
+        "input": {
+          "bytes": 81,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 228,
+          "tokens": 81
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai again.json find {\"kind\":\"constraints\",\"ids\":[\"drag.end\"],\"select\":[\"forceX\",\"forceY\",\"space\"]}",
+        "stdin": null,
+        "input": {
+          "bytes": 130,
+          "tokens": 33
+        },
+        "output": {
+          "bytes": 95,
+          "tokens": 34
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan -",
+        "stdin": {
+          "source": "retouch.scene.json",
+          "focus": {
+            "find": "night",
+            "kind": "actor"
+          }
+        },
+        "input": {
+          "bytes": 117,
+          "tokens": 30
+        },
+        "output": {
+          "bytes": 215,
+          "tokens": 72
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai night.json do {\"revision\":1,\"adjust\":{\"kind\":\"constraints\",\"ids\":[\"drag.end\"],\"set\":{\"forceX\":-735}}} --brief --out night2.json",
+        "stdin": null,
+        "input": {
+          "bytes": 163,
+          "tokens": 46
+        },
+        "output": {
+          "bytes": 68,
+          "tokens": 21
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs scene-plan - final.scene.json",
+        "stdin": {
+          "source": "retouch.scene.json",
+          "models": {
+            "night": "night2.json"
+          },
+          "focus": {
+            "shot": 1,
+            "actor": 0,
+            "frame": 12
+          }
+        },
+        "input": {
+          "bytes": 167,
+          "tokens": 46
+        },
+        "output": {
+          "bytes": 289,
+          "tokens": 96
+        }
+      }
+    ]
+  },
+  "test": {
+    "command": "node --test --test-concurrency=1 test_scene*.mjs test_ai_adjust.mjs test_ai_guide.mjs",
+    "passed": 55
+  },
+  "scope": "定位为几何候选，绘片和约束 ID 来自自建示例。此处验证原生姿态与存储，不启动浏览器或设备。影片库保留角色修订号和资源，不含原始编辑器历史。模型全局替换仅在查明分离后只剩一个对应演员时使用。"
+}

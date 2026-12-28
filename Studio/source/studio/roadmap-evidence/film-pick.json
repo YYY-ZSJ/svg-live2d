@@ -1,0 +1,336 @@
+{
+  "source": "接住一颗星 · 动作工作区",
+  "sourceSha256": "c6cf734e71c23774f8fe457bc2136afff76c4347e637c215382b839d05dc71de",
+  "trialSheetSha256": "dd8f3c3ab99982abfa0e0c7f15196b0a8b64872ab7f3de4427e5bf5b11946f9d",
+  "chosenSheetSha256": "d3e636ccb88a9cfdb89bf156b137c6482516c2ea08250b26379c649bd4f3dd06",
+  "encoding": "o200k_base",
+  "counting": "verify_cli_cost.Calls",
+  "query": {
+    "frame": [
+      156,
+      60
+    ],
+    "pixels": [
+      1536,
+      1536
+    ],
+    "points": [
+      [
+        430,
+        1096
+      ]
+    ],
+    "weights": true
+  },
+  "pick": {
+    "revision": 7,
+    "size": [
+      1536,
+      1536
+    ],
+    "at": 2.6,
+    "cols": [
+      "point",
+      "state",
+      "target",
+      "skin",
+      "stage",
+      "influence"
+    ],
+    "rows": [
+      [
+        [
+          430,
+          1096
+        ],
+        "hit",
+        "fore-jade",
+        "fore",
+        [
+          89.65625,
+          231.28125
+        ],
+        {
+          "weights": {
+            "elbow": 0.9833241,
+            "shoulder": 0.01667592
+          }
+        }
+      ]
+    ]
+  },
+  "trial": {
+    "request": {
+      "revision": 7,
+      "weights": {
+        "stroke": {
+          "id": "fore",
+          "at": 2.6,
+          "path": [
+            [
+              89.65625,
+              231.28125
+            ]
+          ],
+          "bone": "shoulder",
+          "mode": "add",
+          "weight": 0.03,
+          "radius": 9
+        },
+        "strict": true
+      },
+      "region": [
+        54,
+        191,
+        84,
+        72
+      ],
+      "times": [
+        2.4,
+        2.6,
+        2.8
+      ]
+    },
+    "receipt": {
+      "ok": true,
+      "mode": "preview",
+      "revision": 8,
+      "changed": true,
+      "commands": 1,
+      "weights": {
+        "samples": 176,
+        "stroke": {
+          "meshes": 1,
+          "count": 7,
+          "mean": [
+            0.05251336,
+            0.06160637
+          ],
+          "share": 1,
+          "raw": {
+            "folds": 0,
+            "prior": 0,
+            "edge": 0.1219185,
+            "minimum": 0.1881351
+          },
+          "verified": {
+            "folds": 0,
+            "edge": 0.1219185,
+            "minimum": 0.1881351
+          },
+          "before": {
+            "folds": 0,
+            "unresolved": 0
+          },
+          "after": {
+            "folds": 0,
+            "unresolved": 0
+          },
+          "at": 2.6
+        }
+      },
+      "pixels": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "chosen": {
+    "request": {
+      "revision": 7,
+      "weights": {
+        "stroke": {
+          "id": "fore",
+          "at": 2.6,
+          "path": [
+            [
+              89.65625,
+              231.28125
+            ]
+          ],
+          "bone": "shoulder",
+          "mode": "add",
+          "weight": 0.05,
+          "radius": 15
+        },
+        "strict": true
+      },
+      "region": [
+        54,
+        191,
+        84,
+        72
+      ],
+      "times": [
+        2.4,
+        2.6,
+        2.8
+      ]
+    },
+    "receipt": {
+      "ok": true,
+      "mode": "saved",
+      "revision": 8,
+      "changed": true,
+      "commands": 1,
+      "weights": {
+        "samples": 176,
+        "stroke": {
+          "meshes": 1,
+          "count": 18,
+          "mean": [
+            0.03206708,
+            0.04791269
+          ],
+          "share": 1,
+          "raw": {
+            "folds": 0,
+            "prior": 0,
+            "edge": 0.2028002,
+            "minimum": 0.1881351
+          },
+          "verified": {
+            "folds": 0,
+            "edge": 0.2028002,
+            "minimum": 0.1881351
+          },
+          "before": {
+            "folds": 0,
+            "unresolved": 0
+          },
+          "after": {
+            "folds": 0,
+            "unresolved": 0
+          },
+          "at": 2.6
+        }
+      },
+      "pixels": [
+        317,
+        297,
+        334
+      ]
+    }
+  },
+  "after": {
+    "revision": 8,
+    "size": [
+      1536,
+      1536
+    ],
+    "at": 2.6,
+    "cols": [
+      "point",
+      "state",
+      "target",
+      "skin",
+      "stage",
+      "influence"
+    ],
+    "rows": [
+      [
+        [
+          430,
+          1096
+        ],
+        "hit",
+        "fore-jade",
+        "fore",
+        [
+          89.65625,
+          231.28125
+        ],
+        {
+          "weights": {
+            "elbow": 0.9726409,
+            "shoulder": 0.02735908
+          }
+        }
+      ]
+    ]
+  },
+  "undo": {
+    "revision": 9,
+    "cursor": 7
+  },
+  "redo": {
+    "revision": 10,
+    "cursor": 8
+  },
+  "meter": {
+    "calls": 8,
+    "uiActions": 0,
+    "inputBytes": 1255,
+    "outputBytes": 1763,
+    "inputTokens": 442,
+    "outputTokens": 658,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 130,
+        "outputBytes": 226,
+        "inputTokens": 48,
+        "outputTokens": 84,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 312,
+        "outputBytes": 391,
+        "inputTokens": 110,
+        "outputTokens": 145,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 334,
+        "outputBytes": 396,
+        "inputTokens": 116,
+        "outputTokens": 145,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 131,
+        "outputBytes": 226,
+        "inputTokens": 48,
+        "outputTokens": 84,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "undo",
+        "inputBytes": 41,
+        "outputBytes": 35,
+        "inputTokens": 12,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 133,
+        "outputBytes": 226,
+        "inputTokens": 48,
+        "outputTokens": 84,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "redo",
+        "inputBytes": 41,
+        "outputBytes": 36,
+        "inputTokens": 12,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 133,
+        "outputBytes": 227,
+        "inputTokens": 48,
+        "outputTokens": 84,
+        "rawSVGPaths": 0
+      }
+    ]
+  }
+}

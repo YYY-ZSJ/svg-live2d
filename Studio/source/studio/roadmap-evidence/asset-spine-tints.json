@@ -1,0 +1,511 @@
+{
+  "scope": "X02 · 所选槽位的叠层双色、透明度、反光、遮挡、换装、修形和同刻事件",
+  "run": "按 studio/examples/ai-bake-tints.md 在本仓库生成独立样例。命令以 studio 为起点，校样和计量以生成目录为起点。",
+  "fixture": {
+    "file": "test_interop_tint_fixture.mjs",
+    "source": "lanternScene()",
+    "duration": 3,
+    "placement": "主轴有徽章亮端红色键。dusk 淡入淡出并循环三次，flash 以 0.72 权重反向双速加法叠加。两套皮肤，袖套与徽章穿插换序、隐藏，原片段保留。",
+    "direct": "只停用两个着色层，将换图、绘序、修形与事件同样合入，再导回对照。另在修复前使用相同完整输入实测原行为。",
+    "samples": 1442,
+    "directOverOneByte": 1401,
+    "mixedOverOneByte": 0,
+    "alphaAt": {
+      "time": 0.5625,
+      "slot": "badge",
+      "source": 0,
+      "direct": 0.9294117647058824,
+      "mixed": 0
+    }
+  },
+  "outputSha256": {
+    "scene.json": "e2219cd836d87aada56bdcf55f4161a4af515c794bf3c1f70b27c2e026fba332",
+    "take.spine.json": "d79ab556367763648143c5d1dfef6e0969f49dd60e297be1e2596cc145c79f8b",
+    "replay.json": "34a0dcf4cb0b8b4514361f6f178ce0a2d1210c6e8ff45cb3d2c9fcd00c801598"
+  },
+  "tests": [
+    {
+      "cmd": "node --test --test-concurrency=1 test_interop*.mjs test_bake*.mjs test_ai_weights*.mjs test_motion*.mjs test_spine*.mjs test_parameter*.mjs test_skeleton_path.mjs test_ik_keys.mjs",
+      "passed": 197,
+      "failed": 0
+    },
+    {
+      "cmd": "python -B -X utf8 -m unittest -v test_interop_asset_cli",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "cmd": "node test_interop_tint_clock.mjs --extended",
+      "passed": 6,
+      "failed": 0,
+      "attempts": 320,
+      "accepted": 284,
+      "refused": 36,
+      "checks": 148767,
+      "snapped": 651,
+      "peak": 0.0031012774393931603
+    }
+  ],
+  "native": {
+    "test": "test_interop_asset_spine_tints.mjs",
+    "runtime": "Studio createInstance，按 14 个乱序时刻和两套皮肤逐槽核对有效图素，检查 5 档 sRGB 灰度纹理与 alpha，隐藏时仍核对颜色轨。",
+    "edit": "主轴 0.375 秒把徽章暗端红通道改为 0。重开可见修改，原片段不变，撤销及重做分别恢复和再次应用。"
+  },
+  "compare": "node interop-reader-tints.mjs <可信本地读取器目录>/dist/iife/spine-core.js",
+  "method": "两个离线读取器各自在两套皮肤上核对顺播、独立跳帧、原生重开再写后的实际槽位颜色、附件、绘序与事件。240 Hz 加全部槽键、绘序和事件的相邻单精度时刻。阈值为亮暗分量 1/255、动画透明度 1/1024。seek 的 events 为每次从起点重新查询的累计命中次数。",
+  "readers": [
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890",
+      "direct": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 5298,
+        "light": 0.9,
+        "dark": 0.92,
+        "alpha": 0.9294117647058824,
+        "events": 68,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      },
+      "mixed": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 0,
+        "light": 0.00218364693491091,
+        "dark": 0.0024705866575240876,
+        "alpha": 0.00047562843628667917,
+        "events": 68,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      },
+      "seek": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 0,
+        "light": 0.00218364693491091,
+        "dark": 0.0024705866575240876,
+        "alpha": 0.00047562843628667917,
+        "events": 59088,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      },
+      "reopened": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 0,
+        "light": 0.00218364693491091,
+        "dark": 0.0024705866575240876,
+        "alpha": 0.00047562843628667917,
+        "events": 68,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      }
+    },
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66",
+      "direct": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 5298,
+        "light": 0.9,
+        "dark": 0.92,
+        "alpha": 0.9294117647058824,
+        "events": 68,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      },
+      "mixed": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 0,
+        "light": 0.00218364693491091,
+        "dark": 0.0024705866575240876,
+        "alpha": 0.00047562843628667917,
+        "events": 68,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      },
+      "seek": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 0,
+        "light": 0.00218364693491091,
+        "dark": 0.0024705866575240876,
+        "alpha": 0.00047562843628667917,
+        "events": 59088,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      },
+      "reopened": {
+        "samples": 5444,
+        "hidden": 440,
+        "zeroAlpha": 6,
+        "over": 0,
+        "light": 0.00218364693491091,
+        "dark": 0.0024705866575240876,
+        "alpha": 0.00047562843628667917,
+        "events": 68,
+        "attachmentMismatch": 0,
+        "orderMismatch": 0
+      }
+    }
+  ],
+  "bake": {
+    "from": 0,
+    "to": 3,
+    "fps": 30,
+    "tolerance": 0.0002,
+    "targets": 1,
+    "keys": 99,
+    "samples": 1499,
+    "added": 0,
+    "firstError": 0.00014254967323612533,
+    "maxError": 0.00014254967323612533,
+    "checks": 5993,
+    "target": "SpineSkin.sleeve.band",
+    "time": 0.6227200031280518,
+    "snapped": 0,
+    "maxShift": 0,
+    "rawMaxError": 0.00014254967323612533,
+    "rawTime": 0.6227200031280518,
+    "rawTarget": "SpineSkin.sleeve.band",
+    "switchChecks": 81,
+    "switchMaxError": 0.00002499999962601862,
+    "unit": "local",
+    "orderSnapped": 0,
+    "orderMaxShift": 0,
+    "orderChecks": 114,
+    "orderKeys": 4,
+    "slotTargets": 2,
+    "slotKeys": 33,
+    "slotChecks": 1458,
+    "slotSnapped": 9,
+    "slotEarlier": 0,
+    "slotMaxShift": 1.1920928932873665e-7,
+    "slotSourceTime": 1.1875000000000002,
+    "slotSnappedTime": 1.1875001192092896,
+    "slotWorst": "sleeve",
+    "tintTargets": 2,
+    "tintKeys": 444,
+    "tintChecks": 4219,
+    "tintMaxError": 0.0024784705882352764,
+    "alphaMaxError": 0.00048684311108959655,
+    "tintRawError": 0.0024784705882352764,
+    "tintSnapped": 0,
+    "tintMaxShift": 0,
+    "tintTarget": "badge",
+    "tintChannel": "darkG",
+    "tintTime": 2.4145833333333333,
+    "eventKeys": 34,
+    "eventCoincident": 19,
+    "eventSnapped": 0,
+    "eventEarlier": 0,
+    "eventMaxShift": 0,
+    "eventLayers": 3,
+    "eventSilentLayers": 1,
+    "firstSilentLayer": "quiet",
+    "clock": "float32"
+  },
+  "browser": {
+    "command": "node ../../../../studio/cli.mjs ai replay.json see - --brief --compare scene.json --matte both --sheet colors.png --report colors.json",
+    "times": [
+      0.25,
+      0.375,
+      0.5625,
+      0.875,
+      1.125,
+      1.375,
+      2.25,
+      2.415
+    ],
+    "region": [
+      44,
+      44,
+      94,
+      60
+    ],
+    "method": "直接轨对照与合入后各跑一次离线浏览器。每帧 420×268，changedPixels 为预乘 RGBA 任一分量至少差 4/255 的像素数。alphaLost、alphaGained 使用同一阈值。whiteMax、darkMax 另从最终拼图的两种底色分别逐通道计算 8 位峰差。",
+    "direct": {
+      "pixelsPerFrame": 112560,
+      "changedPixels": [
+        66267,
+        63390,
+        63390,
+        5766,
+        63378,
+        63390,
+        65038,
+        63737
+      ],
+      "alphaLost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alphaGained": [
+        66267,
+        0,
+        63386,
+        5766,
+        0,
+        0,
+        65038,
+        63583
+      ],
+      "whiteMax": 135,
+      "darkMax": 124,
+      "sheetSha256": "040bc04bf99db775385007a132bd5e597fc155c86b9322ce83691ca59cf0c0a3"
+    },
+    "mixed": {
+      "pixelsPerFrame": 112560,
+      "changedPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alphaLost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alphaGained": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "whiteMax": 1,
+      "darkMax": 2,
+      "sheetSha256": "55014ea8ca11081777e41c5d4f53827c37cf5155a5d8fd04cab4e90559f311f2"
+    }
+  },
+  "scopeLimit": "只核对原生槽位着色与 JSON 曲线，不包含额外材质节点、第三方编辑器、第三方设备 GPU 画面或声音播放。浏览器校样使用原创 SVG，读取器只在本机验收使用。",
+  "cost": "五条命令均以 node ../../../../studio/cli.mjs asset 开头，计命令及换行、标准输出与标准错误。o200k_base 独立计量。生成与审片另算。选项和映射文件分别列出。两轮七份文件逐字节相同。",
+  "cli": {
+    "options": {
+      "animation": "take",
+      "bake": {
+        "slots": true,
+        "events": true,
+        "orders": true,
+        "deforms": true,
+        "tolerance": 0.0002,
+        "snapSteps": true
+      }
+    },
+    "calls": 5,
+    "records": [
+      {
+        "args": "plan-export scene.json spine bake.json clips take",
+        "input": {
+          "bytes": 88,
+          "tokens": 19
+        },
+        "output": {
+          "bytes": 222,
+          "tokens": 77
+        }
+      },
+      {
+        "args": "plan-export scene.json spine bake.json issues",
+        "input": {
+          "bytes": 84,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 686,
+          "tokens": 210
+        }
+      },
+      {
+        "args": "export scene.json spine take.spine.json bake.json",
+        "input": {
+          "bytes": 88,
+          "tokens": 20
+        },
+        "output": {
+          "bytes": 1676,
+          "tokens": 592
+        }
+      },
+      {
+        "args": "import art.json take.spine.json replay.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 295,
+          "tokens": 104
+        }
+      },
+      {
+        "args": "replay.json clips take",
+        "input": {
+          "bytes": 61,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 227,
+          "tokens": 71
+        }
+      }
+    ],
+    "separateMapFile": {
+      "bytes": 318,
+      "tokens": 111
+    },
+    "optionsFile": {
+      "bytes": 121,
+      "tokens": 38
+    },
+    "planned": {
+      "format": "spine-4.2",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "clip": "take",
+          "bones": 0,
+          "slots": 2,
+          "events": 34,
+          "orderKeys": 4,
+          "deformKeys": 99,
+          "attachmentKeys": 33,
+          "tintKeys": 444
+        }
+      ],
+      "ready": true,
+      "bytes": 42147,
+      "issues": 5
+    },
+    "issues": {
+      "topic": "issues",
+      "matched": 5,
+      "offset": 0,
+      "rows": [
+        {
+          "issue": "槽位双色按 sRGB 8 位写出，透明度独立。抽检峰差 0.0024784705882352764 / 0.00048684311108959655"
+        },
+        {
+          "issue": "单精度时钟对齐 9 次附件切换，其中提前 0 次，最大偏移 1.1920928932873665e-7 秒，槽位 sleeve"
+        },
+        {
+          "issue": "主轴 34 个事件键重新编号，片段来源、层与播放方向仍在原工程中"
+        },
+        {
+          "issue": "beat 的 5 个原生事件键 ID 在导回时重新生成，首个为 beat/up"
+        },
+        {
+          "issue": "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+        }
+      ],
+      "format": "spine-4.2",
+      "ready": true,
+      "bytes": 42147,
+      "issues": 5
+    },
+    "reopened": {
+      "format": "studio",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "id": "SpineClip.take",
+          "label": "take",
+          "duration": 3,
+          "tracks": 2,
+          "properties": 16,
+          "events": 34,
+          "orderKeys": 4,
+          "deformKeys": 99,
+          "attachmentKeys": 33,
+          "tintValues": 1859
+        }
+      ]
+    },
+    "input": {
+      "bytes": 412,
+      "tokens": 92
+    },
+    "output": {
+      "bytes": 3106,
+      "tokens": 1054
+    },
+    "bytes": {
+      "scene.json": 33014,
+      "take.spine.json": 42147,
+      "replay.json": 389363
+    }
+  },
+  "failures": [
+    {
+      "reason": "小数未允许对齐",
+      "message": "槽位「badge」色键 0.3 秒需对齐至 0.30000001192092896",
+      "at": "asset.options.bake.snapSteps",
+      "hint": "请显式设 bake.snapSteps:true 核对色键与事件、附件的先后"
+    },
+    {
+      "reason": "色键与临近事件",
+      "message": "槽位「badge」色键 0.3 秒与事件「flash」 0.300000003 秒的先后在单精度下改变",
+      "at": "asset.options.bake.slots",
+      "hint": "请分开两个切换，或在主轴同一时刻切换"
+    },
+    {
+      "reason": "两纳秒闪帧",
+      "message": "槽位「badge」在 0.300000002 秒的色键切换无法分离或超过片尾",
+      "at": "asset.options.bake.slots",
+      "hint": "请错开色键或拆分动作，bake.slots 也可只选其他槽位"
+    },
+    {
+      "reason": "修形与变色不同刻",
+      "message": "槽位「badge」色键 0.300000001 秒切换时的修形 SpineSkin.sleeve.band 误差 10 超过 0.0001",
+      "at": "asset.options.bake.slots",
+      "hint": "请错开切换与修形阶跃，或让两者在主轴同一时刻生效"
+    },
+    {
+      "reason": "外部滑块",
+      "message": "槽位「badge」由滑块 light 驱动",
+      "at": "asset.options.bake.slots",
+      "hint": "请将滑块切换转为主轴或动作层直接键"
+    },
+    {
+      "reason": "严格模式拒绝有损导出",
+      "message": "发现 11 项迁移提示，未写文件。槽位双色按 sRGB 8 位写出，透明度独立。抽检峰差 0.0024784705882352764 / 0.00048684311108959655",
+      "at": "asset.options.requireClean",
+      "hint": "先用 asset plan-export 的 issues 主题检查全部提示"
+    }
+  ]
+}

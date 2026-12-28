@@ -1,0 +1,392 @@
+{
+  "scope": "X03 · Studio 迁移 ZIP 在空白工程恢复原生参数、显示分组、片段和物理引用。",
+  "fixture": "test_cubism_channel_fixture.mjs 的 earring()，两秒原生转头与单段耳坠，无外部模型。操作见 examples/ai-cubism-channels.md。",
+  "baseline": "从 43d0bf4 取出原 cubism-assets.mjs 和 interop-cubism.mjs 对相同工程生成旧包。空白工程只能按 ParamAngleX 建参数，缺少俯仰、摆动和物理链。标准 JSON 数据在改前改后逐项相同。",
+  "comparison": {
+    "before": {
+      "group": {
+        "ParamAngleX": "ParamAngleX"
+      },
+      "chains": 0,
+      "pending": [
+        "ParamAngleY",
+        "ParamEarring"
+      ],
+      "skipped": [
+        "Ring · 未建立摆链 · 输入 yaw · 需要绑定到本工程参数"
+      ],
+      "knownRanges": [
+        "ParamAngleX"
+      ]
+    },
+    "standardJsonUnchanged": [
+      "display",
+      "motion",
+      "physics"
+    ],
+    "first": {
+      "ids": [
+        "yaw",
+        "pitch",
+        "swing"
+      ],
+      "group": [
+        "yaw",
+        "pitch",
+        "swing"
+      ],
+      "chains": [
+        {
+          "id": "Ring",
+          "input": "yaw",
+          "output": "swing"
+        }
+      ]
+    },
+    "second": {
+      "ids": [
+        "yaw",
+        "pitch",
+        "swing"
+      ],
+      "group": [
+        "yaw",
+        "pitch",
+        "swing"
+      ],
+      "chains": [
+        {
+          "id": "Ring",
+          "input": "yaw",
+          "output": "swing"
+        }
+      ]
+    },
+    "tested": {
+      "duration": 2,
+      "hz": 240,
+      "times": 481,
+      "channels": [
+        "yaw",
+        "pitch",
+        "swing"
+      ],
+      "firstError": 0,
+      "secondError": 0,
+      "inverseError": 0,
+      "peak": 18.62811638811376,
+      "peakAfter": 5.893410395708717,
+      "editDifference": 12.737865443740306
+    }
+  },
+  "interpretation": "主轴放入 turn 片段，按 240 Hz 含起止共 481 刻。firstError 和 secondError 分别是源工程与首次读回、改键后与二次读回的三个参数绝对差峰值。inverseError 是 look 和 charm 反向改绑并把输出量程减半后还原到原单位的最大差。peak 和 peakAfter 是 swing 改键前后的绝对峰值。零差只指这些原生样例和采样点。",
+  "tested": [
+    "旧包使用匹配模板",
+    "空白工程缺少依据时给出 requiresRanges",
+    "没有任何片段仍能保留显示和物理绑定",
+    "改名或互换 ID 后复用已有稳定通道",
+    "撤回和恢复",
+    "换向输入和输出增益缩放",
+    "显式跳过",
+    "共享物理控制的歧义与点名选择",
+    "无效范围与非法原生通道"
+  ],
+  "tests": [
+    {
+      "cmd": "node --test --test-concurrency=1 test_cubism*.mjs test_interop*.mjs test_parameter*.mjs test_motion*.mjs test_dynamics*.mjs test_slider.mjs",
+      "passed": 219,
+      "failed": 0
+    },
+    {
+      "cmd": "python -B -X utf8 -m unittest -v test_interop_asset_cli",
+      "passed": 13,
+      "failed": 0
+    }
+  ],
+  "cli": {
+    "calls": 11,
+    "records": [
+      {
+        "command": "asset plan-export scene.json zip issues",
+        "input": {
+          "bytes": 72,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 335,
+          "tokens": 97
+        }
+      },
+      {
+        "command": "asset export scene.json zip first.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 338,
+          "tokens": 97
+        }
+      },
+      {
+        "command": "asset plan blank.json first.zip params",
+        "input": {
+          "bytes": 71,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 388,
+          "tokens": 113
+        }
+      },
+      {
+        "command": "asset import blank.json first.zip replay.json",
+        "input": {
+          "bytes": 78,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai replay.json find {\"kind\":\"pendulums\"}",
+        "input": {
+          "bytes": 73,
+          "tokens": 19
+        },
+        "output": {
+          "bytes": 84,
+          "tokens": 28
+        }
+      },
+      {
+        "command": "ai replay.json find {\"kind\":\"tracks\",\"clip\":\"turn\",\"q\":\"yaw\",\"at\":1}",
+        "input": {
+          "bytes": 101,
+          "tokens": 29
+        },
+        "output": {
+          "bytes": 198,
+          "tokens": 69
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"clip\":\"turn\",\"snap\":0,\"params\":{\"yaw\":[[1,0.35,\"linear\"]]}}} --brief",
+        "input": {
+          "bytes": 129,
+          "tokens": 41
+        },
+        "output": {
+          "bytes": 163,
+          "tokens": 51
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"clip\":\"turn\",\"snap\":0,\"params\":{\"yaw\":[[1,0.35,\"linear\"]]}}} --brief --out edit.json",
+        "input": {
+          "bytes": 145,
+          "tokens": 45
+        },
+        "output": {
+          "bytes": 161,
+          "tokens": 51
+        }
+      },
+      {
+        "command": "asset export edit.json zip second.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 339,
+          "tokens": 97
+        }
+      },
+      {
+        "command": "asset import blank.json second.zip reopen.json",
+        "input": {
+          "bytes": 79,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai reopen.json find {\"kind\":\"tracks\",\"clip\":\"turn\",\"q\":\"yaw\",\"at\":1}",
+        "input": {
+          "bytes": 101,
+          "tokens": 29
+        },
+        "output": {
+          "bytes": 201,
+          "tokens": 71
+        }
+      }
+    ],
+    "planned": {
+      "topic": "issues",
+      "matched": 2,
+      "offset": 0,
+      "rows": [
+        {
+          "at": "display",
+          "issue": "cdi3 只保存显示 ID、名称和分组。数值范围、变形、动画和 SVG 保存在原生工程。"
+        },
+        {
+          "at": "physics",
+          "issue": "Ring · 混合参数、预热和循环初态保留在 Studio"
+        }
+      ],
+      "format": "cubism-assets",
+      "ready": true,
+      "bytes": 5201,
+      "issues": 2
+    },
+    "parameters": {
+      "format": "cubism-model3",
+      "ready": true,
+      "issues": 0,
+      "topic": "params",
+      "matched": 4,
+      "offset": 0,
+      "rows": [
+        {
+          "clip": "display",
+          "id": "ParamAngleX",
+          "target": "yaw"
+        },
+        {
+          "clip": "display",
+          "id": "ParamAngleY",
+          "target": "pitch"
+        },
+        {
+          "clip": "display",
+          "id": "ParamEarring",
+          "target": "swing"
+        },
+        {
+          "clip": "motions/1.motion3.json",
+          "id": "ParamAngleX",
+          "target": "yaw",
+          "mode": "override",
+          "gain": 0.03333333333333333,
+          "origin": 0
+        }
+      ]
+    },
+    "pendulums": {
+      "revision": 1,
+      "total": 1,
+      "items": [
+        {
+          "kind": "pendulums",
+          "id": "Ring",
+          "type": "planar"
+        }
+      ]
+    },
+    "before": {
+      "revision": 1,
+      "total": 1,
+      "items": [
+        {
+          "kind": "tracks",
+          "id": "yaw",
+          "keys": 3,
+          "type": "param",
+          "clip": "turn",
+          "span": [
+            0,
+            2
+          ],
+          "around": [
+            [
+              0,
+              -1,
+              "linear"
+            ],
+            [
+              1,
+              1,
+              "linear"
+            ],
+            [
+              2,
+              -1
+            ]
+          ],
+          "ease": "smooth",
+          "mode": "override"
+        }
+      ]
+    },
+    "after": {
+      "revision": 1,
+      "total": 1,
+      "items": [
+        {
+          "kind": "tracks",
+          "id": "yaw",
+          "keys": 3,
+          "type": "param",
+          "clip": "turn",
+          "span": [
+            0,
+            2
+          ],
+          "around": [
+            [
+              0,
+              -1,
+              "linear"
+            ],
+            [
+              1,
+              0.35,
+              "linear"
+            ],
+            [
+              2,
+              -1
+            ]
+          ],
+          "ease": "smooth",
+          "mode": "override"
+        }
+      ]
+    },
+    "input": {
+      "bytes": 989,
+      "tokens": 261
+    },
+    "output": {
+      "bytes": 2435,
+      "tokens": 744
+    },
+    "bytes": {
+      "scene.json": 4643,
+      "first.zip": 5201,
+      "replay.json": 4738,
+      "edit.json": 4966,
+      "second.zip": 5203,
+      "reopen.json": 4744
+    }
+  },
+  "cost": "离线 o200k_base。输入为文件夹内展开后的命令与换行，输出为 stdout 加 stderr。准备样例、额外检查和自动测试另计。",
+  "sha256": {
+    "scene.json": "4d20cc5bf6db2494aa59be90e35d763bb9ee979806fe918432d9951ada3b17c9",
+    "blank.json": "9481b8eb00ff70ac36f532cf57243ea5a0e28777f68874bb1b72aaa7337be6f2",
+    "first.zip": "178586f37524c097a355b197841ca5771befceab2ecd34444b4ad33f7008404d",
+    "replay.json": "be71e567ddbbdecc4f288b5b291c84f5062e1e19f05aa9022803b4e7a30ee080",
+    "edit.json": "d0c93a1ba36e95314df0279d7ba234d3da84a2eb0f74118648eab2134f89da17",
+    "second.zip": "633cea5522ff42dc5d5799249cdebcb86a9910c9d487ec8b973bfabae15dbee4",
+    "reopen.json": "c802ce06266c300f13ab87121678d4784bc3883fc4fcb38c89bbfa1044c99ac5"
+  },
+  "limits": "只核对可读 JSON 和 Studio 自有 ZIP，未验证外部编辑器与专有二进制。物理转换保留小角度近似限制。此包未迁移原画、变形器、完整主轴或任意外部运行效果。"
+}

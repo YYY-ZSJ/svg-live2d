@@ -1,0 +1,12 @@
+{
+  "title":"微光",
+  "models":{"a":"crystal.svgrig.json","b":"performance-evidence/mouse-speech.svgrig.json"},
+  "groups":{"night":"#162841"},
+  "shots":[
+    {"name":"招呼","frames":48,"background":"night","actors":["a"],"camera":[{"frame":47,"scale":1.1}]},
+    {"name":"回应","frames":72,"background":"night","actors":[
+      {"model":"a","x":291,"scale":2},
+      {"model":"b","x":889,"scale":0.84,"clip":"dialogue","overlay":{"start":0.2}}
+    ]}
+  ]
+}

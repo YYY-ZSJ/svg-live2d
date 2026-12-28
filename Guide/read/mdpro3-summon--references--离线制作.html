@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>离线制作与本地素材 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/mdpro3-summon--references--离线制作.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>召唤制作</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">召唤制作</p><h1>离线制作与本地素材</h1>
+      <div class="meta"><a href="../../Studio/source/mdpro3-summon/references/%E7%A6%BB%E7%BA%BF%E5%88%B6%E4%BD%9C.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>mdpro3-summon/references/离线制作.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 6</summary><a href="#s1" class="l2">1. 准备卡片与透明角色</a><a href="#s2" class="l2">2. 接入自己的素材</a><a href="#s3" class="l2">3. 查询卡号、异画、特效与声音</a><a href="#s4" class="l2">4. 从自己的 Windows 版安装重建索引</a><a href="#s5" class="l2">5. 将时间线混成声音轨</a><a href="#s6" class="l2">6. 回读成片</a></details><div class="prose"><p>以下命令从技能根目录执行。用项目里的实际路径替换 <code>card.json</code>、<code>frames/</code> 和游戏安装目录。首次运行按<a href="mdpro3-summon--README.html#top">安装说明</a>准备环境。</p>
+<h2 id="s1">1. 准备卡片与透明角色<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>将<a class="asset" href="../../Studio/source/mdpro3-summon/assets/examples/astral-owl.json" target="_blank" rel="noopener">示例 JSON</a>复制到自己的工程。不要覆盖示例或用户原件。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;name&quot;: &quot;星海巡守&quot;,
+  &quot;attribute&quot;: &quot;dark&quot;,
+  &quot;form&quot;: &quot;level&quot;,
+  &quot;value&quot;: 7,
+  &quot;atk&quot;: 2600,
+  &quot;def&quot;: 1900,
+  &quot;side&quot;: &quot;near&quot;
+}</code></pre></section>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>如何填写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>name</code></td>
+  <td>名条上实际显示的卡名</td>
+</tr>
+<tr>
+  <td><code>attribute</code></td>
+  <td><code>earth</code> 地、<code>water</code> 水、<code>fire</code> 炎、<code>wind</code> 风、<code>light</code> 光、<code>dark</code> 暗、<code>divine</code> 神。也可写中文或单个属性位值</td>
+</tr>
+<tr>
+  <td><code>form</code> 和 <code>value</code></td>
+  <td><code>level</code> 星和 <code>rank</code> 阶取 0 至 13，<code>link</code> 取 1 至 6。<code>value</code> 须为整数</td>
+</tr>
+<tr>
+  <td><code>atk</code>、<code>def</code></td>
+  <td>可填数值或 <code>&quot;?&quot;</code>。LINK 只显示 ATK，可省略 <code>def</code></td>
+</tr>
+<tr>
+  <td><code>side</code></td>
+  <td><code>near</code> 从左侧进入，<code>far</code> 从右侧进入。默认 <code>near</code></td>
+</tr>
+<tr>
+  <td><code>font</code></td>
+  <td>可选。支持卡名文字的字体路径，相对路径以卡片 JSON 所在目录为准，例如 <code>&quot;fonts/Title.ttf&quot;</code>。Windows 路径也可以使用正斜杠</td>
+</tr>
+</tbody>
+</table></div>
+<p>以下三行按输入类型选择一行。透明动画建议与底片同为 16∶9 画布，让角色的底部避开屏幕下方 220 像素的名条区域。整幅输入等比缩放并居中。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/compose.py --card card.json --actor hero.png --out output/still.mp4
+python scripts/compose.py --card card.json --actor hero.webm --out output/animated.mp4
+python scripts/compose.py --card card.json --actor &quot;frames/f_%04d.png&quot; --actor-fps 60 --seconds 1.66 --out output/sequence.mp4</code></pre></section>
+<p>PNG 序列按 <code>f_0000.png</code>、<code>f_0001.png</code> 连续编号，<code>--actor-fps</code> 要填实际输入帧率。Windows 批处理文件里用 <code>%%04d</code>。透明 WebM 请用带 alpha 的 VP8 或 VP9。普通 MP4 的实色背景不会自动消失。SVG 请先渲染成透明序列。</p>
+<p><code>--seconds</code> 按 60 fps 四舍五入到整帧。过长的输入会截断，过短的角色视频会延续末帧。如果结尾需要运动，先准备足够长度的动画。<code>--hold-frame 79</code> 会将第 80 帧起的整个合成画面定格，声音继续。<code>--delay-ms</code> 控制音轨延后毫秒数，<code>--gain</code> 为线性增益，默认 0.7。</p>
+<h2 id="s2">2. 接入自己的素材<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>最简单的办法是逐项指定。示例里的四个替换参数均可省略，按需选取。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/compose.py --card card.json --actor hero.webm --background stage.mp4 --foreground sparks.webm --nameplate plate.webm --sound mix.wav --out output/custom.mp4</code></pre></section>
+<p>前景和名条要有透明通道。前景按画布大小缩放，名条按原尺寸底部居中。使用自备名条时只读取卡片属性，名条要提前包含文字和数字。合成只使用选中的声音轨，角色和底片自带的声音不会被混入。</p>
+<p>经常用同一套素材，可以在技能目录之外放一个本地库，向命令传入 <code>--library 路径</code>。指向下列目录树的最上层。缺少 <code>catalog/</code> 时使用随包索引。</p>
+<section class="code"><header><span>text</span><button type="button" class="copy">复制代码</button></header><pre><code>library/
+  catalog/                 本机重建生成的完整索引，可省略
+  assets/
+    backgrounds/dark.mp4   可替换为其他属性文件名
+    audio/SE_MONSTER_CUTIN_DARK.wav
+    title/                 可选的名条精灵</code></pre></section>
+<p>自备名条精灵需要 <code>tex_NameBg_near.png</code>、<code>tex_StatusBg_near.png</code> 和对应的 <code>tex_IconLv.png</code>、<code>tex_IconRank.png</code> 或 <code>tex_IconLink1.png</code> 至 <code>tex_IconLink6.png</code>。远侧用 <code>far</code> 替换 <code>near</code>。没有当前卡片所需的完整组合时，使用随包绘制样式。</p>
+<p>优先级为命令行指定文件、本地库对应文件、随包原创效果。显式指定的文件找不到会报错。运行时查看合成日志中的底片和声音路径，原声或实录缺失时请和使用者确认用途，不能将原创配色标成游戏实录。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/lookup.py attribute 暗 --library output/library
+python scripts/compose.py --card card.json --actor hero.webm --library output/library --out output/local.mp4</code></pre></section>
+<h2 id="s3">3. 查询卡号、异画、特效与声音<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/lookup.py card 84013237
+python scripts/lookup.py attribute 暗
+python scripts/lookup.py effect 融合 --type playable --limit 5
+python scripts/lookup.py sound 暗
+python scripts/lookup.py cue summonfusion00_01</code></pre></section>
+<p><code>model_id</code> 是异画映射后的角色编号，<code>variants</code> 给出原生或 DIY 文件位置，<code>source</code> 为空代表这份索引中未找到可用模型。<code>local_files</code> 指定底片与声音是否存在。<code>cue</code> 的 <code>time_s</code> 从各自片段开头算起。查询返回的路径不代表素材已随包提供。详见<a href="mdpro3-summon--references--特效总览.html#top">特效总览</a>。</p>
+<h2 id="s4">4. 从自己的 Windows 版安装重建索引<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>这一步仅在需要匹配本机安装或使用本地声音时执行。使用有权处理的安装副本，输出放在游戏目录之外的新文件夹。示例里的 <code>D:/Games/MDPro3</code> 需换成含 <code>Data/SpecialCards.json</code> 和 <code>MDPro3_Data/StandaloneWindows64</code> 的根目录。</p>
+<p class="note">原文中的联网获取步骤仅供查阅。本手册使用随包文件。</p><p>重建会读取本机资源并写出 <code>catalog/</code> 和 <code>assets/audio/</code>，不会生成底片、透明角色、前景或名条贴图。无需把库拷回技能安装目录。各个命令用同一 <code>--library</code> 即可。版本不同时可以保留多套独立目录。</p>
+<p>按需要导出卡片或一个系列的原始包与依赖。<code>--variant native</code> 或 <code>--variant diy</code> 仅配合 <code>--card</code> 使用。<code>--all-common</code> 可代替 <code>--family fusion</code> 导出公共资源，体积较大。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/export_sources.py --game &quot;D:/Games/MDPro3&quot; --library output/library --card 84013237 --out output/card.zip
+python scripts/export_sources.py --game &quot;D:/Games/MDPro3&quot; --library output/library --family fusion --out output/fusion.zip</code></pre></section>
+<p>这些 ZIP 保留安装相对路径和 CAB 依赖，只有 Unity 资源，需要另行渲染。不要把它们加入公开技能包。</p>
+<h2 id="s5">5. 将时间线混成声音轨<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>先查 <code>cue</code>。同一片段名可能匹配多个容器，按实际流程选择唯一的 <code>timeline</code> 路径或足够长的子串。下面选择 <code>summonfusion00_01tl.playable</code>。命令从本地库读取 WAV，忽略静音触发，输出 48 kHz 立体声。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/mix_cues.py --library output/library --timeline summonfusion00_01tl.playable --seconds 3 --out output/mix.wav
+python scripts/compose.py --card card.json --actor hero.webm --sound output/mix.wav --seconds 3 --out output/fusion.mp4</code></pre></section>
+<h2 id="s6">6. 回读成片<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration,sample_rate -of compact output/demo.mp4</code></pre></section>
+<p>默认示例应有 100 帧 H.264 视频和 48 kHz AAC 音轨。播放时看出场、展翼、星数出现和末尾。若角色四周出现黑块，请核对原文件的透明通道和 FFmpeg 的 libvpx 解码支持。若中文显示为方框，请在卡片 JSON 中指定含对应字形的字体。</p>
+</div><footer class="prevnext"><a href="../read/mdpro3-summon--references--特效总览.html"><small>上一章</small>MDPro3 召唤特效总览</a><a href="../read/workflow--README.html"><small>下一章</small>版本管理与作品续作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">1. 准备卡片与透明角色</a><a href="#s2" class="l2">2. 接入自己的素材</a><a href="#s3" class="l2">3. 查询卡号、异画、特效与声音</a><a href="#s4" class="l2">4. 从自己的 Windows 版安装重建索引</a><a href="#s5" class="l2">5. 将时间线混成声音轨</a><a href="#s6" class="l2">6. 回读成片</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

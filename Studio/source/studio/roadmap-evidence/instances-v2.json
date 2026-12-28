@@ -1,0 +1,67 @@
+{
+  "chrome": "159.0.8154.113",
+  "flags": [
+    "--disable-gpu",
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "modelSHA256": "d5a75319c2cf1b7131b7a65efa14489048d7a4dfb638498719fff8bfc48b7c36",
+  "sdkHTML": "d1c6ec4089d12a20047a3f5c85d6d6352e667636a87c9a5bc68c77a8da027124",
+  "samples": [
+    {
+      "count": 1,
+      "seconds": 300.00430000001194,
+      "firstMs": 21.599999994039536,
+      "frames": 17949,
+      "meanFps": 59.82914244895585,
+      "p95Ms": 17.700000002980232,
+      "p95UpdateMs": 0.8999999910593033,
+      "budgetMet": true,
+      "peakJSBytes": 11766494,
+      "svgNodes": 107,
+      "maxMatrixDifference": 0,
+      "reloadMs": 4.200000002980232,
+      "remainingNodes": 0
+    },
+    {
+      "count": 10,
+      "seconds": 300.0086000000089,
+      "firstMs": 19.200000002980232,
+      "frames": 17667,
+      "meanFps": 58.888311868391355,
+      "p95Ms": 19.200000002980232,
+      "p95UpdateMs": 4.9000000059604645,
+      "budgetMet": true,
+      "peakJSBytes": 33635607,
+      "svgNodes": 1070,
+      "maxMatrixDifference": 0,
+      "reloadMs": 9.299999997019768,
+      "remainingNodes": 0
+    },
+    {
+      "count": 30,
+      "seconds": 300.01459999999406,
+      "firstMs": 42.5,
+      "frames": 10066,
+      "meanFps": 33.551700483910444,
+      "p95Ms": 40.69999998807907,
+      "p95UpdateMs": 15.399999991059303,
+      "budgetMet": false,
+      "peakJSBytes": 38388961,
+      "svgNodes": 3210,
+      "maxMatrixDifference": 0,
+      "reloadMs": 26.900000005960464,
+      "remainingNodes": 0
+    }
+  ]
+}

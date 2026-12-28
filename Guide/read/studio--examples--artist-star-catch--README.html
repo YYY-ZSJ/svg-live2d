@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>接住一颗星 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-star-catch--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>接住一颗星</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-star-catch/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-star-catch/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">从起稿制作</a><a href="#s2" class="l2">看姿态，核对交接</a><a href="#s3" class="l2">只改等待时的一次开合</a></details><div class="prose"><p>观星台前，绣锦机械臂沉腕蓄力，张开铜钳，把星核抛向月光。趁星核升到最高点，它收肘换位，反手接住，顺势下沉卸力。轻轻一弹，再把光送回窗前。</p>
+<p>本仓库原创的 4.8 秒单模型循环。例子从<a href="studio--examples--sewn-elbow--README.html#top">缝袖起稿</a>接着做，练习换稿、切换持物约束和改一个动作键。已经有成片同版工程时，可以直接看最后一节。</p>
+<h2 id="s1">从起稿制作<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7 运行。输出目录请用新名字。每次 <code>do</code> 保留一次撤销，最后生成可单独打开的工程、编辑页和播放页。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$e = &#x27;studio/examples/sewn-elbow&#x27;
+$a = &#x27;studio/examples/artist-star-catch&#x27;
+$out = &#x27;.out/star-catch&#x27;
+New-Item -ItemType Directory -Path $out
+node studio/cli.mjs ai &quot;$e/start.svgrig.json&quot; do &quot;$e/answer.json&quot; --out &quot;$out/sewn.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/sewn.json&quot; do &quot;$e/migrate.json&quot; --out &quot;$out/dense.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/dense.json&quot; do &quot;$a/brush.json&quot; --out &quot;$out/tuned.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/tuned.json&quot; do &quot;$e/repair.json&quot; --out &quot;$out/lined.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/lined.json&quot; do &quot;$a/paint.json&quot; --out &quot;$out/repaint.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/repaint.json&quot; do &quot;$a/build.json&quot; --out &quot;$out/rig.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/rig.json&quot; do &quot;$a/play.json&quot; --out &quot;$out/catch.svgrig.json&quot; --brief --html &quot;$out/edit.html&quot; --player &quot;$out/play.html&quot;</code></pre></section>
+<p>如果要让收件人打开工程时就看到动画首帧，打开 <code>edit.html</code>，将时间条拖离起点再拖回 0 秒，暂停后点「保存工程」。编辑器会记录 <code>workspace.mode=animation</code> 和当前时间。直接从 CLI 得到的文件不保存工作台选择，编辑器初次打开会显示原始姿态，星芒的亮度与动画首帧有区别。</p>
+<p>前四步缝合、加密、用<a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/brush.json" target="_blank" rel="noopener">一笔渐轻的肩权重</a>稳定前袖，再补缝线底衬。</p>
+<ul>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/paint-in.svg" target="_blank" rel="noopener">袖章和双菱纹新稿</a>在前袖组上换过局部坐标。<a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/paint.json" target="_blank" rel="noopener">换稿配方</a>指定 <code>keepSpace:[&quot;fore&quot;]</code>，让旧网格继续使用原来的材料坐标。换别的图时应先试算，确认变更来自局部坐标系。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/arm.svg" target="_blank" rel="noopener">场景分层稿</a>保留原图的 31 条路径，补画钳爪、腕轴、星核和观星台。<a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/build.json" target="_blank" rel="noopener">绑定配方</a>把腕轴向前移 5.5 个画布单位，露出两枚菱纹。分层稿沿用原稿画幅，右侧有展开的绑定部件。完整取景由工程里的 <code>view</code> 决定。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/play.json" target="_blank" rel="noopener">动作配方</a>用 <code>timeline.reset</code> 取代测试动作。抓住时，世界骨 <code>star</code> 通过 <code>clasp</code> 跟随腕部，球心在腕骨局部的 <code>[50,0]</code>。1.40 秒将约束混合权重一步切至 0，2.60 秒切回 1。可对照 <span class="external" title="外部资料，网址见原文">Spine 关于混合权重打键的说明</span>。本例只用 Studio 自带的骨骼、约束、参数和材质轨。</li>
+<li>飞行段令 <code>u = t - 1.4</code>，向下为正。球心走 <code>x = 241 - (235/3)u</code> 和 <code>y = 143 - (2305/6)u + 325u²</code>。把纵向曲线在最高点分段，就能用两个三次缓动段表达同一抛物线。2.78 秒腕部下沉，3.06 秒回弹。</li>
+</ul>
+<p>实测上面七次调用重建的工程与成片源工程逐字节一致，定稿时的 SHA-256 为 <code>b4c9cb20c8343bac73d5d4c940e5220063ee036c9ad0e259d8c9d1d0bf4eca52</code>。以 <code>verify_cli_cost.py --tokens --recipe</code> 从仓库根执行，输出目录为 <code>.out/next/starCatch27/case-replay</code>，命令输入 1,415 字节、422 个词元，输出 2,305 字节、754 个词元，配方正文另计 9,075 字节、3,863 个词元。计数采用 <code>o200k_base</code>，不含 SVG 文件、探索、图片、外部脚本和后续复验。</p>
+<h2 id="s2">看姿态，核对交接<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$m = &quot;$out/catch.svgrig.json&quot;
+node studio/cli.mjs ai $m see &#x27;{&quot;times&quot;:[1.05,2,2.6,4.2]}&#x27; --sheet &quot;$out/poses.png&quot; --audit &#x27;{&quot;fps&quot;:120}&#x27; --report &quot;$out/audit.json&quot; --brief
+node studio/cli.mjs ai $m contact &#x27;{&quot;bone&quot;:&quot;star&quot;,&quot;point&quot;:[0,0],&quot;reference&quot;:&quot;wrist&quot;,&quot;target&quot;:[50,0],&quot;from&quot;:0,&quot;to&quot;:1.4,&quot;fps&quot;:120}&#x27;
+node studio/cli.mjs ai $m contact &#x27;{&quot;bone&quot;:&quot;star&quot;,&quot;point&quot;:[0,0],&quot;reference&quot;:&quot;wrist&quot;,&quot;target&quot;:[50,0],&quot;from&quot;:2.6,&quot;to&quot;:4.8,&quot;fps&quot;:120}&#x27;</code></pre></section>
+<p>四个时刻依次是沉腕蓄力、星核悬顶、屈肘接星和回伸亮星。定稿校样检查了 607 个时刻。两段持物查询的峰值偏差分别为 1.28 × 10⁻⁷ 以内和 0，前者出现在离手切换点。中间 1.2 秒星核应离开腕部，此时两点距离最大约 105.29。</p>
+<p>点位贴合仍需看实际轮廓。初版接星前钳尖曾切入 0.73 个画布单位。调整开合末段速度后，单独用本地脚本以 600 Hz 取样，在钳爪局部测球心到轮廓线段的距离，扣去半径 16，最小值约 −0.00020，与轮廓离散误差相当。这项检测覆盖本稿两钳和掌心，通用校样不会自动做这项检查。</p>
+<h2 id="s3">只改等待时的一次开合<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>试让铜钳在星核悬空时先收一下。把 <code>$m</code> 设为当前工程文件，另存试演。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai $m do &quot;$a/retake.json&quot; --out &quot;$out/retake.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/retake.json&quot; see &#x27;{&quot;times&quot;:[1.71,2.04,2.34,2.6]}&#x27; --compare $m --sheet &quot;$out/retake.png&quot; --brief</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-star-catch/retake.json" target="_blank" rel="noopener">返修配方</a>只改 2.04 秒的 <code>spread</code> 键，从 24° 收至 11°，保留接入下个键的速度。它同时核对离手、试收、接星三个时刻。实测四组对照图只有 2.04 秒变化，其余三个时刻像素相同。撤销一次即可回到原片。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-run--README.html"><small>上一章</small>心跳接力</a><a href="../read/studio--examples--artist-wave--README.html"><small>下一章</small>下午好 · 保留静止画稿，找回肩袖和肘弯的接线</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从起稿制作</a><a href="#s2" class="l2">看姿态，核对交接</a><a href="#s3" class="l2">只改等待时的一次开合</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

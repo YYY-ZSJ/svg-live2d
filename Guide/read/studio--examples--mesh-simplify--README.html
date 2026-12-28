@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>回收保形加密留下的细分点 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--mesh-simplify--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>回收保形加密留下的细分点</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/mesh-simplify/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/mesh-simplify/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先试算，再存一份</a><a href="#s2" class="l2">两处容易漏查的返修</a><a href="#s3" class="l2">验收范围</a></details><div class="prose"><p>上一步<a href="studio--examples--mesh-motion-check--README.html#top">保形换网格</a>保住了《接住一颗星》的袖口金线，也把上袖加密到了 265 点。改稿结束后，可以收回多余的从属点，保住锁点、固定点、双向胶合和手修区域。</p>
+<h2 id="s1">先试算，再存一份<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在源码仓库根目录用 PowerShell 7 运行。将上一步的 <code>fixed.json</code> 复制为 <code>dense.json</code>。第一行可选，只看短回执。第二行通过检查后保存，整笔可撤销。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai dense.json do &#x27;{&quot;mesh&quot;:{&quot;id&quot;:&quot;upper&quot;,&quot;simplify&quot;:true,&quot;maxDrift&quot;:0.1,&quot;fps&quot;:60}}&#x27; --brief
+node studio/cli.mjs ai dense.json do &#x27;{&quot;mesh&quot;:{&quot;id&quot;:&quot;upper&quot;,&quot;simplify&quot;:true,&quot;maxDrift&quot;:0.1,&quot;fps&quot;:60}}&#x27; --out reduced.svgrig.json --brief</code></pre></section>
+<p>本例从 <strong>265 点、484 面降到 62 点、84 面</strong>。回执 <code>mesh.retained</code> 为 12，表示胶合边的 8 个点和肩部新增的 4 个锁点仍跟随原面插值。比换格前的 58 点多留 4 点，保住了新增的肩锁。直接按原来的 9 × 4 格替换也能得到 62 点，但这 12 条从属关系都会丢失。</p>
+<p>上袖数据从 34,170 字节减到 3,680 字节。保留撤销历史的完整工程从 229,894 字节增至 237,855 字节。</p>
+<ul>
+<li><code>maxDrift</code> 必填，单位是作品画布距离。默认按 30 fps 检查整条主轴，还包括关键时刻和切换附近的采样。按交付帧率指定 <code>fps</code>。超过 513 个时刻时，用同一份密稿逐段指定 <code>from</code> 和 <code>to</code>，确认每段都通过再保存。单次回执只保证本次采样的时刻。</li>
+<li><code>mesh.keep</code> 接受减点前的顶点编号。它保留相邻原始三角面内的分面和从属链，以免改变修笔附近的对角线。回执 <code>mesh.kept</code> 最多列六对旧、新编号。再次操作前以新工程的编号为准。</li>
+<li>仅收回能够还原原始三角面和绘序的从属细分。无从属记录、释放后无法重建的分面、没有可删点、重叠或覆盖不全、无法核验的投影和非线性父层都会被拒绝。防翻后仍有面积不足或翻折也会拒绝。不能与 <code>grid</code>、<code>extend</code>、<code>maxError</code> 或 <code>preserveMotion</code> 混用。</li>
+</ul>
+<h2 id="s2">两处容易漏查的返修<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在没有同名文件的目录中准备以下两个合成试件。它们分别隔离备用修形和防翻求解，供数值回归。下面命令假定当前目录仍是仓库根目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --input-type=module -e &quot;import {standby,guarded} from &#x27;./studio/test_mesh_simplify_fixture.mjs&#x27;; import {writeFileSync} from &#x27;node:fs&#x27;; for(const [name,make] of [[&#x27;variant&#x27;,standby],[&#x27;guard2-0&#x27;,guarded]])writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(make().model),{flag:&#x27;wx&#x27;})&quot;
+node studio/cli.mjs ai variant.json do &#x27;{&quot;mesh&quot;:{&quot;id&quot;:&quot;woven&quot;,&quot;simplify&quot;:true,&quot;maxDrift&quot;:0.1,&quot;fps&quot;:24}}&#x27; --out refused.json --brief
+node studio/cli.mjs ai variant.json do &#x27;{&quot;mesh&quot;:{&quot;id&quot;:&quot;woven&quot;,&quot;simplify&quot;:true,&quot;maxDrift&quot;:0.1,&quot;fps&quot;:24,&quot;keep&quot;:[16]}}&#x27; --out protected.svgrig.json --brief
+node studio/cli.mjs ai guard2-0.json do &#x27;{&quot;mesh&quot;:{&quot;id&quot;:&quot;woven&quot;,&quot;simplify&quot;:true,&quot;maxDrift&quot;:0.05,&quot;fps&quot;:8}}&#x27; --out refused-guard.json --brief
+node studio/cli.mjs ai guard2-0.json do &#x27;{&quot;mesh&quot;:{&quot;id&quot;:&quot;woven&quot;,&quot;simplify&quot;:true,&quot;maxDrift&quot;:0.05,&quot;fps&quot;:8,&quot;keep&quot;:[4]}}&#x27; --out safe.svgrig.json --brief
+node --test studio/test_ai_mesh_simplify.mjs</code></pre></section>
+<ol>
+<li><strong>未播放的备用片段</strong>。第一份试件在 <code>fold / bend-fabric</code> 第 1 秒为顶点 16 另存了修形。首试定位到该键，拒绝写出 <code>refused.json</code>。按提示保留顶点 16 周围的分面后，129 点减到 28 点。重新打开，解除该点从属并播放备用片段，61 个时刻的最大偏移小于 3 × 10⁻¹³。与没有那一笔的对照稿相差 1.97 个画布单位。</li>
+<li><strong>防翻改变动作</strong>。第二份试件的前 0.7 秒能通过。整段检查到 1.5 秒时，材料点 <code>[10,0]</code> 偏移 0.1701483，超过 0.05，拒绝写出 <code>refused-guard.json</code>。按提示保留顶点 4，6 点减到 5 点，同一限差通过。</li>
+</ol>
+<p>同一试件换成焦距 258、俯仰 −21° 的斜面视角后，第 1.5 秒的画布偏移变成 0.1716419。把限差设为 0.171，正视通过，斜视拒写。保护顶点 4 后斜视也能通过。祖先表面或骨投影压成一条线时，回执会指出退化时刻。可逆镜像仍可核验，其他部件单独压平也不影响上袖。测试还会检查关键形里 2 × 10⁻⁸ 的独立修改，即使放宽动作限差也不会丢弃这一笔。</p>
+<h2 id="s3">验收范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>原稿、前袖、肩部 9 个锁点、5 个固定点及 13 对胶合点均保留。按 120 fps 分两段复核，最大偏移约 1.82 × 10⁻¹³，最大接缝间隙约 7.11 × 10⁻¹⁵。原作、密稿、减点、撤销及重做五组在 288 帧上均还原到相同的 72 个原面，上袖九条实色路径的 Studio 贝塞尔输出指纹一致。</p>
+<p>原生描边 <code>seam-facing</code> 沿 13 个胶合点的外边缘，笔宽 12。按 1536 方形画布在 14 个时刻核对，三版覆盖的像素中心集合一致。关闭 GPU 的 Chrome 仍能测到密稿与原作的抗锯齿差异。完整场景累计有 5 个像素变化，单独显示描边时为 648 个，另将描边透明度设为 50% 时为 669 个。</p>
+<p>直接把三版都合到 72 面，会改变修复前原作的 20 个全景像素，已舍弃。最终保留旧胶合点作为裁剪角点。若同一旧边有多次独立切分，且最后一层分面可还原、绘序一致、新点严格满足插值，原生采样就用加密前的 80 面。新点另有修形时保留细分。14 个时刻内密稿实际绘出的描边裁剪面从 2,375 个降至 446 个。</p>
+<p>复拍原作、密稿、减点版的三种画面，另在 2.59 秒检查编辑器、撤销及重做。共 129 张 PNG，各自与<strong>修复前原作</strong>相同时刻、相同显示条件的 PNG 逐字节一致。该比较仅覆盖上述时刻和本机浏览器。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/mesh-simplify/evidence.json" target="_blank" rel="noopener">实测记录</a>区分探索、正式复跑和离线打包。正式复跑共五次短命令，含两次预期拒写，计入上袖的保存命令，未计入可选试算。采用 <code>verify_cli_cost.py --tokens</code> 和 <code>o200k_base</code>，上袖单次输入 53 个词元，输出 144 个词元。两次 <code>pack</code> 另计，已检查编辑页和播放页嵌入的模型及历史。试件生成、脚本验证、测试和研发对话不计入这些数字。</p>
+<p>思路参考 <span class="external" title="外部资料，网址见原文">Blender 的 Un-Subdivide</span>。Studio 根据已有细分记录恢复原面，对共同材料单元角点检查权重、分骨偏移、关键形、变形轨和接缝笔迹，最后按时刻检查画布偏移。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--mesh-shapes--README.html"><small>上一章</small>混合图元跟着网格动</a><a href="../read/studio--examples--pink-evidence--hem-regression--README.html"><small>下一章</small>裙边切入爱心回归</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先试算，再存一份</a><a href="#s2" class="l2">两处容易漏查的返修</a><a href="#s3" class="l2">验收范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

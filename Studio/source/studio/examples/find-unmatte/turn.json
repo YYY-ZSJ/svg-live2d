@@ -1,0 +1,11 @@
+{
+  "timeline":{"duration":1.5,"loop":true},
+  "rig":[
+    {"id":"arm","root":[67,98],"tip":[281,98],"targets":["cloth"]},
+    {"id":"tie","parent":"arm","root":[225,107],"targets":["ribbon"]}
+  ],
+  "ops":[
+    {"op":"property-set","id":"arm.angle","value":{"kind":"bone","target":"arm","channel":"angle","keys":[[0,0],[0.5,-10],[1,8],[1.5,0]]}},
+    {"op":"property-set","id":"tie.angle","value":{"kind":"bone","target":"tie","channel":"angle","keys":[[0,0],[0.5,18],[1,-16],[1.5,0]]}}
+  ]
+}

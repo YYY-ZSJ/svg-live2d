@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>加权护腕经过图集、裁剪和回编后，画面保留了什么 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-spine-deform-pixels.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>加权护腕经过图集、裁剪和回编后，画面保留了什么</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-spine-deform-pixels.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-spine-deform-pixels.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">在本地复跑</a><a href="#s2" class="l2">本机结果</a><a href="#s3" class="l2">定位峰差</a></details><div class="prose"><p><a href="studio--examples--ai-spine-deform-curves.html#top">三套护腕的可编辑操作</a>先重涂共享网格的权重，再只改金色护腕的一帧。这里给同一组数据加上旋转图集、镂空金属扣、半透明尾片和会收窄的裁剪窗口。检查权重、逐骨修形和动态遮罩在贴图上的实际位置。</p>
+<p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/asset-spine-deform-pixels.png" alt="护腕的原姿态、编辑、独立裁剪参考和重开结果"></p>
+<p>三行分别是蓝色原网格、玉色继承修形和金色独立修形。第一列是导入原姿态，第二、三列是编辑后关闭和打开裁剪，第四列按独立读取器的裁剪后三角形绘制，第五列用独立窗口的 8×8 子像素覆盖率，末两列是成包重开和第三、五列间的最大预乘分量差放大 8 倍。图上展示局部，统计用完整 360×280 输出。</p>
+<h2 id="s1">在本地复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在完整仓库的 <code>studio</code> 目录运行。使用本地环境已有的 Node、Python、NumPy、Pillow、Playwright 和 Chrome。传入可信的本机 Spine 4.2 core IIFE 脚本，参数会作为代码执行。可只传一版。校样图须使用新文件名，省略 <code>--proof</code> 只输出 JSON。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B test_interop_deform_pixels.py `
+  &quot;D:/本机/4.2.22/dist/iife/spine-core.js&quot; `
+  &quot;D:/本机/4.2.121/dist/iife/spine-core.js&quot; `
+  --proof cuff-pixels.png</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/test_interop_deform_pixels.py" download title="保存随包原件">测试入口</a>只临时生成原创工件，离线打开一次 Studio 编辑器。骨架 JSON 单独导出会提示需要配套外部图集，测试只允许这一项提示，并给读取器配上相应图集。带图集打包要求零损失提示。运行 Studio 本身不需要外部读取器。独立脚本只在这次可选核对中使用，仓库不分发它们。</p>
+<ol>
+<li><a class="asset" href="../../Studio/source/studio/interop-reader-deform-pixels.mjs" download title="保存随包原件">原始工件和读回</a>沿用 <code>swing</code>、<code>ripple</code> 两个动作。窗口是从 <code>cut</code> 到 <code>sleeve</code> 的五边形，带顶点变形轨道。图集为单页直通透明度 PNG，三张图分别逆时针旋转 90°、180°、270°，四边裁去的透明区不对称。</li>
+<li>依次记录原稿、顶点 2 的 <code>arm</code> 权重从 0.5 改为 0.765、仅修改 <code>ripple / special</code> 的逐骨偏移、打包 ZIP 后按包内 JSON 和图集重新导入。共享母网格在 PNG 上的绑定范围为 80×40，原示例 SVG 为 40×20，所以 0.625 秒的偏移由 <code>[1,2]</code> 换成 <code>[2,4]</code>。两份导出复核到同一个稀疏键 <code>offset:4, vertices:[1.5,0.5,2,-4]</code>。采样含曲线中间位、0.875 秒保持段入口与 1 秒尾帧跳变的两侧。</li>
+<li>每个阶段按 2 动作 × 3 衣装 × 13 时刻，同时检查开关裁剪时的 <code>openExportFrame().pixels()</code>，共 624 张。两版独立读取器分别按同刻读取外部原稿、各次导出和重开的再导文件。每版都要求未编辑直导与原始输入、成包与重开再导的网格、UV、裁剪点和三角形逐项一致。</li>
+<li><a class="asset" href="../../Studio/source/studio/interop_deform_raster.py" download title="保存随包原件">独立 CPU 参考</a>按读取器给出的世界坐标与 UV 进行预乘 RGBA 双线性取样。硬裁剪使用 <code>SkeletonClipping</code> 的结果，另一路取五边形到像素中心的距离，独立算边缘覆盖率。窗口内外离边缘至少一个输出像素时分别检查误裁和漏色。</li>
+</ol>
+<h2 id="s2">本机结果<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-deform-pixels.json" target="_blank" rel="noopener">逐项数字与峰值位置</a>。两版读取器分别验收。每帧只在两幅图任一透明度非零的像素上统计四通道绝对差，再取所有帧的最大值。数值单位为 0–255。以下原生基线使用 Chrome 软件渲染。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Studio 与独立参考</th>
+  <th class="numeric">最坏帧均差</th>
+  <th class="numeric">单分量峰差</th>
+  <th class="numeric">单帧差值超过 16 的像素数上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>关闭裁剪</td>
+  <td class="numeric">0.3471</td>
+  <td class="numeric">16.51</td>
+  <td class="numeric">4</td>
+</tr>
+<tr>
+  <td>动态窗口，三角形硬裁剪</td>
+  <td class="numeric">1.5645</td>
+  <td class="numeric">151</td>
+  <td class="numeric">309</td>
+</tr>
+<tr>
+  <td>动态窗口，8×8 子像素覆盖</td>
+  <td class="numeric">0.3226</td>
+  <td class="numeric">27.48</td>
+  <td class="numeric">9</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>共享权重重涂后，单帧最多 2470 像素变化超过 16。金色护腕 0.625 秒的局部修形有 619 个像素超过 16，独立硬裁剪参考为 620 个。该笔修形没有改变其他动作和衣装的有罩画面。</li>
+<li>原图集解包的三张原图 RGBA 逐像素相同。重新打成 332×84 图集后，透明度逐像素相同，预乘分量峰差 0.518。开关裁剪的原生画面在打包并重开后峰差均为 0。独立参考重开的两项峰差都小于 0.519。</li>
+<li>窗口外离边缘至少 1 像素的最高透明度为 0，窗口内同样距离上，开关裁剪的画面差为 0。按 8×8 覆盖率比较，整帧透明度总和相对偏差不超过 0.077%。</li>
+</ul>
+<h2 id="s3">定位峰差<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>按输出 PNG 左上角的零起始像素坐标检查 <code>ripple</code> 原始图层。样本中的两处贴图读数都可绕开网格，直接缩放同一张解包 PNG 复现。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th class="numeric">Studio 透明度</th>
+  <th class="numeric">同一浏览器简单绘制</th>
+  <th class="numeric">独立数值参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>金色 0.222 秒 (202,147)</td>
+  <td class="numeric">79</td>
+  <td class="numeric">Canvas 低、高质量和 SVG 均为 79</td>
+  <td class="numeric">双线性 95.51</td>
+</tr>
+<tr>
+  <td>蓝色 0.875 秒 (123,108)</td>
+  <td class="numeric">207</td>
+  <td class="numeric">Canvas 低、高质量和 SVG 均为 207</td>
+  <td class="numeric">双线性 219.04</td>
+</tr>
+<tr>
+  <td>蓝色窗口边界 0.222 秒 (231,122)</td>
+  <td class="numeric">104</td>
+  <td class="numeric">单色矩形与同一 SVG 裁剪窗为 105</td>
+  <td class="numeric">8×8 覆盖 131.48</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一处关掉窗口时完全不透明。硬裁剪只判断像素中心，边缘仍会与浏览器的抗锯齿画面出现大差值。单独绘制裁剪窗与 Studio 相差 1，保留该读数供其他浏览器复核。</p>
+<p>本例只覆盖指定时刻、单页非预乘图集、单层动态凸多边形和本机软件绘制。独立读取器提供几何与 UV，图片参考由自研 CPU 脚本绘制。官方 WebGL 最终画面、其他显卡、凹多边形和多重遮罩仍需各自核对。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-spine-deform-curves.html"><small>上一章</small>重涂护腕后保留 Spine 4.2 变形曲线</a><a href="../read/studio--examples--ai-spine-duration.html"><small>下一章</small>动作停住后，让完整片尾参与循环</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">在本地复跑</a><a href="#s2" class="l2">本机结果</a><a href="#s3" class="l2">定位峰差</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

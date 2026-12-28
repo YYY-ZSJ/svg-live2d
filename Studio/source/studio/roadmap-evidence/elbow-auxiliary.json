@@ -1,0 +1,43 @@
+{
+  "context": "test_elbow_auxiliary.mjs, bend = -120 … 120 by 1°, turn = -bend/4, shade = 0.8, shoulder weight locked, minimum signed double-area ratio 0.04 (tolerance 1e-6). peakStep and maxCorrection in material coordinates.",
+  "before": {
+    "revision": "6796c2b",
+    "layers": 1,
+    "keepPins": false,
+    "poses": 241,
+    "faces": 19280,
+    "inputs": 1032,
+    "after": 430,
+    "unresolved": 805,
+    "failedPoses": 149
+  },
+  "layers": 3,
+  "current": [
+    {
+      "keepPins": true,
+      "poses": 241,
+      "faces": 57840,
+      "inputs": 2511,
+      "unresolved": 0,
+      "after": 0,
+      "minimum": 0.03999900622252664,
+      "maxCorrection": 21.69509226875515,
+      "peakStep": 5.862106158436308,
+      "maxMixError": 3.059465260223274e-14,
+      "recoveredPoses": 0
+    },
+    {
+      "keepPins": false,
+      "poses": 241,
+      "faces": 57840,
+      "inputs": 3096,
+      "unresolved": 0,
+      "after": 0,
+      "minimum": 0.039999027227024905,
+      "maxCorrection": 43.320033964815735,
+      "peakStep": 10.53875867127506,
+      "maxMixError": 3.059465260223274e-14,
+      "recoveredPoses": 149
+    }
+  ]
+}

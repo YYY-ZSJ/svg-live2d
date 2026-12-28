@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-26",
+  "scope": "本机离线校样、逐帧导出和源文件重开。专属角色只记录当前模型的指纹和取样结果，不附角色数据。",
+  "tests": {
+    "python": "test_export_stage test_ai_stage test_export_movie_stream test_export_movie_capture test_export_progress test_export_wave_blocks test_export_movie_capacity test_ai_audit_browser test_interaction_browser",
+    "passed": 47,
+    "offlineExamples": "解包后运行 export.md「配套本机画面页」。Chrome 直接打开，断网，四种姿态像素不同，指针移出和空格释放后恢复。"
+  },
+  "publicFixture": {
+    "source": "examples/crystal.svgrig.json",
+    "stage": "examples/observatory-stage.html",
+    "times": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2.5,
+      3.1
+    ],
+    "snapped": [
+      1.01,
+      1
+    ],
+    "compare": [
+      19892,
+      16192,
+      19875
+    ],
+    "receipt": {
+      "format": "mp4",
+      "sourceProjectSha256": "801ed48bf111be329064aa7773ef9f33655fa34c42d09426f6cd05528bc85808",
+      "outputSha256": "960f009a379bc878b6384976c550a7552d54751fe7d024b9d73d88b84e0d973b",
+      "bytes": 1092783,
+      "rasterizer": "stage",
+      "stage": "observatory-stage.html",
+      "stageSha256": "3bdea2692fcc69c2e90cc2b0ec12304239e41f24a01768ae00d15db6b44eb790",
+      "background": "#11253E",
+      "supersample": 2
+    },
+    "h264": {
+      "width": 512,
+      "height": 512,
+      "seconds": 4,
+      "frames": 120,
+      "fps": 30,
+      "audio": "AAC 4s",
+      "background": "11253E",
+      "topLeft16x16AllFramesMaxChannelError": 4
+    }
+  },
+  "local06": {
+    "model": "f8a96e4deade1ba84c0080f98c5d620cbf8e8122d0a851fb4a44eac90efb7d59",
+    "chapter": "原来是你",
+    "controls": 130,
+    "tracks": 58,
+    "keys": 757,
+    "firstTrial": {
+      "pngSize": [
+        1152,
+        720
+      ],
+      "changedRgbaPixels": 62084,
+      "peak": [
+        255,
+        255,
+        255,
+        137
+      ],
+      "cause": "画面页额外放大画布，重复应用超采样。导出改用传入尺寸，独立小图仍保留双密度。"
+    },
+    "editorVsCli": {
+      "still": {
+        "size": [
+          1152,
+          720
+        ],
+        "frames": 1
+      },
+      "pngSequence": {
+        "size": [
+          640,
+          400
+        ],
+        "frames": 4
+      },
+      "spineFrames": {
+        "size": [
+          640,
+          400
+        ],
+        "frames": 4
+      },
+      "maxChannelDelta": 0,
+      "gifByteIdentical": "20a7ffae52a8640af66178a9551f1d45c4edb540abeb9887d16e94cd73794cc2"
+    },
+    "movie": {
+      "format": "mp4",
+      "sourceProjectSha256": "03252aa46cf1c12db5a08d8fb1d994e2274f0d2329be4e750e210325bb67f0c8",
+      "outputSha256": "7591cf3deeac078585842ea524bffa9da9fe952280cfc9919ca7460069bfa3e1",
+      "bytes": 4405185,
+      "rasterizer": "stage",
+      "stage": "白羽06校样.html",
+      "stageSha256": "69a96a6b20a93c8588445ce3839ca8410e34743418a4164b187568c602e75c56",
+      "supersample": 2,
+      "duration": 8,
+      "width": 1280,
+      "height": 800,
+      "fps": 30,
+      "frames": 240,
+      "elapsedMs": 34076,
+      "audio": "silent AAC 48 kHz stereo",
+      "background": "FFFFFF"
+    },
+    "trial": {
+      "format": "mp4",
+      "sourceProjectSha256": "eab53e8bef7a5ec728dbd335d61e02936149842b28175bd9883fadac3a182e49",
+      "outputSha256": "64804aac599ef61bc892c6c9ea81056c68064e6a3be5b1acd61aa5f13c0f0a18",
+      "bytes": 311357,
+      "rasterizer": "stage",
+      "stage": "白羽06校样.html",
+      "stageSha256": "69a96a6b20a93c8588445ce3839ca8410e34743418a4164b187568c602e75c56",
+      "background": "#172A48",
+      "supersample": 2,
+      "duration": 0.5,
+      "width": 1280,
+      "height": 800,
+      "fps": 30,
+      "frames": 15,
+      "topLeft10x10AllFramesMaxChannelError": 3,
+      "changes": [
+        [
+          "yaw",
+          3.23,
+          14.3,
+          9
+        ],
+        [
+          "mouth",
+          3.22,
+          0.74,
+          0.18
+        ]
+      ],
+      "sourceUntouched": true,
+      "compareSha256": "cb0d313abd1625364f28682dffd99b86b957afa578c7b5feba797fce0745cb62"
+    }
+  },
+  "limits": "单独校样逐时刻求值。成片按正向顺序逐帧推进。跳到片段开头可能缺少早期物理历史。当前测试只覆盖两种画面页和一套人工测试页。"
+}

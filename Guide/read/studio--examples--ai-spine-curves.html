@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只返修骨动画的一小段，交付时保留其他曲线 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-spine-curves.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只返修骨动画的一小段，交付时保留其他曲线</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-spine-curves.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-spine-curves.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">一笔改掉偏转</a><a href="#s2" class="l2">什么会保留</a><a href="#s3" class="l2">独立复核</a></details><div class="prose"><p>转台角色已有两个动作。主轴 <code>swipe</code> 里，基骨先来回偏转，再转到下一姿态。第一段两端角度相等，中间还会越过端点。备用动作 <code>shelf/return</code> 带独立的骨尖旋转。工程另有非均匀缩放、剪切、延迟开始的平移和单骨 IK。</p>
+<h2 id="s1">一笔改掉偏转<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录使用 PowerShell 7.4 或更高版本。前半段只读源动作并保留一份未改稿，后半段修改主轴在 0.2425 秒处的一个角度。已有工程可从 <code>plan-export</code> 开始。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory .out/next/spine26/spine-curves | Out-Null
+Push-Location .out/next/spine26/spine-curves
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {curveFixture} from &#x27;../../../../studio/test_interop_curve_fixture.mjs&#x27;;
+import {blankProject} from &#x27;../../../../studio/project-settings.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const raw=curveFixture(),art=blankProject(&#x27;reopen&#x27;,160,120);
+for(const [name,m] of Object.entries({&#x27;raw.spine&#x27;:raw,art,map:{animation:&#x27;swipe&#x27;}}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(m),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+
+node $cli asset raw.spine.json clips
+node $cli asset import art.json raw.spine.json opened.json map.json
+node $cli asset plan-export opened.json spine clips
+node $cli asset export opened.json spine take.spine.json
+$edit = &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;motion-key&quot;,&quot;name&quot;:&quot;Spine.base.angle&quot;,&quot;time&quot;:0.2425,&quot;value&quot;:-12}]}&#x27;
+$edit | node $cli ai opened.json do - --brief --out changed.json
+&#x27;{&quot;requireClean&quot;:true}&#x27; | node $cli asset export changed.json spine again.spine.json --stdin
+node $cli asset again.spine.json clips
+Pop-Location</code></pre></section>
+<p><code>clips</code> 里，<code>boneKeys</code> 是骨帧数，<code>boneCurves</code> 按轴统计贝塞尔段，只在有曲线时出现。双轴平移、缩放和剪切在回编后分别交付 X 和 Y，帧数可能改变。首次外部导出两段动作合计 17 帧，9 段仍有控制柄。旧工程没有保存控制信息，本例会写出 100 个逐点键。</p>
+<p>修改后主轴有 24 个键和 7 段曲线，备用动作仍有 2 个键和 1 段曲线。<code>curveEdits:1</code> 和 <code>firstCurveEdit</code> 指出逐点回退的位置。0.2425 秒外部旋转为 12 度，连同 8 度初始角合计约 20 度。0.5 秒开始的下一段仍保留原柄，备用动作原样保留。若想并排交付修改版与原版，用 <code>animation</code> 指定其他主轴名。</p>
+<h2 id="s2">什么会保留<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>Studio 的编辑仍使用十个采样区间。导入时额外保存原骨曲线的控制点、起止值和必要的比例信息。只有段首、所有中点、段尾和中间各段的插值方式全部匹配，导出时才还原这条轴的控制柄。改两段共用的端点会让两段分别使用当前键。已明确选中烘焙的骨不走旧柄恢复。旧工程仍按现有键导出。</li>
+<li>平移的首键在 0.125 秒。回执里的 <code>lateStarts:2</code> 表示两条轴都保留了这个起点。Studio 内部用零时中性阶跃维持此前的静止姿态。导出时，若这个自动占位键仍是原值和阶跃、下一键仍在原来时刻，则去掉占位键。这样外部叠放时保留下层的位移。原本就有的零时刻键、改过的前置插值和新加的早期键不会被当成占位。</li>
+<li>保留范围是已映射的骨旋转、平移、比例和剪切。默认由工程携带交接信息，输出的 4.2 JSON 仅含标准字段。此处不保证其他通道、所有混合器、任意图层或衍生资产的控制柄可逆。</li>
+</ul>
+<h2 id="s3">独立复核<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>运行 <code>node studio/test_interop_spine_curves.mjs</code> 核对重开、改名、局部修改、撤销重做与旧工程。可选的 <code>node studio/interop-reader-curves.mjs &lt;可信本机4.2版spine-core.js路径&gt;</code> 用现有 IIFE 读取原样、首导、重导与修订动作。Studio 自身无需加载该库。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-curves.json" target="_blank" rel="noopener">实测记录</a>覆盖 4.2.22 与 4.2.121。每个动作取样 241 个时刻，核对约束后的矩阵、骨根和骨尖。两版首导与重导的骨点最大偏差为 0 个画布单位。为下层额外设置平移 (11, −3) 时，原占位键造成 11.4018 个单位的峰值偏差，修复后为 8.88178e-16。局部改键后，首段骨点最大位移为 3.69080 个单位，未选动作和当前动作后半段的骨点偏差均为零。七次命令合计输入 635 字节、160 tokens，输出 1,714 字节、607 tokens。这里只核对动作数值，不含贴图渲染。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-spine-clip-names.html"><small>上一章</small>同名动作要交出两份</a><a href="../read/studio--examples--ai-spine-deform-curves.html"><small>下一章</small>重涂护腕后保留 Spine 4.2 变形曲线</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一笔改掉偏转</a><a href="#s2" class="l2">什么会保留</a><a href="#s3" class="l2">独立复核</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

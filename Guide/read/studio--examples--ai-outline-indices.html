@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>按点号联动眼白和眼线，再改一个眉形格点 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-outline-indices.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>按点号联动眼白和眼线，再改一个眉形格点</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-outline-indices.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-outline-indices.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">五条指令</a><a href="#s2" class="l2">先看哪一列</a><a href="#s3" class="l2">怎么核对</a></details><div class="prose"><p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/ai-outline-indices.png" alt="保留眼角和第二只手柄，只收回第一只手柄和眉毛联动幅度"></p>
+<p>本例只画<a class="asset" href="../../Studio/source/studio/examples/face-plan.svg" target="_blank" rel="noopener">头像练习稿</a>的左眼局部。上排为首次写入，下排为返修。半秒时上眼睑抬起，之后眉毛才随两轴一起抬。图里的 <code>turn</code> 和 <code>smile</code> 是演示用局部驱动，其他面部部件保持原样。</p>
+<h2 id="s1">五条指令<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7.4 及以上版本。首次执行用新目录。把 <code>--sheet</code> 和 <code>--out</code> 去掉可先试算。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference=&#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference=$true
+New-Item -ItemType Directory .out/next/spine26/eyelid-demo | Out-Null
+Push-Location .out/next/spine26/eyelid-demo
+$cli=&#x27;../../../../studio/cli.mjs&#x27;
+$file=&#x27;../../../../studio/examples/face-plan.svg&#x27;
+node $cli ai $file find &#x27;{&quot;ids&quot;:[&quot;whiteL&quot;,&quot;upperL&quot;,&quot;browL&quot;],&quot;points&quot;:{&quot;limit&quot;:5,&quot;space&quot;:&quot;svg&quot;}}&#x27;
+@&#x27;
+{&quot;revision&quot;:0,&quot;paint&quot;:[
+  {&quot;ids&quot;:[&quot;whiteL&quot;,&quot;upperL&quot;],&quot;points&quot;:{&quot;indices&quot;:[1,2],&quot;by&quot;:[[-3,-7],[4,-3]],&quot;key&quot;:{&quot;parameter&quot;:&quot;turn&quot;,&quot;at&quot;:1,&quot;create&quot;:[-1,1]}}},
+  {&quot;id&quot;:&quot;upperL&quot;,&quot;points&quot;:{&quot;indices&quot;:[4],&quot;by&quot;:[1,-7],&quot;key&quot;:{&quot;parameter&quot;:&quot;turn&quot;,&quot;at&quot;:1}}},
+  {&quot;id&quot;:&quot;upperL&quot;,&quot;points&quot;:{&quot;indices&quot;:[4],&quot;by&quot;:[0,4],&quot;key&quot;:{&quot;parameter&quot;:&quot;smile&quot;,&quot;at&quot;:1,&quot;create&quot;:true}}}],
+ &quot;ops&quot;:[{&quot;op&quot;:&quot;outline.set&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;smileBrow&quot;,&quot;target&quot;:&quot;browL&quot;,&quot;refs&quot;:[[1,&quot;q&quot;]],&quot;axes&quot;:[{&quot;parameter&quot;:&quot;turn&quot;,&quot;keys&quot;:[-1,0,1]},{&quot;parameter&quot;:&quot;smile&quot;,&quot;keys&quot;:[0,1]}],&quot;keys&quot;:[{&quot;at&quot;:[1,1],&quot;value&quot;:{&quot;offsets&quot;:[[4,-12]]}}]}}],
+ &quot;timeline&quot;:{&quot;duration&quot;:1,&quot;loop&quot;:false},&quot;keys&quot;:{&quot;params&quot;:{&quot;turn&quot;:[[0,0],[0.5,1],[1,1]],&quot;smile&quot;:[[0,0],[0.5,0],[1,1]]}},
+ &quot;times&quot;:[0,0.5,1],&quot;region&quot;:[132,203,118,110]}
+&#x27;@ | node $cli ai $file do - --brief --sheet lift.png --out lift.json
+$half=&#x27;{&quot;ids&quot;:[&quot;whiteL&quot;,&quot;upperL&quot;,&quot;browL&quot;],&quot;points&quot;:{&quot;indices&quot;:[1],&quot;space&quot;:&quot;svg&quot;,&quot;outlines&quot;:true,&quot;pose&quot;:{&quot;turn&quot;:0.5,&quot;smile&quot;:0.5}}}&#x27;
+node $cli ai lift.json find $half
+node $cli ai lift.json do &#x27;{&quot;revision&quot;:1,&quot;paint&quot;:[{&quot;ids&quot;:[&quot;whiteL&quot;,&quot;upperL&quot;],&quot;points&quot;:{&quot;indices&quot;:[1],&quot;by&quot;:[-2,-4],&quot;key&quot;:{&quot;parameter&quot;:&quot;turn&quot;,&quot;at&quot;:1}}}],&quot;ops&quot;:[{&quot;op&quot;:&quot;outline.key&quot;,&quot;id&quot;:&quot;smileBrow&quot;,&quot;at&quot;:[1,1],&quot;value&quot;:{&quot;offsets&quot;:[[4,-8]]}}],&quot;times&quot;:[0.5,0.75,1],&quot;region&quot;:[132,203,118,110]}&#x27; --brief --sheet lift-fixed.png --out lift-fixed.json
+node $cli ai lift-fixed.json find $half
+Pop-Location</code></pre></section>
+<h2 id="s2">先看哪一列<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>space:&quot;svg&quot;</code> 下每行是点号、段号、角色、画布 x、画布 y。<code>whiteL</code>、<code>upperL</code> 第 1 和 2 号是同一外缘的两只手柄，分别为 <code>c1</code> 和 <code>c2</code>。上眼线第 4 号是内缘的二次曲线柄。按点号选时不用框和命中数，需带上当前修订号。手柄即使重合也可以分开选。</li>
+<li><code>paint.points.by</code> 用原画坐标位移。单对是同移，多对按 <code>indices</code> 的顺序一一对应。多层共用同一组点号和位移，各层按自己的逆变换落笔。点号不同的层分成多行。省略 <code>key</code> 就改静态原画，改过后重查点号。单轴补中键时，只覆盖选中点，其余点沿用当时插值。键位移从原图算，写零可撤回这个点在该格的偏移。</li>
+<li><code>create:true</code> 建 0 到 1 的轴。跨零用 <code>create:[-1,1]</code>，每轴只在第一行建一次。多条独立轴的偏移相加。眉毛的 <code>outline.set</code> 是另一种情形，只在两轴的正端交角留一格。两轴各半时，角点贡献四分之一。原生格点的 <code>offsets</code> 用<strong>本地</strong>单位，顺序同 <code>refs</code>。首次新建可在有修订号时省略段序 <code>topology</code>，若本批已改该路径，要先落稿重查。整条替换要给出原段序，改一格用 <code>outline.key</code>。两条命令都能用 <code>ai help</code> 查看完整的可运行请求。</li>
+</ul>
+<h2 id="s3">怎么核对<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>半位查询看的是指定参数值，不是时间。眼白和眼线的第 1 号手柄都从 (160.54, 240.54) 变成 (161.04, 242.04)。眉柄从 (188.14, 224.90) 到 (188.14, 225.77)。只改了 3 条原生命令，重开后源图、六个时间键保持原样，一笔撤销和重做均能恢复对应状态。</p>
+<p>本机实测在两版分别取 101 个姿态，令 <code>t</code> 从 0 到 1 每次增加 0.01，<code>turn=min(1,2t)</code>，<code>smile=max(0,2t-1)</code>。眼白和眼线的上缘两端及两柄坐标在 202 次查询中均重合。这里核对的是轮廓，叠在两者之间的虹膜仍需验眼窗。</p>
+<p>五条命令的紧凑 JSON 请求按 <code>o200k_base</code> 分别为 24、273、45、97、45 个词元，回执为 289、47、310、32、310。共 484 入、988 出，UTF-8 为 1,297 和 2,481 字节。口径不计图片、换行和 shell，按展开后的请求计。给两次查询加 <code>outlines:true</code> 是为了看各轴已有键，平时只看位置可去掉。</p>
+<p>在 <code>studio</code> 运行 <code>node --test test_ai_outline_indices.mjs</code> 检查镜像缩放、重合控制柄、简写变序、独立叠加、双轴联动、换层、删除绑定和回滚。另用本机六层原画 1,657 个点写 5 组姿态，共 30 条输入、8,285 个点位移。单个 Node 进程两种做法各预热一次后交错各测五次。每行重演此前事务的中位耗时为 3,637.4 毫秒，连续轮廓键复用独立临时文档为 737.1 毫秒。每次都比对了命令、定位来源与最终草案。该数字只含 <code>prepareEdit</code>，不含打开文件、渲染和保存。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-mixed.html"><small>上一章</small>水晶精灵 · 导出实际播放的转头、闭眼和事件</a><a href="../read/studio--examples--ai-outline-query.html"><small>下一章</small>从原画的一小块倒查轮廓绑定</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">五条指令</a><a href="#s2" class="l2">先看哪一列</a><a href="#s3" class="l2">怎么核对</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,198 @@
+{
+  "sample": "Local current 06C, 8 second loop. No character assets or artwork included.",
+  "sourceTracks": 58,
+  "sourceKeys": 757,
+  "method": "One invocation per case. Compact argv + stdin and stdout via verify_cli_cost.Calls, o200k_base. Source motion file already exists. Excludes creating it, the host context and visual review.",
+  "expanded": {
+    "op": "ai",
+    "inputBytes": 9363,
+    "outputBytes": 175,
+    "inputTokens": 5890,
+    "outputTokens": 54,
+    "rawSVGPaths": 0
+  },
+  "referenced": {
+    "op": "ai",
+    "inputBytes": 246,
+    "outputBytes": 175,
+    "inputTokens": 76,
+    "outputTokens": 54,
+    "rawSVGPaths": 0
+  },
+  "commandsByteEqual": true,
+  "projectByteEqual": true,
+  "selected": {
+    "channels": 2,
+    "otherTracksUnchanged": 118,
+    "result": {
+      "op": "ai",
+      "inputBytes": 205,
+      "outputBytes": 88,
+      "inputTokens": 64,
+      "outputTokens": 27,
+      "rawSVGPaths": 0
+    }
+  },
+  "savedGesture": {
+    "before": {
+      "commands": 759,
+      "commandBytes": 46823,
+      "projectBytes": 747478,
+      "historyChanges": 761
+    },
+    "after": {
+      "commands": 60,
+      "commandBytes": 11893,
+      "projectBytes": 524923,
+      "historyChanges": 62
+    },
+    "modelDataEqual": true
+  },
+  "recording": {
+    "note": "The first two cases are short local synthetic and pointer controls. The third uses synthetic face inputs reduced with a tolerance of 0.001. ms covers runAI including trial, save, commands and initial reload check. rss is Node process peak in KiB. Concurrent local workload. Counts only, no artwork or recordings included.",
+    "runs": [
+      [
+        {
+          "duration": 1.8909000000022358,
+          "tracks": 17,
+          "count": 182,
+          "commands": 19,
+          "history": 21,
+          "mode": "saved",
+          "frames": 14,
+          "samples": 238,
+          "peak": 0.0009581119161808233,
+          "worst": {
+            "id": "cheer",
+            "t": 1.6557000000029793
+          },
+          "ms": 746.8404,
+          "commandBytes": 9874,
+          "projectBytes": 522283,
+          "rss": 127952,
+          "undo": true,
+          "redo": true,
+          "nativeReplay": true,
+          "keysEqual": true
+        },
+        {
+          "duration": 8.143899999998514,
+          "tracks": 58,
+          "count": 888,
+          "commands": 60,
+          "history": 62,
+          "mode": "saved",
+          "frames": 29,
+          "samples": 1682,
+          "peak": 0.0009699744935290459,
+          "worst": {
+            "id": "endsL",
+            "t": 1.557500000000001
+          },
+          "ms": 600.0201999999999,
+          "commandBytes": 42929,
+          "projectBytes": 586780,
+          "rss": 150092,
+          "undo": true,
+          "redo": true,
+          "nativeReplay": true,
+          "keysEqual": true
+        },
+        {
+          "duration": 600.1079,
+          "tracks": 17,
+          "count": 155119,
+          "commands": 19,
+          "history": 21,
+          "mode": "saved",
+          "frames": 17979,
+          "samples": 305643,
+          "peak": 0.0009999378615752896,
+          "worst": {
+            "id": "lipCurve",
+            "t": 37.9017
+          },
+          "ms": 4039.2539999999995,
+          "commandBytes": 6878585,
+          "projectBytes": 14259705,
+          "rss": 542152,
+          "undo": true,
+          "redo": true,
+          "nativeReplay": true,
+          "keysEqual": true
+        }
+      ],
+      [
+        {
+          "duration": 1.8909000000022358,
+          "tracks": 17,
+          "count": 182,
+          "commands": 19,
+          "history": 21,
+          "mode": "saved",
+          "frames": 14,
+          "samples": 238,
+          "peak": 0.0009581119161808233,
+          "worst": {
+            "id": "cheer",
+            "t": 1.6557000000029793
+          },
+          "ms": 924.3575000000001,
+          "commandBytes": 9874,
+          "projectBytes": 522283,
+          "rss": 134884,
+          "undo": true,
+          "redo": true,
+          "nativeReplay": true,
+          "keysEqual": true
+        },
+        {
+          "duration": 8.143899999998514,
+          "tracks": 58,
+          "count": 888,
+          "commands": 60,
+          "history": 62,
+          "mode": "saved",
+          "frames": 29,
+          "samples": 1682,
+          "peak": 0.0009699744935290459,
+          "worst": {
+            "id": "endsL",
+            "t": 1.557500000000001
+          },
+          "ms": 712.0009,
+          "commandBytes": 42929,
+          "projectBytes": 586780,
+          "rss": 168692,
+          "undo": true,
+          "redo": true,
+          "nativeReplay": true,
+          "keysEqual": true
+        },
+        {
+          "duration": 600.1079,
+          "tracks": 17,
+          "count": 155119,
+          "commands": 19,
+          "history": 21,
+          "mode": "saved",
+          "frames": 17979,
+          "samples": 305643,
+          "peak": 0.0009999378615752896,
+          "worst": {
+            "id": "lipCurve",
+            "t": 37.9017
+          },
+          "ms": 5065.562,
+          "commandBytes": 6878585,
+          "projectBytes": 14259705,
+          "rss": 439640,
+          "undo": true,
+          "redo": true,
+          "nativeReplay": true,
+          "keysEqual": true
+        }
+      ]
+    ]
+  }
+}

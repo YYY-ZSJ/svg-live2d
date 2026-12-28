@@ -1,0 +1,481 @@
+{
+  "scope": "分层眼睛静态绘片共用，逐例动态控制表，集显与软件",
+  "results": [
+    {
+      "adapter": "AMD D3D11",
+      "appearance": [
+        {
+          "count": 1,
+          "frames": 17,
+          "worst": {
+            "mae": 0.21405671296296297,
+            "strong": 0.002177854938271605,
+            "alphaMAE": 0.2815991512345679,
+            "alphaStrong": 0.0015258487654320988
+          },
+          "stats": {
+            "width": 960,
+            "height": 540,
+            "count": 1,
+            "vertices": 64,
+            "triangles": 32,
+            "uploadBytes": 768,
+            "vertexUploadBytes": 768,
+            "fullVertexBytes": 2560,
+            "bufferBytes": 2752,
+            "drawCalls": 8,
+            "sharedEyes": true,
+            "eyeUploadBytes": 256,
+            "textureBytes": 28123756,
+            "textures": 5,
+            "textureScale": 4.5,
+            "atlasPages": 1,
+            "sampling": "mipmap",
+            "prebuilt": false
+          }
+        },
+        {
+          "count": 30,
+          "frames": 17,
+          "worst": {
+            "mae": 0.616363811728395,
+            "strong": 0.007748842592592593,
+            "alphaMAE": 0.9076388888888889,
+            "alphaStrong": 0.006383101851851852
+          },
+          "stats": {
+            "width": 960,
+            "height": 540,
+            "count": 30,
+            "vertices": 1848,
+            "triangles": 924,
+            "uploadBytes": 26964,
+            "vertexUploadBytes": 23040,
+            "fullVertexBytes": 73920,
+            "bufferBytes": 82560,
+            "drawCalls": 8,
+            "sharedEyes": true,
+            "eyeUploadBytes": 7680,
+            "textureBytes": 28176652,
+            "textures": 5,
+            "textureScale": 4.5,
+            "atlasPages": 1,
+            "sampling": "mipmap",
+            "prebuilt": false
+          }
+        }
+      ],
+      "sampling": [
+        {
+          "sampling": "mipmap",
+          "restored": true,
+          "updates": [
+            512,
+            0,
+            256,
+            0
+          ],
+          "peak": 1
+        },
+        {
+          "sampling": "linear",
+          "restored": true,
+          "updates": [
+            512,
+            0,
+            256,
+            0
+          ],
+          "peak": 1
+        },
+        {
+          "sampling": "nearest",
+          "restored": true,
+          "updates": [
+            512,
+            0,
+            256,
+            0
+          ],
+          "peak": 1
+        }
+      ],
+      "parallel": {
+        "chrome": "159.0.8154.113",
+        "software": false,
+        "reports": [
+          {
+            "name": "eyes",
+            "sha256": "6da20e7c93642e02c4c4b738f25b10182d36db08244fbbddf246817f8d4d5a35",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 19,
+            "frames": 20,
+            "peak": 0,
+            "visible": 1510709,
+            "events": 0
+          },
+          {
+            "name": "eyes",
+            "sha256": "6da20e7c93642e02c4c4b738f25b10182d36db08244fbbddf246817f8d4d5a35",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 199,
+            "frames": 20,
+            "peak": 0,
+            "visible": 1046596,
+            "events": 0
+          },
+          {
+            "name": "eyes",
+            "sha256": "6da20e7c93642e02c4c4b738f25b10182d36db08244fbbddf246817f8d4d5a35",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 599,
+            "frames": 20,
+            "peak": 0,
+            "visible": 1521510,
+            "events": 0
+          },
+          {
+            "name": "face",
+            "sha256": "d997025776ce1c5b23eca7d2bd522c7579379bc055d06acf5f947dc14becb896",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 9,
+            "frames": 10,
+            "peak": 0,
+            "visible": 1893549,
+            "events": 0
+          },
+          {
+            "name": "face",
+            "sha256": "d997025776ce1c5b23eca7d2bd522c7579379bc055d06acf5f947dc14becb896",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 99,
+            "frames": 10,
+            "peak": 0,
+            "visible": 2392767,
+            "events": 0
+          },
+          {
+            "name": "face",
+            "sha256": "d997025776ce1c5b23eca7d2bd522c7579379bc055d06acf5f947dc14becb896",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 299,
+            "frames": 10,
+            "peak": 0,
+            "visible": 2687698,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 10,
+            "frames": 11,
+            "peak": 0,
+            "visible": 744503,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 109,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1008707,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 329,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1130558,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "de5554e880af8ad733c44925c5ff09365ade7403a0d301808c2d0b3cc6a140a9",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 10,
+            "frames": 11,
+            "peak": 0,
+            "visible": 972348,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "de5554e880af8ad733c44925c5ff09365ade7403a0d301808c2d0b3cc6a140a9",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 109,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1226893,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "de5554e880af8ad733c44925c5ff09365ade7403a0d301808c2d0b3cc6a140a9",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 329,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1335027,
+            "events": 0
+          }
+        ]
+      }
+    },
+    {
+      "adapter": "SwiftShader",
+      "appearance": [
+        {
+          "count": 1,
+          "frames": 17,
+          "worst": {
+            "mae": 0.1362765239197531,
+            "strong": 0.0005671296296296297,
+            "alphaMAE": 0.1744212962962963,
+            "alphaStrong": 0.0005054012345679013
+          },
+          "stats": {
+            "width": 960,
+            "height": 540,
+            "count": 1,
+            "vertices": 64,
+            "triangles": 32,
+            "uploadBytes": 768,
+            "vertexUploadBytes": 768,
+            "fullVertexBytes": 2560,
+            "bufferBytes": 2752,
+            "drawCalls": 8,
+            "sharedEyes": true,
+            "eyeUploadBytes": 256,
+            "textureBytes": 28123756,
+            "textures": 5,
+            "textureScale": 4.5,
+            "atlasPages": 1,
+            "sampling": "mipmap",
+            "prebuilt": false
+          }
+        },
+        {
+          "count": 30,
+          "frames": 17,
+          "worst": {
+            "mae": 0.46252266589506175,
+            "strong": 0.003902391975308642,
+            "alphaMAE": 0.6516917438271604,
+            "alphaStrong": 0.0025829475308641976
+          },
+          "stats": {
+            "width": 960,
+            "height": 540,
+            "count": 30,
+            "vertices": 1848,
+            "triangles": 924,
+            "uploadBytes": 26964,
+            "vertexUploadBytes": 23040,
+            "fullVertexBytes": 73920,
+            "bufferBytes": 82560,
+            "drawCalls": 8,
+            "sharedEyes": true,
+            "eyeUploadBytes": 7680,
+            "textureBytes": 28176652,
+            "textures": 5,
+            "textureScale": 4.5,
+            "atlasPages": 1,
+            "sampling": "mipmap",
+            "prebuilt": false
+          }
+        }
+      ],
+      "sampling": [
+        {
+          "sampling": "mipmap",
+          "restored": true,
+          "updates": [
+            512,
+            0,
+            256,
+            0
+          ],
+          "peak": 0
+        },
+        {
+          "sampling": "linear",
+          "restored": true,
+          "updates": [
+            512,
+            0,
+            256,
+            0
+          ],
+          "peak": 0
+        },
+        {
+          "sampling": "nearest",
+          "restored": true,
+          "updates": [
+            512,
+            0,
+            256,
+            0
+          ],
+          "peak": 0
+        }
+      ],
+      "parallel": {
+        "chrome": "159.0.8154.113",
+        "software": true,
+        "reports": [
+          {
+            "name": "eyes",
+            "sha256": "6da20e7c93642e02c4c4b738f25b10182d36db08244fbbddf246817f8d4d5a35",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 19,
+            "frames": 20,
+            "peak": 0,
+            "visible": 1510976,
+            "events": 0
+          },
+          {
+            "name": "eyes",
+            "sha256": "6da20e7c93642e02c4c4b738f25b10182d36db08244fbbddf246817f8d4d5a35",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 199,
+            "frames": 20,
+            "peak": 0,
+            "visible": 1047756,
+            "events": 0
+          },
+          {
+            "name": "eyes",
+            "sha256": "6da20e7c93642e02c4c4b738f25b10182d36db08244fbbddf246817f8d4d5a35",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 599,
+            "frames": 20,
+            "peak": 0,
+            "visible": 1521867,
+            "events": 0
+          },
+          {
+            "name": "face",
+            "sha256": "d997025776ce1c5b23eca7d2bd522c7579379bc055d06acf5f947dc14becb896",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 9,
+            "frames": 10,
+            "peak": 0,
+            "visible": 1893488,
+            "events": 0
+          },
+          {
+            "name": "face",
+            "sha256": "d997025776ce1c5b23eca7d2bd522c7579379bc055d06acf5f947dc14becb896",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 99,
+            "frames": 10,
+            "peak": 0,
+            "visible": 2392480,
+            "events": 0
+          },
+          {
+            "name": "face",
+            "sha256": "d997025776ce1c5b23eca7d2bd522c7579379bc055d06acf5f947dc14becb896",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 299,
+            "frames": 10,
+            "peak": 0,
+            "visible": 2693496,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 10,
+            "frames": 11,
+            "peak": 0,
+            "visible": 745264,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 109,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1018352,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 329,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1175066,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "de5554e880af8ad733c44925c5ff09365ade7403a0d301808c2d0b3cc6a140a9",
+            "count": 1,
+            "workers": 4,
+            "comparisons": 10,
+            "frames": 11,
+            "peak": 0,
+            "visible": 976580,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "de5554e880af8ad733c44925c5ff09365ade7403a0d301808c2d0b3cc6a140a9",
+            "count": 10,
+            "workers": 4,
+            "comparisons": 109,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1230268,
+            "events": 0
+          },
+          {
+            "name": "project",
+            "sha256": "de5554e880af8ad733c44925c5ff09365ade7403a0d301808c2d0b3cc6a140a9",
+            "count": 30,
+            "workers": 4,
+            "comparisons": 329,
+            "frames": 11,
+            "peak": 0,
+            "visible": 1339012,
+            "events": 0
+          }
+        ]
+      }
+    }
+  ]
+}

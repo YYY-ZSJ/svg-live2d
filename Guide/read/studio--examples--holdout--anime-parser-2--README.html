@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>专用动漫解析的两位独立作者预登记 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--anime-parser-2--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>专用动漫解析的两位独立作者预登记</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/anime-parser-2/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/anime-parser-2/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>两幅正面全身彩色卡通均为项目未用过的作者。kroofon 的黑短发角色配黄裙、蓝包和裸露的手脚，wuhon 的长发角色包含红衣、蓝领带、裙褶、袜子及袖口接触。原作品公布在 Openclipart，按平台的 CC0 1.0 条款提供。文件保留下载字节。<span class="external" title="外部资料，网址见原文">kroofon 的 girl1</span> <span class="external" title="外部资料，网址见原文">wuhon 的 570711</span> <span class="external" title="外部资料，网址见原文">平台许可</span></p>
+<p>参考员为 Codex。只查看原画、坐标格和作者原 SVG 确认两个动作目标。分别登记了 62 和 67 个可见材质点，含头发、脸部、裸露皮肤、衣物、附件与背景。眼鼻唇属脸部，袜子属衣物，鞋、包、发饰与领带属附件。网格上的不确定取样在任何新模型推理之前用原作局部颜色复核。原始 JSON 和位置示意见每位作者目录。</p>
+<ul>
+<li>输入均为同一原 SVG、长边 640 px、白底、相同静止视角。现有自然人解析、姿态、肖像模型与 See-through 19 类动漫解析共用指向实际 SVG 绘图的可见 ID 像素。还对两者的 RGB 矢量重建另行计分，使用同一现有像素轮廓算法。独立统计动漫解析的直接像素级表现。</li>
+<li>已确认的公开模型及方法在 <code>freeze.json</code> 登记。动漫分支把同一材质的多个原始标签取最大 logit；最大分值需大于零，第一第二种材质的 logit 差须至少 0.5。源绘图最少 6 个像素支持，并至少占所属像素 65%。空预测保留未知。完整的 19 类映射固定在登记程序。手背、裸腿和背景缺少独立输出通道。</li>
+<li>按已冻结的原办法记录每点、每真实类别的正误或拒判，两幅单列；每位作者同权。毛发掩码给现有可见线追踪器、连续候选匹配器。画师未提供隐藏中线或完整分叉真值，记录片段/桥的数量和候选依据。</li>
+<li>动作均为两秒、24 fps、−6° 至 +6°。kroofon 在登记区域寻找蓝色挎包的主体，wuhon 寻找画面右侧垂发。A 是原自然人材质分支，B 是原作确认的一个源绘图和轴，C 是动漫专用分支。两种自动候选仅获登记的目标类别与搜索区域，使用相同的面积选择规则、默认转轴、<code>structure.bind</code> 与播放器。长边 1,024 px；含循环接点 49 个时刻，逐帧保存与 B 的区域差异、整图运动及选件。报告无候选、选对部分但运动有差异等实际失败。</li>
+<li>两幅画经过画风与可编辑来源选择，不代表分布抽样、操作者工时或作者完整隐藏层。另有五位既有作者用于后验诊断，分开归档。</li>
+</ul>
+<p>在冻结提交的新副本中运行 <code>python -B -X utf8 studio/vision_anime_holdout.py 新结果目录</code>。原始输入、取样文件、模型及程序摘要要全部匹配。独立结果在首次运行后另存。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--README.html"><small>上一章</small>封存样本 Animegirl</a><a href="../read/studio--examples--holdout--anime-parser-2--first-pass--README.html"><small>下一章</small>预登记两位独立作者的首次结果</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

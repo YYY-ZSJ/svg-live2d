@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; connect-src blob: data: ws://127.0.0.1:*; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直播台 · SVG Live2D</title><style>__CSS__</style>
+<script type="importmap">__IMPORTS__</script></head>
+<body>
+<header><h1><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M3 4l13 6L29 4l-2 17-11 8L5 21zm5 9 2 6 6 4 6-4 2-6-8 4z" fill-rule="evenodd"/></svg>直播台</h1>
+<span id="name"></span><span id="backend"></span><span id="fps"></span><button id="stop">全部断开</button></header>
+<main>
+<section id="preview" aria-label="角色预览"><div id="stage"></div>
+  <div id="indicator"><b id="signal">待机</b><span id="clock">00:00</span></div>
+  <div id="monitor"><button id="backdrop" title="切换预览底色，输出始终透明">预览底色</button>
+    <button id="popup">透明窗口 ↗</button></div>
+</section>
+<aside><h2>本机输入 <button id="demo">试播信号</button></h2>
+<div class="row"><button id="camera">开启摄像头</button><span id="videoState">已关闭</span></div>
+<div class="row"><button id="mic">开启麦克风</button><span id="audioState">已关闭</span></div>
+<label class="scale">音量 <meter id="level" min="0" max="1" value="0" aria-label="麦克风电平"></meter></label>
+<label class="scale">口型增益<input id="gain" type="range" min="0" max="3" step=".05" value="1"><output id="gainValue">1×</output></label>
+<details id="resources"><summary id="assetsLabel">选择本机识别资源</summary>
+<p>仅选择可信的本机 MediaPipe 目录。加载其中的脚本、WASM 和人脸模型。设备须单独开启。</p>
+<input type="file" id="files" webkitdirectory multiple aria-label="本机识别目录">
+<details id="attribution" hidden><summary>本机识别组件的许可</summary><pre id="license"></pre></details></details>
+<hr><h2>面部跟随</h2>
+<div class="row"><button id="center" disabled>中立校准</button><label><input type="checkbox" id="mirror" checked> 左右镜像</label></div>
+<label class="scale">平滑时间<input id="smooth" type="range" min="0" max="250" step="5" value="55"><output id="delay">55 ms</output></label>
+<details id="channels"><summary>通道映射 <span id="count"></span></summary>
+<p>每行显示主参数与当前输出。展开下方「范围与联动」可以调整响应，或让同一个动作带动多个部位。</p><div id="map"></div>
+<details id="response"><summary>范围与联动 <span id="extraCount"></span></summary>
+<label>输入<select id="sourceKey"></select><output id="sourceRead">—</output></label>
+<label>参数<select id="targetKey"></select><output id="targetRead">—</output></label>
+<p id="routeHelp"></p>
+<div class="routePair"><label>输入起点<input id="inputLow" type="number" step="any"></label>
+<label>输入终点<input id="inputHigh" type="number" step="any"></label></div>
+<div class="routePair"><label>输出起点<input id="outputLow" type="number" step="any"></label>
+<label id="middleLabel">零位输出<input id="outputMid" type="number" step="any"></label>
+<label>输出终点<input id="outputHigh" type="number" step="any"></label></div>
+<div class="presets"><button id="reverseRoute">对调输出</button><button id="clearRoute">还原</button><button id="applyRoute">应用</button></div>
+<div id="activeLinks"></div></details>
+<div class="presets"><button id="reset">自动匹配</button><button id="loadMap">读取设置</button><button id="saveMap">保存设置</button></div>
+<input type="file" id="presetFile" accept=".json" hidden>
+<p>设置只包含映射、联动范围、镜像、平滑时间和口型增益。中立校准只在当前直播台生效。</p></details>
+<hr><h2>本机协议 <span id="netState">未连接</span></h2>
+<div class="row"><label class="address">127.0.0.1 <input id="port" type="number" min="1024" max="65535" value="17890" aria-label="WebSocket 端口"></label><button id="connect">连接</button></div>
+<details><summary>接收格式与透明输出</summary><p>本机 WebSocket 每条消息发送一组数值。头部角度用度，视线用 −1 至 1，其余强度用 0 至 1。麦克风开启时使用本机电平。</p>
+<pre>{"yaw":15,"blink":0.7,"level":0.3}</pre>
+<p>外部采集软件的浏览器源可使用本页地址并加下方后缀，只显示透明角色，连接同一台电脑的数值源。独立输出不启用真实设备。</p>
+<code id="suffix"></code></details>
+<hr><h2>动作录制 <span id="takeStatus"></span></h2>
+<div class="routePair" id="takeOptions">
+<label>录制内容<select id="recordScope"><option value="full">全量姿态</option><option value="follow">仅跟随参数</option></select></label>
+<label>采样帧率<select id="recordRate"><option value="">跟随渲染</option><option>24</option><option>30</option><option>60</option><option>120</option></select></label>
+</div>
+<p><label><input id="recordTracking" type="checkbox"> 随录制标记面部跟踪状态</label></p>
+<button id="record">录制动作数据</button>
+<p id="takeInfo"></p><p>摄像头画面和麦克风声音均在本机处理，不写入文件。</p>
+</aside></main>
+<div id="note" role="status" hidden></div>
+<script type="application/json" id="worker">__WORKER__</script>
+<script type="application/json" id="vision">__VISION__</script>
+<script type="application/json" id="profile">__PROFILE__</script>
+<script type="application/json" id="model">__MODEL__</script>
+<script type="module">import {launch} from 'studio/stream-page.mjs';
+try{await launch();}catch(error){const el=document.querySelector('#note');el.hidden=false;el.textContent=error.message;throw error;}</script>
+</body></html>

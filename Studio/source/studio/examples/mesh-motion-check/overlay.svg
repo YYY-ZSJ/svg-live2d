@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="100" viewBox="0 0 112 100">
+<g id="abutting" fill="#197578" opacity="1" fill-opacity="1" transform="translate(0 0)"><path d="M7 2H56.5V18H7Z"/><path d="M56.5 2H105V18H56.5Z"/></g>
+<g id="undercoat" fill="#197578" opacity="1" fill-opacity="1" transform="translate(0 20)"><path d="M7 2H105V18H7Z" fill="#1c2b40"/><path d="M7 2H56.5V18H7Z"/><path d="M56.5 2H105V18H56.5Z"/></g>
+<g id="separate" fill="#197578" opacity="1" fill-opacity="0.55" transform="translate(0 40)"><path d="M7 2H59.5V18H7Z"/><path d="M53.5 2H105V18H53.5Z"/></g>
+<g id="group" fill="#197578" opacity="0.55" fill-opacity="1" transform="translate(0 60)"><path d="M7 2H59.5V18H7Z"/><path d="M53.5 2H105V18H53.5Z"/></g>
+<g id="one" fill="#197578" opacity="0.55" fill-opacity="1" transform="translate(0 80)"><path d="M7 2H105V18H7Z"/></g>
+</svg>

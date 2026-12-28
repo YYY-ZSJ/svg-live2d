@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>一次请求绑定手臂并建立手腕动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-arm.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>一次请求绑定手臂并建立手腕动作</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-arm.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-arm.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">按自己的部件调整</a><a href="#s2" class="l2">极限动作检查</a><a href="#s3" class="l2">拾星手臂换袖</a><a href="#s4" class="l3">静止图没动，屈肘时袖片却错位</a></details><div class="prose"><p>从仓库根目录运行。输入 <a class="asset" href="../../Studio/source/studio/examples/ai-arm.svgrig.json" target="_blank" rel="noopener">原画工程</a> 已有独立袖片、手爪和背景，未建骨骼。<a class="asset" href="../../Studio/source/studio/examples/ai-arm.rig.json" target="_blank" rel="noopener">短配方</a> 在一秒内完成伸手、触碰目标和回位。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help rig
+node studio/cli.mjs ai studio/examples/ai-arm.svgrig.json do studio/examples/ai-arm.rig.json
+node studio/cli.mjs ai studio/examples/ai-arm.svgrig.json do studio/examples/ai-arm.rig.json --out arm.json --html arm.html --sheet arm.png</code></pre></section>
+<p>第二条只试算。第三条将全部修改保存为一次可撤销操作，并生成离线编辑页和四时刻的对照图。检查 <code>rig.check.ok</code>。需要强制拒绝未通过的试算时，在 <code>rig</code> 内加入 <code>&quot;strict&quot;:true</code>。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;rig&quot;:{&quot;id&quot;:&quot;arm&quot;,&quot;points&quot;:[[20,40],[80,40],[130,45]],&quot;targets&quot;:[&quot;sleeve&quot;,{&quot;id&quot;:&quot;hand&quot;,&quot;bone&quot;:&quot;arm2&quot;}],&quot;ik&quot;:[[0,130,45],[0.5,95,85],[1,130,45]]}}</code></pre></section>
+<h2 id="s1">按自己的部件调整<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>points</code> 使用静止 SVG 的根坐标。相邻两点构成一节。上例自动命名为 <code>arm1</code>、<code>arm2</code>，也可以用 <code>ids</code> 指定每节名称、<code>parent</code> 挂到已有骨骼。既有骨骼和蒙皮不会被覆盖。</li>
+<li><code>targets</code> 内的字符串指定弹性部件，静止量测自动换算父级变换。按长轴自动选择 6×3 或 3×6 网格，默认候选骨只包含本次新链。可写 <code>{&quot;id&quot;:&quot;sleeve&quot;,&quot;grid&quot;:[8,4],&quot;bones&quot;:[&quot;arm1&quot;,&quot;arm2&quot;],&quot;influences&quot;:2,&quot;falloff&quot;:2}</code>。无法量测字体或特殊 SVG 时可传局部 <code>bounds:[x,y,宽,高]</code>。重描边和滤镜外扩也建议手动留边。</li>
+<li><code>{&quot;id&quot;:&quot;hand&quot;,&quot;bone&quot;:&quot;arm2&quot;}</code> 令手爪和肘部铆钉按整块刚性转动。自动蒙皮名为骨链 ID、点号和部件 ID，如 <code>arm.sleeve</code>。可继续用原生 <code>skin.brush</code>、<code>skin.lock</code> 调整权重。</li>
+<li><code>ik:true</code> 把末端设为控制目标。也可直接传 <code>[秒,x,y]</code> 列表，或写 <code>{&quot;keys&quot;:[[0.5,95,85],[1,130,45]],&quot;bend&quot;:1,&quot;mix&quot;:1,&quot;stretch&quot;:true}</code>。首键晚于零时会在零秒补 <code>target</code>，默认取静止末端。IK 控制最后一或两根骨骼，更长链的上段可使用同批 <code>cues</code> 继续动画。上例创建 <code>arm.ik</code> 控制器和两个可编辑目标轨。</li>
+</ul>
+<h2 id="s2">极限动作检查<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>把中间目标改成 <code>[0.5,35,50]</code>，关闭 <code>guard</code> 后试算。回执的 <code>first</code> 给出问题时刻、部件和三角形编号。恢复默认网格防翻，再用严格模式验证。将目标换成 <code>[0.5,175,30]</code> 可观察距离过远时的末端偏差，结合角色是否允许拉伸来调整目标或 <code>ik.stretch</code>。</p>
+<ul>
+<li>试算在合并同批动作和命令后执行。默认检查主轴键与图层起止、淡变边界及相邻时刻的四分点。严格模式以每秒 60 次为加密目标，每次最多取 129 个时刻。主轴关键时刻过多会提示抽查，严格模式拒绝写入。</li>
+<li><code>maxError</code> 为允许的末端偏差，默认 0.5 个 SVG 单位。回执的 <code>prevented</code>、<code>unresolved</code> 按三角形与取样时刻累计。<code>correction</code> 是采样中最大的局部顶点修正。样本无法证明两个时刻之间的行为。复杂图层循环、极限折叠、蒙皮覆盖和遮挡仍应看实帧。同批新增的共享边会连同相邻蒙皮一起复核。可量测的静态 SVG 导向路径会参与约束求解。</li>
+<li><a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-rig.json" target="_blank" rel="noopener">数值和输入成本</a> 包含原生播放器、真实编辑页和撤销重做对照。制作逻辑参考 <span class="external" title="外部资料，网址见原文">Spine IK</span> 中的双骨目标和 <span class="external" title="外部资料，网址见原文">Spine 权重</span> 的候选骨选择。命令使用 Studio 自有的骨链、权重、约束和关键帧。</li>
+</ul>
+<h2 id="s3">拾星手臂换袖<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>接着上面的 <code>arm.json</code> 操作。美术把蓝袖改成朱红，布面和滚边各有独立图层，手爪改名。目标是保留铆钉和原来的一秒动作，让新增尖角在屈肘时也能看见。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;reimport&quot;:{&quot;from&quot;:&quot;studio/examples/ai-arm.revised.svg&quot;}}&#x27; | node studio/cli.mjs ai arm.json do - --report conflict.json --brief
+node studio/cli.mjs ai arm.json do studio/examples/ai-arm.revise.json --brief
+node studio/cli.mjs ai arm.json do studio/examples/ai-arm.revise.json --out arm-red.json --sheet compare.png --commands redo.json --audit &#x27;{&quot;from&quot;:0,&quot;to&quot;:1,&quot;fps&quot;:120}&#x27; --report result.json --brief</code></pre></section>
+<p>第一行故意不填映射，会拒绝改稿。看 <code>reimport.issues</code> 里的问题、<code>newIds</code> 和新稿。列表每次显示八项，必要时把 <code>next</code> 作为下一次的 <code>reimport.cursor</code>。第二行验证<a class="asset" href="../../Studio/source/studio/examples/ai-arm.revise.json" target="_blank" rel="noopener">修订配方</a>，第三行才写新文件。使用 PowerShell 7，输出文件名需可用。</p>
+<ul>
+<li><a class="asset" href="../../Studio/source/studio/examples/ai-arm.revised.svg" target="_blank" rel="noopener">新稿</a>中的 <code>shell,piping=sleeve</code> 合回同父组下连续的两层，按稿中画序保留各自 ID。<code>claw=hand</code> 恢复原手爪名。<code>skip:[&quot;hub&quot;]</code> 保留旧铆钉。确认类型、父层、路径拓扑和自动编号后，才用 <code>accept</code> 点名接受变化。</li>
+<li>先在配方副本里移去 <code>mesh</code> 一项，试算可看到 <code>reimport.coverage</code> 报出 <code>arm.sleeve</code>。它标记换稿后所有网格的局部轮廓越界和量不准的部件。静止姿势看不出屈肘时的裁切，必须复看中段。外接矩形不能判断凹口、笔触、滤镜和遮罩的实际覆盖。</li>
+<li><code>mesh:{&quot;id&quot;:&quot;sleeve&quot;,&quot;extend&quot;:true}</code> 只在矩形外缘越界的一侧加三角形。上边从约 −15.23 扩至 −28.56，28 个点增至 35，36 个三角形增至 48。旧顶点、面、权重和动作键保留。整批换稿、补色、扩边可以一次撤销。</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/arm-reimport.png" alt="相同五个时刻的未扩边和扩边结果"></p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-reimport.json" target="_blank" rel="noopener">验收与用量</a>覆盖 121 个采样时刻、同一份命令重放、撤销、重做及重开。紧排配方 78 个 o200k_base 词元，原生操作数组所在请求 1,356 个。另计六次实际查询与试作，含首次拒绝，输入 267、返回 959。文件内容与视觉检查另计。另可参照 <span class="external" title="外部资料，网址见原文">Cubism 的换稿注意事项</span>检查新增绘制范围。</p>
+<h3 id="s4">静止图没动，屈肘时袖片却错位<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>绘图软件可能把组的位移写进各条路径。此时先核对新旧静止图和折返姿态。在拾星手臂上，将袖片组右移 32、子路径各左移 32 后，静止图相同。只扩边会使屈肘转折偏离铆钉。若要让旧网格继续控制原位置，在换稿请求加 <code>keepSpace</code>，填映射后的 SVG 组 ID。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;reimport&quot;:{&quot;from&quot;:&quot;新版.svg&quot;,&quot;keepSpace&quot;:[&quot;sleeve&quot;]},&quot;times&quot;:[0,0.25,0.5,0.75,1]}</code></pre></section>
+<p>回执 <code>aligned</code> 报实际补偿组数，<code>kept</code> 列出组名。编辑器的「更新分层 SVG」也有同名输入框。再查 <code>coverage</code>，仅对实际新增的越界图案扩边。确实要移动网格时用 <code>accept</code> 确认新坐标。父层归属改变仍须单独确认。</p>
+<p>只对能静态换算的普通网格蒙皮组使用。CSS 变换、退化矩阵、组上裁剪或滤镜、蒙版、外部样式和被复用的绘片可能阻止补偿。可用 <a class="asset" href="../../Studio/source/studio/test_ai_reimport.mjs" download title="保存随包原件">双向缝袖换色测试</a> 和 <a class="asset" href="../../Studio/source/studio/test_reimport_space.mjs" download title="保存随包原件">父组变换测试</a> 复验。</p>
+</div><footer class="prevnext"><a href="../read/studio--art-desk--README.html"><small>上一章</small>陌生原画作品台</a><a href="../read/studio--examples--ai-bake-bones.html"><small>下一章</small>把多层骨动作和加权网格导回可编辑的主轴</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">按自己的部件调整</a><a href="#s2" class="l2">极限动作检查</a><a href="#s3" class="l2">拾星手臂换袖</a><a href="#s4" class="l3">静止图没动，屈肘时袖片却错位</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

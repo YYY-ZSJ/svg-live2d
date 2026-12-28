@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>技能沿革与版本 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/skills--history.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>版本管理</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">版本管理</p><h1>技能沿革与版本</h1>
+      <div class="meta"><a href="../../Skills/history.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>skills/history.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">七类经验在新版的位置</a><a href="#s2" class="l2">从一次局部返修开始</a><a href="#s3" class="l2">看旧教程时，先核对这三处</a></details><div class="prose"><p>收到一张立绘，先看原画和用户想要的动作。让 AI 判断材质、归属、支点和遮挡，再用 Studio 验证。当用户只要改一个动作时，从已经认可的工程开始，原图和其他表演都保留。</p>
+<h2 id="s1">七类经验在新版的位置<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>遇到的问题</th>
+  <th>保留的做法</th>
+  <th>直接试用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="svg-live2d--SKILL.html#top">角色整合</a></td>
+  <td>用原图、线稿、分区、前后遮挡、遮挡下的空缺和发缕六种视图核对归属。按动作极限试摆，只补确实会露出的表面。材质先取可见区域的小样。</td>
+  <td><a class="asset" href="../../Labs/parts/index.html" target="_blank" rel="noopener">逐件找路径</a> · <a class="asset" href="../../Labs/eyes/index.html" target="_blank" rel="noopener">眼部动作对照</a></td>
+</tr>
+<tr>
+  <td><a href="svg-live2d-hands--SKILL.html#top">双手</a></td>
+  <td>按角色自身分左右。先看拇指侧、虎口和甲面，再接腕环。手越过中线时仍属于原来那条手臂。</td>
+  <td><a class="asset" href="../../Studio/modeling/hands.html" target="_blank" rel="noopener">换手势与翻掌</a></td>
+</tr>
+<tr>
+  <td><a href="svg-live2d-limbs--SKILL.html#top">四肢</a></td>
+  <td>关节外侧绕骨点走弧，内侧允许滑动。检查伸直、弯曲和过渡，留意脚底与腕口。</td>
+  <td><a class="asset" href="../../Studio/modeling/limbs.html" target="_blank" rel="noopener">检查关节</a></td>
+</tr>
+<tr>
+  <td><a href="svg-live2d-torso--SKILL.html#top">躯干</a></td>
+  <td>对齐正侧图后量宽深。胸廓与骨盆分别转动，腰段分担弯曲，肩窝和髋心供四肢复用。</td>
+  <td><a class="asset" href="../../Studio/modeling/torso.html" target="_blank" rel="noopener">量体与转身</a></td>
+</tr>
+<tr>
+  <td><a href="svg-live2d-garments--SKILL.html#top">衣装</a></td>
+  <td>分清缝合边、滑动边和自由边。换稿先对齐接缝。急停时检查衣摆真正画出的尖角。</td>
+  <td><a class="asset" href="../../Labs/collar/index.html" target="_blank" rel="noopener">换领口</a> · <a class="asset" href="../../Labs/cape/index.html" target="_blank" rel="noopener">看披风</a></td>
+</tr>
+<tr>
+  <td><a href="svg-live2d-skin-wash--SKILL.html#top">局部肤色</a></td>
+  <td>先关闭色层看轮廓和骨轴。关节色跟骨点，肌肉色跟表面。在同一姿势切换强度，检查衣物遮挡。</td>
+  <td><a class="asset" href="../../Studio/modeling/skin.html" target="_blank" rel="noopener">对照局部着色</a></td>
+</tr>
+<tr>
+  <td><a href="mdpro3-summon--SKILL.html#top">登场合成</a></td>
+  <td>把透明角色、背景、名条、声音时间点分开调。已有动作先检查落点，避免额外叠加位移。使用随附原创示例或有权使用的材料。</td>
+  <td><a href="mdpro3-summon--references--离线制作.html#top">查看离线合成步骤</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">从一次局部返修开始<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在解压后的包根目录打开 PowerShell。下例用随包合成录制，只改失跟时的一小段转头。第一次 <code>do</code> 是试算。确认回执后再另存，给新文件取未使用的名字。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help performance pendulums
+$take = &#x27;Labs\tracking\take.svgrig.json&#x27;
+$fix = &#x27;Labs\tracking\repair.json&#x27;
+.\svg-live2d.cmd ai $take do $fix --brief
+.\svg-live2d.cmd ai $take do $fix --brief --out repaired.svgrig.json
+.\svg-live2d.cmd studio pack repaired.svgrig.json repaired.html editor</code></pre></section>
+<p>打开 <code>repaired.html</code>，在 3.47 秒附近撤销一次，再重做。试算回执应列出两条命令、一个已验证的目标和 <code>drivePendulums:false</code>。这让发梢沿用原录制的摆动输入。要比较另一种结果，打开<a class="asset" href="../../Labs/tracking/index.html#recording" target="_blank" rel="noopener">三路对照</a>，进入修补调音台，切换驱动选项再预览。后续编辑请交接完整工程，合并后的参数轨会丢失这项分层设置。</p>
+<h2 id="s3">看旧教程时，先核对这三处<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><strong>审核时机。</strong> 早期教程把六图拆分和 SVG 试摆分为两轮人工审核。现在由 AI 主动核查并返修。用户明确要求先看的阶段再停下来交稿。</li>
+<li><strong>工程位置。</strong> 旧教程里的研发目录、固定角色参数和图层编号只适合当时的工程。换图后重新定位。用 <code>.\svg-live2d.cmd ai help --find &quot;拆片+单眼眨眼+保护前后&quot;</code> 查现在的操作，用 <code>.\svg-live2d.cmd model search --skill hands 翻掌</code> 查专题。</li>
+<li><strong>检查密度。</strong> 关键姿态合格后，还要检查过渡和回程。过往的半帧贴合练习里，有一版通过全部 129 个整帧检查，加密到 513 个时刻后仍有 54 处超限。最后重开编辑器，检查交接后还能否撤销、重做和独立重放。</li>
+</ul>
+<p>继续查阅<a href="svg-live2d--references--06_动作范围与补画.html#top">动作范围与补画</a>、<a href="svg-live2d--references--08_智能体绑定与复查.html#top">智能体绑定与复查</a>和<a href="studio--AI制作.html#top">AI 制作手册</a>。</p>
+</div><footer class="prevnext"><a href="../read/workflow--README.html"><small>上一章</small>版本管理与作品续作</a><a href="../read/docs--RIGHTS.html"><small>下一章</small>代码、示例与素材许可</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">七类经验在新版的位置</a><a href="#s2" class="l2">从一次局部返修开始</a><a href="#s3" class="l2">看旧教程时，先核对这三处</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

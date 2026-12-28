@@ -1,0 +1,571 @@
+{
+  "title": "X02 导入加权网格后按局部时钟和顶点改修形，独立片段与角色滑块",
+  "source": [
+    "test_interop_offset_fixture.mjs",
+    "example-grip.mjs"
+  ],
+  "example": "examples/ai-weight-offsets.md",
+  "prior": "783005d 中的 find tracks 对十点修形只返回 [0.4,{length:10},linear] 等邻键。旧 weights 不能以 clip 查询，do 不识别 weights.offsets。",
+  "setup": {
+    "format": "spine-4.2",
+    "out": "work.json",
+    "bytes": 30847,
+    "verified": "studio",
+    "bones": 2,
+    "constraints": 0,
+    "slots": 1,
+    "outfits": 1,
+    "clips": 3,
+    "master": "swing",
+    "images": 0,
+    "links": 0,
+    "meshes": 2,
+    "geometry": 0,
+    "paths": 0,
+    "pathDeforms": 0,
+    "bounds": 0,
+    "deforms": 4,
+    "projections": 0,
+    "tints": 0,
+    "orders": 0,
+    "issues": 0
+  },
+  "before": {
+    "revision": 1,
+    "id": "SpineSkin.sleeve.band",
+    "track": "SpineDeform.SpineSkin-2e-sleeve-2e-band",
+    "clip": "SpineClip.ripple",
+    "bone": "arm",
+    "space": "material",
+    "clock": "clip",
+    "precision": "float32",
+    "vertices": [
+      3,
+      4
+    ],
+    "pinned": [],
+    "total": 2,
+    "keys": [
+      [
+        0.4,
+        "linear",
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        0.45028000000000007,
+        "linear",
+        [
+          [
+            0,
+            1.8549
+          ],
+          [
+            0,
+            0.92745
+          ]
+        ]
+      ]
+    ]
+  },
+  "preview": {
+    "offsets": {
+      "id": "SpineSkin.sleeve.band",
+      "track": "SpineDeform.SpineSkin-2e-sleeve-2e-band",
+      "clip": "SpineClip.ripple",
+      "bone": "arm",
+      "space": "material",
+      "clock": "clip",
+      "precision": "float32",
+      "keys": 2,
+      "changed": 3,
+      "range": [
+        0.4,
+        0.45028000000000007
+      ],
+      "first": [
+        [
+          0.4,
+          3,
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          0.4,
+          4,
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          0.45028000000000007,
+          3,
+          [
+            0,
+            1.8549
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "layers": 0,
+      "sliders": 0
+    },
+    "samples": 47,
+    "final": {
+      "samples": 47,
+      "window": [
+        0,
+        1
+      ],
+      "folds": 0,
+      "unresolved": 0
+    }
+  },
+  "undo": {
+    "revision": 3,
+    "cursor": 1
+  },
+  "redo": {
+    "revision": 4,
+    "cursor": 2
+  },
+  "back": [
+    [
+      0.4,
+      "linear",
+      [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    [
+      0.45028000000000007,
+      "linear",
+      [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0.92745
+        ]
+      ]
+    ]
+  ],
+  "exportIssues": [
+    {
+      "issue": "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+    }
+  ],
+  "rejected": {
+    "ok": false,
+    "error": "SpineClip.ripple 在 0.41 秒没有修形键，请用 weights 的 vertices 查询实际时刻",
+    "at": "weights.offsets.set[1]"
+  },
+  "native": {
+    "clip": "power-up",
+    "set": [
+      1,
+      0,
+      0.1,
+      0
+    ],
+    "controller": "charge-up",
+    "masterSeconds": [
+      0,
+      0.8,
+      1.6,
+      2.6
+    ],
+    "distance": [
+      0,
+      0.05575785161586575,
+      0.1000000000000049,
+      0.015794358337070956
+    ]
+  },
+  "readers": {
+    "4.2.22": {
+      "before": {
+        "linked": false,
+        "detached": false,
+        "edited": false,
+        "comparisons": 726,
+        "points": 5082,
+        "maxVsStudio": 0.0000015626644938038226,
+        "maxVsOriginal": 5.906208855321893e-8,
+        "skinDifference": {
+          "default": 5.906208855321893e-8,
+          "special": 0
+        },
+        "maxUnselected": 5.9002061902901914e-8,
+        "peak": {
+          "name": "swing",
+          "skin": "default",
+          "t": 0.4,
+          "k": 12,
+          "studio": 104.34022400018654,
+          "official": 104.34022243752204
+        }
+      },
+      "after": {
+        "linked": false,
+        "detached": false,
+        "edited": true,
+        "comparisons": 726,
+        "points": 5082,
+        "maxVsStudio": 0.0000015626644938038226,
+        "maxVsOriginal": 2.499999962747097,
+        "skinDifference": {
+          "default": 2.499999962747097,
+          "special": 0
+        },
+        "maxUnselected": 5.9002061902901914e-8,
+        "peak": {
+          "name": "swing",
+          "skin": "default",
+          "t": 0.4,
+          "k": 12,
+          "studio": 104.34022400018654,
+          "official": 104.34022243752204
+        }
+      },
+      "legacyBrush": {
+        "points": 2904,
+        "maxVsStudio": 0.000001928851972365919
+      }
+    },
+    "4.2.121": {
+      "before": {
+        "linked": false,
+        "detached": false,
+        "edited": false,
+        "comparisons": 726,
+        "points": 5082,
+        "maxVsStudio": 0.0000015626644938038226,
+        "maxVsOriginal": 5.906208855321893e-8,
+        "skinDifference": {
+          "default": 5.906208855321893e-8,
+          "special": 0
+        },
+        "maxUnselected": 5.9002061902901914e-8,
+        "peak": {
+          "name": "swing",
+          "skin": "default",
+          "t": 0.4,
+          "k": 12,
+          "studio": 104.34022400018654,
+          "official": 104.34022243752204
+        }
+      },
+      "after": {
+        "linked": false,
+        "detached": false,
+        "edited": true,
+        "comparisons": 726,
+        "points": 5082,
+        "maxVsStudio": 0.0000015626644938038226,
+        "maxVsOriginal": 2.499999962747097,
+        "skinDifference": {
+          "default": 2.499999962747097,
+          "special": 0
+        },
+        "maxUnselected": 5.9002061902901914e-8,
+        "peak": {
+          "name": "swing",
+          "skin": "default",
+          "t": 0.4,
+          "k": 12,
+          "studio": 104.34022400018654,
+          "official": 104.34022243752204
+        }
+      },
+      "legacyBrush": {
+        "points": 2904,
+        "maxVsStudio": 0.000001928851972365919
+      }
+    }
+  },
+  "readerMethod": "分别取本机两个版本的 Spine 4.2 IIFE 读取器。在原稿和导回文件的 3 个动作、2 个衣装中，以 120 Hz 取 0 到 1 秒含首尾 121 个时刻，对比 Studio 逐顶点世界坐标分量。maxUnselected 不含默认衣装 ripple 动作的第 3、4 号点。旧 --retouch 路径也分别复跑。另一项原生单测直接比较编辑前后整条轨道，逐点核实未选值、同点其他骨、曲线和事件。",
+  "tool": "node interop-reader-mesh.mjs <本机读取器> --offsets retouched.json retouched.spine.json",
+  "test": {
+    "command": "node --test --test-concurrency=1 test_ai_weight*.mjs test_ai_keys.mjs test_ai_guide.mjs test_interop_mesh.mjs test_interop_refine.mjs test_interop_links.mjs test_bake_deform.mjs",
+    "passed": 54
+  },
+  "cost": {
+    "method": "本机以命令参数空格连接加 LF，另计标准输入紧凑 JSON 加 LF。回执计 stdout 与 stderr 原始字节，UTF-8 和 o200k_base。包含一次预期拒写，不含生成样本和独立读取器。shortestQueryPreviewWrite 为第 5 到 7 步。PowerShell 7 另行复跑 17 次，两次均未生成 rejected.json，以下 4 份文件逐字节相同。",
+    "calls": 17,
+    "input": {
+      "bytes": 2086,
+      "tokens": 662
+    },
+    "output": {
+      "bytes": 4829,
+      "tokens": 1764
+    },
+    "shortestQueryPreviewWrite": {
+      "input": {
+        "bytes": 560,
+        "tokens": 209
+      },
+      "output": {
+        "bytes": 1346,
+        "tokens": 513
+      }
+    },
+    "records": [
+      {
+        "command": "node ../../../../studio/cli.mjs asset import art.json band.spine.json work.json settings.json",
+        "stdin": "",
+        "input": {
+          "bytes": 94,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 292,
+          "tokens": 104
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json find -",
+        "stdin": "{\"kind\":\"clips\",\"q\":\"ripple\"}",
+        "input": {
+          "bytes": 82,
+          "tokens": 23
+        },
+        "output": {
+          "bytes": 106,
+          "tokens": 34
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json weights -",
+        "stdin": "{\"id\":\"blue\",\"at\":0.4,\"pick\":[102,86.5]}",
+        "input": {
+          "bytes": 96,
+          "tokens": 32
+        },
+        "output": {
+          "bytes": 359,
+          "tokens": 139
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json weights -",
+        "stdin": "{\"id\":\"blue\",\"at\":0.4,\"pick\":[116,75]}",
+        "input": {
+          "bytes": 94,
+          "tokens": 30
+        },
+        "output": {
+          "bytes": 360,
+          "tokens": 139
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json weights -",
+        "stdin": "{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"vertices\":[3,4],\"from\":0.39,\"to\":0.46}",
+        "input": {
+          "bytes": 147,
+          "tokens": 48
+        },
+        "output": {
+          "bytes": 322,
+          "tokens": 121
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json do - --brief",
+        "stdin": "{\"revision\":1,\"weights\":{\"offsets\":{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"set\":[[0.4,3,1,4],[0.4,4,2,1],[0.45028,3,1,3]]}}}",
+        "input": {
+          "bytes": 196,
+          "tokens": 78
+        },
+        "output": {
+          "bytes": 513,
+          "tokens": 196
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json do - --brief --out retouched.json",
+        "stdin": "{\"revision\":1,\"weights\":{\"offsets\":{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"set\":[[0.4,3,1,4],[0.4,4,2,1],[0.45028,3,1,3]]}}}",
+        "input": {
+          "bytes": 217,
+          "tokens": 83
+        },
+        "output": {
+          "bytes": 511,
+          "tokens": 196
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai retouched.json weights -",
+        "stdin": "{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"vertices\":[3,4],\"from\":0.39,\"to\":0.46}",
+        "input": {
+          "bytes": 152,
+          "tokens": 49
+        },
+        "output": {
+          "bytes": 317,
+          "tokens": 118
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs undo retouched.json",
+        "stdin": "",
+        "input": {
+          "bytes": 52,
+          "tokens": 13
+        },
+        "output": {
+          "bytes": 35,
+          "tokens": 16
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai retouched.json weights -",
+        "stdin": "{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"vertices\":[3,4],\"from\":0.39,\"to\":0.46}",
+        "input": {
+          "bytes": 152,
+          "tokens": 49
+        },
+        "output": {
+          "bytes": 322,
+          "tokens": 121
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs redo retouched.json",
+        "stdin": "",
+        "input": {
+          "bytes": 52,
+          "tokens": 13
+        },
+        "output": {
+          "bytes": 35,
+          "tokens": 16
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai retouched.json weights -",
+        "stdin": "{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"vertices\":[3,4],\"from\":0.39,\"to\":0.46}",
+        "input": {
+          "bytes": 152,
+          "tokens": 49
+        },
+        "output": {
+          "bytes": 317,
+          "tokens": 118
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs asset plan-export retouched.json spine issues",
+        "stdin": "",
+        "input": {
+          "bytes": 78,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 239,
+          "tokens": 72
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs asset export retouched.json auto retouched.spine.json",
+        "stdin": "",
+        "input": {
+          "bytes": 86,
+          "tokens": 20
+        },
+        "output": {
+          "bytes": 344,
+          "tokens": 110
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs asset import art.json retouched.spine.json again.json settings.json",
+        "stdin": "",
+        "input": {
+          "bytes": 100,
+          "tokens": 22
+        },
+        "output": {
+          "bytes": 293,
+          "tokens": 104
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai again.json weights -",
+        "stdin": "{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"vertices\":[3,4],\"from\":0.39,\"to\":0.46}",
+        "input": {
+          "bytes": 148,
+          "tokens": 48
+        },
+        "output": {
+          "bytes": 317,
+          "tokens": 118
+        }
+      },
+      {
+        "command": "node ../../../../studio/cli.mjs ai work.json do - --brief --out rejected.json",
+        "stdin": "{\"weights\":{\"offsets\":{\"id\":\"blue\",\"clip\":\"SpineClip.ripple\",\"bone\":\"arm\",\"set\":[[0.4,3,1,4],[0.41,4,4,2]]}}}",
+        "input": {
+          "bytes": 188,
+          "tokens": 67
+        },
+        "output": {
+          "bytes": 147,
+          "tokens": 42
+        }
+      }
+    ]
+  },
+  "files": {
+    "work.json": {
+      "bytes": 30847,
+      "sha256": "828b890c0ca51a6909305fc0ad86cf9d30c091a35991693631b974d8b68f5c29"
+    },
+    "retouched.json": {
+      "bytes": 37024,
+      "sha256": "e3cb6bc13f8a92dd84d6c71df08717e98bb898ddc62f9c48e4a4f98124d399c0"
+    },
+    "retouched.spine.json": {
+      "bytes": 4172,
+      "sha256": "5916ff2fcee78dc6cb0a82e7ef2fbe24d673edfbbaa3b61397dbe8492e217b1a"
+    },
+    "again.json": {
+      "bytes": 30921,
+      "sha256": "6b903f706967e9eea884202bf3682692d3c75bb97a3208b2987f3b8b717f58e0"
+    }
+  },
+  "scope": "指定片段时的自动预检仅核对片段自身，不代表所有主轴引用。外部重新导入会重算分骨中心，比较逐骨有效值。仅使用自建样本和本机独立数值读取器，未验证商业编辑器、图集像素和其他版本，未分发第三方资产。"
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web SDK 接入 · SVG Live2D Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111c26;color:#ecf6f8;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main,header,footer{width:min(860px,90vw);margin:auto}
+nav,header,section,.links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:14px;color:#b6cbd5}
+header{justify-content:space-between;border-bottom:1px solid #314751}
+a{color:#98ead1;text-underline-offset:.3em}
+nav a,.links a{text-decoration:none}
+a:hover{text-decoration:underline;color:white}
+a:focus-visible{outline:3px solid #ffcb82;outline-offset:4px}
+h1{line-height:1.3;font-size:clamp(28px,4vw,38px);letter-spacing:.03em;margin:.9em 0 .4em}
+h2{font-size:23px;margin:0}
+h3{margin:0;font-size:17px;font-weight:600}
+p{color:#c0d2db;margin:12px 0}
+section{padding-top:24px;justify-content:space-between}
+section a{padding:6px 14px;background:#21453f;border-radius:9px;text-decoration:none;font-size:15px}
+pre{margin:14px 0 12px;padding:20px 22px;background:#0b131b;border:1px solid #304450;border-radius:12px;line-height:1.6;overflow:auto}
+code{font:14px/1.65 Consolas,monospace;color:#f6d6a6}
+p code{color:#e7f3f5;overflow-wrap:anywhere}
+.links{font-size:14px;margin:8px 0 16px}
+footer{border-top:1px solid #314751;margin-top:28px}
+@media(max-width:560px){section{padding-top:16px}pre{padding:12px}h2{font-size:20px}code{font-size:13px}p{font-size:15px}}
+</style></head>
+<body><header><strong>SVG Live2D Studio</strong><nav><a href="../../index.html#tools">← 工具</a><a href="../index.html">互动与交付</a></nav></header>
+<main>
+<h1>把角色放进网页和游戏</h1>
+<p>只想试操作，直接打开下方示例。它们已经内嵌模型和运行代码，可以断网双击运行。要集成自己的项目，请把 <code>sdk/runtime/</code> 完整复制到项目里，并让构建工具或本机开发服务器解析 ES 模块。浏览器可能会拦截本地文件之间的模块导入。</p>
+<section id="web"><h2>网页里的琥珀</h2><a href="index.html">打开头像 →</a></section>
+<p>在网页中准备有尺寸的 <code>&lt;div id="stage"&gt;</code>，以及内容为 <code>model.json</code> 的 <code>&lt;script type="application/json" id="model"&gt;</code>。按照 <code>sdk/</code> 的相对路径，在页面底部运行模块。</p>
+<pre tabindex="0"><code>import {loadModel, createInstance} from './runtime/web-runtime.mjs'
+
+const model = loadModel(document.getElementById('model').textContent)
+const host = document.getElementById('stage')
+const actor = createInstance(model, {host})
+
+let last
+function tick(now) {
+  actor.update((now - (last ?? now)) / 1000)
+  last = now
+  requestAnimationFrame(tick)
+}
+requestAnimationFrame(tick)</code></pre>
+<p>传入的时间单位是秒。拖动时调用 <code>actor.input('pointer', {yaw, pitch, gaze: yaw})</code>，松手后调用 <code>actor.release('pointer')</code>。多个角色可以共享同一份模型，每个角色各建一个实例。移除角色前先停止它的计时，再调用 <code>actor.dispose()</code>。</p>
+<div class="links"><a href="lab.html">打开多实例试台 →</a><a href="example.mjs" download>拖动示例代码 ↓</a><a href="model.json" download="amber-model.json">网页模型 ↓</a><a href="project.svgrig.json" download="amber.svgrig.json">可编辑工程 ↓</a></div>
+<section id="phaser"><h2>Phaser 3.90 的金羽巡卫</h2><a href="../game/index.html">打开试场 →</a></section>
+<p>沿用 <code>game/</code> 的相对路径，先在页面加载同目录的 <code>phaser.min.js</code>，再加载模块。在 <code>new Phaser.Game</code> 配置中注册场景插件。以下片段展示角色池和命中事件，完整的控件与背景见示例代码。</p>
+<pre tabindex="0"><code>import {studioPlugin} from '../sdk/runtime/phaser-plugin.mjs'
+import {loadModel} from '../sdk/runtime/web-runtime.mjs'
+
+const model = loadModel(document.getElementById('model').textContent)
+const plugin = {key: 'Studio', plugin: studioPlugin(Phaser), mapping: 'studio'}
+
+async function create() {
+  const pool = await this.studio.open({model}, {
+    width: 660, height: 550, capacity: 3, key: 'knights'
+  })
+  const main = pool.add({
+    x: 512, y: 268, width: 660, height: 550,
+    onEvent(event) {
+      if (event.name === 'hit') console.log('命中')
+    }
+  })
+  pool.update(0)
+  main.actor.play(1, 'slash')
+}
+
+new Phaser.Game({
+  parent: 'game', width: 960, height: 540,
+  plugins: {scene: [plugin]}, scene: {create}, audio: {noAudio: true}
+})</code></pre>
+<p>准备 <code>&lt;div id="game"&gt;</code> 和本角色的内嵌模型。角色池会跟随场景时钟。示例支持按 J 挥剑、K 受击，命中前受击可以打断。若动态纹理初始化失败，完整示例会回退到 SVG 单人模式。</p>
+<div class="links"><a href="../game/example.mjs" download>场景代码 ↓</a><a href="runtime/example-game-controls.mjs" download>控制代码 ↓</a><a href="../game/model.json" download="knight-model.json">游戏模型 ↓</a><a href="../game/project.svgrig.json" download="knight.svgrig.json">可编辑工程 ↓</a></div>
+</main>
+<footer>运行库和 Phaser 各自保留许可。<a href="../README.md">查看示例来源与使用范围</a></footer></body></html>

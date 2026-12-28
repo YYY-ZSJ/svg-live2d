@@ -1,0 +1,300 @@
+{
+  "source": "benchmark_sheet.py",
+  "baseline": "75795d8",
+  "scenario": "Windows 11 Chrome 离线页，禁用 GPU，含初次 4 次、缩放及大跳各 2 次动画帧等待。末点包含 Playwright 定位与确认选中。滚动每次在下一绘制回调检查中间行的第 120 帧。",
+  "units": "毫秒。open / click 各 5 次中位数，zoom / jump 各 15 次中位数，first 为第一次大跳 5 次中位数，p95 为每轮帧间隔 P95 的中位数，worst 为最大单次间隔，miss 为滚动中间行缺失总数。",
+  "summary": {
+    "baseline": {
+      "open": 1388.3,
+      "click": 881.4,
+      "count": 43380,
+      "zoom": 761.4,
+      "jump": 43.3,
+      "first": 48.6,
+      "p95": 34.3,
+      "worst": 105.8,
+      "miss": 0
+    },
+    "current": {
+      "open": 114.2,
+      "click": 100.9,
+      "count": 2410,
+      "zoom": 49.8,
+      "jump": 37.1,
+      "first": 52.7,
+      "p95": 18.8,
+      "worst": 33.7,
+      "miss": 0
+    }
+  },
+  "browser": "159.0.8154.113",
+  "viewport": [
+    1320,
+    850
+  ],
+  "gpu": false,
+  "rows": 180,
+  "total": 43380,
+  "runs": [
+    {
+      "build": "baseline",
+      "round": 1,
+      "open": 1402.3,
+      "mounted": 43380,
+      "zoomMs": [
+        822.4,
+        667.1,
+        694.7
+      ],
+      "scrollMs": [
+        42.2,
+        40.5,
+        33.3
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 924.2,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 34.3,
+        "maxMs": 83.8,
+        "elapsedMs": 3796
+      }
+    },
+    {
+      "build": "current",
+      "round": 1,
+      "open": 118.8,
+      "mounted": 2410,
+      "zoomMs": [
+        49.8,
+        64.5,
+        45.5
+      ],
+      "scrollMs": [
+        56.6,
+        32.5,
+        33
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 102.5,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 19.2,
+        "maxMs": 33.7,
+        "elapsedMs": 3027
+      }
+    },
+    {
+      "build": "current",
+      "round": 2,
+      "open": 110.3,
+      "mounted": 2410,
+      "zoomMs": [
+        54.5,
+        70.6,
+        42.8
+      ],
+      "scrollMs": [
+        42.3,
+        39.5,
+        32.1
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 96.2,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 18.8,
+        "maxMs": 31.6,
+        "elapsedMs": 3022
+      }
+    },
+    {
+      "build": "baseline",
+      "round": 2,
+      "open": 1388.3,
+      "mounted": 43380,
+      "zoomMs": [
+        814.4,
+        780.9,
+        778.3
+      ],
+      "scrollMs": [
+        48.6,
+        47.6,
+        32.4
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 851.5,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 31.6,
+        "maxMs": 34.9,
+        "elapsedMs": 3673
+      }
+    },
+    {
+      "build": "baseline",
+      "round": 3,
+      "open": 1367.2,
+      "mounted": 43380,
+      "zoomMs": [
+        817.3,
+        662.9,
+        691.4
+      ],
+      "scrollMs": [
+        46.9,
+        48.9,
+        33.4
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 901.8,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 32.6,
+        "maxMs": 41.8,
+        "elapsedMs": 3732
+      }
+    },
+    {
+      "build": "current",
+      "round": 3,
+      "open": 114.2,
+      "mounted": 2410,
+      "zoomMs": [
+        50.3,
+        68.6,
+        44.1
+      ],
+      "scrollMs": [
+        52.7,
+        34,
+        32.9
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 99.2,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 18.8,
+        "maxMs": 31.3,
+        "elapsedMs": 3011
+      }
+    },
+    {
+      "build": "current",
+      "round": 4,
+      "open": 119.4,
+      "mounted": 2410,
+      "zoomMs": [
+        48.5,
+        75.5,
+        42.5
+      ],
+      "scrollMs": [
+        58.9,
+        39.4,
+        33.4
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 103.7,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 18.4,
+        "maxMs": 33,
+        "elapsedMs": 3009
+      }
+    },
+    {
+      "build": "baseline",
+      "round": 4,
+      "open": 1452.2,
+      "mounted": 43380,
+      "zoomMs": [
+        810.1,
+        685.1,
+        761.4
+      ],
+      "scrollMs": [
+        51.4,
+        43.3,
+        33.7
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 881.4,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 35.7,
+        "maxMs": 105.8,
+        "elapsedMs": 3939
+      }
+    },
+    {
+      "build": "baseline",
+      "round": 5,
+      "open": 1376.7,
+      "mounted": 43380,
+      "zoomMs": [
+        792.1,
+        631.8,
+        694.3
+      ],
+      "scrollMs": [
+        53.7,
+        47.4,
+        33.3
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 877.9,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 34.4,
+        "maxMs": 37.7,
+        "elapsedMs": 3737
+      }
+    },
+    {
+      "build": "current",
+      "round": 5,
+      "open": 112.5,
+      "mounted": 2410,
+      "zoomMs": [
+        49.7,
+        68.1,
+        44.9
+      ],
+      "scrollMs": [
+        49,
+        37.1,
+        33.9
+      ],
+      "rows": 180,
+      "final": true,
+      "clickMs": 100.9,
+      "scroll": {
+        "steps": 180,
+        "misses": 0,
+        "p95Ms": 19,
+        "maxMs": 32.8,
+        "elapsedMs": 3027
+      }
+    }
+  ]
+}

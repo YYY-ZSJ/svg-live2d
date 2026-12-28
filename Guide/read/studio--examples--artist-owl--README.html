@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>借一页月光 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-owl--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>借一页月光</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-owl/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-owl/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">重开与导片</a><a href="#s2" class="l2">原画与四批操作</a><a href="#s3" class="l2">首访成本和失败</a></details><div class="prose"><blockquote>
+<p>萤火从书缝里钻出来。小鸮吓得举书遮脸，偷看两次，才肯放下书。等它落在喙尖，小鸮闭眼想了想，点头送它回夜空。双翼始终托住书，爪子扣在原来的枝上。</p>
+</blockquote>
+<h2 id="s1">重开与导片<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录运行，输出用新目录。沿用 <a href="studio--AI制作.html#top">Studio 环境</a>，包含 Python 3.11+、Node、Playwright 和本地 Chrome。重放不联网，导片另需 FFmpeg。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/artist-owl/replay.py --out .out/owl
+node studio/cli.mjs export-media .out/owl/moon.svgrig.json .out/owl/moon.mp4 --width 1080 --height 1440 --fps 30 --supersample 2 --frame-cache .out/owl/frames</code></pre></section>
+<p>第一行建出可编辑的 <code>moon.svgrig.json</code>、编辑页 <code>studio.html</code> 和独立播放器 <code>player.html</code>，再重开检查接触与撤销重做。先看 <code>storyboard.png</code> 的两次偷看，再看 <code>flight.png</code> 里的飞行修订和 <code>landing.png</code> 的双足落点。第二行生成 8 秒影片，含静音 AAC 轨。</p>
+<h2 id="s2">原画与四批操作<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>原稿是 tadmac 于 2018 年上传的 <span class="external" title="外部资料，网址见原文">The owl is reading a book</span>。平台说明采用 <span class="external" title="外部资料，网址见原文">CC0 1.0</span>。<span class="external" title="外部资料，网址见原文">原始 SVG</span> 的摘要见<a class="asset" href="../../Studio/source/studio/examples/artist-owl/evidence.json" target="_blank" rel="noopener">实测记录</a>。AI 自选这张稿，先看原图，再按遮挡关系拆组。作者把脚爪和书放在同一组，整组抬书会把脚也抬走。随例提供的 <a class="asset" href="../../Studio/source/studio/examples/artist-owl/night2.svg" target="_blank" rel="noopener">night2.svg</a> 已分开两者，沿用 89 个路径、圆和椭圆中的 86 个几何，另绘眼睑、遮挡补面、书饰、月夜与萤火。重放从这张改作静稿开始。</p>
+<ol>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-owl/first.json" target="_blank" rel="noopener">首稿</a> 建 19 根骨、24 个绑定件和四条眼睑参数。原始手写拍点通过 <span class="external" title="外部资料，网址见原文">PCHIP 内点斜率</span> 生成贝塞尔曲线，端点和换向处停稳。只想改节奏可看<a href="studio--examples--artist-owl--beats.html#top">节拍短写</a>。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-owl/gaze-shared.json" target="_blank" rel="noopener">眼神</a> 在 16 个时刻改 62 个局部键。近看时双眼内收，抬头时共同追光。与逐轨时间表相比，配方从 486 降到 267 Token，保存工程和校样相同。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-owl/arc.json" target="_blank" rel="noopener">飞行</a> 修正首稿遮住右眼的问题。萤火沿脸颊外侧靠近，第 144–167 帧停在喙上，再从两眼中间上升，留下视线变化。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-owl/resolve2.json" target="_blank" rel="noopener">余光</a> 在月牙里点亮星光，让眼中高光跟着回应。首稿预检超过 129 个关键时刻，只做了抽查。终稿另查全程 617 个时刻的握书与脚爪、停栖 108 个时刻的双足，最大偏差分别为 0.000139 和 0.000002 个 SVG 单位以内。</li>
+</ol>
+<h2 id="s3">首访成本和失败<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>首访的 67 次 Studio 命令含 37 次帮助和 6 次失败。<code>o200k_base</code> 实测命令参数 3,069、回执 7,699 Token，另有 9 份配方文件共 29,581 Token，其中首稿展开了 1,093 键。15 份本地组画、拍点、计量和验证脚本的最终源码合计 14,888 Token。数据分别统计，不含对话、网页、读图和文档。另一次最小重放用了 9 条命令。没有人工改画或代打键。开发中的另一位 AI 补充了骨轨短写与帮助。</p>
+<p>6 次失败分别是组画脚本传参有误导致文件未生成、骨轨短帮助尚未接通、脸和嵌套瞳孔重复绑定、工具更新时两次模块载入失败、用 <code>snap</code> 新增了不存在的时刻。另有一次试算虽成功，给书的 <code>y</code> 写 0 却把书移出了画面。先核实局部初值，移动距离用 <code>dy</code>。首访遇到混合增改时改用秒数。数字 <code>snap</code> 只允许改已有键。现在还可以<a href="studio--examples--artist-owl--beats.html#top">用帧号合并增改</a>并复验两版时序。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-dance--README.html"><small>上一章</small>踏风 · 一只鞋稳稳落地</a><a href="../read/studio--examples--artist-owl--beats.html"><small>下一章</small>同一场戏，按帧写拍点</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">重开与导片</a><a href="#s2" class="l2">原画与四批操作</a><a href="#s3" class="l2">首访成本和失败</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

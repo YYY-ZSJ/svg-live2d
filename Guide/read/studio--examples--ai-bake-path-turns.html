@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>将加权路径的突然转向写回动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bake-path-turns.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>将加权路径的突然转向写回动作</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bake-path-turns.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bake-path-turns.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先确认急转是否存在于原稿</a><a href="#s2" class="l2">从工程副本预演</a><a href="#s3" class="l2">何时会拒写</a></details><div class="prose"><p>若角色本来沿路径转身，先用 <code>asset plan-export</code> 检查原始姿态，再决定是否接受相邻时间刻的偏移。原生求解和原有直轨不变。全程只使用仓库内的合成导向与三个跟随骨。</p>
+<h2 id="s1">先确认急转是否存在于原稿<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>这个样例的镜像加权导向没有塌陷。上段骨 <code>a</code> 原本朝向 −7°。在 0.79566637 秒附近，路径相邻两点的连线从 173.0000044° 变到 172.9999970°。相对角越过半圈，最短转向从接近 −180° 切换到接近 +180°。路径只混入约 65.49% 的旋转量，最终骨轴从 −124.8805° 变为 +110.8805°。连线长约 28.56，曲线总长约 108.09，位置和弧长在这两刻连续。</p>
+<p>直接用本机 4.2.22、4.2.121 读取原始路径，二者都在这两个相邻单精度刻之间转向。<code>c</code> 骨在 0.74500249 秒附近也发生一次。若想让它平滑转弯，应调整原片段的朝向或旋转混合。有关路径间距、骨方向及旋转混合，参见 <span class="external" title="外部资料，网址见原文">Spine 路径约束说明</span>。</p>
+<h2 id="s2">从工程副本预演<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录打开 PowerShell，目录名使用未创建过的名字。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/rail-demo -ErrorAction Stop | Out-Null
+Push-Location .out/next/spine26/rail-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {belt} from &#x27;../../../../studio/test_interop_arm_fixture.mjs&#x27;;
+import {blankProject} from &#x27;../../../../studio/project-settings.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const scene=belt(true),art=blankProject(&#x27;rail&#x27;,320,216);
+const bake={animation:&#x27;take&#x27;,bake:{bones:[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;],snapSteps:true}};
+const map={animation:&#x27;take&#x27;,origin:[160,108]};
+for(const [name,v] of Object.entries({scene,art,map,bake}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(v),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;bones&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]}}&#x27; | node $cli asset plan-export scene.json spine --stdin issues</code></pre></section>
+<p>默认会报告 0.7953125 秒的骨轴偏差 43.216，并拒绝交接。若决定保留原稿的急转，在 <code>bake.json</code> 里按样例明确写入 <code>snapSteps:true</code>。这只允许将可定位的跳变放到相邻的单精度刻。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset plan-export scene.json spine bake.json clips take
+node $cli asset plan-export scene.json spine bake.json issues
+node $cli asset export scene.json spine take.spine.json bake.json
+node $cli asset import art.json take.spine.json replay.json map.json
+node $cli asset replay.json clips take
+Pop-Location</code></pre></section>
+<p><code>issues</code> 会同时给出原时钟和对齐后的误差，列出前三处急转和总数。本例输出如下。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>骨</th>
+  <th class="numeric">原生秒数</th>
+  <th class="numeric">写出秒数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>c</td>
+  <td class="numeric">0.7450024892874395</td>
+  <td class="numeric">0.7450025081634521</td>
+</tr>
+<tr>
+  <td>a</td>
+  <td class="numeric">0.7956663724921098</td>
+  <td class="numeric">0.7956663966178894</td>
+</tr>
+</tbody>
+</table></div>
+<p>最大偏移约 24.13 纳秒。原时钟的世界骨轴峰差为 63.9892，位于跳变和输出刻之间。对齐后峰差为 0.006117 个画布单位。保留旧片段和两根引导骨的 6 个直轨键，另外三根骨共写入 1,504 个键。重开后更改 <code>Spine.a.angle</code> 的一个非跳变键，再交接、撤销或重做，原片段和急转两侧仍保持原样。</p>
+<p>五条资产命令合计输入 412 字节、输出 2,209 字节，对应 <code>o200k_base</code> 的 92、780 个词元。另计配方 68 字节、22 个词元和映射 39 字节、11 个词元。生成工程、未对齐时的诊断与独立核验另计。</p>
+<h2 id="s3">何时会拒写<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>设置顶层 <code>requireClean:true</code> 会拒收本例，因为两次切换都发生时移。另一事件落在跳变共用的单精度间隔内，或者两次动作变成同刻，也会拒写。已在同刻发生且仍能同时表达的事件可保留。</li>
+<li>工具只对明确选中的路径受控骨查找突变。大幅运动先与左右速度比较，再检查相邻双精度时刻是否真的不连续。有限采样未能分离的急转、过密变化、额外探测超过 4,096 次或实际回放偏差超限都会拒写。相邻作者关键点被时钟合并时，继续按原时刻检查窄峰。</li>
+<li>在 <code>studio</code> 运行 <code>node --test test_interop_path_steps.mjs</code>。独立验证可用 <code>node interop-reader-path-bake.mjs &lt;可信本地读取器目录&gt;/dist/iife/spine-core.js</code>。两版各核对 1,351 刻、24,318 份矩阵，包含原始导向、合成后和重开再导出三条路径。合成后与重开后的峰差均为 0.006120。仅核对数值，未核验第三方编辑器或渲染设备。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-path-cuts.json" target="_blank" rel="noopener">脱敏实测数据</a>和<a href="studio--examples--ai-bake-bones.html#top">骨轨与护腕交接</a>。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-bake-orders.html"><small>上一章</small>让护腕换层时的裁剪范围一起导回</a><a href="../read/studio--examples--ai-bake-sliders.html"><small>下一章</small>把滑块控制的握持动作交给骨轨</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先确认急转是否存在于原稿</a><a href="#s2" class="l2">从工程副本预演</a><a href="#s3" class="l2">何时会拒写</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,201 @@
+{
+  "source": "https://github.com/EsotericSoftware/spine-runtimes/tree/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples",
+  "commands": [
+    "node interop-reader-constraints.mjs /local/spine-core.js test_interop_path.json path --all --path-cases",
+    "node interop-reader-constraints.mjs /local/spine-core.js vine.json path --all",
+    "node interop-reader-constraints.mjs /local/spine-core.js stretchyman.json path --all [--inherit-alias]",
+    "node interop-reader-constraints.mjs /local/spine-core.js mix-and-match.json transform --all --outfits",
+    "node interop-reader-outfits.mjs /local/spine-core.js mix-and-match.json"
+  ],
+  "scope": "All active bone matrices at 120 Hz plus property keys and adjacent float32 times. Max component error. Also checks active bone counts after import + export. No artwork loaded. Separate setup checks cover all 1091 outfit combinations. Mesh, texture, and color are outside this test.",
+  "ownModes": {
+    "4.2.22": {
+      "cases": 192,
+      "frames": 25152,
+      "matrices": 150912,
+      "vsStudio": 0.00008511978117553554,
+      "roundtrip": 3.268496584496461e-13
+    },
+    "4.2.121": {
+      "cases": 192,
+      "frames": 25152,
+      "matrices": 150912,
+      "vsStudio": 0.00008511978117553554,
+      "roundtrip": 3.268496584496461e-13
+    }
+  },
+  "vine": {
+    "4.2.22": {
+      "section": "path",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "4186a992f79d73e79d677f25bfeb9db9bd26b97c288088f4530d7bedca497a6c",
+      "clips": 1,
+      "frames": 1577,
+      "matrices": 28386,
+      "importWarnings": 2,
+      "exportWarnings": 1,
+      "vsStudio": 0.00006355822213777174,
+      "roundtrip": 0.000005710680966330983,
+      "peak": {
+        "id": "vine11",
+        "time": 5.9665374755859375,
+        "clip": "grow",
+        "skin": null
+      },
+      "skinSets": 1
+    },
+    "4.2.121": {
+      "section": "path",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "4186a992f79d73e79d677f25bfeb9db9bd26b97c288088f4530d7bedca497a6c",
+      "clips": 1,
+      "frames": 1577,
+      "matrices": 28386,
+      "importWarnings": 2,
+      "exportWarnings": 1,
+      "vsStudio": 0.00006355822213777174,
+      "roundtrip": 0.000005710680966330983,
+      "peak": {
+        "id": "vine11",
+        "time": 5.9665374755859375,
+        "clip": "grow",
+        "skin": null
+      },
+      "skinSets": 1
+    }
+  },
+  "stretchyman": {
+    "4.2.22": {
+      "section": "path",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "58d87bbcfbd6122ea24084eade48d7285b44f04f28789efc3f7802bb095a815a",
+      "clips": 2,
+      "frames": 2309,
+      "matrices": 126995,
+      "importWarnings": 2,
+      "exportWarnings": 1,
+      "vsStudio": 0.00006759067355233128,
+      "roundtrip": 0.000016816235756778042,
+      "inheritAliases": 8,
+      "peak": {
+        "id": "head",
+        "time": 1.7721328735351562,
+        "clip": "sneak",
+        "skin": null
+      },
+      "skinSets": 1
+    },
+    "4.2.121": {
+      "section": "path",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "58d87bbcfbd6122ea24084eade48d7285b44f04f28789efc3f7802bb095a815a",
+      "clips": 2,
+      "frames": 2309,
+      "matrices": 126995,
+      "importWarnings": 2,
+      "exportWarnings": 1,
+      "vsStudio": 0.00006759067355233128,
+      "roundtrip": 0.000016816235756778042,
+      "peak": {
+        "id": "head",
+        "time": 1.7721328735351562,
+        "clip": "sneak",
+        "skin": null
+      },
+      "skinSets": 1
+    }
+  },
+  "legacyFailure": {
+    "reason": "4.2.22 ignores inherit, so the legacy reader needs transform on 8 bones. The --inherit-alias option only modifies a copy of the input to the comparison reader. The 4.2.121 reader uses the original input.",
+    "raw4222": {
+      "section": "path",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "58d87bbcfbd6122ea24084eade48d7285b44f04f28789efc3f7802bb095a815a",
+      "clips": 2,
+      "frames": 2309,
+      "matrices": 126995,
+      "importWarnings": 2,
+      "exportWarnings": 1,
+      "vsStudio": 27.361088501752384,
+      "roundtrip": 27.36108754491783,
+      "peak": {
+        "id": "back-foot3",
+        "time": 0.16670000553131104,
+        "clip": "sneak",
+        "skin": null
+      },
+      "skinSets": 1
+    }
+  },
+  "mixAndMatch": {
+    "4.2.22": {
+      "section": "transform",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+      "clips": 48,
+      "frames": 7744,
+      "matrices": 729872,
+      "importWarnings": 72,
+      "exportWarnings": 1,
+      "vsStudio": 0.00005282863776301383,
+      "roundtrip": 0,
+      "peak": {
+        "id": "pompom-control",
+        "time": 0.8333333333333334,
+        "clip": "aware",
+        "skin": "accessories/hat-pointy-blue-yellow"
+      },
+      "skinSets": 8
+    },
+    "4.2.121": {
+      "section": "transform",
+      "all": true,
+      "transformShear": "curve",
+      "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+      "clips": 48,
+      "frames": 7744,
+      "matrices": 729872,
+      "importWarnings": 72,
+      "exportWarnings": 1,
+      "vsStudio": 0.00005282863776301383,
+      "roundtrip": 0,
+      "peak": {
+        "id": "pompom-control",
+        "time": 0.8333333333333334,
+        "clip": "aware",
+        "skin": "accessories/hat-pointy-blue-yellow"
+      },
+      "skinSets": 8
+    }
+  },
+  "outfits4222": {
+    "sha256": "9460fc8b603e2a8ca722f3aa140c3f21c6878194b9424c4f0b22a7758f6cd327",
+    "version": "4.2.22",
+    "skins": 34,
+    "bones": 143,
+    "conditional": 59,
+    "memberships": 130,
+    "source": {
+      "combos": 1091,
+      "bones": 156013,
+      "slots": 67438,
+      "skippedSlots": [],
+      "boneErrors": 0,
+      "slotErrors": 0
+    },
+    "roundtrip": {
+      "combos": 1091,
+      "bones": 156013,
+      "slots": 67438,
+      "skippedSlots": [],
+      "boneErrors": 0,
+      "slotErrors": 0
+    }
+  }
+}

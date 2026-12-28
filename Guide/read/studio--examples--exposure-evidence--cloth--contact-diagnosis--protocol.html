@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>接触证据点的定位检验 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--contact-diagnosis--protocol.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>接触证据点的定位检验</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/contact-diagnosis/protocol.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/contact-diagnosis/protocol.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>本轮改动限于解释已经存在的拒判并定位。沿用 b6f574d 前已登记的两套完整原稿、局部裁缺、摄像机、17 个动作时刻和来源。Sobek 花袖的独立首测在此前已封存，此次作为可复查的已知反例。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原稿及条件</th>
+  <th>对照记录</th>
+  <th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>dear_theophilus 的曲线镶边，确认同源三次段</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/first-score.json">已通过的补全<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/first-score.json</code></span></td>
+  <td>接受状态、运动证据数量与实际提交的 SVG 路径保持一致。没有拒判应不显示定位标记。</td>
+</tr>
+<tr>
+  <td>Tomas Sobek 的左侧花袖，确认同源三次段</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/confirmed-span/left-sleeve/first-score.json">已拒绝的补全<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/confirmed-span/left-sleeve/first-score.json</code></span></td>
+  <td>保留拒判。若判据可定位，输出后件及填色路径的局部点、采样格与依据。由原稿 SVG 坐标变换独立核算编辑器标记，静止及峰值姿态中心距应小于 0.25 CSS px。</td>
+</tr>
+<tr>
+  <td>5×5 合成采样窗，已知位置有原生描边变化</td>
+  <td><a class="asset" href="../../Studio/source/studio/test_exposure_contour.mjs" download title="保存随包原件">已存在的判定测试</a></td>
+  <td>填色局部坐标经非单位变换对应后件位置；部分覆盖、超出圈选和接触窗口边缘产生可区分的诊断。</td>
+</tr>
+<tr>
+  <td>确认区域全被前件盖住，运动仅支持部分新填色</td>
+  <td>同一判定测试</td>
+  <td>运动支持数量、可观测数量、未支持位置可查。没有几何位置的失败不生成标记。</td>
+</tr>
+</tbody>
+</table></div>
+<p>用实际面板按钮定位，复核查询前后工程、保存的源 SVG 和画面是否一致。记录当前姿态的标记，不把新观察计入几何修复、隐藏结构真值或真人判断时间。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--contact-diagnosis--README.html"><small>上一章</small>花袖补全为什么被拒绝</a><a href="../read/studio--examples--exposure-evidence--cloth--group-opacity--README.html"><small>下一章</small>透明组内的衣料遮挡</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

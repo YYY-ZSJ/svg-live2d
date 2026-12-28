@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>衣装打版实作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-garments--references--衣装打版实作.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>衣装打版实作</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-garments/references/%E8%A1%A3%E8%A3%85%E6%89%93%E7%89%88%E5%AE%9E%E4%BD%9C.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-garments/references/衣装打版实作.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">先用纸笔解决连接关系</a><a href="#s2" class="l2">从宽和长定纸样</a><a href="#s3" class="l2">建一只袖子</a><a href="#s4" class="l2">建一组裙片</a><a href="#s5" class="l2">两版同测</a></details><div class="prose"><p><strong>目标</strong>　从人物结构和服装设计得到开口正确的衣片。让动作引起受力、回褶和遮挡变化。先将最容易看错的一只袖子和一组前后裙片做成可复建的练习，再接入原角色。</p>
+<h2 id="s1">先用纸笔解决连接关系<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>把正面、斜前、侧面、斜后、背面画在同一高度线上，另三面补齐反侧。每片布标一个 ID，沿边只写四种关系。把缝住的两边写成一对。生成的三视图可能同一片在侧面多一层，在正面少一段，这时先画摊开的裁片，把不一致之处留在记录中。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>关系</th>
+  <th>例子</th>
+  <th>验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>固定</td>
+  <td>立领下缘、腰带中心、护肩扣</td>
+  <td>选出所属骨架，提肩和扭腰后不滑走</td>
+</tr>
+<tr>
+  <td>缝合</td>
+  <td>袖片纵缝、前后裙侧缝</td>
+  <td>成对边共点或一一对应，屈膝后接缝仍闭合</td>
+</tr>
+<tr>
+  <td>自由</td>
+  <td>袖口、裙摆、开衩两边</td>
+  <td>可见厚度与里料，开口保留边界，不自动补面</td>
+</tr>
+<tr>
+  <td>重叠</td>
+  <td>披帛盖裙片、前臂穿过袖口</td>
+  <td>单独显隐，转到侧后方看各自去向</td>
+</tr>
+</tbody>
+</table></div>
+<p>肩带到袖口不能只从正面描一条轮廓。查胸前是否有单独的胸饰，披肩从臂上还是后背起，腰带是否压住裙腰，袖尾属于袖子还是裙侧。如果参考互相矛盾，按用户明确选择和最多视角能解释的连接定工作稿，标注推定。其他角色可以有袖尾，也可以没有。</p>
+<h2 id="s2">从宽和长定纸样<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>用<a class="asset" href="../../Studio/source/svg-live2d-garments/assets/%E9%9C%81%E8%93%9D%E5%B9%BF%E8%A2%96.json" target="_blank" rel="noopener">广袖</a>与<a class="asset" href="../../Studio/source/svg-live2d-garments/assets/%E6%9D%BE%E9%9C%B2%E7%9F%AD%E8%A2%96.json" target="_blank" rel="noopener">窄袖</a>做练习。两个版型共用同一套程序。所有长度使用同一正交量尺，颜色六位十六进制。读者可以从课用数值开始，再把它们替换为目标截面和松量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>怎么量</th>
+  <th>练习范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>sleeve.rootRadius</td>
+  <td>固定截面的半径加设计松量</td>
+  <td>正数，0.1 至 10000 纸样单位</td>
+</tr>
+<tr>
+  <td>length</td>
+  <td>沿臂轴从袖根到袖口中心的中性长度</td>
+  <td>根半径的 3 至 8 倍</td>
+</tr>
+<tr>
+  <td>openingRadius</td>
+  <td>近似圆口摊正后量一半直径</td>
+  <td>根半径的 1.25 至 3.5 倍，至多为袖长的 75%</td>
+</tr>
+<tr>
+  <td>slant</td>
+  <td>近远两侧轴向落差除以口径</td>
+  <td>0.08 至 0.35</td>
+</tr>
+<tr>
+  <td>gather</td>
+  <td>抬高时沿前臂收回的轴向比例</td>
+  <td>0 至 0.36</td>
+</tr>
+<tr>
+  <td>skirt.waistHalf</td>
+  <td>正面裙腰的平面半宽</td>
+  <td>正数，0.1 至 10000 纸样单位</td>
+</tr>
+<tr>
+  <td>hemHalf</td>
+  <td>摆边主体的横向半宽</td>
+  <td>腰半宽的 1.25 至 3.2 倍</td>
+</tr>
+<tr>
+  <td>frontLength / backLength</td>
+  <td>从腰线到前、后中点的名义长度</td>
+  <td>前长为腰半宽的 1.2 至 4 倍，后长介于前长和腰半宽的 6 倍之间</td>
+</tr>
+<tr>
+  <td>opening</td>
+  <td>沿裙片纵向从腰到开衩点的比例</td>
+  <td>0.25 至 0.87，数值小则开口高</td>
+</tr>
+<tr>
+  <td>pleats</td>
+  <td>纵向分褶数</td>
+  <td>3 至 12 的整数</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如袖口半径 82，斜度 0.26，近远缘落差约 42.64。斜口的实际缝边应按三维采样计长。正面看到一条窄椭圆时，直接拿其屏幕宽度当直径会让袖口随角度变化。腰封与腰口同尺，纸样已含设计松量时避免再放大一遍。</p>
+<p>这些数值只约束独立样片。直袖、灯笼袖、环形百褶裙、硬甲或多层披风应按真实剪裁另建片。复用的是边的关系、支点和检查方法。课用纸样没有缝份、面料伸长率或放码表，不能直接作为成衣裁剪图。</p>
+<h2 id="s3">建一只袖子<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>在肘到腕的局部轴上画固定圈与自由圈。每圈 72 个同序点，根和口均开放。滚边复用同一圈，避免一套图形跟手、一套描边跟时间。</li>
+<li>把平放时每一小段缝边长度记下来。抬手时先算新的倾角和下垂，再将布边按原弧长重排，在局部补足周长。先恢复边长，最后转入相机。</li>
+<li>缩短的轴向距离要在袖身上有去处。练习在靠肘一侧生成前后错开的褶峰，沿八条纵线取平均布长，用二分法调幅度。根部、自由边的额外起伏为零。检查单段和平均值，不能把褶子移到滚边之外。</li>
+<li>把里衬画在小臂之后，外层和前缘盖在小臂前面。层 ID 依次为 inside、arm、outer、piping。关掉定位体后，袖口仍有开口，OBJ 不加盖。</li>
+<li>对照 <span class="external" title="外部资料，网址见原文">Goldenthal 等 · Efficient Simulation of Inextensible Cloth</span> 的抗拉伸思路，再用 <span class="external" title="外部资料，网址见原文">CLIP STUDIO 的衣褶绘制教程</span> 看布褶的受力方向。这里实际使用边长恢复和有限条纵线的近似，未实现论文中的整块布求解器。</li>
+</ol>
+<h2 id="s4">建一组裙片<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>前、后片在同一腰线上起。按 opening 插入开衩行。左右侧边在开衩行及以上共用顶点，以下成为各自自由边。屈膝增加前片进深和局部提量。后幅独立下垂。SVG 依次画 train、legs、apron、gold。点「前片半透」看腿始终处于前后片之间。点「隐藏定位体」检查里料连续性。</p>
+<h2 id="s5">两版同测<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>运行入口命令后，拖到放下、平举、举高。停住读缝边，再观察投影宽与回褶幅度。打开第二份纸样后重复测试。浏览器载入只影响当前预览，导出要用相同 JSON 再跑 build。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$other = Join-Path $env:TEMP (&quot;garment-&quot; + [guid]::NewGuid().ToString(&quot;N&quot;))
+node &quot;$s/scripts/build.mjs&quot; --pattern &quot;$s/assets/松露短袖.json&quot; --out &quot;$other&quot;
+node &quot;$s/scripts/check.mjs&quot; --dir &quot;$other&quot;</code></pre></section>
+<p>每套输出一份纸样、六份独立 SVG、六份开口 OBJ 和一页试摆。检查 61 个姿态分别叠加 3 种滞后，共 183 组。周长看相对误差，分段和八线平均纵长均要求小于 1% 的偏差，侧缝应无断开。这个标准只给本练习用。新角色还要复核衣料特性、手臂穿插、穿着时实际长度与图案拉伸。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-garments--references--版型观察课.html"><small>上一章</small>版型观察课</a><a href="../read/svg-live2d-hands--references--十五组手势练习.html"><small>下一章</small>翻掌与接腕 · 八组对看、七组实拍</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先用纸笔解决连接关系</a><a href="#s2" class="l2">从宽和长定纸样</a><a href="#s3" class="l2">建一只袖子</a><a href="#s4" class="l2">建一组裙片</a><a href="#s5" class="l2">两版同测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

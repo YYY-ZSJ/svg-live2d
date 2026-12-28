@@ -1,0 +1,4 @@
+numpy==2.5.1
+opencv-python-headless==5.0.0.93
+Pillow==12.3.0
+playwright==1.62.0

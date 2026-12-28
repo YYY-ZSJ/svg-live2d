@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从分件图到整片复验 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--roadmap-evidence--2026-12-28-workflow.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>研发记录</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">研发记录</p><h1>从分件图到整片复验</h1>
+      <div class="meta"><a href="../../Studio/source/studio/roadmap-evidence/2026-12-28-workflow.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/roadmap-evidence/2026-12-28-workflow.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 10</summary><a href="#s1" class="l2">一幅此前没有配方的立绘</a><a href="#s2" class="l2">第二幅陌生立绘《听见了什么》</a><a href="#s3" class="l2">用首次实际请求定位不必要的往返</a><a href="#s4" class="l2">保持原稿质量的局部返修</a><a href="#s5" class="l2">松鼠听声后的局部返修</a><a href="#s6" class="l2">原图全幅与指定取景</a><a href="#s7" class="l2">录制失跟和发梢惯性</a><a href="#s8" class="l3">分场与交接</a><a href="#s9" class="l2">外部资产和运行库的边界</a><a href="#s10" class="l2">30 实例持续运动复核</a></details><div class="prose"><p>2026-12-28 的工作树记录。每个结论只覆盖所列输入和环境。制作依据见<a href="docs--MASTER_TASK.html#top">产品目标</a>，执行入口见<a href="studio--AI制作.html#top">AI 制作</a>。本轮优先让制作者用原生短指令试作、看图、返修和重开。无需安装外部角色 SDK。</p>
+<h2 id="s1">一幅此前没有配方的立绘<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="studio--examples--artist-catch28--README.html#top">《羽尖上的星光》</a>从 Schade 的 <span class="external" title="外部资料，网址见原文">happy owl</span> 出发，登记<span class="external" title="外部资料，网址见原文">许可</span>和原始文件校验值。AI 观察画面，选择切口、补画、肩轴、握点、表情和节奏。成片 7.2 秒、1536 × 1536、60 fps，实际解码 432 帧。工程含 11 根骨、11 个参数、17 处蒙皮、37 条轨道和 636 个键。首末轨值一致，离线重开可撤销和重做。单帧 SVG 保留 84 条路径。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>初稿问题</th>
+  <th>处理和复验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>头胸和飞羽仍连在原路径内</td>
+  <td>查段号和原画端点，按<a href="studio--examples--ai-drawing.html#top">拆片与补线</a>补两侧曲线，先看静止画面，再看接星姿态</td>
+</tr>
+<tr>
+  <td>后爪压进树枝</td>
+  <td>433 个检查时刻记录 855 项越界，峰值 31.645。修抬爪后站定和留空通过，另查握星区间 193 个时刻</td>
+</tr>
+<tr>
+  <td>眼线上缘破碎、2.35 秒合眼不干净</td>
+  <td>分别生成等宽笔画与独立眨眼控制，修订闭合时长。1088 × 1088 的 433 个时刻中，两侧眼线最低仍贡献 115 和 204 像素</td>
+</tr>
+<tr>
+  <td>重写配方时眼底填色漏掉</td>
+  <td>当时几何检查通过，看图才发现异常。第 141 帧眼底贡献从错误稿的 1,072 回到 5,727。把 3,000 像素下限加入同一画幅的复验，错误稿被拦下</td>
+</tr>
+</tbody>
+</table></div>
+<p>首次制作 127 次 Studio 调用，17 次返回非零，含 36 次查帮助和 35 次查部件。实看 31 张校样和解码画面，无人工改画或代打键。过程中研发者补了拆片、睫线和帮助。按 <code>o200k_base</code> 统计，命令参数 5,704、程序生成的标准输入 51,954、回执 20,111 个词元。最终配方从原画重放、撤销、重做和校验共 11 次命令，参数 953、回执 588，六份配方另计 15,018 个词元。首次制作仍有大量试探与创作脚本。两种口径分开记录。</p>
+<h2 id="s2">第二幅陌生立绘《听见了什么》<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>另一名 AI 制作者从 lemmling 的 <span class="external" title="外部资料，网址见原文">Cartoon squirrel</span> 与预先写下的表演需求出发。未给部件名、支点或关键帧。它读图后让耳朵和视线先找声源，头转过去，尾尖迟一点跟随，最后闭眼松气。工程有 11 根骨、41 个绘片、4 个参数、20 条轨道。为给脚和尾巴留活动余量，取景扩大到 468 × 624，工程保留透明，静音 MP4 使用白底。5.2 秒、1440 × 1920、2 倍超采样、60 fps，解码得到 312 帧。</p>
+<p>初次试摆混用了画布与绘片支点，竖直父骨下误把子骨的绝对局部角写成 0°。调整后静止同框比较 114,660 像素，未见差异。两轮局部修订都查了 313 个时刻，在通道差至少 4 的口径下，许可区间外没有变化。两脚接触点最大误差约 0.000020 个画布单位。原图重放的工程与原工程字节一致，编辑页离线撤销、重做与播放器过环均通过。再次导片的文件校验值相同。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>制作阶段</th>
+  <th>调用及失败</th>
+  <th class="numeric">命令词元</th>
+  <th class="numeric">完整回执词元</th>
+  <th class="numeric">配方词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原图至首稿验片</td>
+  <td>41 次，3 次失败</td>
+  <td class="numeric">2,031</td>
+  <td class="numeric">7,966</td>
+  <td class="numeric">23,068</td>
+</tr>
+<tr>
+  <td>两轮修订</td>
+  <td>8 次，1 次失败</td>
+  <td class="numeric">767</td>
+  <td class="numeric">894</td>
+  <td class="numeric">388</td>
+</tr>
+<tr>
+  <td>导出、撤销、重开及取样</td>
+  <td>8 次，1 次失败</td>
+  <td class="numeric">452</td>
+  <td class="numeric">4,451</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>单独从头重放</td>
+  <td>6 次，均通过</td>
+  <td class="numeric">1,031</td>
+  <td class="numeric">214</td>
+  <td class="numeric">6,778</td>
+</tr>
+</tbody>
+</table></div>
+<p>首次制作与复验 57 次，共 40,017 个文本词元。制作者看过 14 张图，无需人工作画或代打键。计量含失败和本地程序读取的配方，不含图像和模型内部用量。仅从头重放共 8,023 个词元。自动展开的轮廓数据有 18,692 个词元，留在本机处理，不能视为全部已送入模型。两件作品都属于 AI 看图制作，未做单一算法盲绑或多人主观评测。</p>
+<p>由第 26 次失败补充<a href="studio--examples--ai-drawing.html#s2">同批创建和装骨</a>。在原失败工作稿上把两个 <code>create</code> 前置，原先分两次才能完成的 21 条原生操作一次可撤回。重开、撤销、重做后逐字段核对，和两次操作版只有修订号与历史不同。按命令内嵌完整数据比较，输入 4,920 → 4,888，回执 53 → 32。第 55 次的整表采样改成<a href="studio--examples--ai-sample.html#top">按帧分段读数</a>，同一组判读项从 4,019 个回执词元降为 294。原始制作计量保持不变。</p>
+<h2 id="s3">用首次实际请求定位不必要的往返<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>从同一稿的首访日志里选出下面五组问题，复用相同原画或工作副本和相同分词器重测。计量包括命令数组、换行、标准输入和实际文本回执，不包含看图。短例只取解决当前问题所需的字段。缺项会给出候选，仍须按实际语义确认。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>操作</th>
+  <th>原调用 → 新调用</th>
+  <th>输入词元</th>
+  <th>回执词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>三件路径的轮廓、绘制段和画布边界</td>
+  <td>3 → 1</td>
+  <td>116 → 42</td>
+  <td>181 → 163</td>
+</tr>
+<tr>
+  <td>编组、主轴、改色、新建等帮助</td>
+  <td>2 → 1</td>
+  <td>71 → 43</td>
+  <td>1,052 → 480</td>
+</tr>
+<tr>
+  <td>未知的 <code>keys params</code> 与实际字段</td>
+  <td>2 → 2</td>
+  <td>50 → 46</td>
+  <td>346 → 241</td>
+</tr>
+<tr>
+  <td><code>head eyes</code> 拼写不准</td>
+  <td>1 → 1</td>
+  <td>27 → 30</td>
+  <td>32 → 202，原先只有报错，现在保留其余三项和候选</td>
+</tr>
+<tr>
+  <td>切到 Z 时修正末段</td>
+  <td>3 → 2</td>
+  <td>93 → 66</td>
+  <td>171 → 116</td>
+</tr>
+<tr>
+  <td>五组合计</td>
+  <td>11 → 7</td>
+  <td>357 → 227</td>
+  <td>1,782 → 1,202</td>
+</tr>
+</tbody>
+</table></div>
+<p>另测<a href="studio--examples--ai-part-sheet.html#top">多页分件图</a>。在 39 个直属部件上，首次三张图加一张全表为 4 次、输入 133、回执 1,083。指定组名，每页 13 件，一次 3 页，实测输入 43、回执 57，39 个编号、标识与原稿逐一核对。新回执省下了整张坐标表，按 ID 精查时另计。上述局部对照不能代替重做整张立绘的总成本。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help --brief head gaze eyes + binding.set + audit lid
+node studio/cli.mjs ai help --find &quot;骨骼绑定+局部图层+视频导出+批查可切段号&quot;
+&#x27;{&quot;parts&quot;:&quot;layer1&quot;,&quot;limit&quot;:13,&quot;pages&quot;:3}&#x27; | node studio/cli.mjs ai 247292.svg find - --sheet parts.png --brief
+&#x27;{&quot;ids&quot;:[&quot;path3133&quot;,&quot;path3085&quot;,&quot;path3093&quot;],&quot;contours&quot;:true}&#x27; | node studio/cli.mjs ai 247292.svg find -</code></pre></section>
+<h2 id="s4">保持原稿质量的局部返修<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><a href="studio--examples--portrait-turn--eyelashes.html#top">睫线接替</a>按主轴帧号检测过薄、翻转和交接空档。保留首版 34 次过薄和 8 次翻转。修订配方由 9,039 字节缩至 1,471 字节，4,641 → 673 个词元。两种写法在 1600 × 1600 下比较 529 个时刻，逐像素相同。缩短的是局部输入。</li>
+<li><a href="studio--examples--ai-local-repair.html#top">小狐的眼睛</a>保留未生效和邻帧误改两种拒写。对两条共轴映射中的一条插入保护键。按 60 fps，原先 8 帧窗外变化降为 0，窗内峰值仍在第 30 帧。自制动作交换后 61 帧均未检出差异。<code>guard</code> 保护外侧曲线，<code>change</code> 检查实际合成，两者分开验收。</li>
+<li><a href="studio--examples--ai-transfer-align.html#top">立领迁移</a>在两侧各补一处顶点，9 对变为 11 对。保留已有变形、锁定和手工调整。243 个时刻，锁紧端峰值从 9.82231 降至 0.000078 以下，另一端仍能松开 17.07816。保留错位诊断和仅补接缝的修订。</li>
+<li><a href="studio--examples--ai-dynamics-marks.html#top">披风急停</a>测量实际绘片角和网格材料点。只测骨骼会漏掉披风角误差。局部重烘在 2,839 个时刻核验，修复 1.56–1.84 秒后，全片峰差从 40.07013 降至 0.02882，区间内为 0.02759，窗外相对故障版保持不变。另验附件、滑块和变形。</li>
+<li><a href="studio--examples--ai-scene-take-repair.html#top">两幕巡夜猫</a>把局部录制应用到独立出场。57 张导出画面中只有第 37 帧发生变化，左眼局部 12,915 像素。两版字幕和静音 PCM 一致。非零采样另外以测试夹具核验。未开启真实摄像头和麦克风。</li>
+</ul>
+<h2 id="s5">松鼠听声后的局部返修<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>听到响动后两耳再抖一下。<a href="studio--examples--ai-sample.html#s1">按帧查邻近键</a>保留原键时刻、数值和插值名。带时刻查 <code>ear</code> 原先混入了插值为 <code>linear</code> 的其他轨道。完整查询的回执从 893 降到 320 词元，按帧查询 116 词元。原返修用过旧查询，共 12 次 Studio 调用，命令 834、回执 2,385、试算与保存两次配方 262，合计 3,481 文本词元。计量环境两次找错分词目录，各有 167 个错误词元，另计。未读原配方或程序源码，用 8 个键返修后重开，两个支撑点偏差不超过 0.00002。</p>
+<h2 id="s6">原图全幅与指定取景<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>stilg4r</code> 的 399.13 × 443.17 原稿输出为 576 × 640 时，上下各余约 0.22 像素。全幅显示保留原稿边界。指定同样的数值作为取景框时，校样和导出只保留完整像素。此前回放没有裁边，逐帧对比失败。增加一层 SVG 虽然挡住边缘，也会改变内部的抗锯齿。现在优先在输出根上裁边，原图根已经带裁切或变换时，用独立的矢量文档保留其坐标、样式和 CSS 尺寸。外部窗口独立对照了 10 组样例，含平移、裁切、嵌套样式和不同的原始对齐方式。原本 100 像素宽的根裁切在 1、2、4 倍采样后仍保持 100 像素。临时绘序容器使用屏幕坐标，校样改写的 <code>viewBox</code> 只属于原图根。</p>
+<p><a class="asset" href="../../Studio/source/studio/test_creation_chain.py" download title="保存随包原件">从原稿开始的验收</a>分别对 <code>stilg4r</code> 和 <code>allorge</code> 试两种取景，每组 25 个时刻。Canvas 序列与重放逐像素相等，Display 序列与独立舞台截图逐像素相等。两条渲染路线各自比较。每组再用原生校样看 0、0.5、0.5、1.5、0.5 秒，覆盖换序、重复取帧和倒序跳转，预乘颜色与透明度的最大差为 0。两个两秒的 H.264 各解码 24 帧，白底逐帧 RGB 平均绝对差的最大值分别为 0.894 和 1.642，满量程为 255。</p>
+<h2 id="s7">录制失跟和发梢惯性<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p>X04 按<a href="studio--录制返修.html#s7">录制返修</a>复验。两轮长测使用当时的第三份冻结稿，转头修补使用同一份录制在后续工作树中对照。Chrome 虚拟摄像头输入灰度标记，检测器读图后送入矩阵和表情值。虚拟声卡、摄像头和本机协议均无外发。本轮没有采集真人音视频，也没有验证真实人脸算法的识别率。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>场景</th>
+  <th class="numeric">时间</th>
+  <th class="numeric">同帧两路有效</th>
+  <th>观察到的中断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>本机协议与虚拟声音，SVG</td>
+  <td class="numeric">600.017 秒</td>
+  <td class="numeric">98,103 / 98,103</td>
+  <td>计时后强制断开再接通，恢复双输入。计时内 8 次画面间隔超过 33.33 毫秒，最长 60.8 毫秒</td>
+</tr>
+<tr>
+  <td>虚拟视频与虚拟声音，WebGL 2</td>
+  <td class="numeric">600.034 秒</td>
+  <td class="numeric">97,871 / 97,954</td>
+  <td>处理 10,027 个视频帧，跟踪中断 11 次，均恢复，最长恢复时间 182 毫秒。最长画面间隔 382.3 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>另做 24.13 秒主动丢标，10 次均恢复，最长 582.6 毫秒。停止再开有新读数，四条音视频轨道均已结束。并行运行过其他校验，上表只检查输入、恢复与关闭。120.38 秒的录制回编检查了 3,611 帧、9 通道，共 32,499 个值，原片段误差为零。</p>
+<p>在 7.1069 秒断线例稿里，失跟发生在 3.3381 至 3.6051 秒。用前后有效样本 3.3017 和 3.6354 秒作锚，只桥接转头。第一次修补时左右锚点和右端后 80 毫秒还分别有 43、828、487 个像素变化。转头传到摆链后，固定步长求值会把变化带到修补区间外。保留这一版作为动作带动惯性的对照。</p>
+<p>把 <code>performance.repair.drivePendulums</code> 设为 <code>false</code> 后，上述三个位置都回到 0。400 × 390 离线播放器按 60 fps 重开逐帧对照，按任一 RGB 通道变化计数。427 帧里只有第 199 至 218 帧改变，另 407 帧完全相同。第 208 帧有 17,678 个像素改变，色差门槛为 4 时有 11,590 个。录制时刻只改变 9 个 <code>yaw</code>，其余 1,926 个值完全相同，原片段全部 1,935 个值未改。三路发梢在 215 个录制时刻、427 个等距点及 7 个关键时刻均与原稿相同。SDK 的 <code>live</code> 和 <code>timeline</code> 时钟各推进 427 帧复验。</p>
+<p>桥接写一个两键片段和一层动作，合并为一步历史。重开撤销重做通过，两条原生命令再执行得到逐字节相同的工程。7 次制作命令消耗 455 个输入和 569 个回执 Token，另 13 次诊断、重放和打包合计 655 个 Token。计量使用 <code>o200k_base</code>，不含图像、已有资产和浏览器脚本。以上结果只覆盖此例的参数摆链。</p>
+<h3 id="s8">分场与交接<a href="#s8" class="hash" aria-label="本节链接">#</a></h3>
+<p><a href="studio--录制返修.html#s8">用自带小狐并排复验</a>。左侧放回编稿，另外两位演员共享同一修补工程，同一片段叠加到主轴。转头相同，只有右侧跳过该层对参数摆链的传递。第 21 帧，右侧 <code>yaw</code> 为 0.35，<code>hair1</code> 与左侧同为 −12.21156。另用三位同源演员检查叠加前、区间内、结束和回摆。编辑器重开、撤销和切回默认设置均有回归。</p>
+<p>合层动作会丢失层级设置。断线例稿若只交接参数曲线，右锚点 <code>hair2</code> 从 2.83693 变为 4.40960。导出回执现在点名受影响的动作层，原稿、默认稿、保留发梢稿各导出全部、仅转头和仅眨眼三种范围，九次导出本体均与修改前相同。要保留摆链输入和播放时机，请交接工程主轴。</p>
+<h2 id="s9">外部资产和运行库的边界<a href="#s9" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><a href="studio--examples--ai-cubism-shared-blink.html#top">Cubism 共轴表情</a>使用自制 JSON，验证左右眼成员、分组乘积、修改一轨和回读。完整 <code>.moc3</code> 和 <code>.cmo3</code> 编辑工程的网格及编辑语义仍未实现，真实官方原稿单列待验。</li>
+<li><a href="studio--examples--ai-spine-uniform-weights.html#top">Spine 加权护腕</a>验证整片权重改为一致后，两个皮肤和四条变形轨仍能导出。用本机两版 4.2 读取器核对 69,984 个顶点位置，最大单坐标差低于 0.000004。验证范围限于所列骨架 JSON、绘片映射和样例，不覆盖完整图集生产线。</li>
+<li><a href="studio--examples--ai-gradient-template.html#top">动态渐变</a>与<a href="studio--examples--batch-motion-proof.html#top">多实例持续运动</a>分列硬件、采样、纹理上传量、逐帧误差及超预算次数。旧版播放到末帧后停留的结果不能作为持续运动跑分。</li>
+</ul>
+<h2 id="s10">30 实例持续运动复核<a href="#s10" class="hash" aria-label="本节链接">#</a></h2>
+<p>同一集成 SDK、同一嵌入工程、AMD 硬件后端和 1280 × 720 视口。30 个错相主轴强制循环，每帧都上传动态纹理。每次都保留启动阶段。完整数据与命令见<a href="studio--examples--batch-motion-proof.html#top">持续播放实测</a>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>约五分钟的一轮</th>
+  <th>帧数</th>
+  <th>平均 fps</th>
+  <th>帧间隔 P95 / P99</th>
+  <th>超过 33.33 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>周期检查，含同步图形错误查询</td>
+  <td>43,976</td>
+  <td>146.58</td>
+  <td>10.4 / 14.7 ms</td>
+  <td>7 帧，最长 51.7 ms</td>
+</tr>
+<tr>
+  <td>播放路径，首尾清查图形错误，保留状态抽检</td>
+  <td>44,545</td>
+  <td>148.48</td>
+  <td>9.7 / 12.9 ms</td>
+  <td>3 帧，最长 55.1 ms，最多连续 2 帧</td>
+</tr>
+</tbody>
+</table></div>
+<p>播放轮结束后重放全部 30 个角色的 1,336,350 次更新，姿态和骨最大差为 0。未见图形上下文丢失、边界图形错误或遗留节点。前约 7 秒另有 Node 查询，未据此归因。两轮采用不同的图形错误检查策略，保留原有完整检查标准。该机的实测仍有超时，不能外推到其他硬件、任意遮罩组合或任意分辨率。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d--RIGHTS.html"><small>上一章</small>许可 · svg-live2d</a><a href="../read/studio--roadmap-evidence--README.html"><small>下一章</small>Studio 分阶段验收记录</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一幅此前没有配方的立绘</a><a href="#s2" class="l2">第二幅陌生立绘《听见了什么》</a><a href="#s3" class="l2">用首次实际请求定位不必要的往返</a><a href="#s4" class="l2">保持原稿质量的局部返修</a><a href="#s5" class="l2">松鼠听声后的局部返修</a><a href="#s6" class="l2">原图全幅与指定取景</a><a href="#s7" class="l2">录制失跟和发梢惯性</a><a href="#s8" class="l3">分场与交接</a><a href="#s9" class="l2">外部资产和运行库的边界</a><a href="#s10" class="l2">30 实例持续运动复核</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

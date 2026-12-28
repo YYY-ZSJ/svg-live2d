@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>暗部与发束共用同一张变形网格 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--authored-outline--compound--surface--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>暗部与发束共用同一张变形网格</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/authored-outline/compound/surface/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/authored-outline/compound/surface/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">在编辑器里复做</a><a href="#s2" class="l2">同一版播放器的回放结果</a></details><div class="prose"><p><a href="studio--examples--continuation-evidence--authored-outline--compound--README.html#top">原画、作者和前次分离</a> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/compound/surface/poses.png">三个版本同帧对照<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/compound/surface/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/compound/surface/contribution.png">原稿画色贡献图<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/compound/surface/contribution.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/compound/surface/checks.json">逐帧结果<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/compound/surface/checks.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/compound/surface/controls.json">拒绝与取消用例<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/compound/surface/controls.json</code></span></p>
+<h2 id="s1">在编辑器里复做<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>打开 <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/after.svgrig.json">已接续的原稿<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/after.svgrig.json</code></span>。在「检查复合路径的填色和孔洞」里选择暗部 <code>path618</code>，「测量长边像素」设为 864，在「整片随动的主体路径」填写 <code>path612</code>。点「检查整片随动」，逐项查看覆盖、贡献和孔洞。预览后可退出、确认，已确认的可以撤销或单独解除。原始 SVG 保留，主体用曲线或网格控制时可继续改动，暗部也能独立调色。</p>
+<p>原稿里这片暗部的 18 条子路径共覆盖 97,764 像素，6 个像素处主体透明度不超过 8/255，均贴着一像素边缘。整片在成图上有 94,102 像素可见贡献，落在主体透明区的为 0，部分透明边缘内的为 872。分别移除时有 6 条子路径未测得独立可见贡献。<strong>是否应该一起运动仍由作者确认</strong>。主体外有可见画色、遮挡背后有脱离的形状、试绑改变当前画色超过 2/255、已有其他绑定或检查后又编辑了工程，均不能直接应用。</p>
+<p>命令接口可调用 <code>await studio.sourceStroke({contour:'path618',surfaceOwner:'path612',pixelSize:864})</code>。核对返回的 <code>total</code>、<code>rows</code>、<code>overlay</code> 和 <code>rest</code>，确认后才执行 <code>studio.dispatch(result.command)</code>。以下命令从 studio 目录执行，第一条重建本例可编辑工程，第二条在真实编辑器中重新检查并回放。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>node cli.mjs preview examples/continuation-evidence/authored-outline/replay/julio/after.svgrig.json examples/continuation-evidence/authored-outline/compound/surface/apply.json group.svgrig.json
+python verify_surface_review.py verification</code></pre></section>
+<h2 id="s2">同一版播放器的回放结果<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>三份工程均为 864 × 864，24 fps，2 秒，含终点共 49 个姿态。蓝色圆形为登记的前景遮挡。旋转是测试用的 ±14° 摆动，原画没有作者标注的运动轨迹。每格按 +14° / −14° 列出像素数。「新增」按画面坐标排除中性帧已有的未完全覆盖像素。「透明处」只计主体透明度 ≤ 8/255 且暗部改变画色的位置。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>方案</th>
+  <th class="numeric">新增的未完全覆盖</th>
+  <th class="numeric">透明处仍有暗部画色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>仅发束变形</td>
+  <td class="numeric">17,611 / 10,542</td>
+  <td class="numeric">17,312 / 10,420</td>
+</tr>
+<tr>
+  <td>分离一条暗部轮廓后随动</td>
+  <td class="numeric">12,038 / 5,625</td>
+  <td class="numeric">11,571 / 5,242</td>
+</tr>
+<tr>
+  <td>整片共用网格</td>
+  <td class="numeric">844 / 828</td>
+  <td class="numeric">0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>整片随动在第 5、19 帧各有 1 个可见像素进入透明区，全部 49 帧超出一像素边缘的为 0，仍有 93,463 至 95,094 像素暗部贡献。中性帧对原工程全通道最大差为 0。三份工程首尾闭合，跳回第 36、12、0 帧与顺放逐像素一致。保存后独立重开改色，中性和两端各有 96,850、97,743、96,152 像素变化超过 8/255。</p>
+<p><span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/compound/player-comparison.json">历史播放器复核<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/compound/player-comparison.json</code></span> 使用同一份原画。旧版记录的 17,659 / 10,562 可在 <code>4cda854</code> 和 <code>2515efd</code> 重现。统一三角形边界像素归属后，<code>1b53af4</code> 和 <code>4c122b4</code> 的值为 17,611 / 10,542。两版分别保留验收基线。</p>
+<p>设计所参考的 <span class="external" title="外部资料，网址见原文">Cubism 父子关系</span> 与 <span class="external" title="外部资料，网址见原文">Spine 网格</span> 讨论了变形的传递和网格复用。这里用 Studio 原生的画色测量和共享网格，运行时无需外部 SDK。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--continuation-evidence--authored-outline--compound--protocol.html"><small>上一章</small>Julio 原稿暗部子路径的回放实验</a><a href="../read/studio--examples--continuation-evidence--contour-contacts--README.html"><small>下一章</small>用遮挡边缘定位色纹，再核对真实底材</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">在编辑器里复做</a><a href="#s2" class="l2">同一版播放器的回放结果</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

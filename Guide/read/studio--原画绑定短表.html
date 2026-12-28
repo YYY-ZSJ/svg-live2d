@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>局部查询和批量绑定 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--原画绑定短表.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作入口</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作入口</p><h1>局部查询和批量绑定</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E5%8E%9F%E7%94%BB%E7%BB%91%E5%AE%9A%E7%9F%AD%E8%A1%A8.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/原画绑定短表.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">查询</a><a href="#s2" class="l2">先查后绑</a><a href="#s3" class="l2">使用测量报告</a><a href="#s4" class="l2">实际调用对照</a></details><div class="prose"><p>在仓库根目录用 <code>node studio/cli.mjs ai help binding</code> 获取简表。以下参数中的工程指 Studio 的 <code>.svgrig.json</code>。原画、测量点列和标准命令保存在本地。短表只传回供判断的字段。</p>
+<h2 id="s1">查询<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>text</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs binding-brief 工程 [规格]
+node studio/cli.mjs binding-plan 工程 规格 新命令.json
+node studio/cli.mjs apply 工程 新命令.json</code></pre></section>
+<p>规格可以是 UTF-8 JSON 文件、内联对象或从标准输入读入的 <code>-</code>。规格文件里的相对报告路径按规格所在目录解析，内联与标准输入按当前目录解析。仅查表、预览和写命令均不修改工程。<code>apply</code> 一次写入整批，<code>undo</code> 和 <code>redo</code> 各操作一个历史条目。请先在工作副本试用。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>table</th>
+  <th>短号</th>
+  <th>可核对的内容</th>
+  <th>可执行的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>parts</td>
+  <td>p</td>
+  <td>语义、归属、状态、依据是否有效、已有绑定和范围</td>
+  <td>confirm、reject、bind</td>
+</tr>
+<tr>
+  <td>links</td>
+  <td>l</td>
+  <td>端点部件、类型、假设、端点坐标和遮挡物</td>
+  <td>confirm、reject，发束续线可 bind</td>
+</tr>
+<tr>
+  <td>strokes</td>
+  <td>s</td>
+  <td>原稿整笔、遮挡物、被遮弧段数、是否可用</td>
+  <td>单条开放且有被遮弧段时可 bind</td>
+</tr>
+<tr>
+  <td>ink</td>
+  <td>i</td>
+  <td>当前 SVG 的图形、父组或材料目标、局部声明色、线宽与透明度</td>
+  <td>只读，使用 id 和 owner 调用<a href="studio--原画笔触校样.html#top">透明校样</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>返回的 <code>cols</code> 对应每行各列。<code>bound</code> 的 1 表示至少一个目标或其上级有相关绑定。它不保证整笔控制正确，也不替代几何或绘序检查。<code>box</code> 为静止 SVG 中的左、上、右、下边界。部件来自已有分析，未分析的工程先在副本分析。ink 的范围按几何计算，未计描边膨胀、遮罩和最终可见性，颜色只报告本节点声明值，CSS 继承、最终混色和透明重叠需查看实际输出。无独立 ID 的图形不能逐个指定。</p>
+<ul>
+<li><code>q</code> 模糊匹配名称或目标。<code>owner</code> 可用部件短号、归属 ID、整笔遮挡物或墨线材料目标。ink 也可给曲面或链接 ID。</li>
+<li><code>kind</code>、<code>status</code>、<code>source</code>、<code>bound</code> 和 <code>refs</code> 可组合筛选。links 支持 <code>hypothesis</code>，ink 支持 <code>paint</code> 精确匹配声明的描边或填色。</li>
+<li><code>region:[x,y,宽,高]</code> 按范围相交筛选，加 <code>inside:true</code> 只保留整件落在区域内的行。续线按端点框筛选。</li>
+<li><code>limit</code> 默认 8，最多 30。下页传入上一页的 <code>next</code> 作为 <code>cursor</code>，并带上原 <code>key</code>。短号按原始顺序编号，过滤与翻页不重排。</li>
+<li><code>detail:true</code> 展开局部出处。部件的 <code>choices</code> 依次给候选 ID、语义、依据状态、来源和展示轴。只有 <code>current</code> 依据可直接复核。位置来自包围框时应先检查附着点。</li>
+</ul>
+<h2 id="s2">先查后绑<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio/examples/animegirl.svgrig.json</code> 的工作副本上，以下查询只取指定范围内的两处当前发丝候选。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;kind&quot;:&quot;hair&quot;,&quot;bound&quot;:false,&quot;source&quot;:&quot;current&quot;,&quot;region&quot;:[136,100,18,45],&quot;inside&quot;:true}</code></pre></section>
+<p>核对范围与判断依据后，将返回的 key、短号和实际复核意见写入第二份规格，再运行 binding-plan。以下为执行对照所用的动作。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;key&quot;:&quot;替换为上一步的值&quot;,&quot;note&quot;:&quot;回放当前局部发丝候选，同参刚性对照&quot;,&quot;actions&quot;:[{&quot;refs&quot;:[&quot;p4&quot;,&quot;p7&quot;],&quot;do&quot;:&quot;bind&quot;,&quot;parameter&quot;:&quot;sway&quot;}]}</code></pre></section>
+<p>部件可指定 <code>candidate</code>、<code>as</code> 和 <code>owner</code>，以及 <code>control</code> 为 rigid 或 curve。绑定默认保留既有控制，需要重绑时先核对再明确指定 <code>replace:true</code>。Studio 仍检查冲突。任一短号失效、依据变更、复核缺失或试放失败都会阻止输出。命令文件只允许写入新路径。返回的 <code>revision</code> 是试放后的版本。需要查看完整草案可运行 <code>node studio/cli.mjs preview 工程 新命令.json 新草案.json</code>。</p>
+<h2 id="s3">使用测量报告<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>text</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs native-pairs 工程 pairs.json --whole --authored-outlines --pixel-size 864 --brief</code></pre></section>
+<p>扫描按给定长边测量原笔触和现有色片，结果写进报告。<code>--brief</code> 只缩短终端回执。将 <code>{&quot;report&quot;:&quot;pairs.json&quot;,&quot;detail&quot;:true}</code> 作为 binding-brief 的规格。没有自动方案时会返回前件列表。可用 <code>table:&quot;fronts&quot;</code> 查看所有实测前件，再以 <code>foreground</code> 显式选择前件。待选连接保留在单前件报告中。推断不会自动认定这些线都是头发。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;key&quot;:&quot;同报告返回的值&quot;,&quot;report&quot;:&quot;pairs.json&quot;,&quot;note&quot;:&quot;核对上方发根和手掌两侧的墨线走向&quot;,&quot;actions&quot;:[{&quot;refs&quot;:[&quot;l1&quot;,&quot;l2&quot;],&quot;do&quot;:&quot;bind&quot;,&quot;as&quot;:&quot;hair&quot;,&quot;root&quot;:&quot;owner&quot;,&quot;parameter&quot;:&quot;sway&quot;}]}</code></pre></section>
+<p><code>root</code> 按返回的两端选择 part 或 owner。需要分别确认方向时拆成多个 actions。同一报告重新查询须带回相同的 <code>foreground</code> 选择。整笔的 source-stroke 报告同样通过 <code>report</code> 读取，根端改用 start 或 end，可给 <code>gain</code>。只记录报告时给 <code>key</code>、<code>report</code> 和 <code>record:true</code>，省略 actions。</p>
+<p>执行 <code>node --test studio/test_binding_brief.mjs studio/test_structure_inspection.mjs</code> 检查筛选、文件、历史和失效保护。<code>python -B -X utf8 studio/verify_binding_brief.py 新目录</code> 在单浏览器中复测真实调用与写入结果。若独立验收环境已有 tiktoken 和分词表，追加 <code>--encoding o200k_base</code> 可同时记录 Token 数。Studio 运行无需分词器。</p>
+<h2 id="s4">实际调用对照<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>43277be</code> 用真实 CLI 重放。输入按 UTF-8 的参数 JSON 数组、换行和标准输入合计，回执按标准输出计。分词使用独立验收环境的 <code>o200k_base</code>。以下两列数字均按输入 / 回执顺序。未计用户对话、推理、文件系统内部传输或开发调试开销。所有路线均无人工界面步骤。<span class="historic" tabindex="0" title="studio/examples/binding-brief-evidence/traffic.json">逐调用字节和分词记录<small>原文路径</small><code>studio/examples/binding-brief-evidence/traffic.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>任务和路线</th>
+  <th class="numeric">调用数</th>
+  <th class="numeric">UTF-8 字节</th>
+  <th class="numeric">Token</th>
+  <th class="numeric">回传原始 d 次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>15 条发纹，layers 后逐笔 inspect</td>
+  <td class="numeric">16</td>
+  <td class="numeric">924 / 18720</td>
+  <td class="numeric">277 / 9828</td>
+  <td class="numeric">15</td>
+</tr>
+<tr>
+  <td>同组发纹，按 owner 查 ink</td>
+  <td class="numeric">1</td>
+  <td class="numeric">114 / 1805</td>
+  <td class="numeric">31 / 769</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>两件局部发丝，已知 ID 逐件 review-structure 后内联 apply</td>
+  <td class="numeric">3</td>
+  <td class="numeric">818 / 2610</td>
+  <td class="numeric">256 / 847</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>同两件，按区域短表、试放、apply</td>
+  <td class="numeric">3</td>
+  <td class="numeric">432 / 485</td>
+  <td class="numeric">135 / 173</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>四束跨手发丝，读取 automatic 后内联 apply</td>
+  <td class="numeric">2</td>
+  <td class="numeric">37450 / 34636</td>
+  <td class="numeric">14515 / 13682</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>同四束，局部短表、试放、apply</td>
+  <td class="numeric">3</td>
+  <td class="numeric">437 / 1212</td>
+  <td class="numeric">136 / 404</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>发纹逐笔核对目标 ID、描边、填色、线宽和透明度，15/15 一致。没有将样式声明等同于最终像素。</li>
+<li>局部发丝查询从 95 个部件里选出两个当前候选。逐件路线已知两个 ID，省略搜索开销。双方执行同一套原生命令，未评判这些候选的语义美术质量。</li>
+<li>跨手发丝选 JZA 的 hand-right。两条路线共用同一次整图测量。<code>native-pairs --brief</code> 一次调用另计 122 / 124 字节、35 / 32 Token。352166 字节的报告留在本机。直接读取路线只读取其中的 automatic 项，并通过标准输入提交与新路线完全相同的 17 条合并命令。这个对照衡量把数据交给 AI 的代价，自编本地脚本也可以避免整份传入。四段全对，无误接或漏接。</li>
+<li>两次绑定均核对了原画、绑定、结构和动画的一致性，另在新副本验证复核、撤销、重做与重放。两件局部发丝另计 4 次调用、92 / 174 Token，四束续线另计 4 次、69 / 272 Token。短号校验值、命令路径和换行形式会影响具体计数。</li>
+</ul>
+<p><span class="historic" tabindex="0" title="studio/examples/binding-brief-evidence/pairs-linear.json">密集折线采样优化后的复测<small>原文路径</small><code>studio/examples/binding-brief-evidence/pairs-linear.json</code></span>仍为四组正确连接，试放、应用、撤销、重做和重放一致。局部折线坐标的数值精度改变了报告及 key。报告为 351987 字节，直接读取的输入 / 回执为 37395 / 34581 字节、14501 / 13668 Token。短表路线为 437 / 1212 字节、142 / 410 Token。发纹和两件局部绑定的计数不变。</p>
+<p>按 <code>table:&quot;ink&quot;</code> 找到笔触后，可以用 <a href="studio--原画笔触校样.html#top">透明校样</a> 核对原尺寸细线。<code>ai help binding</code> 中的 <code>proof</code> 示例把原尺寸、双倍参考和覆盖报告合在一次调用。局部覆盖误差和原画位置需要分别看。</p>
+</div><footer class="prevnext"><a href="../read/studio--AI制作.html"><small>上一章</small>用 AI 制作和返修角色</a><a href="../read/studio--功能矩阵.html"><small>下一章</small>功能矩阵</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">查询</a><a href="#s2" class="l2">先查后绑</a><a href="#s3" class="l2">使用测量报告</a><a href="#s4" class="l2">实际调用对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

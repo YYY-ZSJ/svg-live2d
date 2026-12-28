@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>原画、法阵与分层粒子检查清单 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/mdpro3-summon--references--分层镜头清单.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>召唤制作</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">召唤制作</p><h1>原画、法阵与分层粒子检查清单</h1>
+      <div class="meta"><a href="../../Studio/source/mdpro3-summon/references/%E5%88%86%E5%B1%82%E9%95%9C%E5%A4%B4%E6%B8%85%E5%8D%95.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>mdpro3-summon/references/分层镜头清单.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先确认三帧</a><a href="#s2" class="l2">分开渲染再合成</a><a href="#s3" class="l2">出现异常时</a></details><div class="prose"><p>只用自制或已获授权的画面、字体与声音。先保留原稿，在工作副本里排镜头。</p>
+<h2 id="s1">先确认三帧<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li><strong>入场前</strong>　看原画，标出脚底或悬浮中心、脸部朝向和需要穿过光环的部位。按角色自身区分左右。检查发梢、袖口、手指与道具的遮挡。</li>
+<li><strong>亮度峰值</strong>　画出法阵中心、半径和地面透视。给每个入场元素标好起止帧、移动方向、前后顺序和落点。先用编号色块试摆，核对数量、朝向与交叉顺序，再换成正式图形。</li>
+<li><strong>落定后</strong>　检查脚底是否滑动、法阵是否跟错对象、残光是否盖住脸或名条。从峰值前后各多看一帧，检查突然消失的粒子和跳变的遮挡。</li>
+</ol>
+<h2 id="s2">分开渲染再合成<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>共用画幅、帧率、起始帧和相机。远处环境、法阵后弧和后排粒子放底片，角色单独保留透明通道。前弧和越过角色的火花放透明前景，名条最后叠加。</li>
+<li>优先从工程直接渲染带透明度的前景。只有纯黑底发光层时，可在线性空间试算近似透明度。把 RGB 归一到 0 至 1，取最大通道值作 Alpha。Alpha 大于零时各通道除以它，等于零时写透明黑。此法不能还原原始透明度，普通叠加也可能压暗亮底。分别合到黑、白和彩色底上检查。出现暗边就回到分层原稿或保留加法合成。</li>
+<li>分别预览底片、透明角色和前景，再看合成结果。仅当用户要求出片时，在套件根目录将下面的文件名换成自己的。示例使用已备好的名条和混合音轨。</li>
+</ul>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd summon compose --card card.json --actor actor.webm --background stage.mp4 --foreground sparks.webm --nameplate plate.webm --sound mix.wav --out output/new-shot.mp4</code></pre></section>
+<h2 id="s3">出现异常时<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><strong>整片粉色或纯色</strong>　只开故障层，临时换成无光照材质。颜色恢复后依次检查着色器兼容性、贴图路径、纹理插槽与材质参数。</li>
+<li><strong>黑框、白边或光晕变灰</strong>　先看原文件的 Alpha，再核对解码器、预乘与非预乘设置，以及混合方式。避免对同一层重复乘 Alpha。</li>
+<li><strong>穿帮或错拍</strong>　逐层开关前景和后景，检查遮罩与图层顺序。核对各镜头局部零帧、实际帧率和剪辑起点，在落点帧对齐提示音。每次只改一项，回看相同三帧后再检查整个转场。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/mdpro3-summon--SKILL.html"><small>上一章</small>召唤动画制作技能</a><a href="../read/mdpro3-summon--references--特效总览.html"><small>下一章</small>MDPro3 召唤特效总览</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先确认三帧</a><a href="#s2" class="l2">分开渲染再合成</a><a href="#s3" class="l2">出现异常时</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

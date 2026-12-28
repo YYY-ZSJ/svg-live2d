@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "href": "tracking/index.html",
+      "id": "tracking",
+      "image": "tracking/cover.png",
+      "related": "amber",
+      "subtitle": "慢放三路转头，切换两段合成录制，在调音台里亲手改一版。",
+      "title": "只修转头，保留发梢"
+    },
+    {
+      "href": "cape/index.html",
+      "id": "cape",
+      "image": "cape/cover.png",
+      "subtitle": "追踪衣摆实际画出的尖角，在急停的一小段重做烘焙。",
+      "title": "披风急停"
+    },
+    {
+      "href": "eyes/index.html",
+      "id": "eyes",
+      "image": "eyes/cover.png",
+      "related": "amber",
+      "subtitle": "第 30 帧改一次闭眼值。回看第 18 帧，找出插值影响。",
+      "title": "睁眼时别动到前后帧"
+    },
+    {
+      "href": "ears/index.html",
+      "id": "ears",
+      "image": "ears/cover.png",
+      "related": "listen",
+      "subtitle": "右耳先动，左耳迟两帧。让松鼠多抖一下，双脚仍踩在原地。",
+      "title": "听声后的耳朵"
+    },
+    {
+      "href": "parts/index.html",
+      "id": "parts",
+      "image": "parts/cover.png",
+      "related": "star",
+      "subtitle": "翻三页分件图，点选原画上的路径，复制对应的局部查询。",
+      "title": "猫头鹰的 39 个部件"
+    },
+    {
+      "href": "collar/index.html",
+      "id": "collar",
+      "image": "collar/cover.png",
+      "related": "amber",
+      "subtitle": "对齐两边分段不同的接缝，一端扣紧，另一端保留松动。",
+      "title": "换上朱红立领"
+    },
+    {
+      "href": "exchange/index.html",
+      "id": "exchange",
+      "image": "exchange/cover.png",
+      "subtitle": "看两只眼共用一个参数时怎样回编，再切换到金色护腕的网格权重。",
+      "title": "表情与护腕的资产往返"
+    }
+  ],
+  "version": 1
+}

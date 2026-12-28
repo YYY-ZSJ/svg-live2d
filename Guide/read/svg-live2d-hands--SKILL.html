@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>独立双手 · 从掌型到动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-hands--SKILL.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>独立双手 · 从掌型到动作</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-hands/SKILL.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-hands/SKILL.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">运行独立练习</a><a href="#s2" class="l2">教程与出处</a></details><div class="prose"><p>先对照目标角色的手、肘到腕的轴线和要求的手势，确认骨指数量、朝向和手套结构。五指人形可改随包模板，爪、连指手套或特殊拓扑需保留相同的观察步骤并重画指缝与关节。只修已绑定手势时从该工程源码改相应通道。</p>
+<ol>
+<li>读<a href="svg-live2d-hands--references--双手换型实作.html#top">换型实作</a>，把整体大小、掌型、腕心和姿势分开。复制参数到工作区，按角色自身左右填 right / left。正面角色右手在画面 L。镜像一次，越过中线不换骨架。</li>
+<li>掌心反了先查拇指侧、甲面和虎口。用<a href="svg-live2d-hands--references--十五组手势练习.html#top">十五组练习</a>对照<a class="asset" href="../../Studio/source/svg-live2d-hands/references/%E6%89%8B%E5%8A%BF%E5%9F%BA%E5%87%86.png" target="_blank" rel="noopener">手势图</a>。四指张开、拇指外展与对掌单独调。找错时一次只动一项。</li>
+<li>按<a href="svg-live2d-hands--references--接腕与动画.html#top">接腕与动画</a>沿同一腕环接回前臂。翻掌、朝镜头俯仰、平面腕角分别求解。指缝和甲面服从实际遮挡。</li>
+<li>在同尺寸手部特写和整人看开放、侧掌、抓握、换向中点与两端。保存参数后换目录回读。报告实测手势和未覆盖情形。</li>
+</ol>
+<p>V22 自然侧放可省去 <code>--pose</code>。原先右拳左指见<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/example.json" target="_blank" rel="noopener">旧练习</a>。<code>--atlas</code> 输出原始预设的基准图册，当前手势的 24 格在模型台生成。新角色使用自己的比例。</p>
+<h2 id="s1">运行独立练习<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在本技能根目录用 PowerShell 执行。Node.js 24 可直接运行本例，无需联网或安装 npm 包。正式改型把输入复制到工作区，换成目标稿的值。输出使用新目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$s = (Get-Location).Path
+$out = Join-Path $env:TEMP (&quot;svg-live2d-hands-&quot; + [guid]::NewGuid().ToString(&quot;N&quot;))
+node &quot;$s/scripts/build.mjs&quot; --out &quot;$out&quot; --pose &quot;$s/assets/短掌样例.json&quot;
+if ($LASTEXITCODE -ne 0) { throw &quot;生成失败&quot; }
+node &quot;$s/scripts/check.mjs&quot; --dir &quot;$out&quot;
+if ($LASTEXITCODE -eq 0) { Write-Output &quot;$out/双手模型台.html&quot; }</code></pre></section>
+<p>基准只证明这组样例可重建。交付时给出目标角色实际用过的输入、命令、同帧对照、已测范围和剩余限制。</p>
+<h2 id="s2">教程与出处<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="svg-live2d-hands--references--双手换型实作.html#top">双手换型实作</a>　·　<a href="svg-live2d-hands--references--十五组手势练习.html#top">十五组手势练习</a>　·　<a href="svg-live2d-hands--references--手型与线稿.html#top">手型与线稿</a>　·　<a href="svg-live2d-hands--references--接腕与动画.html#top">接腕与动画</a>　·　<a href="svg-live2d-hands--references--参数与复建.html#top">参数与复建</a></p>
+<p>需要更多教程、参考和复盘时，按<a href="svg-live2d-hands--references--检索指南.html#top">检索指南</a>查<a class="asset" href="../../Studio/source/svg-live2d-hands/references/%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.jsonl" target="_blank" rel="noopener">本专题索引</a>，先按问题和作者筛选，再读对应条目。历史结论与用户最新决定冲突时以后者为准。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-garments--SKILL.html"><small>上一章</small>衣装打版 · 开口、遮挡与动作</a><a href="../read/svg-live2d-limbs--SKILL.html"><small>下一章</small>可动四肢 · 骨段、接点与足靴</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">运行独立练习</a><a href="#s2" class="l2">教程与出处</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

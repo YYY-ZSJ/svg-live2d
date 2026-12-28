@@ -1,0 +1,3 @@
+SVG Live2D Studio 0.2.0
+
+请从上一级 index.html 进入新版工作台。projects 放置 7 个起步工程，modeling 包含 6 个建模试摆页，source 提供工具和内核源文件。更多角色、分场和练习可在工作台里打开。保留目录层级，以便从示例返回画布。

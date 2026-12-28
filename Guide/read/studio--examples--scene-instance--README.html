@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从影片帧重开一次出场 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--scene-instance--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>从影片帧重开一次出场</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/scene-instance/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/scene-instance/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">从自己的成片定位</a><a href="#s2" class="l2">只让改稿回到这一次出场</a><a href="#s3" class="l2">同镜头复核</a></details><div class="prose"><p>在仓库根目录用 PowerShell 运行，输出文件名需未占用。示例使用 Studio 自有的<a class="asset" href="../../Studio/source/studio/examples/ai-latch.svgrig.json" target="_blank" rel="noopener">绶带扣</a>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs scene-plan studio/examples/scene-instance/plan.json turn.scene.json --model source.json --instance actor.json --html turn.html --sheet frame.png
+node studio/cli.mjs pack actor.json actor.html</code></pre></section>
+<p>打开 <code>turn.html?frame=22</code> 和 <code>actor.html</code>。转场中能看见两枚扣子，单角编辑器只显示第二幕翻起的那枚。工程打开时暂停在 0.52575 秒，可继续修改动作层或关键帧。校样 <code>frame.png</code> 只取影片第 22 帧，首帧为 0。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>从哪里开始改</th>
+  <th>应取的文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>角色库原稿，需要继续 <code>resume</code></td>
+  <td><code>--model source.json</code>。同批修改产生的撤销记录保留在这里。</td>
+</tr>
+<tr>
+  <td>这次出场的姿态、动作层或物理回落</td>
+  <td><code>--instance actor.json</code>。保留原画、骨架和该次出场的可编辑时间轴，撤销历史从副本开始。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s1">从自己的成片定位<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;turn.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:22}}&#x27; | node studio/cli.mjs scene-plan - --instance repeat.json
+&#x27;{&quot;source&quot;:&quot;turn.scene.json&quot;,&quot;focus&quot;:{&quot;actor&quot;:0,&quot;absolute&quot;:29}}&#x27; | node studio/cli.mjs scene-plan - --instance settle.json</code></pre></section>
+<p><code>absolute</code> 是影片帧，<code>frame</code> 是所选演员入场后的局部帧，两者只写一个。转场要指定 <code>shot</code>，单幕可省略。回执的 <code>time</code> 是演员时钟，<code>clipTime</code> 是动作层内时刻。示例第 22 帧对应演员局部第 9 帧，动作层以 −1.5 倍速倒放到约 0.256375 秒。重开时按完整演员时钟计算，保留翻扣前已有的物理运动。</p>
+<p>出场副本以角色自身的秒轴工作。外层入出点、变速、循环、舞台位移、镜像、相机、叠化、背景、字幕、全片音轨和合成效果留在影片中。单角窗口无法代替最终合成校样。单独选片段时副本使用该片段的时间轴，原主轴请另取 <code>--model</code>。</p>
+<h2 id="s2">只让改稿回到这一次出场<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 <code>instance</code> 传回从当前出场提取的副本，<code>fork</code> 给这次出场一个新模型名。下面先把未改动的副本装回去，检查是否多叠了一次动作。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;turn.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;fork&quot;:&quot;repeat&quot;,&quot;instance&quot;:&quot;actor.json&quot;}]}&#x27; | node studio/cli.mjs scene-plan - repeat.scene.json --html repeat.html</code></pre></section>
+<p>再加一幕共用角色，单改第二幕宝石颜色和反放幅度。依次看局部校样 <code>detail.png</code> 和包含镜头、字幕的 <code>full.png</code>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;turn.scene.json&quot;,&quot;groups&quot;:{&quot;night&quot;:&quot;#152435&quot;},&quot;shots&quot;:[{&quot;frames&quot;:12,&quot;actors&quot;:[&quot;free&quot;]}],&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;background&quot;:&quot;night&quot;,&quot;frame&quot;:11,&quot;x&quot;:116,&quot;angle&quot;:2,&quot;scale&quot;:1.04,&quot;captions&quot;:[{&quot;start&quot;:4,&quot;end&quot;:19,&quot;text&quot;:&quot;松开&quot;}]}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:22}}&#x27; | node studio/cli.mjs scene-plan - shared.scene.json --instance single.json --html before.html
+&#x27;{&quot;paint&quot;:[{&quot;id&quot;:&quot;gem&quot;,&quot;attrs&quot;:{&quot;fill&quot;:&quot;#33ddff&quot;}}],&quot;ops&quot;:[{&quot;op&quot;:&quot;motion-layer&quot;,&quot;id&quot;:&quot;scene&quot;,&quot;clip&quot;:&quot;flip&quot;,&quot;weight&quot;:0.6}],&quot;times&quot;:[0.52575,0.8903333333333333]}&#x27; | node studio/cli.mjs ai single.json do - --out fixed.json --sheet detail.png --brief
+&#x27;{&quot;source&quot;:&quot;shared.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;fork&quot;:&quot;repair&quot;,&quot;instance&quot;:&quot;fixed.json&quot;}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:22}}&#x27; | node studio/cli.mjs scene-plan - back.scene.json --model installed.json --instance reopen.json --html after.html --sheet full.png</code></pre></section>
+<ul>
+<li>出场副本会保留来源。使用 Studio 编辑器或 <code>ai do</code> 另存时保留 <code>workspace</code>。回装时检查原模型、出场位置、时钟、画幅、总时长和声音层。遇到不一致时先从当前片重新提取。已有的 <code>models</code> 方式仍用于全部引用一起替换。</li>
+<li>回装沿用镜头和演员外层时钟。原本在出场栏选择的动作已进入副本的动作层，回装后该演员改用副本主轴。再次选同一个片段会覆盖这次修改的层设置。</li>
+<li><code>installed.json</code> 是新角色库工程，保留本地改稿产生的撤销记录。<code>reopen.json</code> 是新出场的副本，可继续另一轮独立修改。直接传原先的 <code>fixed.json</code> 给新出场会因来源不同被拒绝。</li>
+</ul>
+<p>要单独<a href="studio--examples--scene-patch--README.html#top">重出受影响的片段</a>，运行 <code>node studio/cli.mjs scene-plan back.scene.json --patch shared.scene.json</code>。本例返回画面 <code>[13,37)</code>，原声无须重混。也可在回装命令末尾加 <code>--patch shared.scene.json</code>，同时拿到范围。</p>
+<h2 id="s3">同镜头复核<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/examples/scene-instance/plan.json" target="_blank" rel="noopener">样例计划</a> 先分离第二幕，解除原有滑块对同一翻扣动作的驱动。保留滑块时它覆盖反放层，库稿和出场稿的骨骼结果相同。分离后以 24 帧每秒、0.057 秒偏移和 1.25 倍速入场，整段 37 帧都用正式导片的透明 PNG 合成路径核对。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>影片帧</th>
+  <th class="numeric">库稿直接作为出场时间轴</th>
+  <th class="numeric">出场副本还原</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>22，溶解中翻扣</td>
+  <td class="numeric">2,906 像素不同</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>24，转场结束</td>
+  <td class="numeric">1,561 像素不同</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>29，动作层退出后的惯性</td>
+  <td class="numeric">1,032 像素不同</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>软件 Chrome 在 240 × 190 画幅、1 倍采样下实测。37 帧逐一比较解码后的 RGBA，出场副本回装全部相同。第 22、29、24 帧分别冷开，分场台与单角编辑器的角色骨矩阵相同。原稿对照中两根跟随骨的最大偏差约 64.04 个原画单位。未评估外部绘制器自行保存的实时惯性、硬件差异或有损编码。</p>
+<p>加第三幕后共 49 帧，实改宝石和反放幅度时只有第 13–36 帧共 24 帧变化，其余 25 帧逐像素相同，包括共用同一模型的第三幕。上面三条改稿命令通过<a class="asset" href="../../Studio/source/studio/verify_cli_cost.py" download title="保存随包原件">既有计量器</a>重放，<code>o200k_base</code> 实测请求 292、回执 391 词元。包括内联 JSON，不含准备示例、帮助、读图或验证脚本的开销。</p>
+<p>另测编辑器修改动作层后点击保存，下载的工程可重新装回同一出场。带声音的狐狸样例用合成脉冲测试反放、分幕音效和总轨，回装前后双声道浮点采样完全相同。另改声音层音量、替换旧出场或套用另一幕时均拒绝回装。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_scene_instance.mjs
+python studio/test_scene_instance.py</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--review-study-evidence--README.html"><small>上一章</small>局部修正的计时与独立画面验收</a><a href="../read/studio--examples--scene-patch--README.html"><small>下一章</small>分场局部返修 · 林间回声</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从自己的成片定位</a><a href="#s2" class="l2">只让改稿回到这一次出场</a><a href="#s3" class="l2">同镜头复核</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

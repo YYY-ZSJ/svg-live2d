@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>两位新作者的材质与截面轴首次结果 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--material-axis-2--first-pass--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>两位新作者的材质与截面轴首次结果</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/material-axis-2/first-pass/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/material-axis-2/first-pass/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>首次推理来自 <code>887bbce</code> 的独立 Git 归档，使用新建的空模型预测缓存，核对预登记的 40 项程序、115 个可见点、原图、参考格和模型摘要。以下每格都按正确 / 错误 / 拒判计。两幅图的原作者分别是 doodleguy 和 spevi，原作与本目录派生图均采用 CC0。<a href="studio--examples--holdout--material-axis-2--README.html#top">冻结协议与原作</a> · <span class="external" title="外部资料，网址见原文">冻结版本</span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th class="numeric">doodleguy，55 点</th>
+  <th class="numeric">spevi，60 点</th>
+  <th class="numeric">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>自然人材质专家</td>
+  <td class="numeric">13 / 3 / 39</td>
+  <td class="numeric">8 / 0 / 52</td>
+  <td class="numeric">21 / 3 / 91</td>
+</tr>
+<tr>
+  <td>原始动漫模型</td>
+  <td class="numeric">27 / 15 / 13</td>
+  <td class="numeric">32 / 22 / 6</td>
+  <td class="numeric">59 / 37 / 19</td>
+</tr>
+<tr>
+  <td>只用原图画色的保守复核</td>
+  <td class="numeric">27 / 7 / 21</td>
+  <td class="numeric">32 / 9 / 19</td>
+  <td class="numeric">59 / 16 / 40</td>
+</tr>
+<tr>
+  <td>原图画色与第二专家共同复核</td>
+  <td class="numeric">35 / 7 / 13</td>
+  <td class="numeric">45 / 9 / 6</td>
+  <td class="numeric">80 / 16 / 19</td>
+</tr>
+</tbody>
+</table></div>
+<p>21 个新增正确点全部来自裸肤，原模型为 3/32，联合复核为 24/32。头发 21/21、脸部 15/15、衣物 20/20，两种方案相同。<strong>鞋类附件在 15 个点中仍为 0 个正确，8 个错判、7 个拒判。</strong> 12 个背景点均拒判。单用画色避免了 21 个错判，代价是把这些点交回确认。完整的逐点结果、每个受影响绘图的原始投票和拒判原因见各角色的原始记录。<span class="historic" tabindex="0" title="studio/examples/holdout/material-axis-2/first-pass/doodleguy/result.json">doodleguy<small>原文路径</small><code>studio/examples/holdout/material-axis-2/first-pass/doodleguy/result.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-axis-2/first-pass/spevi/result.json">spevi<small>原文路径</small><code>studio/examples/holdout/material-axis-2/first-pass/spevi/result.json</code></span></p>
+<p>两幅图的自动分支均选中登记源件。全件默认轴 A 与可见截面轴 C 的回放峰值局部差，在 doodleguy 上为 596 和 548，在 spevi 上为 1,769 和 271。固定相同源件的消融对照还纳入只用动作矩形的 D，真实轮廓对两个样本的收益可以分别检查。手工参考 B 与自身的误差为零。每次均有 49 个时刻，循环接点的 RGB 差为零。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>角色</th>
+  <th>条件</th>
+  <th class="numeric">根误差，640 px 原画</th>
+  <th class="numeric">方向误差</th>
+  <th class="numeric">峰值局部差，1,024 px 回放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>doodleguy</td>
+  <td>A 整件默认轴</td>
+  <td class="numeric">12.17 px</td>
+  <td class="numeric">9.55°</td>
+  <td class="numeric">596</td>
+</tr>
+<tr>
+  <td>doodleguy</td>
+  <td>D 矩形中轴</td>
+  <td class="numeric">14.87 px</td>
+  <td class="numeric">9.55°</td>
+  <td class="numeric">645</td>
+</tr>
+<tr>
+  <td>doodleguy</td>
+  <td>C 可见截面</td>
+  <td class="numeric">2.12 px</td>
+  <td class="numeric">0.53°</td>
+  <td class="numeric">548</td>
+</tr>
+<tr>
+  <td>spevi</td>
+  <td>A 整件默认轴</td>
+  <td class="numeric">61.00 px</td>
+  <td class="numeric">0.50°</td>
+  <td class="numeric">1,769</td>
+</tr>
+<tr>
+  <td>spevi</td>
+  <td>D 矩形中轴</td>
+  <td class="numeric">2.06 px</td>
+  <td class="numeric">0.50°</td>
+  <td class="numeric">309</td>
+</tr>
+<tr>
+  <td>spevi</td>
+  <td>C 可见截面</td>
+  <td class="numeric">1.58 px</td>
+  <td class="numeric">1.64°</td>
+  <td class="numeric">271</td>
+</tr>
+</tbody>
+</table></div>
+<p>spevi 的 C 更接近人工轴根，方向误差却略大于矩形中轴。两幅画均有另行绘制的线稿。放大后能看到它与移动的填色分开，手工单件参考也会出现同一破绽。这里的得分只检验材质和单件转轴，完整发区还需要把对应线稿与填色一同绑定。<span class="historic" tabindex="0" title="studio/examples/holdout/material-axis-2/first-pass/doodleguy/given-source/motion.png">doodleguy 四轴回放<small>原文路径</small><code>studio/examples/holdout/material-axis-2/first-pass/doodleguy/given-source/motion.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-axis-2/first-pass/spevi/given-source/motion.png">spevi 四轴回放<small>原文路径</small><code>studio/examples/holdout/material-axis-2/first-pass/spevi/given-source/motion.png</code></span></p>
+<p>首测程序未写入性能计时。随后在相同冻结程序上单独复跑计时。CPU 动漫模型每图前向分别为 23.73、21.88 秒，该批装载 5.37 秒、资产校验 0.89 秒。独立自然人模型装载及分析分别为 3.09、3.15 秒。已取得两模型数据后的材质与转轴复核分别为 0.119、0.035 秒。未测真人纠正时间。<span class="historic" tabindex="0" title="studio/examples/holdout/material-axis-2/first-pass/timing-repeat.json">独立重复计时<small>原文路径</small><code>studio/examples/holdout/material-axis-2/first-pass/timing-repeat.json</code></span></p>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--material-axis-2--README.html"><small>上一章</small>肢体材质复核和动作窗口转轴的两位作者预登记</a><a href="../read/studio--examples--holdout--material-blind-5--README.html"><small>下一章</small>五位新作者的可见材质盲测</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

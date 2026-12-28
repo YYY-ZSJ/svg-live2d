@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衣装打版练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#eff2f0;color:#163146}
+main{width:min(1100px,94%);margin:3vh auto}header,footer,.flex,label{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+small{color:#36736e;font-weight:650;letter-spacing:.09em}h1{font:650 27px/1.4 Georgia,"SimSun",serif;margin:.3em 0}h2{font-size:18px;margin:0}
+button,.file{font:inherit;cursor:pointer;background:#17374a;color:#fff;border:0;border-radius:8px;padding:8px 14px}
+.file{color:#245965;background:#deebe7}.file:focus-within{outline:2px solid}input[type=file]{position:absolute;opacity:0;width:1px}
+button.secondary{background:#eef2f2;color:#17374a;border:1px solid #ced8dc}button[aria-pressed=true]{background:#226863;color:white}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin:16px auto}
+section{min-width:0;border-radius:18px;background:white;padding:20px;border:1px solid #d6e0e2}
+.board{width:100%;margin:8px 0;background:radial-gradient(#d8e1e5 .8px,transparent .8px) center/18px 18px;border-radius:12px}
+svg{display:block;width:100%;height:min(48vh,430px)}label{font-weight:600}input[type=range]{width:100%;accent-color:#246e6b;cursor:pointer}
+output,b{font:600 15px monospace;color:#1a6b67}p{font-size:14px;color:#506273;margin:12px 0 0}.meta{margin-top:12px;padding-top:12px;border-top:1px solid #dce4e6;font-size:13px}
+.xray #outer,.xray #apron,.xray #gold,.xray #piping{opacity:.2}.no-body #legs,.no-body #arm{display:none}
+a{color:#145d68;text-underline-offset:4px}#error{color:#963432}
+</style>
+<main>
+<header><div><small>SVG LIVE2D　/　衣装打版</small><h1 id="name"></h1></div>
+<div class="flex"><label class="file">载入版型 JSON<input id="file" type="file" accept=".json"></label><button id="reset" class="secondary">复位</button><button id="play">演示动作</button></div></header>
+<div role="alert" id="error"></div>
+<article>
+<section><div class="flex"><h2>01　袖口与回褶</h2><a id="export-arm" download="袖口.svg">导出 SVG</a></div>
+<div class="board" id="a"></div>
+<label for="lift">抬臂 <output id="angle"></output></label><input type="range" id="lift" min="0" max="100" value="40">
+<div class="flex meta"><span>缝边 <b id="rim"></b></span><span>投影宽 <b id="span"></b></span><span>回褶幅度 <b id="fold"></b></span></div>
+<p>把手臂抬高，看袖根附近如何收褶。数值用纸样单位，投影宽沿画面水平方向量取。</p></section>
+<section><div class="flex"><h2>02　开衩与层序</h2><a id="export-leg" download="裙片.svg">导出 SVG</a></div>
+<div class="board" id="b"></div>
+<label for="bend">屈膝 <output id="flex"></output></label><input type="range" id="bend" min="0" max="100" value="32">
+<div class="flex meta"><span>半腰宽 <b id="waist"></b></span><span>开衩起点 <b id="split"></b></span><span>褶数 <b id="count"></b></span></div>
+<p>观察前片、腿和后幅的先后关系。浅色定位体仅用于看遮挡，导出的 OBJ 保留开口和连缝。</p></section>
+</article>
+<footer><div class="flex"><button class="secondary" aria-pressed="false" id="see">前片半透</button><button class="secondary" id="guides" aria-pressed="false">隐藏定位体</button></div><small>动作停止后余摆衰减。预览开关不改原稿。</small></footer>
+</main>
+<script type="importmap">IMPORTDATA</script>
+<script id="pattern" type="application/json">PATTERNDATA</script>
+<script type="module">CONTROLLER</script></html>

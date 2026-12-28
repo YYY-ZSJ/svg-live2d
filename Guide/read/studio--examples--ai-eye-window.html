@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>眼白收窄和目光移动的同一帧 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-eye-window.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>眼白收窄和目光移动的同一帧</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-eye-window.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-eye-window.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">复跑局部试验</a><a href="#s2" class="l2">同刻核对</a><a href="#s3" class="l2">旧稿与开销</a></details><div class="prose"><p>让<a class="asset" href="../../Studio/source/studio/examples/face-plan.svg" target="_blank" rel="noopener">头像练习稿</a>的双眼同时向右上看，压低上眼睑。原画中虹膜、瞳孔、高光都在眼白之后单独绘制。只改变眼白形状，虹膜仍可能露到眼皮上面。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>0.375 秒，旧眼窗</th>
+  <th>0.375 秒，跟随当帧眼白</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/eye-window-before.png" alt="两眼的虹膜都越过上眼线"></td>
+  <td><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/eye-window-after.png" alt="裁剪跟随当帧眼白，眼线上方不再露出虹膜"></td>
+</tr>
+</tbody>
+</table></div>
+<p>半闭眼还多一次裁剪。0.625 秒时上眼睑压低，眨眼量是 0.4，右眼的虹膜和瞳孔组单独转动 12°。只跟随眼白，原先静止时测量的眨眼开口仍会在上眼线外留出一条缝。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>0.625 秒，只跟随眼白</th>
+  <th>0.625 秒，眨眼开口也跟随当帧眼白</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/eye-window-blink-before.png" alt="半闭时上眼线外露出蓝色虹膜和高光"></td>
+  <td><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/eye-window-blink-after.png" alt="两只眼的虹膜和高光收在上眼线内"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s1">复跑局部试验<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 目录下，用 PowerShell 7.4 及以上版本执行。先查<a href="studio--examples--ai-outline-indices.html#top">轮廓点号</a>，本例直接使用配套样稿上的已知点号。保存用新文件名，省去 <code>--out</code> 只看对照。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node cli.mjs ai examples/face-plan.svg do &#x27;{&quot;revision&quot;:0,&quot;head&quot;:{&quot;eyes&quot;:true,&quot;gaze&quot;:[10,6]},&quot;paint&quot;:[{&quot;ids&quot;:[&quot;whiteL&quot;,&quot;upperL&quot;],&quot;points&quot;:{&quot;indices&quot;:[1,2],&quot;by&quot;:[[0,14],[0,12]],&quot;key&quot;:{&quot;parameter&quot;:&quot;press&quot;,&quot;at&quot;:1,&quot;create&quot;:true}}},{&quot;id&quot;:&quot;upperL&quot;,&quot;points&quot;:{&quot;indices&quot;:[4],&quot;by&quot;:[0,19],&quot;key&quot;:{&quot;parameter&quot;:&quot;press&quot;,&quot;at&quot;:1}}}],&quot;values&quot;:{&quot;press&quot;:1,&quot;gazeX&quot;:1,&quot;gazeY&quot;:-1},&quot;region&quot;:[132,215,120,110]}&#x27; --brief --sheet iris.png --out iris.json</code></pre></section>
+<ul>
+<li><code>head.eyes</code> 确定每只眼的眼白、虹膜和高光。这个样稿已按眼部角色命名，可用 <code>eyes:true</code>。陌生稿先用 <code>ai help head blink</code> 了解如何明确指定成员。未绑定的普通 SVG 仍按原画绘制。</li>
+<li>要移动眼球时设置 <code>gaze</code>，本例给出眼白局部的最大水平和垂直行程。只需随眼白收窄时可以省略 <code>gaze</code>。绑定眼睛后，眼白有轮廓动画时，正视也会使用当帧开口。没有轮廓动画的旧眼睛沿用原来的视线规则。</li>
+<li>把示例的 <code>values</code> 换成 <code>{&quot;press&quot;:0.7,&quot;gazeX&quot;:0.3,&quot;gazeY&quot;:-0.4,&quot;blink&quot;:0.4}</code> 就能先试左眼的半闭姿态。双眼旋转和镜像重现见下方测试。</li>
+<li>眼睑开口跟随眼白曲线。作者仍需让上眼线内缘与眼白上缘形状匹配，另行检查接近全闭时上睫的厚度。分裂成多个开口、自相交或上睫主动翻面没有统一的闭合位置。动态轮廓和眼部遮罩交叠时，合批编译会指出 <code>whiteL</code> 并要求使用 SVG。</li>
+</ul>
+<h2 id="s2">同刻核对<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 目录执行，使用一个新的输出目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B test_eye_outline.py ../.out/next/eye-window-demo
+python -B test_eye_gaze.py ../.out/next/eye-window-legacy
+node --test test_eye_aperture.mjs</code></pre></section>
+<p>第一条从原稿用 AI 命令生成带 45 个时间键的 1 秒工程。右眼父组带旋转、镜像和非均匀缩放，虹膜与瞳孔组还有独立转动，高光保留在相邻层。上面的图来自这份双眼工程。第二条独立核对水晶精灵与鼠耳少女各 7 个原有姿态。</p>
+<ul>
+<li>编辑器中正放、倒放和乱序共查 23 个时刻。整笔撤销再重做后复查，保存工程，重开独立播放器再查一次。另查眼球父组或眼白的零宽格点及返回正常宽度的画面。独立 SVG 导出在 0.375 秒和 0.625 秒分别保留了两眼当时的裁剪路径。</li>
+<li>按<span class="external" title="外部资料，网址见原文">用户空间裁剪</span>和<span class="external" title="外部资料，网址见原文">当前矩阵</span>单独构造参考。实际视线用包装组移动，参考把同样的局部位移作为向量直接移到画件上。独立眨眼参考读取原上睫的当帧矩阵和眨眼参数，按原画两段三次曲线的多项式逐列二分求交，分别为眼白、虹膜、瞳孔和高光设置当前父组坐标中的裁剪。</li>
+<li>512×512 下，旧版在 0.375 秒有 968 个像素的最大预乘颜色或透明度误差超过 8。跟随眼白后，0.625 秒的半闭眼仍有 686 个像素的误差超过 8，最大通道差 236。</li>
+<li>补齐眨眼后，有视线、仅轮廓和无轮廓三组各 9 帧全部对齐。再从 0.5 秒后按 1/256 秒间隔检查有视线和无视线各 95 帧。总共 217 帧的预乘通道最大差 0，屏幕矩阵各项的最大绝对差小于 0.000001。两份旧稿各 7 个姿态的最大预乘差也为 0。</li>
+</ul>
+<h2 id="s3">旧稿与开销<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>若有旧版的可信本机离线编辑页，可在新版运行 <code>python -B test_eye_legacy.py 旧编辑页.html</code>。本次对照页来自 <code>75978bc</code>，用当时的 <code>node cli.mjs pack 工程.json 旧编辑页.html editor</code> 生成。测试向两版送入同一份水晶精灵和鼠耳少女工程，各按 33 个姿态正向闭眼，再取 33 个姿态反向睁眼并同时转动三个头部参数。软件浏览器 384×384 下，132 帧导出的 SVG 和 PNG 字节均一致。</p>
+<p>动态眼白在开合过程中按 129 列取样。横向单调且控制柄位于端点之间的二次和三次曲线直接求交，折返段和椭圆弧沿用折线近似。曲线不变时复用上一次采样，完全睁开和完全闭合时跳过取样。静态眼白保留原有拟合和播放顺序。</p>
+<p>本机软件浏览器以同一双眼工程交错试跑，分别测量两种满足 190 帧细查的方案。每次先热身 180 次，再测 3 组各 180 次，依次使用高精度折线、直接求交、直接求交、高精度折线。每次 <code>draw</code> 同步改变眨眼、眼白、视线与父组。各组平均耗时的范围为 7.36–15.52 毫秒和 1.07–1.26 毫秒。此记录仅比较该样稿的脚本更新开销，受同机负载影响，未计入最终栅格化和显示。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-export-movie.html"><small>上一章</small>分帧导出 MP4 并查看进度</a><a href="../read/studio--examples--ai-frame-pick.html"><small>下一章</small>暂停接星，改一笔前臂随动</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">复跑局部试验</a><a href="#s2" class="l2">同刻核对</a><a href="#s3" class="l2">旧稿与开销</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>让袖套换帧、徽章换装和网格变形按同一条主轴播放 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bake-slots.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>让袖套换帧、徽章换装和网格变形按同一条主轴播放</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bake-slots.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bake-slots.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">用仓库夹具复跑</a><a href="#s2" class="l2">对照旧结果</a><a href="#s3" class="l2">交接前的检查</a></details><div class="prose"><p>只需要袖套的换帧时，用 <code>{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;slots&quot;:[&quot;sleeve&quot;]}}</code>。预演会列出未合入的其他槽位和动作层。把 <code>slots</code> 改成 <code>true</code> 可以合入所有受序列、换装参数、附件键或动作层色键控制的槽位。启用的混合色轨会一起带回，详见<a href="studio--examples--ai-bake-tints.html#top">槽位双色与透明度示例</a>。要连同图层前后顺序、网格修形一起交接，可以同时指定 <code>orders</code> 和 <code>deforms</code>。</p>
+<ul>
+<li>用 <code>asset 工程.json sequences</code> 查槽位、控制参数和片段。一个参数联动多个槽时会逐槽列出。用 <code>asset 工程.json clips</code> 看已有的附件键、绘序键和修形键数量。</li>
+<li>选择基础附件名，目标皮肤可以按这个名字换图。示例中的徽章在默认皮肤下用红色图，另一套皮肤下用银色图。临时隐藏的槽会写成空附件。</li>
+<li>给合成动作另起一个名字。仍可编辑原工程里的每一层。导出时保留原命名片段，重名时主轴优先，回执会指出被替代的附件键。回读得到原生可编辑换装轨，可以继续加直接附件键。</li>
+</ul>
+<p>如果是完全用 Studio 创建的槽位，原画已绑定同一根刚性骨骼后，直接给出每张原画的区域尺寸。例如双层信号灯可用 <code>{&quot;animation&quot;:&quot;take&quot;,&quot;regions&quot;:{&quot;lamp&quot;:{&quot;width&quot;:32,&quot;height&quot;:32},&quot;lit&quot;:{&quot;width&quot;:32,&quot;height&quot;:32}},&quot;bake&quot;:{&quot;slots&quot;:true}}</code>。缺少区域尺寸会在预演时定位到相应的槽位。图集坐标与区域偏移仍需匹配实际图稿。</p>
+<h2 id="s1">用仓库夹具复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录以 PowerShell 执行。示例图形和动画均为项目原创。每次试验使用新目录，命令不会覆盖已有成片或工程。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/pulse | Out-Null
+Push-Location .out/next/spine26/pulse
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {pulseFixture,pulseScene} from &#x27;../../../../studio/test_interop_slot_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const {model:art,options}=pulseFixture();
+const {model:pulse}=pulseScene(),{model:short}=pulseScene(2.5);
+for(const [name,v] of Object.entries({pulse,short,art,map:{...options,animation:&#x27;take&#x27;}}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(v),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<p><code>spark</code> 让四帧共享加权网格的袖套循环两次。<code>turn</code> 调整前后顺序，<code>veil</code> 在 0.75 到 1.25 秒间短暂接管两个槽位，包含淡入淡出、隐藏和切换。徽章自身还有一条反向播放的三帧序列。主轴在 0.375 秒有一次 <code>hit</code> 事件。先预演查看时钟能否精确对应。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;slots&quot;:true}}&#x27; | node $cli asset plan-export pulse.json spine --stdin</code></pre></section>
+<p>源工程里有些切换落在两个可表示的单精度时刻之间。默认预演会拦下这些时刻。在核对偏移和损失后，可对这个示例使用 <code>snapSteps:true</code>。以下五次调用依次定位片段、列出损失、写入、用原画回读、按片段复核键数。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$take = &#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;slots&quot;:true,&quot;orders&quot;:true,&quot;deforms&quot;:true,&quot;tolerance&quot;:0.0002,&quot;snapSteps&quot;:true}}&#x27;
+node $cli asset pulse.json clips loop
+$take | node $cli asset plan-export pulse.json spine --stdin issues
+$take | node $cli asset export pulse.json spine take.spine.json --stdin
+node $cli asset import art.json take.spine.json replay.json map.json
+node $cli asset replay.json clips take</code></pre></section>
+<p>这次回读的 <code>take</code> 为 3 秒，含 33 个附件键、4 个绘序键、42 个修形键和 1 个主轴事件。共 9 次换图需要向后对齐，最坏一次从 1.1875000000000002 秒移到 1.1875001192092896 秒。另在 58 个切换前后时刻联合复核修形，最大局部偏移误差约 0.00000967。五次调用合计输入 596 字节、输出 2,306 字节，按 <code>o200k_base</code> 为 155 和 774 个词元。复用的 <code>map.json</code> 另计 318 字节、111 个词元。</p>
+<h2 id="s2">对照旧结果<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>短对照采用同一工程前 2.5 秒。旧选项仅合入绘序和修形。每秒采 240 次，含首尾共 601 个时刻里有 407 处袖套或徽章与原稿不同。第一次在 0.25 秒，应见 <code>spark04</code>，旧结果仍是 <code>spark03</code>。完整 3 秒的旧选项还可能把仅用于换图的密集阶跃算进修形时钟，误报尾帧冲突。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$old = &#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;orders&quot;:true,&quot;deforms&quot;:true,&quot;tolerance&quot;:0.0002,&quot;snapSteps&quot;:true}}&#x27;
+$old | node $cli asset export short.json spine old.spine.json --stdin
+node $cli asset import art.json old.spine.json old.json map.json
+$view = &#x27;{&quot;times&quot;:[0.25,0.625,0.95,1,1.375,2.25],&quot;region&quot;:[44,44,94,60]}&#x27;
+$view | node $cli ai old.json see - --brief --compare short.json --sheet only-mesh.png --report only-mesh.json
+$view | node $cli ai replay.json see - --brief --compare pulse.json --sheet slots.png --report slots.json
+Pop-Location</code></pre></section>
+<p>每个时刻的上排是原主轴，下排是回读工程。0.95 秒应当只见薄荷绿徽章，1 秒应当只见灰色袖套。旧合成在这两个时刻仍显示蓝袖和红徽章。六处旧校样分别有 66,237、0、62,703、63,378、57,839、59,472 个像素不同。新校样六处差异全部为零。</p>
+<h2 id="s3">交接前的检查<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>slotMaxShift</code> 是绝对偏移的最大值，单位为秒。<code>slotSourceTime</code> 和 <code>slotSnappedTime</code> 对应最坏一次的源时刻和实际写入时刻，<code>slotWorst</code> 给出槽位。<code>slotEarlier</code> 记录提前换图次数。普通离散键取不早于变化的第一个可表示时刻。原生序列会保证在名义帧点已显示新图，以免 24 帧每秒等速率整整晚换一帧。</li>
+<li>若切换会吞掉瞬时中间态、改变所选槽位与绘序或事件的先后、越过主轴末帧，预演会拒绝。合入修形时还会在每个换图或绘序时刻的前一瞬和切换当下分别重算偏移，回执记录 <code>switchChecks</code> 和 <code>switchMaxError</code>。先错开切换或延长末帧，再查看 <code>issues</code>。所有有损提示仍会触发 <code>requireClean:true</code> 的拒写。</li>
+<li>参数换装支持保持、反向保持、单调连续段和单一连续淡变。折返贝塞尔、重叠的连续混合、独立通道混合、滑块或摆链驱动，请先转成槽位直接键。若同一参数还控制 IK、路径或形变，回执会保留其他部分尚未合入的提示。</li>
+<li><code>fps</code> 用于骨与修形，<code>tolerance</code> 以网格局部偏移计，真实世界顶点需独立核对。分层骨轨可另加 <a href="studio--examples--ai-bake-bones.html#top"><code>&quot;bones&quot;:true</code></a>，用 <code>boneTolerance</code> 检查世界骨轴，材质不随之展平。需要保留片段触发的事件时，增加 <a href="studio--examples--ai-bake-events.html#top"><code>&quot;events&quot;:true</code></a>。示例主轴事件的时间、名称、整数保留，回读会重新生成原生键 ID。这里只交接骨架 JSON 与已有画稿映射，图集和贴图需单独准备。</li>
+</ul>
+<p>本机用 4.2.22 和 4.2.121 两个独立读取器对照。每版分别核对任意跳转、顺序播放和重开再导出，每种各检查两套皮肤共 5,902 个时刻。实际附件、绘序与事件均无差异，每种 15,832 次可见加权网格顶点比较的世界误差峰值约 0.00001214 个画布单位。另有 1,200 组变速组合，其中 904 组共 500,347 处可表示时刻比对通过，293 组会吞掉过短的中间态，3 组会改变跨槽先后，后两类都拒绝写入。</p>
+<p>在 <code>studio</code> 下用 <code>node --test --test-concurrency=1 test_interop_asset_spine_slots.mjs test_interop_slot_clock.mjs test_interop_slot_layers.mjs test_parameter_constraint_references.mjs</code> 复核原生路径。可用 <code>node test_interop_slot_layers.mjs --extended</code> 重跑 1,200 组变速循环、淡变与空附件切换。需要外部交叉检查时，用 <code>node interop-reader-slots.mjs &lt;可信的本地读取器目录&gt;/dist/iife/spine-core.js</code>。项目运行无需安装第三方 SDK。完整数据见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-slots.json" target="_blank" rel="noopener">本次核验记录</a>。附件切换和皮肤回退语义可对照 <span class="external" title="外部资料，网址见原文">Spine 键说明</span> 和 <span class="external" title="外部资料，网址见原文">Spine 皮肤说明</span>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-bake-sliders.html"><small>上一章</small>把滑块控制的握持动作交给骨轨</a><a href="../read/studio--examples--ai-bake-tints.html"><small>下一章</small>将动作层里的槽位双色和透明度带回主轴</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">用仓库夹具复跑</a><a href="#s2" class="l2">对照旧结果</a><a href="#s3" class="l2">交接前的检查</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>在第 12 帧扣紧绶带，再把开合延后 10 毫秒 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-latch.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>在第 12 帧扣紧绶带，再把开合延后 10 毫秒</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-latch.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-latch.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">从滑块查到骨姿态</a><a href="#s2" class="l2">单独移动开合，保留其他表演</a><a href="#s3" class="l2">改外力方向，在同一次操作中重烘</a><a href="#s4" class="l2">误差和时钟边界</a></details><div class="prose"><p><a class="asset" href="../../Studio/source/studio/examples/ai-latch.svgrig.json" target="_blank" rel="noopener">绶带扣工程</a> 用一个镜像、非均匀缩放并带切变的父骨，带动限角铰节 <code>fold</code> 和流苏 <code>end</code>。两节分别承受父空间和骨空间外力。参数 <code>clock</code> 驱动滑块 <code>dial</code>，把片段 <code>flip</code> 的 0.24 至 0.32 秒映到主轴约 0.5003 至 0.5007 秒。以 24000/1001 fps 从第 0 帧起算，第 12 帧正好在 0.5005 秒。</p>
+<p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/ai-latch.png" alt="从左至右为求解原动作、旧烘焙与修正烘焙。旧版流苏错误地向上伸直"></p>
+<p>图中三列都取 0.5005 秒。从左到右依次为原动作、旧烘焙和修正后重开的片段。三列均使用运行库求出的世界矩阵和原画权重，再用 PyMuPDF 栅格化 SVG。每列 360 × 285 像素。与左列逐像素比较，中列有 6,467 个像素不同，右列有 1 个。这是无浏览器的骨架对照，未测试浏览器抗锯齿或影片编码。</p>
+<h2 id="s1">从滑块查到骨姿态<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 目录用 PowerShell 7 运行，输出文件名应尚未使用。可先从 <code>find</code> 拿到滑块定义，再按 <code>sample</code> 的 <code>columns</code> 和 <code>sliderFields</code> 读取时刻。第 12 帧应命中片段 0.28 秒。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node cli.mjs ai examples/ai-latch.svgrig.json find &#x27;{&quot;kind&quot;:&quot;sliders&quot;}&#x27;
+$view = &#x27;{&quot;times&quot;:[0.5,0.5005,0.501,0.5105],&quot;sliders&quot;:[&quot;dial&quot;],&quot;bones&quot;:[&quot;end&quot;],&quot;digits&quot;:6}&#x27;
+node cli.mjs ai examples/ai-latch.svgrig.json sample $view
+$take = &#x27;{&quot;dynamics&quot;:{&quot;bones&quot;:&quot;end&quot;,&quot;count&quot;:2,&quot;bake&quot;:{&quot;id&quot;:&quot;shine&quot;,&quot;layer&quot;:true,&quot;tolerance&quot;:0.08}}}&#x27;
+node cli.mjs ai examples/ai-latch.svgrig.json do $take --brief
+node cli.mjs ai examples/ai-latch.svgrig.json do $take --brief --out baked.json
+node cli.mjs ai baked.json sample $view</code></pre></section>
+<p><code>bones</code> 从末骨起沿父链取两节，默认记录约束后的世界矩阵。若希望按父骨继续编辑，可在 <code>bake</code> 内填 <code>&quot;space&quot;:&quot;local&quot;</code>。试算只返回短回执。应用后可改 <code>shine</code> 的最终姿态轨，关闭 <code>take-shine</code> 层可恢复原驱动。片段事件不会随滑块触发，原主轴的 <code>hit</code> 仍仅触发一次。</p>
+<h2 id="s2">单独移动开合，保留其他表演<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>沿用查到的滑块定义，只把两个输入端点同时加 0.01，在一次事务里重烘主轴 0.45 至 0.57 秒。滑块设置对整份工程有效，因此选区需覆盖所有受影响的出场。这个样例只有一次开合。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$move = &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;slider.set&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;dial&quot;,&quot;clip&quot;:&quot;flip&quot;,&quot;parameter&quot;:&quot;clock&quot;,&quot;range&quot;:[0.5091,0.5141]}}],&quot;dynamics&quot;:{&quot;bones&quot;:&quot;end&quot;,&quot;count&quot;:2,&quot;bake&quot;:{&quot;id&quot;:&quot;shine&quot;,&quot;refresh&quot;:true,&quot;from&quot;:0.45,&quot;to&quot;:0.57,&quot;tolerance&quot;:0.08}}}&#x27;
+node cli.mjs ai baked.json do $move --brief
+node cli.mjs ai baked.json do $move --brief --out fixed.json
+node cli.mjs ai fixed.json sample $view</code></pre></section>
+<p>修后 <code>dial</code> 在 0.5005 秒读到片段起点，在 0.5105 秒读到 0.28。原片段、父骨和约束不变。整次移时和重烘可以一起撤销。对选骨的旧轨也检查原切换时刻，删除短动作时 <code>refresh.beforeWorst</code> 仍能定位消失的峰值。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>核对项</th>
+  <th class="numeric">原版或修前</th>
+  <th class="numeric">当前实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>世界烘焙在第 12 帧的骨轴偏差</td>
+  <td class="numeric">68.70437</td>
+  <td class="numeric">0.00004120</td>
+</tr>
+<tr>
+  <td>世界烘焙自行复核的峰值</td>
+  <td class="numeric">0.04734，曾漏掉开合</td>
+  <td class="numeric">0.05763</td>
+</tr>
+<tr>
+  <td>独立 SDK 重开后每种空间分别取样 1,617 次</td>
+  <td class="numeric"></td>
+  <td class="numeric">世界 0.05763，局部 0.05471</td>
+</tr>
+<tr>
+  <td>移时后选区内的骨轴峰差</td>
+  <td class="numeric">68.73217</td>
+  <td class="numeric">0.04235</td>
+</tr>
+<tr>
+  <td>选区外的四个边界检查点</td>
+  <td class="numeric"></td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>误差单位为 SVG 原画单位，取骨原点、末端及等长横轴三点的最大距离。局部轨同样按重新组合出的世界姿态验收。将对照流程放在独立目录中执行，8 次 CLI 共输入 1,365 字节、450 个 token，输出 3,785 字节、1,484 个 token。具体命令、计量口径和回放数据见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-latch.json" target="_blank" rel="noopener">验收记录</a>。</p>
+<h2 id="s3">改外力方向，在同一次操作中重烘<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>从第一步的 <code>baked.json</code> 继续。两节的物理约束分别名为 <code>drag.fold</code> 和 <code>drag.end</code>。这次改为沿各自父骨的轴受力，只写横向分量。保留纵向 90、限角、阻尼及全部时间键。选区设为 0.4 到 0.6 秒，在内侧各留一个 30 fps 的衔接帧。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node cli.mjs ai baked.json find &#x27;{&quot;kind&quot;:&quot;constraints&quot;,&quot;q&quot;:&quot;drag&quot;}&#x27;
+$wind = &#x27;{&quot;dynamics&quot;:{&quot;bones&quot;:&quot;end&quot;,&quot;count&quot;:2,&quot;id&quot;:&quot;drag&quot;,&quot;space&quot;:&quot;parent&quot;,&quot;forceX&quot;:-1450,&quot;bake&quot;:{&quot;id&quot;:&quot;shine&quot;,&quot;refresh&quot;:true,&quot;from&quot;:0.4,&quot;to&quot;:0.6,&quot;bridgeFrames&quot;:1,&quot;tolerance&quot;:0.08}}}&#x27;
+node cli.mjs ai baked.json do $wind --brief
+node cli.mjs ai baked.json do $wind --brief --out wind.json
+node cli.mjs ai wind.json sample &#x27;{&quot;times&quot;:[0.4,0.5005,0.6],&quot;bones&quot;:[&quot;end&quot;],&quot;digits&quot;:6}&#x27;
+node cli.mjs ai wind.json do &#x27;{&quot;dynamics&quot;:{&quot;bones&quot;:&quot;end&quot;,&quot;forceX&quot;:null}}&#x27; --brief</code></pre></section>
+<p>最后一条只试算复原末节的横向外力。<code>baseForces</code> 列出前三条约束修改后的静态值，<code>constraints</code> 给出总数。数值 0 写零，<code>null</code> 删去该项并沿用原生默认值，未列出的项不动。只有一条物理约束时可省略 <code>id</code>，多条时指定链前缀或单骨完整约束名。要新增物理，可在同一层填 <code>&quot;preset&quot;:&quot;ribbon&quot;</code> 和新的 <code>id</code> 前缀。</p>
+<ul>
+<li><code>dynamics.space</code> 选用 <code>world</code>、<code>parent</code> 或 <code>bone</code>，控制 <code>forceX</code> 和 <code>forceY</code> 的坐标系。默认沿世界轴。镜像会反转对应的轴，轴的缩放不会成倍放大外力。风和重力仍沿世界轴叠加。</li>
+<li><code>dynamics.bake.space</code> 选择世界矩阵 <code>world</code> 或局部姿态 <code>local</code>。重烘时省略即可沿用已有片段的记录空间。</li>
+<li>外力静态值对整条主轴生效，已有的约束属性轨仍可覆盖它。重烘区间仅限制成片键的替换范围。要让外力本身只在一段时间内起效，请使用约束属性轨上的 <code>forceX</code> 或 <code>forceY</code> 键。</li>
+<li>本例衔接后的核心区间约为 0.4333 到 0.5667 秒。SDK 复核 244 次，最大偏差从试算前的 5.97229 降为 0.05006。衔接帧做线性过渡，误差限不覆盖这两段。区间外 8 次比较最大偏差约 7.07 × 10⁻¹⁴。改约束和重烘可一起撤销。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-latch-force.json" target="_blank" rel="noopener">外力复验记录</a>。</li>
+</ul>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test --test-concurrency=1 test_ai_dynamics_force.mjs</code></pre></section>
+<h2 id="s4">误差和时钟边界<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>boneSliders</code>、<code>boneSliderKeys</code>、<code>boneSliderProbes</code> 分别记录关联的滑块数、补入或标为切换的主轴时刻数、反查时的实际求值次数。无关联滑块时不增加这些字段。</li>
+<li>反查沿依赖顺序处理，检查滑块区间端点、关键帧、循环和反向切换。遇到周期参数，先展开输入键，再由滑块设置循环。超过 262,144 次反查时应缩短主轴区间或减少循环。片段时间精度导致两侧无法分开时，调整 <code>from</code> 或分段录制。</li>
+<li><code>maxError</code> 只代表实际复核的时刻。极短的非单调折返若在同一个探测子区间内跨过又返回，仍可能漏检。可在折返点补一个控制键，或按实际交付帧率额外取样。可参考 <span class="external" title="外部资料，网址见原文">Blender 的 Bake Action</span> 对驱动和约束求解结果的处理。本工程的反查和回放只依赖自有运行库。</li>
+</ul>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test --test-concurrency=1 test_ai_dynamics_slider.mjs</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-interop-outlines.html"><small>上一章</small>升眉动作交接前，查清哪条路径会少动</a><a href="../read/studio--examples--ai-local-repair.html"><small>下一章</small>改一个表情，守住前后画面</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从滑块查到骨姿态</a><a href="#s2" class="l2">单独移动开合，保留其他表演</a><a href="#s3" class="l2">改外力方向，在同一次操作中重烘</a><a href="#s4" class="l2">误差和时钟边界</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

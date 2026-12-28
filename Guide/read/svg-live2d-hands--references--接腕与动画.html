@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>接腕与动画 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-hands--references--接腕与动画.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>接腕与动画</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-hands/references/%E6%8E%A5%E8%85%95%E4%B8%8E%E5%8A%A8%E7%94%BB.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-hands/references/接腕与动画.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">先查错的是哪一层</a><a href="#s2" class="l2">新角色</a><a href="#s3" class="l2">在已有 SVG 播放器更新</a><a href="#s4" class="l2">白羽星使 V22 已有工程</a></details><div class="prose"><h2 id="s1">先查错的是哪一层<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>看到的问题</th>
+  <th>用同一帧验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>角色抬手后像另一只手</td>
+  <td>把两手改成不同手势。标出角色自身左右、父组镜像和局部矩阵行列式。正面向观众挥手时，向上的中指旁，拇指应靠近身体中线</td>
+</tr>
+<tr>
+  <td>从掌心翻到手背时突然交换左右</td>
+  <td>确认绑定侧没有依赖当前屏幕 x 值。翻掌只动局部 <code>turn</code>，不翻整组或临时交换左右</td>
+</tr>
+<tr>
+  <td>只有手腕绕圈或出现第二道线</td>
+  <td>在同一父级坐标中比较腕心。排查父级和子级重复转腕，旧袖内手稿、关节圆片、前臂与新手模是否同时可见</td>
+</tr>
+<tr>
+  <td>只在手向前伸时掉腕</td>
+  <td>同时检查前臂可见长度与腕点平移。深度缩短后要更新近端，不要把手和前臂一起压缩</td>
+</tr>
+<tr>
+  <td>掌心方向正确但拇指像穿过去</td>
+  <td>连看握拳前、中、后三帧。先查外展、对掌、收指顺序，再查遮挡和非邻面相交</td>
+</tr>
+<tr>
+  <td>模型台正确，整人却不对</td>
+  <td>查目标模型是否带动态手模、实际渲染的 SVG 层、袖口层级、祖先变换、动画覆盖和导出回读。单独模型台无法覆盖这些问题</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">新角色<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>把原画的腕心设为手模局部零点，前臂朝向手指为局部 +X，小指侧为 +Y，掌心朝镜头为 +Z。先沿前臂轴翻掌，再绕同一腕心朝镜头俯仰，最后在画面内转腕。手指随骨链运动。每手只有一个前臂末端和一个腕心。</li>
+<li>从同一张母版读出 <code>layout.viewBox</code>、两侧肘腕点及缩放。量手腕窄处在母版里的宽度，除以模板对应位置的宽度得到 <code>scale</code> 初值。V22 静止腕径约 34 单位，可用作粗估。再核对掌宽、指长和袖口。沿手长等比缩放，掌宽不合时改手模比例，避免拉扁。</li>
+<li>用<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/example.json" target="_blank" rel="noopener">示例参数</a>的格式执行构建。展开「查看肘腕连接」看青色腕心与金色肘点。在目标作品中合入 <code>肘腕定位.svg</code> 的 <code>hand_model_L</code> 和 <code>hand_model_R</code> 两组，保留各自四条路径的 ID、原有袖里和袖口前片。近端闭合边放到袖口或上臂下。避免在同一位置叠加两条前臂。</li>
+<li>连续动画把这两组放在无额外镜像的同一坐标系内。若沿用已有的上臂或前臂变形器，先用父级逆变换把锚点转入相应父组，查清镜像归属。下列适配器自己做一次左右反射。已有反射的祖先应优先沿用宿主原本的局部手部挂接。可参考 <span class="external" title="外部资料，网址见原文">Live2D 的父子变形思路</span>。</li>
+</ol>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/fit.mjs" download title="保存随包原件">fit.mjs</a> 的矩阵把 <code>(0,0)</code> 送到腕心，把 <code>(-length,0)</code> 送到肘心。局部长度为肘腕距离除以 <code>scale</code>。内置前臂投影延至 <code>x=-118</code>。局部长度短于 118 时先排查单位混用、把袖口错当肘心、重复透视和过度缩放。如果真实透视确实更短，需为这个姿势改前臂遮挡和截面，再单独验收。</p>
+<h2 id="s3">在已有 SVG 播放器更新<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>复制技能的 <code>assets/hand</code> 到目标工程相应源目录中，或复用项目已有同版模块。下例的相对导入假设目录名为 <code>hand</code>，<code>shape</code> 为解析后的 <code>shape.json</code>。遵循目标工程的打包方式，离线模型台的模块打包见 <a class="asset" href="../../Studio/source/svg-live2d-hands/scripts/page.mjs" download title="保存随包原件">page.mjs</a>。</p>
+<section class="code"><header><span>js</span><button type="button" class="copy">复制代码</button></header><pre><code>import {projector} from &#x27;./hand/render.mjs&#x27;
+import {decode} from &#x27;./hand/pose.mjs&#x27;
+import {mountFitted} from &#x27;./hand/fit.mjs&#x27;
+
+// svg 已包含两组带 ID 的定位路径。每个角色初始化一次。
+const updateHands = mountFitted(svg, projector(shape))
+
+// 在宿主算好本帧骨骼与肘腕后调用。right / left 按角色本人命名。
+function drawHands(right, left, layout) {
+  updateHands(decode({right, left, layout}))
+}</code></pre></section>
+<p>宿主负责时间轴、相机、父组、轨迹平滑和袖口层级。传入本帧完整参数，不要反复在上一帧矩阵上叠加增量。宿主已有 <code>turn/tilt/wrist</code> 和八个指控值时，可直接传 <code>{poses:{L:角色右手,R:角色左手},layout}</code> 到更新函数。每只手仅更新变动的路径。</p>
+<p>动画插值针对连续的关节参数。手型编号、四条 SVG 路径的节点数和遮挡顺序均不适合作线性插值。普通翻面把相邻角度展开到同一转向，例如从 170° 到 −170° 可经 190°。需要完整一圈时保留整圈行程。动作前后看原速、半速、首末与换层前后，握拳和指向尤其要检查拇指绕行。真实接触发饰、脸、道具或衣料仍由宿主处理。</p>
+<h2 id="s4">白羽星使 V22 已有工程<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>用工作副本内 <code>制作/手模/controls.mjs</code>、<code>runtime.mjs</code>、<code>制作/绑定/palms.mjs</code>、<code>制作/动作/joints.mjs</code> 查参数、挂接和缩短。沿用原链路，不额外装一次 <code>mountFitted</code>。</li>
+<li><code>handModel=1</code> 显示动态手模，兼容手稿仍保留。掌形槽 <code>handL/R</code> 只有四个旧值，其他手势要携带全部逐指参数。旧文件缺失 <code>thumbFan</code> 时沿用原有的 <code>spread/1.6</code> 初值，再分开编辑。</li>
+<li><code>独立双手.motion.json</code> 是供 V22 全身动作台「编排 → 保存和载入动作」使用的一拍平伸姿势。载入会替换当前编排，先另存已有工作。需要保留当前角色身体动作时，只合并手部通道和明确要求的腕角，不覆盖肩、肘、腿或整条时间轴。</li>
+<li>用随工程的 Studio 和全身播放器回读。通用 Studio 缺少投影模块时可能只显示兼容层。已有体捕能估计部分掌向，骨骼手模本身不提供摄像头逐指追踪。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/svg-live2d-hands--references--手型与线稿.html"><small>上一章</small>手型与线稿</a><a href="../read/svg-live2d-hands--references--检索指南.html"><small>下一章</small>双手与接腕 · 检索指南</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先查错的是哪一层</a><a href="#s2" class="l2">新角色</a><a href="#s3" class="l2">在已有 SVG 播放器更新</a><a href="#s4" class="l2">白羽星使 V22 已有工程</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

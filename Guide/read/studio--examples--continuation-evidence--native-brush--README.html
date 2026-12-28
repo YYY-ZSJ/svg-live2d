@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>原生笔触跨遮挡配对 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--native-brush--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>原生笔触跨遮挡配对</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/native-brush/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/native-brush/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">首次独立作者测试</a><a href="#s2" class="l2">已见样本回放</a><a href="#s3" class="l2">复测</a><a href="#s4" class="l2">密集折线复测</a></details><div class="prose"><p>使用 Studio 的 SVG 路径与受遮画面。普通模式按可见端点和切线判断。启用「核对现有色片的轮廓」后，还会核对原有色片的边界、可见描边的实色与宽度。方向在靠近端点的局部弧长上拟合，高残差时沿用原估计。具有相同支持端点的多个前件发生分歧时，自动集合只取共同认可的连接。其余方案保留为逐前件复核候选。匹配结果还需人工或智能体明确复核发根、归属和控制轴。</p>
+<section class="code"><header><span>text</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs native-pairs 工程报告源.svgrig.json pairs.json --whole --authored-outlines --pixel-size 864 --brief</code></pre></section>
+<p>接着按<a href="studio--原画绑定短表.html#top">原画绑定短表</a>查询、试放、绑定和撤销。实色判断使用浏览器计算后的描边。渐变、虚线及无法归一化宽度的局部变换不使用这项约束。<span class="external" title="外部资料，网址见原文">SVG 描边语义</span>和<span class="external" title="外部资料，网址见原文">坐标变换</span>解释了这两类信息的适用范围。轮廓相合不代表确认了头发语义，隐藏形状仍是推测。</p>
+<h2 id="s1">首次独立作者测试<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>预先提交的<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-brush/protocol.json">登记文件<small>原文路径</small><code>studio/examples/continuation-evidence/native-brush/protocol.json</code></span>位于 <code>c2f8d6b</code>。作者 ginkgo 的 <span class="external" title="外部资料，网址见原文">Girl in Pigtails</span> 来自 Openclipart，参见<span class="external" title="外部资料，网址见原文">许可说明</span>。登记时看过原有发丝轮廓是否满足单路径切片要求，未在此作者上运行配对算法。原稿未经重新绘制。使用已有制样器对三条真实轮廓分别在弧长的 24%、52%、80% 处加遮挡，保留色片，将可见描边改为匿名片段。九处遮挡产生 13 段隐藏区间，全部计入分母。另以完整原稿检查自发误配。</p>
+<p>测量取完整画面 1825 × 864。整图模式只提供可见 SVG 和像素预算。指定前件的对照额外提供遮挡物 ID。结果见<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-brush/pigtails.json">全部场次、干扰项、未测项和曲线误差<small>原文路径</small><code>studio/examples/continuation-evidence/native-brush/pigtails.json</code></span>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>输入</th>
+  <th class="numeric">正确</th>
+  <th class="numeric">误接</th>
+  <th class="numeric">漏接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>整图普通模式</td>
+  <td class="numeric">9</td>
+  <td class="numeric">2</td>
+  <td class="numeric">4</td>
+</tr>
+<tr>
+  <td>整图加原有轮廓</td>
+  <td class="numeric">12</td>
+  <td class="numeric">0</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td>逐前件全部备选的并集</td>
+  <td class="numeric">12</td>
+  <td class="numeric">3</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td>指定前件加原有轮廓</td>
+  <td class="numeric">12</td>
+  <td class="numeric">0</td>
+  <td class="numeric">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>整图加轮廓的召回率为 12/13，约 92.31%，自动接受项中误接为 0/12。通过预登记的 80% 与 8% 门槛。完整原稿没有自动连接。九次重命名可见线和遮挡物后自动结果一致。已配对的隐藏曲线与封存原笔的最大双向距离为 0.2699 px。中央额发 <code>path4208</code> 在 52% 处实际穿过两段遮挡，第二组端点 <code>ink-0/0</code> 和 <code>ink-2/1</code> 未找回，前件已知时也漏掉。</p>
+<p>这个结果只说明另一位作者的原有线稿经过控制遮挡后，可以从可见笔触与已有色片恢复大部分连接。未经分层的 RGB 图、彼此独立绘制的断笔和任意遮挡形状仍需单独验证。</p>
+<h2 id="s2">已见样本回放<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>原有作者在开发过程中已见。Julio 沿用原测试集路径，此轮计入回放。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-brush/development.json">逐场结果<small>原文路径</small><code>studio/examples/continuation-evidence/native-brush/development.json</code></span>保留了原稿对照、扫描异常和逐前件记录。每格依次为正确、误接和漏接。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原作</th>
+  <th class="numeric">普通模式</th>
+  <th class="numeric">启用原有轮廓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>JZA</td>
+  <td class="numeric">8 / 2 / 5</td>
+  <td class="numeric">13 / 0 / 0</td>
+</tr>
+<tr>
+  <td>OpenMoji</td>
+  <td class="numeric">1 / 0 / 2</td>
+  <td class="numeric">3 / 0 / 0</td>
+</tr>
+<tr>
+  <td>ftolosa</td>
+  <td class="numeric">1 / 0 / 0</td>
+  <td class="numeric">1 / 0 / 0</td>
+</tr>
+<tr>
+  <td>Julio</td>
+  <td class="numeric">0 / 0 / 3</td>
+  <td class="numeric">3 / 0 / 0</td>
+</tr>
+<tr>
+  <td>Annie</td>
+  <td class="numeric">2 / 1 / 1</td>
+  <td class="numeric">2 / 1 / 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Julio 的普通模式被滤镜或混合效果阻止，按全漏计入。Annie 仍未达到门槛。第一处遮挡有一对额外连接，第二处未取得连续可见的端点贡献，保留误接和漏接记录。</p>
+<h2 id="s3">复测<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>另行取得预登记 SHA-256 的作者 SVG，作为第一个命令的输入。脚本只在本地打开该原稿。选用三个独立的新输出目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_native_brush.py ./250260.svg ./ginkgo-check
+python -B -X utf8 studio/verify_authored_outline_pairs.py ./known-scenes
+python -B -X utf8 studio/verify_authored_outline_pairs.py ./known-julio --holdout</code></pre></section>
+<h2 id="s4">密集折线复测<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>线段、水平段、竖直段和闭合边按局部双精度弧长顺序采样。保留原取景、采样上限和变换下的间距要求。曲线和圆弧继续使用浏览器的原生接口。</p>
+<p>在前述独立试验生成的 <code>path4208-0.24/scene.svg</code> 中，<code>ink-0</code> 有 16265 段，原画局部非整数坐标。一次预热后采 16255 个等弧长点。浏览器逐点查长与转换坐标为 10335 ms，顺序遍历为 2.8 ms。最大坐标差 0.00776 px，95 分位为 0.00587 px，新采样相邻距离最大 0.49806 px，限值仍是 0.5 px。这个计时只覆盖取点过程，加速比不适用于整幅导入或逐帧播放。</p>
+<p>同一机器在多人共用工作区运行整幅验收，按导入完整稿的 <code>scene.html</code> 和最终 <code>scores.json</code> 写入时刻估算，耗时从约 807 秒降至 264 秒。这个估算包含打开浏览器页面、重命名和配对，不含制样。原有作者的逐场计分与上述回放一致。新作者在两次测量间所有场次选择的端点、漏接、误接和改名对照均相同。启用轮廓的隐藏曲线最大误差仍为 0.2699 px。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-brush/sampling.json">逐点对照、数值变化和界面回放<small>原文路径</small><code>studio/examples/continuation-evidence/native-brush/sampling.json</code></span>保留了与首次独立试验逐字段比较得到的差异。</p>
+<p>相同的 ±14° 播放范围下，OpenMoji 的原画轮廓复核从最差帧的 3162 个越界像素降到 401 个，外缘和播放均达标。Annie 复核从 435 降到 316，播放达标，外缘仍不达标。配对成功本身没有保证后续材质随动质量。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_stroke_samples.mjs
+python -B -X utf8 studio/verify_stroke_samples.py ./ginkgo-check/path4208-0.24/scene.svg ink-0 1825 ./sample-check</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--continuation-evidence--manual-surface-span--README.html"><small>上一章</small>在完整原画上核对被挡住的绘片</a><a href="../read/studio--examples--continuation-evidence--native-pairs--README.html"><small>下一章</small>前件两侧的原生 SVG 笔触</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">首次独立作者测试</a><a href="#s2" class="l2">已见样本回放</a><a href="#s3" class="l2">复测</a><a href="#s4" class="l2">密集折线复测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

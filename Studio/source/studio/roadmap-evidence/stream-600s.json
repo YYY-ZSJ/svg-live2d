@@ -1,0 +1,192 @@
+{
+  "seconds": 600.0262760999904,
+  "windows": [
+    {
+      "count": 1001,
+      "maxGap": 84.8999999910593,
+      "motion": [
+        57.8771,
+        0.97,
+        0.5934
+      ],
+      "seconds": 60.01
+    },
+    {
+      "count": 1002,
+      "maxGap": 73.90000000596046,
+      "motion": [
+        57.8881,
+        0.97,
+        0.6285
+      ],
+      "seconds": 120.139
+    },
+    {
+      "count": 1000,
+      "maxGap": 93.20000000298023,
+      "motion": [
+        57.9848,
+        0.97,
+        0.6054
+      ],
+      "seconds": 180.155
+    },
+    {
+      "count": 1000,
+      "maxGap": 73.29999999701977,
+      "motion": [
+        57.8827,
+        0.97,
+        0.6352
+      ],
+      "seconds": 240.176
+    },
+    {
+      "count": 1001,
+      "maxGap": 89.80000001192093,
+      "motion": [
+        57.9047,
+        0.97,
+        0.712
+      ],
+      "seconds": 300.199
+    },
+    {
+      "count": 1000,
+      "maxGap": 71.6000000089407,
+      "motion": [
+        57.8895,
+        0.97,
+        0.5918
+      ],
+      "seconds": 360.21
+    },
+    {
+      "count": 997,
+      "maxGap": 142.40000000596046,
+      "motion": [
+        57.9812,
+        0.97,
+        0.7989
+      ],
+      "seconds": 420.23
+    },
+    {
+      "count": 1001,
+      "maxGap": 77.90000000596046,
+      "motion": [
+        57.9159,
+        0.97,
+        0.5835
+      ],
+      "seconds": 480.254
+    },
+    {
+      "count": 997,
+      "maxGap": 232.5,
+      "motion": [
+        57.9776,
+        0.97,
+        0.61
+      ],
+      "seconds": 540.273
+    },
+    {
+      "count": 988,
+      "maxGap": 517.5,
+      "motion": [
+        57.8881,
+        0.97,
+        0.6364
+      ],
+      "seconds": 600.026
+    }
+  ],
+  "before": {
+    "camera": "off",
+    "mic": "on",
+    "link": "on",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 72,
+    "audible": 2,
+    "packets": 20,
+    "connections": 1,
+    "tracked": 93,
+    "voiced": 71,
+    "both": 71,
+    "source": "link",
+    "channels": 9,
+    "animationFrames": 115,
+    "fps": 115
+  },
+  "stats": {
+    "camera": "off",
+    "mic": "on",
+    "link": "on",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 69332,
+    "audible": 13836,
+    "packets": 12314,
+    "connections": 1,
+    "tracked": 69312,
+    "voiced": 69329,
+    "both": 69289,
+    "source": "link",
+    "channels": 9,
+    "animationFrames": 69375,
+    "fps": 115
+  },
+  "afterReconnect": {
+    "camera": "off",
+    "mic": "on",
+    "link": "on",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 69560,
+    "audible": 13885,
+    "packets": 12345,
+    "connections": 2,
+    "tracked": 69503,
+    "voiced": 69557,
+    "both": 69480,
+    "source": "link",
+    "channels": 9,
+    "animationFrames": 69603,
+    "fps": 110
+  },
+  "neutralError": [
+    4.499030117699476e-05,
+    4.6629367034256575e-15,
+    4.209578038615047e-07
+  ],
+  "final": {
+    "camera": "off",
+    "mic": "off",
+    "link": "off",
+    "cameraFrames": 0,
+    "faceFrames": 0,
+    "micReads": 69568,
+    "audible": 13888,
+    "packets": 12346,
+    "connections": 2,
+    "tracked": 69511,
+    "voiced": 69565,
+    "both": 69488,
+    "source": "idle",
+    "channels": 9,
+    "animationFrames": 69838,
+    "fps": 115
+  },
+  "chrome": "159.0.8154.113",
+  "errors": [],
+  "flags": [
+    "--use-fake-device-for-media-stream",
+    "--use-fake-ui-for-media-stream",
+    "--disable-background-timer-throttling",
+    "--disable-renderer-backgrounding"
+  ],
+  "source": "synthetic",
+  "sha256": "7bda74970a7e89ed8bc7089b9dd280c51f66de2ed7d56ce8b9bebb40f14324ce"
+}

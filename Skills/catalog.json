@@ -1,0 +1,113 @@
+{
+  "items": [
+    {
+      "description": "用 SVG Live2D Studio 处理 SVG、角色或分场。按意图找专项技能，在副本上批量试算、核对关键姿态和导出。",
+      "entry": ".agents/skills/svg-live2d-studio/SKILL.md",
+      "guide": "Guide/read/workflow--README.html",
+      "href": "Guide/read/svg-live2d-studio--SKILL.html",
+      "id": "svg-live2d-studio",
+      "keywords": "工程版本 创建 查找 动作 试算 命令 预览 局部 重开 交付 分场 返修 撤销",
+      "prompt": "使用 $svg-live2d-studio，从这份工程找出有问题的两帧，先给我一张局部校样，保留当前版本。",
+      "summary": "在本地套件选择合适的动画技能，试算局部改动、看校样和交付作品",
+      "title": "项目制作与交付",
+      "topic": "studio"
+    },
+    {
+      "description": "将立绘、三视图或现有 Studio 角色高精度还原为可编辑、无位图贴图的分层 SVG 木偶。适用于拆分遮挡、渐变材质拟合、五官表情、发缕跟随、绑定、动作迁移、同帧返修、MP4 和 GIF 动画交付。涉及双手、四肢、躯干、服装、肤色时按目标部件调用专项技能。",
+      "entry": "Studio/source/svg-live2d/SKILL.md",
+      "guide": "Guide/read/svg-live2d--references--08_智能体绑定与复查.html",
+      "href": "Guide/read/svg-live2d--SKILL.html",
+      "id": "svg-live2d",
+      "image": "Studio/modeling/base.svg",
+      "keywords": "原画 分层 表情 脸发 发丝 发梢 材质 发缕 转头 遮挡 眨眼 AI 补画 拆分 装骨 立绘 口型",
+      "model": "Studio/modeling/base.html",
+      "prompt": "使用 $svg-live2d，观察原稿，拆开眼睑和发束。先试一次转头后眨眼，检查眼线和发根。",
+      "summary": "从任意角色参考拆出可编辑分层，试摆五官和发束，核对整身连接与遮挡",
+      "title": "原画、脸部与头发",
+      "topic": "base"
+    },
+    {
+      "description": "为人形角色、SVG 皮套或矢量木偶建立独立可动双手。按掌宽、掌长、指区、厚度和肘腕坐标换型，处理手势、掌心翻转、拇指对掌、指间穿插、断腕、多角度线稿与双手姿势导出。",
+      "entry": "Studio/source/svg-live2d-hands/SKILL.md",
+      "guide": "Guide/read/svg-live2d-hands--references--接腕与动画.html",
+      "href": "Guide/read/svg-live2d-hands--SKILL.html",
+      "id": "svg-live2d-hands",
+      "image": "Studio/modeling/hands.svg",
+      "keywords": "掌心 翻掌 接腕 握拳 抓握 虎口 拇指 关节 五指 手背 对掌 掌指 手势 断腕",
+      "model": "Studio/modeling/hands.html",
+      "prompt": "使用 $svg-live2d-hands，让右手从掌心朝前转到侧放。保持腕口相接，给我正面、换向中点和侧掌校样。",
+      "summary": "按参考量掌宽和厚度，独立调整五指翻掌与接腕，回读手势并检查穿插",
+      "title": "双手与接腕",
+      "topic": "hands"
+    },
+    {
+      "description": "为不同身材的人形角色建立或修复可动手臂、腿、肘膝、肩腕、髋踝、脚与鞋靴。适用于骨段改长、关节轮廓、末端接合、动作重定向、分件转面、SVG 平涂投影和 Blender 骨架复建。仅改掌指时选 svg-live2d-hands。",
+      "entry": "Studio/source/svg-live2d-limbs/SKILL.md",
+      "guide": "Guide/read/svg-live2d-limbs--references--四肢改型实作.html",
+      "href": "Guide/read/svg-live2d-limbs--SKILL.html",
+      "id": "svg-live2d-limbs",
+      "image": "Studio/modeling/limbs.svg",
+      "keywords": "手臂 抬手 举手 肘膝 前臂 弯肘 屈膝 脚踝 脚底 足弓 贴地 手脚 接腕 滑步 鞋靴 关节 骨段 长度",
+      "model": "Studio/modeling/limbs.html",
+      "prompt": "使用 $svg-live2d-limbs，按图里手脚的比例调四肢。试一下抬腿落地，检查膝盖、鞋口和脚底。",
+      "summary": "按四段骨长和围度适配手脚，分别建脚与鞋，复测肘膝和腕踝接点",
+      "title": "四肢与鞋靴",
+      "topic": "limbs"
+    },
+    {
+      "description": "按人形角色正侧背参考量体，建立躯干网格与脊柱控制。适用于换身材、重定颈肩腰髋高度、肩带和骨盆接点、侧弯扭转、提肩移胯、领口腰封对位、分件试穿及 SVG 和 Blender 复建。袖裙打版和布料动作配合 svg-live2d-garments。",
+      "entry": "Studio/source/svg-live2d-torso/SKILL.md",
+      "guide": "Guide/read/svg-live2d-torso--references--图纸量体实作.html",
+      "href": "Guide/read/svg-live2d-torso--SKILL.html",
+      "id": "svg-live2d-torso",
+      "image": "Studio/modeling/torso.svg",
+      "keywords": "量体 正侧 图纸 肩膀 肩胛 脊柱 髋心 骨盆 肩窝 提肩 侧弯 转身 躯干 比例",
+      "model": "Studio/modeling/torso.html",
+      "prompt": "使用 $svg-live2d-torso，从正面和侧面量出躯干比例，试着提肩再侧弯，标出肩髋接点的变化。",
+      "summary": "在正侧图量出五个高度和宽深，重建可动躯干并核对肩髋接合",
+      "title": "躯干与肩髋",
+      "topic": "torso"
+    },
+    {
+      "description": "为角色建立可分件的服装、广袖、领口、裙摆、披帛和饰物。适用于三视图矛盾、纸样与开口、衣袖缩放、屈肘余布、腰口接缝、动作惯性、衣物穿插、前裙与腿的层序、网格和 SVG 投影核验。",
+      "entry": "Studio/source/svg-live2d-garments/SKILL.md",
+      "guide": "Guide/read/svg-live2d-garments--references--衣装打版实作.html",
+      "href": "Guide/read/svg-live2d-garments--SKILL.html",
+      "id": "svg-live2d-garments",
+      "image": "Studio/modeling/garments.svg",
+      "keywords": "衣服 服装 打版 衣装 领口 袖子 裙片 衣袖 举手 袖口 拉长 抬手 广袖 回褶 余摆 遮挡 保长",
+      "model": "Studio/modeling/garments.html",
+      "prompt": "使用 $svg-live2d-garments，抬起前臂时收拢袖口，保留肘侧回褶。对照平举、高举和回落后的衣摆。",
+      "summary": "按纸样处理袖口保长、肘侧回褶和前后裙片，检查抬手与屈膝时的遮挡",
+      "title": "衣装与布料",
+      "topic": "garments"
+    },
+    {
+      "description": "在二次元平涂 SVG 或网格投影上用局部血色、红晕和色阶表现膝肘、指间关节、锁骨、胸廓、肩背和肌肉轮廓。适用于肤色迁移、两点对位、弧线过重、指根串色、遮挡透色、骨点漂移和衣物独立受力色带。",
+      "entry": "Studio/source/svg-live2d-skin-wash/SKILL.md",
+      "guide": "Guide/read/svg-live2d-skin-wash--references--对位与换肤实作.html",
+      "href": "Guide/read/svg-live2d-skin-wash--SKILL.html",
+      "id": "svg-live2d-skin-wash",
+      "image": "Studio/modeling/skin.svg",
+      "keywords": "肤色 血色 红晕 透色 关节 指间 膝盖 肌肉 色带 色阶 对位 配色 串色 皮肤",
+      "model": "Studio/modeling/skin.html",
+      "prompt": "使用 $svg-live2d-skin-wash，把局部血色对准肘尖和指节，屈伸时不要透过衣袖。给我同姿势的开关对比。",
+      "summary": "局部着色表现骨点与肌肉，用两点对位迁移不同肤色、姿态和朝向",
+      "title": "肤色与关节晕染",
+      "topic": "skin"
+    },
+    {
+      "description": "为 MDPro3 风格的怪兽登场制作独立召唤动画。用于查询卡号、异画、属性底效、召唤时间线与声音触发点，或将透明角色、动态名条、底效与声音合成有声 MP4。可接收 svg-live2d 的透明动画序列、透明 WebM 或单张立绘，支持本地素材库。",
+      "entry": "Studio/source/mdpro3-summon/SKILL.md",
+      "guide": "Guide/read/mdpro3-summon--references--离线制作.html",
+      "href": "Guide/read/mdpro3-summon--SKILL.html",
+      "id": "mdpro3-summon",
+      "keywords": "卡片 卡号 星枭 召唤 动效 特效 名条 声音 时间线 合成 能量 属性 MDPro3 透明",
+      "prompt": "使用 $mdpro3-summon，用随包星枭和原创底效制作一段出场动画，核对卡名、落场帧、音效和透明边缘。",
+      "summary": "查询卡片与时间线，用透明角色、七属性配色、名条和音效合成召唤短片",
+      "title": "召唤动画",
+      "topic": "summon"
+    }
+  ],
+  "version": 1
+}

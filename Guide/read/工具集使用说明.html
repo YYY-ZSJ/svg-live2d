@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>SVG Live2D 工具集 · Windows x64 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/工具集使用说明.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作入口</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作入口</p><h1>SVG Live2D 工具集 · Windows x64</h1>
+      <div class="meta"><a href="../../Studio/source/%E5%B7%A5%E5%85%B7%E9%9B%86%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>工具集使用说明.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">跑通第一个工程</a><a href="#s2" class="l2">换成自己的立绘</a><a href="#s3" class="l2">材质与其他工具</a><a href="#s4" class="l2">与 Codex 一起使用</a></details><div class="prose"><p>在套件根目录运行 <code>.\svg-live2d.cmd menu</code> 进入旧版制作菜单。选择「检查内置环境」会实际启动包内浏览器并核对 FFmpeg 与绘图运行库。工具集可以移动到其他目录，菜单和命令行均可离线使用。</p>
+<h2 id="s1">跑通第一个工程<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在菜单中依次选择「创建示例工程」和「渲染 MP4」。输入一个新的工程目录，再将同一目录作为渲染输入。示例包含水晶精灵的分层 SVG、尾穗和眨眼参数、原图以及拆分 JSON。用「导出循环 GIF」可继续转换刚生成的 MP4。</p>
+<p>也可以在工具集所在目录打开 PowerShell，直接运行以下命令。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd doctor
+.\svg-live2d.cmd init &quot;我的示例&quot;
+.\svg-live2d.cmd split &quot;我的示例/原图.png&quot; &quot;我的示例/parts.json&quot; &quot;我的示例/strands.json&quot; &quot;我的示例/六图&quot;
+.\svg-live2d.cmd review &quot;我的示例/character.svg&quot; &quot;我的示例/原图.png&quot; --out &quot;我的示例/SVG审核&quot;
+.\svg-live2d.cmd still &quot;我的示例&quot; 0 0.5 --out &quot;我的示例/静帧&quot;
+.\svg-live2d.cmd video &quot;我的示例&quot; --out &quot;我的示例/水晶精灵.mp4&quot;
+.\svg-live2d.cmd gif &quot;我的示例/水晶精灵.mp4&quot; &quot;我的示例/水晶精灵.gif&quot;</code></pre></section>
+<h2 id="s2">换成自己的立绘<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>六图工具读取原画、按前后顺序写好的部件多边形和发梢点。可以自己标注，也可以让 Codex 按随包技能准备。SVG 审核读取已经画好的分层稿。渲染时将工程里的 <code>character.svg</code> 和 <code>rig.config.js</code> 换成这张立绘的矢量稿和动作配置。已有模板工程可直接交给 <code>still</code> 或 <code>video</code>。<a href="svg-live2d--references--01_拆分与参考图.html#top">六图输入格式</a> · <a href="svg-live2d--references--04_动画.html#top">动作参数</a></p>
+<p>所有命令都用启动命令时的当前目录解析输入输出路径。调用其他目录的启动器时，请给启动器加引号，并在 PowerShell 中使用调用运算符 <code>&amp;</code>。文件名相同的 GIF 会提示另选输出路径。</p>
+<h2 id="s3">材质与其他工具<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>先画好轮廓，核对光向、部件归属和遮挡关系。需要精细校色时，可在独立可动组的可见实色区密集采色。<code>paint</code> 根据拟合误差调整 SVG 渐变色标，用独立的明暗曲线补回细节。母版禁用位图、逐像素拼块和自动分色草稿。</p>
+<p>下面用上文创建的水晶精灵 <code>body</code> 组示范，需使用支持材质校色和 <code>review --detail</code> 的新版工具集。示例已有准确的原生渐变，以下命令另存练习稿。实际返修优先恢复已有渐变，缺失或失真时再拟合。原图、底稿和蒙版须同尺寸、同坐标，SVG 的 <code>viewBox</code> 为 <code>0 0 宽 高</code>，目标组及其祖先的坐标须与画布对齐。自己的画稿请换成对应的组 ID、文件名和局部坐标。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd surface sample &quot;我的示例/character.svg&quot; body --out &quot;我的示例/校色&quot;
+.\svg-live2d.cmd paint &quot;我的示例/原图.png&quot; &quot;我的示例/校色/body_整形.png&quot; --visible &quot;我的示例/校色/body_可见.png&quot; --id body --into &quot;我的示例/character.svg&quot; --step 2 --bleed 0 --out &quot;我的示例/校色/校色稿.svg&quot;
+.\svg-live2d.cmd surface compare &quot;我的示例/校色/校色稿.svg&quot; body --reference &quot;我的示例/原图.png&quot; --out &quot;我的示例/校色&quot;
+.\svg-live2d.cmd review &quot;我的示例/校色/校色稿.svg&quot; &quot;我的示例/原图.png&quot; --detail &quot;92,46,40,48&quot; --out &quot;我的示例/校色/审核&quot;</code></pre></section>
+<p><code>--step</code> 是采样间距，可选 1、2、3 像素。先试 2，细节不足时试 1，平缓区域可试 3。<code>--bleed 0</code> 限定只校正可见面。半透明边缘和过细的线条要另画路径。</p>
+<p>查看 <code>body_校色对照.png</code> 中的底稿、渐变、细节和原图，再查看审核目录的同尺寸差异图和四倍局部。示例检查水晶左上方的亮边，<code>--detail</code> 依次指定左上角坐标、宽和高。若轮廓错位或混入前景颜色，先修底稿或遮挡关系，再按相同范围复测。实改节点和颜色，并试摆确认材质跟随所属部件。<a href="svg-live2d--references--05_按原画还原材质.html#top">矢量材质画法</a></p>
+<p><code>masks</code>、<code>occlusion</code>、<code>strands</code>、<code>outlines</code>、<code>match</code> 分别调用蒙版、遮挡图、发缕图、发缕轮廓和截图定位脚本，参数与技能文档一致。<code>help</code> 可随时查看命令列表。</p>
+<h2 id="s4">与 Codex 一起使用<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>将解压后的工具集目录和原图或工程交给 Codex，指定读取 <code>svg-live2d/SKILL.md</code>，从 <a href="svg-live2d--references--07_AI拆分与补画提示词.html#top">AI 拆分与补画提示词</a> 选择需要的阶段。由 AI 准备 <code>parts.json</code> 和 <code>strands.json</code>、执行 <code>split</code> 并查看六图。需要补画时先按<a href="svg-live2d--references--06_动作范围与补画.html#top">动作范围与补画</a>试摆，再修订矢量稿和复测。工具集在本地出图和渲染，不会自行调用 AI 服务。</p>
+<p>适用于 Windows x64 桌面。Windows N/KN 精简媒体版的 OpenCV 需要系统的 Media Feature Pack。运行库版本和校验值在 <code>toolkit/windows-x64.json</code>，第三方许可和源码入口在 <code>licenses/</code>。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-studio--SKILL.html"><small>上一章</small>SVG Live2D Studio 制作总入口</a><a href="../read/studio--录制返修.html"><small>下一章</small>从录制场记定位一次返修</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">跑通第一个工程</a><a href="#s2" class="l2">换成自己的立绘</a><a href="#s3" class="l2">材质与其他工具</a><a href="#s4" class="l2">与 Codex 一起使用</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

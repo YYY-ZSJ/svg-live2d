@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>换角色演练 · 雨杉 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--换角色演练.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>换角色演练 · 雨杉</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/%E6%8D%A2%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/换角色演练.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先做一次可复现的对照</a><a href="#s2" class="l2">换到自己的草图</a><a href="#s3" class="l2">批量输入有哪些约定</a></details><div class="prose"><p>目标是换掉人物比例、手势、纸样和颜色，沿用同一套生成与检查方法。雨杉是为迁移练习设计的局部样板。以下数值来自这套练习，每项都可以在自己的工作副本换掉。手、腿、躯干用各自的结构示意色。</p>
+<h2 id="s1">先做一次可复现的对照<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>完整套件与便携包都附有 <code>换角色练习/雨杉</code>。在解压根目录运行。以下输出名应当未占用。单装一项技能时直接使用该技能入口的独立命令，把输入指向自己的文件。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node 工具/复建.mjs --input &quot;换角色练习/雨杉&quot; --out &quot;雨杉原样&quot;
+node 工具/复建.mjs --check &quot;雨杉原样&quot;
+Copy-Item -LiteralPath &quot;换角色练习/雨杉&quot; -Destination &quot;练习副本&quot; -Recurse</code></pre></section>
+<p>先只改 <code>练习副本/05_衣装.json</code> 中的 <code>openingRadius</code>，从 67 改为 76。袖长、根半径、动作和相机保持原值。这样能分清开口尺寸、投影缩短与抬臂后的余布。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node 工具/复建.mjs --input &quot;练习副本&quot; --only 05_衣装 --out &quot;宽口对照&quot;
+node 工具/复建.mjs --check &quot;宽口对照&quot;</code></pre></section>
+<p>在两个目录的 05_衣装 内依次比较放下、平举和抬起三张广袖 SVG。新纸样有自己的中性口沿长度。比较同一纸样内的三维周长误差，另看前缘在屏幕上的可见宽度。两次不同纸样的中性周长可以不同。</p>
+<h2 id="s2">换到自己的草图<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>先按<a href="svg-live2d--references--跨角色交接.html#top">跨角色交接</a>确定哪些数值是实测，哪些是侧面缺失时的推定。将副本改名，保留各子文件名。下表按输入顺序列出对照点，实际装配时先定躯干与骨轴。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>雨杉的量法与参数</th>
+  <th>结果检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>01_脸发.json</td>
+  <td>把眼线放到同一局部标尺。脸宽 188，眼心相距 78，单眼宽 43，下巴 99。额发长度 0.84，鬓发 0.81。</td>
+  <td>对齐正面和转角，额发根留在额头，眨眼时虹膜被眼睑裁掉。异色新稿要重配底色、线色和低光色。</td>
+</tr>
+<tr>
+  <td>02_双手.json</td>
+  <td>掌长 1.03、宽 0.95、指长 1.04、厚度 0.93。画面左为角色右手，肘 337,302，腕 167,210。</td>
+  <td>打开肘腕定位图，检查腕心和掌根连续。另一手用不同的手势。连续翻转掌面，观察拇指始终在正确一侧。</td>
+</tr>
+<tr>
+  <td>03_四肢.json</td>
+  <td>先以中立动作量骨长。模板上臂约 232.36，目标约 246.30，倍率取 1.06。前臂 1.04、大腿 0.97、小腿 0.94。</td>
+  <td>双手独立练习的掌型与整臂里的手模分开。按同一腕心传递轮廓、比例和手势。脚和鞋脱开看，脚底不得贴到鞋跟的最低点。</td>
+</tr>
+<tr>
+  <td>04_躯干.json</td>
+  <td>从颈顶 124 到髋下 670，相差 546。胴体内标尺换算系数为 1。肩、腰、髋在 245、443、598，内部高度分别是 439、637、792。</td>
+  <td>肩窝截面的全宽 224、后缘 −56、前缘 54，换算得半宽 112、半深 55、中线 −1。两肩心相距 198，故肩心半距为 99。</td>
+</tr>
+<tr>
+  <td>05_衣装.json</td>
+  <td>在腰部全宽 158 的同一正交标尺上取裙腰半宽 83，左右各留 4 个单位。前后片长 206 和 269，侧缝开衩比例 0.43。</td>
+  <td>正面半宽差只说明这个截面的水平余量。真正合体还要核对侧深、围度、抬腿、坐姿和布料张力。</td>
+</tr>
+<tr>
+  <td>06_血色.svg、06_血色.json、06_对位.json</td>
+  <td>原稿标记在 105,207 与 133,307，映到 159,168 与 111,246。镜像打开，目标裁剪名为 forearm。</td>
+  <td>检查绘制标记的肘心应在 159,168，半宽约 29.986。打开局部血色.svg，先看皮肤边缘，再看袖边能否盖住色层。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">批量输入有哪些约定<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>从 01 至 06 的名字只属于批量复建器。选中任务但未提供该项时使用内置练习，终端会列出实际替换项，<code>复建记录.json</code> 记录来源。只验证指定部件时使用 <code>--only</code>，防止把别的内置样例误看成新角色。</li>
+<li>第六项必须同时提供同名底稿与标记 JSON。若标记已经是新图坐标，省略 <code>06_对位.json</code>。目标路径需有唯一 ID，每个区域有一个对应的插入标记。脚本另存输入、有效标记与矢量结果。重读时会核对输入摘要、重算输出。原 V28 的三平稿与十五网格练习通过不传第六项运行。</li>
+<li>不传 <code>--input</code> 时，默认运行六个课用例。<code>--all</code> 再做五个对照，07 至 11 的整装、短袖、异色脸发、掌面和肢体基准不随角色替换。</li>
+<li>新身材若持续超出样例范围，先查透视、测量单位和中立姿势。特殊指节、完全不同的衣片、非人形肢体需重新拆件或改拓扑，不能把真实数据裁到模板上限。</li>
+<li>面向成品，继续读<a href="svg-live2d--references--动作迁移.html#top">动作迁移</a>。运行试摆只能验这个局部。换装、遮挡、完整碰撞和摄像头追踪都要在角色实际入口中重测。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--完整制作流程.html"><small>上一章</small>平面立绘 → 分层矢量图 → 木偶动画</a><a href="../read/svg-live2d--references--检索指南.html"><small>下一章</small>分层、脸发与整合 · 检索指南</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先做一次可复现的对照</a><a href="#s2" class="l2">换到自己的草图</a><a href="#s3" class="l2">批量输入有哪些约定</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

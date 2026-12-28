@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>用已经确认的关节点绑定源 SVG 绘片 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--footwear-context--missing-ankles--manual-binding--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>用已经确认的关节点绑定源 SVG 绘片</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/footwear-context/missing-ankles/manual-binding/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>在「结构分析与局部确认」选中原画上的单件或一组绘片，打开「从选区补建部件」。选定材质后，从「转轴根点来源」选择已经在肢体面板确认的关节，输入可见端点，保存部件。预览后点击「应用绑定」。如果后来重新指定关节位置，已有动画仍可播放。要把该部件绑到新位置，用相同的部件名保存新轴再绑定。文件命令和界面都使用 <code>structure.part</code> 与 <code>structure.bind</code>。<a href="studio--structure.html#top">命令示例</a></p>
+<p>两幅完整角色均由脚本实际操作编辑器，分别指定每只鞋的源件、踝点及可见端点。两侧反向摆动 ±6°，每个角色有 25 个采样姿态。qubodup 是已观察到自动判定两鞋均为未知的回归。此前未在仓库使用的 arking 侧身站立，图中鞋底、裤腿和地面阴影相邻。两条轨道的名称是制作者根据画面位置指定，真实左右解剖归属仍未知。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/protocol.json">输入与动作冻结<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/protocol.json</code></span> · <span class="external" title="外部资料，网址见原文">arking 原作</span> · <span class="external" title="外部资料，网址见原文">qubodup 原作</span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>检查</th>
+  <th class="numeric">qubodup</th>
+  <th class="numeric">arking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>默认原生 SVG 与播放器，中性姿态、循环接点</td>
+  <td class="numeric">逐像素一致</td>
+  <td class="numeric">逐像素一致</td>
+</tr>
+<tr>
+  <td>与独立原生旋转相比，各通道差 ≤8/255 的整帧</td>
+  <td class="numeric">21/25</td>
+  <td class="numeric">25/25</td>
+</tr>
+<tr>
+  <td>单帧最大超限像素数</td>
+  <td class="numeric">73</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>屏幕上绘片边界框四角的最大坐标误差</td>
+  <td class="numeric">0.000205 px 以内</td>
+  <td class="numeric">0.000005 px 以内</td>
+</tr>
+<tr>
+  <td>画面左右半幅实际随动超过 8/255 的像素数峰值</td>
+  <td class="numeric">1,592 / 1,817</td>
+  <td class="numeric">1,708 / 309</td>
+</tr>
+<tr>
+  <td>改填色、改节点分别改变的极限帧像素数（差 &gt;8/255）</td>
+  <td class="numeric">10,129 / 734</td>
+  <td class="numeric">1,245 / 86</td>
+</tr>
+<tr>
+  <td>改稿后的独立导出 SVG 对工程播放器</td>
+  <td class="numeric">逐像素一致</td>
+  <td class="numeric">逐像素一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>qubodup 失败的四帧集中在棕色鞋边。两种独立构造的原生 SVG 旋转之间在这些帧上均为零个超限像素。小于千分之一像素的全件仿射位置误差仍伴随边缘栅格差异，原门槛保留。两个角色的固定上部均逐像素稳定。直接编辑和 CLI 生成的两侧骨、绑定和控制参数逐字段相等。撤销重做后分别保存原工程和改稿工程，四份可编辑工程、两份独立极限帧 SVG 随回放归档。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/largest-difference.png">qubodup 最大差异局部<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/largest-difference.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/poses.png">qubodup 回放<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/poses.png">arking 回放<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/editable.zip">qubodup 工程<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/editable.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/editable.zip">arking 工程<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/editable.zip</code></span></p>
+<p>静止视觉登记把原图两轴各自映射到长边 640 的整数像素画幅；默认播放器按原纵横比等比适配。两种取景在 qubodup 的 607×640 和 arking 的 315×640 画面上分别有 2,880 和 3,091 个超限像素。原始颜色摘要按登记取景核对，动画帧按播放器同相机的原生 SVG 核对。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/camera.json">qubodup 取景记录<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/camera.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/camera.json">arking 取景记录<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/camera.json</code></span></p>
+<p>在仓库根目录重放下列命令。逐帧文件的 <code>nativePixelGate</code> 记录是否通过。添加 <code>--require-native-match</code> 可把既有的独立原生像素门槛用于验收，程序会先写完两份角色的差异图与导出结果，再用退出码报告失败。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/result.json">qubodup 全部姿态<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/qubodup/result.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/result.json">arking 全部姿态<small>原文路径</small><code>studio/examples/holdout/footwear-context/missing-ankles/manual-binding/replay/arking/result.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_reviewed_joint_pivots.py &quot;$env:TEMP\manual-joint-pivots&quot;
+node --test studio/test_footwear_binding.mjs studio/test_structure_inspection.mjs</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--footwear-context--missing-ankles--README.html"><small>上一章</small>姿态模型漏掉两踝时定位可见材质</a><a href="../read/studio--examples--holdout--footwear-context--post-hoc-ankles--README.html"><small>下一章</small>Student 双鞋的材质范围与踝点修正</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

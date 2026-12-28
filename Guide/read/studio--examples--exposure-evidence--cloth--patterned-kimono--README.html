@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>三层衣料中的白色嵌片与黑色缝边 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--patterned-kimono--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>三层衣料中的白色嵌片与黑色缝边</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/patterned-kimono/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/patterned-kimono/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l3">额外确认两侧原属同一段</a></details><div class="prose"><p>dear_theophilus 的《Geisha cartoon》有三个可分别检查的原始形状。青色底布在后，白色嵌片有黑色描边，最前的黑衣用复合路径的负形画出蝴蝶、纽扣和弯曲的细饰。原画中确实存在黑衣后面的完整白布。素材由作者依据公共领域插画描摹后发布，源文件保留原许可信息。<span class="external" title="外部资料，网址见原文">原作者页面</span> · <span class="external" title="外部资料，网址见原文">Openclipart 许可</span></p>
+<p>在 <code>316db72</code> 登记原件摘要、裁缺位置、局部真值、相机、显露动作和评分门槛后，以 <code>293bd6a</code> 的求解器第一次评分。两个案例只改白嵌片的源几何，一个裁缺在嵌片内部，一个跨过原曲线。黑衣固定，白嵌片向右 18、向上 6 个原图单位，再回到原位。每个案例取 2 秒内 17 个姿态，显示窗口为 256 × 256。裁缺半径和完整作者路径仅由夹具生成及评分程序使用。提交给 Studio 的材料为带缺口的 SVG、局部接触多边形、确认过的前后件与动作。上述语义、动作和取景由 Codex 根据原 SVG 登记。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/freeze.json">预登记<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/freeze.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/damaged-paths.json">传入求解器的路径<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/damaged-paths.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>处理条件</th>
+  <th class="numeric">圆形开口的错位峰值</th>
+  <th class="numeric">圆形开口最大二值洞 / 软 alpha 欠绘</th>
+  <th class="numeric">曲线嵌边的错位峰值</th>
+  <th class="numeric">曲线嵌边最大二值洞 / 软 alpha 欠绘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>首次原生轮廓求解</td>
+  <td class="numeric">32.515%</td>
+  <td class="numeric">2,123 / 1,879 px</td>
+  <td class="numeric">11.196%</td>
+  <td class="numeric">655 / 667 px</td>
+</tr>
+<tr>
+  <td>既有多方向填色延续</td>
+  <td class="numeric">10.279%</td>
+  <td class="numeric">0 / 0 px</td>
+  <td class="numeric">4.520%</td>
+  <td class="numeric">1 / 106 px</td>
+</tr>
+<tr>
+  <td>允许原生轮廓与同路径实线共同修正</td>
+  <td class="numeric">0%</td>
+  <td class="numeric">0 / 0 px</td>
+  <td class="numeric">1.227%</td>
+  <td class="numeric">1 / 45 px</td>
+</tr>
+<tr>
+  <td>另外确认嵌边的两侧原属同一条三次曲线</td>
+  <td class="numeric">0%</td>
+  <td class="numeric">0 / 0 px</td>
+  <td class="numeric">0%</td>
+  <td class="numeric">0 / 0 px</td>
+</tr>
+</tbody>
+</table></div>
+<p>首测的原生轮廓因同一路径带有描边而拒判。新版本以浏览器笔画宽度、端帽、接角和斜接上限独立检查修复前后描边的覆盖变化，要求改动位于确认的静止遮挡下。沿既有源路径写入一次几何变更，填色、自带描边和后续源编辑共同使用这条路径。原生绘制的图层样式和顺序仍可编辑。对虚线、非缩放描边、路径标记与依赖材质服务器的描边保留局部确认提示。圆形开口的 1,216 个、曲线嵌边的 900 个采样格发生了描边覆盖变化。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/first-run/button/button-motion.mp4">圆形开口首次回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/first-run/button/button-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/button/button-motion.mp4">修正后的对照<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/button/button-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/first-run/piping/piping-motion.mp4">嵌边首次回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/first-run/piping/piping-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/piping/piping-motion.mp4">修正后的对照<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/piping/piping-motion.mp4</code></span></p>
+<p>验收门槛为显示误差超过 8/255 的面积至多 1%，最大八连通二值洞和软 alpha 欠绘区分别至多 4 像素。圆形开口通过。曲线嵌边超过显示面积和软欠绘门槛。三条登记截面的边缘位置与作者层相符，合成画面的抗锯齿仍能看出差异。两案的完整作者文件与 Studio 导入在全幅 453 × 1,218 和两个局部视窗的静止像素相同。布尔裁缺对全幅静止画面的最大影响为 1/255，补全相对缺损输入额外带来的静止像素变化为零。两件均在 Studio 面板确认，保存后在独立播放器重开、移除补全和撤销恢复。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/source-checks.json">两处来源与浏览器拒判<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/source-checks.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/button/first-score.json">圆形开口完整评分<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/button/first-score.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/piping/first-score.json">曲线嵌边完整评分<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/shared-stroke/piping/first-score.json</code></span></p>
+<h3 id="s1">额外确认两侧原属同一段<a href="#s1" class="hash" aria-label="本节链接">#</a></h3>
+<p>将一条平顺曲线画成三段时，SVG 描边的光栅结果可能有细微差别。作者可以在补全面板明确勾选“缺口两侧原属同一条三次贝塞尔曲线”。软件用相邻切线柄长度恢复三个参数区间，尝试只合并直接相邻的曲段，再用 de Casteljau 重新细分。所有控制点在后件坐标中均需落在登记采样间距的 1% 内。仍会检查轮廓和描边的遮挡、全幅静止成品，以及源节点是否已有按段索引的绑定。两侧曲线无法通过这些检查时，软件保留原稿供作者继续编辑。<span class="external" title="外部资料，网址见原文">贝塞尔细分与凸包性质</span></p>
+<p>仅对曲线嵌边追加上述确认。控制点最大偏差为 0.000314 个后件单位，登记允许 0.001833。17 个姿态的登记区域均通过三个成品门槛。原画最高显露时与修复材质的孤立颜色有亚阈值差异，平均预乘通道差为 0.000286/255。全幅静止额外变化为零，源图、去除补全、撤销和播放器重开均已复核。若检查期间更改结构确认，界面要求重新检查。角色语义、圆孔归属及曲段假设均计入局部确认来源。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/piping.svgrig.json">确认后的工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/piping.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/piping-motion.mp4">同姿态回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/piping-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/first-score.json">实测控制点、孤立材质与画面<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/patterned-kimono/confirmed-span/piping/first-score.json</code></span></p>
+<p>从仓库根目录运行。首测使用预登记求解器的提交和相同源数据，新的比较输出使用另一个目录。完整评分在任一位置超过门槛时返回非零，并保留所有位置的回放。现有记录没有真人修正用时。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_cloth_patterned.py ./衣料复测 --current
+python -B -X utf8 studio/test_cloth_patterned.py ./衣料同段复测 --current --confirm-span piping
+python -B -X utf8 studio/verify_cloth_source_stroke.py ./衣料原图检查.json
+node --test studio/test_exposure_contour.mjs studio/test_exposure_bridge.mjs</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--paint-frames--fixed--README.html"><small>上一章</small>轮廓包围框变化时固定已有材质</a><a href="../read/studio--examples--exposure-evidence--cloth--sobek-flower--README.html"><small>下一章</small>作者原稿中的双袖、花瓣与服身</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l3">额外确认两侧原属同一段</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

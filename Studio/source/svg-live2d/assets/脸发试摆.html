@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正面脸发练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f2;font:15px/1.6 system-ui;color:#183346}
+main{width:min(980px,94%);margin:5vh auto;display:grid;gap:20px;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr)}
+section,aside{padding:22px;border-radius:22px;border:1px solid #dce5e7;background:white}
+h1{font:600 27px/1.4 SimSun,serif;margin:6px 0}small{color:#26746e;font-weight:bold;letter-spacing:.1em}
+header,footer,label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#stage{background:radial-gradient(#d8e1e5 .9px,transparent .9px) center/18px 18px;overflow:hidden;touch-action:none;margin-top:12px;cursor:crosshair}
+svg{display:block;width:100%;max-height:56vh}
+button,a,.file{color:#123443;border-radius:9px;padding:8px 12px;cursor:pointer;background:#e8f2ef;border:none;font:inherit}
+a,button[aria-pressed=true]{background:#175b60;color:#fff;text-decoration:none}
+#file{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:2px solid}label{font-weight:600}
+input[type=range]{width:100%;accent-color:#276a6b;margin:6px 0 13px}output{font:600 14px monospace;color:#26746e}
+aside header{margin:0 0 16px}p{margin:.7em 0;color:#5d727c;font-size:14px}#error{color:#a43e38}
+@media(max-width:734px){main{grid-template-columns:1fr;margin:12px auto}section,aside{padding:14px}}
+</style>
+<main><section>
+<header><div><small>SVG LIVE2D　/　正面绑定</small><h1 id="title"></h1></div><label class="file">载入设计<input type="file" id="file" accept=".json"></label></header>
+<div role="alert" id="error"></div>
+<div id="stage"></div>
+<p>在脸上移动指针调整视线和转头。快速换向后，观察刘海和鬓发怎样跟上。停止后没有持续风摆。</p>
+<footer><button id="follow" aria-pressed="true">指针跟随</button><button id="blinkOnce">眨眼</button><a id="download" href="#" download="脸发.svg">保存这一帧</a></footer>
+</section>
+<aside><header><b>分通道试摆</b><button id="reset">复位</button></header><div id="controls"></div>
+<p>先锁住转头检查眼皮，再试视线极值、闭眼、窄圆口和微笑。滑杆单位都是百分比。</p></aside></main>
+<script type="importmap">IMPORTDATA</script>
+<script id="config" type="application/json">CONFIGDATA</script>
+<script type="module">CONTROLLER</script></html>

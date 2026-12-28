@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>给分层机械臂装一张网格，半秒碰到十字 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-groups.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>给分层机械臂装一张网格，半秒碰到十字</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-groups.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-groups.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">一笔完成</a><a href="#s2" class="l2">实测</a></details><div class="prose"><p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/ai-groups.png" alt="肩章、袖身和手掌共用一张网格，半秒时手腕落在原稿十字处"></p>
+<p><a class="asset" href="../../Studio/source/studio/examples/ai-arm.svgrig.json" target="_blank" rel="noopener">原画工程</a>的肩章底下有两个没名字的圆。先用分件图确认深蓝外圈和青色内盘，把它们包成 <code>badge</code>，再与袖子、手掌一起包成 <code>limb</code>。当手腕移到目标点时，高光、轮廓和手掌跟着同一张网格运动。上方的轮毂 <code>hub</code> 留在原处。</p>
+<h2 id="s1">一笔完成<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>已有 ID 时，给原来的 <code>do</code> 请求增加 <code>&quot;groups&quot;:{&quot;limb&quot;:[&quot;sleeve&quot;,&quot;hand&quot;]}</code>，同批可直接用 <code>limb</code> 做 <code>rig.targets</code> 或 <code>pin.target</code>。有匿名绘片时，用 <code>find</code> 返回的修订号、父组、元素地址和标签做 <code>identify</code>。本例的两次编组写为</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;groups&quot;:{&quot;badge&quot;:[&quot;rim&quot;,&quot;disk&quot;],&quot;limb&quot;:[&quot;badge&quot;,&quot;sleeve&quot;,&quot;hand&quot;]}}</code></pre></section>
+<ul>
+<li><code>groups</code> 在 <code>identify</code> 之后、<code>rig</code> 和 <code>pin</code> 之前执行。后组可用已建的前组。按对象键序执行，组名宜用字母开头，纯数字键可能先被排序。</li>
+<li>每组选择连续的同级元素。即使成员列表反写，仍按原画次序绘制。组的父层及其变换不变。若有依赖父子结构的 CSS 选择器，检查校样里的颜色和轮廓。参考 <span class="external" title="外部资料，网址见原文">MDN 的 SVG 分组说明</span>。</li>
+<li>回执若在 <code>groups.limb</code> 报错，先核对该组的层级、缺失成员及中间的绘片。不能跨层或自动越过其它绘片。需要拆成多组时可另用 <code>ops</code> 的 <code>group</code> 和 <code>splitRuns:true</code>。原来的 <code>ops</code> 仍晚于装骨。</li>
+<li>在 <code>studio</code> 目录用 <code>node cli.mjs ai help --find 编组</code> 可查完整配方。在仓库根目录运行下列 PowerShell 7.4 及以上版本命令，先核对匿名层和试算结果，再写入新的输出目录。</li>
+</ul>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference=&#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference=$true
+New-Item -ItemType Directory .out/next/spine26/arm-lesson | Out-Null
+Push-Location .out/next/spine26/arm-lesson
+$file=&#x27;../../../../studio/examples/ai-arm.svgrig.json&#x27;
+$cli=&#x27;../../../../studio/cli.mjs&#x27;
+node $cli ai $file find &#x27;{&quot;parts&quot;:&quot;armature&quot;}&#x27;
+node $cli ai $file find &#x27;{&quot;parts&quot;:&quot;armature&quot;,&quot;unnamed&quot;:true}&#x27; --sheet parts.png --brief
+$request=(node $cli ai help group example | ConvertFrom-Json).example | ConvertTo-Json -Compress -Depth 10
+$request | node $cli ai $file do - --brief
+$request | node $cli ai $file do - --brief --sheet bend.png --out rigged-arm.json
+node $cli undo rigged-arm.json
+node $cli redo rigged-arm.json
+Pop-Location</code></pre></section>
+<p>看 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-group-parts.png" target="_blank" rel="noopener">分件图</a> 的 00、01 对应肩章外圈和内盘，<code>bend.png</code> 比较静止、过渡和半秒触点。另存后 9 条原生命令占 1 个历史位置，重开撤销到 0，再重做到 1。修订号依次为 1、2、3。</p>
+<h2 id="s2">实测<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 运行 <code>node --test test_ai_groups.mjs</code>，检查原生分步与同批的源图、骨骼和动画，另验祖先旋转、镜像、非均匀缩放、挂点、拒写和回滚。两骨控制一张 9×3 网格，共 40 个顶点。用原生 SDK 每秒 60 次检查 0 至 1 秒，含末端共 61 个时刻，手腕到目标的最大距离小于 0.0000001 个画布单位。</p>
+<p>本机用离线软件浏览器对 180×120 的原图与透明描边副本分别检查上述 61 个时刻。副本移除纸底，肩章外圈、袖身及手掌的首层轮廓加 3 单位圆角描边。原先分两次写入与同批写入的全部 122 对画面，RGBA 逐通道相同。副本静止时的可见像素在原画、编组和绑定后均为 3,723。0 秒到半秒，原工程有 3,426 像素变化，描边副本有 4,086 像素变化。以上只涵盖这两份画面和取样时刻。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>已知部件后的写入操作</th>
+  <th class="numeric">调用</th>
+  <th class="numeric">输入 / 回执 UTF-8 字节</th>
+  <th class="numeric">输入 / 回执词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>机械臂先命名和编组，再装骨</td>
+  <td class="numeric">2</td>
+  <td class="numeric">568 / 179</td>
+  <td class="numeric">187 / 57</td>
+</tr>
+<tr>
+  <td>机械臂同批</td>
+  <td class="numeric">1</td>
+  <td class="numeric">432 / 112</td>
+  <td class="numeric">148 / 36</td>
+</tr>
+<tr>
+  <td>本机八件前臂先编组，再装骨</td>
+  <td class="numeric">2</td>
+  <td class="numeric">409 / 180</td>
+  <td class="numeric">132 / 57</td>
+</tr>
+<tr>
+  <td>本机八件前臂同批</td>
+  <td class="numeric">1</td>
+  <td class="numeric">303 / 113</td>
+  <td class="numeric">101 / 36</td>
+</tr>
+</tbody>
+</table></div>
+<p>用 <code>o200k_base</code> 分别统计实际命令和去掉首尾空白的标准输出。命令以 <code>node ../../../../studio/cli.mjs ai</code> 开始，使用短文件名、紧凑 JSON、<code>--brief --out</code>，不计 shell 引号、分件图、试算和图片。八件前臂只在本机做独立数值对照，原画、绑定及动画与分步相同，129 个检查时刻通过。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-gradient-template.html"><small>上一章</small>只改小鸮左上眼睑的光向</a><a href="../read/studio--examples--ai-help-visit.html"><small>下一章</small>一次查几个制作步骤</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一笔完成</a><a href="#s2" class="l2">实测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

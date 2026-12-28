@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从分层正面稿制作九格转头 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--五官模板.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>从分层正面稿制作九格转头</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E4%BA%94%E5%AE%98%E6%A8%A1%E6%9D%BF.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/五官模板.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">先检查层次</a><a href="#s2" class="l2">试摆与提交</a><a href="#s3" class="l2">单格校对</a><a href="#s4" class="l2">复测</a></details><div class="prose"><p>用“星岚”的起始工程练习。打开右侧「五官模板 · 分层转头」，也可以在工具搜索中输入“五官”。起始稿已有眨眼、视线、微笑、四路口形和耳坠摆动。转头由本次绑定生成。成品工程中可以继续修改每个格点。</p>
+<h2 id="s1">先检查层次<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>需要一个脸廓基准。脸、眉、眼组、鼻、嘴、耳朵、前后发和配饰可以是 SVG 分组、独立路径或嵌入图层。会用完整的图层名建议部位，支持左右前后缀和导入 PSD 的原图层名称。工具不从单层图像中自动拆出五官。</li>
+<li>列表左侧是对象 ID，中间是部位，右侧是深度。深度以半张脸宽为 1，正值靠近镜头。鼻尖通常比耳朵靠前，后发可以用负值。按层点选清单，在「补充图层」中按「取选中」再选部位、加入。眼白、眼珠和眼睑已有共同父组时，优先移动整个眼组。</li>
+<li>下颌可选。把有脸部底色的图元设为下颌，眉眼等放在它的外面。下颌跟随脸廓，并在偏下和中线附近逐渐增加形变。已有网格保留，缺少时新建 6 × 6 的控制笼。网格点可在「参数形状、骨骼与附件」的控制笼里继续编辑。</li>
+<li>核对“左右参数”和“俯仰参数”。新轴使用 -1、0、1。已有轴沿用最小值、默认正面值和最大值，需要正面值在两端之间。循环轴、同名冲突、同图层已存在同轴关键形等会提示处理。已有父级视角、骨驱动时先检查是否重复驱动。</li>
+</ol>
+<h2 id="s2">试摆与提交<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>默认左右 24°、俯仰 15°。正数对应画面向右和向下，负数反向。可以指定画幅中的转头中心。每个方向的幅度限制在 45° 以内，不允许零值。</li>
+<li>点「试摆」后拖九宫格，检查两侧眼睛、嘴角、下巴边界、耳饰与发际线。只试摆时不写入工程。按「还原」退出，或按「生成九宫格」一次提交参数、必要的下颌网格与关键形。撤销可整批退回。</li>
+<li>五个轴向姿态来自同一透视设置。工具先扣除父部件已经贡献的移动，在各自局部空间拟合位置、旋转与双轴缩放。对角姿态把两条轴的改变量加到共同的正面姿态上，写为普通双参数关键形。示例 16 层共 144 格。</li>
+<li>试摆报告显示下颌面积比例的保守下界，覆盖该关键形的连续插值。其他变形器、权重、约束和追加修形仍需在最终动作中检查。无法证明正面积时会拦截这次生成，保留原有绑定。</li>
+</ul>
+<h2 id="s3">单格校对<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>在九宫格中点选一个格子，再选择部件。可以直接填局部 X、Y 和旋转角，按「写入此格」。也可勾选「在舞台拖动部件」，拖动青色手柄。松手提交一次，Esc 取消。嵌套和镜像图层按实际屏幕方向换算。下颌网格、完全压制的形状和不能反算的局部空间请使用数值或控制点。</p>
+<p>手修格会自动保留。修改轴向格时，只有未锁定的自动四角会重算。手修后要恢复原有规则，可按「此格恢复自动」。自动格可以锁定，再次按键解锁。修改角度或深度后，先试摆再生成，检查报告的保留数量。已绑定部件旁的 × 会解除该层的转头关键形，可以撤销，其他独立表情、参数与蒙皮保留。</p>
+<p>这套方法适合分层正面稿的有限角度表演。侧脸、背面、隐蔽部位及特别大的视角变化需要补画或另做视角。五官生成器只在编辑器中执行。成品播放、图集、分场和直播均使用 Studio 自身的关键形与网格。</p>
+<h2 id="s4">复测<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test test_face_forms.mjs test_studio_tracks.mjs test_modeling_form_grid.mjs
+python -X utf8 -m unittest test_face_forms_browser test_expression_browser</code></pre></section>
+<p>可对照 <span class="external" title="外部资料，网址见原文">Cubism 的四角合成工作流</span> 与 <span class="external" title="外部资料，网址见原文">面部自动生成工作流</span>。模板和播放器不需要安装 Cubism 或 Spine。</p>
+</div><footer class="prevnext"><a href="../read/studio--互动制作.html"><small>上一章</small>互动制作</a><a href="../read/studio--分层PSD.html"><small>下一章</small>分层 PSD 与绑定复用</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先检查层次</a><a href="#s2" class="l2">试摆与提交</a><a href="#s3" class="l2">单格校对</a><a href="#s4" class="l2">复测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

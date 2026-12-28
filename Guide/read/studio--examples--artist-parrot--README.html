@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>枝头侧听 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-parrot--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>枝头侧听</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-parrot/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-parrot/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">复跑</a><a href="#s2" class="l2">怎样做出取舍</a><a href="#s3" class="l2">用量与验收范围</a><a href="#s4" class="l2">循环复核</a></details><div class="prose"><p>制作 AI 拿到的是一张陌生原画和一句委托。j4p4n 于 2018 年发布了 <span class="external" title="外部资料，网址见原文">Parrot Colour</span>，采用 <span class="external" title="外部资料，网址见原文">Openclipart 的 CC0 许可</span>。原文件在交给制作 AI 前已锁定。没有参考成片、现成绑定、人工选区或代画关键帧。这个案例检验 AI 能否用 Studio 做完一件作品。没有测试独立语义算法的自动识别率。</p>
+<blockquote>
+<p>让栖在枝头的鹦鹉听见近处一声轻响，先警觉地看一眼，接着歪头确认，略收翅，尾羽慢半拍稳住，最后恢复安静。脚稳稳扣在原来的枝上，别让整棵枝跟着头晃。保留原画的笔触和层次，做成约 4 秒的无声自然循环。</p>
+</blockquote>
+<h2 id="s1">复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7 执行。把<span class="external" title="外部资料，网址见原文">原始 SVG</span> 另存为新目录中的 <code>source.svg</code>。配方只适配下列哈希的稿件。导出沿用 <a href="studio--AI制作.html#top">Studio 环境</a>，无需摄像头或麦克风。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$cli = (Resolve-Path studio/cli.mjs).Path
+$case = (Resolve-Path studio/examples/artist-parrot).Path
+Set-Location -LiteralPath &#x27;替换为含有 source.svg 的新工作目录&#x27;
+if ((Get-FileHash source.svg).Hash -ne &#x27;741ec355536c1eba84a3d8e099b766eec5e07d5ba4695de42bea27f160090f4a&#x27;) { throw &#x27;原稿与已核验的版本不同&#x27; }
+Copy-Item -LiteralPath &quot;$case/pose.json&quot;,&quot;$case/detail.json&quot;,&quot;$case/audit.json&quot; -Destination .
+node $cli ai source.svg do pose.json --out first.json --brief
+node $cli ai first.json do detail.json --out parrot.svgrig.json --html edit.html --player play.html --sheet compare.png --audit (Get-Content -Raw audit.json) --report audit-result.json --brief</code></pre></section>
+<p>打开 <code>edit.html</code> 试一次撤销和重做。第一步建立可继续调的主表演，第二步修翅、呼吸和眼神。<code>play.html</code> 独立播放。<code>compare.png</code> 按相同秒数比较两次提交。另存一张终稿姿态图和无音轨 MP4 可继续执行下列命令。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai parrot.svgrig.json see &#x27;{&quot;times&quot;:[0,0.48,1.17,1.73,1.94,2.6]}&#x27; --sheet poses.png --brief
+node $cli export-media parrot.svgrig.json studio.mp4 --width 1152 --fps 60 --supersample 2 --progress studio.progress.json
+ffmpeg -v error -i studio.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart parrot.mp4</code></pre></section>
+<p>官方 MP4 的默认 H.264 编码在首尾留下轻微亮度差。要使用同一套表演和超采样，减少编码带来的循环变化，可以从原生序列再做一版。FFmpeg 在首末两帧使用帧内编码，曲线、帧数和时刻不变。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli export-media parrot.svgrig.json prints.zip --width 1152 --fps 60 --supersample 2 --progress prints.progress.json
+Expand-Archive -LiteralPath prints.zip -DestinationPath prints
+ffmpeg -v error -framerate 60 -start_number 1 -i &quot;prints/frame-%06d.png&quot; -f lavfi -i &quot;color=white:s=1152x1980:r=60&quot; -filter_complex &quot;[1:v][0:v]overlay=shortest=1:format=auto,format=yuv420p[v]&quot; -map &quot;[v]&quot; -c:v libx264 -preset medium -qp 12 -bf 0 -g 240 -force_key_frames &#x27;expr:eq(n,239)&#x27; -an -movflags +faststart master.mp4</code></pre></section>
+<h2 id="s2">怎样做出取舍<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>用 <code>ai source.svg see --sheet original.png</code> 看整幅，<code>find</code> 只查 <code>[34,0,56,48]</code>。眼圈、喙和胸羽能在原画里看清，17 个路径里的 6 个大复合路径却横跨鸟和树枝。按色层旋转会带走枝叶。保留原画及绘制顺序，给 <code>g8078</code> 建一个 25 × 32 的局部加密网格，七个参数共同变形原生曲线。这里用不到人工分层、外部贴图、骨链或语义分类器。</li>
+<li><code>pose.json</code> 里两个转头形共用 <code>[53,14]</code> 附近的作用中心。第一版喙尖在笔刷边缘拖长，改为让眼圈和喙处在转动区内，在下颚补一次连续变形。颈后留过渡，避免把肩和枝梢带走。两次极值翻面由试算拦截。重排网格，另在画外平顺边缘后重新试算。</li>
+<li><code>detail.json</code> 只替换呼吸和收翅形，再加眼周聚焦。第 0.29 秒眼周先动，第 0.34 秒抬头，第 0.48 秒警觉，第 1.17 秒侧听。收翅在 1.73 秒最深，长尾在 1.94 秒跟到，2.60 秒有小幅回摆。快转后短暂停住的节奏参考<span class="external" title="外部资料，网址见原文">牡丹鹦鹉眼头运动研究</span>，时间、角度均为本稿的表演选择。</li>
+<li><code>audit.json</code> 把 32 个原画点与固定位置对照，覆盖爪、树枝、花叶及翼尾交界。初查误把原画点当局部点，静止误差就达 106.998。改按局部点和原画点四列复测，1.73 秒的 <code>perch13</code> 和 <code>perch16</code> 超过 0.015。一次局部调整让后者更差。把网格边界移到翼尖和树枝之间后仍有 <code>perch13</code> 超限，再改翼尖、肩部的作用区，最后用 <code>space:&quot;svg&quot;</code> 按同样的原画点和容差复核。遇到异常可用 <code>ai audit-result.json issues</code> 查分组和峰值。保留零秒、重叠、极值、回程及重开校样，再看全片。</li>
+<li>一次撤销可以回看原网格上的收翅和眼神变化。<code>first.json</code> 已包含此前解决喙形、网格翻面和尾羽弯折的经验。两条复跑命令只度量重建成本。初次制作还包含读图与局部判断、试错和看图。<a class="asset" href="../../Studio/source/studio/examples/artist-parrot/evidence.json" target="_blank" rel="noopener">验证与用量</a>把探索、复跑、交付和附加检查分开记账。</li>
+</ol>
+<h2 id="s3">用量与验收范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>按 <code>o200k_base</code> 实测，探索含试片共 23 次 Studio 调用。命令 3,279 个词元，配方 4,171，回执 4,132，合计 11,582。复跑两次分别建稿和局部返修，命令 336、配方 1,348、回执 197，合计 1,881。该口径不含读图、源码和文档查询、外部 QA 脚本、网页、对话与模型推理。复跑不需要外部建模脚本。</p>
+<p>四秒循环含 7 个可编辑参数、68 个键和两次可撤销提交。17 条路径的 ID、顺序和 <code>d</code> 数据都与原稿相同。Studio 按每秒 60 次并补关键时刻，共查 278 个时刻和 8,896 个点次。固定点最大偏移低于 0.0005 个原画单位。网格检查和接触测量只能覆盖指定问题。喙形、眼圈、翼缘与枝叶的遮挡另看同帧校样。七张播放器截帧中，前后爪各自局部相对静止稿的最大平均通道差为 0.0063 和 0.0022 以内，右下树枝局部为 0.034 以内，均按 0 至 255 计。尽管固定点稳定，运动中局部像素仍有差异。</p>
+<p>在 960 × 1650 透明底下，原 SVG 由 Chrome 独立绘制，与 Studio 导出的零秒 PNG 按预乘 RGBA 对照，变化像素为 0。白底播放器与透明底直接比较会把背景算成差异。离线编辑页实点保存、撤销、重做，再退回第一步并载入刚下载的文件。重开后第 1.73 秒与独立播放器相同。首尾和乱序复看也均为 0 像素差。测试机禁用 GPU 的无头浏览器在 4.893 秒观察到 69 次播放时钟更新，跨循环两次。这个数值不能代表其他设备的帧率。交付的视频按固定 60 fps 逐帧导出。</p>
+<h2 id="s4">循环复核<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>以工具输出的 240 帧透明 PNG 核对秒数并在白底上分别比较两版编码。第一版 <code>parrot.mp4</code> 的首末两帧平均亮度差为 0.181，占全片最大相邻帧差的 21.2%，没有满足本案例另设的 8% 试验条件。保留第一版，使用相同 PNG 时刻和尺寸重编码得到 <code>master.mp4</code>。平均亮度差降到 0.0323，比值 3.84%，首末 SSIM 0.999894。终稿对原序列逐帧的 SSIM 平均值是 0.999514，最低 0.999439。比较按 FFmpeg 合成的白底 YUV 4:2:0 计算，文件为 H.264、无音轨，1152 × 1980，整 4 秒。</p>
+<p>从解码帧测量局部暗色像素的重心位移，翼尖区在 1.733 秒到达峰值，尾梢在 1.933 秒到达峰值。取样范围固定，结果只用于核对拍点。播放器的末点 4 秒与零秒相同。视频采用前闭后开的区间，末帧在 239/60 秒，没有追加重复帧。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-owl--beats.html"><small>上一章</small>同一场戏，按帧写拍点</a><a href="../read/studio--examples--artist-portrait--README.html"><small>下一章</small>听见了 · 一条复合路径的表演</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">复跑</a><a href="#s2" class="l2">怎样做出取舍</a><a href="#s3" class="l2">用量与验收范围</a><a href="#s4" class="l2">循环复核</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

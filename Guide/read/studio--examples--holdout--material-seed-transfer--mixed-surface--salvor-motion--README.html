@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>《Ballerina》同一绘片上的脸和颈胸 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--material-seed-transfer--mixed-surface--salvor-motion--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>《Ballerina》同一绘片上的脸和颈胸</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>salvor 的原稿将粉色脸、细颈和胸口绘在同一条闭合路径 <code>path2999</code> 上。按原登记的 559 × 640 白底相机拾取，这九个原画标点属于同一个 5,741 像素连通区。此次测试研究绑定后能否移动脸并保护躯干。此前材质首测使用的四个种子、腰间布结动作和成绩另行保留。<span class="external" title="外部资料，网址见原文">原作者与 CC0 原图</span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/salvor/reference.json">原始标注<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/salvor/reference.json</code></span></p>
+<p>Codex 在观察静止原图后指定了颈根轴、刚性脸部范围、26 像素过渡、五个随动脸点和三个颈胸保护点。上颈第四点单独观测。动作、相机、区域与门槛在回放前登记于提交 <code>e525923</code>。以上均为任务设定，原作者没有提供隐藏几何或运动权重真值。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/protocol.json">冻结协议<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/protocol.json</code></span></p>
+<p>两份工程共用原 SVG、两骨层级、侧倾参数、线性时间轨及 10 个头发和五官原件的刚性绑定。A 把整件粉色皮肤绑定到头骨，B 通过 Studio 的“同一绘片的独立局部运动”给它生成 36 顶点、50 三角形的可编辑权重。两者均绕同一颈根，从中立经过 +8°、中立、−8° 回到中立，用时 2 秒。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/editable.zip">完整工程压缩包<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/editable.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/face-neck.png">双向极限对照<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/face-neck.png</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>25 帧、同角度同相机</th>
+  <th class="numeric">A 整片</th>
+  <th class="numeric">B 局部</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五个脸点相对独立刚性旋转的最大误差，登记像素</td>
+  <td class="numeric">0.00003</td>
+  <td class="numeric">&lt;0.00001</td>
+</tr>
+<tr>
+  <td>最大脸点位移，登记像素</td>
+  <td class="numeric">13.855</td>
+  <td class="numeric">13.855</td>
+</tr>
+<tr>
+  <td>三个颈胸保护点最大位移，登记像素</td>
+  <td class="numeric">8.204</td>
+  <td class="numeric">&lt;0.00001</td>
+</tr>
+<tr>
+  <td>上颈过渡点最大位移，登记像素</td>
+  <td class="numeric">2.309</td>
+  <td class="numeric">4.105</td>
+</tr>
+<tr>
+  <td>胸口区域与静止原画对照通过帧数</td>
+  <td class="numeric">3/25</td>
+  <td class="numeric">25/25</td>
+</tr>
+<tr>
+  <td>第 205 行至全幅底边与静止原画对照通过帧数</td>
+  <td class="numeric">3/25</td>
+  <td class="numeric">25/25</td>
+</tr>
+<tr>
+  <td>脸部区域与原生 SVG 独立旋转对照通过帧数</td>
+  <td class="numeric">19/25</td>
+  <td class="numeric">19/25</td>
+</tr>
+</tbody>
+</table></div>
+<p>固定区域的阈值是任何 RGB 通道差值超过 8 的像素为零。B 的胸口、下半幅最大差值均为 2。A 的胸口最多 93 个像素超限，下半幅最多 204 个。B 的上颈点在过渡带内偏移 4.105 像素，25 次求值均未检出翻折。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/results.json">逐帧坐标误差与像素数据<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/results.json</code></span></p>
+<p>脸部仍有 6 帧未通过独立原生旋转的像素门槛，最多 8 个像素超限，最大通道差值 51。A 与 B 在同一脸部区域互比时 25 帧最大差值为 2，六帧偏差的确切来源待定位。静止原稿、两份工程各自的首尾帧逐像素一致。B 的编辑器预览、应用、撤销、重做、保存及重新打开已执行，重开后的源 SVG、绑定、动画和历史恢复。其 +8° 独立 SVG 与播放器像素一致。以上范围仅覆盖这一幅图和登记动作，真人修正用时尚无记录。</p>
+<p>从仓库根目录执行下列命令可重新生成证据。若只需试玩，可解压已附工程，用下面的第二、三条命令生成离线编辑器和播放器。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_mixed_face_neck.py
+node studio/cli.mjs pack local.svgrig.json editor.html editor
+node studio/cli.mjs pack local.svgrig.json player.html player</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--material-seed-transfer--mixed-surface--point-review--README.html"><small>上一章</small>在一条原生路径上确认不同材质</a><a href="../read/studio--examples--holdout--native-order-2--README.html"><small>下一章</small>独立作者的原生遮挡预登记</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

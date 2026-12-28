@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>落笔与配色 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-skin-wash--references--落笔与配色.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>落笔与配色</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-skin-wash/references/%E8%90%BD%E7%AC%94%E4%B8%8E%E9%85%8D%E8%89%B2.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-skin-wash/references/落笔与配色.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">从原画取三种信息</a><a href="#s2" class="l2">一处一处地画</a><a href="#s3" class="l2">让颜色轻而清楚</a><a href="#s4" class="l2">看偏差再下笔</a></details><div class="prose"><h2 id="s1">从原画取三种信息<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>取样前先关掉动作灯、投影、轮廓光和环境特效。在同一部位找一块干净的基底、一条转折带、一块需要保留的亮面。原画有既定红润程度时优先匹配原画。</li>
+<li>顺着骨架标出关节中心和远端方向。横跨关节量两侧皮肤之间的半宽。按角色本人的左右判断内外侧，翻掌时重新核对甲面。肌肉取两端附着方向、肌腹最大宽度和转折位置。</li>
+<li>轮廓明显错位时先定位网格或骨轴问题。用户只委托上色时保留原几何，并单独说明色层解决不了的轮廓问题。</li>
+</ul>
+<h2 id="s2">一处一处地画<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>部位</th>
+  <th>暖色放在哪里</th>
+  <th>留白与运动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>膝盖正面</td>
+  <td>沿髌骨下缘左右各画一笔短斜面，离中线约半个膝半宽，向下略收，轻重略有差别</td>
+  <td>髌骨正中和下方纵向亮带保持肤色。弯曲时两笔顺骨面移动</td>
+</tr>
+<tr>
+  <td>膝侧和膝窝</td>
+  <td>外侧只留一小段过渡，后侧用微斜、短而扁的横向色带</td>
+  <td>屈膝后窝内稍集中，正面那两笔转到背面时消失</td>
+</tr>
+<tr>
+  <td>肘窝</td>
+  <td>沿前臂方向画浅弧，内折处略重，两端收空</td>
+  <td>屈肘时色带收窄，伸直时松开。不要画横贯胳膊的一条深线</td>
+</tr>
+<tr>
+  <td>肘尖</td>
+  <td>沿鹰嘴两侧铺开，外侧柔和退色</td>
+  <td>骨尖中央保留亮面。转向肘窝时看不到背侧那一对色带</td>
+</tr>
+<tr>
+  <td>指间关节</td>
+  <td>拇指 IP 一处，其余四指每指 PIP、DIP 各一处。先画柔和底晕，再压窄折面</td>
+  <td>每手九个锚点。DIP 的色阶权重乘 0.69。掌面较轻，甲面、指缝、五个指根和掌心不染</td>
+</tr>
+<tr>
+  <td>锁骨、胸廓</td>
+  <td>颈根两侧短笔过渡，锁骨顺肩线画低弧，胸廓下缘沿弧度加重，肋弓再放轻</td>
+  <td>保住上方亮面和胸骨附近的空气感。避免整圈描边和左右两块圆斑</td>
+</tr>
+<tr>
+  <td>肩背、腰腹</td>
+  <td>肩胛内缘顺骨面短斜，脊沟窄而长，腹中线断开，髂部随骨盆斜向收束</td>
+  <td>保留两侧大块底色，正反面分开。前屈或提肩时让色带跟随曲面</td>
+</tr>
+<tr>
+  <td>上臂、前臂、大腿、小腿的扩展画法</td>
+  <td>选三角肌止点、前臂肌群转折、股四头肌近膝端或腓肠肌下缘的一两段短弧。先标走向，再画宽度</td>
+  <td>肌腹中段留亮，左右不要画成管壁。只画参考中看得出的转折。这些是迁移建议，平面示例提供手臂</td>
+</tr>
+</tbody>
+</table></div>
+<p>IP 为拇指指间关节，PIP 与 DIP 分别为近端、远端指间关节。MCP 位于手指与掌部连接处。不要用指根替代指间关节。</p>
+<h2 id="s3">让颜色轻而清楚<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>V28 材质</th>
+  <th>色值</th>
+  <th class="numeric">每层填充透明度</th>
+  <th class="numeric">6 层累计覆盖</th>
+  <th class="numeric">14 层累计上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>肘、膝、指间</td>
+  <td><code>#ec797e</code></td>
+  <td class="numeric">0.0235</td>
+  <td class="numeric">13.3%</td>
+  <td class="numeric">28.3%</td>
+</tr>
+<tr>
+  <td>躯干皮肤</td>
+  <td><code>#ec796f</code></td>
+  <td class="numeric">0.037</td>
+  <td class="numeric">20.2%</td>
+  <td class="numeric">41.0%</td>
+</tr>
+<tr>
+  <td>衣料张力</td>
+  <td><code>#8c7aa6</code></td>
+  <td class="numeric">0.026</td>
+  <td class="numeric">14.6%</td>
+  <td class="numeric">30.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上是配合白羽肤色 <code>#fff0e4</code> 的起点。每处先铺宽浅底色，再放一条较窄的转折，最后把中间凸面和两端擦回肤色。上色时把弧线当作引导，成稿只保留闭合色面。平面肌肉弧可从 3 至 5 阶开始，回到角色正常显示高度判断。</p>
+<p>在同一像素叠加 n 片同色、每片填充透明度 a，普通 source-over 的覆盖量为 <code>1-(1-a)^n</code>。上限只用于估算。调整强度 g 时使用 <code>1-(1-a)^g</code> 作为新的单层值。保留每条路径继承的 <code>fill-opacity</code>。整组 <code>opacity</code> 会先合成子图，再降低组透明度，结果不同。</p>
+<p>换肤色先在目标底色上试 3、6、9 阶样片，选择接近原画的暖色和强度。要拟合原画时，用同一色彩空间中的基底 B、目标 T、候选颜料 P 估算覆盖量 <code>q = clamp(dot(T-B,P-B)/dot(P-B,P-B),0,1)</code>，再由 <code>n = log(1-q)/log(1-a)</code> 取最近色阶。若 P 与 B 接近、q 接近 1 或明显偏色，换颜料重新看实图。深肤色优先保住原明度和色相关系，避免固定粉白提亮。</p>
+<h2 id="s4">看偏差再下笔<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>像瘀伤或贴纸时，先移出中央亮面、收短两端，再减轻峰值。不要给整片肢体加红。</li>
+<li>关节读不出时，关掉底稿看落点，确认正反面、遮挡和实际显示尺寸。位置正确后再加强内折或两翼，保留外缘的柔和过渡。</li>
+<li>像油亮塑料时，检查是否额外点了白高光、全局渐变或完整暗环。白羽基准只叠局部色面。</li>
+<li>转动时闪烁或漂移，检查指段归属、关节轴翻向和层编号。固定采样间距与局部坐标，避免逐帧随机改变色标或在屏幕上追点。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/svg-live2d-skin-wash--references--检索指南.html"><small>上一章</small>关节与肤色 · 检索指南</a><a href="../read/svg-live2d-torso--references--命令与验收.html"><small>下一章</small>复建和交付</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从原画取三种信息</a><a href="#s2" class="l2">一处一处地画</a><a href="#s3" class="l2">让颜色轻而清楚</a><a href="#s4" class="l2">看偏差再下笔</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

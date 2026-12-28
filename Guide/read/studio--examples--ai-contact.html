@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>用接触点修一段动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-contact.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>用接触点修一段动作</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-contact.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-contact.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">脚跟贴着踏板，身体仍在移动</a><a href="#s2" class="l2">改稿后，掌心没有握住移动把手</a><a href="#s3" class="l2">换到其他角色</a><a href="#s4" class="l2">这两次修改的实测结果</a></details><div class="prose"><p>先看脚跟贴板、掌心握把这些能明确对应的点。<code>peak</code> 是选定方向上的最大偏离，<code>time</code> 是该次取样的秒数，<code>worst</code> 与 <code>goal</code> 是当时实际点和目标的画布坐标。<code>path</code> 累计的是两者相对位移的变化量。手始终离把手 8 个单位时，<code>path</code> 可以接近零，仍需看 <code>peak</code>。</p>
+<p>从仓库根目录打开 PowerShell。以下命令生成两份<a class="asset" href="../../Studio/source/studio/examples/ai-contact-demo.mjs" download title="保存随包原件">可编辑练习稿及短请求</a>。选新目录重跑，防止覆盖之前的结果。制作校样需要 Studio 已有的 Python、Chromium 环境。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path .out/next/contact-lab/demo -Force | Out-Null
+Push-Location .out/next/contact-lab/demo
+node --input-type=module -e &quot;import {practiceContact} from &#x27;../../../../studio/examples/ai-contact-demo.mjs&#x27;;practiceContact()&quot;
+$cli = &#x27;../../../../studio/cli.mjs&#x27;</code></pre></section>
+<h2 id="s1">脚跟贴着踏板，身体仍在移动<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$feet = &#x27;{&quot;times&quot;:[0.375,0.5,0.625,0.875],&quot;region&quot;:[103,173,133,107]}&#x27;
+$feet | node $cli ai step.json see - --brief --sheet step-original.png
+node $cli ai step.json contact heel.json</code></pre></section>
+<p>看 <code>step-original.png</code> 中的金色菱形。脚跟在 0.375 秒落在菱形上角 <code>[162,252]</code>，到 0.625 秒偏到 <code>[178,246]</code>。查询 <code>heel.json</code> 用首帧画布点 <code>pick</code> 反算出骨内 <code>point:[0,64]</code>，检测到最大偏离 17.08801、滑动路程 34.17601。这个点来自原画坐标，截图像素需要先按校样返回的 <code>region</code> 换算。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;bone&quot;:&quot;front&quot;,&quot;pick&quot;:[162,252],&quot;move&quot;:&quot;hip&quot;,&quot;from&quot;:0.375,&quot;to&quot;:0.875,&quot;fps&quot;:24,&quot;fadeFrames&quot;:3}</code></pre></section>
+<p>先复现一次选错移动骨的失败。<code>rear</code> 是另一条腿，无法带动脚跟。回执定位到 <code>contact.move</code>，给出可选骨。正常工作可跳过这条。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;contact&quot;:{&quot;bone&quot;:&quot;front&quot;,&quot;pick&quot;:[162,252],&quot;move&quot;:&quot;rear&quot;,&quot;from&quot;:0.375,&quot;to&quot;:0.875,&quot;fps&quot;:24,&quot;fadeFrames&quot;:3}}&#x27; | node $cli ai step.json do - --brief --out rejected.json</code></pre></section>
+<p>这里选 <code>hip</code> 平移整条身体链。保持接触的区间为 0.375 到 0.875 秒，两侧各用 3 帧过渡，包含过渡的影响范围为 0.25 到 1 秒。<code>plant.json</code> 将前面的请求放进 <code>contact</code>，同时带上校样的时刻和画框。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai step.json do plant.json --brief --sheet step-review.png</code></pre></section>
+<p>对比 <code>step-review.png</code> 的上下两排。确认脚跟在菱形上方停稳，身体跟随自然，再保存、回读、复看。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai step.json do plant.json --brief --out planted.json --commands step-native.json --html planted.html
+&#x27;{&quot;pin&quot;:&quot;pin-1&quot;,&quot;fps&quot;:240}&#x27; | node $cli ai planted.json contact -
+$feet | node $cli ai planted.json see - --brief --compare step.json --sheet step-repeat.png</code></pre></section>
+<h2 id="s2">改稿后，掌心没有握住移动把手<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$hands = &#x27;{&quot;times&quot;:[0.75,1.5,2,3.25],&quot;region&quot;:[139,86,247,126]}&#x27;
+$hands | node $cli ai dial.json see - --brief --sheet dial-original.png
+node $cli ai dial.json contact hand.json</code></pre></section>
+<p>在钟楼原稿里，把手原画相对旧 IK 目标移动了 <code>[8,-3]</code>。<code>palm</code> 是腕骨绑定的掌心，<code>socket</code> 是 <code>lever</code> 上的新把手中心。新增挂点后原有 IK 仍指向旧点，因此偏离接近 8.544，静止与运动时都能看到。只让手臂跟过去，躯干、钟面和把手都保持原来的动作。查询请求 <code>hand.json</code> 如下。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;attachment&quot;:&quot;palm&quot;,&quot;target&quot;:&quot;socket&quot;,&quot;move&quot;:&quot;arm&quot;,&quot;from&quot;:0.75,&quot;to&quot;:3.25,&quot;fps&quot;:24,&quot;fadeFrames&quot;:6}</code></pre></section>
+<p>下面故意把目标写成掌心自身。<code>arm</code> 移动时也会带动腕骨，目标不能跟自己一起移动。这条应报 <code>contact.target</code>，不会写出失败文件。正常工作可跳过。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;contact&quot;:{&quot;attachment&quot;:&quot;palm&quot;,&quot;target&quot;:&quot;palm&quot;,&quot;move&quot;:&quot;arm&quot;,&quot;from&quot;:0.75,&quot;to&quot;:3.25,&quot;fps&quot;:24,&quot;fadeFrames&quot;:6}}&#x27; | node $cli ai dial.json do - --brief --out rejected.json
+node $cli ai dial.json do hold.json --brief --sheet dial-review.png</code></pre></section>
+<p>检查 <code>dial-review.png</code> 的金属手套是否持续盖住把手中心，尤其是 2 秒把手走到最右边时。确认后另存，复核原 IK 的 6 帧进入和退出。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai dial.json do hold.json --brief --out held.json --commands dial-native.json --html held.html
+&#x27;{&quot;pin&quot;:&quot;pin-1&quot;,&quot;fps&quot;:120}&#x27; | node $cli ai held.json contact -
+$hands | node $cli ai held.json see - --brief --compare dial.json --sheet dial-repeat.png
+Pop-Location</code></pre></section>
+<h2 id="s3">换到其他角色<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>用 <code>ai 工程 find</code> 查询 <code>bones</code>、<code>attachments</code>、<code>constraints</code>。取点可用 <code>attachment</code>，或指定 <code>bone</code> 和骨内 <code>point</code>，或给 <code>bone</code> 和选区开始时的画布 <code>pick</code>。只写 <code>bone</code> 时取骨尖。</li>
+<li><code>target</code> 可为点附件名或画布坐标。若给了 <code>reference</code> 骨，坐标按该骨的局部空间解释。不指定 <code>target</code> 时用首个取样时刻的相对位置。<code>space</code> 标出目标坐标系，<code>axis</code> 限制的是世界轴方向，可取 <code>x</code>、<code>y</code> 或 <code>xy</code>。</li>
+<li><code>move</code> 只能选接触骨自身或其运动父骨。默认移动自身。先确认这棵子树移动不会撕开关节。命令只新增一条接触约束和一条主轴混合轨，原键、原 IK 和共享片段不重写。<code>fadeFrames</code> 默认 0，严格局限在接触区间。需要过渡时再显式增加，检查回执 <code>affected</code>。</li>
+<li>保存后用回执的 <code>id</code> 作为 <code>pin</code> 复查。原约束和其动态目标键都参与检测。用首帧重新定目标会漏掉整段的恒定偏差。多次接管或图层混合时，请同时给出单段完全接触的 <code>from</code> 和 <code>to</code>。若换装或改了挂点本身，再用原来的挂点请求复查可见性与新位置。</li>
+<li>若已有支点会松动、参考骨随之移动、挂点在接触或过渡中被卸装，或后置烘焙造成超出 <code>maxError</code> 的残余偏差，试算会拒绝。默认容差为 0.000001 个画布单位。长动作超过 513 个检查时刻需分段，不能据有限时刻推断连续时间全程无误。</li>
+<li><code>--commands</code> 可省略。<code>--html</code> 便于在编辑页继续调整接触权重，也可一次撤销本次批量修改。原生计算见<a class="asset" href="../../Studio/source/studio/test_ai_contact.mjs" download title="保存随包原件">踏板和握把回归</a>，倒放、短暂卸装、套装和序列见<a class="asset" href="../../Studio/source/studio/test_ai_contact_slots.mjs" download title="保存随包原件">挂点切换回归</a>。</li>
+</ul>
+<h2 id="s4">这两次修改的实测结果<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>样本</th>
+  <th class="numeric">修改前峰差</th>
+  <th class="numeric">重开后峰差</th>
+  <th class="numeric">含画框的请求</th>
+  <th class="numeric">等价原生命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>踏板</td>
+  <td class="numeric">17.08801</td>
+  <td class="numeric">0</td>
+  <td class="numeric">66 token</td>
+  <td class="numeric">138 token</td>
+</tr>
+<tr>
+  <td>握把</td>
+  <td class="numeric">8.544004</td>
+  <td class="numeric">约 5.68 × 10⁻¹⁴</td>
+  <td class="numeric">63 token</td>
+  <td class="numeric">144 token</td>
+</tr>
+</tbody>
+</table></div>
+<p>峰差按画布单位计算。编辑页和独立播放器各查 481 个时刻，踏板支撑中 121 次、握把持续接触中 301 次，过渡中点的权重均为 0.5。支撑点即使恰好对齐，若实际混合权重仍低于 1，也会提示尚未完全接管。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-contact.json" target="_blank" rel="noopener">全部 14 次调用与失败回执</a> 包含两次刻意选错、试算、另存、重开和对照。命令与请求合计 825 token，短回执 892 token，使用 o200k_base 计数，图片另计。两例展开为原生命令再重放，工程与短请求生成的版本逐字节一致。重开校样与对应试算图也逐字节一致。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-contact-drawing.html"><small>上一章</small>让纸蝶落在会动的耳扣上</a><a href="../read/studio--examples--ai-cubism-channels.html"><small>下一章</small>把转头与耳坠摆动交接到空白工程</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">脚跟贴着踏板，身体仍在移动</a><a href="#s2" class="l2">改稿后，掌心没有握住移动把手</a><a href="#s3" class="l2">换到其他角色</a><a href="#s4" class="l2">这两次修改的实测结果</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

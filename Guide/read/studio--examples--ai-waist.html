@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>看腰线，判断裂缝，再改接缝 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-waist.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>看腰线，判断裂缝，再改接缝</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-waist.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-waist.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">准备副本</a><a href="#s2" class="l2">1. 只看问题附近</a><a href="#s3" class="l2">2. 确认受影响的部件和时刻</a><a href="#s4" class="l2">3. 保留失败，再试一个局部修正</a><a href="#s5" class="l2">4. 认可后另存并重新开图</a></details><div class="prose"><p>这个练习保留原来的三秒动作和原画。AI 根据局部图选择修改的两片衣料、哪侧多跟随、修正传到多远。工具负责配边、试摆、拒绝有问题的候选和生成对照图。</p>
+<h2 id="s1">准备副本<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录用 PowerShell 运行。使用空的练习目录。已有工程可直接使用副本，跳过样本生成。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path .out/next/waist-lab -Force | Out-Null
+Push-Location .out/next/waist-lab
+node --input-type=module -e &quot;import {seamFixture} from &#x27;../../../studio/test_modeling_seam_fixture.mjs&#x27;;import {writeFileSync} from &#x27;node:fs&#x27;;writeFileSync(&#x27;waist.json&#x27;,JSON.stringify(seamFixture()),{flag:&#x27;wx&#x27;})&quot;</code></pre></section>
+<h2 id="s2">1. 只看问题附近<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;times&quot;:[0,0.8,2.1],&quot;region&quot;:[25,28,100,57]}&#x27; | node ../../../studio/cli.mjs ai waist.json see - --brief --sheet waist-source.png</code></pre></section>
+<p>打开 <code>waist-source.png</code>。静止画面腰线相接。0.8 秒上衣左下方露出大片粉色背景，2.1 秒裙身向上盖住衣襟，右端又露出一小块背景。两种方向的问题要一起核实。</p>
+<h2 id="s3">2. 确认受影响的部件和时刻<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;region&quot;:[65,52,21,6],&quot;tag&quot;:&quot;g&quot;,&quot;detail&quot;:true}&#x27; | node ../../../studio/cli.mjs ai waist.json find -
+&#x27;{&quot;kind&quot;:&quot;tracks&quot;}&#x27; | node ../../../studio/cli.mjs ai waist.json find -
+&#x27;{&quot;times&quot;:[0,0.5,0.8,1,1.5,2,2.1,2.5,3],&quot;params&quot;:[&quot;swing&quot;]}&#x27; | node ../../../studio/cli.mjs ai waist.json sample -</code></pre></section>
+<p>腰线穿过 <code>bodice</code> 和 <code>skirt</code> 两个独立蒙皮，上衣另有 <code>arched-waist</code> 形变。<code>swing</code> 在两个问题时刻分别为 1 和 −1。静止边吻合，运动后两侧错开，先保留原动作，试着连接共同轮廓。为减少胸针附近的牵动，让上衣一侧占 60% 主导权。</p>
+<h2 id="s4">3. 保留失败，再试一个局部修正<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;weights&quot;:{&quot;strict&quot;:true,&quot;seam&quot;:{&quot;id&quot;:&quot;waist&quot;,&quot;source&quot;:&quot;bodice&quot;,&quot;target&quot;:&quot;skirt&quot;,&quot;priority&quot;:0.6}}}&#x27; | node ../../../studio/cli.mjs ai waist.json do - --brief --out bad-waist.json</code></pre></section>
+<p>这一步预期被拒绝，<code>bad-waist.json</code> 不会创建。直接拉拢边点使裙身在 1.8 秒的第 0 号面出现问题，整段累计 38 次折叠。两片衣料静止宽度都是 72，试用约三分之一宽度的影响半径，让相邻褶面共同分摊位移。把容许间隙设为 0.01 个画幅单位，回放加密至 60 fps。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$edit=&#x27;{&quot;weights&quot;:{&quot;strict&quot;:true,&quot;fps&quot;:60,&quot;seam&quot;:{&quot;id&quot;:&quot;waist&quot;,&quot;source&quot;:&quot;bodice&quot;,&quot;target&quot;:&quot;skirt&quot;,&quot;priority&quot;:0.6,&quot;radius&quot;:24,&quot;maxGap&quot;:0.01}},&quot;times&quot;:[0.8,1.8,2.1],&quot;region&quot;:[25,28,100,57]}&#x27;
+$edit | node ../../../studio/cli.mjs ai waist.json do - --brief --sheet waist-fixed-review.png</code></pre></section>
+<p>检查 <code>waist-fixed-review.png</code>。上排是原稿，下排是候选。在 0.8 秒看左侧，在 1.8 秒看首个问题面附近的褶线，在 2.1 秒看胸针下面的衣襟有没有被挤掉。这里 7 个配对截点在 181 个时刻的峰值间隙从 18.08716 降至 0，未解决的折叠为 0。若仍有拉扯，可以调整半径或<a href="studio--examples--ai-weights.html#top">局部涂主导权</a>，保持检查区域和时刻不变。</p>
+<h2 id="s5">4. 认可后另存并重新开图<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$edit | node ../../../studio/cli.mjs ai waist.json do - --brief --out waist-fixed.json
+&#x27;{&quot;times&quot;:[0.8,1.8,2.1],&quot;region&quot;:[25,28,100,57]}&#x27; | node ../../../studio/cli.mjs ai waist-fixed.json see - --brief --compare waist.json --sheet waist-reopen.png
+Pop-Location</code></pre></section>
+<p>本次重开的图与试算图逐字节相同。另以 120 fps 回读 361 个时刻，间隙和未解决折叠均为 0，原画及动画数据未变，一次撤销恢复原绑定。以上八次 CLI 调用包含一次明确失败。命令和请求共 1267 个 UTF-8 字节，按 <code>o200k_base</code> 分段计 427 个文本 token，回执共 1815 字节、649 个文本 token。样本生成、图片和额外回归未计入。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-weights.json" target="_blank" rel="noopener">分步实测与限制</a></p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-visible.html"><small>上一章</small>接力杖遮住了眼睛，该改哪四帧</a><a href="../read/studio--examples--ai-wear.html"><small>下一章</small>同一把霜刃，先试三种护臂，再只改赤焰</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">准备副本</a><a href="#s2" class="l2">1. 只看问题附近</a><a href="#s3" class="l2">2. 确认受影响的部件和时刻</a><a href="#s4" class="l2">3. 保留失败，再试一个局部修正</a><a href="#s5" class="l2">4. 认可后另存并重新开图</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

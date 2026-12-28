@@ -1,0 +1,1 @@
+{"rig":{"id":"r","parent":"carrier","points":[[93,24],[93,60],[93,96],[93,132]],"targets":["silk"]},"dynamics":{"bones":"r3","count":3,"preset":"ribbon","bake":{"id":"sway","space":"local","tolerance":0.1,"layer":true}}}

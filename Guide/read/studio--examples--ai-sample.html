@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从转头动作中只读关键时刻 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-sample.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>从转头动作中只读关键时刻</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-sample.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-sample.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先找离目标最近的原键</a><a href="#s2" class="l2">一次查首尾和中间三帧</a><a href="#s3" class="l2">《听见了什么》实测</a></details><div class="prose"><p>先看校样，写下要判断的动作顺序。耳朵有没有先竖起，视线有没有先到，头和尾巴分别在哪一帧跟上。只读相关原点、方向和表情。需要看尺度、反射和剪切时再查整套矩阵。</p>
+<h2 id="s1">先找离目标最近的原键<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>返修从成片的帧号开始。下面两条命令在仓库根目录运行。搭扣的 <code>clock</code> 在第 0 帧取 0，第 30 帧取 1，原键之间是线性插值。请求第 12 帧时会返回这两个原键。要确认第 12 帧的实际姿态，再用 <code>sample</code>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help --brief find frame groups + keys guard
+&#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;q&quot;:&quot;clock&quot;,&quot;frame&quot;:12,&quot;fps&quot;:30}&#x27; | node studio/cli.mjs ai studio/examples/ai-latch.svgrig.json find -</code></pre></section>
+<p><code>frame</code> 从 0 开始计，<code>fps</code> 也可以写 <code>&quot;30000/1001&quot;</code>。指定 <code>clip</code> 后用片段局部时钟。<code>frames</code> 每条轨最多列三个邻近原键，依次给出帧号、原值和插值名。事件列帧号和事件名称，按秒查询保留事件 ID。已有帧间键保留小数帧。自定义曲线用 <code>bezier</code> 标识，查实际控制柄时用 <code>at</code> 加秒数，省略 <code>frame</code> 和 <code>fps</code>。共轴表情应同时核对 <code>member</code>、<code>mode</code> 和 <code>target</code>。这些值可能还要经过映射、片段混合与物理求值。</p>
+<p>在《听见了什么》中，听声后想让两只耳朵再抖一次。按 <code>{&quot;kind&quot;:&quot;tracks&quot;,&quot;q&quot;:&quot;ear&quot;,&quot;frame&quot;:99,&quot;fps&quot;:60}</code> 查询，右耳邻近键在 88、110、115，左耳在 83、110、137。用 <code>keys.guard:[88,110]</code> 保护前后曲线。第 95 帧右耳先达到峰值，左耳慢两帧。重开后在 468 × 624 下看完整的 313 个时刻，默认通道阈值 4，允许变动的第 89 到 109 帧之外没有检出改动。第 96 帧变化最多，5,451 个像素。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>相同目标的三次查询</th>
+  <th class="numeric">请求 JSON 词元</th>
+  <th class="numeric">回执词元</th>
+  <th class="numeric">结果轨数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原先 <code>at:1.65</code>，<code>ear</code> 还误命中 <code>linear</code></td>
+  <td class="numeric">15</td>
+  <td class="numeric">893</td>
+  <td class="numeric">18</td>
+</tr>
+<tr>
+  <td>修订后 <code>at:1.65</code>，保留完整控制柄</td>
+  <td class="numeric">15</td>
+  <td class="numeric">320</td>
+  <td class="numeric">2</td>
+</tr>
+<tr>
+  <td>按第 99 帧取原键和插值名</td>
+  <td class="numeric">17</td>
+  <td class="numeric">116</td>
+  <td class="numeric">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>用 <code>o200k_base</code> 单独计算紧凑 JSON，不计路径、固定命令、图片和推理。六个键的时刻、值和插值类型逐项一致。按帧查询只保留曲线类型，所以不能用它反向重建控制柄。</p>
+<h2 id="s2">一次查首尾和中间三帧<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用自带的搭扣工程试跑。第二行是一个完整请求。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help --find &quot;分段读数+首尾差异&quot;
+&#x27;{&quot;fps&quot;:30,&quot;digits&quot;:5,&quot;groups&quot;:[{&quot;times&quot;:[0,30],&quot;params&quot;:[&quot;clock&quot;],&quot;bones&quot;:[&quot;fold&quot;,&quot;end&quot;],&quot;diff&quot;:true},{&quot;times&quot;:[6,15,24],&quot;x&quot;:[&quot;end&quot;],&quot;angle&quot;:[&quot;fold&quot;,&quot;end&quot;]}]}&#x27; | node studio/cli.mjs ai studio/examples/ai-latch.svgrig.json sample -</code></pre></section>
+<p>第一组比较 3 列。该例在第 30 帧到达终态，三列都有变化。第二组的第 15 帧只读 3 个数字，末骨原点横坐标 72.07845，折骨和末骨的朝向分别为 −159.44286°、−160.03441°。负角和正角跨过 ±180° 时，要先看中间姿态再判断旋转方向。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>times</code></td>
+  <td>默认主轴秒数。给 <code>fps</code> 后写从 0 起的整数帧号。保留输入顺序。可以核对精确结束时刻，导片通常不重复该帧</td>
+</tr>
+<tr>
+  <td><code>groups</code></td>
+  <td>在一次调用中分别取表。合计最多 24 个时刻，最多 16 条不同通道。只查一组时可把这一组直接写在顶层</td>
+</tr>
+<tr>
+  <td><code>params</code>、<code>sliders</code>、<code>bones</code></td>
+  <td>分别取合成参数，滑块驱动值、片段时间、比例及权重，或骨的完整六元矩阵</td>
+</tr>
+<tr>
+  <td><code>x</code>、<code>y</code>、<code>angle</code></td>
+  <td>给骨 ID 列表，取原点的横纵坐标或骨正 X 轴方向。方向按角度返回，正 X 轴缩为零时返回 <code>null</code>。父级的变换会影响实际朝向</td>
+</tr>
+<tr>
+  <td><code>space</code></td>
+  <td>默认 <code>world</code> 含显示投影，<code>solved</code> 为约束求解后、投影前。二者都与动画键写入的父骨局部角有区别</td>
+</tr>
+<tr>
+  <td><code>diff</code></td>
+  <td>给两个时刻，按输出精度比较每列。<code>compared</code> 为比较数，<code>columns</code> 和 <code>rows</code> 只列时间和变化列。若只剩时间列，选定精度下没有变化</td>
+</tr>
+<tr>
+  <td><code>digits</code></td>
+  <td>顶层统一指定 0 到 12 位小数。省略时按原数值比较。精确验收不要靠减少小数位消除差异</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">《听见了什么》实测<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>这段在本机由 lemmling 的 <span class="external" title="外部资料，网址见原文">Cartoon squirrel</span> 制作，成片为 5.2 秒、60 fps。下面的 ID 对应该演示工程。原图、动作工程和成片留在本机演示目录，离线工具包用前面的搭扣练习。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;fps&quot;: 60, &quot;digits&quot;: 5,
+  &quot;groups&quot;: [
+    {&quot;times&quot;:[0,312],&quot;params&quot;:[&quot;earR&quot;,&quot;earL&quot;,&quot;flick&quot;,&quot;lid&quot;],&quot;bones&quot;:[&quot;gaze&quot;,&quot;farGaze&quot;,&quot;neck&quot;,&quot;plume&quot;,&quot;button&quot;,&quot;acorn&quot;,&quot;planted&quot;],&quot;diff&quot;:true},
+    {&quot;times&quot;:[39,42,44,48,49],&quot;params&quot;:[&quot;earR&quot;,&quot;earL&quot;,&quot;lid&quot;],&quot;x&quot;:[&quot;farGaze&quot;],&quot;angle&quot;:[&quot;neck&quot;]},
+    {&quot;times&quot;:[70,86,115,139],&quot;angle&quot;:[&quot;neck&quot;,&quot;plume&quot;]},
+    {&quot;times&quot;:[152,166,180],&quot;params&quot;:[&quot;flick&quot;,&quot;lid&quot;]}
+  ]
+}</code></pre></section>
+<p>第 42 帧右耳已到 0.60976，头部朝向仍在 −0.25° 附近。第 49 帧瞳孔所跟骨的横坐标到 217.90351。第 70 帧头转到 7.40°，尾根仅 0.14°。第 139 帧尾根到了 6.40°，第 166 帧闭眼。起点与结束时刻比较的 11 列均未变化。还要看第 311 帧接第 0 帧时的节奏、手中橡果和脚下支撑。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>同一组判读问题</th>
+  <th class="numeric">调用</th>
+  <th class="numeric">输入词元</th>
+  <th class="numeric">回执词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原来 20 个时刻均取 4 个参数和 7 套矩阵</td>
+  <td class="numeric">1</td>
+  <td class="numeric">169</td>
+  <td class="numeric">4,019</td>
+</tr>
+<tr>
+  <td>四次分段，各取所需参数和骨矩阵</td>
+  <td class="numeric">4</td>
+  <td class="numeric">279</td>
+  <td class="numeric">1,011</td>
+</tr>
+<tr>
+  <td>按原请求的十进制秒数合查所需量</td>
+  <td class="numeric">1</td>
+  <td class="numeric">216</td>
+  <td class="numeric">330</td>
+</tr>
+<tr>
+  <td>按整数帧号合查所需量</td>
+  <td class="numeric">1</td>
+  <td class="numeric">180</td>
+  <td class="numeric">294</td>
+</tr>
+</tbody>
+</table></div>
+<p>用本机 <code>o200k_base</code> 统计命令数组、换行和完整回执，四套读法在所选时刻的结果一致。朝向统一保留两位小数，其他量保留五位。精简查询只回答预先选定的问题。原报告多出的时间与列没有回传，不能据此断言所有动作或整次创作同等节省。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-ribbon.html"><small>上一章</small>一次绑定三节飘带，保留随动和可编辑片段</a><a href="../read/studio--examples--ai-scene-take-repair.html"><small>下一章</small>只修第二幕反放时的一次反眨</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先找离目标最近的原键</a><a href="#s2" class="l2">一次查首尾和中间三帧</a><a href="#s3" class="l2">《听见了什么》实测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

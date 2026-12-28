@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>原生鞋面、袜口和踝点 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--footwear-context--ankle-review--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>原生鞋面、袜口和踝点</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/footwear-context/ankle-review/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/footwear-context/ankle-review/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">多件同踝绑定和改稿</a></details><div class="prose"><p>这组实验在两张完整 SVG 上区分材质判断、鞋的左右归属和可编辑绑定。原稿摘要、可见像素的颜色、绘片 ID 和人工参照点见 <code>protocol.json</code> 指向的输入。Firkin《Cartoon man 15》属于已知失败案例。j4p4n《Full Standing Kid》的原稿和标注在运行两踝方法前登记于 <code>534bc79</code>，素材选择期间已查看原图。新的侧别判定在打开 j4p4n 的实验数值前登记于 <code>side-protocol.md</code>。<span class="external" title="外部资料，网址见原文">原作品</span> <span class="external" title="外部资料，网址见原文">开放授权</span></p>
+<p>每幅图固定相机、可见 SVG 绘片、长边 640 像素以及两个模型取景。下表的数字依次为正确、错误、待定。同一绘片可能覆盖多个登记点。踝点从静止原画人工给出，侧别方法接收它们。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原稿与输入</th>
+  <th>鞋面材质</th>
+  <th>鞋的侧别，原方法</th>
+  <th>鞋的侧别，新增距离条件</th>
+  <th>可见裸踝的非鞋归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Firkin，无辅助</td>
+  <td>0/0/12</td>
+  <td>0/0/12</td>
+  <td>0/0/12</td>
+  <td>0/0/4</td>
+</tr>
+<tr>
+  <td>Firkin，两个踝点</td>
+  <td>12/0/0</td>
+  <td>1/0/11</td>
+  <td>9/0/3</td>
+  <td>0/0/4</td>
+</tr>
+<tr>
+  <td>Firkin，两个踝点加一次肤色绘片确认</td>
+  <td>12/0/0</td>
+  <td>1/0/11</td>
+  <td>9/0/3</td>
+  <td>2/0/2</td>
+</tr>
+<tr>
+  <td>j4p4n，无辅助</td>
+  <td>12/0/0</td>
+  <td>0/0/12</td>
+  <td>0/0/12</td>
+  <td>4/0/0</td>
+</tr>
+<tr>
+  <td>j4p4n，两个踝点</td>
+  <td>12/0/0</td>
+  <td>0/0/12</td>
+  <td>12/0/0</td>
+  <td>4/0/0</td>
+</tr>
+<tr>
+  <td>j4p4n，两个踝点加一次肤色绘片确认</td>
+  <td>12/0/0</td>
+  <td>0/0/12</td>
+  <td>12/0/0</td>
+  <td>4/0/0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Firkin 余下 11 个非鞋点均正确。j4p4n 的 4 个袜口待定，另外 8 个裤料、上衣和背景点正确。肤色绘片的手工指定在每幅图各直接覆盖两个登记点。没有记录真人操作秒数。逐点输出和模型权重摘要在 <code>results/</code> 与 <code>reviewed-side/</code>。</p>
+<p>新增判定只在鞋面材料已通过、原方法无法判定侧别时工作。需要两个经过确认的踝点。整片可见像素到所选踝的最远距离必须处于原有作用半径内，并小于到另一踝的最近距离。两个取景同时明确支持对侧时继续待定。图层中有明确双侧票时仍逐可见区域处理。该检查基于可见像素，单张图没有给出隐藏接面的真值。</p>
+<p>Studio 在「结构分析与局部确认」的「肢体归属与随骨绑定」中保存踝点，在「鞋面与脚部归属」中重新测量。Firkin 的操作经实际浏览器完成，包含撤销、重做、保存和重开。CLI 可用 <code>structure.limbJoint</code>、<code>review-footwear</code> 与 <code>structure.import</code> 执行同一流程。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_footwear_regions.py
+node --test studio/test_footwear_binding.mjs
+python -B -X utf8 studio/verify_ankle_material.py &quot;$env:TEMP\reviewed-shoe-material&quot;</code></pre></section>
+<p>脚本使用现有本机 Chrome 和固定摘要的 ATR 及姿态模型缓存。当前版本重算 <code>reviewed-side/</code> 条件。<code>2e5f457</code> 上同一命令可重算原侧别规则。计时和测量耗时不参与比较。</p>
+<h2 id="s1">多件同踝绑定和改稿<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>「同侧鞋面共用踝轴」按所选脚列出现有证据支持的绘片。指向列表中的原件可在原画上查看其范围和转轴。逐项勾选、填写依据、预览及应用后，工程中有一个可编辑的逻辑部件、一个骨和参数，各绘片分别绑定这一个骨。应用前检查源指纹、当前踝点和已有蒙皮。CLI 示例中的名称来自 j4p4n 原图。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;op&quot;:&quot;structure.bindFootStack&quot;,&quot;side&quot;:&quot;right&quot;,&quot;parts&quot;:[&quot;path4646&quot;,&quot;path4648&quot;],&quot;note&quot;:&quot;在原稿上核对蓝色鞋面和围绕鞋面的深色轮廓。&quot;}</code></pre></section>
+<p>两幅完整原稿都在实际 Studio 勾选，核对命令和界面的骨与权重，撤销、重做、下载并重开。使用人物右脚的已登记可见点决定采用的绘片。固定 2 秒、±6°，含首尾共 25 帧。独立参照直接在原始 SVG 的原生坐标中绕踝旋转相同绘片。单件基线只移动选择中的第一片，沿用相同角度和踝点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原稿</th>
+  <th class="numeric">采用的绘片</th>
+  <th class="numeric">只动一片对参照的峰值误差¹</th>
+  <th class="numeric">共轴后对参照的最大色差</th>
+  <th class="numeric">同姿态改色／改节点的变动像素¹</th>
+  <th class="numeric">改稿后独立 SVG 对运行时的最大色差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Firkin</td>
+  <td class="numeric">5</td>
+  <td class="numeric">1806</td>
+  <td class="numeric">0</td>
+  <td class="numeric">59／119</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>j4p4n</td>
+  <td class="numeric">2</td>
+  <td class="numeric">1020</td>
+  <td class="numeric">0</td>
+  <td class="numeric">1403／55</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ 在预登记画幅上计单通道差超过 8 的像素。所有帧的画面上三分之一和对侧登记点静止，循环端点恢复原图。j4p4n 的蓝色鞋面和深色轮廓一起摆动。Firkin 的鞋由更多独立原件组成，极限帧的白色鞋面、鞋底和黑边出现裂缝。独立参照验证的是所选集合的执行；该样本的整鞋归属仍然失败。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/ankle-review/stack-replay/firkin/poses.png">Firkin 极限帧<small>原文路径</small><code>studio/examples/holdout/footwear-context/ankle-review/stack-replay/firkin/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/ankle-review/stack-replay/j4p4n/poses.png">j4p4n 极限帧<small>原文路径</small><code>studio/examples/holdout/footwear-context/ankle-review/stack-replay/j4p4n/poses.png</code></span></p>
+<p><code>stack-replay/&lt;作者&gt;/editable.zip</code> 包含完整可编辑工程、改色改点后的第二份工程、改稿后的极限姿态 SVG 和原图署名。重测命令如下。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_ankle_binding.py &quot;$env:TEMP\ankle-stack-replay&quot;</code></pre></section>
+<p>后续用这两个已保存的工程修正共享墨线和鞋口固定边，记录完整鞋底的误差、鞋口透明缺口与未通过的保护区检查。<a href="studio--examples--holdout--footwear-context--ankle-review--contact--README.html#top">整鞋修正与回放</a></p>
+<p>姿态模型漏掉两踝时，Studio 可用原画上的鞋面投票定位局部，供创作者确认踝点。两份新原稿和 Firkin 的首轮观测、失败样本、原画点选与可重开工程见<a href="studio--examples--holdout--footwear-context--missing-ankles--README.html#top">漏踝实验</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--footwear-context--ankle-holdout--README.html"><small>上一章</small>独立角色的双鞋、裸踝和叠绘检查</a><a href="../read/studio--examples--holdout--footwear-context--ankle-review--contact--README.html"><small>下一章</small>鞋口与共享墨线的连续形变</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">多件同踝绑定和改稿</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

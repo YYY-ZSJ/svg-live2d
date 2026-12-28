@@ -1,0 +1,16 @@
+{
+  "study":"既有黑发角色的接触错绑回归与原创制版教具。两者均有明确的局部结构依据，推定和人工确认分项。",
+  "privateSource":{"sha256":"5f97319a162089fcd64c7b5f23787b465c9e29495ee73f17678ee27e4bea2059","file":"黑发金瞳_坐姿/03_动画/工程/character.svg","basis":"用户已确认的 V5 分层及 V3 复核记录；V2 的身体随衣带、绷带随前腿作为受控故障类型。"},
+  "publicSource":{"sha256":"7ba54a71d953123a7fefc6815b7dff290811e929dc8ae0e97900865096d1abec","file":"sewing-study.svg","basis":"本项目原创的制版教具。所有图形使用独立绘制的简单矢量几何，与黑发角色共用已登记的接触位置。","license":"CC0-1.0"},
+  "action":{"duration":4,"fps":24,"samples":97,"angles":{"pull":11.2,"front":3.4,"back":4},"isolatedTimes":{"pull":0.5,"front":1.5,"back":2.5,"combined":3.5}},
+  "surfaceTolerance":0.5,"scoreUnits":"原始 SVG 用户单位；每处接触要求所有采样误差不超过容差。",
+  "grip":[765,524],"seam":[[721,668],[727,668],[733,668]],"seamFollow":0.72,
+  "fixed":{"body":[[609,585],[631,603]],"fixed_shoulder_strap":[[692,583],[700,626]],"strap_return":[[711,559]]},
+  "wraps":{"right_knee_band":[[660,893],[641,871]],"right_knee_band_edge":[[601,900],[644,916]],"knee_wrap":[[708,977],[731,1041]]},
+  "heldOutChecks":{"public":{"front_leg_wrap":[525,1065],"raised_wrist_wrap":[838,557]},"private":{"front_leg_wrap":[251,1180],"raised_wrist_wrap":[828,635]}},
+  "privateRepair":{"file":"动作补面.svg","sha256":"52d6ba832be9c60e2586c8e80a545120c5f6d0b59ec5bd112f13bdb45c7f5b26","basis":"原工程 main.js 把补面加入身体及后膝绷带，limbs.js 和 motion.js 已给手指组及前臂的随动。所有条件采用相同原工程依赖。"},
+  "fourObjectOrder":["body","fixed_shoulder_strap","strap_front","right_knee_band"],
+  "fourObjectBasis":"两幅已调试素材。四对象追加条件按四个故障类型各选一处，选择在此次运行前固定，原有四组八图另计。任一端涉及已改源件则整个接触算直接涉及。",
+  "conditions":["A 受控故障复现","B 局部确认的多锚/附着","C 已给骨架与源图层，按骨距自动权重","C4 限制四个源绘图","C8 四组八个源绘图"],
+  "controls":"手及两条腿的参考骨和其源绘图已给定；C 的其余候选只给各自实际局部包围盒，采用 Studio 的 2×2 网格、4 骨影响和默认平方衰减。另在有语义和去语义的原稿上分别执行结构分析，明确记录源标签线索。"
+}

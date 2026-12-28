@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>鞋、袜与赤足的独立首测登记 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--footwear-context--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>鞋、袜与赤足的独立首测登记</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/footwear-context/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/footwear-context/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">方法、动作与评价</a></details><div class="prose"><p>在运行任一参评模型前，只查看原始 SVG、640 像素长边的白底静帧、可见像素 ID 和颜色。登记人是 Codex。参考点由静止画面的位置和相邻边界确定。没有作者的隐藏分层或真人操作工时。四个作品共 125 点，其中四个蓝色鞋口无法确定是鞋边、袜口还是其他服饰，单列报告。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>案例</th>
+  <th>观察条件与来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>rdevries，26 点</td>
+  <td>黄色独立鞋面，裤脚与鞋面颜色相近，双腿交错。原作者在作品页和 SVG 元数据署名。<span class="external" title="外部资料，网址见原文">Dancing boy</span></td>
+</tr>
+<tr>
+  <td>culturalibre，32 点</td>
+  <td>棕色双鞋填在同一 SVG 绘片中，蓝色鞋口与上衣共用源路径。作品页说明为作者手绘后用 Inkscape 矢量化。<span class="external" title="外部资料，网址见原文">Student</span></td>
+</tr>
+<tr>
+  <td>Arousaland，34 点</td>
+  <td>深色鞋、浅色鞋底、橙色短袜、窄裸露脚踝、蓝色裤脚。作者声明捐出本图。<span class="external" title="外部资料，网址见原文">Funny man</span></td>
+</tr>
+<tr>
+  <td>liftarn / latinbooker，33 点</td>
+  <td>白色练功裤、黑带、双裸足、地面软阴影。Openclipart 页面署名 liftarn，文件内保留原作人 latinbooker 和《Chica karateca》信息。一张作品作为一个独立来源，不按两个作者重复计数。<span class="external" title="外部资料，网址见原文">Karate girl</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>四件与本项目既有开发、盲测来源均独立。点表收录鞋面正例、袜口、赤足、脚踝、裤边、躯干衣物、背包、束带、软阴影和空白；仅报告实际包含的类别。Openclipart 声明素材按 CC0 共享，原 SVG 字节保存于各案例目录。<span class="external" title="外部资料，网址见原文">平台许可</span></p>
+<h2 id="s1">方法、动作与评价<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>同一源件投票、原图相机和动作限制下对照原 19 类动漫加肢体复核、原取景 ATR 左右鞋合并、新的等比取景与镜像复核。第三项的可见范围、最低分和多数票门槛与已见开发记录一致。单独计每个作品、每个类别的正确、错误和待确认数，保留每个取样及全部原因。源图存在墨色且无法取得可靠 ID 时允许拒判。四个歧义点只展示输出。</li>
+<li>旧方法的鞋依据为消费过的明确 footwear 多数票或旧复核的鞋判定。原 ATR 的单一画幅对照要求鞋合并概率均值至少 0.55、优势像素占 65%，均值不超过 0.15 归为其他。新的方法保留其他或待定，各点的 RGB、鞋 logit、原始排名、归属假设与单绘片得票可复查。</li>
+<li>在 rdevries 和 Arousaland 的画面左鞋执行单绘片动作诊断。A 按旧方法从登记的鞋区选件，B 用登记的可见鞋面及其静止轴，C 按新方法选择有可用踝点轴的绘片。A、C 均不读 B 的目标路径或轴；待定时不施加动作。参考动画用于检查同一源绘片与转轴。独立鞋底、装饰与两脚重叠区域并未重绘。每幅 2 秒、24 fps、正负 6°、输出长边 1024 像素，逐帧比较 49 帧，含静止和循环接点。culturalibre 的双鞋共用同一填色，身份诊断保留；本次没有将共用填色当作一只可独立摆动的鞋。裸足参照只测材质，不预设鞋面运动。</li>
+<li>用 Git 归档运行，首次模型分值缓存为空。各阶段耗时、原画摘要、每个拒判和反例均保存。后续依据这些结果的修改只能作为已见数据的改进。</li>
+</ul>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/vision_footwear_study.py &quot;$env:TEMP/footwear-first&quot; --cache &quot;$env:TEMP/footwear-first-cache&quot;</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--cohort-5--first-pass--README.html"><small>上一章</small>五作者首次试验结果</a><a href="../read/studio--examples--holdout--footwear-context--ankle-holdout--README.html"><small>下一章</small>独立角色的双鞋、裸踝和叠绘检查</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">方法、动作与评价</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

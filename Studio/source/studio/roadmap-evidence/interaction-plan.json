@@ -1,0 +1,67 @@
+{
+  "method": "Node 24。单次调用中央 CLI，按实际输入标准流和回执含换行计 UTF-8 字节与 tiktoken o200k_base。输入不含命令行、角色工程和输出文件。示例与原生读写按本机换行工作。浏览器另测。",
+  "guide": "互动制作.md",
+  "columns": ["task","calls","inputBytes","inputTokens","replyBytes","replyTokens"],
+  "rows": [
+    ["discover",1,0,0,372,105],
+    ["minimal",1,16,5,84,22],
+    ["probe",1,102,32,251,76],
+    ["error",1,47,15,75,21],
+    ["crystal",1,325,112,213,64],
+    ["watch",1,668,221,459,149],
+    ["phaser",1,668,221,477,154],
+    ["cat",1,460,174,233,76],
+    ["localA",1,519,187,272,91],
+    ["localB",1,479,172,260,84]
+  ],
+  "requests": {
+    "minimal": {
+      "pointer": true
+    },
+    "probe": {
+      "actions": [
+        {
+          "name": "挥剑",
+          "clip": "slash"
+        }
+      ],
+      "probe": {
+        "steps": [
+          ["挥剑",0.35]
+        ],
+        "params": ["stride"]
+      }
+    },
+    "error": {
+      "actions": [
+        {
+          "name": "挥剑",
+          "clip": "missed"
+        }
+      ]
+    }
+  },
+  "failedAt": "actions[0].clip",
+  "pageColumns": ["task","regularReleaseBytes","interactiveBytes","addedBytes"],
+  "pages": [
+    ["crystal",790875,809039,18164],
+    ["watch",799209,817721,18512],
+    ["cat",819004,837200,18196],
+    ["localA",2864302,2882668,18366],
+    ["localB",2153117,2171421,18304]
+  ],
+  "scope": "discover 和 minimal 使用水晶精灵。probe、error、phaser 使用金羽巡卫。crystal、watch、cat 使用 examples 下同名互动配方，cat 使用已编排的巡夜猫。localA、localB 仅保留本机两份角色的统计。",
+  "browser": {
+    "version": "Chrome 159.0.8154.113",
+    "offline": true,
+    "viewports": [
+      [1280,800],
+      [390,844]
+    ],
+    "public": "鼠标与触屏各点水晶眼睛、巡夜猫眼睛和金羽头盔。金羽换装、收剑隐藏挂点、镜像、打断、原动作对照与释放。键盘输入、指针离开与跳转复位。",
+    "localClicks": 12,
+    "localErrors": 0,
+    "phaser": "3.90.0 Canvas + DOM。使用本地脚本与新建 SDK，鼠标实点头盔。与独立交互页核对轨 2 微笑、轨 1 挥剑、hit 各一次。冰刃穿戴正确，销毁后无场景按下监听。"
+  },
+  "limits": "触屏由浏览器模拟。未评估实体手机或硬件加速。Phaser 实测原生碰撞区。SVG 图层命中依赖可见部位及浏览器事件路径。"
+}

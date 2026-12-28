@@ -1,0 +1,20 @@
+{
+  "action": "wave",
+  "time": 0.54,
+  "yaw": 22,
+  "pitch": 6,
+  "pose": {
+    "shoeL": 0,
+    "shoeR": 1
+  },
+  "shape": {
+    "upperArm": 0.89,
+    "forearm": 0.95,
+    "armWidth": 0.96,
+    "thigh": 1.11,
+    "shin": 1.07,
+    "legWidth": 1.04,
+    "handSize": 0.93,
+    "footSize": 1.06
+  }
+}

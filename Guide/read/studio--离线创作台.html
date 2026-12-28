@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>离线创作台 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--离线创作台.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作入口</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作入口</p><h1>离线创作台</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E7%A6%BB%E7%BA%BF%E5%88%9B%E4%BD%9C%E5%8F%B0.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/离线创作台.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 6</summary><a href="#s1" class="l2">同一时刻看原稿和改稿</a><a href="#s2" class="l2">从一份工程动手</a><a href="#s3" class="l3">试刷一笔</a><a href="#s4" class="l3">分场、直播与开发</a><a href="#s5" class="l2">从源码生成</a><a href="#s6" class="l2">核对练习是否真能编辑</a></details><div class="prose"><p>完整解压后用 Chrome 或 Edge 打开目录里的 <code>index.html</code>。首页的预演不发声。点击缩略图切换舞台，拖动下方进度条看单帧。独立播放页可在「选项」里循环、换背景或叠加已有动作。是否有声音取决于工程中的声音轨。</p>
+<p>在本机直接打开时，首页和制作台会把所选工程、原稿、字幕或配方的打包原件保存为文件，当前页面保留原位置。原件不会跟着试算变化。需要保留改动时请在制作台另存试算稿，或在编辑器保存工程。分场成片保存在 <code>scene/</code>，带 ↗ 的格式入口会交给新标签页或系统播放器打开。</p>
+<h2 id="s1">同一时刻看原稿和改稿<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>带「AI 制作台」的版本提供已完成的短配方和可修改的例子。点击机械鸮的「展翼」，先看原稿和成稿。按「试算配方」缩小左翼张角，切回「成稿」即可在同一时刻比较。每次试算都从成稿出发，下载的试算稿有独立历史，可在编辑器中重开和撤销。试算不会写回原文件。</p>
+<p>按「编辑成稿」或「独立播放」会暂停当前预览，并在新标签页打开成稿的同一时刻。原稿或试算稿与成稿时长不同时，定位最多到成稿末尾。要继续改试算结果，请先下载试算稿再用编辑器打开。</p>
+<p>页面还提供巡夜猫、拾星手臂、飘带和<a href="studio--examples--sewn-elbow--README.html#top">织锦袖</a>。点击「看局部」保留当前时刻，近看铰链、眼睑、腕部或接缝，再切到其他版本。在拾星手臂中点「试换朱红袖片」看半秒处的新袖边。可下载随练习提供的 SVG。试着删掉配方里的 <code>mesh</code> 字段再试算，查看提示里的 <code>sleeve</code> 和袖尖裁切。再次点换袖即可复原。舞者可另选「试换透明底」查看去纸后的轮廓。三份额外练习使用有来源记录的 CC0 立绘。构建时按文件摘要核对，缺图时只提供其他练习。录制返修台自带巡夜猫的合成数据，可直接对照，不需启用摄像头和麦克风。</p>
+<p>命令复做时请先解压整个目录，点击作品下方的「复制命令」，在解压目录运行。每份配方和来源都在对应练习的子文件夹里。离线页面本身不调用模型。外部 AI 可读随包的 <code>source/svg-live2d/SKILL.md</code>，用 <code>source/studio/cli.mjs</code> 查局部、试算、审片和保存。</p>
+<h2 id="s2">从一份工程动手<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>右上角「新建工程」直接设置画幅。选「打开工程」可读取静态 SVG、Studio JSON 或 .svgrig 文件。拖进离线编辑器画布时，先核对文件名，可另存当前工程、取消或打开。实时连接的工程使用原有服务入口。</li>
+<li>「保存工程」下载可继续编辑的副本，保留历史、图层、源 SVG、参数和轨道。在「导出动画」顶部<a href="studio--export.html#s1">直接下载交互页、分场剪辑台、本机直播台或 Web 运行库</a>。样例目录的 <code>project.svgrig.json</code> 可直接用 CLI 读取，<code>release.html</code> 可单独带走。</li>
+<li>右下的「更多」可下载工程、取第二版 SVG 或进入练习稿。搜索框可用作品名、说明文字和目录名。分层 PSD、游戏试场、识别模型和影片按本地资源是否齐备显示。</li>
+<li><a href="studio--modeling.html#top">绑定</a>与<a href="studio--motion.html#top">动作编辑</a>介绍画布直接操作。遇到冲突先撤销或另存，不覆盖原稿。</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>想练的操作</th>
+  <th>作品</th>
+  <th>观察位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>回眸、转头与多口形</td>
+  <td>星岚回眸、九格转头、琥珀说话</td>
+  <td><a href="studio--整圈转身.html#top">整圈转身</a>的侧面和背面、<a href="studio--五官模板.html#top">九格</a>的下颌、口形 CSV</td>
+</tr>
+<tr>
+  <td>换源与复用绑定</td>
+  <td>换瞳与抬眉、回锋换袖</td>
+  <td>新的 SVG 与原绘片 ID 对照。袖子改名可填 <code>sleeve-v2 = sleeve</code></td>
+</tr>
+<tr>
+  <td>权重与接缝</td>
+  <td>织金袖、立领松扣</td>
+  <td>弯肘 1 秒和 2 秒，衣领随俯仰松紧变化</td>
+</tr>
+<tr>
+  <td>遮罩、图案和曲线路径</td>
+  <td>星形镂空、踏浪游鲤旗、沧鳞游尾</td>
+  <td>镂空边缘、鱼鳍的多层变形、尾骨间距</td>
+</tr>
+<tr>
+  <td>游戏表演</td>
+  <td>金羽巡卫、试甲、刀光与挂点、踏板回弹</td>
+  <td>命中打断、护臂替换、剑尖、脚底和声音轨</td>
+</tr>
+<tr>
+  <td>物理与控制</td>
+  <td>起跑与急停、发梢星坠、潮汐钟楼、蓄力换刃</td>
+  <td>惯性、摆链、跟随轴和腕骨滑块</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3">试刷一笔<a href="#s3" class="hash" aria-label="本节链接">#</a></h3>
+<p>在「织金袖」的表面蒙皮选择 <code>woven</code>，展开骨点与网格大图，权重骨选 <code>shade</code>。画布工具选「绘制目标权重」，权重填 0.8，半径 3，柔边比例 0.5。勾选同步 <code>lining</code>、<code>trim</code> 和「落笔前试刷主轴」。从肩部向袖口横穿中线，比较两种笔迹。按 Esc 可不提交。</p>
+<h3 id="s4">分场、直播与开发<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p><a href="studio--分场剪辑.html#top">分场剪辑</a>独立保留整个片场的模型、分镜和声音。<a href="studio--直播面捕.html#top">面捕</a>默认关闭输入。用自己的模型生成直播台时，可只用本机消息驱动。参阅 <a href="studio--Web运行库.html#top">Web 运行库</a>、<a href="studio--interop.html#top">格式迁移</a>及<a href="studio--对照清单.html#top">实测范围</a>。文档中指向源码、脚本和历史试验的链接请在配套源码仓库打开。</p>
+<h2 id="s5">从源码生成<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>以下命令在仓库根目录执行。目标目录须为新目录。原生功能无须 Cubism、Spine、Phaser 或识别模型。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/build-showcase.mjs &quot;离线创作台&quot;
+python -X utf8 studio/verify_showcase.py &quot;离线创作台&quot; &quot;断网验收&quot;</code></pre></section>
+<p>加 <code>--workshop</code> 可把 AI 制作练习、源码、方法和可重放的样例一起打包。构建时使用 Python 3.11+ 读取原稿。页面生成后可离线试算，命令复做时再使用本地制作环境。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/build-showcase.mjs &quot;制作练习&quot; --workshop
+python -B -X utf8 studio/verify_workshop.py &quot;制作练习&quot; &quot;试作复验&quot; --proof</code></pre></section>
+<p>可将下表中的可选文件直接放在一个资源目录。用 <code>node studio/build-showcase.mjs &quot;新目录&quot; &quot;资源目录&quot;</code> 生成扩展包。请只放入有权使用的资源，检查包含的声音、识别模型及工程数据。验收命令可加 <code>--gpu</code>，要求工程库的独立播放页都真正启用 WebGL 2。制作练习另用 SVG 对照。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>可选输入</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>artist-portrait.svg</code>、<code>artist-robot.svg</code>、<code>artist-dance.svg</code></td>
+  <td>使用 <code>--workshop</code> 时提供<a href="studio--examples--artist-portrait--README.html#top">侧耳人像</a>、<a href="studio--examples--artist-robot--README.html#top">抬钳机器人</a>和<a href="studio--examples--artist-dance--README.html#top">踏风舞者</a>的指定 CC0 版本，按 SHA-256 校验，可分别省略</td>
+</tr>
+<tr>
+  <td><code>voice.wav</code></td>
+  <td>与口形时刻表配套的四秒 PCM 录音</td>
+</tr>
+<tr>
+  <td><code>phaser.min.js</code> 与 <code>phaser-license.md</code></td>
+  <td>Phaser 3.90 试场。可再加同一金羽模型的 <code>game.atlas.zip</code></td>
+</tr>
+<tr>
+  <td><code>lantern.svgrig.json</code>、<code>step.svgrig.json</code></td>
+  <td>已完成九格的星岚工程和带声音、脚底锁定的踏板工程。可分别提供</td>
+</tr>
+<tr>
+  <td><code>psd/</code> 及 <code>base.psd</code>、<code>new.psd</code></td>
+  <td><a href="studio--分层PSD.html#top">解码器和许可</a>所在目录。两份练习稿可一起省略</td>
+</tr>
+<tr>
+  <td><code>vision/</code></td>
+  <td>MediaPipe 的四个本机识别文件及 LICENSE.txt</td>
+</tr>
+<tr>
+  <td><code>film.scene.json</code> 和同名 <code>film.mp4</code>、<code>film.webm</code>、<code>film.mov</code></td>
+  <td>用剪辑工程打包页面，字幕从工程重新导出。成片为已有文件，需与输入工程同版</td>
+</tr>
+</tbody>
+</table></div>
+<p>断网验收逐页检查首页链接、另存、重开、姿态、图层、矩阵、倒跳及独立播放。对设备调用设置拒绝桩，不能用这项测试代替真实摄像头验收。</p>
+<h2 id="s6">核对练习是否真能编辑<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 下执行 <code>python verify_workshop.py 创作台目录 新验收目录 --proof</code>。脚本在断网浏览器里把原稿配方重放成新工程，把网页试算结果和命令行的同一改动对照，再撤销、重做、用编辑器读取并抽查播放页。另比对切换版本、重新定位、重复校样的像素。飘带在 0.85 秒只改变带梢回摆时机，夹扣原位不动。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/workshop-eight.json" target="_blank" rel="noopener">八份样例记录</a>包含 1,197 个运动诊断时刻和 40 次播放抽查。另存<a class="asset" href="../../Studio/source/studio/roadmap-evidence/workshop.json" target="_blank" rel="noopener">首轮六例</a>。常规浏览器检查同帧还原一致。单独的硬件复测在多次改变视口后，发现机械鸮相同 SVG 的 36 个像素有最多 4 个色阶的变化，已保留复现。窄屏测试用桌面 Chrome 改窗口尺寸。试算页自带示范工程和修改引擎，作品的动作构思与看片返修仍需创作者或接入的 AI 完成。</p>
+</div><footer class="prevnext"><a href="../read/studio--功能矩阵.html"><small>上一章</small>功能矩阵</a><a href="../read/svg-live2d-studio--SKILL.html"><small>下一章</small>SVG Live2D Studio 制作总入口</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">同一时刻看原稿和改稿</a><a href="#s2" class="l2">从一份工程动手</a><a href="#s3" class="l3">试刷一笔</a><a href="#s4" class="l3">分场、直播与开发</a><a href="#s5" class="l2">从源码生成</a><a href="#s6" class="l2">核对练习是否真能编辑</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

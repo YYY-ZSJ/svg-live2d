@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>双手模型台 · SVG Live2D</title>
+<style>/* CSS */</style>
+<script type="importmap">__MODULES__</script>
+</head><body>
+<header><div>
+  <h1>双手模型台 <span>SVG LIVE2D</span></h1>
+  <nav><input type="file" id="file" accept=".json" hidden><button id="initial">恢复初始</button><button id="load">载入参数</button><button id="parameters">保存参数 JSON</button></nav>
+  <output id="notice" role="status">拖动调整掌向，肘腕位置由参数文件指定。</output>
+</div></header>
+<script id="input" type="application/json">__INPUT__</script>
+<main>
+  <section class="board" aria-label="双手预览">
+    <div class="bar tools">
+      <div id="sides" class="seg" role="group" aria-label="编辑对象">
+        <button data-side="both" aria-pressed="true">双手联动</button>
+        <button data-side="L" aria-pressed="false">角色右手</button>
+        <button data-side="R" aria-pressed="false">角色左手</button>
+      </div>
+      <button id="spin" aria-pressed="false">⟳　翻转一周</button>
+      <button id="bones" aria-pressed="false">骨骼</button>
+    </div>
+    <div id="board">
+      <div id="drawings" class="pair">
+        <figure data-which="L"><svg aria-label="角色右手线稿"><g id="posedL"></g></svg><figcaption>角色右手 <output id="readL"></output></figcaption></figure>
+        <figure data-which="R"><svg aria-label="角色左手线稿"><g id="posedR"></g></svg><figcaption>角色左手 <output id="readR"></output></figcaption></figure>
+      </div>
+      <div class="divider"><span id="label">同姿势　/　结构对照</span></div>
+      <div id="structure" class="pair">
+        <figure data-which="L"><canvas></canvas><svg aria-label="角色右手骨骼"></svg></figure>
+        <figure data-which="R"><canvas></canvas><svg aria-label="角色左手骨骼"></svg></figure>
+      </div>
+      <div class="guide">左右拖动翻掌　·　上下拖动改变俯仰</div>
+    </div>
+    <div class="bar files">
+      <button id="vector">保存双手 SVG</button><button id="placed" hidden>保存肘腕定位 SVG</button><button id="motion">保存 V22 动作</button>
+      <a href="#angles">生成多角度图 ↓</a>
+    </div>
+  </section>
+  <aside>
+    <div class="bar"><h2>手势</h2><button id="reset">回到站姿</button></div>
+    <div class="choices" id="presets"></div>
+    <div id="mobile-hands" aria-hidden="true">
+      <svg id="miniL"><use href="#posedL"/></svg>
+      <svg id="miniR"><use href="#posedR"/></svg>
+    </div>
+    <div class="bar"><h2>掌面与腕角</h2><button id="copy">镜像到另一侧</button></div>
+    <div class="choices" id="faces"></div>
+    <div id="angle-inputs"></div>
+    <div class="bar"><h2>掌形与五指</h2><small>双击滑杆复位</small></div>
+    <div id="finger-inputs"></div>
+    <p class="note">左右按角色本人标注。联动拖动时，两手从各自的角度移动。滑杆会将选中的参数设为同一数值。</p>
+  </aside>
+  <details id="attachment" hidden>
+    <summary>查看肘腕连接 <small>按角色画布定位</small></summary>
+    <div id="placement"></div>
+    <p>金色是肘点，青色是腕心。标记仅用于检查，导出的 SVG 不含标记。</p>
+  </details>
+  <section id="angles">
+    <div class="bar">
+      <div><small>TURN STUDY　 /　 24 VIEWS</small><h2>同一手势的 24 个角度</h2></div>
+      <div class="bar"><select aria-label="取样对象" id="sample"><option value="R">角色左手</option><option value="L">角色右手</option></select>
+      <button id="generate">重新取样</button><button id="save-sheet">保存整页 SVG</button></div>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+    <p id="stale" hidden>手势或腕角已有调整。点「重新取样」更新下方图册，再保存整页。</p>
+    <div id="strip"></div>
+    <p>点击任意一格将该手势和角度放回上方。「保存参数 JSON」可重建当前双手。「保存 V22 动作」用于白羽星使全身动作台，导入后双臂平伸。</p>
+  </section>
+  <footer>手部结构源自 MakeHuman Community 的 MPFB 核心资产，经 V22 调整掌形和关节。<a href="https://github.com/makehumancommunity/mpfb2/blob/232321450cb8f1090efb30dd70465c6749dc94d6/LICENSE.md" target="_blank" rel="noopener">资产来源与 CC0 声明 ↗</a></footer>
+</main>
+<script type="module">import 'studio/hand-lab.mjs'</script>
+</body></html>

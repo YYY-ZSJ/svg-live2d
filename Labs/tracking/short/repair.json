@@ -1,0 +1,12 @@
+{
+  "performance": {
+    "repair": {
+      "from": 0.2,
+      "to": 0.55,
+      "channels": [
+        "yaw"
+      ],
+      "drivePendulums": false
+    }
+  }
+}

@@ -1,0 +1,2866 @@
+{
+  "skills": [
+    {
+      "id": "svg-live2d-studio",
+      "title": "项目制作与交付",
+      "entry": ".agents/skills/svg-live2d-studio/SKILL.md",
+      "summary": "在本地套件选择合适的动画技能，试算局部改动、看校样和交付作品",
+      "keywords": "工程版本 创建 查找 动作 试算 命令 预览 局部 重开 交付 分场 返修 撤销",
+      "description": "用 SVG Live2D Studio 处理 SVG、角色或分场。按意图找专项技能，在副本上批量试算、核对关键姿态和导出。",
+      "prompt": "使用 $svg-live2d-studio，从这份工程找出有问题的两帧，先给我一张局部校样，保留当前版本。",
+      "guide": "Guide/read/workflow--README.html",
+      "href": "Guide/read/svg-live2d-studio--SKILL.html",
+      "topic": "studio"
+    },
+    {
+      "id": "svg-live2d",
+      "title": "原画、脸部与头发",
+      "entry": "Studio/source/svg-live2d/SKILL.md",
+      "summary": "从任意角色参考拆出可编辑分层，试摆五官和发束，核对整身连接与遮挡",
+      "keywords": "原画 分层 表情 脸发 发丝 发梢 材质 发缕 转头 遮挡 眨眼 AI 补画 拆分 装骨 立绘 口型",
+      "description": "将立绘、三视图或现有 Studio 角色高精度还原为可编辑、无位图贴图的分层 SVG 木偶。适用于拆分遮挡、渐变材质拟合、五官表情、发缕跟随、绑定、动作迁移、同帧返修、MP4 和 GIF 动画交付。涉及双手、四肢、躯干、服装、肤色时按目标部件调用专项技能。",
+      "prompt": "使用 $svg-live2d，观察原稿，拆开眼睑和发束。先试一次转头后眨眼，检查眼线和发根。",
+      "guide": "Guide/read/svg-live2d--references--08_智能体绑定与复查.html",
+      "href": "Guide/read/svg-live2d--SKILL.html",
+      "topic": "base",
+      "model": "Studio/modeling/base.html",
+      "image": "Studio/modeling/base.svg"
+    },
+    {
+      "id": "svg-live2d-hands",
+      "title": "双手与接腕",
+      "entry": "Studio/source/svg-live2d-hands/SKILL.md",
+      "summary": "按参考量掌宽和厚度，独立调整五指翻掌与接腕，回读手势并检查穿插",
+      "keywords": "掌心 翻掌 接腕 握拳 抓握 虎口 拇指 关节 五指 手背 对掌 掌指 手势 断腕",
+      "description": "为人形角色、SVG 皮套或矢量木偶建立独立可动双手。按掌宽、掌长、指区、厚度和肘腕坐标换型，处理手势、掌心翻转、拇指对掌、指间穿插、断腕、多角度线稿与双手姿势导出。",
+      "prompt": "使用 $svg-live2d-hands，让右手从掌心朝前转到侧放。保持腕口相接，给我正面、换向中点和侧掌校样。",
+      "guide": "Guide/read/svg-live2d-hands--references--接腕与动画.html",
+      "href": "Guide/read/svg-live2d-hands--SKILL.html",
+      "topic": "hands",
+      "model": "Studio/modeling/hands.html",
+      "image": "Studio/modeling/hands.svg"
+    },
+    {
+      "id": "svg-live2d-limbs",
+      "title": "四肢与鞋靴",
+      "entry": "Studio/source/svg-live2d-limbs/SKILL.md",
+      "summary": "按四段骨长和围度适配手脚，分别建脚与鞋，复测肘膝和腕踝接点",
+      "keywords": "手臂 抬手 举手 肘膝 前臂 弯肘 屈膝 脚踝 脚底 足弓 贴地 手脚 接腕 滑步 鞋靴 关节 骨段 长度",
+      "description": "为不同身材的人形角色建立或修复可动手臂、腿、肘膝、肩腕、髋踝、脚与鞋靴。适用于骨段改长、关节轮廓、末端接合、动作重定向、分件转面、SVG 平涂投影和 Blender 骨架复建。仅改掌指时选 svg-live2d-hands。",
+      "prompt": "使用 $svg-live2d-limbs，按图里手脚的比例调四肢。试一下抬腿落地，检查膝盖、鞋口和脚底。",
+      "guide": "Guide/read/svg-live2d-limbs--references--四肢改型实作.html",
+      "href": "Guide/read/svg-live2d-limbs--SKILL.html",
+      "topic": "limbs",
+      "model": "Studio/modeling/limbs.html",
+      "image": "Studio/modeling/limbs.svg"
+    },
+    {
+      "id": "svg-live2d-torso",
+      "title": "躯干与肩髋",
+      "entry": "Studio/source/svg-live2d-torso/SKILL.md",
+      "summary": "在正侧图量出五个高度和宽深，重建可动躯干并核对肩髋接合",
+      "keywords": "量体 正侧 图纸 肩膀 肩胛 脊柱 髋心 骨盆 肩窝 提肩 侧弯 转身 躯干 比例",
+      "description": "按人形角色正侧背参考量体，建立躯干网格与脊柱控制。适用于换身材、重定颈肩腰髋高度、肩带和骨盆接点、侧弯扭转、提肩移胯、领口腰封对位、分件试穿及 SVG 和 Blender 复建。袖裙打版和布料动作配合 svg-live2d-garments。",
+      "prompt": "使用 $svg-live2d-torso，从正面和侧面量出躯干比例，试着提肩再侧弯，标出肩髋接点的变化。",
+      "guide": "Guide/read/svg-live2d-torso--references--图纸量体实作.html",
+      "href": "Guide/read/svg-live2d-torso--SKILL.html",
+      "topic": "torso",
+      "model": "Studio/modeling/torso.html",
+      "image": "Studio/modeling/torso.svg"
+    },
+    {
+      "id": "svg-live2d-garments",
+      "title": "衣装与布料",
+      "entry": "Studio/source/svg-live2d-garments/SKILL.md",
+      "summary": "按纸样处理袖口保长、肘侧回褶和前后裙片，检查抬手与屈膝时的遮挡",
+      "keywords": "衣服 服装 打版 衣装 领口 袖子 裙片 衣袖 举手 袖口 拉长 抬手 广袖 回褶 余摆 遮挡 保长",
+      "description": "为角色建立可分件的服装、广袖、领口、裙摆、披帛和饰物。适用于三视图矛盾、纸样与开口、衣袖缩放、屈肘余布、腰口接缝、动作惯性、衣物穿插、前裙与腿的层序、网格和 SVG 投影核验。",
+      "prompt": "使用 $svg-live2d-garments，抬起前臂时收拢袖口，保留肘侧回褶。对照平举、高举和回落后的衣摆。",
+      "guide": "Guide/read/svg-live2d-garments--references--衣装打版实作.html",
+      "href": "Guide/read/svg-live2d-garments--SKILL.html",
+      "topic": "garments",
+      "model": "Studio/modeling/garments.html",
+      "image": "Studio/modeling/garments.svg"
+    },
+    {
+      "id": "svg-live2d-skin-wash",
+      "title": "肤色与关节晕染",
+      "entry": "Studio/source/svg-live2d-skin-wash/SKILL.md",
+      "summary": "局部着色表现骨点与肌肉，用两点对位迁移不同肤色、姿态和朝向",
+      "keywords": "肤色 血色 红晕 透色 关节 指间 膝盖 肌肉 色带 色阶 对位 配色 串色 皮肤",
+      "description": "在二次元平涂 SVG 或网格投影上用局部血色、红晕和色阶表现膝肘、指间关节、锁骨、胸廓、肩背和肌肉轮廓。适用于肤色迁移、两点对位、弧线过重、指根串色、遮挡透色、骨点漂移和衣物独立受力色带。",
+      "prompt": "使用 $svg-live2d-skin-wash，把局部血色对准肘尖和指节，屈伸时不要透过衣袖。给我同姿势的开关对比。",
+      "guide": "Guide/read/svg-live2d-skin-wash--references--对位与换肤实作.html",
+      "href": "Guide/read/svg-live2d-skin-wash--SKILL.html",
+      "topic": "skin",
+      "model": "Studio/modeling/skin.html",
+      "image": "Studio/modeling/skin.svg"
+    },
+    {
+      "id": "mdpro3-summon",
+      "title": "召唤动画",
+      "entry": "Studio/source/mdpro3-summon/SKILL.md",
+      "summary": "查询卡片与时间线，用透明角色、七属性配色、名条和音效合成召唤短片",
+      "keywords": "卡片 卡号 星枭 召唤 动效 特效 名条 声音 时间线 合成 能量 属性 MDPro3 透明",
+      "description": "为 MDPro3 风格的怪兽登场制作独立召唤动画。用于查询卡号、异画、属性底效、召唤时间线与声音触发点，或将透明角色、动态名条、底效与声音合成有声 MP4。可接收 svg-live2d 的透明动画序列、透明 WebM 或单张立绘，支持本地素材库。",
+      "prompt": "使用 $mdpro3-summon，用随包星枭和原创底效制作一段出场动画，核对卡名、落场帧、音效和透明边缘。",
+      "guide": "Guide/read/mdpro3-summon--references--离线制作.html",
+      "href": "Guide/read/mdpro3-summon--SKILL.html",
+      "topic": "summon"
+    }
+  ],
+  "tools": [
+    {
+      "group": "原画与分层",
+      "id": "new",
+      "title": "新建工程",
+      "summary": "设定画幅，在当前 Studio 开始画稿。",
+      "keywords": "画布 宽高 空白",
+      "action": "new",
+      "command": ".\\svg-live2d.cmd studio new 新工程.svgrig.json 新工程 1280 720"
+    },
+    {
+      "group": "原画与分层",
+      "id": "open",
+      "title": "打开画稿或工程",
+      "summary": "矢量和分层 PSD 进入画布，分场文件进入剪辑台。",
+      "keywords": "导入 svg svgrig json psd scene 分场",
+      "guide": "Guide/read/studio--README.html",
+      "action": "open"
+    },
+    {
+      "group": "原画与分层",
+      "id": "psd",
+      "title": "分层 PSD",
+      "summary": "保留图层编号，生成分层图、编辑工程和校样。",
+      "keywords": "Photoshop 改稿 psd",
+      "job": "psd",
+      "guide": "Guide/read/studio--分层PSD.html",
+      "action": "psd",
+      "command": ".\\svg-live2d.cmd studio psd \"立绘.psd\" --out 角色.svgrig.json --sheet 分层.png --report 导入.json"
+    },
+    {
+      "group": "原画与分层",
+      "id": "split",
+      "title": "拆分六图",
+      "summary": "用原画、部件和发缕标注检查分区与遮挡。",
+      "keywords": "masks occlusion strands 分件 头发 头发丝 遮挡 空缺",
+      "job": "split",
+      "guide": "Guide/read/svg-live2d--references--01_拆分与参考图.html",
+      "command": ".\\svg-live2d.cmd split toolkit\\example\\原图.png toolkit\\example\\parts.json toolkit\\example\\strands.json 六图"
+    },
+    {
+      "group": "原画与分层",
+      "id": "review",
+      "title": "原画与矢量比对",
+      "summary": "将分层 SVG 对回原画，查重影和偏位。",
+      "keywords": "审核 轮廓 review 还原",
+      "job": "review",
+      "guide": "Guide/read/svg-live2d--references--03_审核.html",
+      "command": ".\\svg-live2d.cmd review toolkit\\example\\character.svg toolkit\\example\\原图.png --out 审核"
+    },
+    {
+      "group": "原画与分层",
+      "id": "paint",
+      "title": "材质与渐变拟合",
+      "summary": "按部件可见面取样，比较明暗和高光。",
+      "keywords": "paint surface sample 校色 色差 渐变",
+      "guide": "Guide/read/svg-live2d--references--05_按原画还原材质.html",
+      "command": ".\\svg-live2d.cmd surface sample toolkit\\example\\character.svg body --out 取色"
+    },
+    {
+      "group": "原画与分层",
+      "id": "surfaces",
+      "title": "原生 SVG 表面动画",
+      "summary": "生成松风铃，检查纸签与丝带交换前后顺序时的轮廓和循环。",
+      "keywords": "局部遮挡 表面复核 表面形变 原生 surface motion SMIL 风铃",
+      "job": "surfaces",
+      "command": ".\\svg-live2d.cmd surfaces demo --out 风铃"
+    },
+    {
+      "group": "原画与分层",
+      "id": "outline",
+      "title": "发缕轮廓",
+      "summary": "从分层 SVG 提取可复核的发片描边。",
+      "keywords": "发丝 轮廓 描边 strands outlines",
+      "guide": "Guide/read/svg-live2d--references--发组与发片观察.html",
+      "command": ".\\svg-live2d.cmd outlines toolkit\\example\\character.svg 描边.svg"
+    },
+    {
+      "group": "原画与分层",
+      "id": "draw",
+      "title": "矢量编辑与补画",
+      "summary": "编辑节点、拆片、补形，核对前后遮挡。",
+      "keywords": "拆分 补画 路径 贝塞尔 控制点",
+      "guide": "Guide/read/studio--vector-editing.html",
+      "find": "路径"
+    },
+    {
+      "group": "原画与分层",
+      "id": "parts",
+      "title": "分件图与编号",
+      "summary": "在猫头鹰的 39 个部件间切换，找到要改的路径。",
+      "keywords": "编号 分组 局部 矢量 ai parts",
+      "href": "Labs/parts/index.html",
+      "guide": "Guide/read/studio--examples--ai-part-sheet.html"
+    },
+    {
+      "group": "原画与分层",
+      "id": "crystal",
+      "title": "水晶示范工程",
+      "summary": "查看原图、标注、分层、材质和两帧校样。",
+      "keywords": "旧版 兼容 教程 init still video",
+      "job": "example",
+      "guide": "Guide/read/svg-live2d--references--04_动画.html",
+      "command": ".\\svg-live2d.cmd init 水晶示范"
+    },
+    {
+      "group": "建模与表演",
+      "id": "portrait",
+      "title": "头像表演",
+      "summary": "在巡夜猫上调整转头、视线、眨眼和口型。",
+      "keywords": "Live2D 头部 五官 眼睛 说话",
+      "guide": "Guide/read/studio--头像制作.html",
+      "action": "portrait"
+    },
+    {
+      "group": "建模与表演",
+      "id": "model",
+      "title": "六项建模复建",
+      "summary": "按脸发、双手、四肢、躯干、衣装和肤色生成试摆。",
+      "keywords": "建模 角色 参考 技能 量体",
+      "job": "model",
+      "guide": "Guide/read/modeling--README.html",
+      "action": "skills",
+      "command": ".\\svg-live2d.cmd model rebuild --out 模型复建 --all"
+    },
+    {
+      "group": "建模与表演",
+      "id": "bones",
+      "title": "骨骼与约束",
+      "summary": "装骨、设置支点，核对正反向运动。",
+      "keywords": "Spine IK FK 转轴 层级 运动学 约束",
+      "guide": "Guide/read/studio--modeling.html",
+      "find": "骨骼"
+    },
+    {
+      "group": "建模与表演",
+      "id": "mesh",
+      "title": "网格、权重与接缝",
+      "summary": "局部刷权重，检查贴合与变形范围。",
+      "keywords": "骨骼 权重 胶水 Glue 网格 蒙皮 变形笔刷",
+      "guide": "Guide/read/studio--modeling.html",
+      "find": "网格"
+    },
+    {
+      "group": "建模与表演",
+      "id": "params",
+      "title": "参数与关键形",
+      "summary": "管理表达范围，联动面部和姿态。",
+      "keywords": "参数管理 Live2D Cubism 关键形",
+      "guide": "Guide/read/studio--参数管理.html",
+      "find": "参数"
+    },
+    {
+      "group": "建模与表演",
+      "id": "timing",
+      "title": "关键帧与曲线",
+      "summary": "定位插值和缓动，调整动作的轻重。",
+      "keywords": "轨道 时间轴 关键帧 贝塞尔 插值 动作",
+      "guide": "Guide/read/studio--motion.html",
+      "find": "关键帧"
+    },
+    {
+      "group": "建模与表演",
+      "id": "physics",
+      "title": "物理与摆动",
+      "summary": "调整发梢、饰物和衣摆的惯性。",
+      "keywords": "物理 惯性 摆锤 外力 约束 二级运动",
+      "guide": "Guide/read/studio--motion.html",
+      "find": "物理"
+    },
+    {
+      "group": "建模与表演",
+      "id": "skin",
+      "title": "换装与部件切换",
+      "summary": "管理可见性、挂点与衣装组合。",
+      "keywords": "skin 换装 插槽 附件 部件",
+      "guide": "Guide/read/studio--部件切换.html",
+      "find": "部件"
+    },
+    {
+      "group": "建模与表演",
+      "id": "ai",
+      "title": "AI 局部试算",
+      "summary": "在当前工程查对象，预览操作后整批应用或丢弃。",
+      "keywords": "ai do sample query 批量 试算 撤销 redo 回复",
+      "guide": "Guide/read/studio--AI制作.html",
+      "action": "ai",
+      "command": ".\\svg-live2d.cmd ai help --find \"拆片+单眼眨眼+保护前后\""
+    },
+    {
+      "group": "建模与表演",
+      "id": "desk",
+      "title": "原画返修台",
+      "summary": "从原稿复做五个案例，对照第一次动作与局部返工。",
+      "keywords": "小样 AI 返修 练习 拆分",
+      "href": "Library/art-desk/index.html",
+      "guide": "Guide/read/studio--art-desk--README.html"
+    },
+    {
+      "group": "建模与表演",
+      "id": "workshop",
+      "title": "八项制作练习",
+      "summary": "从双稿支点到飘带、转角和接缝。",
+      "keywords": "练习 案例 绑定 双图",
+      "href": "Library/workshop/index.html",
+      "guide": "Guide/read/studio--离线创作台.html"
+    },
+    {
+      "group": "录制与分场",
+      "id": "live",
+      "title": "直播与校准",
+      "summary": "用试播信号调参数。使用真实设备时另行授权。",
+      "keywords": "摄像头 麦克风 直播 面捕 口型 录制",
+      "job": "stream",
+      "href": "Show/stream/index.html",
+      "guide": "Guide/read/studio--直播面捕.html",
+      "command": ".\\svg-live2d.cmd studio stream Library\\cases\\amber\\project.svgrig.json 直播.html"
+    },
+    {
+      "group": "录制与分场",
+      "id": "take",
+      "title": "录制返修",
+      "summary": "按同一时刻对照录制曲线，复听后修补。",
+      "keywords": "录制 对比 调音台 失跟",
+      "href": "Library/workshop/take-lab.html",
+      "guide": "Guide/read/studio--录制返修.html"
+    },
+    {
+      "group": "录制与分场",
+      "id": "tracking",
+      "title": "失跟与发梢",
+      "summary": "比较原始跟踪、修订轨和发梢联动。",
+      "keywords": "失跟 物理 发梢 惯性 drivePendulums",
+      "href": "Labs/tracking/index.html",
+      "guide": "Guide/read/studio--录制返修.html"
+    },
+    {
+      "group": "录制与分场",
+      "id": "scene",
+      "title": "分场剪辑",
+      "summary": "直接剪辑巡夜猫，管理镜头、字幕、音轨和角色。",
+      "keywords": "场景 多幕 多角色 字幕 对白 转场",
+      "href": "Library/cases/night/edit.html",
+      "guide": "Guide/read/studio--分场剪辑.html",
+      "command": ".\\svg-live2d.cmd studio scene Library\\cases\\night\\project.scene.json 分场.html"
+    },
+    {
+      "group": "录制与分场",
+      "id": "audio",
+      "title": "多幕与声音",
+      "summary": "查看三幕剪辑中的对白、提示音与音效。",
+      "keywords": "音频 配音 音效 多幕 音量 混音",
+      "href": "Library/cases/reply/edit.html",
+      "guide": "Guide/read/studio--分场剪辑.html"
+    },
+    {
+      "group": "录制与分场",
+      "id": "summon",
+      "title": "MDPro3 召唤动画",
+      "summary": "用透明角色、名条和原创底效合成星枭登场。",
+      "keywords": "召唤 索引 卡片 透明 webm 60fps mdpro3",
+      "job": "summon",
+      "guide": "Guide/read/mdpro3-summon--README.html",
+      "command": ".\\svg-live2d.cmd summon compose --demo --out 星枭.mp4"
+    },
+    {
+      "group": "录制与分场",
+      "id": "lookup",
+      "title": "召唤特效索引",
+      "summary": "按卡号、属性和召唤条件查询本地目录。",
+      "keywords": "卡片 属性 声音 特效 线索 时间点 lookup",
+      "guide": "Guide/read/mdpro3-summon--references--特效总览.html",
+      "command": ".\\svg-live2d.cmd summon lookup attribute 暗"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "flow",
+      "title": "项目版本管理",
+      "summary": "查看制作范围、从交付版开新草稿，按需复用结果。",
+      "keywords": "flow auto plan fork verify 发布 工程 撤销 历史 版本",
+      "guide": "Guide/read/workflow--README.html",
+      "command": ".\\svg-live2d.cmd flow plan --project \"我的作品\" --target preview"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "make",
+      "title": "工程与三帧校样",
+      "summary": "选 SVG、PSD、角色或分场，另存工程、编辑页与关键姿态。",
+      "keywords": "make 创建 预览 试片 另存 重开",
+      "job": "make",
+      "guide": "Guide/read/workflow--README.html",
+      "command": ".\\svg-live2d.cmd make Studio\\source\\studio\\examples\\ai-leaf.svg --out 叶片校样"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "movie",
+      "title": "成片与交付检查",
+      "summary": "导出角色 MP4 和 GIF，或制作多幕 MP4。",
+      "keywords": "release 渲染 视频 编码 导出 成片 预览 检查",
+      "job": "release",
+      "guide": "Guide/read/studio--export.html",
+      "action": "export",
+      "command": ".\\svg-live2d.cmd make Library\\cases\\cuff\\project.svgrig.json --out 绸带成片 --release"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "gif",
+      "title": "循环 GIF",
+      "summary": "把本地成片转换为循环动图。",
+      "keywords": "gif 视频 转码",
+      "job": "gif",
+      "command": ".\\svg-live2d.cmd gif Library\\cases\\cuff\\film.mp4 绸带.gif"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "frames",
+      "title": "成片转 Spine",
+      "summary": "由视频或 PNG 序列打包逐帧附件、图集和时间线。",
+      "keywords": "Spine 4.2 atlas 帧动画 视频 导出",
+      "job": "frames",
+      "guide": "Guide/read/studio--interop.html",
+      "command": ".\\svg-live2d.cmd frames Library\\cases\\cuff\\film.mp4 --out 绸带帧包.zip"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "interop",
+      "title": "Spine 与 Cubism 迁移",
+      "summary": "查可编辑网格、参数、动作与表情的往返示例。",
+      "keywords": "Spine Deform Live2D Cubism 外部导入 moc3 cmo3 motion3",
+      "href": "Labs/exchange/index.html",
+      "guide": "Guide/read/studio--interop.html",
+      "command": ".\\svg-live2d.cmd asset formats export"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "sdk",
+      "title": "Web 播放库",
+      "summary": "导出自己的播放器和模型，或查看 SDK 接入示例。",
+      "keywords": "Web SDK JavaScript 集成 运行时",
+      "job": "sdk",
+      "href": "Show/sdk/index.html",
+      "guide": "Guide/read/studio--Web运行库.html",
+      "command": ".\\svg-live2d.cmd studio sdk Library\\cases\\amber\\project.svgrig.json 播放库"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "interaction",
+      "title": "点击互动",
+      "summary": "触碰巡夜猫耳朵和脸颊，观察不同反应。",
+      "keywords": "热点 hit 交互 点击 触发",
+      "href": "Show/interaction/index.html",
+      "guide": "Guide/read/studio--互动制作.html"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "game",
+      "title": "Phaser 试场",
+      "summary": "试用同屏多角色、换装与命中事件。",
+      "keywords": "游戏 WebGL Phaser 3.90",
+      "href": "Show/game/index.html",
+      "guide": "Guide/read/studio--Web运行库.html"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "findframe",
+      "title": "以图找帧",
+      "summary": "从参考图找到成片中的匹配时刻。",
+      "keywords": "match reference 找帧 逐帧 比对",
+      "command": ".\\svg-live2d.cmd match 参考.png 成片.mp4 --fps 60"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "doctor",
+      "title": "运行环境检查",
+      "summary": "验证本地引擎、浏览器、字体和媒体工具。",
+      "keywords": "诊断 运行库 环境 doctor",
+      "job": "doctor",
+      "command": ".\\svg-live2d.cmd doctor"
+    },
+    {
+      "group": "导出与迁移",
+      "id": "check",
+      "title": "套件完整性",
+      "summary": "按清单核对文件摘要，定位缺失和变动。",
+      "keywords": "check SHA256 校验 完整性",
+      "job": "check",
+      "command": ".\\svg-live2d.cmd check"
+    }
+  ],
+  "projects": [
+    {
+      "id": "relay",
+      "title": "心跳接力 · 修脚版",
+      "subtitle": "跑步、急停与换手，复核落脚时的支撑。",
+      "group": "archive",
+      "author": "Sirrob01",
+      "source": "Cartoon Robot",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frames": 300,
+      "seconds": 10.0,
+      "audio": "无音轨",
+      "kind": "rig",
+      "image": "Library/cases/relay/cover.webp",
+      "editor": "Library/cases/relay/edit.html",
+      "project": "Library/cases/relay/project.svgrig.json",
+      "video": "Library/cases/relay/film.mp4",
+      "player": "Library/cases/relay/watch.html"
+    },
+    {
+      "id": "star",
+      "title": "羽尖上的星光",
+      "subtitle": "单爪站稳，展开飞羽接住星星，再眨一只眼。",
+      "group": "latest",
+      "author": "Schade",
+      "source": "happy owl",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1536,
+      "height": 1536,
+      "fps": 60,
+      "frames": 432,
+      "seconds": 7.2,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/star/cover.webp",
+      "editor": "Library/cases/star/edit.html",
+      "project": "Library/cases/star/project.svgrig.json",
+      "video": "Library/cases/star/film.mp4",
+      "player": "Library/cases/star/watch.html"
+    },
+    {
+      "id": "listen",
+      "title": "听见了什么",
+      "subtitle": "耳朵先动，眼睛跟过去，头和尾尖晚一步。",
+      "group": "latest",
+      "author": "lemmling",
+      "source": "Cartoon squirrel",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1440,
+      "height": 1920,
+      "fps": 60,
+      "frames": 312,
+      "seconds": 5.2,
+      "audio": "无音轨",
+      "kind": "rig",
+      "image": "Library/cases/listen/cover.webp",
+      "editor": "Library/cases/listen/edit.html",
+      "project": "Library/cases/listen/project.svgrig.json",
+      "video": "Library/cases/listen/film.mp4",
+      "player": "Library/cases/listen/watch.html"
+    },
+    {
+      "id": "night",
+      "title": "巡夜猫",
+      "subtitle": "分场返修。对照同一角色在不同镜头的表情。",
+      "group": "latest",
+      "author": "SVG Live2D Studio",
+      "source": "巡夜猫",
+      "license": "Studio 原创示例",
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "frames": 57,
+      "seconds": 2.375,
+      "audio": "全静音音轨",
+      "kind": "scene",
+      "image": "Library/cases/night/cover.webp",
+      "editor": "Library/cases/night/edit.html",
+      "project": "Library/cases/night/project.scene.json",
+      "video": "Library/cases/night/film.mp4",
+      "player": "Library/cases/night/film.mp4"
+    },
+    {
+      "id": "moon",
+      "title": "借一页月光",
+      "subtitle": "追视与双翼持书",
+      "group": "archive",
+      "author": "tadmac",
+      "source": "The owl is reading a book",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1080,
+      "height": 1440,
+      "fps": 30,
+      "frames": 240,
+      "seconds": 8.0,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/moon/cover.webp",
+      "editor": "Library/cases/moon/edit.html",
+      "project": "Library/cases/moon/project.svgrig.json",
+      "video": "Library/cases/moon/film.mp4",
+      "player": "Library/cases/moon/watch.html"
+    },
+    {
+      "id": "reply",
+      "title": "月下会合",
+      "subtitle": "三幕剪辑与声音",
+      "group": "archive",
+      "author": "SVG Live2D Studio",
+      "source": "琥珀与巡卫",
+      "license": "Studio 原创示例",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frames": 192,
+      "seconds": 8.0,
+      "audio": "有声",
+      "kind": "scene",
+      "image": "Library/cases/reply/cover.webp",
+      "editor": "Library/cases/reply/edit.html",
+      "project": "Library/cases/reply/project.scene.json",
+      "video": "Library/cases/reply/film.mp4",
+      "player": "Library/cases/reply/film.mp4"
+    },
+    {
+      "id": "arch",
+      "title": "回声 · 挑眉",
+      "subtitle": "眉眼错拍",
+      "group": "archive",
+      "author": "xox",
+      "source": "Anime style girl",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1600,
+      "height": 1600,
+      "fps": 60,
+      "frames": 450,
+      "seconds": 7.5,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/arch/cover.webp",
+      "editor": "Library/cases/arch/edit.html",
+      "project": "Library/cases/arch/project.svgrig.json",
+      "video": "Library/cases/arch/film.mp4",
+      "player": "Library/cases/arch/watch.html"
+    },
+    {
+      "id": "echo",
+      "title": "回声 · 眼线",
+      "subtitle": "回眸与眨眼",
+      "group": "archive",
+      "author": "xox",
+      "source": "Anime style girl",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1600,
+      "height": 1600,
+      "fps": 60,
+      "frames": 450,
+      "seconds": 7.5,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/echo/cover.webp",
+      "editor": "Library/cases/echo/edit.html",
+      "project": "Library/cases/echo/project.svgrig.json",
+      "video": "Library/cases/echo/film.mp4",
+      "player": "Library/cases/echo/watch.html"
+    },
+    {
+      "id": "amber",
+      "title": "再叫一声",
+      "subtitle": "目光与表情",
+      "group": "archive",
+      "author": "SVG Live2D Studio",
+      "source": "琥珀",
+      "license": "Studio 原创示例",
+      "width": 1200,
+      "height": 1170,
+      "fps": 60,
+      "frames": 456,
+      "seconds": 7.6,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/amber/cover.webp",
+      "editor": "Library/cases/amber/edit.html",
+      "project": "Library/cases/amber/project.svgrig.json",
+      "video": "Library/cases/amber/film.mp4",
+      "player": "Library/cases/amber/watch.html"
+    },
+    {
+      "id": "catch",
+      "title": "接住一颗星",
+      "subtitle": "屈肘与抛接",
+      "group": "archive",
+      "author": "SVG Live2D Studio",
+      "source": "绣锦机械臂",
+      "license": "Studio 原创示例",
+      "width": 1536,
+      "height": 1536,
+      "fps": 60,
+      "frames": 288,
+      "seconds": 4.8,
+      "audio": "无音轨",
+      "kind": "rig",
+      "image": "Library/cases/catch/cover.webp",
+      "editor": "Library/cases/catch/edit.html",
+      "project": "Library/cases/catch/project.svgrig.json",
+      "video": "Library/cases/catch/film.mp4",
+      "player": "Library/cases/catch/watch.html"
+    },
+    {
+      "id": "owl",
+      "title": "午夜报时",
+      "subtitle": "双稿支点",
+      "group": "archive",
+      "author": "SVG Live2D Studio",
+      "source": "机械鸮",
+      "license": "Studio 原创示例",
+      "width": 1920,
+      "height": 1440,
+      "fps": 60,
+      "frames": 240,
+      "seconds": 4.0,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/owl/cover.webp",
+      "editor": "Library/cases/owl/edit.html",
+      "project": "Library/cases/owl/project.svgrig.json",
+      "video": "Library/cases/owl/film.mp4",
+      "player": "Library/cases/owl/watch.html"
+    },
+    {
+      "id": "parrot",
+      "title": "枝头侧听",
+      "subtitle": "眼神与停栖",
+      "group": "archive",
+      "author": "j4p4n",
+      "source": "Parrot Colour",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1152,
+      "height": 1980,
+      "fps": 60,
+      "frames": 240,
+      "seconds": 4.0,
+      "audio": "无音轨",
+      "kind": "rig",
+      "image": "Library/cases/parrot/cover.webp",
+      "editor": "Library/cases/parrot/edit.html",
+      "project": "Library/cases/parrot/project.svgrig.json",
+      "video": "Library/cases/parrot/film.mp4",
+      "player": "Library/cases/parrot/watch.html"
+    },
+    {
+      "id": "dance",
+      "title": "踏风",
+      "subtitle": "透明边缘",
+      "group": "archive",
+      "author": "hotta",
+      "source": "A Girl Dancing",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1252,
+      "height": 2000,
+      "fps": 60,
+      "frames": 240,
+      "seconds": 4.0,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/dance/cover.webp",
+      "editor": "Library/cases/dance/edit.html",
+      "project": "Library/cases/dance/project.svgrig.json",
+      "video": "Library/cases/dance/film.mp4",
+      "player": "Library/cases/dance/watch.html"
+    },
+    {
+      "id": "portrait",
+      "title": "听见了",
+      "subtitle": "闭眼修形",
+      "group": "archive",
+      "author": "molumen",
+      "source": "Woman face",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 1120,
+      "height": 1280,
+      "fps": 30,
+      "frames": 120,
+      "seconds": 4.0,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/portrait/cover.webp",
+      "editor": "Library/cases/portrait/edit.html",
+      "project": "Library/cases/portrait/project.svgrig.json",
+      "video": "Library/cases/portrait/film.mp4",
+      "player": "Library/cases/portrait/watch.html"
+    },
+    {
+      "id": "wave",
+      "title": "下午好",
+      "subtitle": "肩袖接线",
+      "group": "archive",
+      "author": "oksmith",
+      "source": "Business Woman (#1e)",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 992,
+      "height": 1240,
+      "fps": 30,
+      "frames": 126,
+      "seconds": 4.2,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/wave/cover.webp",
+      "editor": "Library/cases/wave/edit.html",
+      "project": "Library/cases/wave/project.svgrig.json",
+      "video": "Library/cases/wave/film.mp4",
+      "player": "Library/cases/wave/watch.html"
+    },
+    {
+      "id": "robot",
+      "title": "黄铜小钳",
+      "subtitle": "单柄修形",
+      "group": "archive",
+      "author": "anarres",
+      "source": "Friendly robot in yellow",
+      "license": "原画 · Openclipart CC0 1.0",
+      "width": 680,
+      "height": 890,
+      "fps": 30,
+      "frames": 96,
+      "seconds": 3.2,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/robot/cover.webp",
+      "editor": "Library/cases/robot/edit.html",
+      "project": "Library/cases/robot/project.svgrig.json",
+      "video": "Library/cases/robot/film.mp4",
+      "player": "Library/cases/robot/watch.html"
+    },
+    {
+      "id": "cuff",
+      "title": "金线与绸结",
+      "subtitle": "袖饰与接缝",
+      "group": "archive",
+      "author": "SVG Live2D Studio",
+      "source": "袖带试片",
+      "license": "Studio 原创示例",
+      "width": 680,
+      "height": 436,
+      "fps": 60,
+      "frames": 90,
+      "seconds": 1.5,
+      "audio": "全静音音轨",
+      "kind": "rig",
+      "image": "Library/cases/cuff/cover.webp",
+      "editor": "Library/cases/cuff/edit.html",
+      "project": "Library/cases/cuff/project.svgrig.json",
+      "video": "Library/cases/cuff/film.mp4",
+      "player": "Library/cases/cuff/watch.html"
+    },
+    {
+      "id": "neko",
+      "title": "Chibi Neko",
+      "subtitle": "双层变形下的围巾",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/neko/project.svgrig.json",
+      "editor": "Studio/projects/neko/editor.html",
+      "player": "Studio/projects/neko/player.html",
+      "image": "Desk/images/neko.webp"
+    },
+    {
+      "id": "kimono",
+      "title": "Girl in Kimono",
+      "subtitle": "串珠、鬓发与遮挡",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/kimono/project.svgrig.json",
+      "editor": "Studio/projects/kimono/editor.html",
+      "player": "Studio/projects/kimono/player.html",
+      "image": "Desk/images/kimono.webp"
+    },
+    {
+      "id": "ponytail",
+      "title": "Anime Curso Inkscape",
+      "subtitle": "发束墨线与填色",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/ponytail/project.svgrig.json",
+      "editor": "Studio/projects/ponytail/editor.html",
+      "player": "Studio/projects/ponytail/player.html",
+      "image": "Desk/images/ponytail.webp"
+    },
+    {
+      "id": "wuhon",
+      "title": "570711",
+      "subtitle": "复核饰品、确认并建立摆动",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/wuhon/project.svgrig.json",
+      "editor": "Studio/projects/wuhon/editor.html",
+      "player": "Studio/projects/wuhon/player.html",
+      "image": "Desk/images/wuhon.webp"
+    },
+    {
+      "id": "tux",
+      "title": "Tux",
+      "subtitle": "透明立绘的可编辑路径",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/tux/project.svgrig.json",
+      "editor": "Studio/projects/tux/editor.html",
+      "player": "Studio/projects/tux/player.html",
+      "image": "Desk/images/tux.webp"
+    },
+    {
+      "id": "julio",
+      "title": "Julio",
+      "subtitle": "发纹与复合暗部",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/julio/project.svgrig.json",
+      "editor": "Studio/projects/julio/editor.html",
+      "player": "Studio/projects/julio/player.html",
+      "image": "Desk/images/julio.webp"
+    },
+    {
+      "id": "sobek",
+      "title": "Kokeshi Doll",
+      "subtitle": "花袖与服身的遮挡",
+      "group": "study",
+      "kind": "rig",
+      "project": "Studio/projects/sobek/project.svgrig.json",
+      "editor": "Studio/projects/sobek/editor.html",
+      "player": "Studio/projects/sobek/player.html",
+      "image": "Desk/images/sobek.webp"
+    }
+  ],
+  "films": [
+    {
+      "backdrop": "#132136",
+      "fps": 60.0,
+      "frames": 456,
+      "group": "木偶动画",
+      "height": 1170,
+      "id": "amber-nod",
+      "image": "Desk/films/amber-nod.webp",
+      "seconds": 7.6,
+      "title": "琥珀 · 闭眼点头",
+      "variant": "Studio 实作",
+      "video": "Desk/films/amber-nod.mp4",
+      "width": 1200
+    },
+    {
+      "fps": 60.0,
+      "frames": 100,
+      "group": "召唤动画",
+      "height": 900,
+      "id": "star-owl",
+      "image": "Desk/films/star-owl.webp",
+      "seconds": 1.667,
+      "tags": "Studio 实作",
+      "title": "星枭 · 登场",
+      "variant": "标准召唤",
+      "video": "Desk/films/star-owl.mp4",
+      "width": 1600
+    }
+  ],
+  "show": [
+    {
+      "id": "interaction",
+      "title": "巡夜猫 · 点触回应",
+      "subtitle": "摸摸左耳和右耳，看它朝哪边歪头，再点脸颊打招呼。",
+      "href": "interaction/index.html",
+      "image": "interaction/cover.webp"
+    },
+    {
+      "id": "game",
+      "title": "金羽巡卫 · Phaser 试场",
+      "subtitle": "挥剑、打断、换装，观察命中时机，再召集两名队友。",
+      "href": "game/index.html",
+      "image": "game/cover.webp"
+    },
+    {
+      "id": "sdk",
+      "title": "琥珀 · Web SDK",
+      "subtitle": "按住头像控制视线，试跑多个实例，查看接入代码。",
+      "href": "sdk/index.html",
+      "image": "sdk/cover.webp"
+    },
+    {
+      "id": "stream",
+      "title": "星岚 · 直播录制",
+      "subtitle": "用试播信号校准、录制和保存动作，无需摄像头或麦克风。",
+      "href": "stream/index.html",
+      "image": "stream/cover.webp"
+    }
+  ],
+  "guide": [
+    {
+      "title": "Studio 操作手册",
+      "source": "studio/README.md",
+      "href": "read/studio--README.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "用 AI 制作和返修角色",
+      "source": "studio/AI制作.md",
+      "href": "read/studio--AI制作.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "局部查询和批量绑定",
+      "source": "studio/原画绑定短表.md",
+      "href": "read/studio--原画绑定短表.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "功能矩阵",
+      "source": "studio/功能矩阵.md",
+      "href": "read/studio--功能矩阵.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "离线创作台",
+      "source": "studio/离线创作台.md",
+      "href": "read/studio--离线创作台.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "SVG Live2D Studio 制作总入口",
+      "source": "svg-live2d-studio/SKILL.md",
+      "href": "read/svg-live2d-studio--SKILL.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "SVG Live2D 工具集 · Windows x64",
+      "source": "工具集使用说明.md",
+      "href": "read/工具集使用说明.html",
+      "group": "制作入口"
+    },
+    {
+      "title": "从录制场记定位一次返修",
+      "source": "studio/录制返修.md",
+      "href": "read/studio--录制返修.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "分场剪辑与透明视频",
+      "source": "studio/分场剪辑.md",
+      "href": "read/studio--分场剪辑.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "导出姿态与动画",
+      "source": "studio/export.md",
+      "href": "read/studio--export.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "SVG Live2D Studio 本地体验与 Web 运行库",
+      "source": "studio/Web运行库.md",
+      "href": "read/studio--Web运行库.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "局部显露与可编辑补片",
+      "source": "studio/exposure.md",
+      "href": "read/studio--exposure.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "外部格式交换",
+      "source": "studio/interop.md",
+      "href": "read/studio--interop.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "可编辑材质颜色键",
+      "source": "studio/material.md",
+      "href": "read/studio--material.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "参数形状、骨骼与曲线",
+      "source": "studio/modeling.md",
+      "href": "read/studio--modeling.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "时间轴、片段与惯性",
+      "source": "studio/motion.md",
+      "href": "read/studio--motion.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "鼠耳头部创作实例 · v1 历史记录",
+      "source": "studio/mouse-head.md",
+      "href": "read/studio--mouse-head.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "表情、录音口型与有声导出",
+      "source": "studio/performance.md",
+      "href": "read/studio--performance.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "骨、附件与绘序属性帧",
+      "source": "studio/property-tracks.md",
+      "href": "read/studio--property-tracks.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "离线发行",
+      "source": "studio/release.md",
+      "href": "read/studio--release.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "固定工程的命令重放",
+      "source": "studio/replay.md",
+      "href": "read/studio--replay.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "五作者局部动作的交叉制作测评",
+      "source": "studio/review-study.md",
+      "href": "read/studio--review-study.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "原生 SVG 的局部覆盖证据",
+      "source": "studio/structure-native-orders.md",
+      "href": "read/studio--structure-native-orders.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "结构分析与自动绑定",
+      "source": "studio/structure.md",
+      "href": "read/studio--structure.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "SVG 对象编辑",
+      "source": "studio/vector-editing.md",
+      "href": "read/studio--vector-editing.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "动漫立绘的可见材质解析",
+      "source": "studio/vision-anime.md",
+      "href": "read/studio--vision-anime.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "本地视觉权重",
+      "source": "studio/vision/README.md",
+      "href": "read/studio--vision--README.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "互动制作",
+      "source": "studio/互动制作.md",
+      "href": "read/studio--互动制作.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "从分层正面稿制作九格转头",
+      "source": "studio/五官模板.md",
+      "href": "read/studio--五官模板.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "分层 PSD 与绑定复用",
+      "source": "studio/分层PSD.md",
+      "href": "read/studio--分层PSD.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "输出随网格运动的原画笔触",
+      "source": "studio/原画笔触校样.md",
+      "href": "read/studio--原画笔触校样.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "参数管理与循环插值",
+      "source": "studio/参数管理.md",
+      "href": "read/studio--参数管理.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "用分层 SVG 制作可编辑头像",
+      "source": "studio/头像制作.md",
+      "href": "read/studio--头像制作.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "Studio 与任务清单的逐项对照",
+      "source": "studio/对照清单.md",
+      "href": "read/studio--对照清单.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "整圈转身与多段绘序",
+      "source": "studio/整圈转身.md",
+      "href": "read/studio--整圈转身.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "本机直播台",
+      "source": "studio/直播面捕.md",
+      "href": "read/studio--直播面捕.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "部件切换与联动",
+      "source": "studio/部件切换.md",
+      "href": "read/studio--部件切换.html",
+      "group": "编辑与动画"
+    },
+    {
+      "title": "再叫一声 · 琥珀",
+      "source": "examples/portrait-acting/README.md",
+      "href": "read/examples--portrait-acting--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "陌生原画作品台",
+      "source": "studio/art-desk/README.md",
+      "href": "read/studio--art-desk--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "一次请求绑定手臂并建立手腕动作",
+      "source": "studio/examples/ai-arm.md",
+      "href": "read/studio--examples--ai-arm.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把多层骨动作和加权网格导回可编辑的主轴",
+      "source": "studio/examples/ai-bake-bones.md",
+      "href": "read/studio--examples--ai-bake-bones.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把护腕返修烘成独立动作",
+      "source": "studio/examples/ai-bake-deforms.md",
+      "href": "read/studio--examples--ai-bake-deforms.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把动作层实际触发的事件带到主轴",
+      "source": "studio/examples/ai-bake-events.md",
+      "href": "read/studio--examples--ai-bake-events.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "让护腕换层时的裁剪范围一起导回",
+      "source": "studio/examples/ai-bake-orders.md",
+      "href": "read/studio--examples--ai-bake-orders.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "将加权路径的突然转向写回动作",
+      "source": "studio/examples/ai-bake-path-turns.md",
+      "href": "read/studio--examples--ai-bake-path-turns.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把滑块控制的握持动作交给骨轨",
+      "source": "studio/examples/ai-bake-sliders.md",
+      "href": "read/studio--examples--ai-bake-sliders.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "让袖套换帧、徽章换装和网格变形按同一条主轴播放",
+      "source": "studio/examples/ai-bake-slots.md",
+      "href": "read/studio--examples--ai-bake-slots.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "将动作层里的槽位双色和透明度带回主轴",
+      "source": "studio/examples/ai-bake-tints.md",
+      "href": "read/studio--examples--ai-bake-tints.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "用一轮脚步写出跑动和急停",
+      "source": "studio/examples/ai-beat-repeat.md",
+      "href": "read/studio--examples--ai-beat-repeat.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从静止位置抬手，再改一键",
+      "source": "studio/examples/ai-bone-keys.md",
+      "href": "read/studio--examples--ai-bone-keys.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "快划过两处折角，保留笔迹和压力",
+      "source": "studio/examples/ai-brush-samples.md",
+      "href": "read/studio--examples--ai-brush-samples.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "让纸蝶落在会动的耳扣上",
+      "source": "studio/examples/ai-contact-drawing.md",
+      "href": "read/studio--examples--ai-contact-drawing.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "用接触点修一段动作",
+      "source": "studio/examples/ai-contact.md",
+      "href": "read/studio--examples--ai-contact.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把转头与耳坠摆动交接到空白工程",
+      "source": "studio/examples/ai-cubism-channels.md",
+      "href": "read/studio--examples--ai-cubism-channels.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把两段表情交接到另一份工程并保留时间键",
+      "source": "studio/examples/ai-cubism-expression.md",
+      "href": "read/studio--examples--ai-cubism-expression.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "对方只改了耳坠，怎样带回这一组",
+      "source": "studio/examples/ai-cubism-physics-review.md",
+      "href": "read/studio--examples--ai-cubism-physics-review.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "带着调好的摆链换工程",
+      "source": "studio/examples/ai-cubism-physics.md",
+      "href": "read/studio--examples--ai-cubism-physics.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把提眉预设交给另一位作者，仍能按原 ID 修改",
+      "source": "studio/examples/ai-cubism-presets.md",
+      "href": "read/studio--examples--ai-cubism-presets.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "一份表情经外部返修后，保住相邻两段动作",
+      "source": "studio/examples/ai-cubism-revision.md",
+      "href": "read/studio--examples--ai-cubism-revision.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "共用眨眼轴，只返修右眼",
+      "source": "studio/examples/ai-cubism-shared-blink.md",
+      "href": "read/studio--examples--ai-cubism-shared-blink.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从一条路径拆出绘片，再做单眼眨眼",
+      "source": "studio/examples/ai-drawing.md",
+      "href": "read/studio--examples--ai-drawing.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "跳过活动中节，局部烘焙反折长穗",
+      "source": "studio/examples/ai-dynamics-bridge.md",
+      "href": "read/studio--examples--ai-dynamics-bridge.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只烘绶带折节，同时检查活动末端",
+      "source": "studio/examples/ai-dynamics-follow.md",
+      "href": "read/studio--examples--ai-dynamics-follow.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只修绶带扣开合时的一阵风",
+      "source": "studio/examples/ai-dynamics-isolate.md",
+      "href": "read/studio--examples--ai-dynamics-isolate.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "披风急停，按画出来的衣摆控制烘焙误差",
+      "source": "studio/examples/ai-dynamics-marks.md",
+      "href": "read/studio--examples--ai-dynamics-marks.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "翻袖 · 藏金扣",
+      "source": "studio/examples/ai-elbow-hold.md",
+      "href": "read/studio--examples--ai-elbow-hold.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "分帧导出 MP4 并查看进度",
+      "source": "studio/examples/ai-export-movie.md",
+      "href": "read/studio--examples--ai-export-movie.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "眼白收窄和目光移动的同一帧",
+      "source": "studio/examples/ai-eye-window.md",
+      "href": "read/studio--examples--ai-eye-window.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "暂停接星，改一笔前臂随动",
+      "source": "studio/examples/ai-frame-pick.md",
+      "href": "read/studio--examples--ai-frame-pick.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "三瓣绣扣的交汇点返修",
+      "source": "studio/examples/ai-glue-corner.md",
+      "href": "read/studio--examples--ai-glue-corner.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只改小鸮左上眼睑的光向",
+      "source": "studio/examples/ai-gradient-template.md",
+      "href": "read/studio--examples--ai-gradient-template.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "给分层机械臂装一张网格，半秒碰到十字",
+      "source": "studio/examples/ai-groups.md",
+      "href": "read/studio--examples--ai-groups.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "一次查几个制作步骤",
+      "source": "studio/examples/ai-help-visit.md",
+      "href": "read/studio--examples--ai-help-visit.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "升眉动作交接前，查清哪条路径会少动",
+      "source": "studio/examples/ai-interop-outlines.md",
+      "href": "read/studio--examples--ai-interop-outlines.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在第 12 帧扣紧绶带，再把开合延后 10 毫秒",
+      "source": "studio/examples/ai-latch.md",
+      "href": "read/studio--examples--ai-latch.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "改一个表情，守住前后画面",
+      "source": "studio/examples/ai-local-repair.md",
+      "href": "read/studio--examples--ai-local-repair.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把转头和闭眼接进水晶精灵",
+      "source": "studio/examples/ai-look.md",
+      "href": "read/studio--examples--ai-look.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "水晶精灵 · 导出实际播放的转头、闭眼和事件",
+      "source": "studio/examples/ai-mixed.md",
+      "href": "read/studio--examples--ai-mixed.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "按点号联动眼白和眼线，再改一个眉形格点",
+      "source": "studio/examples/ai-outline-indices.md",
+      "href": "read/studio--examples--ai-outline-indices.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从原画的一小块倒查轮廓绑定",
+      "source": "studio/examples/ai-outline-query.md",
+      "href": "read/studio--examples--ai-outline-query.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把左眼轮廓键和手修中间位镜像到另一份原画",
+      "source": "studio/examples/ai-outline-transfer.md",
+      "href": "read/studio--examples--ai-outline-transfer.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "找出眼白和上下眼线",
+      "source": "studio/examples/ai-part-sheet.md",
+      "href": "read/studio--examples--ai-part-sheet.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "玉饰换稿后，控制柄还能抬起同样的距离吗",
+      "source": "studio/examples/ai-reimport-outlines.md",
+      "href": "read/studio--examples--ai-reimport-outlines.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只返修共用片段里的一次出场",
+      "source": "studio/examples/ai-ribbon-instance.md",
+      "href": "read/studio--examples--ai-ribbon-instance.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "一次绑定三节飘带，保留随动和可编辑片段",
+      "source": "studio/examples/ai-ribbon.md",
+      "href": "read/studio--examples--ai-ribbon.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从转头动作中只读关键时刻",
+      "source": "studio/examples/ai-sample.md",
+      "href": "read/studio--examples--ai-sample.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只修第二幕反放时的一次反眨",
+      "source": "studio/examples/ai-scene-take-repair.md",
+      "href": "read/studio--examples--ai-scene-take-repair.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "同名动作要交出两份",
+      "source": "studio/examples/ai-spine-clip-names.md",
+      "href": "read/studio--examples--ai-spine-clip-names.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只返修骨动画的一小段，交付时保留其他曲线",
+      "source": "studio/examples/ai-spine-curves.md",
+      "href": "read/studio--examples--ai-spine-curves.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "重涂护腕后保留 Spine 4.2 变形曲线",
+      "source": "studio/examples/ai-spine-deform-curves.md",
+      "href": "read/studio--examples--ai-spine-deform-curves.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "加权护腕经过图集、裁剪和回编后，画面保留了什么",
+      "source": "studio/examples/ai-spine-deform-pixels.md",
+      "href": "read/studio--examples--ai-spine-deform-pixels.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "动作停住后，让完整片尾参与循环",
+      "source": "studio/examples/ai-spine-duration.md",
+      "href": "read/studio--examples--ai-spine-duration.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在两次 Spine 往返之间改整片网格的权重",
+      "source": "studio/examples/ai-spine-uniform-weights.md",
+      "href": "read/studio--examples--ai-spine-uniform-weights.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "脚跟没滑，鞋尖却穿过了地面",
+      "source": "studio/examples/ai-support.md",
+      "href": "read/studio--examples--ai-support.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "立领换稿，两侧分段不同也能保留双向 Glue",
+      "source": "studio/examples/ai-transfer-align.md",
+      "href": "read/studio--examples--ai-transfer-align.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把巡卫的挥剑改成邮差的提灯",
+      "source": "studio/examples/ai-transfer.md",
+      "href": "read/studio--examples--ai-transfer.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "接力杖遮住了眼睛，该改哪四帧",
+      "source": "studio/examples/ai-visible.md",
+      "href": "read/studio--examples--ai-visible.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "看腰线，判断裂缝，再改接缝",
+      "source": "studio/examples/ai-waist.md",
+      "href": "read/studio--examples--ai-waist.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "同一把霜刃，先试三种护臂，再只改赤焰",
+      "source": "studio/examples/ai-wear.md",
+      "href": "read/studio--examples--ai-wear.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "袖口返修 · 选到正在起作用的修形键",
+      "source": "studio/examples/ai-weight-deform.md",
+      "href": "read/studio--examples--ai-weight-deform.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "备用动作中只改三处逐骨修形",
+      "source": "studio/examples/ai-weight-offsets.md",
+      "href": "read/studio--examples--ai-weight-offsets.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在屈肘的画面上找网格、锁住局部再落笔",
+      "source": "studio/examples/ai-weight-pick.md",
+      "href": "read/studio--examples--ai-weight-pick.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "按材料位置修改权重和接缝",
+      "source": "studio/examples/ai-weights.md",
+      "href": "read/studio--examples--ai-weights.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "羽尖上的星光",
+      "source": "studio/examples/artist-catch28/README.md",
+      "href": "read/studio--examples--artist-catch28--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "踏风 · 一只鞋稳稳落地",
+      "source": "studio/examples/artist-dance/README.md",
+      "href": "read/studio--examples--artist-dance--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "借一页月光",
+      "source": "studio/examples/artist-owl/README.md",
+      "href": "read/studio--examples--artist-owl--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "同一场戏，按帧写拍点",
+      "source": "studio/examples/artist-owl/beats.md",
+      "href": "read/studio--examples--artist-owl--beats.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "枝头侧听",
+      "source": "studio/examples/artist-parrot/README.md",
+      "href": "read/studio--examples--artist-parrot--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "听见了 · 一条复合路径的表演",
+      "source": "studio/examples/artist-portrait/README.md",
+      "href": "read/studio--examples--artist-portrait--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "看，左上角！",
+      "source": "studio/examples/artist-robot/README.md",
+      "href": "read/studio--examples--artist-robot--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "心跳接力",
+      "source": "studio/examples/artist-run/README.md",
+      "href": "read/studio--examples--artist-run--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "接住一颗星",
+      "source": "studio/examples/artist-star-catch/README.md",
+      "href": "read/studio--examples--artist-star-catch--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "下午好 · 保留静止画稿，找回肩袖和肘弯的接线",
+      "source": "studio/examples/artist-wave/README.md",
+      "href": "read/studio--examples--artist-wave--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "怎样确认 30 个角色持续运动",
+      "source": "studio/examples/batch-motion-proof.md",
+      "href": "read/studio--examples--batch-motion-proof.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只让手背随肩",
+      "source": "studio/examples/brush-grid/README.md",
+      "href": "read/studio--examples--brush-grid--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "肩带夹点与交叉腿的动作归属",
+      "source": "studio/examples/contact-evidence/README.md",
+      "href": "read/studio--examples--contact-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "被手挡住的两段发丝能否接对",
+      "source": "studio/examples/continuation-evidence/README.md",
+      "href": "read/studio--examples--continuation-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "借用原稿填色轮廓核对断开的描边",
+      "source": "studio/examples/continuation-evidence/authored-outline/README.md",
+      "href": "read/studio--examples--continuation-evidence--authored-outline--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把发色的一个原生轮廓接入既有动画",
+      "source": "studio/examples/continuation-evidence/authored-outline/compound/README.md",
+      "href": "read/studio--examples--continuation-evidence--authored-outline--compound--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "未见美人鱼原稿上的复合路径首测",
+      "source": "studio/examples/continuation-evidence/authored-outline/compound/mermaid/README.md",
+      "href": "read/studio--examples--continuation-evidence--authored-outline--compound--mermaid--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "Julio 原稿暗部子路径的回放实验",
+      "source": "studio/examples/continuation-evidence/authored-outline/compound/protocol.md",
+      "href": "read/studio--examples--continuation-evidence--authored-outline--compound--protocol.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "暗部与发束共用同一张变形网格",
+      "source": "studio/examples/continuation-evidence/authored-outline/compound/surface/README.md",
+      "href": "read/studio--examples--continuation-evidence--authored-outline--compound--surface--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "用遮挡边缘定位色纹，再核对真实底材",
+      "source": "studio/examples/continuation-evidence/contour-contacts/README.md",
+      "href": "read/studio--examples--continuation-evidence--contour-contacts--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "手挡住发丝时，两个可见端点是否来自同一笔",
+      "source": "studio/examples/continuation-evidence/jza-holdout/README.md",
+      "href": "read/studio--examples--continuation-evidence--jza-holdout--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在完整原画上核对被挡住的绘片",
+      "source": "studio/examples/continuation-evidence/manual-surface-span/README.md",
+      "href": "read/studio--examples--continuation-evidence--manual-surface-span--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "原生笔触跨遮挡配对",
+      "source": "studio/examples/continuation-evidence/native-brush/README.md",
+      "href": "read/studio--examples--continuation-evidence--native-brush--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "前件两侧的原生 SVG 笔触",
+      "source": "studio/examples/continuation-evidence/native-pairs/README.md",
+      "href": "read/studio--examples--continuation-evidence--native-pairs--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "原生 SVG 中被手挡住的发丝",
+      "source": "studio/examples/continuation-evidence/native/README.md",
+      "href": "read/studio--examples--continuation-evidence--native--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "原生墨线与独立填色的共同绑定",
+      "source": "studio/examples/continuation-evidence/paired-material/README.md",
+      "href": "read/studio--examples--continuation-evidence--paired-material--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "整幅像素中的发纹与候选遮挡",
+      "source": "studio/examples/continuation-evidence/rgb-ridges/README.md",
+      "href": "read/studio--examples--continuation-evidence--rgb-ridges--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "细线连接的可见材质证据",
+      "source": "studio/examples/continuation-evidence/semantic-contacts/README.md",
+      "href": "read/studio--examples--continuation-evidence--semantic-contacts--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从整幅 SVG 发现遮挡与笔触配对",
+      "source": "studio/examples/continuation-evidence/whole-native/README.md",
+      "href": "read/studio--examples--continuation-evidence--whole-native--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从原画到回放的两个可编辑工程",
+      "source": "studio/examples/creation-evidence/README.md",
+      "href": "read/studio--examples--creation-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "当前画面与默认导出",
+      "source": "studio/examples/export-evidence/display/README.md",
+      "href": "read/studio--examples--export-evidence--display--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "围巾的局部绘序和离线 PNG",
+      "source": "studio/examples/export-evidence/scarf-orders/README.md",
+      "href": "read/studio--examples--export-evidence--scarf-orders--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "局部显露回归",
+      "source": "studio/examples/exposure-evidence/README.md",
+      "href": "read/studio--examples--exposure-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "两幅作者原稿中的隐藏衣料",
+      "source": "studio/examples/exposure-evidence/cloth/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "薄纱下面的印花折角",
+      "source": "studio/examples/exposure-evidence/cloth/assistant-review/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--assistant-review--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "调整试袖支点后，接缝还会透底吗",
+      "source": "studio/examples/exposure-evidence/cloth/assistant-review/joint.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--assistant-review--joint.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "DG-RA 披风的第四作者迁移首测",
+      "source": "studio/examples/exposure-evidence/cloth/cape/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--cape--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "花袖补全为什么被拒绝",
+      "source": "studio/examples/exposure-evidence/cloth/contact-diagnosis/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--contact-diagnosis--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "接触证据点的定位检验",
+      "source": "studio/examples/exposure-evidence/cloth/contact-diagnosis/protocol.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--contact-diagnosis--protocol.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "透明组内的衣料遮挡",
+      "source": "studio/examples/exposure-evidence/cloth/group-opacity/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--group-opacity--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "切换局部绘序后，底布是否真的显露",
+      "source": "studio/examples/exposure-evidence/cloth/local-order/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--local-order--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "H06 作者衣料的原生曲线补全",
+      "source": "studio/examples/exposure-evidence/cloth/native-contour/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--native-contour--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "前件移走后，另一层薄布仍盖住底布",
+      "source": "studio/examples/exposure-evidence/cloth/overlying-cloth/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--overlying-cloth--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "遮挡衣料的 SVG 图案坐标",
+      "source": "studio/examples/exposure-evidence/cloth/paint-frames/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--paint-frames--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "轮廓包围框变化时固定已有材质",
+      "source": "studio/examples/exposure-evidence/cloth/paint-frames/fixed/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--paint-frames--fixed--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "三层衣料中的白色嵌片与黑色缝边",
+      "source": "studio/examples/exposure-evidence/cloth/patterned-kimono/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--patterned-kimono--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "作者原稿中的双袖、花瓣与服身",
+      "source": "studio/examples/exposure-evidence/cloth/sobek-flower/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--sobek-flower--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "Purple girl 衣料迁移首测",
+      "source": "studio/examples/exposure-evidence/cloth/third-author/README.md",
+      "href": "read/studio--examples--exposure-evidence--cloth--third-author--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从一块画面找到一层可绑定对象",
+      "source": "studio/examples/find-parts/README.md",
+      "href": "read/studio--examples--find-parts--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只看要改的一小段笔触",
+      "source": "studio/examples/find-points/README.md",
+      "href": "read/studio--examples--find-points--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "去掉纸色灰边",
+      "source": "studio/examples/find-unmatte/README.md",
+      "href": "read/studio--examples--find-unmatte--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "红绶带穿过袖口，怎样去掉外沿纸色",
+      "source": "studio/examples/find-unmatte/cuff.md",
+      "href": "read/studio--examples--find-unmatte--cuff.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "一次写完一排接缝",
+      "source": "studio/examples/find-unmatte/ribbon-audit-short.md",
+      "href": "read/studio--examples--find-unmatte--ribbon-audit-short.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "绶带转弯加密，透明共边怎么交片",
+      "source": "studio/examples/find-unmatte/ribbon-cuts.md",
+      "href": "read/studio--examples--find-unmatte--ribbon-cuts.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "绶带换深底，金饰保持挺直",
+      "source": "studio/examples/find-unmatte/ribbon.md",
+      "href": "read/studio--examples--find-unmatte--ribbon.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "H04 原生渐变发束的分叉与透明接缝",
+      "source": "studio/examples/hair-fork-evidence/README.md",
+      "href": "read/studio--examples--hair-fork-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "同一束头发在手前和手后",
+      "source": "studio/examples/hair-hand-evidence/README.md",
+      "href": "read/studio--examples--hair-hand-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "封存样本 Animegirl",
+      "source": "studio/examples/holdout/README.md",
+      "href": "read/studio--examples--holdout--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "专用动漫解析的两位独立作者预登记",
+      "source": "studio/examples/holdout/anime-parser-2/README.md",
+      "href": "read/studio--examples--holdout--anime-parser-2--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "预登记两位独立作者的首次结果",
+      "source": "studio/examples/holdout/anime-parser-2/first-pass/README.md",
+      "href": "read/studio--examples--holdout--anime-parser-2--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "五位独立作者的可见结构与单件动作试验",
+      "source": "studio/examples/holdout/cohort-5/README.md",
+      "href": "read/studio--examples--holdout--cohort-5--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "五作者首次试验结果",
+      "source": "studio/examples/holdout/cohort-5/first-pass/README.md",
+      "href": "read/studio--examples--holdout--cohort-5--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "鞋、袜与赤足的独立首测登记",
+      "source": "studio/examples/holdout/footwear-context/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "独立角色的双鞋、裸踝和叠绘检查",
+      "source": "studio/examples/holdout/footwear-context/ankle-holdout/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--ankle-holdout--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "原生鞋面、袜口和踝点",
+      "source": "studio/examples/holdout/footwear-context/ankle-review/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--ankle-review--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "鞋口与共享墨线的连续形变",
+      "source": "studio/examples/holdout/footwear-context/ankle-review/contact/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--ankle-review--contact--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "双踝局部归属对照",
+      "source": "studio/examples/holdout/footwear-context/ankle-review/side-protocol.md",
+      "href": "read/studio--examples--holdout--footwear-context--ankle-review--side-protocol.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "可见裸足与鞋面冲突",
+      "source": "studio/examples/holdout/footwear-context/barefoot-holdout/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--barefoot-holdout--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "四个足部来源的首次结果",
+      "source": "studio/examples/holdout/footwear-context/first-pass/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在原画上核对重合的踝点",
+      "source": "studio/examples/holdout/footwear-context/landmark-overlap/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--landmark-overlap--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "姿态模型漏掉两踝时定位可见材质",
+      "source": "studio/examples/holdout/footwear-context/missing-ankles/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--missing-ankles--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "用已经确认的关节点绑定源 SVG 绘片",
+      "source": "studio/examples/holdout/footwear-context/missing-ankles/manual-binding/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--missing-ankles--manual-binding--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "Student 双鞋的材质范围与踝点修正",
+      "source": "studio/examples/holdout/footwear-context/post-hoc-ankles/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--post-hoc-ankles--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "一处局部确认对赤足误判的作用",
+      "source": "studio/examples/holdout/footwear-context/post-hoc-skin/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--post-hoc-skin--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "同一源路径上的两只鞋分别运动",
+      "source": "studio/examples/holdout/footwear-context/post-hoc-two-shoes/README.md",
+      "href": "read/studio--examples--holdout--footwear-context--post-hoc-two-shoes--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "《Girl in Kimono (#1)》完整角色首测",
+      "source": "studio/examples/holdout/kimono-workflow/README.md",
+      "href": "read/studio--examples--holdout--kimono-workflow--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "末珠内缘与高光的原生图案采样对照",
+      "source": "studio/examples/holdout/kimono-workflow/sampled-paint/README.md",
+      "href": "read/studio--examples--holdout--kimono-workflow--sampled-paint--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "和服串珠的单次矢量填色",
+      "source": "studio/examples/holdout/kimono-workflow/shared-paint/README.md",
+      "href": "read/studio--examples--holdout--kimono-workflow--shared-paint--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "肢体材质复核和动作窗口转轴的两位作者预登记",
+      "source": "studio/examples/holdout/material-axis-2/README.md",
+      "href": "read/studio--examples--holdout--material-axis-2--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "两位新作者的材质与截面轴首次结果",
+      "source": "studio/examples/holdout/material-axis-2/first-pass/README.md",
+      "href": "read/studio--examples--holdout--material-axis-2--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "五位新作者的可见材质盲测",
+      "source": "studio/examples/holdout/material-blind-5/README.md",
+      "href": "read/studio--examples--holdout--material-blind-5--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "五位新作者的首次材质与绑定实测",
+      "source": "studio/examples/holdout/material-blind-5/first-pass/README.md",
+      "href": "read/studio--examples--holdout--material-blind-5--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "后续五位作者的材质与局部确认实验",
+      "source": "studio/examples/holdout/material-blind-5b/README.md",
+      "href": "read/studio--examples--holdout--material-blind-5b--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "第二组五位作者的首次回放",
+      "source": "studio/examples/holdout/material-blind-5b/first-pass/README.md",
+      "href": "read/studio--examples--holdout--material-blind-5b--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "四处局部确认后的可见材质归属",
+      "source": "studio/examples/holdout/material-seed-transfer/README.md",
+      "href": "read/studio--examples--holdout--material-seed-transfer--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在一条原生路径上确认不同材质",
+      "source": "studio/examples/holdout/material-seed-transfer/mixed-surface/point-review/README.md",
+      "href": "read/studio--examples--holdout--material-seed-transfer--mixed-surface--point-review--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "《Ballerina》同一绘片上的脸和颈胸",
+      "source": "studio/examples/holdout/material-seed-transfer/mixed-surface/salvor-motion/README.md",
+      "href": "read/studio--examples--holdout--material-seed-transfer--mixed-surface--salvor-motion--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "独立作者的原生遮挡预登记",
+      "source": "studio/examples/holdout/native-order-2/README.md",
+      "href": "read/studio--examples--holdout--native-order-2--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "两位新作者的首次局部覆盖测量",
+      "source": "studio/examples/holdout/native-order-2/first-pass/README.md",
+      "href": "read/studio--examples--holdout--native-order-2--first-pass--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "透明像素到可编辑的 SVG 路径",
+      "source": "studio/examples/holdout/raster-evidence/rgba/README.md",
+      "href": "read/studio--examples--holdout--raster-evidence--rgba--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "Magicgirl 的独立初测与局部确认",
+      "source": "studio/examples/holdout/third/README.md",
+      "href": "read/studio--examples--holdout--third--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "Wikipe-tan 独立输入",
+      "source": "studio/examples/holdout/wikipe/README.md",
+      "href": "read/studio--examples--holdout--wikipe--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从可见材料判断肢体归属",
+      "source": "studio/examples/limb-ownership/README.md",
+      "href": "read/studio--examples--limb-ownership--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "盘腿交叉处的材质、外轮廓与补全",
+      "source": "studio/examples/limb-ownership/span/surface-extension/README.md",
+      "href": "read/studio--examples--limb-ownership--span--surface-extension--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "同材质绘图临时移除后的可见遮挡",
+      "source": "studio/examples/material-order-evidence/README.md",
+      "href": "read/studio--examples--material-order-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "蓝发与黄衣领的曲线遮挡",
+      "source": "studio/examples/material-order-evidence/curved-collar/README.md",
+      "href": "read/studio--examples--material-order-evidence--curved-collar--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "原生绘片覆盖与原画拾取",
+      "source": "studio/examples/material-order-evidence/gradient-planes/README.md",
+      "href": "read/studio--examples--material-order-evidence--gradient-planes--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "换网格前，先测动作中的偏移",
+      "source": "studio/examples/mesh-motion-check/README.md",
+      "href": "read/studio--examples--mesh-motion-check--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "混合图元跟着网格动",
+      "source": "studio/examples/mesh-shapes/README.md",
+      "href": "read/studio--examples--mesh-shapes--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "回收保形加密留下的细分点",
+      "source": "studio/examples/mesh-simplify/README.md",
+      "href": "read/studio--examples--mesh-simplify--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "裙边切入爱心回归",
+      "source": "studio/examples/pink-evidence/hem-regression/README.md",
+      "href": "read/studio--examples--pink-evidence--hem-regression--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "回声",
+      "source": "studio/examples/portrait-echo/README.md",
+      "href": "read/studio--examples--portrait-echo--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "听见时，先动一边眉毛",
+      "source": "studio/examples/portrait-echo/brows.md",
+      "href": "read/studio--examples--portrait-echo--brows.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "纸蝶",
+      "source": "studio/examples/portrait-turn/README.md",
+      "href": "read/studio--examples--portrait-turn--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "《纸蝶》从第 406 帧找回睫线",
+      "source": "studio/examples/portrait-turn/eyelashes.md",
+      "href": "read/studio--examples--portrait-turn--eyelashes.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "头身投影与关键视角修形",
+      "source": "studio/examples/pose-evidence/README.md",
+      "href": "read/studio--examples--pose-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "弯曲姿态中的舞台节点",
+      "source": "studio/examples/posed-edit-evidence/README.md",
+      "href": "read/studio--examples--posed-edit-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "在角色上编辑原生裁剪边界",
+      "source": "studio/examples/posed-edit-evidence/clip-instances/README.md",
+      "href": "read/studio--examples--posed-edit-evidence--clip-instances--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "银铃信使的额外视角",
+      "source": "studio/examples/profile-view/README.md",
+      "href": "read/studio--examples--profile-view--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "局部修正的计时与独立画面验收",
+      "source": "studio/examples/review-study-evidence/README.md",
+      "href": "read/studio--examples--review-study-evidence--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从影片帧重开一次出场",
+      "source": "studio/examples/scene-instance/README.md",
+      "href": "read/studio--examples--scene-instance--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "分场局部返修 · 林间回声",
+      "source": "studio/examples/scene-patch/README.md",
+      "href": "read/studio--examples--scene-patch--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "从影片上的一个像素定位到演员和动作",
+      "source": "studio/examples/scene-pick.md",
+      "href": "read/studio--examples--scene-pick.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只让第二幕的琥珀回应一次",
+      "source": "studio/examples/scene-warm/README.md",
+      "href": "read/studio--examples--scene-warm--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "绣锦机械臂 · 双向缝袖与局部返修",
+      "source": "studio/examples/sewn-elbow/README.md",
+      "href": "read/studio--examples--sewn-elbow--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "只修一次反眨",
+      "source": "studio/examples/take-spikes/README.md",
+      "href": "read/studio--examples--take-spikes--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "把接星动作借给另一侧袖甲",
+      "source": "studio/examples/transfer-seams/README.md",
+      "href": "read/studio--examples--transfer-seams--README.html",
+      "group": "制作练习"
+    },
+    {
+      "title": "六项建模试摆",
+      "source": "modeling/README.md",
+      "href": "read/modeling--README.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "衣装打版 · 开口、遮挡与动作",
+      "source": "svg-live2d-garments/SKILL.md",
+      "href": "read/svg-live2d-garments--SKILL.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "独立双手 · 从掌型到动作",
+      "source": "svg-live2d-hands/SKILL.md",
+      "href": "read/svg-live2d-hands--SKILL.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "可动四肢 · 骨段、接点与足靴",
+      "source": "svg-live2d-limbs/SKILL.md",
+      "href": "read/svg-live2d-limbs--SKILL.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "局部血色 · 骨点、肌肉与留白",
+      "source": "svg-live2d-skin-wash/SKILL.md",
+      "href": "read/svg-live2d-skin-wash--SKILL.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "躯干量体 · 从正侧图到可动截面",
+      "source": "svg-live2d-torso/SKILL.md",
+      "href": "read/svg-live2d-torso--SKILL.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "SVG Live2D · 角色建模与整合",
+      "source": "svg-live2d/SKILL.md",
+      "href": "read/svg-live2d--SKILL.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "衣物随动与接入角色",
+      "source": "svg-live2d-garments/references/动作与接入.md",
+      "href": "read/svg-live2d-garments--references--动作与接入.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "广袖返修记录",
+      "source": "svg-live2d-garments/references/广袖返修记录.md",
+      "href": "read/svg-live2d-garments--references--广袖返修记录.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "衣装与余摆 · 检索指南",
+      "source": "svg-live2d-garments/references/检索指南.md",
+      "href": "read/svg-live2d-garments--references--检索指南.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "版型观察课",
+      "source": "svg-live2d-garments/references/版型观察课.md",
+      "href": "read/svg-live2d-garments--references--版型观察课.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "衣装打版实作",
+      "source": "svg-live2d-garments/references/衣装打版实作.md",
+      "href": "read/svg-live2d-garments--references--衣装打版实作.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "翻掌与接腕 · 八组对看、七组实拍",
+      "source": "svg-live2d-hands/references/十五组手势练习.md",
+      "href": "read/svg-live2d-hands--references--十五组手势练习.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "参数与复建",
+      "source": "svg-live2d-hands/references/参数与复建.md",
+      "href": "read/svg-live2d-hands--references--参数与复建.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "双手换型实作",
+      "source": "svg-live2d-hands/references/双手换型实作.md",
+      "href": "read/svg-live2d-hands--references--双手换型实作.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "手型与线稿",
+      "source": "svg-live2d-hands/references/手型与线稿.md",
+      "href": "read/svg-live2d-hands--references--手型与线稿.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "接腕与动画",
+      "source": "svg-live2d-hands/references/接腕与动画.md",
+      "href": "read/svg-live2d-hands--references--接腕与动画.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "双手与接腕 · 检索指南",
+      "source": "svg-live2d-hands/references/检索指南.md",
+      "href": "read/svg-live2d-hands--references--检索指南.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "肢体分件 · 八个观察任务",
+      "source": "svg-live2d-limbs/references/八组分件练习.md",
+      "href": "read/svg-live2d-limbs--references--八组分件练习.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "分件与接入",
+      "source": "svg-live2d-limbs/references/分件与接入.md",
+      "href": "read/svg-live2d-limbs--references--分件与接入.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "四肢改型实作",
+      "source": "svg-live2d-limbs/references/四肢改型实作.md",
+      "href": "read/svg-live2d-limbs--references--四肢改型实作.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "数据来源",
+      "source": "svg-live2d-limbs/references/数据来源.md",
+      "href": "read/svg-live2d-limbs--references--数据来源.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "四肢与鞋靴 · 检索指南",
+      "source": "svg-live2d-limbs/references/检索指南.md",
+      "href": "read/svg-live2d-limbs--references--检索指南.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "结构与验收",
+      "source": "svg-live2d-limbs/references/结构与验收.md",
+      "href": "read/svg-live2d-limbs--references--结构与验收.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "基准说明",
+      "source": "svg-live2d-skin-wash/references/基准说明.md",
+      "href": "read/svg-live2d-skin-wash--references--基准说明.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "对位与换肤实作",
+      "source": "svg-live2d-skin-wash/references/对位与换肤实作.md",
+      "href": "read/svg-live2d-skin-wash--references--对位与换肤实作.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "接入与复核",
+      "source": "svg-live2d-skin-wash/references/接入与复核.md",
+      "href": "read/svg-live2d-skin-wash--references--接入与复核.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "关节与肤色 · 检索指南",
+      "source": "svg-live2d-skin-wash/references/检索指南.md",
+      "href": "read/svg-live2d-skin-wash--references--检索指南.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "落笔与配色",
+      "source": "svg-live2d-skin-wash/references/落笔与配色.md",
+      "href": "read/svg-live2d-skin-wash--references--落笔与配色.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "复建和交付",
+      "source": "svg-live2d-torso/references/命令与验收.md",
+      "href": "read/svg-live2d-torso--references--命令与验收.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "图纸量体实作",
+      "source": "svg-live2d-torso/references/图纸量体实作.md",
+      "href": "read/svg-live2d-torso--references--图纸量体实作.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "让躯干、衣物和四肢一起动",
+      "source": "svg-live2d-torso/references/接点与正面绑定.md",
+      "href": "read/svg-live2d-torso--references--接点与正面绑定.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "复现基准和资料",
+      "source": "svg-live2d-torso/references/来源.md",
+      "href": "read/svg-live2d-torso--references--来源.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "躯干与肩髋 · 检索指南",
+      "source": "svg-live2d-torso/references/检索指南.md",
+      "href": "read/svg-live2d-torso--references--检索指南.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "从三视图到可弯曲的躯干",
+      "source": "svg-live2d-torso/references/量体与建模.md",
+      "href": "read/svg-live2d-torso--references--量体与建模.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "角色与任务",
+      "source": "svg-live2d/assets/复现单.md",
+      "href": "read/svg-live2d--assets--复现单.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "第一次审核 · 拆分方案与六张参考图",
+      "source": "svg-live2d/references/01_拆分与参考图.md",
+      "href": "read/svg-live2d--references--01_拆分与参考图.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "第二次审核前 · 绘制分层 SVG",
+      "source": "svg-live2d/references/02_绘制分层SVG.md",
+      "href": "read/svg-live2d--references--02_绘制分层SVG.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "第二次审核 · 分层 SVG 与试摆结果",
+      "source": "svg-live2d/references/03_审核.md",
+      "href": "read/svg-live2d--references--03_审核.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "测试绑定与分层 SVG 通过后的动画制作",
+      "source": "svg-live2d/references/04_动画.md",
+      "href": "read/svg-live2d--references--04_动画.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "按原画还原部件与矢量材质",
+      "source": "svg-live2d/references/05_按原画还原材质.md",
+      "href": "read/svg-live2d--references--05_按原画还原材质.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "先分清归属，再按动作范围补画",
+      "source": "svg-live2d/references/06_动作范围与补画.md",
+      "href": "read/svg-live2d--references--06_动作范围与补画.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "让 AI 拆分立绘、判断遮挡和补画",
+      "source": "svg-live2d/references/07_AI拆分与补画提示词.md",
+      "href": "read/svg-live2d--references--07_AI拆分与补画提示词.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "智能体如何绑定已有分层并验证动作",
+      "source": "svg-live2d/references/08_智能体绑定与复查.md",
+      "href": "read/svg-live2d--references--08_智能体绑定与复查.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "把一段动作迁移给另一角色",
+      "source": "svg-live2d/references/动作迁移.md",
+      "href": "read/svg-live2d--references--动作迁移.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "历次返工记录",
+      "source": "svg-live2d/references/历次返工记录.md",
+      "href": "read/svg-live2d--references--历次返工记录.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "发型拆解 · 从样例读出可以迁移的关系",
+      "source": "svg-live2d/references/发组与发片观察.md",
+      "href": "read/svg-live2d--references--发组与发片观察.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "平面立绘 → 分层矢量图 → 木偶动画",
+      "source": "svg-live2d/references/完整制作流程.md",
+      "href": "read/svg-live2d--references--完整制作流程.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "换角色演练 · 雨杉",
+      "source": "svg-live2d/references/换角色演练.md",
+      "href": "read/svg-live2d--references--换角色演练.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "分层、脸发与整合 · 检索指南",
+      "source": "svg-live2d/references/检索指南.md",
+      "href": "read/svg-live2d--references--检索指南.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "正面脸发实作",
+      "source": "svg-live2d/references/正面脸发实作.md",
+      "href": "read/svg-live2d--references--正面脸发实作.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "从六图拆分到循环校样",
+      "source": "svg-live2d/references/甘多拉图例.md",
+      "href": "read/svg-live2d--references--甘多拉图例.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "跨角色交接",
+      "source": "svg-live2d/references/跨角色交接.md",
+      "href": "read/svg-live2d--references--跨角色交接.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "跨项目对照课",
+      "source": "svg-live2d/references/跨项目对照课.md",
+      "href": "read/svg-live2d--references--跨项目对照课.html",
+      "group": "建模技能"
+    },
+    {
+      "title": "MDPro3 召唤动画制作",
+      "source": "mdpro3-summon/README.md",
+      "href": "read/mdpro3-summon--README.html",
+      "group": "召唤制作"
+    },
+    {
+      "title": "召唤动画制作技能",
+      "source": "mdpro3-summon/SKILL.md",
+      "href": "read/mdpro3-summon--SKILL.html",
+      "group": "召唤制作"
+    },
+    {
+      "title": "原画、法阵与分层粒子检查清单",
+      "source": "mdpro3-summon/references/分层镜头清单.md",
+      "href": "read/mdpro3-summon--references--分层镜头清单.html",
+      "group": "召唤制作"
+    },
+    {
+      "title": "MDPro3 召唤特效总览",
+      "source": "mdpro3-summon/references/特效总览.md",
+      "href": "read/mdpro3-summon--references--特效总览.html",
+      "group": "召唤制作"
+    },
+    {
+      "title": "离线制作与本地素材",
+      "source": "mdpro3-summon/references/离线制作.md",
+      "href": "read/mdpro3-summon--references--离线制作.html",
+      "group": "召唤制作"
+    },
+    {
+      "title": "版本管理与作品续作",
+      "source": "workflow/README.md",
+      "href": "read/workflow--README.html",
+      "group": "版本管理"
+    },
+    {
+      "title": "技能沿革与版本",
+      "source": "skills/history.md",
+      "href": "read/skills--history.html",
+      "group": "版本管理"
+    },
+    {
+      "title": "代码、示例与素材许可",
+      "source": "docs/RIGHTS.md",
+      "href": "read/docs--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "软件许可 · MIT",
+      "source": "LICENSE",
+      "href": "read/LICENSE.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "SVG Live2D Studio 总任务",
+      "source": "docs/MASTER_TASK.md",
+      "href": "read/docs--MASTER_TASK.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "独立结构与成品验收规约",
+      "source": "docs/结构验收.md",
+      "href": "read/docs--结构验收.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "许可 · svg-live2d-garments",
+      "source": "svg-live2d-garments/RIGHTS.md",
+      "href": "read/svg-live2d-garments--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "许可 · svg-live2d-hands",
+      "source": "svg-live2d-hands/RIGHTS.md",
+      "href": "read/svg-live2d-hands--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "Creative Commons CC0 1.0 Universal",
+      "source": "svg-live2d-hands/assets/LICENSE.ASSETS.md",
+      "href": "read/svg-live2d-hands--assets--LICENSE.ASSETS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "许可 · svg-live2d-limbs",
+      "source": "svg-live2d-limbs/RIGHTS.md",
+      "href": "read/svg-live2d-limbs--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "许可 · svg-live2d-skin-wash",
+      "source": "svg-live2d-skin-wash/RIGHTS.md",
+      "href": "read/svg-live2d-skin-wash--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "许可 · svg-live2d-torso",
+      "source": "svg-live2d-torso/RIGHTS.md",
+      "href": "read/svg-live2d-torso--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "许可 · svg-live2d",
+      "source": "svg-live2d/RIGHTS.md",
+      "href": "read/svg-live2d--RIGHTS.html",
+      "group": "许可与资料"
+    },
+    {
+      "title": "从分件图到整片复验",
+      "source": "studio/roadmap-evidence/2026-12-28-workflow.md",
+      "href": "read/studio--roadmap-evidence--2026-12-28-workflow.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 分阶段验收记录",
+      "source": "studio/roadmap-evidence/README.md",
+      "href": "read/studio--roadmap-evidence--README.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "在原稿上框选动作和指定支点",
+      "source": "studio/roadmap-evidence/pin-window/README.md",
+      "href": "read/studio--roadmap-evidence--pin-window--README.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 研发记录 · 2026 年 12 月 23 日",
+      "source": "studio/研发记录-20261223.md",
+      "href": "read/studio--研发记录-20261223.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 研发记录 · 2026 年 12 月 24 日",
+      "source": "studio/研发记录-20261224.md",
+      "href": "read/studio--研发记录-20261224.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 研发记录 · 2026 年 12 月 26 日",
+      "source": "studio/研发记录-20261226.md",
+      "href": "read/studio--研发记录-20261226.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 研发记录 · 2026 年 12 月 27 日",
+      "source": "studio/研发记录-20261227.md",
+      "href": "read/studio--研发记录-20261227.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 研发记录 · 2026 年 12 月 18 日及以前",
+      "source": "studio/研发记录-早期.md",
+      "href": "read/studio--研发记录-早期.html",
+      "group": "研发记录"
+    },
+    {
+      "title": "Studio 研发断点",
+      "source": "studio/研发进度.md",
+      "href": "read/studio--研发进度.html",
+      "group": "研发记录"
+    }
+  ],
+  "labs": [
+    {
+      "id": "tracking",
+      "title": "只修转头，保留发梢",
+      "subtitle": "慢放三路转头，切换两段合成录制，在调音台里亲手改一版。",
+      "image": "tracking/cover.png",
+      "href": "tracking/index.html",
+      "related": "amber"
+    },
+    {
+      "id": "cape",
+      "title": "披风急停",
+      "subtitle": "追踪衣摆实际画出的尖角，在急停的一小段重做烘焙。",
+      "image": "cape/cover.png",
+      "href": "cape/index.html"
+    },
+    {
+      "id": "eyes",
+      "title": "睁眼时别动到前后帧",
+      "subtitle": "第 30 帧改一次闭眼值。回看第 18 帧，找出插值影响。",
+      "image": "eyes/cover.png",
+      "href": "eyes/index.html",
+      "related": "amber"
+    },
+    {
+      "id": "ears",
+      "title": "听声后的耳朵",
+      "subtitle": "右耳先动，左耳迟两帧。让松鼠多抖一下，双脚仍踩在原地。",
+      "image": "ears/cover.png",
+      "href": "ears/index.html",
+      "related": "listen"
+    },
+    {
+      "id": "parts",
+      "title": "猫头鹰的 39 个部件",
+      "subtitle": "翻三页分件图，点选原画上的路径，复制对应的局部查询。",
+      "image": "parts/cover.png",
+      "href": "parts/index.html",
+      "related": "star"
+    },
+    {
+      "id": "collar",
+      "title": "换上朱红立领",
+      "subtitle": "对齐两边分段不同的接缝，一端扣紧，另一端保留松动。",
+      "image": "collar/cover.png",
+      "href": "collar/index.html",
+      "related": "amber"
+    },
+    {
+      "id": "exchange",
+      "title": "表情与护腕的资产往返",
+      "subtitle": "看两只眼共用一个参数时怎样回编，再切换到金色护腕的网格权重。",
+      "image": "exchange/cover.png",
+      "href": "exchange/index.html"
+    }
+  ],
+  "methods": {
+    "notes": 227,
+    "refs": 742
+  },
+  "version": "0.2.0"
+}

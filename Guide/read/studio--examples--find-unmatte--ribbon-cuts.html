@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>绶带转弯加密，透明共边怎么交片 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--find-unmatte--ribbon-cuts.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>绶带转弯加密，透明共边怎么交片</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/find-unmatte/ribbon-cuts.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/find-unmatte/ribbon-cuts.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">两条命令做局部试算</a><a href="#s2" class="l2">从透明母版导出</a></details><div class="prose"><p>接着<a href="studio--examples--find-unmatte--ribbon.html#top">袖带返修</a>的 <code>tail.json</code> 或缓停稿 <code>flow.json</code> 做。绶带拐弯处有细小折角，袖口的半透明墨线在纸底上还有一圈色差。<strong>布边轮廓用局部网格改善，共边色差用交片时的超采样改善。</strong> 这次配方只重建绶带的蒙皮并重刷一笔，原画、金饰、骨骼和表演保持相同。</p>
+<h2 id="s1">两条命令做局部试算<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录执行。第一条保存独立工程和两种背景的对照图。第二条查 0.5 秒穿口中心的两端和实际距离。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$e=&#x27;studio/examples/find-unmatte&#x27;
+node studio/cli.mjs ai tail.json do &quot;$e/ribbon-cuts.json&quot; --out refined.json --sheet seam.png --matte both --audit &quot;$e/ribbon-audit-short.json&quot; --report check.json --brief
+&#x27;{&quot;id&quot;:&quot;seam6&quot;,&quot;at&quot;:0.5}&#x27; | node studio/cli.mjs ai check.json issues -</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/find-unmatte/ribbon-cuts.json" target="_blank" rel="noopener">配方</a>中 <code>skin.auto</code> 的 <code>cols</code> 和 <code>rows</code> 各自可选两种写法。整数 1–32 表示等分的格数。数组写 1–31 条<strong>内部</strong>切线，分别是源图元局部的 x 和 y 坐标，严格递增，边界不写。不要与完整 <code>mesh</code> 混用。创建骨链时，<code>rig.targets</code> 中的 <code>grid</code> 同样支持这种写法。例如 <code>{&quot;id&quot;:&quot;strip&quot;,&quot;bounds&quot;:[100,40,60,80],&quot;grid&quot;:[3,[96,101,110]]}</code> 将 y 从 40 到 120 的区域切成四行。没有显式指定 <code>bounds</code> 时，骨链命令使用自动测得的局部范围。</p>
+<ul>
+<li>袖子外组有 [19,16] 的平移，穿口原画 y=135，局部 y=119。第一条切线与穿口对齐，零笔压使这一排只跟袖骨。上下两段跟骨刚性运动，只在 y=119–146.2 每隔 1.6 单位细分。11 个笔压控制点让绶带逐渐跟上尾骨。</li>
+<li>网格从 204 面减至 190 面。同一笔压若把所有行都等分，达到同样的局部间隔用了 310 面。再减至 152 面会使暗红折面线比旧版更折。</li>
+<li>这份 <code>skin.auto</code> 会替换指定蒙皮，原有手刷细节也会被替换。有逐顶点变形或已锁定权重的稿子应保留工作副本，按需使用已有的拓扑迁移工具。</li>
+</ul>
+<p>按旧方法每个单位量一次，布侧折角峰值从 9.22° 降到 4.59°。改在每条切线与轮廓的真实交点逐个量，峰值为 <strong>9.22° → 4.86°</strong>。仍有分段。直摆和缓停各复查 91 个姿态，未翻面，金饰最小边距从 5.691 增至 5.698。浏览器另用<a href="studio--examples--find-unmatte--ribbon-audit-short.html#top">16 点同位及异位检查</a>复查，直摆 37 帧、缓停 91 帧的最大接触误差均小于 0.000026 个 SVG 单位。</p>
+<h2 id="s2">从透明母版导出<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs export-media refined.json master.zip --width 680 --height 436 --fps 24 --include-end --supersample 4
+node studio/cli.mjs export-media refined.json cream.mp4 --width 680 --height 436 --fps 60 --supersample 4 --background f5efe1
+node studio/cli.mjs export-media refined.json dark.mp4 --width 680 --height 436 --fps 60 --supersample 4 --background 172334</code></pre></section>
+<p>ZIP 保留透明通道和用于查循环的末帧。MP4 合成底色并省去重复末帧。要复做缓停版，先将开头试算命令的输入换为 <code>flow.json</code> 并使用新的输出文件名。本机两版都实际从离线编辑器下载、重开、撤销、重做并回跳播放。两段缓停 MP4 从下载物导出，均完整解码 90 帧。</p>
+<p>原稿里的深色内衬和墨线各自有抗锯齿覆盖率。将不透明线还原为半透明时，边缘会按<span class="external" title="外部资料，网址见原文">前景与背景的透明度合成规则</span>露出邻接材料。旧版 680×436 的 13,077 个纸底超差像素帧里，11,040 个在墨线上沿，2,036 个在红带接合处。试过用遮罩扣掉内衬上沿，七个时刻的纸底超差从 1,860 降到 775，但与 8 倍覆盖率参照相比，接缝附近的 alpha 绝对误差和从 42,880 增至 76,468。加薄色也使个别时刻的透明度偏差扩大。两种处理均未采用。</p>
+<p><code>--supersample 4</code> 先将宽高各放大四倍，按透明度加权缩回。以下是同一份 190 面直摆稿用 Studio 默认 display 出透明 PNG，680×436、24 fps、含首尾 37 帧的结果。纸底比较同网格、同姿态、同采样方式下原不透明墨线稿的全图 RGB，深底与 alpha 只在原墨实色区对照均匀透墨 <code>#001f3652</code>。超差指最大单通道绝对差大于 8。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>每边采样</th>
+  <th class="numeric">纸底峰值 / 超差像素帧</th>
+  <th class="numeric">深底峰值</th>
+  <th class="numeric">alpha 峰值</th>
+  <th class="numeric">每百帧耗时</th>
+  <th class="numeric">渲染进程工作集峰值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1×</td>
+  <td class="numeric">49 / 13,070</td>
+  <td class="numeric">15</td>
+  <td class="numeric">29</td>
+  <td class="numeric">18.89 秒</td>
+  <td class="numeric">227 MiB</td>
+</tr>
+<tr>
+  <td>2×</td>
+  <td class="numeric">23 / 8,779</td>
+  <td class="numeric">6</td>
+  <td class="numeric">13</td>
+  <td class="numeric">25.49 秒</td>
+  <td class="numeric">510 MiB</td>
+</tr>
+<tr>
+  <td>4×</td>
+  <td class="numeric">11 / 1,688</td>
+  <td class="numeric">1</td>
+  <td class="numeric">3</td>
+  <td class="numeric">64.25 秒</td>
+  <td class="numeric">786 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧网格用相同 4× 出口为 11 / 1,689。原生预览仍有共边色差。耗时含启动、编码与写盘，按 37 帧换算。单个软件 Chrome 运行时机器上还有其他任务，以上为一次测量。旧网格该次为 48.41 秒/百帧。另查 340×218 直摆 37 帧、510×327 缓停 91 帧、1360×872 直摆 7 个时刻，4× 出口深底实色区峰值均为 1，未发现红衬穿出。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/find-unmatte/ribbon-cuts-proof.json" target="_blank" rel="noopener">完整记录</a>列出未采用的方案、开销及各尺寸的误差。首次输入全部顶点与三角形的 <code>ai tail.json do - --out new.json --brief</code> 用 4,221 B / 2,170 token，改用内部切线后为 624 B / 272 token。两版回执均 68 B / 21 token，工程连同撤销历史逐字节相同。计量用 <code>verify_cli_cost.py</code> 与 o200k_base，包含标准输入中的完整配方，不含选点、看图和后续审片。自动检查用 <code>node --test studio/test_skin_cuts.mjs</code>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--find-unmatte--ribbon-audit-short.html"><small>上一章</small>一次写完一排接缝</a><a href="../read/studio--examples--find-unmatte--ribbon.html"><small>下一章</small>绶带换深底，金饰保持挺直</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">两条命令做局部试算</a><a href="#s2" class="l2">从透明母版导出</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

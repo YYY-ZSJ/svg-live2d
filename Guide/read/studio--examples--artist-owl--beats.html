@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>同一场戏，按帧写拍点 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-owl--beats.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>同一场戏，按帧写拍点</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-owl/beats.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-owl/beats.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">一次重放和对照</a><a href="#s2" class="l2">作者只需给出做决定的拍点</a><a href="#s3" class="l2">实测输入</a></details><div class="prose"><p><a href="studio--examples--artist-owl--README.html#top">《借一页月光》原始制作记录</a>保留了完整首访、失败、改图和四次提交。这个对照从同一份 <code>night2.svg</code> 开始，保留已有分镜和画面判断，测量将这些决定写入工程所需的输入。两个版本都可继续在编辑器里逐键修改。</p>
+<h2 id="s1">一次重放和对照<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录运行。第一行可复用之前建好的原版输出，第二行使用一个新目录。两次都生成校样、工程、编辑页和离线播放器，不重编码影片。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/artist-owl/replay.py --out .out/owl
+python -B -X utf8 studio/examples/artist-owl/replay.py --beats --out .out/owl-beats --compare .out/owl</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-owl/compare.mjs" download title="保存随包原件">对照程序</a>重新打开四步工程，撤回到静止稿，再按原顺序重做。先在首稿核对 1,093 键，再在终稿核对 1,133 键。对 8 秒演出每帧再分 8 段，连同最后端点共 1,921 个时刻。每刻读取 19 根骨的世界矩阵和 4 个眼睑参数。脚爪、握书与停在喙上的萤火另走原版接触校验。短配方实际取了 481 个全片时刻和 95 个停栖时刻，六个握书及脚爪点、两个萤火落点的峰差分别低于 0.000144、0.000004 个原画单位。帧率采样还会加入经过的原键，精确帧号与原稿舍入秒数落在不同的时刻并集里。</p>
+<h2 id="s2">作者只需给出做决定的拍点<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 <code>node studio/cli.mjs ai help keys beats</code> 查短写。以下是另一个可以独立试算的小例子。主体和尾光使用同一组横向动作，尾光从第 0 帧起步，其他拍点延后 2 帧，横向多走 7 个局部单位。第 43 帧是一次特意保留的例外。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$take = &#x27;{&quot;keys&quot;:{&quot;fps&quot;:30,&quot;curve&quot;:&quot;pchip&quot;,&quot;bones&quot;:{&quot;trail0&quot;:{&quot;times&quot;:[0,41,50,60],&quot;dx&quot;:[0,-51,-98,-201],&quot;dy&quot;:[0,-11,-73,-158]},&quot;trail1&quot;:{&quot;dx&quot;:{&quot;copy&quot;:&quot;trail0&quot;,&quot;delay&quot;:2,&quot;lockStart&quot;:true,&quot;offset&quot;:7,&quot;set&quot;:[[43,-46]]}}}}}&#x27;
+node studio/cli.mjs ai .out/owl-beats/first.svgrig.json do $take --brief</code></pre></section>
+<ul>
+<li><code>fps</code> 可以写 <code>30</code> 或 <code>&quot;30000/1001&quot;</code>。只改变 <code>keys</code> 里直接填写的时间、延迟和删改时刻的单位。校样的外层 <code>times</code>、<code>snap</code> 数值、片段时长仍用秒。<code>keys.from</code> 导入保留原时钟与曲线，与 <code>fps</code> 和统一 <code>curve</code> 分开调用。</li>
+<li>在同一骨的 <code>times</code> 表里，<code>null</code> 会跳过该轴该刻。不同骨可用不同表。也可在同一骨里混用逐行的 <code>[[帧号,数值,可选曲线]]</code>。列未设置时可沿用 <code>keys.times</code>。</li>
+<li><code>copy</code> 只取本次直接填写的同名骨通道，引用顺序不受限。复制参数时沿用源参数名。先应用 <code>delay</code>，<code>lockStart</code> 固定首刻，<code>lockEnds</code> 固定首尾。数值围绕 <code>center</code> 按 <code>gain</code> 缩放，再加 <code>offset</code>，镜像用负增益。用 <code>drop</code> 去掉复制列表中的拍点，用 <code>set</code> 覆写剩余拍点。两者都用延迟后的时刻，不删除工程里的旧键。</li>
+<li><code>curve:&quot;pchip&quot;</code> 在内点取<span class="external" title="外部资料，网址见原文">保形三次插值的加权调和斜率</span>。Studio 为动作起止采用零速端点。相邻同向段速度连续，换向和停顿处速度回到零。输出为原生贝塞尔手柄，逐键给出的曲线优先。复制后按目标时刻重算。遇到中间未选的旧键，先读出并补齐目标段，避免跨过原动作。</li>
+<li>旧稿把秒数保存到小数点后六位时，第 38 帧可能写成 1.266667。只改已有键可用 <code>snap:0.000001</code>。同时有新拍点时可加 <code>snap:&quot;frame&quot;</code>，按非零帧附近一微秒内的最近键对齐，未命中就新增。等距或同一时刻重复写入会退回。要精确插入亚帧，用秒。</li>
+</ul>
+<h2 id="s3">实测输入<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>操作</th>
+  <th class="numeric">原配方词元</th>
+  <th class="numeric">短配方词元</th>
+  <th>留给作者的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/artist-owl/beats.json" target="_blank" rel="noopener">建骨与首稿</a></td>
+  <td class="numeric">20,918</td>
+  <td class="numeric">3,994</td>
+  <td>保留右耳 83、114、124 帧的不同反应</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/artist-owl/beats-gaze.json" target="_blank" rel="noopener">双眼注视</a></td>
+  <td class="numeric">267</td>
+  <td class="numeric">197</td>
+  <td>左右眼内收不同，纵向共享</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/artist-owl/beats-arc.json" target="_blank" rel="noopener">飞行路线</a></td>
+  <td class="numeric">5,447</td>
+  <td class="numeric">1,349</td>
+  <td>萤火避右眼，尾光分时，双足落喙</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/artist-owl/beats-light.json" target="_blank" rel="noopener">收尾光点</a></td>
+  <td class="numeric">155</td>
+  <td class="numeric">147</td>
+  <td>末段余光和眼睛高光一起变暗</td>
+</tr>
+<tr>
+  <td>四次合计</td>
+  <td class="numeric">26,787</td>
+  <td class="numeric">5,687</td>
+  <td>减少约 78.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-owl/beats-proof.json" target="_blank" rel="noopener">逐项实测记录</a>用 <code>o200k_base</code> 对紧凑 UTF-8 JSON 计数。在同一个临时目录里调用四次 <code>do 文件 --out 工程 --brief</code>，命令另需 147 入、224 出。首访的 37 次帮助、其他试稿、程序、图像和对话不在这个表中。这是已完成分镜的重放成本。原制作记录单列观察和返修的真实用量。</p>
+<p>最初将两只耳羽完全镜像，核对时发现右耳三个角度丢失。补回例外键以后，帧号和值已相同。继续核对帧间运动，发现左眼在 0.754 秒附近仍偏了 0.0962 个原画单位。原因是平直段自动写入了缓动，下一次只改终点便会改变起步速度。保留停顿时原有的出段插值后，终稿骨根最大距离约 0.00499，基向量分量峰差约 0.0000247，眼睑参数峰差约 0.00000260。</p>
+<p>原稿把时间写到六位小数，部分曲线手柄也按四到五位小数取整。短配方按帧率直接换算并保留手柄精度。因此两份工程的键位意图与轨道值可逐项核对，帧间结果按上面的距离和分量衡量。正式影片沿用原制作版本。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-owl--README.html"><small>上一章</small>借一页月光</a><a href="../read/studio--examples--artist-parrot--README.html"><small>下一章</small>枝头侧听</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一次重放和对照</a><a href="#s2" class="l2">作者只需给出做决定的拍点</a><a href="#s3" class="l2">实测输入</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

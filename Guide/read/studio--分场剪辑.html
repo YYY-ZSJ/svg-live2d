@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>分场剪辑与透明视频 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--分场剪辑.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>分场剪辑与透明视频</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E5%88%86%E5%9C%BA%E5%89%AA%E8%BE%91.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/分场剪辑.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 20</summary><a href="#s1" class="l2">小窗口与触屏</a><a href="#s2" class="l2">自己的角色</a><a href="#s3" class="l3">让现有角色渲染器接入分场</a><a href="#s4" class="l3">在主轴表演上叠加录制</a><a href="#s5" class="l2">AI 分场短计划</a><a href="#s6" class="l3">只改同一个演员的一次出场</a><a href="#s7" class="l3">从成片定位对白、叠加和镜头</a><a href="#s8" class="l3">单独修一条声音</a><a href="#s9" class="l2">本机恢复</a><a href="#s10" class="l2">放大和定位</a><a href="#s11" class="l2">移动和复制变换键</a><a href="#s12" class="l2">交叠两幕</a><a href="#s13" class="l2">字幕和对白</a><a href="#s14" class="l2">输出与脚本</a><a href="#s15" class="l3">先看成片，再回到该帧返修</a><a href="#s16" class="l3">高精度与取消</a><a href="#s17" class="l2">长片断点续渲</a><a href="#s18" class="l2">缩放预览与旋转网格</a><a href="#s19" class="l2">非整数帧率</a><a href="#s20" class="l2">复核</a></details><div class="prose"><p>打开体验包的 <code>scene/index.html</code> 即可使用。示例《月下会合》为 24 fps、1280 × 720、三幕、8 秒。两份原生模型分别用于五个演员实例。第一幕用琥珀工程的语音和主轴，第二幕用听声转头和奔跑，第三幕用微笑点头和挥剑。镜头、动作选择和角色位置都可以改。</p>
+<p>将 <code>?frame=95</code> 加到分场页文件名后，打开后直接定位到全片第 95 帧。帧号从 0 起算，按整片时钟计算，包含叠化区间。换片和恢复副本时不会再套用链接上的帧号。</p>
+<h2 id="s1">小窗口与触屏<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>宽度不足 900 像素时，画面留在上方，下方切换「时间线」「分场与模型」「属性」。窄横屏会将操作区放在右侧。「属性」内仍可选角色、镜头、背景、声音与字幕。时间线和画布用单指拖动，滚动表单时请从操作区起手。取消触摸或拖动中改帧时丢弃画布预览，松手只写一条变换键，可一次撤销。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-compact.json" target="_blank" rel="noopener">12 种窗口回归</a>使用桌面 Chromium 的移动布局和触摸输入，包含 320 × 710、600 × 360 及 1280 × 800。打开《月下会合》的 5 类属性与 3 个对话框，切换窗口后比对第 95 帧透明 PNG，验证第二指不抢占、取消和撤销重做。测试命令为 <code>python -B -X utf8 test_scene_compact.py 影片.scene.json ../.out/scene-compact</code>。真机浏览器、输入法与视频编码性能需要分别实测。交互参考 <span class="external" title="外部资料，网址见原文">Premiere 移动工作区</span>与 <span class="external" title="外部资料，网址见原文">Pointer 事件主指针</span>。</p>
+<h2 id="s2">自己的角色<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>在 Studio 编辑器点「导出动画 → 分场剪辑」，打开下载的 <code>.scene.html</code> 从当前稿起步。也可以保存工程，或将已有的 <code>.svgrig.json</code> 拖入文件选择器。点击剪辑台「打开」可以从单角色开始。在现有影片中使用「共享模型 → 导入」和「加入本幕」。</li>
+<li>点击「新幕」或「复制」。本幕帧数、先后次序、背景组和演员各自独立。计数从第 0 帧开始。角色的入点、出点相对于本幕，出点不计入。所有动画共用同一组原生模型数据。</li>
+<li>在右侧选择需要调整的角色、动作、起播偏移、速度、镜像、循环与音量。点击「应用片段」。选择「主时间轴」会使用原工程的编排和声音。只选一个动作时，按该片段的局部时间求值。音量归零仍保留录音生成的嘴形，移除嘴形需切换到无对白动作。</li>
+<li>点击下方时间线，拖动画面移动当前角色或平移镜头，滚轮缩放，也可输入坐标、透明度、角度并写键。角色键从当前角色的入点开始计数，镜头键从幕首计数。构图线、棋盘底和编辑器控件均不进入输出。镜头透明度在整幕合成后生效。</li>
+<li>在「背景」可选三层星月谷、纯色或自己的 PNG、JPEG、WebP。深度为 0 时固定在屏幕，深度为 1 时随镜头完整移动。多幕可共用背景组，分开修改前先选「独立副本」。</li>
+<li>在「声音」选择本幕声音或全片音乐，在当前帧加入本地 WAV。可复用、调速、裁切、加淡变、设声像。按住 Shift 点击波形吸附到附近的音峰。使用空格播放，方向键逐帧，入点和出点按钮定义选区，循环选区可复核切点。</li>
+<li>点击「另存所选模型」取出独立的角色工程，在原生编辑器修订绑定并保存。回到剪辑台选中原来的共享条目，用「更新绑定」指定新文件。每个引用实例都会使用新绑定。缺少所用片段、越界或不合法的时长会阻止替换。此操作可撤销，不写回原工程。</li>
+<li>影片用「保存工程」或 Ctrl + S 另存为 <code>film.scene.json</code>。模型和音画素材随文件内嵌，重开后仍可编辑，撤销栈仅在本次会话保留。替换模型通过显式载入完成，网页不会在后台监控硬盘。</li>
+</ol>
+<h3 id="s3">让现有角色渲染器接入分场<a href="#s3" class="hash" aria-label="本节链接">#</a></h3>
+<p>有独立衣料、发丝或三维身体解算的角色，可给分场台提供一个受信任的本机绘制函数。时间轴、音轨、镜头、镜像、透明度和转场仍由分场台负责。模型文件只携带绘图数据、参数和动作。角色自己的资产与代码由宿主页提供，保存工程不会夹带可执行脚本。</p>
+<section class="code"><header><span>js</span><button type="button" class="copy">复制代码</button></header><pre><code>sceneDesk.setActorRenderer(({model, actor, exporting}) =&gt; {
+  if (actor.model !== &#x27;puppet&#x27;) return null
+  const engine = openActor(model, exporting)
+  return {
+    draw({pose, time, width, height}) {
+      return engine.paint(pose, time, width, height)
+    },
+    close() { engine.dispose() }
+  }
+})
+sceneDesk.seek(24)
+await sceneDesk.ready()
+const png = await sceneDesk.png(24, false, false, 2)</code></pre></section>
+<p>示例中 <code>openActor</code> 由接入者实现。每个演员、预览与导出各自装配，返回 <code>null</code> 时照常画 SVG。<code>input</code> 是分层合成的原始参数，<code>pose</code> 是驱动和参数物理求值后的姿态。传给已做参数求值的引擎时选用 <code>input</code>，避免计算两次。<code>time</code> 是演员的动作秒数，<code>local</code> 与 <code>fps</code> 是幕内帧号和影片帧率。返回指定像素尺寸的透明画布或等它就绪的 Promise。画布要保持有效直到拷贝完成。提前报错或尺寸不符会清空该层，调用方可从 <code>ready()</code>、<code>png()</code> 取得错误。</p>
+<p>拖动时只留最后一个待画姿态。成片会逐帧等待，透明度为零的活动角色也会推进。需要历史的模拟应在倒放、跳帧和断点恢复时自行预热。换幕、重建或释放输出后会调用该层的 <code>close</code>。<code>sceneDesk.setActorRenderer(null)</code> 卸下绘制器。标准 <code>scene-render</code> 只认原生工程，带外接角色的影片请在装配角色的页面中使用 <code>png</code>、<code>wav</code> 或浏览器导出。参见 <a class="asset" href="../../Studio/source/studio/test_scene_canvas.py" download title="保存随包原件">异步角色测试</a>。</p>
+<h3 id="s4">在主轴表演上叠加录制<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>先选演员和动作片段，勾选「叠加到主轴，保留其他动作」，点击「应用片段」。例如眼睛、嘴形沿用录制，身体保留原有跑步。默认仍按独立动作播放。叠加仅改变当前演员，其他演员和共享角色源稿保持不变。</p>
+<ul>
+<li>叠加起点、终点及淡入淡出均按主轴秒数填写。默认从演员起播偏移开始，到主轴结束。手填叠加起点后，调整演员的源偏移会保留这个起点。片段循环与主轴循环各自生效。</li>
+<li>每次叠加都会重新安排该片段的播放。转头要带动发梢时保留默认勾选。发梢要沿用其余主轴动作时取消「让叠加动作带动摆链」，或在 <code>overlay</code> 中加 <code>&quot;drivePendulums&quot;:false</code>。用 <code>true</code> 恢复。只影响该演员的参数摆链，骨骼物理与烘焙曲线另行检查。需要连同原来的修补层及其起止位置完整播放时，直接选主时间轴。</li>
+<li>在编辑器或 <code>scene-plan</code> 新增叠加动作时，<code>overlay:{&quot;rate&quot;:-2}</code> 从片尾两倍速反放，含片段自带的声音。片段偏移按所选动作的秒数填写，指定 <code>offset</code> 优先，换向规则与<a href="studio--motion.html#s2">片段混合</a>相同。演员主轴和独立音轨的速度仍需为正。直接读取旧影片时，省略的片段偏移仍为 0。手写完整影片文件时，请在反放层上写明入口。</li>
+<li>当前实例按新设置调度选中的片段，连同声音一起替代该片段原有的全部排期，避免重复播放。其他片段仍在原主轴位置播放。需要同一动作多次出场时，在角色工程内编好多个动作层，分场中选择「主时间轴」。</li>
+</ul>
+<h2 id="s5">AI 分场短计划<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录运行下面三条命令。第一条查看用法，第二条用仓库<a class="asset" href="../../Studio/source/studio/examples/scene-plan.json" target="_blank" rel="noopener">短计划</a>生成两幕和嵌入式网页。第三条从标准输入读取局部修改，给第二幕的角色 b 加一个位置键，同时检查绝对第 88 帧的转头和嘴形。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help scene
+node studio/cli.mjs scene-plan studio/examples/scene-plan.json reply.scene.json --html reply.html
+&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:&quot;b&quot;,&quot;frame&quot;:40,&quot;x&quot;:895}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:&quot;b&quot;,&quot;frame&quot;:40,&quot;parameters&quot;:[&quot;yaw&quot;,&quot;mouthOpen&quot;]}}&#x27; | node studio/cli.mjs scene-plan - new.scene.json</code></pre></section>
+<p>文件中的素材和 <code>source</code> 路径相对计划所在目录。标准输入和命令行输出路径相对当前目录。省略所有输出时只预检，也可直接传入 <code>.scene.json</code> 或 <code>.svgrig.json</code> 取摘要。工程和 <code>--html</code> 均只新建文件。</p>
+<ul>
+<li>新建时提供 <code>shots</code>，可省略画幅和帧率，默认 1280 × 720、24 fps。指定 <code>source</code> 后，<code>shots</code> 追加到已有影片末尾，<code>edits</code> 按次序局部修改。<code>models</code>、<code>sounds</code>、<code>groups</code> 按 ID 复用或替换。模型用原生工程，声音用 WAV，背景可用色值或 <code>{&quot;color&quot;:&quot;#163147&quot;,&quot;layers&quot;:[{&quot;file&quot;:&quot;sky.png&quot;,&quot;depth&quot;:0.3}]}</code>。</li>
+<li><code>shot</code> 和 <code>actor</code> 可用从 0 开始的序号或唯一名称，演员也可用唯一模型 ID。省略演员改镜头。镜头帧号相对幕首，角色帧号相对演员入点。可改 <code>x/y/scale/angle/opacity/curve</code>。同帧只更新指定属性，<code>remove:true</code> 删除该帧的变换键。</li>
+<li>角色上选 <code>clip</code> 并加 <code>overlay:{}</code> 叠加动作。可改 <code>start/end/offset/rate/loop/weight/fadeIn/fadeOut/drivePendulums</code>，单位同上。用 <code>overlay:null</code> 取消叠加，用 <code>clip:&quot;&quot;</code> 回到主轴。</li>
+<li>默认摘要每类最多列前 8 项，省略时有 <code>truncated:true</code>。用 <code>focus</code> 定位指定幕或演员。<code>parameters</code> 返回动作合成参数，物理随动、网格、画面及声音需用播放器或视频验证。错误用 <code>at</code> 标注可定位的输入位置。</li>
+</ul>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-plan.json" target="_blank" rel="noopener">复核数据</a>同时记录 UTF-8 字节和 o200k_base 分词。上面两次制作所需计划分别为 151 和 50 个 token，回执为 97 和 133 个 token，排除命令文本、本地素材和输出工程。路径长度、换行会影响计数。复跑用 <code>node --test studio/test_scene_plan.mjs studio/test_scene_overlay.mjs</code>。</p>
+<h3 id="s6">只改同一个演员的一次出场<a href="#s6" class="hash" aria-label="本节链接">#</a></h3>
+<p><code>--model</code> 取角色库原稿，适用于继续修改共用动作。<code>--instance</code> 取这次登场时的表演，保留反放、变速和叠加层。下面在绝对第 22 帧找第二幕的第一位演员，改宝石颜色，放回同一个位置。帧、幕和演员序号从 0 起。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;film.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:22}}&#x27; | node studio/cli.mjs scene-plan - --instance actor.json
+&#x27;{&quot;paint&quot;:[{&quot;id&quot;:&quot;gem&quot;,&quot;attrs&quot;:{&quot;fill&quot;:&quot;#33ddff&quot;}}]}&#x27; | node studio/cli.mjs ai actor.json do - --out fixed.json --brief
+&#x27;{&quot;source&quot;:&quot;film.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;fork&quot;:&quot;repair&quot;,&quot;instance&quot;:&quot;fixed.json&quot;}]}&#x27; | node studio/cli.mjs scene-plan - back.scene.json --html back.html</code></pre></section>
+<p>在自己的片中替换选中的演员、帧号和绘片名。<code>fork</code> 使用一个未占用的角色名。出场副本可以在编辑器里修改和下载，来源标记随工程保存。请保留原时长、画幅和声音编排。影片仍负责镜头、演员在舞台上的位置、过渡、字幕和混音。原场景改变后若出现来源过期，重新提取该次出场，再重放修改。<a href="studio--examples--scene-instance--README.html#top">绶带扣整片复验</a>包含不同速度、转场、惯性与复用同源角色的对照。</p>
+<h3 id="s7">从成片定位对白、叠加和镜头<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p>从前面生成的 <code>reply.scene.json</code> 开始。先查角色身上的 <code>dialogue</code> 叠加。接着给第二幕加 8 帧叠化和两句对白，此时第二幕的绝对入帧从 48 变为 40。再按“回声”定位台词，另存一句返修和一张新校样。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;focus&quot;:{&quot;find&quot;:&quot;dialogue&quot;,&quot;kind&quot;:&quot;overlay&quot;}}&#x27; | node studio/cli.mjs scene-plan -
+&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;transition&quot;:{&quot;kind&quot;:&quot;dissolve&quot;,&quot;frames&quot;:8},&quot;captions&quot;:[{&quot;start&quot;:8,&quot;end&quot;:25,&quot;text&quot;:&quot;灯又亮了。&quot;},{&quot;start&quot;:28,&quot;end&quot;:52,&quot;text&quot;:&quot;我听见回声。&quot;}]}]}&#x27; | node studio/cli.mjs scene-plan - spoken.scene.json
+&#x27;{&quot;source&quot;:&quot;spoken.scene.json&quot;,&quot;focus&quot;:{&quot;find&quot;:&quot;回声&quot;}}&#x27; | node studio/cli.mjs scene-plan - --sheet before.png
+&#x27;{&quot;source&quot;:&quot;spoken.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;caption&quot;:1,&quot;text&quot;:&quot;是你在叫我吗？&quot;,&quot;shift&quot;:-2}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;caption&quot;:1}}&#x27; | node studio/cli.mjs scene-plan - fixed.scene.json --sheet after.png
+&#x27;{&quot;source&quot;:&quot;fixed.scene.json&quot;,&quot;focus&quot;:{&quot;find&quot;:&quot;回应&quot;,&quot;kind&quot;:&quot;shot&quot;}}&#x27; | node studio/cli.mjs scene-plan -</code></pre></section>
+<p>返回的 <code>frames</code> 是成片绝对帧区间，<code>seconds</code> 是对应秒数，两者均不包含出点。片段局部时间与成片范围的区别可参照 <span class="external" title="外部资料，网址见原文">OpenTimelineIO 时间范围</span>。原叠加从第 53 帧开始。加叠化后，这句字幕覆盖第 68 至 91 帧。返修只改这一句并提前 2 帧，最后覆盖第 66 至 89 帧，声音、口形和其他字幕均沿用。两张校样都取第 40、76、111 帧，第一格保留上一幕参与的真实转场。</p>
+<ul>
+<li><code>find</code> 是不区分大小写的子串匹配。<code>kind</code> 可选 <code>shot</code>、<code>actor</code>、<code>clip</code>、<code>overlay</code>、<code>layer</code>、<code>caption</code>、<code>cue</code>，分别查镜头、演员、独播片段、叠加、角色原生混合层、对白字幕和声音。角色内置的音频片段还可用资源 URI 检索。使用 <code>shot</code> 限定一幕，包括与之交叠的总轨。每次默认 6 条，可用 <code>limit</code> 选 1–12 条，将返回的 <code>next</code> 传给 <code>cursor</code> 继续。</li>
+<li>动作按演员入点、起播偏移、变速和循环换算，返回各段的排片时窗。它不判断遮挡、音量或淡入时是否已经可见。返回的 <code>frame</code> 是动作入点在演员实例中的局部帧，可与 <code>shot</code>、<code>actor</code> 一起传给 <code>focus</code> 采样。</li>
+<li>用 <code>edits</code> 的 <code>caption</code> 选择从 0 开始的序号。省略 <code>shot</code> 改总轨。可用 <code>text</code>、<code>shift</code>、<code>start</code>、<code>end</code> 或单独的 <code>remove:true</code>。有 <code>shift</code> 时不要同时给入出点。检索长句时只返回匹配附近文字，明确指定 <code>focus.caption</code> 可读完整单句。改动后同轨字幕不能交叠。</li>
+<li><code>--sheet</code> 需要 Python、Pillow 和本机 Playwright 浏览器，复用电影合成器。用 <code>focus.shot</code> 或唯一命中幕查看首、中、尾三个时刻，极短镜头自动去重。显式给 <code>focus.frame</code> 时只生成该帧。校样按工程画幅合成，再限宽缩小为带帧号的 PNG。无需 FFmpeg，不会重写母版。字幕文字通过管道传递时，请使用 UTF-8 终端。</li>
+</ul>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-search.json" target="_blank" rel="noopener">检索与返修实测</a>中，查询第二句并出校样用一次调用，请求 56 字节、14 个词元，回执 272 字节、91 个词元。单句返修再用一次调用，请求 136 字节、45 个词元。两张校样的首尾格一致，仅中格字幕区域出现 3,129 个差异像素。两次都没有把约 2.1 MB 的工程内容放进请求。</p>
+<h3 id="s8">单独修一条声音<a href="#s8" class="hash" aria-label="本节链接">#</a></h3>
+<p>例子从上面的 <code>reply.scene.json</code> 开始，先把第二幕前 48 帧的实际混音另存为 <code>notice.wav</code>。第二条命令把同一段对白放进第一幕，故意设成过高的音量，只做数值检查。第三条把这段声音提前两帧并调低音量，写出修正工程和试听文件。试听请使用 <code>quiet.wav</code>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:1,&quot;mix&quot;:[0,48]}}&#x27; | node studio/cli.mjs scene-plan - --wav notice.wav
+&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;sounds&quot;:{&quot;voice&quot;:&quot;notice.wav&quot;},&quot;edits&quot;:[{&quot;shot&quot;:0,&quot;audio&quot;:[{&quot;sound&quot;:&quot;voice&quot;,&quot;start&quot;:2,&quot;volume&quot;:8}]}],&quot;focus&quot;:{&quot;shot&quot;:0,&quot;cue&quot;:&quot;voice&quot;}}&#x27; | node studio/cli.mjs scene-plan - loud.scene.json
+&#x27;{&quot;source&quot;:&quot;loud.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:0,&quot;cue&quot;:&quot;voice&quot;,&quot;shift&quot;:-2,&quot;volume&quot;:0.7}],&quot;focus&quot;:{&quot;shot&quot;:0,&quot;cue&quot;:&quot;voice&quot;}}&#x27; | node studio/cli.mjs scene-plan - quiet.scene.json --wav quiet.wav
+&#x27;{&quot;source&quot;:&quot;quiet.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:0,&quot;cue&quot;:&quot;voice&quot;}}&#x27; | node studio/cli.mjs scene-plan -</code></pre></section>
+<ul>
+<li>直接读工程时，摘要会列出各幕 <code>audio</code> 和总轨 <code>music</code> 的前几个声音 ID。给 <code>cue</code> 填唯一 ID 或从零开始的序号。省略 <code>shot</code> 就操作总轨。重名时必须用序号。</li>
+<li><code>shift</code> 以整数帧平移整段，不能同时设 <code>start</code>、<code>end</code>。也可以单独改入点或出点、<code>sound</code>、<code>offset</code>（秒）、<code>rate</code>、<code>volume</code>、<code>pan</code>、<code>fadeIn</code> 与 <code>fadeOut</code>（帧）或 <code>loop</code>。删除单条用 <code>remove:true</code>。未指定的声音和参数保持原样。直接传 <code>audio</code> 或 <code>music</code> 会替换整列。</li>
+<li><code>focus.cue</code> 选这段声音的时长，听到同时段的<strong>完整混音</strong>，包括角色、转场和总轨。用 <code>mix:[起帧,出帧]</code> 覆盖试听范围，给出 <code>shot</code> 时用本幕帧号，否则用整片帧号。出帧不计入。省略 <code>focus</code> 直接指定 <code>--wav</code> 导出全片。可与新工程和 <code>--html</code> 一起使用，所有输出都只新建。长片建议先选小段试听，输出 WAV 时会在内存中生成该段样本。</li>
+<li><code>range</code>、<code>peakFrame</code> 和 <code>firstClip</code> 是整片帧号。<code>samples</code> 为每声道的样本数，<code>peak</code> 为削波前左右声道的线性峰值，<code>clipped</code> 按 48 kHz、16 位 PCM 写出时左右声道合计被截断的样本数。约定正满幅为 32767，负满幅为 −32768。这些指标不能代替实际聆听。</li>
+</ul>
+<p>本例的过载在全片第 11 帧首次出现。局部修改把 11,286 个超量程样本降为 0，峰值从 5.583252 降到 0.488535。用 42 个词元的请求即可一次另存并导出试听。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-audio-review.json" target="_blank" rel="noopener">本地试验与分词口径</a>。</p>
+<h2 id="s9">本机恢复<a href="#s9" class="hash" aria-label="本节链接">#</a></h2>
+<p>在同一个浏览器配置中打开同一路径的剪辑页，点「本机恢复」。每次成功修改、撤销或重做后，页面会把最后完成的剪辑、模型、背景、字幕、声音及当时的帧和选区写入本机。仅移动播放位置不会覆盖记录。载入或恢复后再修改会另起一份记录。可以下载选中记录、打开副本、删除指定记录或暂停本页自动保存。删除会先确认，清理浏览器数据可能丢失全部本机记录。正式交付仍请另存工程。</p>
+<p>若浏览器限制存储，按钮会显示「保存失败」，请先下载当前工程。清单和文档共用一个 <span class="external" title="外部资料，网址见原文">IndexedDB 事务</span>，任一写入失败都需回滚。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-recovery.json" target="_blank" rel="noopener">三幕回归</a>同时检查新记录的同步异常、覆盖时的事务中断、重试及不同路径隔离。第 96 帧在重开前后 PNG 摘要一致，区间为第 93 至 100 帧。用 <code>python -B -X utf8 test_scene_recovery.py 影片.scene.json ../.out/scene-recovery</code> 可复测，选择新的输出目录。</p>
+<h2 id="s10">放大和定位<a href="#s10" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>设好入点和出点后按「看选区」放大，单帧选区也可以。中间的数字是当前可见首帧和末帧，包含末帧。播放和导出的选区用方括号与圆括号表示，右端不含。例如选区 <code>[ 93 , 101 )</code> 可见 93–100。</li>
+<li>加减按钮围绕播放头缩放，在轨道上滚动滚轮则以鼠标所在帧为中心。用滑杆或 Shift 加滚轮平移。画面不会随平移跳帧。播放头出界时暂时隐藏，进帧或播放时继续跟随。</li>
+<li>点「看全片」只复位显示范围。点「全片」才会改变导出和播放的选区。缩放、平移不会写入剪辑历史。切换影片或修改总帧数后显示整部影片。</li>
+<li>Shift 点时间线吸附到附近的声音峰值。字幕轨可以定位到交叠部分的上一幕。分数帧率按影片绝对采样位置读取局部波形。</li>
+</ul>
+<p>参考 <span class="external" title="外部资料，网址见原文">Cubism 时间线面板</span>和 <span class="external" title="外部资料，网址见原文">Premiere 导航</span>。用 <code>node --test test_scene_ruler.mjs</code> 与 <code>python -B -X utf8 -m unittest test_scene_ruler</code> 检查边界和实际定位。</p>
+<h2 id="s11">移动和复制变换键<a href="#s11" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>时间线的「镜头」「角色」两行可直接点菱形跳到对应关键帧。拖动改时间，按住 Alt 开始拖动则复制。松手时以全片帧号为准，按 Esc 取消。Shift 点选保留吸附音峰功能，移动中再按 Shift 可以按音峰落键。</li>
+<li>手指不容易点准时，可先点属性区的「◆」键。填入「目标 · 全片帧号」后使用「移动此键」或「复制此键」。演员的局部帧号从入点算起，镜头局部帧号从该幕首帧算起。超出片段或目标已有键会拒绝操作。重叠处同位置的键优先选中正在编辑的幕，可用画面上的切幕按钮换到另一幕。</li>
+<li>键保留出发曲线。在属性区选择「贝塞尔曲线」，拖动黄色出点和紫色入点或填四个数。水平方向是 0 到 1 的段内时间，竖向进度可以小于 0 或大于 1。透明度与缩放仍受有效范围约束。「保持」到达下一键才变值，「立即跳转」在起始帧之后就取下一键。点「写入」才提交新的数值与曲线，每次可独立撤销。</li>
+</ul>
+<p><a class="asset" href="../../Studio/source/studio/test_scene_keys.py" download title="保存随包原件">浏览器回归</a>复核交叠、非零入点、贝塞尔过冲、反向阶跃、取消和重开。可运行 <code>python -B -X utf8 -m unittest test_scene_keys</code>。</p>
+<h2 id="s12">交叠两幕<a href="#s12" class="hash" aria-label="本节链接">#</a></h2>
+<p>选中第二幕或更后的幕，展开左侧「与前一幕转场」，选择溶解、向左划入或向右划入，输入交叠帧数并应用。金色段表示两幕各自的动作和镜头正在同时播放。点击段内时间，再点画面上方的「改第 … 幕」，可保持播放头位置改另一边的关键帧。当前幕的轨道显示在上层。切回「直接切换」即可收回交叠。</p>
+<p>转场占用前一幕尾部和当前幕头部的帧，实际总长度比直接切换时短。不能盖住一整幕或同时叠三幕。每帧按中心时刻插值。溶解对整幕预乘颜色和透明度做加权相加，划入按输出像素边界分区。两边的角色原声和本幕声音线性交叉淡变。全片音乐保持自己的时间轴，原来铺到片尾的声轨会随片尾延长或缩短。</p>
+<p>在带转场的《月下会合》中，第 84–95 帧溶解，第 144–151 帧向右划入。可将第 90、149 帧与<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-transition.json" target="_blank" rel="noopener">解码核验</a>对照。预览使用 <span class="external" title="外部资料，网址见原文">CSS 整幕遮罩</span>和 <span class="external" title="外部资料，网址见原文">plus-lighter</span>，输出使用 <span class="external" title="外部资料，网址见原文">Canvas 合成</span>，声轨交接可对照 <span class="external" title="外部资料，网址见原文">FFmpeg acrossfade</span>。</p>
+<h2 id="s13">字幕和对白<a href="#s13" class="hash" aria-label="本节链接">#</a></h2>
+<p>对白版仍为三幕 8 秒。第一幕由琥珀说「金羽，你听，林子里有动静」，第二幕有两声铃响，第三幕的破风和金属余音根据巡卫的挥剑事件定位。说话用本机合成声音，开口、嘴宽、圆唇和闭唇可通过共享模型的声音片段继续编辑。第 5、44、101、159 帧分别有台词或音效说明。</p>
+<ul>
+<li>点最下方的字幕条定位原句。紫色为本幕字幕，金棕色为全片字幕。前者跟着幕一起移动，后者固定在整片时间线上。点击空白帧，打开「字幕」，选时间基准、填写文字和起止帧，出点不含在内。交叠时同时显示两个幕内的字幕和全片字幕。</li>
+<li>选「导入 SRT / VTT」追加 UTF-8 纯文字，起点按所选轨道的第 0 帧计，毫秒取到最近一帧。同轨字幕按时间排序，交叠、越界、短于一帧而取整到同一时刻、标签样式或布局指令会提示修改。时间块序号、标识和注释不参与排版。需要改同一轨的旧句时可先在面板中改字、移动或删除。</li>
+<li>画面内字幕与镜头位置无关，使用系统字体。可换色、调整字高、上下定位或关掉底板。透明视频默认保留字幕。只交付外挂字幕时，取消「画面内显示」，点「应用样式」并保存工程，导出影片后再点「SRT」或「WebVTT」。选区内按两条轨的显示文字合并，入点前的内容裁掉，文件从选区 0 帧开始计时。外挂文件只保留时间和文字。</li>
+<li>参考 <span class="external" title="外部资料，网址见原文">WebVTT 时间段与纯文字</span>和<span class="external" title="外部资料，网址见原文">美国国会图书馆 SRT 格式记录</span>。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-voice.json" target="_blank" rel="noopener">对白版核验</a>覆盖每句入点和出点前后帧、转场、音频和时间戳。</li>
+</ul>
+<h2 id="s14">输出与脚本<a href="#s14" class="hash" aria-label="本节链接">#</a></h2>
+<p>「导出影片」默认按选区输出。使用支持 WebCodecs 的 Chrome 时可直接生成透明 WebM 文件，页面本身不需要联网、插件或 FFmpeg。也可导出当前帧 PNG、48 kHz 立体声 WAV，以及包含帧清单、PNG 和 WAV 的 ZIP。透明格式默认移除背景组，勾选保留背景后会带入背景。MP4 用白底合成未覆盖的区域。</p>
+<p>命令行在仓库根目录下执行，始终写入新文件。第一条命令只需 Node，输入可换成角色工程。视频命令沿用 Studio 的 Python、Playwright、Chrome 和 PATH 中的 FFmpeg。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs scene film.scene.json 剪辑台.html
+node studio/cli.mjs scene-render film.scene.json 带背景.mp4
+node studio/cli.mjs scene-render film.scene.json 透明.webm
+node studio/cli.mjs scene-render film.scene.json 局部.mov --start 146 --end 167
+node studio/cli.mjs scene-render film.scene.json 保留背景.webm --keep-background</code></pre></section>
+<p>WebM 以 VP9 保存颜色与透明度，以 Opus 保存声音。检验透明度时显式使用 libvpx 解码。ProRes 4444 适合交给后期，采用带 Alpha 的 4:4:4 色度与 PCM 声音。H.264 的 4:2:0 输出需要偶数宽高。浏览器导出将选区的编码数据保留在内存中，长片建议分段或使用逐帧输送的命令行。项目目前使用 1–240 帧/秒，可用整数、小数和分数帧率、直接切换、溶解、左右划入、镜头淡变和正向变速。尚无外部视频素材轨。</p>
+<h3 id="s15">先看成片，再回到该帧返修<a href="#s15" class="hash" aria-label="本节链接">#</a></h3>
+<p>在分场台导出 WebM 后，播放键旁会出现「回看 / 实时」。回看用刚才生成的画面和混音，在复杂镜头上按成片节奏看效果。播放区间与「透明预览」必须同影片一致。比如勾上「透明格式保留背景组」导出后，取消「透明预览」即可回看。点击画面或按空格暂停，时间线会回到解码器上次呈现的帧，重新显示可编辑角色。切到「实时」可以随时看原始绘制。</p>
+<p>回看只保留当前一次导出。打开新工程、替换演员、改动分场或撤销后都会清除。它不进入工程存档、自动恢复或下一次导出。换选区或切换透明底时暂时停用，条件恢复后可以继续看。浏览器需要支持 <span class="external" title="外部资料，网址见原文">逐帧视频回调</span>。</p>
+<p>宿主页可用 <code>await sceneDesk.setReview(blob,{start:0,end:48,transparent:false})</code> 绑定同一次渲染产生的 WebM 或 MP4。默认整片有背景，结束帧不计入。页面核对解码、画幅和时长，调用者负责核对影片内容与本次工程。回看期间 <code>sceneDesk.observe()</code> 只回传真实呈现的全片帧号、幕号和 <code>review:true</code>。需要骨骼或参数时先 <code>sceneDesk.seek(frame)</code>，等待 <code>sceneDesk.ready()</code> 再查询。用 <code>sceneDesk.setReview(null)</code> 释放影片。见 <a class="asset" href="../../Studio/source/studio/test_scene_review.py" download title="保存随包原件">分场回看测试</a>。</p>
+<h3 id="s16">高精度与取消<a href="#s16" class="hash" aria-label="本节链接">#</a></h3>
+<p>「导出影片」可选原尺寸、2×、4× <a href="studio--export.html#s6">超采样</a>。当前帧 PNG、序列与声音 ZIP、浏览器 WebM 和下方导出命令共用这一选择。执行期间点击「取消导出」或按 Esc，在当前帧计算结束后停止，不下载未完成的文件。原工程和当前位置保留，直接重新选择倍率即可重试。命令行按同样方式使用 <code>--supersample 2</code> 或 <code>--supersample 4</code>。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-cancel.json" target="_blank" rel="noopener">连续取消及重试记录</a>包括鼠标、Esc、导出失败和重试后的文件检查。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs scene-render film.scene.json fine.webm --supersample 2
+python -B -X utf8 studio/verify_scene.py film.scene.json fine.json fine.webm --supersample 2</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-supersample.json" target="_blank" rel="noopener">三幕 2× 解码结果</a>包含 1280 × 720、24 fps 的 192 帧 H.264、两份独立生成的 192 帧 VP9 透明视频与 21 帧 ProRes 4444 片段。逐帧查时间戳，另在每份全片取 29 帧、片段取 9 帧核对转场和字幕。最大时间偏差 0.334 毫秒以内，四份音频偏移均为 0 个采样点。测试复用了工程内的录音和音效。</p>
+<h2 id="s17">长片断点续渲<a href="#s17" class="hash" aria-label="本节链接">#</a></h2>
+<p>可用 <code>--frames-dir</code> 同时保留 PNG 序列。中断后重跑同一条命令即可。也可先检查片段，随后用相同的帧目录导出全片。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs scene-render film.scene.json 片段.mp4 --start 40 --end 64 --supersample 2 --frames-dir ./frames
+node studio/cli.mjs scene-render film.scene.json 全片.mp4 --supersample 2 --frames-dir ./frames</code></pre></section>
+<p>第二条命令会检查第 40 至 63 帧的画幅、PNG 头尾和 SHA-256，只补画缺失或损坏的帧。帧名使用从 0 起算的全片帧号。分场 HTML 包含工程与渲染器，内容、浏览器版本、启动参数、画幅、背景合成方式或采样倍率改变都会自动切换子目录。依赖本机字体的字幕在更换系统字体后应另选帧目录。</p>
+<p>命令返回值中的 <code>frameSequence</code> 包含帧序列目录、重画数与复用数。每次输出都会重新混音并将有序 PNG 送入 <span class="external" title="外部资料，网址见原文">FFmpeg 的图片管道</span> 编码，已生成的影片保持原样。无此选项时按原方式直接编码，不保留临时帧。</p>
+<h2 id="s18">缩放预览与旋转网格<a href="#s18" class="hash" aria-label="本节链接">#</a></h2>
+<p>分场台在独立的导出画面上计算角色的网格和遮罩。绘制网格前先按镜头倍率确定角色的像素尺寸，接着在同一像素网格上拼合三角形，最后放置和旋转整层。纯矢量角色直接绘制。读取 <code>sceneDesk.png</code> 不改变编辑器当前帧。外部脚本逐帧等待上一次请求完成。</p>
+<p>用织金袖在 768 × 432、24 fps 下比较四种窗口。五个姿态，原先同一帧最多有 3,556 像素的预乘通道差超过 8/255，最大差 102/255。隔离窗口后差异归零，但旋转时最多还有 2,105 个内部像素的 alpha 低于 247/255。先拼合相邻网格后这五帧均为 0。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-window.json" target="_blank" rel="noopener">逐帧三版对照</a></p>
+<p>再用固定 13.5°、镜像加镜头旋转各 72 帧，四种窗口合计 576 次输出。每种镜头的全部 72 帧均跨窗口逐字节相同，包括 412 × 850、设备像素比 2 的窗口。按 alpha 大于 32 的外轮廓填满孔洞后向内收 4 像素，两镜头各检查 3,490,999 和 2,652,625 处，仍有 23 和 11 处不完全不透明。原稿金环带有不透明度动画，部分伸出手掌。只关金环的对照副本在这 15 帧的内部透明度全部为 255，原 34 个点的 alpha 全部发生变化。原样成片保留金环，透明材质不能一律按不透明物件判分。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-mesh.json" target="_blank" rel="noopener">原值、对照与画面校验值</a></p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-mesh-sampling.json" target="_blank" rel="noopener">2×、4× 复测</a>每档再输出 576 次，仍按 768 × 432 判定。四种窗口的完整帧散列和指标逐项相等，归档合并相同帧。固定旋转在两档各有 2 处和 1 处不完全不透明，关闭金环后均为 0。镜像运镜两档各 72 帧的所有内部像素完全不透明。</p>
+<h2 id="s19">非整数帧率<a href="#s19" class="hash" aria-label="本节链接">#</a></h2>
+<p>点片名打开影片设置，在帧率栏选择 <code>24000/1001</code>、<code>30000/1001</code> 或 <code>60000/1001</code>，也可以输入 24、25 或 50。小数 29.97 和分数 30000/1001 不完全相同，请按目标制式选用。时间线仍以整数帧打键。</p>
+<p>循环动作对齐整数圈时请保留速度精度。例如 <code>30000/1001</code> 帧率下，1 秒动作以 <code>1000/1001</code> 倍速播放，帧号 30（从 0 计）回到起点。在速度栏可填 <code>0.999000999000999</code>。若截短成 <code>0.999000999</code>，这一帧仍在片尾。旧版可能把如此接近整圈的帧提前当作下一圈，重开时可复查循环切点。</p>
+<p>改帧率按整片的绝对位置重新对齐切点、每一幕中的动作、配乐与镜头。区间出点不计入，所以完整片段的最后一个键仍在出点前一帧。如果关键帧重合或有镜头短于一帧，操作会拒绝提交。当前播放头和选区也随帧率调整。分段音频按绝对采样位置裁切，不在每一幕内累加取整。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-ntsc.json" target="_blank" rel="noopener">三幕 30000/1001 的解码检查</a>包括 640 × 360 的 MP4、WebM、浏览器 WebM 全片，以及 21 帧的 MOV 片段。可参考 <span class="external" title="外部资料，网址见原文">FFmpeg 帧率格式</span>和 <span class="external" title="外部资料，网址见原文">WebCodecs 时间戳</span>。</p>
+<h2 id="s20">复核<a href="#s20" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>cd studio
+node --test test_scene.mjs test_scene_transitions.mjs test_scene_captions.mjs test_performance.mjs
+python -X utf8 -m unittest test_scene_browser test_scene_transition_browser test_scene_caption_browser test_scene_frames
+python -B -X utf8 test_scene_mesh.py ./scene-mesh.json --full
+python -B -X utf8 test_scene_mesh.py ./scene-mesh2.json --full --supersample 2
+python -B -X utf8 test_scene_mesh.py ./scene-mesh4.json --full --supersample 4
+python -X utf8 verify_scene.py film.scene.json check.json 带背景.mp4 透明.webm 局部.mov browser.webm --mov-start 146</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene.json" target="_blank" rel="noopener">核验数据</a>包括三幕示例的切点、透明度、画面和音频偏移。脚本需要可听见的音频来计算相关系数。测试还覆盖 29 fps 的 137 个切点、同一绑定在两幕的更新、撤销重开、声像、倒序跳看和选区打包。</p>
+<p>实现参考 <span class="external" title="外部资料，网址见原文">Blender 场景片段</span>、<span class="external" title="外部资料，网址见原文">Web Audio 时钟</span>、<span class="external" title="外部资料，网址见原文">WebCodecs</span>、<span class="external" title="外部资料，网址见原文">WebM 透明度设计</span>、<span class="external" title="外部资料，网址见原文">Matroska 元素</span>和 <span class="external" title="外部资料，网址见原文">FFmpeg 编码器</span>。运行与制作不需要外部角色动画 SDK。</p>
+</div><footer class="prevnext"><a href="../read/studio--录制返修.html"><small>上一章</small>从录制场记定位一次返修</a><a href="../read/studio--export.html"><small>下一章</small>导出姿态与动画</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">小窗口与触屏</a><a href="#s2" class="l2">自己的角色</a><a href="#s3" class="l3">让现有角色渲染器接入分场</a><a href="#s4" class="l3">在主轴表演上叠加录制</a><a href="#s5" class="l2">AI 分场短计划</a><a href="#s6" class="l3">只改同一个演员的一次出场</a><a href="#s7" class="l3">从成片定位对白、叠加和镜头</a><a href="#s8" class="l3">单独修一条声音</a><a href="#s9" class="l2">本机恢复</a><a href="#s10" class="l2">放大和定位</a><a href="#s11" class="l2">移动和复制变换键</a><a href="#s12" class="l2">交叠两幕</a><a href="#s13" class="l2">字幕和对白</a><a href="#s14" class="l2">输出与脚本</a><a href="#s15" class="l3">先看成片，再回到该帧返修</a><a href="#s16" class="l3">高精度与取消</a><a href="#s17" class="l2">长片断点续渲</a><a href="#s18" class="l2">缩放预览与旋转网格</a><a href="#s19" class="l2">非整数帧率</a><a href="#s20" class="l2">复核</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

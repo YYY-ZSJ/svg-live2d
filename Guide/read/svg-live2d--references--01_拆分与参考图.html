@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>第一次审核 · 拆分方案与六张参考图 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--01_拆分与参考图.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>第一次审核 · 拆分方案与六张参考图</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/01_%E6%8B%86%E5%88%86%E4%B8%8E%E5%8F%82%E8%80%83%E5%9B%BE.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/01_拆分与参考图.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">1. 定分层方案</a><a href="#s2" class="l2">2. 部件蒙版</a><a href="#s3" class="l2">3. 0–4 号参考图</a><a href="#s4" class="l2">4. 5 号发缕分层图</a></details><div class="prose"><p>用<a href="svg-live2d--references--甘多拉图例.html#s1">六图检查表</a>核对分区、被挡住的边界和发梢编号。没有对应部件时，可替换为本角色的衣摆、飘带或尾巴。</p>
+<h2 id="s1">1. 定分层方案<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>看原图，列一张部件表：编号（小 = 底层）、英文 id、中文名。常用分法（按角色调整）：</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>id</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>00</td>
+  <td>floor_shadow</td>
+  <td>地面阴影（有才要）</td>
+</tr>
+<tr>
+  <td>01</td>
+  <td>back_hair</td>
+  <td>后发、马尾、垂到身侧的长发（含后脑）</td>
+</tr>
+<tr>
+  <td>02</td>
+  <td>leg_back / leg_front</td>
+  <td>后腿、前腿（含袜、鞋）</td>
+</tr>
+<tr>
+  <td>03</td>
+  <td>skirt</td>
+  <td>裙子</td>
+</tr>
+<tr>
+  <td>04</td>
+  <td>body</td>
+  <td>躯干与颈部（衣服、项链、颈圈）</td>
+</tr>
+<tr>
+  <td>05</td>
+  <td>arm_left / arm_right</td>
+  <td>上臂与袖子；手单独放 hand_left / hand_right</td>
+</tr>
+<tr>
+  <td>06</td>
+  <td>face</td>
+  <td>脸（含耳、腮红、脸颊贴纸；不含眼、嘴）</td>
+</tr>
+<tr>
+  <td>07</td>
+  <td>bangs</td>
+  <td>刘海、鬓发、刘海上的发夹</td>
+</tr>
+<tr>
+  <td>08</td>
+  <td>ahoge</td>
+  <td>呆毛</td>
+</tr>
+<tr>
+  <td>09</td>
+  <td>mouth</td>
+  <td>嘴</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>ribbon / hair_ornament</td>
+  <td>飘带、头饰</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>hand_left / hand_right</td>
+  <td>手</td>
+</tr>
+<tr>
+  <td>按原画</td>
+  <td>eyes</td>
+  <td>眼睛与眉毛，核实与刘海的局部前后关系</td>
+</tr>
+</tbody>
+</table></div>
+<p>用「画面左侧／画面右侧」描述位置。多个角色或部件交叠时，在部件表里写清它属于谁、随谁动、压住哪一层。例如骑手衣服的红条和龙头侧刺即使紧挨着，也分别跟随披风和头甲。将这个判断标在 2、3 号图对应位置，让用户可以指出归属错误。</p>
+<p>在原图上加坐标网格，标出发根底座，并给每个独立发梢编号（如 L1、R1、B1）。顺着每个梢端往回找，在发缕图上标明它直接接底座，还是在某束主发中途分出。后者一并标出主束编号和实际分叉点，供画 SVG 和绑定动作时沿用。</p>
+<h2 id="s2">2. 部件蒙版<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>scripts/occlusion_maps.py</code> 使用与原图同尺寸、按前后顺序命名的透明 PNG（如 <code>01_后发与马尾.png</code>）。可用推测外形表示被遮部分，要把推断与原图可见边界分开记录。蒙版只用于拆分示意。</p>
+<p>用户只给一张图时，由 AI 查看原图并写 <code>parts.json</code>。下面是同一幅 256 × 256 示意图的三层示例。实际使用时沿本次原图取点，部件表和判断依据另存。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;01_后发&quot;: [[34,95],[55,39],[130,18],[198,44],[222,100],[226,217],[178,176],[120,173],[76,180],[27,218]],
+  &quot;02_脸&quot;: [[66,90],[123,52],[183,82],[176,141],[126,170],[75,141]],
+  &quot;03_刘海&quot;: [[64,65],[124,39],[184,60],[184,105],[141,80],[123,112],[98,78],[66,100]]
+}</code></pre></section>
+<ul>
+<li>按从后到前的顺序写键。<code>region_masks.py</code> 会从 1 重新编号，键名前缀不能跳号引用。一个部件有多块时，值可写成多个多边形组成的数组。两处交叉的前后关系相反时，分别编号绘片，在部件表中记回同一逻辑部件。</li>
+<li>坐标按原图像素。先把原图加网格（每 50 px 一条线、标数字）放大分块看，再写点；一个部件 10–40 个点就够，只用来示意。</li>
+<li>隐藏边界仅作示意推定。沿两侧可见结构判断后件可能延伸到哪里，不能据此直接补画。每次重排、合并或删除部件后用新目录生成蒙版，避免旧编号混进本轮。</li>
+</ul>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/region_masks.py 原图.png 部件蒙版 --polygons parts.json</code></pre></section>
+<p>如果用户另外给了分区色块图（每个部件一种颜色，右侧图例），可以直接提取：</p>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/region_masks.py 原图.png 部件蒙版 --map 分区色块图.png --names 后发与马尾,后腿与鞋,... \
+  --fix 11:518,396,568,428 --nohull 12,14,15 --up 3:140 --up 8:60 --preview vis.png</code></pre></section>
+<p><code>--fix</code> 给被编号圆圈盖住的小部件（嘴）回原图重抠；<code>--nohull</code> 列出细长或分叉的部件（比 V 的手、两截飘带）不用凸包估算；<code>--up</code> 让大腿伸进裙子、额头伸进刘海。色块图常把头发错标成飘带或袖子：在原图上加网格放大确认，用&quot;框选区域 + 颜色条件&quot;把错标像素挪回头发（颜色常和饰品重叠，不能只靠颜色），修前备份。</p>
+<h2 id="s3">3. 0–4 号参考图<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/occlusion_maps.py 原图.png 参考图 部件蒙版</code></pre></section>
+<p>得到 <code>0_原图</code>、<code>1_线稿</code>、<code>2_分区色块图</code>、<code>3_遮挡关系图</code>（实线露在外面，虚线被挡住）、<code>4_被遮挡区域</code>（静止遮挡候选）。不给蒙版时脚本会报错退出。</p>
+<p>逐张打开 2、3、4 号图，结合原画核对空部件、蒙版读反、归属和前后顺序。脚本会把少于 50 像素的蒙版也列为疑似空件。细眼线等小件先查实际像素数并放大核对，不为消除提示而加粗。编号盖住交界时可另附放大局部，JSON 和蒙版始终使用原图坐标。第 4 张图不能判断背后是否已有完整图形。不要为了出现更多色块而扩大蒙版。</p>
+<h2 id="s4">4. 5 号发缕分层图<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>写 <code>strands.json</code> 时，<code>part</code> 填实际蒙版文件的序号。每组都要有可见的发缕像素，底座和梢点应落在该部件未被遮住的部分。全部被挡住的发束记在部件表中，不能强行在可见图上分缕。以下对应上面的三层示意图。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;groups&quot;: [
+  {&quot;part&quot;: 1, &quot;id&quot;: &quot;back_hair&quot;, &quot;base&quot;: [[59,75],[198,79]],
+   &quot;tips&quot;: {&quot;L1&quot;: [32,209], &quot;R1&quot;: [221,207]},
+   &quot;notes&quot;: {&quot;L1&quot;: &quot;画面左侧长发&quot;, &quot;R1&quot;: &quot;画面右侧长发&quot;}},
+  {&quot;part&quot;: 3, &quot;id&quot;: &quot;bangs&quot;, &quot;base&quot;: [[123,54]],
+   &quot;tips&quot;: {&quot;B1&quot;: [70,93], &quot;B2&quot;: [123,106], &quot;B3&quot;: [180,98]}}
+]}</code></pre></section>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code>python scripts/hair_strand_map.py 原图.png 部件蒙版 strands.json 参考图/5_发缕分层图.png --masks 发缕蒙版</code></pre></section>
+<p>每个头发像素按&quot;沿着头发走的最近距离&quot;分给最近的发梢，灰色是底座。看结果：某缕吞掉了相邻的一缕或只剩一小块，就加发梢点或挪底座点。分界只是示意，画的时候按原画真实的发缕边缘。</p>
+<p>没有独立发缕的角色可用 <code>{&quot;groups&quot;:[]}</code> 生成同名第六张图，交付时注明「本角色无独立发缕」。随 0–5 号图保留两份 JSON 和部件表，核对分区、遮挡、发缕和拟用动作范围。只需拆分时到此为止。继续制作时按<a href="svg-live2d--SKILL.html#top">技能入口</a>约定的审核方式进入<a href="svg-live2d--references--02_绘制分层SVG.html#top">分层 SVG 绘制</a>，按<a href="svg-live2d--references--06_动作范围与补画.html#top">试摆记录</a>决定是否需要补画。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d--assets--复现单.html"><small>上一章</small>角色与任务</a><a href="../read/svg-live2d--references--02_绘制分层SVG.html"><small>下一章</small>第二次审核前 · 绘制分层 SVG</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">1. 定分层方案</a><a href="#s2" class="l2">2. 部件蒙版</a><a href="#s3" class="l2">3. 0–4 号参考图</a><a href="#s4" class="l2">4. 5 号发缕分层图</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

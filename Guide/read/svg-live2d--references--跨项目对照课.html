@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>跨项目对照课 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--跨项目对照课.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>跨项目对照课</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/%E8%B7%A8%E9%A1%B9%E7%9B%AE%E5%AF%B9%E7%85%A7%E8%AF%BE.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/跨项目对照课.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">角色、坐骑、披风如何分开</a><a href="#s2" class="l2">裙边为什么会切掉腿上的图案</a><a href="#s3" class="l2">自动腕点落到错误位置</a><a href="#s4" class="l2">动作自然但不能有风</a><a href="#s5" class="l2">三份差异图要分开</a></details><div class="prose"><p>每节选一个变量。先记问题，再做一动一静两帧。按记录编号查本技能的 <code>references/制作摘记.jsonl</code>，或在整套工具根目录运行 <code>node modeling/search.mjs --notes 3C30CC2F0F</code>。这些数字说明原项目的测量条件，换角色要重新取基准。</p>
+<h2 id="s1">角色、坐骑、披风如何分开<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>对照鼠骑士 <code>26D30EA5DA</code>。两个单体保留原画的完整画幅，叠回去就能对齐。练习时把骑手移开一小段，确认坐垫、手边的缰绳和远侧衣角分别归哪一件。空白边很多时，可裁成局部图，但要同时保存局部原点和母版坐标变换。</p>
+<p>再看 <code>1EBDDBFC6F</code> 里护甲和镰爪的关系。能传给别的角色的是附着逻辑。贴在胸廓上的甲板随胸廓动，转肩后的肱段另有转轴，前方的爪刃可以单独摆。换成羽翼、耳翅或机械臂时，也先画根部接面再定扇形展开。遇到多足或不同关节数，不强行套用双臂拓扑。</p>
+<h2 id="s2">裙边为什么会切掉腿上的图案<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>对照 <code>3C30CC2F0F</code>。旧稿用矩形粗分，前腿图案里有 112 / 1263 个样点被分到了裙面。保持相机、动作幅度、原 SVG 和 96 帧时间序列一致，只重定真实裙边。局部超阈区域的峰值从 23.68% 降为 0。这个结果只适用于那个位置和判断方法。</p>
+<ol>
+<li>在原图标出图案的可见轮廓。加一圈窄边用于排除抗锯齿争议。</li>
+<li>单独移动裙片。若图案跟裙子走，改部件归属。若图案位置正确但被挡住，查遮挡顺序与裁剪。</li>
+<li>若裙子退开才出现背景或重复纹样，补画身体的缺口并只让一件持有纹样。保留原动作和相机重复测试。</li>
+</ol>
+<p>相同方法也适用于发丝越过眼睛、手指压着衣领、肩带与胸针重叠。把图案所属层和驱动父级分别记录。</p>
+<h2 id="s3">自动腕点落到错误位置<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>对照 <code>9ED9E457BF</code>。捏住肩带的手在原画里靠近肩，通用模型容易把点放到平时垂手的位置。对比全图、局部放大、前臂轴延长线和实际腕带。只替换失准的关节，保留原图作量尺。若多种证据冲突，记录备选点和预计受影响的手势，先做试摆。</p>
+<h2 id="s4">动作自然但不能有风<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>看月白茶花 <code>6DE4FE71DE</code> 与 <code>3635B081BA</code>。肩线、腕部、发束和裙角按自己的连接跟进。用相同的急停输入，把头发、袖子和裙子逐个单独播放。根部应贴着父级，远端允许迟到。切走呼吸、跟随和动作输入后，观察每一组是否按时回到静止。</p>
+<p>广袖见 <code>0FA0720A14</code>。站立时先量收边，抬臂后沿前臂回收，余布堆到肘部。对照局部空间的收边长度、相机投影的宽度和实际画面的折叠。几何成立后仍要到最终绘制入口检查同一帧。</p>
+<h2 id="s5">三份差异图要分开<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>对照烬羽流枫 <code>DDC57D3A6E</code> 和 <code>A75C304BBE</code>。用同一台渲染器和相同颜色空间，在相同画幅完成三项比较。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>比较</th>
+  <th>测什么</th>
+  <th>出问题先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原图和静态 SVG</td>
+  <td>原画保真度</td>
+  <td>轮廓、结构分区、色标、高光和细节。统计像素误差时同时给原尺寸局部图</td>
+</tr>
+<tr>
+  <td>静态 SVG 和绑定后零姿态</td>
+  <td>绑定保持程度</td>
+  <td>父层变换、视口、滤镜坐标、裁剪和挂点</td>
+</tr>
+<tr>
+  <td>同一姿态直接定位和连续播放</td>
+  <td>状态可复现性</td>
+  <td>缓存、物理初始化、播放头跳转和固定步长。分别查首尾同值帧和最后一个实际播放帧</td>
+</tr>
+</tbody>
+</table></div>
+<p>只有比较对象明确，零差异、误差峰值和局部通过率才有可比性。遇到整体太素，先对照线条、固有色、局部材质、血色与可动光影五个层次，从原画确有的项开始恢复。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--跨角色交接.html"><small>上一章</small>跨角色交接</a><a href="../read/mdpro3-summon--README.html"><small>下一章</small>MDPro3 召唤动画制作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">角色、坐骑、披风如何分开</a><a href="#s2" class="l2">裙边为什么会切掉腿上的图案</a><a href="#s3" class="l2">自动腕点落到错误位置</a><a href="#s4" class="l2">动作自然但不能有风</a><a href="#s5" class="l2">三份差异图要分开</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

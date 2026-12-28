@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>绣锦机械臂 · 双向缝袖与局部返修 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--sewn-elbow--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>绣锦机械臂 · 双向缝袖与局部返修</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/sewn-elbow/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/sewn-elbow/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">从画面开始</a><a href="#s2" class="l2">离线制作台的同帧比较</a><a href="#s3" class="l2">在已接合的成品上修一处</a><a href="#s4" class="l2">复核记录</a></details><div class="prose"><p><a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/start.svgrig.json" target="_blank" rel="noopener">起稿</a> 是本仓库原创的机械臂，带肩、腕锁点和正反 126° 的折返动作。上袖、前袖使用不同的局部坐标，各有四段、六段边。反向是机械关节的压力测试。练习重点是把中间漏底的袖口合上，保留三道横跨接头的金线。</p>
+<h2 id="s1">从画面开始<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录执行。每个输出使用新文件名。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai studio/examples/sewn-elbow/start.svgrig.json do studio/examples/sewn-elbow/answer.json --out sewn.json --brief
+node studio/cli.mjs ai sewn.json see studio/examples/sewn-elbow/review.json --compare studio/examples/sewn-elbow/start.svgrig.json --sheet joint.png --matte both --audit --brief</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/answer.json" target="_blank" rel="noopener">接合配方</a> 把上袖原有弧弯的切点距离从 64 调到前袖的 80，再向两侧各传播 56 个材料单位。配对会自动补六点，形成九对截点。替换为自己的部件时先用 <code>ai 工程 weights</code> 查询，例如 <code>{&quot;id&quot;:&quot;upper&quot;,&quot;material&quot;:[106,0]}</code>。返回的 <code>joint</code> 表示已有骨对和跨度。仅调整已有弧弯可用 <code>{&quot;weights&quot;:{&quot;joint&quot;:{&quot;id&quot;:&quot;upper&quot;,&quot;span&quot;:80}}}</code>，不得超过任一关联骨的长度。最低面积比 <code>minimum</code> 是该步骤回放时受影响且有防翻保护的网格中，姿态面积与静止面积的最小比值。</p>
+<h2 id="s2">离线制作台的同帧比较<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>第八课分成两步。<a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/join.json" target="_blank" rel="noopener">直接接合</a>只把两片缝住，保持上袖跨度 64。点「看局部」对照内收和反折，观察金线在缝上的转角。<a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/finish.json" target="_blank" rel="noopener">一次返修</a>把上袖跨度调到 80、向两侧各传播 56，并加下面的底衬。重新打开时，这条返修可一次撤销。返修得到的原画、绑定、动作与单独应用 <code>answer.json</code> 和 <code>repair.json</code> 一致。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai studio/examples/sewn-elbow/start.svgrig.json do studio/examples/sewn-elbow/join.json --out joined.json --brief
+node studio/cli.mjs ai joined.json do studio/examples/sewn-elbow/finish.json --out finished.json --brief
+node studio/cli.mjs ai finished.json see studio/examples/sewn-elbow/review.json --compare joined.json --sheet crease.png --matte both --audit --brief</code></pre></section>
+<p>此处两次 <code>do</code> 各组合 3 个底层命令。直接接合的请求和回执分别为 97、343 字节，29、124 个 Token。一次返修为 285、443 字节，89、151 个 Token。计数口径见下文。</p>
+<p>硬件预览有时看不出单加底衬的差异。在本机 Chrome 中，7 个时刻的全图和局部，单加底衬前后硬件截图全部相同。软件栅格下，1 秒的局部图可见底色透入缝线。请用透明通道检查漏底，再看金线转角和袖口轮廓。</p>
+<h2 id="s3">在已接合的成品上修一处<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>贴合后还有一条亚像素透缝。用<a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/repair.json" target="_blank" rel="noopener">一笔底衬</a>放在上袖最底层，沿本稿上袖的右边缘画到距外轮廓约一个单位。用原袖的青色，保持前景金线。对其他画稿请按实际接缝位置、宽度和绘序决定是否需要底衬。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai sewn.json do studio/examples/sewn-elbow/repair.json --out lined.json --brief
+node studio/cli.mjs ai lined.json see studio/examples/sewn-elbow/review.json --compare sewn.json --sheet lining.png --matte alpha --audit --brief
+node studio/cli.mjs ai lined.json do studio/examples/sewn-elbow/migrate.json --out dense.json --brief</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/migrate.json" target="_blank" rel="noopener">迁移配方</a> 可选。前袖纵向细分从 6 改为 12，另一侧同步到 13 对截点。接合、局部补衬和迁移各占一次撤销。重新打开后，肩腕锁和原动作仍在。网格变了要另查接缝附近的画面。几何贴合量只能说明边上的情况。保持从属的补点会在胶合后跟着原面插值，单独刷过邻域影响的点和已解除从属的点仍按独立配置移动。实际变形不再等同原面时，曲线会按新面分段。</p>
+<p>沿用上面的局部镜头，比较迁移前后。也可以先跳过补衬，从 sewn.json 直接迁移，单独检查曲线。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai dense.json see studio/examples/sewn-elbow/review.json --compare lined.json --sheet dense.png --matte both --audit --brief</code></pre></section>
+<h2 id="s4">复核记录<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_sewn_elbow.mjs studio/test_sewn_elbow_refine.mjs studio/test_mesh_path_refinement.mjs
+python -B -X utf8 studio/test_sewn_elbow.py .out/sewn-review</code></pre></section>
+<ul>
+<li>60 fps 含终点共 241 个时刻。直接双向贴合后，最小面积比 0.0600，三道金线跨缝各 6 单位测到最大转角 31.47°。接合配方的对应值为 0.2016 和 26.43°，无需额外防翻回推。两次各检查 41,934 个三角面。迁移后检查 88,688 个面，肩、腕与接缝的取样点最大偏差低于 1e-12 个 SVG 单位。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/sewn-elbow/seam.json" target="_blank" rel="noopener">透明度记录</a> 取局部 120×115 原画区域。几何量测用整条网格边，透明度用材料 y 从 −18 到 18 的缝线内段，每侧 1.5 个设备像素。原尺寸 121 帧、四倍 7 帧。原稿最大几何间隙 10.4616，接合后小于 1e-12。接合后仍有 3,517 和 579 次半透明像素，底衬后均为 0。原本不透明处的 RGB 最大通道差为 1，局部取景内、缝线内段以外的全透明背景没有增加覆盖。此处只能证明指定区域的采样结果。</li>
+<li>首次复验发现前袖第 149 点在 1.7 秒偏离原面 0.220323 个单位。胶合后保形并复用原曲线分段后，两个袖片 121 帧共 26,983 个顶点采样的最大偏差为 6.36e-14。以下比较覆盖整个局部镜头，每个像素取预乘 RGBA 的最大通道差。未计入镜头以外的画面。</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>迁移前后比较</th>
+  <th class="numeric">原尺寸峰值</th>
+  <th class="numeric">原尺寸差值大于 8 的像素次数</th>
+  <th class="numeric">四倍峰值</th>
+  <th class="numeric">四倍差值大于 8 的像素次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>旧版，含底衬</td>
+  <td class="numeric">88</td>
+  <td class="numeric">7,976</td>
+  <td class="numeric">79</td>
+  <td class="numeric">2,395</td>
+</tr>
+<tr>
+  <td>仅保形补点，含底衬</td>
+  <td class="numeric">88</td>
+  <td class="numeric">7,215</td>
+  <td class="numeric">85</td>
+  <td class="numeric">1,467</td>
+</tr>
+<tr>
+  <td>保形并复用曲线分段，含底衬</td>
+  <td class="numeric">8</td>
+  <td class="numeric">0</td>
+  <td class="numeric">6</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>同版对照，跳过底衬</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>底衬是原生描边，仍按原有规则切片。0.5 秒时，上袖底衬的局部采样从 28 面变为 32 面。浅深底对照图中，三道金线跨片处仍可见细暗线。补衬解决了缝内漏底，未消除金线和深墨底色在抗锯齿边缘的混合。迁移后保留不透明度仍可能有轻微色差。跳过底衬的 <code>control</code> 只用来区分差异来源，缝线本身仍透底。</p>
+<ul>
+<li>同一工程单改跨度，用完整 <code>skin.set</code> 输入 2,198 字节、978 个 Token，回执 68 字节、21 个 Token。短请求输入 46 字节、14 个 Token，回执 258 字节、85 个 Token，含前后试算。两者保存的原画、绑定和动画相同。两次定位查询各花 73 个 Token。接合、补衬和迁移三次请求含回执分别为 194、76、188 个 Token。用本机 o200k_base 计紧凑 JSON 请求与 <code>--brief</code> 标准输出。未计命令行固定文字、文件名、看图和独立验证。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--scene-warm--README.html"><small>上一章</small>只让第二幕的琥珀回应一次</a><a href="../read/studio--examples--take-spikes--README.html"><small>下一章</small>只修一次反眨</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从画面开始</a><a href="#s2" class="l2">离线制作台的同帧比较</a><a href="#s3" class="l2">在已接合的成品上修一处</a><a href="#s4" class="l2">复核记录</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

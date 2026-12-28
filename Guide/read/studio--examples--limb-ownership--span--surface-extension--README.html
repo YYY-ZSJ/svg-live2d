@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>盘腿交叉处的材质、外轮廓与补全 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--limb-ownership--span--surface-extension--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>盘腿交叉处的材质、外轮廓与补全</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/limb-ownership/span/surface-extension/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/limb-ownership/span/surface-extension/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">73 像素的来源</a><a href="#s2" class="l2">独立原稿</a></details><div class="prose"><p>在 Studio 打开 <code>lotus.zip</code> 中的 <code>paintCompleted.svgrig.json</code>，播放原来的两秒动作。前侧小腿原有填色、棕色边线、橙色阴影共用已扩展的网格。后件补片保留为可编辑的 SVG 路径。另一份 <code>lineCompleted</code> 工程只随动棕线，便于单独检查边线归属。<span class="historic" tabindex="0" title="studio/examples/limb-ownership/span/surface-extension/lotus/lotus.zip">可编辑工程<small>原文路径</small><code>studio/examples/limb-ownership/span/surface-extension/lotus/lotus.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/limb-ownership/span/surface-extension/lotus/lap.png">极限姿态对照<small>原文路径</small><code>studio/examples/limb-ownership/span/surface-extension/lotus/lap.png</code></span></p>
+<h2 id="s1">73 像素的来源<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>546 × 192 原裁片、49 帧、两根小腿控制都沿原来的 ±8° 曲线播放。在先前固定的对照中，+8° 有 20 个原本近不透明的像素变成近透明，−8° 有 73 个。两处均被周围非透明像素封闭。静止源图中，(69,113) 和 (88,108) 只命中前腿填色 <code>native-path-11</code>。局部可见的棕线是 <code>native-path-12</code>，前腿橙色阴影是 <code>native-path-10</code>。它们在原稿里都有完整路径。前腿离开后，背面还有一小段缺少原画覆盖。</p>
+<p>旧网格的四个角和原有钉点继续控制原来四个三角形。直接把边线和阴影挂到覆盖范围过小的旧网格上，会裁掉原有画面。扩边先保留旧点及原三角形，再为外侧的原生材质增添可编辑的三角面。独立去除、附着和补全分别作了对照。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原动作中单帧最大像素数</th>
+  <th class="numeric">封闭缺口</th>
+  <th class="numeric">连到外界的轮廓退让</th>
+  <th class="numeric">原总指标最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原局部钉</td>
+  <td class="numeric">73</td>
+  <td class="numeric">0</td>
+  <td class="numeric">73</td>
+</tr>
+<tr>
+  <td>仅扩边</td>
+  <td class="numeric">73</td>
+  <td class="numeric">0</td>
+  <td class="numeric">73</td>
+</tr>
+<tr>
+  <td>旧网格接入阴影和棕线</td>
+  <td class="numeric">2</td>
+  <td class="numeric">2908</td>
+  <td class="numeric">2909</td>
+</tr>
+<tr>
+  <td>扩边后只接棕线</td>
+  <td class="numeric">20</td>
+  <td class="numeric">0</td>
+  <td class="numeric">20</td>
+</tr>
+<tr>
+  <td>扩边后同时接阴影和棕线</td>
+  <td class="numeric">1</td>
+  <td class="numeric">278</td>
+  <td class="numeric">278</td>
+</tr>
+<tr>
+  <td>棕线随动并补全后件</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>阴影、棕线随动并补全后件</td>
+  <td class="numeric">0</td>
+  <td class="numeric">278</td>
+  <td class="numeric">278</td>
+</tr>
+</tbody>
+</table></div>
+<p>总指标仍按参考 alpha ≥250、当前 alpha ≤5 计数。用当前透明区域的四连通分量是否触及裁片边界来区分内部缺口与外轮廓移动。阴影随动时外轮廓会移动，278 个像素保留在原总指标内。上述两类最大值可能来自不同帧。512 × 512 全角色回放中，上身保护区的可见通道最大差为零。原点、原权重、原三角形与动画轨道均保留。<span class="historic" tabindex="0" title="studio/examples/limb-ownership/span/surface-extension/lotus/replay.json">每一帧、每个条件及候选路径<small>原文路径</small><code>studio/examples/limb-ownership/span/surface-extension/lotus/replay.json</code></span></p>
+<p>归属和接触范围由 Codex 对照原图局部指定。补全器只为动作中真正露出且邻接现有后件材质的采样格生成候选。阴影和棕线共同随动的条件中，裤面局部 271 格里有 270 格缺少延续依据，均保留；踝部邻近原有橙色阴影的 85 格进入候选。两处确认和依据保存在工程历史。单张原图无法给出隐藏轮廓真值，没有真人修正用时。</p>
+<h2 id="s2">独立原稿<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>Firkin 的 <em>Cartoon man 15</em> 曾参加鞋面分类试验。这次在该作品上运行扩边前已登记动作、目标路径和通过条件，提交 <code>9c61ab9</code>。鞋尖 <code>path18506</code> 和同脚更宽的鞋底 <code>path18670</code> 由局部确认选择。原画组带变换，程序把鞋底边界四角换到鞋尖的静止局部坐标再扩边。49 帧中原有五个控制顶点的位置差均为零，上身、另一只鞋、静止和循环接点也与原图一致。修正扩大了鞋底的可绘制范围，较窄网格最多恢复了 1481 个通道差超过 8 的像素。此结果测的是已确认材质的绑定执行。<span class="historic" tabindex="0" title="studio/examples/limb-ownership/span/surface-extension/independent.json">预登记<small>原文路径</small><code>studio/examples/limb-ownership/span/surface-extension/independent.json</code></span> · <a href="studio--examples--holdout--footwear-context--ankle-holdout--README.html#top">原稿与署名</a> · <span class="historic" tabindex="0" title="studio/examples/limb-ownership/span/surface-extension/firkin/firkin.zip">可编辑工程<small>原文路径</small><code>studio/examples/limb-ownership/span/surface-extension/firkin/firkin.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/limb-ownership/span/surface-extension/firkin/replay.json">逐帧结果<small>原文路径</small><code>studio/examples/limb-ownership/span/surface-extension/firkin/replay.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_skin_extend.mjs studio/test_skin_topology.mjs studio/test_modeling.mjs
+python -B -X utf8 studio/verify_lotus_surface.py &quot;$env:TEMP/lotus-surface-check&quot;
+python -B -X utf8 studio/verify_firkin_surface.py &quot;$env:TEMP/firkin-surface-check&quot;</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--limb-ownership--README.html"><small>上一章</small>从可见材料判断肢体归属</a><a href="../read/studio--examples--material-order-evidence--README.html"><small>下一章</small>同材质绘图临时移除后的可见遮挡</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">73 像素的来源</a><a href="#s2" class="l2">独立原稿</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

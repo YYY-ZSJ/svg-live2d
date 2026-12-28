@@ -1,0 +1,948 @@
+{
+  "encoding": "o200k_base",
+  "manualUi": 0,
+  "agentSourceReads": 0,
+  "input": "compact argv with normalized cli.mjs + LF + stdin, UTF-8",
+  "output": "stdout or expected stderr, UTF-8, per invocation",
+  "baseline": "exact same commands in one native batch, revision and source checks retained",
+  "excludes": "project, authored art, local generated files, harness and conversation",
+  "firstUse": {
+    "calls": 2,
+    "uiActions": 0,
+    "inputBytes": 64,
+    "outputBytes": 1311,
+    "rawSVGPaths": 0,
+    "inputTokens": 22,
+    "outputTokens": 413,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 24,
+        "outputBytes": 788,
+        "rawSVGPaths": 0,
+        "inputTokens": 9,
+        "outputTokens": 241
+      },
+      {
+        "op": "ai",
+        "inputBytes": 40,
+        "outputBytes": 523,
+        "rawSVGPaths": 0,
+        "inputTokens": 13,
+        "outputTokens": 172
+      }
+    ]
+  },
+  "cat": {
+    "single": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 943,
+      "outputBytes": 271,
+      "rawSVGPaths": 0,
+      "inputTokens": 441,
+      "outputTokens": 92,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 943,
+          "outputBytes": 271,
+          "rawSVGPaths": 0,
+          "inputTokens": 441,
+          "outputTokens": 92
+        }
+      ]
+    },
+    "separate": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 995,
+      "outputBytes": 508,
+      "rawSVGPaths": 0,
+      "inputTokens": 458,
+      "outputTokens": 177,
+      "steps": [
+        {
+          "op": "face-plan",
+          "inputBytes": 129,
+          "outputBytes": 306,
+          "rawSVGPaths": 0,
+          "inputTokens": 40,
+          "outputTokens": 108
+        },
+        {
+          "op": "ai",
+          "inputBytes": 866,
+          "outputBytes": 202,
+          "rawSVGPaths": 0,
+          "inputTokens": 418,
+          "outputTokens": 69
+        }
+      ]
+    },
+    "undoAndSourceCheck": {
+      "calls": 3,
+      "uiActions": 0,
+      "inputBytes": 979,
+      "outputBytes": 149,
+      "rawSVGPaths": 0,
+      "inputTokens": 453,
+      "outputTokens": 57,
+      "steps": [
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "ai",
+          "inputBytes": 903,
+          "outputBytes": 79,
+          "rawSVGPaths": 0,
+          "inputTokens": 429,
+          "outputTokens": 25
+        }
+      ]
+    },
+    "sameDocument": true,
+    "sameProof": true,
+    "changedPixels": [
+      0,
+      8287,
+      37883,
+      29627,
+      52997,
+      31203,
+      56500,
+      0
+    ]
+  },
+  "arm": {
+    "intent": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 248,
+      "outputBytes": 387,
+      "rawSVGPaths": 0,
+      "inputTokens": 96,
+      "outputTokens": 124,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 248,
+          "outputBytes": 387,
+          "rawSVGPaths": 0,
+          "inputTokens": 96,
+          "outputTokens": 124
+        }
+      ]
+    },
+    "brief": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 258,
+      "outputBytes": 113,
+      "rawSVGPaths": 0,
+      "inputTokens": 99,
+      "outputTokens": 36,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 258,
+          "outputBytes": 113,
+          "rawSVGPaths": 0,
+          "inputTokens": 99,
+          "outputTokens": 36
+        }
+      ]
+    },
+    "native": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 1029,
+      "outputBytes": 35,
+      "rawSVGPaths": 0,
+      "inputTokens": 370,
+      "outputTokens": 16,
+      "steps": [
+        {
+          "op": "apply",
+          "inputBytes": 1029,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 370,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "undoRedo": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 76,
+      "outputBytes": 70,
+      "rawSVGPaths": 0,
+      "inputTokens": 24,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "commands": 6,
+    "payloadBytes": [
+      160,
+      984
+    ],
+    "outputBytes": 9656,
+    "sameDocument": true,
+    "payloadTokens": [
+      68,
+      356
+    ],
+    "rig": {
+      "id": "arm",
+      "bones": [
+        "arm1",
+        "arm2"
+      ],
+      "boneCount": 2,
+      "skins": 2,
+      "control": "arm.ik",
+      "keys": 3,
+      "vertices": 28,
+      "maxInfluences": 2,
+      "weightedBones": 2,
+      "check": {
+        "samples": 61,
+        "maxError": 0,
+        "prevented": 0,
+        "unresolved": 0,
+        "correction": 0,
+        "ok": true
+      }
+    }
+  },
+  "mesh": {
+    "intent": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 235,
+      "outputBytes": 355,
+      "rawSVGPaths": 0,
+      "inputTokens": 80,
+      "outputTokens": 123,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 235,
+          "outputBytes": 355,
+          "rawSVGPaths": 0,
+          "inputTokens": 80,
+          "outputTokens": 123
+        }
+      ]
+    },
+    "brief": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 245,
+      "outputBytes": 215,
+      "rawSVGPaths": 0,
+      "inputTokens": 83,
+      "outputTokens": 73,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 245,
+          "outputBytes": 215,
+          "rawSVGPaths": 0,
+          "inputTokens": 83,
+          "outputTokens": 73
+        }
+      ]
+    },
+    "native": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 1880,
+      "outputBytes": 35,
+      "rawSVGPaths": 0,
+      "inputTokens": 883,
+      "outputTokens": 16,
+      "steps": [
+        {
+          "op": "apply",
+          "inputBytes": 1880,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 883,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "undoRedo": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 76,
+      "outputBytes": 70,
+      "rawSVGPaths": 0,
+      "inputTokens": 24,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "commands": 5,
+    "payloadBytes": [
+      147,
+      1835
+    ],
+    "outputBytes": 16516,
+    "sameDocument": true,
+    "payloadTokens": [
+      52,
+      869
+    ],
+    "mesh": {
+      "parts": 1,
+      "rows": [
+        {
+          "id": "woven",
+          "points": [
+            15,
+            45
+          ],
+          "tracks": 0,
+          "lost": 0,
+          "maxOffsetError": 0,
+          "maxWeightError": 0
+        }
+      ]
+    }
+  },
+  "public": {
+    "intent": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 193,
+      "outputBytes": 328,
+      "rawSVGPaths": 0,
+      "inputTokens": 76,
+      "outputTokens": 119,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 193,
+          "outputBytes": 328,
+          "rawSVGPaths": 0,
+          "inputTokens": 76,
+          "outputTokens": 119
+        }
+      ]
+    },
+    "brief": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 203,
+      "outputBytes": 103,
+      "rawSVGPaths": 0,
+      "inputTokens": 79,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 203,
+          "outputBytes": 103,
+          "rawSVGPaths": 0,
+          "inputTokens": 79,
+          "outputTokens": 32
+        }
+      ]
+    },
+    "native": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 707,
+      "outputBytes": 35,
+      "rawSVGPaths": 0,
+      "inputTokens": 256,
+      "outputTokens": 16,
+      "steps": [
+        {
+          "op": "apply",
+          "inputBytes": 707,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 256,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "undoRedo": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 76,
+      "outputBytes": 70,
+      "rawSVGPaths": 0,
+      "inputTokens": 24,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "commands": 4,
+    "payloadBytes": [
+      105,
+      662
+    ],
+    "outputBytes": 24858,
+    "sameDocument": true,
+    "payloadTokens": [
+      48,
+      242
+    ],
+    "discoverAndSample": {
+      "calls": 3,
+      "uiActions": 0,
+      "inputBytes": 213,
+      "outputBytes": 496,
+      "rawSVGPaths": 0,
+      "inputTokens": 74,
+      "outputTokens": 169,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 34,
+          "outputBytes": 286,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 90
+        },
+        {
+          "op": "ai",
+          "inputBytes": 79,
+          "outputBytes": 112,
+          "rawSVGPaths": 0,
+          "inputTokens": 25,
+          "outputTokens": 38
+        },
+        {
+          "op": "ai",
+          "inputBytes": 100,
+          "outputBytes": 98,
+          "rawSVGPaths": 0,
+          "inputTokens": 37,
+          "outputTokens": 41
+        }
+      ]
+    },
+    "rejectAndRepair": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 350,
+      "outputBytes": 407,
+      "rawSVGPaths": 0,
+      "inputTokens": 136,
+      "outputTokens": 145,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 174,
+          "outputBytes": 169,
+          "rawSVGPaths": 0,
+          "inputTokens": 67,
+          "outputTokens": 59
+        },
+        {
+          "op": "ai",
+          "inputBytes": 176,
+          "outputBytes": 238,
+          "rawSVGPaths": 0,
+          "inputTokens": 69,
+          "outputTokens": 86
+        }
+      ]
+    },
+    "verified": 2,
+    "compare": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 192,
+      "outputBytes": 406,
+      "rawSVGPaths": 0,
+      "inputTokens": 80,
+      "outputTokens": 160,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 192,
+          "outputBytes": 406,
+          "rawSVGPaths": 0,
+          "inputTokens": 80,
+          "outputTokens": 160
+        }
+      ]
+    },
+    "proof": {
+      "times": [
+        0.42,
+        0.5,
+        1.1,
+        1.4000000000000001
+      ],
+      "pixelsPerFrame": 152100,
+      "changedPixels": [
+        0,
+        2562,
+        24254,
+        0
+      ],
+      "peakAt": 1.1
+    }
+  },
+  "head": {
+    "intent": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 193,
+      "outputBytes": 330,
+      "rawSVGPaths": 0,
+      "inputTokens": 76,
+      "outputTokens": 119,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 193,
+          "outputBytes": 330,
+          "rawSVGPaths": 0,
+          "inputTokens": 76,
+          "outputTokens": 119
+        }
+      ]
+    },
+    "brief": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 203,
+      "outputBytes": 103,
+      "rawSVGPaths": 0,
+      "inputTokens": 79,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 203,
+          "outputBytes": 103,
+          "rawSVGPaths": 0,
+          "inputTokens": 79,
+          "outputTokens": 32
+        }
+      ]
+    },
+    "native": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 709,
+      "outputBytes": 35,
+      "rawSVGPaths": 0,
+      "inputTokens": 251,
+      "outputTokens": 16,
+      "steps": [
+        {
+          "op": "apply",
+          "inputBytes": 709,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 251,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "undoRedo": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 76,
+      "outputBytes": 70,
+      "rawSVGPaths": 0,
+      "inputTokens": 24,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 35,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "commands": 4,
+    "payloadBytes": [
+      105,
+      664
+    ],
+    "outputBytes": 1371942,
+    "sameDocument": true,
+    "payloadTokens": [
+      48,
+      237
+    ],
+    "discoverAndSample": {
+      "calls": 3,
+      "uiActions": 0,
+      "inputBytes": 213,
+      "outputBytes": 568,
+      "rawSVGPaths": 0,
+      "inputTokens": 74,
+      "outputTokens": 194,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 34,
+          "outputBytes": 367,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 120
+        },
+        {
+          "op": "ai",
+          "inputBytes": 79,
+          "outputBytes": 118,
+          "rawSVGPaths": 0,
+          "inputTokens": 25,
+          "outputTokens": 40
+        },
+        {
+          "op": "ai",
+          "inputBytes": 100,
+          "outputBytes": 83,
+          "rawSVGPaths": 0,
+          "inputTokens": 37,
+          "outputTokens": 34
+        }
+      ]
+    },
+    "rejectAndRepair": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 351,
+      "outputBytes": 408,
+      "rawSVGPaths": 0,
+      "inputTokens": 136,
+      "outputTokens": 145,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 175,
+          "outputBytes": 170,
+          "rawSVGPaths": 0,
+          "inputTokens": 67,
+          "outputTokens": 59
+        },
+        {
+          "op": "ai",
+          "inputBytes": 176,
+          "outputBytes": 238,
+          "rawSVGPaths": 0,
+          "inputTokens": 69,
+          "outputTokens": 86
+        }
+      ]
+    },
+    "verified": 2,
+    "compare": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 196,
+      "outputBytes": 409,
+      "rawSVGPaths": 0,
+      "inputTokens": 80,
+      "outputTokens": 160,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 196,
+          "outputBytes": 409,
+          "rawSVGPaths": 0,
+          "inputTokens": 80,
+          "outputTokens": 160
+        }
+      ]
+    },
+    "proof": {
+      "times": [
+        0.42,
+        0.5,
+        1.1,
+        1.4000000000000001
+      ],
+      "pixelsPerFrame": 162120,
+      "changedPixels": [
+        0,
+        29623,
+        23561,
+        0
+      ],
+      "peakAt": 0.5
+    }
+  },
+  "body": {
+    "intent": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 193,
+      "outputBytes": 341,
+      "rawSVGPaths": 0,
+      "inputTokens": 76,
+      "outputTokens": 125,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 193,
+          "outputBytes": 341,
+          "rawSVGPaths": 0,
+          "inputTokens": 76,
+          "outputTokens": 125
+        }
+      ]
+    },
+    "brief": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 203,
+      "outputBytes": 104,
+      "rawSVGPaths": 0,
+      "inputTokens": 79,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 203,
+          "outputBytes": 104,
+          "rawSVGPaths": 0,
+          "inputTokens": 79,
+          "outputTokens": 32
+        }
+      ]
+    },
+    "native": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 725,
+      "outputBytes": 37,
+      "rawSVGPaths": 0,
+      "inputTokens": 272,
+      "outputTokens": 16,
+      "steps": [
+        {
+          "op": "apply",
+          "inputBytes": 725,
+          "outputBytes": 37,
+          "rawSVGPaths": 0,
+          "inputTokens": 272,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "undoRedo": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 76,
+      "outputBytes": 73,
+      "rawSVGPaths": 0,
+      "inputTokens": 24,
+      "outputTokens": 32,
+      "steps": [
+        {
+          "op": "undo",
+          "inputBytes": 38,
+          "outputBytes": 36,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        },
+        {
+          "op": "redo",
+          "inputBytes": 38,
+          "outputBytes": 37,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 16
+        }
+      ]
+    },
+    "commands": 4,
+    "payloadBytes": [
+      105,
+      680
+    ],
+    "outputBytes": 4022185,
+    "sameDocument": true,
+    "payloadTokens": [
+      48,
+      258
+    ],
+    "discoverAndSample": {
+      "calls": 3,
+      "uiActions": 0,
+      "inputBytes": 225,
+      "outputBytes": 844,
+      "rawSVGPaths": 0,
+      "inputTokens": 78,
+      "outputTokens": 297,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 34,
+          "outputBytes": 420,
+          "rawSVGPaths": 0,
+          "inputTokens": 12,
+          "outputTokens": 141
+        },
+        {
+          "op": "ai",
+          "inputBytes": 79,
+          "outputBytes": 328,
+          "rawSVGPaths": 0,
+          "inputTokens": 25,
+          "outputTokens": 114
+        },
+        {
+          "op": "ai",
+          "inputBytes": 112,
+          "outputBytes": 96,
+          "rawSVGPaths": 0,
+          "inputTokens": 41,
+          "outputTokens": 42
+        }
+      ]
+    },
+    "rejectAndRepair": {
+      "calls": 2,
+      "uiActions": 0,
+      "inputBytes": 376,
+      "outputBytes": 409,
+      "rawSVGPaths": 0,
+      "inputTokens": 148,
+      "outputTokens": 145,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 187,
+          "outputBytes": 169,
+          "rawSVGPaths": 0,
+          "inputTokens": 73,
+          "outputTokens": 59
+        },
+        {
+          "op": "ai",
+          "inputBytes": 189,
+          "outputBytes": 240,
+          "rawSVGPaths": 0,
+          "inputTokens": 75,
+          "outputTokens": 86
+        }
+      ]
+    },
+    "verified": 3,
+    "compare": {
+      "calls": 1,
+      "uiActions": 0,
+      "inputBytes": 198,
+      "outputBytes": 420,
+      "rawSVGPaths": 0,
+      "inputTokens": 82,
+      "outputTokens": 166,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 198,
+          "outputBytes": 420,
+          "rawSVGPaths": 0,
+          "inputTokens": 82,
+          "outputTokens": 166
+        }
+      ]
+    },
+    "proof": {
+      "times": [
+        0.42,
+        0.5,
+        1.1,
+        1.4000000000000001
+      ],
+      "pixelsPerFrame": 123480,
+      "changedPixels": [
+        0,
+        11296,
+        12836,
+        0
+      ],
+      "peakAt": 1.1
+    }
+  }
+}

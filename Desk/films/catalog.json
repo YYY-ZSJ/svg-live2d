@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "backdrop": "#132136",
+      "fps": 60.0,
+      "frames": 456,
+      "group": "木偶动画",
+      "height": 1170,
+      "id": "amber-nod",
+      "image": "Desk/films/amber-nod.webp",
+      "seconds": 7.6,
+      "title": "琥珀 · 闭眼点头",
+      "variant": "Studio 实作",
+      "video": "Desk/films/amber-nod.mp4",
+      "width": 1200
+    },
+    {
+      "fps": 60.0,
+      "frames": 100,
+      "group": "召唤动画",
+      "height": 900,
+      "id": "star-owl",
+      "image": "Desk/films/star-owl.webp",
+      "seconds": 1.667,
+      "tags": "Studio 实作",
+      "title": "星枭 · 登场",
+      "variant": "标准召唤",
+      "video": "Desk/films/star-owl.mp4",
+      "width": 1600
+    }
+  ]
+}

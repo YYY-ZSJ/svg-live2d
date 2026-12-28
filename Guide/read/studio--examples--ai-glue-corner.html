@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>三瓣绣扣的交汇点返修 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-glue-corner.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>三瓣绣扣的交汇点返修</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-glue-corner.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-glue-corner.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">试算、返修和复开</a><a href="#s2" class="l2">交汇规则与边界</a></details><div class="prose"><p>三片独立材料在中心相接。把袖身 A、袖扣 B、前臂 C 的三条缝都扣紧，沿外边向中心看。三条缝的第 0 个截点共用一个位置，第 1 个截点各自独立。目标是让袖身主导，外端维持两侧等权，动作可移给另一侧两倍大的绣扣。</p>
+<h2 id="s1">试算、返修和复开<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7 运行，使用新的示例目录。第二次试算故意要求单独松开 CA 的中心，应拒绝写出，随后 <code>Test-Path</code> 返回 <code>False</code>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$cli = (Resolve-Path studio/cli.mjs).Path
+New-Item -ItemType Directory -Path .out/next/glue-demo | Out-Null
+Push-Location .out/next/glue-demo
+node --input-type=module -e &#x27;
+import {knot} from &quot;../../../studio/examples/glue-corner.mjs&quot;
+import {writeFileSync} from &quot;node:fs&quot;
+writeFileSync(&quot;left.json&quot;,JSON.stringify(knot()),{flag:&quot;wx&quot;})
+writeFileSync(&quot;right.json&quot;,JSON.stringify(knot({mirrored:true,scale:2})),{flag:&quot;wx&quot;})&#x27;
+node $cli ai left.json do &#x27;{&quot;weights&quot;:{&quot;seam&quot;:{&quot;id&quot;:&quot;CA&quot;},&quot;fps&quot;:8}}&#x27; --brief
+node $cli ai left.json do &#x27;{&quot;weights&quot;:{&quot;seam&quot;:{&quot;id&quot;:&quot;CA&quot;,&quot;weight&quot;:[0.25,1]},&quot;fps&quot;:8}}&#x27; --out rejected.json --brief
+Test-Path -LiteralPath rejected.json
+$fix = &#x27;{&quot;weights&quot;:{&quot;seam&quot;:{&quot;id&quot;:&quot;CA&quot;,&quot;priority&quot;:[0.058823529411764705,0.5]},&quot;fps&quot;:8,&quot;strict&quot;:true}}&#x27;
+node $cli ai left.json do $fix --out fixed.json --brief
+$move = &#x27;{&quot;transfer&quot;:{&quot;from&quot;:&quot;fixed.json&quot;,&quot;parts&quot;:{&quot;sleeve&quot;:&quot;sleeve&quot;,&quot;clasp&quot;:&quot;clasp&quot;,&quot;wrist&quot;:&quot;wrist&quot;},&quot;mirror&quot;:true,&quot;create&quot;:true,&quot;motion&quot;:&quot;main&quot;,&quot;play&quot;:true}}&#x27;
+node $cli ai right.json do $move --out moved.json --html moved.html --brief
+node $cli undo moved.json
+node $cli redo moved.json
+Pop-Location</code></pre></section>
+<ul>
+<li>初稿的 AB、BC、CA 都把来源与目标的主导比设为 4∶1，绕回 A 后相互矛盾。三条缝在中心都能贴紧，单看 <code>gap:0</code> 会漏掉主导权问题。<code>priorityConflict</code> 标出形成矛盾环的一条边、截点序号和首次命中时刻。它提示检查全环，具体保留哪两条要看制作意图。</li>
+<li>错误松扣时，AB 和 BC 已经把 A、C 锁在同一处。0.625 秒时 CA 实际间隙为零，所需开口却是 18.97367 个画幅单位。错误指向 CA 的截点 0。要看见开口，须同时调整另一条连接的贴合度。完全松开的一侧不传力，仍可因其余接缝而保持相接。</li>
+<li>本例保留 AB、BC 的主导权，让 A、B、C 比例为 16∶4∶1。只把 CA 的来源主导权改为 1/17，外端仍为 0.5。查看 <code>after</code>，应无优先比冲突、翻面或间隙。修前交点为 <code>[116,124]</code>，修后约为 <code>[113.142857,115.428571]</code>。在 <code>moved.html</code> 查看 0.625 秒，镜像放大后约为 <code>[221.714286,230.857143]</code>。</li>
+<li>在编辑器选择“建模类别 → 两片共享边”，选中 CA 并展开“绑定两片表面的共享边”。把“截点贴合权重”设为 <code>[0.25,1]</code> 后试摆。界面显示的间隙和残差可能采用屏幕像素，按旁边标注的单位判读。</li>
+</ul>
+<h2 id="s2">交汇规则与边界<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>普通两片沿用两侧主导权和贴合度。三片以上交汇时，将扣合度从高到低分层。每层把该层扣紧的材料求共同位置，再按各层所占比例混合。这样松开的第三片不会把已经扣紧的两片带跑，接近完全松开时也能平滑过渡。</p>
+<p>同层优先保留本侧主导而另一侧权重为零的固定端。多个固定端要求不同位置时都保留原位，自由点取固定端均值，<code>junctionIssue</code> 指出受阻接缝及残差。没有固定端时按相对主导比合并，比例矛盾则该层连通的点均分并给出提示。主导权与贴合度分开调整，制作概念可参阅 <span class="external" title="外部资料，网址见原文">Cubism Glue 说明</span>。上述多片求解和冲突提示为 Studio 自身实现。</p>
+<p><code>node --test studio/test_glue_junctions.mjs</code> 检查 6 种接缝顺序、固定端、松扣、冲突定位、129 时刻镜像迁移与 2,048 点链、星形和闭环。<code>python -B -X utf8 studio/test_glue_browser.py GlueEditor.test_junction_warning_and_reversed_order</code> 检查离线试摆提示并比较调换接缝顺序前后的截图。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-frame-pick.html"><small>上一章</small>暂停接星，改一笔前臂随动</a><a href="../read/studio--examples--ai-gradient-template.html"><small>下一章</small>只改小鸮左上眼睑的光向</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">试算、返修和复开</a><a href="#s2" class="l2">交汇规则与边界</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

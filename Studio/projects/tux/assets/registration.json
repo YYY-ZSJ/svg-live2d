@@ -1,0 +1,26 @@
+{
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png",
+  "credit": "Larry Ewing (lewing@isc.tamu.edu), The GIMP",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Tux.png",
+  "sha256": "e4f4c8010312078a37ca1797a8c9eaa5156d0fec407d7875522ca31a3d78c586",
+  "baseline": "3c1b73b",
+  "longSides": [
+    314,
+    157
+  ],
+  "input": "complete original mascot, second size is the same character",
+  "thresholds": {
+    "alphaMaxAtRegisteredPixelCenters": 0,
+    "visiblePremultipliedColorMaeMax": 5,
+    "editablePathsRequired": true,
+    "embeddedImagesAllowed": 0,
+    "reopenedRgbaMax": 0
+  },
+  "controls": [
+    "256 alpha levels with up to 3 source colors and a transparent hole",
+    "fully transparent input",
+    "unchanged opaque input"
+  ],
+  "humanCorrectionSeconds": null,
+  "materialClassificationScore": null
+}

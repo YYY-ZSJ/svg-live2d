@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>心跳接力 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-run--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>心跳接力</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-run/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-run/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 7</summary><a href="#s1" class="l2">从原稿做出可编辑工程</a><a href="#s2" class="l2">改一轮跑步</a><a href="#s3" class="l2">校样和反例</a><a href="#s4" class="l2">站稳和抬脚分开检查</a><a href="#s5" class="l2">独立播放器逐帧对照</a><a href="#s6" class="l2">输出母版</a><a href="#s7" class="l2">首访与重建的分账</a></details><div class="prose"><blockquote>
+<p>角色跑着冲进镜头，急停，身体差点没站稳，手里的长物还在晃。它确认站稳，换手接稳，得意地朝观众一挥，再迈出画面。</p>
+</blockquote>
+<p>小机器人低头确认鞋跟。接力杖晃了两回，两只钳子一起扣住它。翻腕，亮杖，朝看台眨一下眼，再跑出去。全片 10 秒，30 fps，无声。适合看动作的四处停帧是 1.70 秒冲刺、2.40 秒险些失衡、4.90 秒双手共握、6.90 秒挥手眨眼。</p>
+<h2 id="s1">从原稿做出可编辑工程<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>原画为 Sirrob01 的 <span class="external" title="外部资料，网址见原文">Cartoon Robot</span>，<span class="external" title="外部资料，网址见原文">Openclipart 以 CC0 1.0 发布</span>。原画不随这份配方分发。首次制作由 AI 从六幅静止原画中挑选，独立决定归属、支点、表演和返修，没有人工指定图层或改稿。</p>
+<p>在仓库根目录使用 PowerShell 7 和一个新目录。已有原稿可以直接放在 <code>relay-run/robot.svg</code>，跳过下载。组装脚本先核对原稿 SHA256。</p>
+<p class="note">原文中的联网获取步骤仅供查阅。本手册使用随包文件。</p><ul>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-run/assemble.py" download title="保存随包原件">组装</a>沿用原画全部 93 个矢量绘件，按原稿绘序拆出腕钳、伸缩臂、弹簧腿、靴、头眼和胸屏。另补内芯、合眼弧、瞳孔高光、笑弧，与<a class="asset" href="../../Studio/source/studio/examples/artist-run/stadium.svg" target="_blank" rel="noopener">赛场和接力杖</a>合成一张分层 SVG。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-run/rig.json" target="_blank" rel="noopener">绑定</a>使用 21 根骨、24 个刚性绘片、4 个单段伸缩 IK 和 2 个钉合约束。A 在画面左，B 在右。手先跟杖，再由腕点驱动伸缩臂。B 在第 141 帧接稳，A 在第 150 帧后放开，两个握位相隔 60 个画布单位。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-run/strides.json" target="_blank" rel="noopener">短表</a>按每根骨一行排版。先改首轮，再写急停、接棒等例外。Studio 展开五组重复节拍后让影子复用躯干的横坐标，并在完整轨道上做 PCHIP 插值。生成的每个键都能在工程里单独编辑。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/artist-run/wink.json" target="_blank" rel="noopener">单眼眨动</a>只改四个键。<code>early.json</code> 保留第一版成片。后两次局部修正只抬高 B 脚。在 <code>edit.html</code> 连续撤销三次，依次还原镜外起步、离场抬脚和睁眼。重做三次后在 6.90 秒保存工程，复开可看到眨眼。</li>
+</ul>
+<h2 id="s2">改一轮跑步<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>首轮帧号</th>
+  <th>重复到</th>
+  <th>适用骨</th>
+  <th class="numeric">每轮横移</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–15</td>
+  <td>第 48 帧前</td>
+  <td>躯干、A 脚、杖、双钳、天线</td>
+  <td class="numeric">208</td>
+</tr>
+<tr>
+  <td>8–23</td>
+  <td>第 48 帧前</td>
+  <td>B 脚</td>
+  <td class="numeric">208</td>
+</tr>
+<tr>
+  <td>240–255</td>
+  <td>第 296 帧前</td>
+  <td>躯干、A 脚、杖、双钳、天线</td>
+  <td class="numeric">188.8</td>
+</tr>
+<tr>
+  <td>248–263</td>
+  <td>第 296 帧前</td>
+  <td>B 脚</td>
+  <td class="numeric">188.8</td>
+</tr>
+<tr>
+  <td>0–9</td>
+  <td>含第 300 帧</td>
+  <td>胸屏心跳</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>to</code> 不含右端点。横移只加在存在的 <code>x</code> 键上，离场新增的键用 <code>digits:1</code> 控制小数。着地的两个键重复同一坐标。天线只转角度。B 钳在离场段由约束决定位置，表里仍只写角度。</p>
+<p>重叠时刻的手写数值优先，<code>null</code> 让相应通道继续按首轮补入。第 47 帧 B 脚保留横移，单改抬高与角度。第 110–160 帧的六次心跳低谷改成 0.45。第 288、292 帧 A 钳的 <code>x</code> 保留原生成器的小数尾数，省掉这两项会影响从第 280 帧开始的五处曲线柄。</p>
+<p>可选用<a class="asset" href="../../Studio/source/studio/examples/artist-run/acting.mjs" download title="保存随包原件">首访的完整表生成器</a>从相同装骨底稿重建，再用<a class="asset" href="../../Studio/source/studio/examples/artist-run/compare.mjs" download title="保存随包原件">逐字节比较</a>确认新旧结果。若已改创作内容，比较器会指出差异所在的第一处属性键。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node &quot;$src/acting.mjs&quot; relay-run/act.json
+node studio/cli.mjs ai relay-run/rigged.json do relay-run/act.json --out relay-run/full.json --brief
+node &quot;$src/compare.mjs&quot; relay-run/full.json relay-run/race.json</code></pre></section>
+<h2 id="s3">校样和反例<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$film = &#x27;relay-run/relay.svgrig.json&#x27;
+node studio/cli.mjs ai $film see &#x27;{&quot;times&quot;:[1.7,2.4,4.9,6.9]}&#x27; --sheet relay-run/poses.png --audit &#x27;{&quot;fps&quot;:30}&#x27; --report relay-run/audit.json --brief
+python -B -X utf8 &quot;$src/verify.py&quot; relay-run/edit.html relay-run/play.html
+node studio/cli.mjs ai $film do &quot;$src/occlusion.json&quot; --out relay-run/occluded.json --brief
+node studio/cli.mjs ai relay-run/occluded.json see &#x27;{&quot;times&quot;:[5.3,5.333333333333333],&quot;region&quot;:[384,81,276,171]}&#x27; --compare $film --sheet relay-run/occlusion.png --brief</code></pre></section>
+<p>首稿 IK 正常，杖头却在第 159 和 160 帧先后盖住左右眼，翻腕也过于靠近鞋面。让杖头先从胸前横扫，到画面右侧才挑起。确认停步后把手稍抬再交棒，杖尾离开鞋面。<a class="asset" href="../../Studio/source/studio/examples/artist-run/occlusion.json" target="_blank" rel="noopener">遮挡反例</a>只把第 158–161 帧的旧杖姿按五位小数放进新版副本，保留新眼皮。上排是成片，下排是反例。查 <code>path4171</code>、<code>path4173</code> 和整杖组 <code>baton</code>，换稿后先核对自动分配的 ID。
+详见<a href="studio--examples--ai-visible.html#top">定位四帧遮眼</a>。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-run/verify.py" download title="保存随包原件">单窗验证</a>使用项目已有的 Playwright 和 Chrome，断网读取真实 SVG 变换和求解后骨矩阵。0 至 10 秒含端点共 301 刻，18 段站脚中 395 次鞋底标记对照的漂移为 0，311 个持杖点与目标位置的距离小于 0.000129 个画布单位。撤销重做后下载的工程保留相同动作、历史和骨架，另记录工作区状态，修订号随三次撤销和三次重做共增加 6。上述测量限于指定标记和采样时刻，遮眼与穿插仍需看图。</p>
+<h2 id="s4">站稳和抬脚分开检查<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>站立时脚底标记在 y=447。取第 120 帧两靴圆角外描边最低点为基准，A 为 448.6367，B 为 448.6467。每只靴按原路径弧长取 4,096 点，再沿下方向补描边半径。120 Hz 检查包含镜头外的起步姿态，限差为 0.05 个画布单位。</p>
+<p>第 238 帧的 B 鞋尖比基准低 0.1562，第 238.25 帧达 0.2105。用 <a class="asset" href="../../Studio/source/studio/examples/artist-run/lift.json" target="_blank" rel="noopener">lift.json</a> 单改第 240 帧 <code>footB.y</code> 从 429 到 427.5。另有第 0 帧起步时的趾尖在镜外低 2.1221，用 <a class="asset" href="../../Studio/source/studio/examples/artist-run/start.json" target="_blank" rel="noopener">start.json</a> 将首帧从 431 改到 428。两次局部调整沿用原曲线，若把这些值提前填进整表重新插值，第 236 和 240 帧的曲线柄会变。修后两靴 1,201 个采样时刻均在支撑面上或其上方。</p>
+<p>用 <a class="asset" href="../../Studio/source/studio/examples/artist-run/support.json" target="_blank" rel="noopener">support.json</a> 可按同一组原画点快速复查，详见<a href="studio--examples--ai-support.html#top">地面与分段站脚</a>。换靴子或大幅改倾角时需要重新选点。</p>
+<h2 id="s5">独立播放器逐帧对照<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>在上面的仓库目录运行。脚本离线打包两种播放路径，使用本机 Chrome 的 SwiftShader 做画质对照。输出目录需要是新路径。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 &quot;$src/webgl.py&quot; $film relay-run/play-check</code></pre></section>
+<p>打开生成的 <code>release.html</code>，网址末尾加 <code>?render=webgl</code> 可看 WebGL 2。早版会在弹簧腿 <code>springB</code> 回退。SVG 的<span class="external" title="外部资料，网址见原文">几何包围盒</span>漏算了宽 34 的圆端，12 个单位的预留不足以放下 17 的半径。现在普通描边碰边后按子件变换、方端和<span class="external" title="外部资料，网址见原文">斜接上限</span>扩大采样一次。滤镜碰边、非缩放描边碰边或加宽后仍不安全时仍回到 SVG。</p>
+<p>本机以 960 × 540 比对 300 个完整画面，时间、21 根骨、姿态和约束结果相同。预乘 RGBA 的最大单帧平均绝对误差是第 195 帧的 0.7422，满量程 255。任一通道差值大于 48 的像素最多为第 218 帧的 158 个，占 0.0305%。第 181 帧胸屏细线有一个通道差值达 140。可看 <code>mae</code>、<code>strong</code>、<code>peak</code> 三组 PNG 核对。这项实测不衡量硬件帧率。</p>
+<p>同一脚本用 SDK 在 1280 × 720 画面上摆四个独立时钟，起点取第 51、72、147、238.25 帧。推进七次逐个核对时间和姿态，实测每次一次绘制，最坏单帧平均绝对误差 0.813。<code>frames.json</code> 和 <code>summary.json</code> 保存每帧指标与四组时钟。</p>
+<h2 id="s6">输出母版<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>若只要新版，可跳过第一条导出命令。两版使用同一缓存目录时，Studio 会逐刻核对画面后复用无损帧。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs export-media relay-run/early.json relay-run/early.mp4 --width 1920 --height 1080 --fps 30 --supersample 2 --rasterizer display --frame-cache relay-run/frames
+node studio/cli.mjs export-media $film relay-run/with-silence.mp4 --width 1920 --height 1080 --fps 30 --supersample 2 --rasterizer display --frame-cache relay-run/frames
+ffmpeg -v error -n -i relay-run/with-silence.mp4 -map 0:v:0 -an -c:v copy -movflags +faststart relay-run/relay.mp4</code></pre></section>
+<p>Studio 添加了空白混音轨。最后一行只保留视频流，前后 H.264 数据哈希相同。实测完整解码 300 帧。<a class="asset" href="../../Studio/source/studio/examples/artist-run/evidence.json" target="_blank" rel="noopener">首访和回编证据</a>记录当次版本的哈希、用量和边界。 本机新版命中 289 张，重画 11 张。两版 293 张母版 PNG 逐字节一致，仅第 237–243 帧的鞋和弹簧腿像素改变。另 4 帧位于镜外，SVG 变化而 PNG 一致。</p>
+<h2 id="s7">首访与重建的分账<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>范围</th>
+  <th class="numeric">Studio CLI 次数</th>
+  <th class="numeric">命令</th>
+  <th class="numeric">另传请求文件</th>
+  <th class="numeric">回执</th>
+  <th class="numeric">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>首访、试错、改稿、两次导出</td>
+  <td class="numeric">53</td>
+  <td class="numeric">2,151</td>
+  <td class="numeric">37,412</td>
+  <td class="numeric">7,711</td>
+  <td class="numeric">47,274</td>
+</tr>
+<tr>
+  <td>原展开表重建到离线页</td>
+  <td class="numeric">3</td>
+  <td class="numeric">94</td>
+  <td class="numeric">5,749</td>
+  <td class="numeric">97</td>
+  <td class="numeric">5,940</td>
+</tr>
+<tr>
+  <td>短表重建到第一版成片工程</td>
+  <td class="numeric">3</td>
+  <td class="numeric">108</td>
+  <td class="numeric">4,327</td>
+  <td class="numeric">97</td>
+  <td class="numeric">4,532</td>
+</tr>
+<tr>
+  <td>短表含两次抬脚修订和新版离线页</td>
+  <td class="numeric">5</td>
+  <td class="numeric">195</td>
+  <td class="numeric">4,391</td>
+  <td class="numeric">151</td>
+  <td class="numeric">4,737</td>
+</tr>
+</tbody>
+</table></div>
+<p>后三行是独立重建或其阶段小计，不能相加。实际工作目录和文件名影响命令长度。五组节拍将 663 行直接采样缩至 439 行，动作表从 4,736 降到 3,314 个词元，含排版。短表与原表建出的工程逐字节一致。两次修订后也与原表再打同样补丁的工程逐字节一致。</p>
+<p>按 <code>o200k_base</code> 逐次统计实际命令、另传 JSON 和返回 JSON。首次包含两次错误查询，<code>see</code> 没有 <code>width</code> 参数，一张图最多查 8 刻。首访的请求文件中，32,610 个词元来自脚本展开并反复提交的动作表，已知配方展开一次为 4,736。单独修改最后一次眨眼的命令、文件和回执为 41、47、27。</p>
+<p>脚本及新增画稿另计。组装脚本定稿 1,079、动作表脚本 2,695、赛场与杖的 SVG 3,482、验证脚本 881 个词元。各次草稿另见证据中的 <code>sourceScripts</code>。网页、读图、原稿、文档、工具包装、对话和模型内部用量均未算进表中。历史反例的独立复建与后续审片实验也单列。这些数字描述可观察的数据传输量。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-robot--README.html"><small>上一章</small>看，左上角！</a><a href="../read/studio--examples--artist-star-catch--README.html"><small>下一章</small>接住一颗星</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从原稿做出可编辑工程</a><a href="#s2" class="l2">改一轮跑步</a><a href="#s3" class="l2">校样和反例</a><a href="#s4" class="l2">站稳和抬脚分开检查</a><a href="#s5" class="l2">独立播放器逐帧对照</a><a href="#s6" class="l2">输出母版</a><a href="#s7" class="l2">首访与重建的分账</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

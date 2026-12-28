@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>按原画还原部件与矢量材质 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--05_按原画还原材质.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>按原画还原部件与矢量材质</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/05_%E6%8C%89%E5%8E%9F%E7%94%BB%E8%BF%98%E5%8E%9F%E6%9D%90%E8%B4%A8.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/05_按原画还原材质.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先把形画准</a><a href="#s2" class="l2">用可见面的颜色拟合渐变</a><a href="#s3" class="l2">原画对照与编辑验收</a></details><div class="prose"><h2 id="s1">先把形画准<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>返修已有 SVG 时，先查原路径的 <code>fill</code>、<code>stroke</code>、样式和 <code>&lt;defs&gt;</code>。若原渐变仍在，先在副本中恢复引用并对照原图。改色标前确认哪些部件共享它，只改一件时为它另建定义。已有画法足够准确就保留，直接做<a href="svg-live2d--references--03_审核.html#top">原图审核</a>。</p>
+<ol>
+<li>原图与母版保持同一画幅、裁切和坐标。标出眼角、下巴、肩峰、衣摆等转折与接触点。先对剪影，再对五官、镶边和接缝。两侧分别测量，逐个核对发束分叉、齿尖、鳞片和饰纹的数量、方向、间距及遮挡。轮廓不准先改节点和切线。</li>
+<li>每个可动表面单独成组。发束从根到梢画完整，细丝接到母束，亮线与墨线沿发流收尖。装饰白边放在外轮廓下方并随同一部件运动。复用已有底形，隐藏面按<a href="svg-live2d--references--06_动作范围与补画.html#top">实际试摆缺口</a>另行补画。</li>
+<li>先做一个包含轮廓、复杂光照与前后遮挡的小样。简单表面直接用原生线性或径向渐变、纯矢量图案与独立曲线。脸颊用宽缓明暗，下巴和发夹边缘用窄接触阴影。复杂反光或纹理只取少数代表色会丢层次，改用下面的部件拟合。</li>
+</ol>
+<h2 id="s2">用可见面的颜色拟合渐变<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>原图仅供取样和核对。工具在部件可见实色区密集采样，逐行比较颜色曲线与线性插值，误差大的位置增补渐变色标。相邻截面通过 SVG 遮罩过渡，再把剩余明暗起伏拟合为路径。实际绘制使用<span class="external" title="外部资料，网址见原文">原生渐变与图案</span>，不得写入任何位图、逐像素色块或整图底板。</p>
+<p>在技能副本根目录运行。首次准备 原作者的模板依赖环境、本机 Chrome 和 <code>python -m pip install numpy opencv-python pillow contourpy</code>。以下模拟 256×256 水晶示例的 <code>body</code> 丢失渐变、只剩平涂的情况。换稿时替换文件名、组 ID 和局部坐标。</p>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code>node template/surface.mjs sample 底稿.svg body --out 采色
+python scripts/fit_surface.py 原图.png 采色/body_整形.png --visible 采色/body_可见.png --id body --into 底稿.svg --step 2 --bleed 0 --out 校色稿.svg
+node template/surface.mjs compare 校色稿.svg body --reference 原图.png --out 材质复核
+node template/review.mjs 校色稿.svg 原图.png --out 审核包 --detail 92,46,40,48</code></pre></section>
+<ul>
+<li><strong>先查采样范围。</strong> <code>viewBox</code> 为 <code>0 0 宽 高</code>，与原图像素一致。目标 <code>&lt;g&gt;</code> 与祖先应使用画布坐标，若有位移、旋转或缩放，先在工作副本中对齐。将独立运动的前景放在目标组外的上层。打开全幅透明底稿和可见蒙版，确认没有把眼睛、发夹或前臂的颜色采进后件。</li>
+<li><strong>按局部误差选密度。</strong> <code>--step</code> 控制采样间距，先试 2。窄高光、发丝或金属折面仍失真时试 1，平缓表面可试 3。对比原尺寸与四倍局部再选。细线、半透明边缘、明显色带和锐利反光优先用独立曲线处理，别靠无限加密掩盖轮廓偏差。</li>
+<li><strong>单独复查接缝。</strong> 先用 <code>--bleed 0</code> 只校正可见面。若眼睛、嘴等前件的半透明边缘透出旧底色，确认后件底色在遮挡下连续后，可试 <code>--bleed 2</code> 或 <code>--bleed 4</code>，再对照同一位置。遮挡下延伸的颜色是估计值。移开前件看有无拖影或错误渗色，真实缺画仍按试摆结果补。</li>
+<li><strong>保留可返修的层次。</strong> <code>--into</code> 在部件内加入 <code>fit_body</code>，<code>data-paint-owner</code> 指向 <code>body</code>。渐变底色标为 <code>wash</code>，明暗路径标为 <code>detail</code>。对同一 ID 再跑会替换该组上次生成的材质和定义。另存版本，手工精修的笔触放在生成组外并与部件绑定。改过轮廓或层序后重新采样。</li>
+</ul>
+<p>同一处金属亮边可以按以下顺序校色。保留原画作为固定参照，每次只变一层，沿同一段轮廓核对。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>叠加到哪一层</th>
+  <th>检查位置</th>
+  <th>发现偏差后怎么改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>矢量底形</td>
+  <td>转角、凹口、遮挡边界</td>
+  <td>先校正轮廓和层序</td>
+</tr>
+<tr>
+  <td>渐变底色</td>
+  <td>可见面中部、明暗交界</td>
+  <td>重新取样，避开前件、描边和反光</td>
+</tr>
+<tr>
+  <td>窄亮边</td>
+  <td>起点、最宽处、收尖处</td>
+  <td>单独调曲线、宽度和透明度</td>
+</tr>
+<tr>
+  <td>墨线及局部反光</td>
+  <td>原尺寸和放大四倍的同一块区域</td>
+  <td>分开修线宽与色差，检查移开前件后有无残留</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">原画对照与编辑验收<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>打开四阶段对照，分别比较底稿、加入渐变、补回细节和原图。按<a href="svg-live2d--references--03_审核.html#top">审核报告</a>定位差异，直接从 SVG 四倍渲染，核对转折、尖端、明暗宽度、渐变方向与高光。若校色让边线变脏或细节变差，保留更好的版本，缩小目标范围或单独重画该处，再用同一坐标复测。</li>
+<li>在 Studio 选中发梢的轮廓移动一个节点，再单独改颈部阴影的颜色。核对发生变化的范围，撤销后检查复原。移开刘海、发夹或前臂，看接触阴影和白边是否跟对部件。用两端动作暴露静止图看不到的缺口。</li>
+<li>同时检查放大和试摆中的横纹、阶梯、漂移与断缝。保留高精度可编辑母版。确有播放性能需求时单独制作轻量副本，重新检查差异与运动，不能用缓存贴图替换矢量画层。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--04_动画.html"><small>上一章</small>测试绑定与分层 SVG 通过后的动画制作</a><a href="../read/svg-live2d--references--06_动作范围与补画.html"><small>下一章</small>先分清归属，再按动作范围补画</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先把形画准</a><a href="#s2" class="l2">用可见面的颜色拟合渐变</a><a href="#s3" class="l2">原画对照与编辑验收</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

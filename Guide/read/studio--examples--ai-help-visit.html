@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>一次查几个制作步骤 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-help-visit.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>一次查几个制作步骤</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-help-visit.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-help-visit.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">已知字段重放</a></details><div class="prose"><p>在仓库根目录运行。先看字段表，再按需要取示例。已知字段时可直接用第二行或第四行。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help find --keys + pin --keys + motion --keys + svg --keys
+node studio/cli.mjs ai help find table compact parts + motion example timing + pin one parts + svg example note
+node studio/cli.mjs ai help keys --keys + timeline --keys + forms --keys
+node studio/cli.mjs ai help keys edit curves notes + timeline settings newTake + motion save fresh edit + find query region</code></pre></section>
+<p><code>+</code> 两侧留空格。回执按主题分组，每组内容同单查。一个主题只写一次，需要多个字段就接在主题后面。也能混用原生命令和字段表，如 <code>ai help project.set example + see video + keys --keys</code>。有一组拼错就报错，修正后整条重试。</p>
+<p>只有制作意图时，单用 <code>ai help --find 改标题</code> 取可直接试算的 <code>project.set</code> 请求，或 <code>ai help --find 导片</code> 取 MP4 命令与帧段说明。查帮助不会改动工程或导出文件。</p>
+<h2 id="s1">已知字段重放<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="studio--examples--artist-owl--README.html#top">《借一页月光》首次制作</a> 共查了 37 次帮助，请求 601、回执 3,739 词元。第 22、25 次搜骨骼关键帧和 <code>bone-key</code> 都没有结果。第 32 次在骨骼键入口上线前缺字段，第 37、41 次再次确认。第 52 次搜导片没有结果，第 55 次遇到模块切换，第 56 次搜标题也没有结果。改用英文 <code>title</code> 后还要另查命令。这些历史记录原样保留。</p>
+<p>取首次制作第 4–11 和 13–19 次请求，用同一版本 CLI 将上面四行分别拆开、合并运行，逐个主题比较 JSON。仅比较这 15 个已知查询，不推算新的首访总成本。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>方式</th>
+  <th class="numeric">调用</th>
+  <th class="numeric">请求词元</th>
+  <th class="numeric">回执词元</th>
+  <th class="numeric">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>逐条</td>
+  <td class="numeric">15</td>
+  <td class="numeric">257</td>
+  <td class="numeric">943</td>
+  <td class="numeric">1,200</td>
+</tr>
+<tr>
+  <td>合查</td>
+  <td class="numeric">4</td>
+  <td class="numeric">147</td>
+  <td class="numeric">974</td>
+  <td class="numeric">1,121</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐项相同。少调用 11 次，请求少 110 词元，回执多 31 词元，合计少 79 词元，约 6.6%。</p>
+<p><a class="asset" href="../../Studio/source/studio/verify_cli_cost.py" download title="保存随包原件">计量脚本</a> 用 <code>o200k_base</code>，输入按紧凑参数数组加换行统计，输出取实际 CLI 字节。分组回执多出的主题名和括号也计入。可运行 <code>node --test studio/test_ai_help_visit.mjs</code> 验证逐项相等。</p>
+<p>安装过 <code>tiktoken</code> 且已有对应分词缓存时，可在仓库根目录用 PowerShell 重新计量。帮助会随工具改动，重跑以当前版本为准。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>@&#x27;
+from pathlib import Path
+import sys, tiktoken
+sys.path.insert(0, &#x27;studio&#x27;)
+from verify_cli_cost import Calls
+enc = tiktoken.get_encoding(&#x27;o200k_base&#x27;)
+single, batch = Calls(Path.cwd(), enc), Calls(Path.cwd(), enc)
+prefix = &#x27;node studio/cli.mjs ai help &#x27;
+for line in Path(&#x27;studio/examples/ai-help-visit.md&#x27;).read_text(&#x27;utf-8&#x27;).splitlines():
+    if line.startswith(prefix):
+        query = line[len(prefix):]
+        expected = {q.split()[0]:single.call(&#x27;ai&#x27;,&#x27;help&#x27;,*q.split()) for q in query.split(&#x27; + &#x27;)}
+        assert batch.call(&#x27;ai&#x27;,&#x27;help&#x27;,*query.split()) == expected
+for run in (single, batch):
+    counts = run.result()
+    print(counts[&#x27;calls&#x27;], counts[&#x27;inputTokens&#x27;], counts[&#x27;outputTokens&#x27;])
+&#x27;@ | python -</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-groups.html"><small>上一章</small>给分层机械臂装一张网格，半秒碰到十字</a><a href="../read/studio--examples--ai-interop-outlines.html"><small>下一章</small>升眉动作交接前，查清哪条路径会少动</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">已知字段重放</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

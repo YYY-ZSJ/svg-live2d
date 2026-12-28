@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>发型拆解 · 从样例读出可以迁移的关系 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--发组与发片观察.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>发型拆解 · 从样例读出可以迁移的关系</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/%E5%8F%91%E7%BB%84%E4%B8%8E%E5%8F%91%E7%89%87%E8%A7%82%E5%AF%9F.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/发组与发片观察.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 11</summary><a href="#s1" class="l2">八份 Cubism 设定</a><a href="#s2" class="l3">Rice 6 组</a><a href="#s3" class="l3">Hiyori 6 组</a><a href="#s4" class="l3">Mao 7 组</a><a href="#s5" class="l3">Haru 3 组</a><a href="#s6" class="l3">Natori 6 组</a><a href="#s7" class="l3">Ren 6 组</a><a href="#s8" class="l3">Mark 1 组</a><a href="#s9" class="l3">Wanko 0 组</a><a href="#s10" class="l2">九份 VRM 网格与发链统计</a><a href="#s11" class="l2">二十六个发片网格的观察清单</a></details><div class="prose"><p>一束头发先找发根、轮廓转折、分叉和发梢。把动作依赖与可见发片分开画。样例里的节点数、作者设定和文件许可只描述当时的检查对象。下面的 GitHub 分支可能已经更新，整套资料的「研究笔记」另保留文件哈希。</p>
+<h2 id="s1">八份 Cubism 设定<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>先开模型入口确认 physics 文件，再按输入、物理粒子、输出目标读一组。下列计数是历史统计选出的发组。没有命中可能因为命名不同。</p>
+<h3 id="s2">Rice　6 组<a href="#s2" class="hash" aria-label="本节链接">#</a></h3>
+<p>后发三层 · A/B/C 分链，两侧横发各自带动。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>後髪A　8 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh82、2→Param_Angle_Rotation_2_ArtMesh82、3→Param_Angle_Rotation_3_ArtMesh82、4→Param_Angle_Rotation_4_ArtMesh82、5→Param_Angle_Rotation_5_ArtMesh82、6→Param_Angle_Rotation_6_ArtMesh82、7→Param_Angle_Rotation_7_ArtMesh82</li>
+<li>後髪B　10 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh81、2→Param_Angle_Rotation_2_ArtMesh81、3→Param_Angle_Rotation_3_ArtMesh81、4→Param_Angle_Rotation_4_ArtMesh81、5→Param_Angle_Rotation_5_ArtMesh81、6→Param_Angle_Rotation_6_ArtMesh81、7→Param_Angle_Rotation_7_ArtMesh81、8→Param_Angle_Rotation_8_ArtMesh81、9→Param_Angle_Rotation_9_ArtMesh81</li>
+<li>後髪C　10 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh80、2→Param_Angle_Rotation_2_ArtMesh80、3→Param_Angle_Rotation_3_ArtMesh80、4→Param_Angle_Rotation_4_ArtMesh80、5→Param_Angle_Rotation_5_ArtMesh80、6→Param_Angle_Rotation_6_ArtMesh80、7→Param_Angle_Rotation_7_ArtMesh80、8→Param_Angle_Rotation_8_ArtMesh80、9→Param_Angle_Rotation_9_ArtMesh80</li>
+<li>右横髪　6 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh67、2→Param_Angle_Rotation_2_ArtMesh67、3→Param_Angle_Rotation_3_ArtMesh67、4→Param_Angle_Rotation_4_ArtMesh67、5→Param_Angle_Rotation_5_ArtMesh67</li>
+<li>左横髪　6 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh20、2→Param_Angle_Rotation_2_ArtMesh20、3→Param_Angle_Rotation_3_ArtMesh20、4→Param_Angle_Rotation_4_ArtMesh20、5→Param_Angle_Rotation_5_ArtMesh20</li>
+<li>前髪　3 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront01、2→ParamHairFront02</li>
+</ul>
+<h3 id="s3">Hiyori　6 组<a href="#s3" class="hash" aria-label="本节链接">#</a></h3>
+<p>侧扎发和耳侧长发各分左右，每链 11 节点。发带单独排除。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>前髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront</li>
+<li>後ろ髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairBack</li>
+<li>サイドアップ 右　11 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh61、2→Param_Angle_Rotation_2_ArtMesh61、3→Param_Angle_Rotation_3_ArtMesh61、4→Param_Angle_Rotation_4_ArtMesh61、5→Param_Angle_Rotation_5_ArtMesh61、6→Param_Angle_Rotation_6_ArtMesh61、7→Param_Angle_Rotation_7_ArtMesh61</li>
+<li>サイドアップ 左　11 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh62、2→Param_Angle_Rotation_2_ArtMesh62、3→Param_Angle_Rotation_3_ArtMesh62、4→Param_Angle_Rotation_4_ArtMesh62、5→Param_Angle_Rotation_5_ArtMesh62、6→Param_Angle_Rotation_6_ArtMesh62、7→Param_Angle_Rotation_7_ArtMesh62</li>
+<li>横髪 右　11 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh54、2→Param_Angle_Rotation_2_ArtMesh54、3→Param_Angle_Rotation_3_ArtMesh54、4→Param_Angle_Rotation_4_ArtMesh54、5→Param_Angle_Rotation_5_ArtMesh54、6→Param_Angle_Rotation_6_ArtMesh54、7→Param_Angle_Rotation_7_ArtMesh54</li>
+<li>横髪 左　11 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→Param_Angle_Rotation_1_ArtMesh55、2→Param_Angle_Rotation_2_ArtMesh55、3→Param_Angle_Rotation_3_ArtMesh55、4→Param_Angle_Rotation_4_ArtMesh55、5→Param_Angle_Rotation_5_ArtMesh55、6→Param_Angle_Rotation_6_ArtMesh55、7→Param_Angle_Rotation_7_ArtMesh55</li>
+</ul>
+<h3 id="s4">Mao　7 组<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>把后发左右摆与三组飘起分成独立通道。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>髪揺れ 前　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront</li>
+<li>髪揺れ 横　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairSideL、1→ParamHairSideR</li>
+<li>髪揺れ 後ろ　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairBack</li>
+<li>髪揺れ 後ろ左右　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairBackR、1→ParamHairBackL</li>
+<li>前髪 ふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY。输出 1→ParamHairFrontFuwa</li>
+<li>横髪 ふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY。输出 1→ParamHairSideFuwa</li>
+<li>後ろ髪 ふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY。输出 1→ParamHairBackFuwa</li>
+</ul>
+<h3 id="s5">Haru　3 组<a href="#s5" class="hash" aria-label="本节链接">#</a></h3>
+<p>只分前、横、后三个方向，适合先理解基础输入。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>前髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront</li>
+<li>横髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairSide</li>
+<li>後ろ髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairBack</li>
+</ul>
+<h3 id="s6">Natori　6 组<a href="#s6" class="hash" aria-label="本节链接">#</a></h3>
+<p>区分前、侧、后的横摆与飘起，衣摆和链条另算。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>前髪 揺れ　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront</li>
+<li>横髪 揺れ　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairSide</li>
+<li>後ろ髪 揺れ　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairBack</li>
+<li>前髪ふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY、ParamBodyPosition。输出 1→ParamHairFrontFuwa</li>
+<li>横髪ふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY、ParamBodyPosition。输出 1→ParamHairSideFuwa</li>
+<li>後ろ髪ふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY、ParamBodyPosition。输出 1→ParamHairBackFuwa</li>
+</ul>
+<h3 id="s7">Ren　6 组<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p>髪组在身体、重心和肩组之后。可顺着参数标识读驱动。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>前髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront</li>
+<li>後ろ髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairBack</li>
+<li>横髪　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairSide</li>
+<li>前髪のふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY。输出 1→ParamHairFrontFuwa</li>
+<li>横髪のふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY。输出 1→ParamHairSideFuwa</li>
+<li>後ろ髪のふわ　2 节点。输入 ParamAngleY、ParamBodyAngleY。输出 1→ParamHairBackFuwa</li>
+</ul>
+<h3 id="s8">Mark　1 组<a href="#s8" class="hash" aria-label="本节链接">#</a></h3>
+<p>用一条短链做最简对照，先看输入到输出的路径。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<ul>
+<li>髪揺れ　2 节点。输入 ParamAngleX、ParamAngleZ、ParamBodyAngleX、ParamBodyAngleZ。输出 1→ParamHairFront、1→ParamHairSide、1→ParamHairBack</li>
+</ul>
+<h3 id="s9">Wanko　0 组<a href="#s9" class="hash" aria-label="本节链接">#</a></h3>
+<p>对照样本。只有碗、摆动与双耳，未把耳朵算进发组。</p>
+<p><span class="external" title="外部资料，网址见原文">目录</span>　<span class="external" title="外部资料，网址见原文">模型</span>　<span class="external" title="外部资料，网址见原文">物理</span></p>
+<h2 id="s10">九份 VRM 网格与发链统计<a href="#s10" class="hash" aria-label="本节链接">#</a></h2>
+<p>图元可能包含多束头发。比较相邻两份的图元、发链和实际发梢数量，找出共用根的束，再决定正面 SVG 中哪些部分共用父层。历史目录可查看结构，源模型使用按各自条款判断。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>记录</th>
+  <th>顶点</th>
+  <th>三角面</th>
+  <th>图元</th>
+  <th>链长序列</th>
+  <th>来源条款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Sendagaya_Shino</span></td>
+  <td>12832</td>
+  <td>16416</td>
+  <td>48</td>
+  <td>4, 3, 3, 3, 3, 3, 3, 3, 7, 6, 6, 5, 5, 5, 4</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Victoria_Rubin</span></td>
+  <td>11734</td>
+  <td>14770</td>
+  <td>60</td>
+  <td>6, 2, 5, 2, 2, 5, 5, 5, 5, 5, 5, 5, 5</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">HairSample_Female</span></td>
+  <td>10028</td>
+  <td>12384</td>
+  <td>108</td>
+  <td>3, 2, 2, 2, 2, 3, 2</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Vita</span></td>
+  <td>9694</td>
+  <td>11972</td>
+  <td>65</td>
+  <td>4, 4, 2, 2, 3, 3, 2, 2, 4, 4, 4, 4, 4, 4, 4</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Vivi</span></td>
+  <td>9351</td>
+  <td>11676</td>
+  <td>78</td>
+  <td>3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">HairSample_Male</span></td>
+  <td>7775</td>
+  <td>9196</td>
+  <td>114</td>
+  <td>2, 2, 2, 2, 2, 2, 2, 2</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Sakurada_Fumiriya</span></td>
+  <td>19198</td>
+  <td>24380</td>
+  <td>83</td>
+  <td>3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Sendagaya_Shibu</span></td>
+  <td>15206</td>
+  <td>19600</td>
+  <td>46</td>
+  <td>3, 3, 3, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">Darkness_Shibu</span></td>
+  <td>15206</td>
+  <td>19600</td>
+  <td>46</td>
+  <td>3, 3, 3, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3</td>
+  <td><span class="external" title="外部资料，网址见原文">查原文</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s11">二十六个发片网格的观察清单<a href="#s11" class="hash" aria-label="本节链接">#</a></h2>
+<p>以一片为单位看根部走向、厚薄、尖端和前后遮挡。统计来自项目保存的检查记录。目录标签与文件内说明发生冲突时先查来源，未核清前只作结构研究。本包没有把这批发片或 VRM 直接装到角色上。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>文件与来源</th>
+  <th>记录作者</th>
+  <th>目录标签</th>
+  <th>原文件头</th>
+  <th>点 / 面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">female_hair_ponytail2.blend</span></td>
+  <td>Micket</td>
+  <td>CC0</td>
+  <td>BLENDER-v263</td>
+  <td>367 / 345</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Cortu</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>968 / 642</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Cortu</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>832 / 546</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Cortu</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>848 / 564</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Cortu</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>479 / 288</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>culturalibre</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/node/320)</td>
+  <td>3138 / 2114</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>culturalibre</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/node/320)</td>
+  <td>2314 / 1730</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>culturalibre</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>2604 / 4948</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>culturalibre</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>7548 / 14688</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Elvaerwyn</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>7969 / 4933</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Elvaerwyn</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>6452 / 4076</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Elvaerwyn</td>
+  <td>CC0</td>
+  <td># license CC_by</td>
+  <td>5712 / 3811</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Elvaerwyn</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>6506 / 4100</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>Faydaen</td>
+  <td>CC0</td>
+  <td># license: CC0</td>
+  <td>541 / 836</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>learning</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>45860 / 45696</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>littleright</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>1901 / 1346</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>punkduck</td>
+  <td>CC0</td>
+  <td># license CC BY 4.0</td>
+  <td>15007 / 6634</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>RehmanPolanski</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>2524 / 2216</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>sonntag78</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>1265 / 1027</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>sonntag78</td>
+  <td>CC0</td>
+  <td># license AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)</td>
+  <td>4885 / 4288</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>MargaretToigo</td>
+  <td>CC0</td>
+  <td># license CC0</td>
+  <td>1510 / 1429</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>MargaretToigo</td>
+  <td>CC0</td>
+  <td># license CC0</td>
+  <td>2665 / 2488</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>MargaretToigo</td>
+  <td>CC0</td>
+  <td># license CC0</td>
+  <td>1507 / 1426</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>MargaretToigo</td>
+  <td>CC0</td>
+  <td># license CC0</td>
+  <td>2665 / 2488</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>MargaretToigo</td>
+  <td>CC0</td>
+  <td># license CC0</td>
+  <td>1509 / 1428</td>
+</tr>
+<tr>
+  <td><span class="external" title="外部资料，网址见原文">hair01_cc0.zip</span></td>
+  <td>MargaretToigo</td>
+  <td>CC0</td>
+  <td># license CC0</td>
+  <td>2670 / 2498</td>
+</tr>
+</tbody>
+</table></div>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--历次返工记录.html"><small>上一章</small>历次返工记录</a><a href="../read/svg-live2d--references--完整制作流程.html"><small>下一章</small>平面立绘 → 分层矢量图 → 木偶动画</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">八份 Cubism 设定</a><a href="#s2" class="l3">Rice 6 组</a><a href="#s3" class="l3">Hiyori 6 组</a><a href="#s4" class="l3">Mao 7 组</a><a href="#s5" class="l3">Haru 3 组</a><a href="#s6" class="l3">Natori 6 组</a><a href="#s7" class="l3">Ren 6 组</a><a href="#s8" class="l3">Mark 1 组</a><a href="#s9" class="l3">Wanko 0 组</a><a href="#s10" class="l2">九份 VRM 网格与发链统计</a><a href="#s11" class="l2">二十六个发片网格的观察清单</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

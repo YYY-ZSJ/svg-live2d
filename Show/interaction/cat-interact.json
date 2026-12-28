@@ -1,0 +1,12 @@
+{
+  "pointer":{"center":[256,288],"range":[190,235]},
+  "inputs":{"开口":"open"},
+  "hint":"摸摸两只耳朵，点脸颊打招呼",
+  "actions":[
+    {"name":"左耳","hit":"#earL","clip":"lookL"},
+    {"name":"右耳","hit":"#earR","clip":"lookR"},
+    {"name":"眨眼","hit":["#eyeL","#eyeR"],"face":{"blink":1},"hold":0.11},
+    {"name":"问好","hit":["#mouth","#face","#cheekL","#cheekR","#nose"],"clip":"greet","track":2}
+  ],
+  "probe":{"steps":[["右耳",0.25],["问好",0.25]],"params":["roll","blink","open"]}
+}

@@ -1,0 +1,510 @@
+{
+  "scope": "X02 · 按骨姿态交接手动、骨控、参数滑块与动作层的合成结果。原工程、交互、直轨和默认时钟策略保留。",
+  "fixture": "test_interop_slider_fixture.mjs 的 dial、loopedDial 和 example-grip.mjs 的 grip 都是仓库原创小场景。命令示例使用 loopedDial。",
+  "run": "详情见 studio/examples/ai-bake-sliders.md。可选独立读取用 node interop-reader-slider-bones.mjs <可信本地读取器目录>/dist/iife/spine-core.js。",
+  "defaults": {
+    "ready": false,
+    "at": "asset.options.bake.snapSteps",
+    "bone": "hand",
+    "source": 0.1173333333333334,
+    "output": 0.11733333766460419
+  },
+  "comparison": "每版按 960 Hz 外加输出单精度键和相邻刻取样。direct、output、round 分别为原直轨、实际混合骨键、重开再次导回与原生世界骨轴的距离峰值。other 是输出和回编未选骨的最大差异。两版结果一致，共用时钟摘要。",
+  "samples": {
+    "master": "反向三层滑块叠加手部循环层",
+    "looped": "上下游均有反放循环叠层并跨滑块端点",
+    "guard": "金羽巡卫原画的腕骨和蓄力骨，其他内容未迁移"
+  },
+  "readers": [
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890",
+      "frames": 7800,
+      "matrices": 159102,
+      "stats": {
+        "master": {
+          "samples": 2040,
+          "matrices": 24480,
+          "direct": 18.93099395328219,
+          "output": 0.005452976198888101,
+          "round": 0.005452976198888101,
+          "other": 0.0000014855088291121975
+        },
+        "looped": {
+          "samples": 2121,
+          "matrices": 25452,
+          "direct": 19.238002127675724,
+          "output": 0.005918327665300645,
+          "round": 0.005918327665300645,
+          "other": 0.0000013923061999885448
+        },
+        "guard": {
+          "samples": 3639,
+          "matrices": 109170,
+          "direct": 62.913257469821104,
+          "output": 0.006216737178485607,
+          "round": 0.006216737178485607,
+          "other": 0.0000033647399790564946
+        }
+      }
+    },
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66",
+      "frames": 7800,
+      "matrices": 159102,
+      "stats": {
+        "master": {
+          "samples": 2040,
+          "matrices": 24480,
+          "direct": 18.93099395328219,
+          "output": 0.005452976198888101,
+          "round": 0.005452976198888101,
+          "other": 0.0000014855088291121975
+        },
+        "looped": {
+          "samples": 2121,
+          "matrices": 25452,
+          "direct": 19.238002127675724,
+          "output": 0.005918327665300645,
+          "round": 0.005918327665300645,
+          "other": 0.0000013923061999885448
+        },
+        "guard": {
+          "samples": 3639,
+          "matrices": 109170,
+          "direct": 62.913257469821104,
+          "output": 0.006216737178485607,
+          "round": 0.006216737178485607,
+          "other": 0.0000033647399790564946
+        }
+      }
+    }
+  ],
+  "bake": {
+    "master": {
+      "from": 0,
+      "to": 2,
+      "eventKeys": 6,
+      "eventCoincident": 0,
+      "eventSnapped": 0,
+      "eventEarlier": 0,
+      "eventMaxShift": 0,
+      "eventLayers": 1,
+      "boneTargets": 1,
+      "boneDirect": 2,
+      "fps": 30,
+      "boneTolerance": 0.01,
+      "boneChecks": 4111,
+      "boneMaxError": 0.00545294271879265,
+      "boneRawError": 20.521208794739245,
+      "boneMatrixError": 0.00018105544817323405,
+      "boneSnapped": 2,
+      "boneMaxShift": 5.006790149142404e-8,
+      "boneSliders": 3,
+      "boneSliderKeys": 6,
+      "boneSliderProbes": 4385,
+      "boneSourceTime": 0.7600000000000001,
+      "boneSnappedTime": 0.7600000500679016,
+      "boneShiftTarget": "hand",
+      "boneKeys": 58,
+      "boneSamples": 981,
+      "boneMuted": 0,
+      "boneTarget": "hand",
+      "boneTime": 1.8260416666666668,
+      "boneRawTarget": "hand",
+      "boneRawTime": 0.7600000000000001,
+      "clock": "float32"
+    },
+    "looped": {
+      "from": 0,
+      "to": 2,
+      "eventKeys": 6,
+      "eventCoincident": 0,
+      "eventSnapped": 0,
+      "eventEarlier": 0,
+      "eventMaxShift": 0,
+      "eventLayers": 1,
+      "boneTargets": 2,
+      "boneDirect": 1,
+      "fps": 30,
+      "boneTolerance": 0.01,
+      "boneChecks": 4357,
+      "boneMaxError": 0.005918945661179186,
+      "boneRawError": 20.521209517819035,
+      "boneMatrixError": 0.00017312576893108167,
+      "boneSnapped": 12,
+      "boneMaxShift": 7.751376118747544e-8,
+      "boneSliders": 3,
+      "boneSliderKeys": 21,
+      "boneSliderProbes": 5003,
+      "boneSourceTime": 1.1425581395348838,
+      "boneSnappedTime": 1.142558217048645,
+      "boneShiftTarget": "hand",
+      "boneKeys": 172,
+      "boneSamples": 1015,
+      "boneMuted": 0,
+      "boneTarget": "wrist",
+      "boneTime": 1.8447916666666666,
+      "boneRawTarget": "hand",
+      "boneRawTime": 0.5426578073089703,
+      "clock": "float32"
+    },
+    "guard": {
+      "from": 0,
+      "to": 3.2,
+      "boneTargets": 2,
+      "boneDirect": 1,
+      "fps": 30,
+      "boneTolerance": 0.01,
+      "boneChecks": 6998,
+      "boneMaxError": 0.0062057173129005825,
+      "boneRawError": 0.0062057173129005825,
+      "boneMatrixError": 0.00011382138734694625,
+      "boneSnapped": 0,
+      "boneMaxShift": 0,
+      "boneSliders": 1,
+      "boneSliderKeys": 4,
+      "boneSliderProbes": 6340,
+      "boneKeys": 1136,
+      "boneSamples": 1537,
+      "boneMuted": 0,
+      "boneTarget": "wrist",
+      "boneTime": 0.7072916666666667,
+      "clock": "float32"
+    }
+  },
+  "importNotes": [
+    "phase 无可用动画轨",
+    "gain 无可用动画轨"
+  ],
+  "boundaries": "滑块按姿态取样，不触发 click。保留主轴 cue 和反放层 5 次 tick。循环边界的提前一帧会造成最大 20.52 的轴误差，现对独立的姿态切换取首次可见刻，同刻事件须保持一致。邻近事件错序、独立双切换挤在一个间隔、合并丢峰和超量输入均拒写。控制输入具有周期量程时要求先展开。超过 262144 次反查需拆分动作。严格模式有损失时不写文件。",
+  "tests": [
+    {
+      "cmd": "node --test --test-concurrency=1 test_interop*.mjs test_bake*.mjs test_ai_weights*.mjs test_motion*.mjs test_spine*.mjs test_parameter*.mjs test_skeleton_path.mjs test_ik_keys.mjs test_ai_dynamics*.mjs test_slider.mjs",
+      "passed": 253,
+      "failed": 0
+    },
+    {
+      "cmd": "python -B -X utf8 -m unittest -v test_interop_asset_cli",
+      "passed": 13,
+      "failed": 0
+    }
+  ],
+  "cli": {
+    "options": {
+      "animation": "take",
+      "bake": {
+        "bones": true,
+        "events": true,
+        "snapSteps": true
+      }
+    },
+    "calls": 5,
+    "records": [
+      {
+        "args": "plan-export scene.json spine bake.json clips take",
+        "input": {
+          "bytes": 88,
+          "tokens": 19
+        },
+        "output": {
+          "bytes": 172,
+          "tokens": 60
+        }
+      },
+      {
+        "args": "plan-export scene.json spine bake.json issues",
+        "input": {
+          "bytes": 84,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 765,
+          "tokens": 248
+        }
+      },
+      {
+        "args": "export scene.json spine take.spine.json bake.json",
+        "input": {
+          "bytes": 88,
+          "tokens": 20
+        },
+        "output": {
+          "bytes": 1242,
+          "tokens": 433
+        }
+      },
+      {
+        "args": "import art.json take.spine.json replay.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 376,
+          "tokens": 126
+        }
+      },
+      {
+        "args": "replay.json clips take",
+        "input": {
+          "bytes": 61,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 157,
+          "tokens": 48
+        }
+      }
+    ],
+    "separateMapFile": {
+      "bytes": 20,
+      "tokens": 5
+    },
+    "optionsFile": {
+      "bytes": 73,
+      "tokens": 21
+    },
+    "planned": {
+      "format": "spine-4.2",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "clip": "take",
+          "bones": 3,
+          "boneKeys": 174,
+          "slots": 0,
+          "events": 6
+        }
+      ],
+      "ready": true,
+      "bytes": 10135,
+      "issues": 12
+    },
+    "issues": {
+      "topic": "issues",
+      "matched": 12,
+      "offset": 0,
+      "rows": [
+        {
+          "issue": "局部骨轨按混合结果减键，抽检最大世界骨轴误差 0.005918945661179186，位置 wrist @ 1.8447916666666666 秒"
+        },
+        {
+          "issue": "单精度时钟对齐 12 次骨切换，最大偏移 7.751376118747544e-8 秒，hand 1.1425581395348838 → 1.142558217048645 秒，原时钟世界骨轴误差 20.521209517819035"
+        },
+        {
+          "issue": "所选骨姿态已按 3 个滑块的实际选时取样，交互控制留在原工程，请核对局部键与主轴切换"
+        },
+        {
+          "issue": "主轴 6 个事件键重新编号，片段来源、层与播放方向仍在原工程中"
+        },
+        {
+          "issue": "滑块 hold / grip 按值选时，不触发原片段的 1 个事件"
+        }
+      ],
+      "next": 5,
+      "format": "spine-4.2",
+      "ready": true,
+      "bytes": 10135,
+      "issues": 12
+    },
+    "reopened": {
+      "format": "studio",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "id": "SpineClip.take",
+          "label": "take",
+          "duration": 2,
+          "tracks": 3,
+          "properties": 0,
+          "events": 6
+        }
+      ]
+    },
+    "input": {
+      "bytes": 412,
+      "tokens": 92
+    },
+    "output": {
+      "bytes": 2712,
+      "tokens": 915
+    },
+    "bytes": {
+      "scene.json": 6485,
+      "take.spine.json": 10135,
+      "replay.json": 37808
+    }
+  },
+  "edit": {
+    "calls": 6,
+    "records": [
+      {
+        "command": "ai replay.json find {\"kind\":\"tracks\",\"q\":\"hand\",\"at\":0.34}",
+        "input": {
+          "bytes": 91,
+          "tokens": 27
+        },
+        "output": {
+          "bytes": 274,
+          "tokens": 100
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"snap\":0.02,\"params\":{\"Spine.hand.angle\":[[0.32,18,\"linear\"]]}}} --brief",
+        "input": {
+          "bytes": 132,
+          "tokens": 42
+        },
+        "output": {
+          "bytes": 199,
+          "tokens": 68
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"snap\":0.02,\"params\":{\"Spine.hand.angle\":[[0.32,18,\"linear\"]]}}} --brief --out edit.json",
+        "input": {
+          "bytes": 148,
+          "tokens": 46
+        },
+        "output": {
+          "bytes": 197,
+          "tokens": 68
+        }
+      },
+      {
+        "command": "asset export edit.json spine edit.spine.json",
+        "input": {
+          "bytes": 77,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 200,
+          "tokens": 72
+        }
+      },
+      {
+        "command": "asset import art.json edit.spine.json reopen.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 293,
+          "tokens": 104
+        }
+      },
+      {
+        "command": "ai reopen.json find {\"kind\":\"tracks\",\"q\":\"hand\",\"at\":0.34}",
+        "input": {
+          "bytes": 91,
+          "tokens": 27
+        },
+        "output": {
+          "bytes": 258,
+          "tokens": 94
+        }
+      }
+    ],
+    "before": {
+      "kind": "tracks",
+      "id": "Spine.hand.angle",
+      "keys": 88,
+      "type": "param",
+      "span": [
+        0,
+        2
+      ],
+      "around": [
+        [
+          0.3235294117647058,
+          15.762229102167225,
+          "linear"
+        ],
+        [
+          0.4021848739495798,
+          16.869109243697494,
+          "linear"
+        ],
+        [
+          0.5,
+          21.929411764705947,
+          "linear"
+        ]
+      ],
+      "ease": "smooth"
+    },
+    "after": {
+      "kind": "tracks",
+      "id": "Spine.hand.angle",
+      "keys": 88,
+      "type": "param",
+      "span": [
+        0,
+        2
+      ],
+      "around": [
+        [
+          0.3235294117647058,
+          18,
+          "linear"
+        ],
+        [
+          0.4021848739495798,
+          16.869109243697494,
+          "linear"
+        ],
+        [
+          0.5,
+          21.929411764705947,
+          "linear"
+        ]
+      ],
+      "ease": "smooth"
+    },
+    "events": 6,
+    "input": {
+      "bytes": 630,
+      "tokens": 181
+    },
+    "output": {
+      "bytes": 1421,
+      "tokens": 506
+    }
+  },
+  "differences": [
+    {
+      "id": "Spine.hand.angle",
+      "before": [
+        0.3235294117647058,
+        15.762229102167225,
+        "linear"
+      ],
+      "after": [
+        0.3235294117647058,
+        18,
+        "linear"
+      ]
+    }
+  ],
+  "unchangedEvents": 6,
+  "cost": "o200k_base 离线计数。输入包括命令和换行，输出包含 stdout、stderr。选项文件另计。准备场景、预先拒写、额外诊断、自动测试和独立读取器未计入两组交接命令。",
+  "files": {
+    "scene.json": "94c30b2dce6031e8a32ee2bafd1fe6e0173882f4d445cdfd321ffcd7572b454e",
+    "bake.json": "204f25df20cfe657dff93c47d5ee8e506129e58321a9b3421f05883ec98b92e0",
+    "map.json": "fd408953ae140fb19a9ec650b7a302a23508323c4ad9a17d0fafc67fac76dba1",
+    "take.spine.json": "44e5b64aa381c9e2f1445e280089b65a6388b33b0268a57a29f2bbe3cedf7b71",
+    "replay.json": "eb44c3b3fd5fe3842d3576401c5d768d82a659ecc2d85f22177b5cae785c8e98",
+    "edit.json": "5ae2e161b4b000a597343f19f1b49bdffb0d8d46e6eed937f28c13d588a72d27",
+    "edit.spine.json": "a48d7044f0002f869d6b32e771af18854958237c2e0f5a46d41cf6c1c0b1bb40",
+    "reopen.json": "31f63c80c9e36b90cf0ada587376be9ab382df71fd09e040763a725586c2876a"
+  },
+  "limits": "有限采样和两版本机骨架读取器核对。未验第三方编辑器、二进制文件、渲染像素或真实设备。交互控制、无外部轨道的参数片段、滑块换装与材质需保留原工程。"
+}

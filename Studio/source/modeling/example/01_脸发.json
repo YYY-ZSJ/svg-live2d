@@ -1,0 +1,21 @@
+{
+  "name": "雨杉",
+  "faceWidth": 188,
+  "chin": 99,
+  "eyeSpacing": 78,
+  "eyeWidth": 43,
+  "eyeY": 2,
+  "bangLength": 0.84,
+  "sideLength": 0.81,
+  "colors": {
+    "ink": "#402f37",
+    "hair": "#914b3d",
+    "deep": "#633539",
+    "light": "#cd7750",
+    "skin": "#efba96",
+    "blush": "#c45850",
+    "iris": "#167267",
+    "gem": "#f6ce87",
+    "coat": "#21544c"
+  }
+}

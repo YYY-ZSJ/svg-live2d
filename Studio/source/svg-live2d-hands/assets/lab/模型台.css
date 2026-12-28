@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+:root{--ink:#1c3248;--accent:#196e68;--line:#d9e3e7;--mist:#f2f5f5;--paper:#fff}
+body{margin:0;color:var(--ink);background:var(--mist);font:14px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+a,button,select{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+header{background:#17283e;color:#fff8ea}
+header>div,main{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,58px)}
+header>div,.bar,nav,.seg{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header>div{padding-block:12px;gap:6px 18px}
+
+h1{font:normal 26px/1.16 "SimSun",serif;letter-spacing:4px;margin:0}
+h1 span{font:500 17px "Microsoft YaHei UI";letter-spacing:1px;padding-left:16px;border-left:1px solid #96a4b576;color:#f4cd90}
+nav{margin-left:auto;color:#d9e6ed;gap:25px;font-size:13px}
+#notice{width:100%;font-size:12px;line-height:20px;color:#ffda8d;overflow-wrap:anywhere}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(314px,31%,375px);gap:22px;padding-block:24px}
+section,aside{border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 5px 16px #263f5305;min-width:0}
+aside,#angles{padding:21px 24px}
+.board{background:#20354d;color:#edf3f6;display:flex;flex-direction:column;overflow:hidden;border:0;align-self:stretch}
+.bar{justify-content:space-between}
+button,select{border-radius:8px;padding:7px 12px;background:transparent;border:1px solid #d7e2e7;font-size:13px;white-space:nowrap}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true],#save-sheet{color:#fff;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid #eeb464;outline-offset:2px}
+.tools,.files{padding:14px 21px;background:#182c42;justify-content:flex-start}
+.board button{border-color:#476077}
+.board button:hover{color:white;border-color:#faf1d0}
+.seg{gap:2px;background:#0f2135;border-radius:10px;padding:3px;margin-right:auto}
+.seg button{border:0}
+.board button[aria-pressed=true]{background:#36566f;color:#ffdfa9;border-color:#7792a4}
+.files a{font-size:13px;margin-left:auto;color:#f5d099}
+#board{display:grid;flex:1;grid-template-rows:1fr 22px 1fr 30px;position:relative;min-height:480px;background:radial-gradient(ellipse at 50% 40%,#314b63 0%,#1f334c 92%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.1vw,50px)}
+figure{margin:0;min-width:0;position:relative;touch-action:none;user-select:none;cursor:grab}
+figure:active{cursor:grabbing}
+figure+figure{border-left:1px solid #9bb3c32e}figure:first-child{border-right:1px solid #9bb3c32e}
+figure svg,canvas{width:100%;height:100%;inset:0;position:absolute}
+figcaption{position:absolute;top:13px;left:20px;font-size:12px;letter-spacing:.08em;color:#bbcfde}
+figure+figure figcaption{left:auto;right:20px}
+figure[data-selected=true] figcaption{color:#ffdaa0}
+figcaption output{font:12px "Segoe UI";margin-left:6px;color:#cfdfeb}
+.divider{align-self:center;display:flex;align-items:center;color:#b8cdda;font-size:12px;letter-spacing:2px;gap:18px}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:#94adc135}
+.guide{font-size:12px;color:#b3cbdc;text-align:center}
+h2{font-weight:600;font-size:16px;margin:0;letter-spacing:.5px}
+small{color:#637a89;font-size:12px}
+aside .bar{margin-bottom:9px}
+aside .bar:not(:first-child){margin-top:17px;padding-top:15px;border-top:1px solid #e7ecee}
+aside .bar button{font-size:12px;color:var(--accent);border:0;padding:3px 0}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.choices button{padding:7px 0;font-size:12px}
+.row{display:flex;align-items:center;gap:8px;line-height:33px;font-size:13px}
+.row span{width:70px}
+.row output{color:#426175;min-width:37px;text-align:right;font:13px "Segoe UI",sans-serif}
+input[type=range]{min-width:0;flex:1;accent-color:#257c75;margin:0}
+p,footer{font-size:13px;color:#586d7c;margin:9px 0 0}
+.note{font-size:12px;background:#f2f6f6;border-radius:9px;padding:9px 12px;margin-top:14px}
+footer a{color:var(--accent)}
+#angles,footer,#attachment{grid-column:1/-1}
+#attachment{padding:14px 20px;background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+#attachment summary{cursor:pointer;font-weight:600}
+#attachment small{margin-left:12px;font-weight:400}
+#placement svg{display:block;margin-top:10px;width:100%;max-height:460px;background:#263c55;border-radius:12px}
+nav button{border-color:#65798a}
+nav button:hover{color:#ffda8d;border-color:#ffda8d}
+#angles{scroll-margin-top:20px}
+#stale{color:#885127}
+#angles h2{font:normal 26px "SimSun",serif;letter-spacing:1px;margin-top:4px}
+#strip{margin-top:18px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#strip button{overflow:hidden;border:1px solid #324c66;padding:0 0 5px;background:#334c66;font:12px "Segoe UI";color:#d4e2eb}
+#strip svg{width:100%;display:block}
+#strip button:hover{border-color:#c49b60;background:#25405a;color:#ffda8d}
+#mobile-hands{display:none}
+@media(max-width:880px){
+  #mobile-hands{position:sticky;top:6px;z-index:1;display:flex;gap:12px;background:#233b54;padding:4px 0;border-radius:9px;overflow:hidden}
+  #mobile-hands svg{display:block;flex:1;min-width:0;height:clamp(82px,24vw,140px)}
+}
+@media(max-width:1110px){.bar.tools,.files{padding:12px}.board button{font-size:12px;padding:7px 8px}.files a{font-size:12px}aside{padding:17px}main{gap:15px;padding-inline:18px}#strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}header>div{gap:6px 10px}nav{gap:10px}#board{min-height:clamp(370px,68vw,550px)}.row{line-height:38px}.choices button{font-size:14px}}
+@media(max-width:605px){
+ h1{font-size:22px}h1 span{font-size:15px;padding-left:10px}nav{width:100%;gap:4px;justify-content:space-between;font-size:12px}nav button{font-size:12px;padding:6px 9px}header>div{padding:11px 16px}
+ main{padding:11px;gap:12px}section,aside{border-radius:13px}.bar{gap:7px}.tools .seg{width:100%}.tools .seg button{flex:1}.files a{margin-left:0}#board{min-height:340px}figcaption{left:10px;top:7px;font-size:10px}figure+figure figcaption{right:10px}figcaption output{font-size:10px;margin:0}
+ .files,.tools{padding:9px 11px}#angles{padding:16px}#angles .bar{margin:4px 0}#angles button,#angles select{padding:7px;font-size:12px}#strip{grid-template-columns:repeat(3,minmax(0,1fr))}.choices button{font-size:12px}
+}

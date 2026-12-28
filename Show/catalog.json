@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "interaction",
+      "title": "巡夜猫 · 点触回应",
+      "subtitle": "摸摸左耳和右耳，看它朝哪边歪头，再点脸颊打招呼。",
+      "href": "interaction/index.html",
+      "image": "interaction/cover.webp"
+    },
+    {
+      "id": "game",
+      "title": "金羽巡卫 · Phaser 试场",
+      "subtitle": "挥剑、打断、换装，观察命中时机，再召集两名队友。",
+      "href": "game/index.html",
+      "image": "game/cover.webp"
+    },
+    {
+      "id": "sdk",
+      "title": "琥珀 · Web SDK",
+      "subtitle": "按住头像控制视线，试跑多个实例，查看接入代码。",
+      "href": "sdk/index.html",
+      "image": "sdk/cover.webp"
+    },
+    {
+      "id": "stream",
+      "title": "星岚 · 直播录制",
+      "subtitle": "用试播信号校准、录制和保存动作，无需摄像头或麦克风。",
+      "href": "stream/index.html",
+      "image": "stream/cover.webp"
+    }
+  ]
+}

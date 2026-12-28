@@ -1,0 +1,4 @@
+interface:
+  display_name: "MDPro3 召唤动画制作"
+  short_description: "查询卡片与时间线，用透明角色、七属性配色、名条和音效合成召唤短片"
+  default_prompt: "使用 $mdpro3-summon 按我给的透明立绘和卡片资料制作召唤动画，检查名条和音画同步，导出 MP4。"

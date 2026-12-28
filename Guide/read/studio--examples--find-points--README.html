@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只看要改的一小段笔触 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--find-points--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只看要改的一小段笔触</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/find-points/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/find-points/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">换一张图</a><a href="#s2" class="l2">三幅公开 CC0 稿件的对照</a></details><div class="prose"><p>复用<a href="studio--examples--artist-robot--README.html#top">机器人回应</a>的工程。在仓库根运行以下 PowerShell。先看挥手时软臂和头壳相交的位置，回到静止原画找灰线对应的路径。下面的控制柄在曲线外，按墨迹相交筛区域会漏掉它。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$d = &quot;./机器人回应&quot;
+$file = &quot;$d/yellow.svgrig.json&quot;
+$case = &quot;studio/examples/find-points&quot;
+&#x27;{&quot;ids&quot;:[&quot;path6506-0-1-2-0&quot;],&quot;points&quot;:{&quot;region&quot;:[80,417,5,5],&quot;kind&quot;:&quot;handle&quot;}}&#x27; | node studio/cli.mjs ai $file find -
+node studio/cli.mjs ai $file do &quot;$case/clear.json&quot; --out &quot;$d/clear.svgrig.json&quot; --html &quot;$d/clear.html&quot; --sheet &quot;$d/clear.png&quot; --audit --report &quot;$d/clear-audit.json&quot; --brief
+&#x27;{&quot;ids&quot;:[&quot;path6506-0-1-2-0&quot;],&quot;points&quot;:{&quot;indices&quot;:[1]},&quot;ends&quot;:true}&#x27; | node studio/cli.mjs ai &quot;$d/clear.svgrig.json&quot; find -
+python -B -X utf8 &quot;$case/measure_arm.py&quot; &quot;$d/clear.html&quot;</code></pre></section>
+<p>首次回执为 <code>[1,1,&quot;c1&quot;,199.92385,556.75208,82.18814,419.2174]</code>，依次是点号、段号、角色、本地 x、y 和原画 x、y。这里父级带平移。<a class="asset" href="../../Studio/source/studio/examples/find-points/clear.json" target="_blank" rel="noopener">改稿</a>只把第 1 段的第一个柄移到本地 (227.92385, 593.75208)。重开后原画位置为 (110.18814, 456.2174)。两端坐标没动，肩端切线方向会变。该练习直接改静止轮廓，对所有时刻生效。</p>
+<h2 id="s1">换一张图<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>先用 <a href="studio--examples--find-parts--README.html#top">parts</a> 或 <code>find</code> 找到路径 ID。<code>points</code> 仅与 <code>ids</code> 使用。传 <code>true</code> 取前 8 点，或传对象缩小范围。可同时查 <code>ends</code> 和 <code>detail</code>。</li>
+<li><code>points.region</code> 是闭区间选框 <code>[左,上,宽,高]</code>，检验点本身，包含曲线外的柄。宽高须为正数。使用静止原画坐标，动作或屏幕上的框要先换回原画。可改传 <code>points.indices</code>，顺序按给定点号，1 至 24 个不重复的非负整数。二者只选一个。</li>
+<li><code>kind:&quot;point&quot;</code> 只取节点，<code>kind:&quot;handle&quot;</code> 只取曲线柄。角色 <code>end</code> 包括起笔，<code>c1</code>、<code>c2</code> 和 <code>q</code> 对应三次或二次曲线柄，含平滑命令的隐式柄。闭合命令不增加点。编号与原有 <code>points</code> 一致，从 0 开始，可能与段号顺序不同。拆段、编辑平滑柄后重查编号。按段号和角色写入也要用本地坐标。</li>
+<li><code>space</code> 默认 <code>both</code>，也可选 <code>local</code> 或 <code>svg</code> 只返回一对坐标。原画坐标显示到小数点后六位，筛框使用未舍入数值。无法测量的路径有 <code>pointError</code>。只看隐藏或 CSS 控制对象的原始路径数据时用 <code>local</code> 并省略选框。映射依据 <span class="external" title="外部资料，网址见原文">SVG 坐标系</span> 与<span class="external" title="外部资料，网址见原文">路径命令</span>。</li>
+<li>每层 <code>pointCount</code> 是筛选后的总数，<code>points.limit</code> 从 1 到 24。把该层 <code>nextPoint</code> 传入 <code>points.cursor</code> 继续，末页省略 <code>nextPoint</code>。多层各自分页，下一次可只传未完的 ID。越界点号列在 <code>missingPoints</code>。外层 <code>cursor</code>、<code>limit</code> 只翻图层。</li>
+</ul>
+<h2 id="s2">三幅公开 CC0 稿件的对照<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>下表每格按 UTF-8 字节 / <code>o200k_base</code> Token 计。两种调用均从相同工程读取，保留完整 <code>points</code> 命令以便需要全部数据时使用。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>同一条路径</th>
+  <th>全量输入</th>
+  <th>全量回执</th>
+  <th>按框输入</th>
+  <th>按框回执</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="studio--examples--artist-wave--README.html#top">胸片</a> 21 点取 2</td>
+  <td>70 / 23</td>
+  <td>2,781 / 1,201</td>
+  <td>148 / 52</td>
+  <td>205 / 85</td>
+</tr>
+<tr>
+  <td><a href="studio--examples--artist-portrait--README.html#top">肖像</a> 6,298 点取 2</td>
+  <td>76 / 23</td>
+  <td>987,515 / 413,825</td>
+  <td>151 / 52</td>
+  <td>220 / 93</td>
+</tr>
+<tr>
+  <td><a href="studio--examples--artist-robot--README.html#top">软臂</a> 4 点取 1</td>
+  <td>84 / 34</td>
+  <td>554 / 240</td>
+  <td>160 / 63</td>
+  <td>174 / 75</td>
+</tr>
+</tbody>
+</table></div>
+<p>胸片用 <code>{&quot;ids&quot;:[&quot;native-path-26&quot;],&quot;points&quot;:{&quot;region&quot;:[172,257,29,74],&quot;kind&quot;:&quot;point&quot;}}</code> 找到第 6 和 7 段的末端。填色层和描边层一起按<a class="asset" href="../../Studio/source/studio/examples/artist-wave/polish.json" target="_blank" rel="noopener">精修配方</a>末尾八条命令拆段、对线。双底校样中 0 秒无像素变化，1.56 秒腋线多出的尖角消失。肖像的框 <code>[70,85,7,3]</code> 找到第 823 段的两个控制柄。</p>
+<p>软臂第一次移动 (+24,+31)，1.37 秒仍擦壳。第二次从原稿移动 (+28,+37)。<a class="asset" href="../../Studio/source/studio/examples/find-points/measure_arm.py" download title="保存随包原件">复核脚本</a>在离线编辑器内测新稿，撤销一次再测原稿。取 30 fps 的 97 个时刻含循环终点，另加 0.94、1.52 和 1.855 秒。两条轮廓中心线沿弧长以 0.025 为步长采样，最近距离减去两笔半宽之和 10，负值表示两层笔画的几何范围相交。约 1.37 秒的结果从 −9.99 到 −0.36，再到 +2.80 个原画单位。固定肩端与头壳相交的 26 次全部保留，肩端在外而臂身另碰壳的次数从 51 降至 5 再到 0。这里只检查这两层的刚性运动，其他层仍会遮挡它们。最后一版已核对编辑器撤销、重做、保存重开，四个点与浏览器静止变换的最大坐标差小于 0.000004。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/find-points/proof.json" target="_blank" rel="noopener">实测记录</a>含 22 次 CLI 调用合计与关键分项，包含试错、两版软臂和全量比对。一次选错机器人源文件返回三个缺失 ID，改用对应练习的黄色原稿。输入按紧凑命令参数加配方正文计，回执按进程实际输出计。大回执由本机验收脚本送入计数器。数值不含对话、看图或脚本开销。</p>
+<p>另从黄色原稿新建工程，再按上面的步骤查柄、修改和重开，校样 PNG 的 SHA-256 与实作一致。工程建好后，三次 CLI 调用含配方共输入 736 字节、266 个 Token，回执 631 字节、257 个 Token。目录名长度会影响计数。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--find-parts--README.html"><small>上一章</small>从一块画面找到一层可绑定对象</a><a href="../read/studio--examples--find-unmatte--README.html"><small>下一章</small>去掉纸色灰边</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">换一张图</a><a href="#s2" class="l2">三幅公开 CC0 稿件的对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

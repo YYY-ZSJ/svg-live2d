@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Live2D · 分层、脸发与整合"
+  short_description: "从任意角色参考拆出可编辑分层，试摆五官和发束，核对整身连接与遮挡"
+  default_prompt: "使用 $svg-live2d 按我提供的角色参考建立分层和动作，沿用现有工程，标明推定部位，给出可复建参数和同帧检查结果。"

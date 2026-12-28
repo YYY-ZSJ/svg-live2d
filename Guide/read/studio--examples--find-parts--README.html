@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从一块画面找到一层可绑定对象 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--find-parts--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>从一块画面找到一层可绑定对象</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/find-parts/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/find-parts/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">实测</a></details><div class="prose"><p>在仓库根运行。用 <span class="external" title="外部资料，网址见原文">oksmith 的公开 CC0 画稿</span> 验证时，先将<span class="external" title="外部资料，网址见原文">原件</span> 放到 <code>source.svg</code>。其他作品请替换为自己的原画路径，按实际位置改框。以下是 PowerShell 示例。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;parts&quot;:true}&#x27; | node studio/cli.mjs ai source.svg find -
+&#x27;{&quot;parts&quot;:true,&quot;region&quot;:[0,220,190,248],&quot;inside&quot;:true}&#x27; | node studio/cli.mjs ai source.svg find -
+&#x27;{&quot;parts&quot;:&quot;g1131&quot;}&#x27; | node studio/cli.mjs ai source.svg find -</code></pre></section>
+<ul>
+<li><code>parts:true</code> 省略只有一个具名子组的外包装。带 <code>inside:true</code> 的框会从上往下寻找整个落入框内的对象，遇到完整组就停止向下查。若只命中一个可展开组，会直接列出下一层。</li>
+<li>已知组名用 <code>parts:&quot;组 ID&quot;</code>，只看其下一层具名对象。可用 <code>region</code> 筛选相交物件，或加 <code>inside:true</code> 要求完全包含。默认及最大每页 48 项。收到 <code>next</code> 后填入 <code>cursor</code>。不能同时传 <code>ids</code>、<code>q</code>、<code>tag</code>、<code>detail</code> 或 <code>ends</code>。</li>
+<li><code>cols</code> 是列名，<code>rows</code> 是按原稿次序排列的行，同值列在 <code>common</code>。坐标是静止原画的几何外框 <code>[左,上,宽,高]</code>，显示到小数点后两位，选框按未取整的值判定。要精确续画可再查 <code>ids</code> 和 <code>ends</code>。</li>
+<li><code>children</code> 表示下钻可见多少个 ID，<code>unnamed</code> 提醒当前层还有无法直接按 ID 选取的图元。<code>candidate:true</code> 表示能量到范围、未发现关联绑定或隐藏声明。它不能代替实际绑骨试算。<code>binding</code> 显示一个已有引用的类型和 ID，第三项若有则是继承来源。<code>boundBelow</code> 是已有引用的后代目标数。选一个层级即可，避免父组和子件被一起绑。</li>
+<li><code>behind</code> 提示当前组和沿途祖先中的大范围后层。先绘对象与后续多件的外框都占同级范围宽高的至少 90%，且先绘对象未查到绑定时才提示。它可能是衬底、轮廓或原本就要保留的背景。用 <code>see</code> 看原稿和运动，必要时用 <code>pick</code> 核实实际画层，再决定要不要改。</li>
+<li><span class="external" title="外部资料，网址见原文">SVG 绘制顺序</span>和<span class="external" title="外部资料，网址见原文">几何外框</span>只能提供线索。定义和明确 <code>display:none</code> 的节点按 Studio 静止测量规则跳过。<code>hiddenHint</code> 只看行内透明度和可见性线索。样式表、材质、蒙版、描边、剪裁和动态绘序可能改变可见范围。<code>css</code> 提醒有样式表，<code>check</code> 与 <code>unresolved</code> 提醒有量不到的轮廓。</li>
+</ul>
+<h2 id="s1">实测<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>原件 SHA-256 为 <code>eb8c3a6a8051c9343ab20e98feb663003ff9d1563074451969e84cc729947a3e</code>。以原画 <code>[0,220,190,248]</code> 查可拆开的三个前臂部件，普通区域查询同时列出前臂、手掌和手指层。整组查询只列出袖口 <code>path1062</code>、手掌 <code>g1127</code> 和前袖 <code>path1129</code>。祖先层的 <code>path835</code> 被提为后层线索。它确实是整个人形的固定衬底，仍需看运动确认。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>实际入参</th>
+  <th class="numeric">调用</th>
+  <th class="numeric">请求字节 / Token</th>
+  <th class="numeric">回执字节 / Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>{&quot;tag&quot;:&quot;g&quot;,&quot;region&quot;:[0,220,190,248],&quot;inside&quot;:true,&quot;detail&quot;:&quot;table&quot;,&quot;limit&quot;:20}</code></td>
+  <td class="numeric">1</td>
+  <td class="numeric">139 / 44</td>
+  <td class="numeric">723 / 364</td>
+</tr>
+<tr>
+  <td><code>{&quot;parts&quot;:true,&quot;region&quot;:[0,220,190,248],&quot;inside&quot;:true}</code></td>
+  <td class="numeric">1</td>
+  <td class="numeric">106 / 36</td>
+  <td class="numeric">355 / 137</td>
+</tr>
+<tr>
+  <td>已知组名 <code>{&quot;parts&quot;:&quot;g1131&quot;}</code></td>
+  <td class="numeric">1</td>
+  <td class="numeric">68 / 23</td>
+  <td class="numeric">355 / 137</td>
+</tr>
+</tbody>
+</table></div>
+<p>把框加宽到 200 时还会命中另一组的衣线，结果保留整组和衣线供选择。再查一次 <code>parts:&quot;g1131&quot;</code>，两次合计请求 174 字节、59 Token，回执 739 字节、277 Token。框选并不总能一步完成。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/find-parts/calls.json" target="_blank" rel="noopener">实测请求与回执</a> 使用内联 JSON，按 <code>verify_cli_cost.py</code> 的 UTF-8 紧凑参数数组加换行及实际回执计数，编码为 <code>o200k_base</code>。上面的管道示例便于跨 PowerShell 版本输入，标准输入方式的字节数略有不同。表格只统计查询，未计看图和对话。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--third-author--README.html"><small>上一章</small>Purple girl 衣料迁移首测</a><a href="../read/studio--examples--find-points--README.html"><small>下一章</small>只看要改的一小段笔触</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">实测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

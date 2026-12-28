@@ -1,0 +1,124 @@
+{
+  "title": "接住一颗星 · 单模型 MP4 断点、截断与改动一个抬臂键",
+  "model": "examples/artist-star-catch/README.md",
+  "frameNumbers": [
+    144,
+    174
+  ],
+  "interval": "零起，不含右端点。每一步保持原有画幅和两倍超采样。",
+  "project": "c6cf734e71c23774f8fe457bc2136afff76c4347e637c215382b839d05dc71de",
+  "options": {
+    "format": "mp4",
+    "fps": 60,
+    "width": 640,
+    "height": 640,
+    "start": 2.4,
+    "end": 2.9,
+    "supersample": 2
+  },
+  "change": {
+    "revision": 7,
+    "keys": {
+      "snap": 0,
+      "params": {
+        "lift": [
+          [
+            2.6,
+            79
+          ]
+        ]
+      }
+    }
+  },
+  "interrupted": 11,
+  "truncated": 1,
+  "resumed": {
+    "seconds": 5.609,
+    "mp4": "59d20d3835f114f0f3d315e56e7d1f0d4bc7b83419f57a25de7f984379eaf923",
+    "video": "c056ea2f2661c255d4d87f50fd23c80e0d0e43a72cade778d01528e981f5a047",
+    "pcm": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+    "cache": {
+      "hits": 10,
+      "written": 20,
+      "invalid": 1,
+      "bytesWritten": 4998497
+    }
+  },
+  "clean": {
+    "seconds": 7.234,
+    "mp4": "59d20d3835f114f0f3d315e56e7d1f0d4bc7b83419f57a25de7f984379eaf923",
+    "video": "c056ea2f2661c255d4d87f50fd23c80e0d0e43a72cade778d01528e981f5a047",
+    "pcm": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+    "cache": null
+  },
+  "repaint": {
+    "seconds": 4.979,
+    "mp4": "6e764ee1bc9d689f5591bc7352b176ef29ac42b335ca12a65f54f279a4718c19",
+    "video": "6b1a5db0118ceed7fc6aff1816bcb46dab709ea59f9b43fed7d88c4616e70bc1",
+    "pcm": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+    "cache": {
+      "hits": 13,
+      "written": 17,
+      "invalid": 0,
+      "bytesWritten": 4274923
+    }
+  },
+  "confirm": {
+    "seconds": 6.969,
+    "mp4": "6e764ee1bc9d689f5591bc7352b176ef29ac42b335ca12a65f54f279a4718c19",
+    "video": "6b1a5db0118ceed7fc6aff1816bcb46dab709ea59f9b43fed7d88c4616e70bc1",
+    "pcm": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+    "cache": null
+  },
+  "decodedFramesChanged": [
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173
+  ],
+  "again": {
+    "seconds": 2.656,
+    "mp4": "6e764ee1bc9d689f5591bc7352b176ef29ac42b335ca12a65f54f279a4718c19",
+    "video": "6b1a5db0118ceed7fc6aff1816bcb46dab709ea59f9b43fed7d88c4616e70bc1",
+    "pcm": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+    "cache": {
+      "hits": 30,
+      "written": 0,
+      "invalid": 0,
+      "bytesWritten": 0
+    }
+  },
+  "notes": [
+    "本机软件栅格化，固定 9db2a72 的蒙皮细分实现并加入本次导出改动。单轮墙钟秒数包含浏览器准备、混音和视频编码，不作为性能门槛。",
+    "渲染到第 11 张后模拟中断，另把一份缓存截掉 33 字节。重跑、无缓存整段、改一个抬臂键后复用、改稿从零重算、改稿全命中分别对应 resumed、clean、repaint、confirm、again。",
+    "清理导出副本上的闲置蒙皮裁剪前，改稿命中 6。清理后命中 13。前后四份独立 MP4 按相同工程分别逐字节一致。活动裁剪和原稿定义留在副本，含样式表时保留所有裁剪。",
+    "decodedFramesChanged 比较改动前后两段 H.264，不同帧可能共享压缩信息。实际 SVG 发生变化的只有第 150 至 166 帧。视频与 PCM 字段分别是完整解码到 RGBA 和双声道 s16le 的 SHA-256。该作品为静音。非静音实测见 test_export_frame_cache.CachedMovie。",
+    "运行 python -B -X utf8 -m unittest test_export_frame_cache 可独立复核中断、错拷、画幅、声音、底色和再次修改。"
+  ]
+}

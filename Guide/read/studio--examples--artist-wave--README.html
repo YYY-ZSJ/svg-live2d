@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>下午好 · 保留静止画稿，找回肩袖和肘弯的接线 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-wave--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>下午好 · 保留静止画稿，找回肩袖和肘弯的接线</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-wave/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-wave/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">从一张原画到两版可编辑工程</a><a href="#s2" class="l2">看什么、怎么下笔</a><a href="#s3" class="l2">验收</a></details><div class="prose"><p>素材为 <span class="external" title="外部资料，网址见原文">oksmith《Business Woman (#1e)》</span>，Openclipart <span class="external" title="外部资料，网址见原文">CC0 1.0</span>。<span class="external" title="外部资料，网址见原文">原稿下载</span> 的 SHA-256 为 <code>eb8c3a6a8051c9343ab20e98feb663003ff9d1563074451969e84cc729947a3e</code>。这里仅收录创作指令和量测摘要。</p>
+<h2 id="s1">从一张原画到两版可编辑工程<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>把下载的 SVG 放到仓库根目录并命名为 <code>source.svg</code>。在仓库根用 PowerShell 执行。第一步做成 4.2 秒的完整动作，第二步局部精修，所有成品保持可编辑。两个配方的目标 ID、原点和段号对应这份原稿，换稿时请重新看片和查边。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$case = &quot;studio/examples/artist-wave&quot;
+$out = &quot;.out/artist-wave&quot;
+New-Item -ItemType Directory -Path $out -ErrorAction Stop
+node studio/cli.mjs ai source.svg do &quot;$case/answer.json&quot; --out &quot;$out/wave.svgrig.json&quot; --player &quot;$out/before.html&quot; --sheet &quot;$out/poses.png&quot; --brief
+node studio/cli.mjs ai &quot;$out/wave.svgrig.json&quot; do &quot;$case/polish.json&quot; --out &quot;$out/refined.svgrig.json&quot; --html &quot;$out/editor.html&quot; --player &quot;$out/player.html&quot; --sheet &quot;$out/sleeve.png&quot; --matte both --audit --report &quot;$out/audit.json&quot; --brief
+node studio/cli.mjs ai &quot;$out/refined.svgrig.json&quot; see &quot;$case/seam.json&quot; --compare &quot;$out/wave.svgrig.json&quot; --sheet &quot;$out/seam.png&quot; --matte both --brief
+node studio/cli.mjs ai &quot;$out/refined.svgrig.json&quot; see &quot;$case/return.json&quot; --compare source.svg --sheet &quot;$out/return.png&quot; --matte dark --brief</code></pre></section>
+<h2 id="s2">看什么、怎么下笔<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>先看 <code>poses.png</code>。这位讲解者原本就伸着一只手。先收回视线、眨眼抬眉，手略下沉，1.56 秒与 2.15 秒各挥一下，3.06 秒再次眨眼，最后回到原姿势。短发刘海手调约一度的跟随。前袖和手腕独立运动，原稿没有翻掌后的手背。</p>
+<p>用<a href="studio--examples--find-parts--README.html#top">分层短查</a>先确认已有归属。框住前臂能直接看到手掌、袖口与前袖的三个目标。查两段袖片的子层，再查真正有描边的路径。静止原画坐标与骨骼局部坐标不要混用。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;parts&quot;:true,&quot;region&quot;:[0,220,190,248],&quot;inside&quot;:true}&#x27; | node studio/cli.mjs ai &quot;$out/wave.svgrig.json&quot; find -
+&#x27;{&quot;parts&quot;:&quot;path1060&quot;}&#x27; | node studio/cli.mjs ai &quot;$out/wave.svgrig.json&quot; find -
+&#x27;{&quot;parts&quot;:&quot;path1129&quot;}&#x27; | node studio/cli.mjs ai &quot;$out/wave.svgrig.json&quot; find -
+&#x27;{&quot;ids&quot;:[&quot;native-path-80&quot;,&quot;native-path-98&quot;,&quot;line1155&quot;,&quot;native-path-110&quot;],&quot;ends&quot;:true}&#x27; | node studio/cli.mjs ai &quot;$out/wave.svgrig.json&quot; find -</code></pre></section>
+<ol>
+<li><strong>肘弯</strong>。0.68 秒和 1.89 秒，原先前袖外侧的线头蹭到上袖内侧，画面出现两根线。前袖描边起点为 (187.267,400.4)，上袖描边末端为 (185.767,256)。把肩、肘枢轴分别放到这两个原画接点，换算 <code>upper</code>、<code>sleeve</code>、<code>wrist</code> 相对各自父骨的坐标，同时补偿两段挥手的 <code>wrist.x</code>。这会让抬手时手掌稍向外移。袖口和手的相对动作保留。</li>
+<li><strong>腋下</strong>。1.56 秒时较粗的尖角来自胸片边与分缝线不在同一条线上。直接挪整条边会改到静止肩头。分别拆分 <code>native-path-25</code> 和 <code>native-path-26</code> 中段号为 7 的直边，先锁住原来的起始切向，再让后半段的填色与描边沿 <code>line1155</code> 的延长线收口。拆段会改变后续段号和点号。这里每个路径先拆段 7，再拆段 8，然后才移动第 16、17 号点。</li>
+<li><strong>两处留线</strong>。肩头分缝线的上端在原稿中留白。腋下另有一处原稿线端间隙。上侧圆头 (195.967,324.4) 与下侧圆头 (196.667,326.1) 相距约 1.838，扣除两边的半径后可见约 0.338 个原画单位的衣料色。看 <code>return.png</code>，上排是原稿，下排是动作。收臂时会从接合过渡到原有的间隙。</li>
+</ol>
+<h2 id="s3">验收<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-wave/proof.json" target="_blank" rel="noopener">量测摘要</a> 记录同机 Chrome 软件光栅化结果。绑定保持为 11 根骨与 47 个刚体目标。13 条原生命令作为一次修改，可在编辑器一次撤销和重做。</p>
+<ul>
+<li>30 fps 的 126 帧加循环端点，另加 0.68、1.56、1.89、2.15 和 2.8 秒，共 132 次几何量测。将前袖线头投到上袖的静止局部坐标，沿上袖轮廓按 0.1 单位粗查再按 0.005 细查。最近轮廓距离最大值从 2.18785 降至约 0.00926，仍有原画两条边本身的微小偏差。上袖线头相对胸片的最大漂移从 13.3362 降至 0.000044 以内。</li>
+<li>原来的胸片直边偏开分缝线约 0.86 至 0.96 个原画单位。按 y 为 271、275、285、295、305、315、324.4 的七处测直边到分缝线的垂距，精修后均小于 0.00004。</li>
+<li>动作审计 230 个采样点无异常。离线编辑器撤销回第一版，重做再保存。半身 496 × 620 重开后 127 个时刻的 RGBA 均与精修版一致。半身和全身 532 × 1302 相对第一版各有 86 帧发生变化，静止、最后一帧和循环终点无差异。全身视图四周透明余量至少为左 47、上 31、右 68、下 26 像素。</li>
+<li>第一轮只移一个点，横向又冒出尖角。第二轮移动整条边，静止肩头也变了。第三轮只切一次，局部校样已看不出问题，全画幅透明比对还有一个像素变化，最多相差 3 级。最后多保留了一段未经改向的肩线，才恢复首帧完整一致。肩部和手腕仍是平面转动。3.09 秒回臂时能看到上袖和躯干之间逐渐收窄的外侧空隙。3.13 秒腋下圆头接上，3.17 秒恢复原稿留线。</li>
+<li>这次精修另做了 38 次 Studio 调用，包含试错、校样和两次视频导出。含配方正文的请求 15,310 字节、5,431 Token，回执 15,653 字节、6,021 Token。其中单次重放 13 条修改并输出工程、编辑页、播放器、双底校样和审计的输入为 1,374 字节、505 Token，回执为 568 字节、203 Token。按 <code>verify_cli_cost.py</code> 紧凑参数加配方与实际回执计，编码为 <code>o200k_base</code>，不含看图、自动验证脚本和对话。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-star-catch--README.html"><small>上一章</small>接住一颗星</a><a href="../read/studio--examples--batch-motion-proof.html"><small>下一章</small>怎样确认 30 个角色持续运动</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从一张原画到两版可编辑工程</a><a href="#s2" class="l2">看什么、怎么下笔</a><a href="#s3" class="l2">验收</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

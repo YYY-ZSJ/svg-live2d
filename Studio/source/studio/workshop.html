@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI 制作台 · SVG Live2D Studio</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="../index.html" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16l14 8 14-8M2 22l14 8 14-8M2 10l14 8 14-8-14-8Z"/></svg> SVG Live2D <b>Studio</b></a>
+  <nav aria-label="工作区"><a href="../index.html">工程库</a><a href="take-lab.html">录制返修</a><a href="../source/studio/AI制作.md">短指令手册 ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>AI 制作台</h1>
+    <p>选一份原稿，看动作怎么做，再试改一处。</p>
+    <span class="local">本地运行</span>
+  </div>
+  <div id="examples" aria-label="选择制作练习"></div>
+  <div class="workspace">
+    <section class="viewer" aria-label="动作预演">
+      <div class="view-head">
+        <div id="versions" aria-label="同帧对照">
+          <button value="start">原稿</button><button value="complete">成稿</button><button value="draft" disabled>试算</button>
+        </div>
+        <span id="clock"></span>
+      </div>
+      <div id="canvas"></div>
+      <div class="transport">
+        <button id="toggle" aria-label="播放"></button>
+        <input id="time" type="range" min="0" step="0.001" aria-label="预演位置">
+        <span id="seconds"></span>
+        <button id="focus" class="minor" aria-pressed="false">看局部</button>
+      </div>
+      <div class="marks" id="marks" aria-label="关键姿态"></div>
+    </section>
+    <section class="bench">
+      <div class="identity"><p id="tech"></p><span id="summary"></span></div>
+      <h2 id="title"></h2>
+      <p id="goal"></p>
+      <div class="links"><a id="editor" target="_blank" rel="noopener">编辑成稿 ↗</a><a id="player" target="_blank" rel="noopener">独立播放 ↗</a><a id="project" download>下载工程</a></div>
+      <div class="patch">
+        <label for="change">试改一处</label>
+        <button id="alternate" class="minor" hidden></button>
+        <button id="reset" class="minor">恢复示例</button>
+      </div>
+      <p id="tip"></p>
+      <textarea id="change" spellcheck="false" autocomplete="off" aria-describedby="tip"></textarea>
+      <div class="actions">
+        <button class="primary" id="apply">试算配方</button>
+        <button id="save" disabled>下载试算稿</button>
+        <button class="minor" id="copyPatch">复制改动</button>
+      </div>
+      <div id="result" role="status"></div>
+    </section>
+  </div>
+  <section id="method">
+    <h2>从原稿复做</h2>
+    <div class="links files">
+      <a id="original" download>原始画稿</a><a id="posed" download>另一张姿态稿</a><a id="revision" download hidden>改稿 SVG</a><a id="answer" download>完整配方</a><a id="credit"></a>
+    </div>
+    <p>在解压后的创作台目录运行。命令从本机原稿创建独立工程与编辑页，输出同帧对照和异常摘要。使用新的输出文件名。</p>
+    <div class="command"><code id="command"></code><button id="copy">复制命令</button></div>
+    <details><summary>展开完整配方</summary><pre id="recipe"></pre></details>
+    <p>网页练习无需安装工具。命令行制作使用 Node.js 和 Python，生成校样另需 Pillow、Playwright 和 Chrome。接入自己的 AI 时，可让它先读 <a href="../source/svg-live2d/SKILL.md">制作方法</a>，再按局部问题查询。页面本身不会发送画稿。</p>
+    <div id="notice" role="status"></div>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html">返回离线创作台</a><span>SVG Live2D Studio</span><a href="../source/docs/RIGHTS.md">作品与许可</a></footer>
+<script type="application/json" id="cases">__CASES__</script>
+<script type="importmap">__IMPORTS__</script>
+__DOWNLOADS__
+<script type="module">import 'studio/workshop-page.mjs';</script>
+</body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>袖口返修 · 选到正在起作用的修形键 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-weight-deform.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>袖口返修 · 选到正在起作用的修形键</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-weight-deform.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-weight-deform.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">让蓝色护腕在击中时向外伸一点</a><a href="#s2" class="l2">找到巡卫蓄力时真正控制袖口的滑块</a><a href="#s3" class="l2">只在屈肘顶点附近联动三层布料</a><a href="#s4" class="l2">判定能否采用</a></details><div class="prose"><p>要改的是某个姿态中的局部形状。先看图，按画布位置查材料，再决定修改已有键还是临时叠一层。在命令行用 <code>ai 工程 weights</code> 查询，<code>ai 工程 do</code> 默认试算，<code>--out</code> 另存。离线编辑页的 <code>studio.ai.weights</code>、<code>preview</code> 和 <code>apply</code> 也接受相同请求。</p>
+<p>从仓库根目录打开 PowerShell。下面只用仓库的原创样本，素材生成步骤执行一次。重跑请换新的目录。只处理 JSON 需 Node，生成对照图使用 Studio 现有的 Python 和 Chromium。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path .out/next/retouch-lab/demo -ErrorAction Stop | Out-Null
+Push-Location .out/next/retouch-lab/demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {importedMesh} from &#x27;../../../../studio/test_interop_mesh_fixture.mjs&#x27;;
+import {elbowLesson} from &#x27;../../../../studio/example-elbow.mjs&#x27;;
+import {grip} from &#x27;../../../../studio/example-grip.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+for(const [name,model] of [[&#x27;band&#x27;,importedMesh(&#x27;swing&#x27;).model],[&#x27;scout&#x27;,grip()],[&#x27;arm&#x27;,elbowLesson()]]){
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(model),{flag:&#x27;wx&#x27;});
+}
+&#x27;@ | node --input-type=module</code></pre></section>
+<h2 id="s1">让蓝色护腕在击中时向外伸一点<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;id&quot;:&quot;blue&quot;,&quot;at&quot;:0.4,&quot;pick&quot;:[120,62],&quot;radius&quot;:32}&#x27; | node $cli ai band.json weights -
+$band = &#x27;{&quot;weights&quot;:{&quot;deform&quot;:{&quot;id&quot;:&quot;blue&quot;,&quot;at&quot;:0.4,&quot;pick&quot;:[120,62],&quot;radius&quot;:32,&quot;move&quot;:[3,-2],&quot;bone&quot;:&quot;arm&quot;,&quot;key&quot;:true}}}&#x27;
+$band | node $cli ai band.json do - --brief
+$band | node $cli ai band.json do - --brief --out key.json --sheet key.png</code></pre></section>
+<p><code>deform.key</code> 确认主轴在 0.4 秒有修形键，<code>clock</code> 是单精度读取器实际识别的时间。画布点 <code>[120,62]</code> 落在两骨共同影响的区域。指定 <code>bone:&quot;arm&quot;</code> 只修改这一根骨在选区内的逐骨偏移。省略 <code>bone</code> 会修改公共偏移。原有权重、权重锁和其他衣装保持不变。</p>
+<p>打开 <code>key.png</code> 比较中间一格护腕右边缘。这里 <code>move:[3,-2]</code> 表示向右 3、向上 2 个原画单位。前臂本身已旋转，直接把数值写到本地顶点会偏离目标。工具通过原生求值器实测两条局部方向，反算需要施加的修形，再复查该材料点是否到位。默认校样还会包含相邻键的边界。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset plan-export key.json spine issues
+node $cli asset export key.json auto key.spine.json
+node $cli asset key.spine.json events hit</code></pre></section>
+<p>这一步有两条已知提示。导出的 <code>swing</code> 使用当前主轴修形覆盖同名片段，图集和图像需另备。检查 <code>hit</code> 事件仍在 0.4 秒且 <code>int</code> 为 7。本机 Spine 4.2.22 和 4.2.121 两个读取器各自核对了改前、改后两轮，每轮 726 组姿态、2904 个顶点，最大坐标分量差约 0.00000193。另一套衣装保持不变。另见官方<span class="external" title="外部资料，网址见原文">修形键说明</span>。</p>
+<h2 id="s2">找到巡卫蓄力时真正控制袖口的滑块<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>想让巡卫握刀到顶时，袖口的红金条向里弯。先看 <code>pose.png</code> 第三格。试着叠加修形层，确认是否有其他控制器覆盖。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;times&quot;:[0,0.8,1.6,2.6],&quot;region&quot;:[100,80,160,140]}&#x27; | node $cli ai scout.json see - --brief --sheet pose.png
+&#x27;{&quot;weights&quot;:{&quot;deform&quot;:{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1.6,&quot;pick&quot;:[182,149],&quot;radius&quot;:22,&quot;move&quot;:[-5,2]}}}&#x27; | node $cli ai scout.json do - --brief --out rejected.json</code></pre></section>
+<p>第二条应返回失败，<code>rejected.json</code> 不会写出。腕部滑块的 <code>power-up</code> 片段会在动作层之后以满权重覆盖此前的修形。查两个姿态的实际片段时钟。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:0.8,&quot;pick&quot;:[182,149],&quot;radius&quot;:22}&#x27; | node $cli ai scout.json weights -
+&#x27;{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1.6,&quot;pick&quot;:[182,149],&quot;radius&quot;:22}&#x27; | node $cli ai scout.json weights -</code></pre></section>
+<p>看 <code>deform.active</code>。主轴 0.8 秒对应片段约 0.53846 秒，落在两个修形键之间。到主轴 1.6 秒才命中片段的第 1 秒。把 <code>key</code> 写成片段名，可以精修这个已有键。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;weights&quot;:{&quot;deform&quot;:{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1.6,&quot;pick&quot;:[182,149],&quot;radius&quot;:22,&quot;move&quot;:[-5,2],&quot;key&quot;:&quot;power-up&quot;}},&quot;times&quot;:[0,0.8,1.6,2.6],&quot;region&quot;:[100,80,160,140]}&#x27; | node $cli ai scout.json do - --brief --out trim.json --sheet trim.png</code></pre></section>
+<p>在 <code>trim.png</code> 检查金边与握刀姿势。回执的 <code>shared:true</code> 表示所有引用这个片段的地方都会受到影响。这里 0 秒未变，0.8 和 2.6 秒也能看出插值变化。默认复查整段主轴。若为长动作显式指定 <code>weights.from</code>、<code>to</code>，只限制复查区间，片段仍然共享。同一片段在多个不同局部时刻同时生效时，先换到能唯一定位的时刻。</p>
+<h2 id="s3">只在屈肘顶点附近联动三层布料<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>同一画布点同时覆盖底布、金边和缝线。单动底布会让边缘错位。省略 <code>key</code>，用 <code>also</code> 将三片材料在同一时刻分别定位，合成一个可编辑的加法片段和一个正弦渐变层。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;weights&quot;:{&quot;from&quot;:0.8,&quot;to&quot;:1.2,&quot;deform&quot;:{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1,&quot;pick&quot;:[56,48],&quot;radius&quot;:17,&quot;move&quot;:[3,-2],&quot;also&quot;:[&quot;lining&quot;,&quot;trim&quot;]}}}&#x27; | node $cli ai arm.json do - --brief --out patch.json --commands layer.json
+&#x27;{&quot;times&quot;:[0.8,0.9,1,1.2],&quot;region&quot;:[26,20,74,74]}&#x27; | node $cli ai patch.json see - --brief --compare arm.json --sheet patch.png
+Pop-Location</code></pre></section>
+<p><code>patch.png</code> 两端与原稿一致，0.9 秒渐入，1 秒叠加到峰值。三片各改 13 个点。一次撤销恢复旧工程。省略 <code>from</code> 和 <code>to</code> 时，持续范围是峰值前后各 1 帧，按 <code>weights.fps</code> 计算，默认 30。可用 <code>clip</code> 命名新片段。增量层保留在 Studio 原生工程。需要复用时可生成独立片段。对于具备可导出槽位的网格，另见<a href="studio--examples--ai-bake-deforms.html#top">把修形合入 Spine 主轴并回读校样</a>。</p>
+<h2 id="s4">判定能否采用<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>pick</code> 使用原画画布坐标。也可以给查询得到的 <code>material</code>，让同一片材料跨时刻定位。半径和位移都以画布为准。先根据姿态识别可见部件，网格覆盖无法证明此处的图形像素一定可见。</li>
+<li>仅支持可编辑网格蒙皮。默认跳过固定点、接缝站和保形细分的派生点。显式设 <code>keepPins:false</code> 可编辑被固定的点，派生点仍随原控制点插值。增量层一次最多 8 片。投影侧对镜头、隐藏、折叠、逆映射不唯一、笔迹无独立顶点或没有目标骨的有效份额时，先调整时刻、半径、目标骨或网格。</li>
+<li>以 <code>weights.final</code> 核对 <code>moved</code>、最大落点 <code>error</code> 和 <code>unresolved</code>。只有指定的 <code>at</code> 秒补偿落点，其他时刻按原有插值、混合或淡变计算。最多补偿 4 轮，最终落点差超过 0.0001 个画布单位或预检仍有折叠则拒绝。预检含时段边界、关键变化、阶跃两侧和均匀采样，最多 513 个时刻。后续物理或接触修正改变落点也会被检查。</li>
+<li><a class="asset" href="../../Studio/source/studio/test_ai_weight_deform_browser.py" download title="保存随包原件">离线浏览器测试</a>按 60 Hz 复测上面三个角色及双骨 IK 的镜像投影样本。编辑页与播放器各查 616 个时刻。两个完全侧向的时刻跳过材料逆算，剩余 614 个时刻的落点坐标分量相差小于 0.000000001。有限采样未发现未解决的折叠。</li>
+</ul>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-weight-deform.json" target="_blank" rel="noopener">实测记录</a>包含 13 次调用和一次滑块覆盖拒写。命令与输入合计 1827 字节、593 个词元，回执 4213 字节、1514 个词元。仅三层返修请求为 133 字节、52 个词元。把 <code>layer.json</code> 中的两条原生命令作为紧凑的 <code>ops</code> 请求再调用，输入 3109 字节、1496 个词元，两份 24894 字节的工程逐字节相同。采用 o200k_base 计数，校样、输入工程和额外的对照验证另计。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-wear.html"><small>上一章</small>同一把霜刃，先试三种护臂，再只改赤焰</a><a href="../read/studio--examples--ai-weight-offsets.html"><small>下一章</small>备用动作中只改三处逐骨修形</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">让蓝色护腕在击中时向外伸一点</a><a href="#s2" class="l2">找到巡卫蓄力时真正控制袖口的滑块</a><a href="#s3" class="l2">只在屈肘顶点附近联动三层布料</a><a href="#s4" class="l2">判定能否采用</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

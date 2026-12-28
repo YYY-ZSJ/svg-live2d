@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>用分层 SVG 制作可编辑头像 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--头像制作.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>用分层 SVG 制作可编辑头像</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E5%A4%B4%E5%83%8F%E5%88%B6%E4%BD%9C.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/头像制作.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 6</summary><a href="#s1" class="l2">复跑巡夜猫</a><a href="#s2" class="l2">绑定自己的原画</a><a href="#s3" class="l2">琥珀的匿名眼白和外圈</a><a href="#s4" class="l2">已有绑定的局部调整</a><a href="#s5" class="l2">在编辑页操作</a><a href="#s6" class="l2">验收</a></details><div class="prose"><p><a class="asset" href="../../Studio/source/studio/examples/face-plan.svg" target="_blank" rel="noopener">巡夜猫原画</a>把脸廓、眼白、虹膜、眼睑、刘海和嘴形分开。用<a class="asset" href="../../Studio/source/studio/examples/face-plan.json" target="_blank" rel="noopener">绑定配方</a>生成关键形和眼部绑定，再用<a class="asset" href="../../Studio/source/studio/examples/face-performance.json" target="_blank" rel="noopener">表演配方</a>加入眨眼、注视、歪头与口型。两个步骤各写入一次原生历史。全程使用本机素材，运行时无需外部角色 SDK。</p>
+<h2 id="s1">复跑巡夜猫<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 运行。第一条显示帮助手册，第二条只返回图层候选。第三条试算同一份计划，接下来的两条依次保存角色、动作工程、编辑页及八个时刻的前后 PNG 校样。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help head
+node studio/cli.mjs face-plan studio/examples/face-plan.svg
+node studio/cli.mjs face-plan studio/examples/face-plan.svg studio/examples/face-plan.json
+node studio/cli.mjs face-plan studio/examples/face-plan.svg studio/examples/face-plan.json cat.svgrig.json
+node studio/cli.mjs ai cat.svgrig.json do studio/examples/face-performance.json --out act.svgrig.json --html act.html --sheet proof.png
+&#x27;{&quot;times&quot;:[1.2,2.55,3.3],&quot;params&quot;:[&quot;blink&quot;,&quot;open&quot;,&quot;roll&quot;]}&#x27; | node studio/cli.mjs ai act.svgrig.json sample -</code></pre></section>
+<p>打开 <code>act.html</code> 后播放，0.3 秒眼球先向右转，0.75 秒头部跟进。1.2 秒闭眼，2.55 秒闭眼同时开口，3.3 秒向右歪头 24°。表演配方用 <code>expect</code> 校验四个参数值。命令行从 <code>.svg</code> 导入复用 Python 标准库脚本，从 <code>.svgrig.json</code> 开始只需 Node。生成 PNG 还需本机 Playwright 和 Chrome。</p>
+<h2 id="s2">绑定自己的原画<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>计划只写需要建立或调整的项目。第三个位置参数指定全新的工程文件，省略时只试算。可给配方加 <code>revision</code>，在版本已变化时阻止误用。用 <code>-</code> 代替计划文件可从标准输入读取。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>常用输入</th>
+  <th>约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>转头与俯仰</td>
+  <td><code>&quot;turn&quot;:true</code></td>
+  <td>按分层面板原有的中英图层名推断。也可传 <code>{&quot;parts&quot;:{&quot;face&quot;:&quot;base&quot;,&quot;eye&quot;:[&quot;eyeL&quot;,&quot;eyeR&quot;],&quot;nose&quot;:&quot;n&quot;}}</code>。需一个脸廓和至少一个独立图层。</td>
+</tr>
+<tr>
+  <td>歪头</td>
+  <td><code>&quot;roll&quot;:&quot;portrait&quot;</code></td>
+  <td>指定整头组，默认左右各 30°。用 <code>{&quot;target&quot;:&quot;portrait&quot;,&quot;angle&quot;:20}</code> 限制最大旋转。</td>
+</tr>
+<tr>
+  <td>眨眼</td>
+  <td><code>&quot;eyes&quot;:true</code></td>
+  <td>例如 <code>whiteL</code>、<code>irisL</code>、<code>lightL</code>、<code>upperL</code>、<code>lowerL</code>。支持左右前后缀和中文名称。眼白须有独立的闭合 path、ellipse 或 circle。</td>
+</tr>
+<tr>
+  <td>眼球</td>
+  <td><code>&quot;gaze&quot;:true</code></td>
+  <td>对已绑定瞳孔补充视线。默认两个方向各用眼白局部宽高的 15%。用 <code>[4,2]</code> 为各眼明确设定行程。</td>
+</tr>
+<tr>
+  <td>开口</td>
+  <td><code>&quot;mouth&quot;:&quot;mouth&quot;</code></td>
+  <td>以独立嘴组顶部为支点，开口时纵向放大至 1.8 倍。用 <code>{&quot;target&quot;:&quot;mouth&quot;,&quot;width&quot;:0.95,&quot;height&quot;:1.4}</code> 指定宽高倍率。</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有统一命名时，眼部可以用 <code>{&quot;eyes&quot;:{&quot;left&quot;:{&quot;white&quot;:&quot;w1&quot;,&quot;iris&quot;:[&quot;i1&quot;,&quot;p1&quot;],&quot;light&quot;:&quot;h1&quot;,&quot;upper&quot;:&quot;u1&quot;}},&quot;gaze&quot;:true}</code>。不要重复选择同一个分组和它的子图层。眼球移动、眨眼和开口是不同控制。单层口型只提供开合形变，需要音素分形时应另备嘴形绘稿。</p>
+<p>命令使用 Studio 的矢量布局引擎测量静态几何。需要浏览器排版的文字、CSS 控制的几何以及缺少独立部件的扁平画稿应先整理为分层矢量。转头默认沿用面板的 24° 水平和 15° 垂直投影角度。已有投影骨架不会再次自动叠上转头。</p>
+<h2 id="s3">琥珀的匿名眼白和外圈<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="examples--portrait-acting--README.html#top">琥珀表演</a>的金瞳练习原稿含两组无名椭圆。下面从这份练习原稿做独立分支。它保留四秒主轴，和七秒多的《再叫一声》各自可编辑。请在包含 <code>studio</code> 的目录运行，第一次用空的新目录名。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node examples/portrait-acting/prepare.mjs amber
+$src = &#x27;amber/source.json&#x27;
+$plan = &#x27;studio/examples/amber-eyes.json&#x27;
+node studio/cli.mjs ai $src see &#x27;{&quot;times&quot;:[0,0.21,0.25],&quot;region&quot;:[67,130,265,125]}&#x27; --sheet amber/first.png --brief
+node studio/cli.mjs ai $src find &#x27;{&quot;parts&quot;:&quot;eye0&quot;,&quot;unnamed&quot;:true}&#x27;
+node studio/cli.mjs ai $src find &#x27;{&quot;parts&quot;:&quot;eye1&quot;,&quot;unnamed&quot;:true}&#x27;
+node studio/cli.mjs ai $src find &#x27;{&quot;kind&quot;:&quot;forms&quot;,&quot;q&quot;:[&quot;blink&quot;,&quot;iris&quot;],&quot;limit&quot;:12}&#x27;
+node studio/cli.mjs ai $src find &#x27;{&quot;forms&quot;:[&quot;blink0&quot;,&quot;lid0&quot;,&quot;iris0&quot;]}&#x27;
+node studio/cli.mjs ai $src do $plan --commands amber/commands.json --brief
+node studio/cli.mjs ai $src do $plan --brief --out amber/eyes.svgrig.json --html amber/edit.html --player amber/watch.html --audit &#x27;{&quot;fps&quot;:60}&#x27; --report amber/proof.json
+node studio/cli.mjs ai amber/eyes.svgrig.json see &#x27;{&quot;times&quot;:[0,0.18,0.206,0.224,0.25,0.305,0.72,2.81],&quot;region&quot;:[65,128,273,132]}&#x27; --compare $src --sheet amber/eyes.png --brief
+node studio/cli.mjs ai amber/eyes.svgrig.json find &#x27;{&quot;forms&quot;:[&quot;blink0&quot;,&quot;lid0&quot;],&quot;at&quot;:1}&#x27;</code></pre></section>
+<p>看<a class="asset" href="../../Studio/source/studio/roadmap-evidence/amber-eyes.png" target="_blank" rel="noopener">八个时刻</a>的上下两排。0.18 秒时瞳孔只被遮住一部分，星芒没有跟着眼球一起压扁。0.206 秒仍能看到一部分虹膜，0.224 秒只剩闭眼线。2.81 秒用来检查重新张眼时的侧视。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/amber-eyes.json" target="_blank" rel="noopener">配方</a>按当前修订和匿名位置给四片原图命名。眼白 <code>white</code> 定义虹膜活动范围。厚边底片 <code>rim</code> 另开同参数的眼窗，沿外轮廓收口，不参与视线。两只眼一共四条开合绑定，两条视线。若几片都在一个窗口内，仍可传 <code>white</code> 列表，首项决定开口。可对应查看 <span class="external" title="外部资料，网址见原文">Live2D 的眼白遮罩示例</span>和 <span class="external" title="外部资料，网址见原文">SVG 图元定义</span>。</p>
+<p>旧稿已经给虹膜写过平移，换用 <code>gaze</code> 后须移除重复驱动。此例让两眼继续读取 <code>gaze</code> 和 <code>pitch</code> 两条原有轨道，笑眼限重与支点保留，<code>forms</code> 只替换眨眼和闭眼线的四条单轴关键形。单纯换画后，若只需重算某个已绑眼窗，可用 <code>{&quot;ops&quot;:[{&quot;op&quot;:&quot;binding.fitEye&quot;,&quot;id&quot;:&quot;eye0&quot;}]}</code>。它保留闭合比例并重新计算静止线，会替换手调锚点。改了外圈也要单独拟合 <code>rim0</code>。仅需移动源点并保留手调偏移时用原有的 <code>binding.rebind</code>。</p>
+<p>圆和椭圆按用户单位或 px 量测。单个半径缺失时沿用另一轴，显式 0、百分比或 CSS 控制几何的图层先在原画中整理。拟合无法判断睫毛的风格和闭合时机。即使几何审片通过，也要看眼角、睫毛、星芒和高光是否突然消失或漏出。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/amber-eyes.json" target="_blank" rel="noopener">计量与失败记录</a>按 <code>o200k_base</code> 对同一编辑的三次独立保存计量。压紧的完整 JSON 通过标准输入提供。计入命令行后，成组写法 388，逐条 <code>form.set</code> 754，展开全部 16 条原生命令 2,612。三份工程连同撤销历史逐字节相同。上面九次命令重放的输入 1,081，回复 677。重放计量把两次配方都作为完整输入，未计原稿准备、看图和探索时的九版迭代。编辑器点选、算法盲绑和 AI 制作要分别统计。</p>
+<h2 id="s4">已有绑定的局部调整<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;turn&quot;:{&quot;horizontal&quot;:18,&quot;depth&quot;:{&quot;nose&quot;:0.75}}}&#x27; | node studio/cli.mjs face-plan cat.svgrig.json - turn.svgrig.json
+&#x27;{&quot;gaze&quot;:[4,2]}&#x27; | node studio/cli.mjs face-plan studio/examples/crystal.svgrig.json - gaze.svgrig.json</code></pre></section>
+<p>第一条复用转头组、投影中心、参数轴及未指定的部位深度，保留锁定和手工格点。有多个组时明确写出 <code>turn.group</code>。第二条保留原生眼睑及主轴表演，给水晶精灵设置视线。若已有自定义眼球通道，同样的请求只调整局部行程。</p>
+<p>眼部采用 Studio 的闭眼量，<code>blink=1</code> 表示闭眼。迁移使用睁眼量的资产时注意方向相反，可对照 <span class="external" title="外部资料，网址见原文">Cubism 标准参数表</span>。使用 <code>ai do</code> 的 <code>face</code> 通道时，由映射处理值域和方向。</p>
+<h2 id="s5">在编辑页操作<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>也可以用 <code>node studio/cli.mjs pack cat.svgrig.json cat.html editor</code> 打开绑定后的空白时间轴。以下脚本在编辑页调用与 <code>ai do</code> 相同的试算与写入逻辑。</p>
+<section class="code"><header><span>js</span><button type="button" class="copy">复制代码</button></header><pre><code>const request = {cues:[{at:0.7, face:{yaw:0.5, blink:1, mouth:0.8}}]}
+const query = {times:[0,0.7], params:[&quot;yaw&quot;,&quot;blink&quot;,&quot;open&quot;]}
+studio.ai.preview(request)
+studio.ai.sample(query, true)
+await studio.ai.apply(request)
+studio.ai.sample(query)</code></pre></section>
+<p>试算和写入后，0.7 秒处三个值均为 <code>[0.5,1,0.8]</code>。在编辑器中可逐步撤销表演和自动绑定，改完请另存工程。</p>
+<h2 id="s6">验收<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/face-plan.json" target="_blank" rel="noopener">计量与复核记录</a>采用 UTF-8 字节和 o200k_base 分词。示例绑定计划 72 字节、22 个 token，另存回执 112 个 token。逐字段重放相同的原生 batch 共 28 条命令、10,586 个 token。局部改视线的计划在已绑实例上只需 8 个 token。计量不包括本机源资产、生成工程和命令文本。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_face_plan.mjs studio/test_face_forms.mjs
+python -B -X utf8 -m unittest discover -s studio -p &quot;test_face*browser.py&quot;</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--参数管理.html"><small>上一章</small>参数管理与循环插值</a><a href="../read/studio--对照清单.html"><small>下一章</small>Studio 与任务清单的逐项对照</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">复跑巡夜猫</a><a href="#s2" class="l2">绑定自己的原画</a><a href="#s3" class="l2">琥珀的匿名眼白和外圈</a><a href="#s4" class="l2">已有绑定的局部调整</a><a href="#s5" class="l2">在编辑页操作</a><a href="#s6" class="l2">验收</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

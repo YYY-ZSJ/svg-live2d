@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Live2D · 躯干与肩髋"
+  short_description: "在正侧图量出五个高度和宽深，重建可动躯干并核对肩髋接合"
+  default_prompt: "使用 $svg-live2d-torso 读取我的正侧背参考，按目标比例建立躯干和肩髋接点，标出推定深度，核对扭转、鞠躬与提臂。"

@@ -1,0 +1,66 @@
+{
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "fixture": "avatar",
+  "stagger": true,
+  "fullViewport": true,
+  "modelSHA256": "67a34752872f12f226f79e7599970eec75b6c3eace86336bf6b0e639963f789e",
+  "sdkHTML": "4ac67a5764e502ab69beec8b579b3373556013da78dc2f99d5259c46f8df7eac",
+  "samples": [
+    {
+      "count": 30,
+      "seconds": 300.014799999997,
+      "firstMs": 519,
+      "frames": 35494,
+      "updates": 1064820,
+      "meanFps": 118.30749683015755,
+      "p95Ms": 12,
+      "p99Ms": 15.099999994039536,
+      "p95UpdateMs": 2.5999999940395355,
+      "budgetMet": true,
+      "peakJSBytes": 45586213,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 4,
+      "maxDraws": 1,
+      "width": 1280,
+      "height": 720,
+      "vertices": 2072,
+      "triangles": 1036,
+      "drawCalls": 1,
+      "bufferBytes": 100800,
+      "textureBytes": 18690480,
+      "textures": 1,
+      "textureScale": 2.769230769230769,
+      "glErrors": 0,
+      "minDistinctClocks": 30,
+      "maxMatrixDifference": 0,
+      "reloadMs": 560.3000000119209,
+      "remainingNodes": 0,
+      "processPeakBytes": {
+        "browser": 146509824,
+        "renderer": 224505856,
+        "GPU": 263614464,
+        "network.mojom.NetworkService": 45010944,
+        "storage.mojom.StorageService": 25223168
+      }
+    }
+  ],
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  }
+}

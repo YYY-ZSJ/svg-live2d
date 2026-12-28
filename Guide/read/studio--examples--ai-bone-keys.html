@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从静止位置抬手，再改一键 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bone-keys.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>从静止位置抬手，再改一键</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bone-keys.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bone-keys.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">读坐标</a><a href="#s2" class="l2">复验和计量</a></details><div class="prose"><p><code>ai help --find 骨骼关键帧</code> 只取这一种写法。这里用<a class="asset" href="../../Studio/source/studio/examples/ai-arm.svgrig.json" target="_blank" rel="noopener">拾星手臂底稿</a>做一秒的刚体试摆。柔性蒙皮与 IK 另见<a href="studio--examples--ai-arm.html#top">装骨和防翻</a>。</p>
+<p>在仓库根目录，先试算再另存。示例以 PowerShell 7 运行。下列命令用独立文件名，不会改动底稿。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$start = &#x27;studio/examples/ai-arm.svgrig.json&#x27;
+$lift = &#x27;{&quot;rig&quot;:[{&quot;id&quot;:&quot;arm&quot;,&quot;root&quot;:[20,40],&quot;targets&quot;:[&quot;sleeve&quot;]},{&quot;id&quot;:&quot;palm&quot;,&quot;parent&quot;:&quot;arm&quot;,&quot;root&quot;:[130,45],&quot;targets&quot;:[&quot;hand&quot;]}],&quot;keys&quot;:{&quot;times&quot;:[0,0.25,0.5,0.75,1],&quot;bones&quot;:{&quot;arm&quot;:{&quot;dAngle&quot;:[0,-8,-16,-12,0],&quot;dy&quot;:[0,-1,-3,-1,0]},&quot;palm&quot;:{&quot;dAngle&quot;:[0,6,18,10,0],&quot;dx&quot;:[0,1,null,2,0],&quot;dy&quot;:[0,-5,-7,-4,0]}}}}&#x27;
+$lift | node studio/cli.mjs ai $start do - --brief
+$lift | node studio/cli.mjs ai $start do - --out short.json --brief
+node studio/cli.mjs ai short.json find &#x27;{&quot;kind&quot;:&quot;bones&quot;,&quot;detail&quot;:&quot;table&quot;}&#x27;
+$look = &#x27;{&quot;times&quot;:[0,0.5,1],&quot;bones&quot;:[&quot;palm&quot;],&quot;digits&quot;:6}&#x27;
+node studio/cli.mjs ai short.json sample $look
+node studio/cli.mjs ai short.json do &#x27;{&quot;keys&quot;:{&quot;snap&quot;:0.005,&quot;bones&quot;:{&quot;palm&quot;:{&quot;dAngle&quot;:[[0.502,21]]}}}}&#x27; --out fixed.json --brief
+node studio/cli.mjs ai fixed.json sample $look</code></pre></section>
+<h2 id="s1">读坐标<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>装配时 <code>root</code> 用 SVG 原画坐标。掌根在原画上是 (130, 45)，相对于父骨的静止位置为 (110, 5)。<code>dy:-7</code> 的含义是在静止位置上加 −7，写入的局部 y 等于 −2。若父骨转动，子骨的局部轴也会随之转动。在另一个<a class="asset" href="../../Studio/source/studio/test_ai_rig.mjs" download title="保存随包原件">父骨转了 90° 的用例</a>中，子骨沿局部 x 增加 2，世界落点由 (130, 45) 移到 (130, 47)。</p>
+<ul>
+<li><code>x</code>、<code>y</code>、<code>angle</code> 是局部绝对值。<code>dx</code>、<code>dy</code>、<code>dAngle</code> 每个数都从静止值起算。平移用图稿单位，旋转用度数。同批同轴只选一种写法。</li>
+<li><code>scaleX</code>、<code>scaleY</code>、<code>shear</code> 使用局部值。<code>scale</code> 用相对静止姿态的比例。穿过零的缩放会被拦截。</li>
+<li>平值列与参数的 <code>columns</code> 可共用 <code>times</code>。写 <code>null</code> 跳过这个时刻，已有键不动。需要逐键曲线时，在对应通道改用 <code>[[0,0,&quot;smooth&quot;],[0.5,12],[1,0]]</code>。可在其他通道继续用列。</li>
+<li>轨道按骨、通道和时间轴匹配，沿用原有自定义轨名及同刻曲线。无轨时建为 <code>骨ID.通道</code>。可用 <code>clip</code> 选片段，<code>snap</code> 只改已有时刻。多个层共用片段时，每个引用层都会受影响。<code>firstPose</code> 只适用于主轴参数。</li>
+<li>回到原画静止状态需要写相应的零偏移键。以上坐标是 Studio 的写入规则。其他工具的轴和角度约定应分别核对，可参看 <span class="external" title="外部资料，网址见原文">Spine 局部坐标说明</span> 和 <span class="external" title="外部资料，网址见原文">JSON 中父级与初始姿态</span>。</li>
+</ul>
+<h2 id="s2">复验和计量<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>成稿首尾掌根均为 (130, 45)。吸附后的中间刻仍落在 (126.629404, 4.343911)，世界角从 2° 变为 5°。试算 17 个时刻。两骨、两片、五条轨共 24 个键，与按静止局部值展开的五条 <code>property-set</code> 生成的工程逐字节相同。对 <code>[1,null,0]</code> 的退化缩放，回执定位 <code>keys.bones.palm.scaleY[2]</code>，没有写文件。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-bone-keys.json" target="_blank" rel="noopener">八次调用和保存结果</a>按 <code>verify_cli_cost.Calls</code> 和 <code>o200k_base</code> 计命令行、输入和回执，实测用临时目录中的 <code>start.json</code> 及内联紧凑 JSON。单次另存从 364 入、32 出降到 177 入、38 出。单键吸附 51 入、62 出。含帮助、试算、查骨、两次取样和一次拒写共 582 入、588 出。未计构思、读图和模型内部开销。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-beat-repeat.html"><small>上一章</small>用一轮脚步写出跑动和急停</a><a href="../read/studio--examples--ai-brush-samples.html"><small>下一章</small>快划过两处折角，保留笔迹和压力</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">读坐标</a><a href="#s2" class="l2">复验和计量</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

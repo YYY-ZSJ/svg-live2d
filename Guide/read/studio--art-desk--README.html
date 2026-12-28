@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>陌生原画作品台 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--art-desk--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>陌生原画作品台</h1>
+      <div class="meta"><a href="../../Studio/source/studio/art-desk/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/art-desk/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">从一个问题开始</a><a href="#s2" class="l2">独立重建</a><a href="#s3" class="l2">从解压目录单独重做一处</a><a href="#s4" class="l2">怎样核验</a></details><div class="prose"><p>解压完整的 <code>art-desk</code> 文件夹，直接在 Chrome 或 Edge 打开 <code>index.html</code>。页面包含原生 SVG、编辑器和静音成片。查看、比较、查局部、重算和下载均可在浏览器内离线完成。使用命令行才需要本地 Studio 源码。</p>
+<h2 id="s1">从一个问题开始<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>选「下午好」，点「对照问题处」。先看改前的腋下尖角，再点「改后」。保持局部取景，依次切到「屈肘」和「收臂」。停在 3.13 秒时腋线合拢，静止时两段线头之间保留原来的衣料色。</li>
+<li>到「在本机重放」，选「查局部」并执行。返回的是静止原画控制点。段号和点号从 0 开始，写回路径使用本地坐标。拆段后需重查编号。</li>
+<li>选「改一处」并执行。重算后比较标题、取景、原画、绑定、动画、姿态和资源。下载重算的工程并在编辑器打开，可撤销本次返修。每次执行都从同一份存档重新开始。</li>
+<li>选「从原画重做」并执行，检查基础配方能否从原画生成相同的创作内容。侧耳人像的基础配方已经包括睫线修订。其余作品的基础配方落在「改前」。</li>
+<li>选「枝头侧听」时，先放大 0.38 秒的眼圈，再看 1.73 秒收翼时枝条的位置。选「看成片」后可以逐帧前后看。点「编辑这一帧」，编辑器会打开影片使用的那一版并停在显示帧。帧号从 F0 开始。「编辑改前稿」和「编辑改后稿」则沿用原生舞台的当前时刻。</li>
+</ol>
+<p>作品台里的 <code>parrot/base.svg</code> 是原画，<code>answer.json</code> 和 <code>repair.json</code> 对应制作记录的 <code>pose.json</code> 和 <code>detail.json</code>。前者建稿，后者只处理眼神、收翼和呼吸。<code>audit.json</code> 给出 32 个停栖检查点，<code>evidence.json</code> 包含原始试作记录。<code>variant.svgrig.json</code> 是可回编的成稿。文件名造成的默认标题差异不改变原画几何、动作或参数。</p>
+<p>播放按钮驱动当前 SVG 工程。看成片使用选定版本的 MP4。「改前」和「改后」表示本次局部处理的两个版本。工作台采用已有作品的预演、编辑和查询引擎，页面内没有远程模型或上传入口。</p>
+<h2 id="s2">独立重建<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>取下表原作页的原始 SVG，按给定文件名放进 <code>art-input</code>。原作者及许可由 Openclipart 标明，参见<span class="external" title="外部资料，网址见原文">站方的 CC0 1.0 说明</span>。请使用对应版本，构建时会逐份核对 SHA-256。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>文件及原作</th>
+  <th>原作者</th>
+  <th>原画 SHA-256</th>
+  <th>成片版本和尺寸</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>artist-wave.svg</code> · <span class="external" title="外部资料，网址见原文">Business Woman (#1e)</span></td>
+  <td>oksmith</td>
+  <td><code>eb8c3a6a8051c9343ab20e98feb663003ff9d1563074451969e84cc729947a3e</code></td>
+  <td>改后，992 × 1240，30 fps</td>
+</tr>
+<tr>
+  <td><code>artist-robot.svg</code> · <span class="external" title="外部资料，网址见原文">Friendly robot in yellow</span></td>
+  <td>anarres</td>
+  <td><code>7688d6450ac1dad98b3f54f34217814e8cce567c089c9ebbe2fadfe1df6e85a0</code></td>
+  <td>改前，680 × 890，30 fps</td>
+</tr>
+<tr>
+  <td><code>artist-portrait.svg</code> · <span class="external" title="外部资料，网址见原文">Woman face</span></td>
+  <td>molumen</td>
+  <td><code>fb01a02a3ddfdfdbf5a16169511bc0fc641f693b69750f2437b546471d4ffa8a</code></td>
+  <td>改后，1120 × 1280，30 fps</td>
+</tr>
+<tr>
+  <td><code>artist-dance.svg</code> · <span class="external" title="外部资料，网址见原文">A Girl Dancing</span></td>
+  <td>hotta</td>
+  <td><code>c94d14d21205f4d78d2f72e18c3ff25061e2d276473dbb5d9f68ed88b014475c</code></td>
+  <td>改前纸底，1252 × 2000，60 fps</td>
+</tr>
+<tr>
+  <td><code>artist-parrot.svg</code> · <span class="external" title="外部资料，网址见原文">Parrot Colour</span></td>
+  <td>j4p4n</td>
+  <td><code>741ec355536c1eba84a3d8e099b766eec5e07d5ba4695de42bea27f160090f4a</code></td>
+  <td>改后，1152 × 1980，60 fps</td>
+</tr>
+</tbody>
+</table></div>
+<p>若沿用原四幅素材，可以省略鹦鹉。放入 <code>artist-parrot.svg</code> 后会重算这件作品及其查询和局部返修。成片沿用相同的 240 帧，归档版从透明序列另压了一次以减少循环首尾的量化差异。常规重绘按 Studio 默认编码输出。</p>
+<p>在仓库根目录执行下列命令。使用本项目已有的 Node.js、Python 3.11+、Pillow、Playwright、Chrome、FFmpeg 和 ffprobe 环境。输出目录需为新目录。加 <code>--render</code> 只读取 SVG，逐件重放，使用 Studio 原生 <code>export-media</code> 串行导出，全部按每边两倍采样。压制舞者的 240 帧可能需要数分钟。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/art-desk/build.mjs art-desk art-input --render
+python -B -X utf8 studio/art-desk/verify.py art-desk art-check</code></pre></section>
+<p>已有解压版时，可直接取其中的原画文件。下面的 PowerShell 从名为 <code>unpacked/art-desk</code> 的目录复制素材。省略 <code>--render</code> 时使用对应的存档 MP4，构建器会一并核对首次归档的成片摘要。不同编码环境的新片可以独立观看，重新打包时请从原画用 <code>--render</code> 制作。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path art-input -ErrorAction Stop
+$ids = @(&quot;wave&quot;,&quot;robot&quot;,&quot;portrait&quot;,&quot;dance&quot;)
+if (Test-Path -LiteralPath &quot;unpacked/art-desk/parrot&quot;) { $ids += &quot;parrot&quot; }
+foreach ($id in $ids) {
+    Copy-Item -LiteralPath &quot;unpacked/art-desk/$id/base.svg&quot; -Destination &quot;art-input/artist-$id.svg&quot;
+    Copy-Item -LiteralPath &quot;unpacked/art-desk/$id/film.mp4&quot; -Destination &quot;art-input/artist-$id.mp4&quot;
+}
+node studio/art-desk/build.mjs art-desk art-input</code></pre></section>
+<h2 id="s3">从解压目录单独重做一处<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>把解压的 <code>art-desk</code> 放到源码仓库根目录。各作品的 <code>base.svg</code> 和 <code>answer.json</code> 用于生成 <code>project.svgrig.json</code>。修改工作副本时另取输出文件名。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai art-desk/robot/base.svg do art-desk/robot/answer.json --out robot.svgrig.json --brief
+node studio/cli.mjs ai robot.svgrig.json find art-desk/robot/query.json
+node studio/cli.mjs ai robot.svgrig.json do art-desk/robot/repair.json --out arm.svgrig.json --html arm.html --sheet arm.png --audit --brief</code></pre></section>
+<p>机器人只动软臂的一根控制柄，两个端点不变。舞者的局部处理会隐藏纸色，按已确认的 <code>#fefefe</code> 从 40 块实色边缘估算最小可行 Alpha，保留眼白和衣料白。原始透明度无法从一个底色唯一还原。检查鞋底和相邻衣料有没有透出其他颜色。侧耳人像按试作记录恢复半闭眼的旧睫线，存为 <code>portrait/variant.svgrig.json</code>。这一个案例从该文件执行 <code>repair.json</code>。页面自动选用正确输入。</p>
+<h2 id="s4">怎样核验<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>验证器在断网浏览器内用 320、390、768、940、1180 和 1440 像素宽度检查布局，检查链接、原图和工程下载、影片播放、同帧版本切换、编辑器重开和撤销重做。每部影片点击三次回编，分别检查首帧、中段关键帧和末帧。原生舞台再各打开一次改前、改后，核对工作区时刻和暂停状态。对每一份作品再运行三条 CLI 命令，与网页的局部查询和两个重放结果逐项对照。结果在验收目录的 <code>proof.json</code> 和各作品截图里。窄屏使用桌面浏览器改窗口，不能代替真机验收。</p>
+<p>表内是 AI 初遇原画、制作、尝试、返修和定稿时记录的 CLI 数据。各阶段含哪些内容由每个作品分别说明。完整调用与定稿存在重叠。图片、对话、开发过程与本次打包测试不计入。重放依赖原画与选定配方，不能据此推断任意陌生稿件的自动绑定成功率。</p>
+</div><footer class="prevnext"><a href="../read/examples--portrait-acting--README.html"><small>上一章</small>再叫一声 · 琥珀</a><a href="../read/studio--examples--ai-arm.html"><small>下一章</small>一次请求绑定手臂并建立手腕动作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从一个问题开始</a><a href="#s2" class="l2">独立重建</a><a href="#s3" class="l2">从解压目录单独重做一处</a><a href="#s4" class="l2">怎样核验</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

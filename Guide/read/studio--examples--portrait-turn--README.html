@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>纸蝶 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--portrait-turn--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>纸蝶</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/portrait-turn/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/portrait-turn/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">离线复跑</a><a href="#s2" class="l2">从失败定位返修</a><a href="#s3" class="l2">两次看片与成本</a><a href="#s4" class="l2">画稿与参考</a></details><div class="prose"><blockquote>
+<p>蓝耳少女发现一只金色纸蝶。她侧过脸追它，见它垂下翅膀，低头轻轻吹了一口气。纸蝶飞回来，落在她耳饰的金扣上。她愣了一下，笑了。</p>
+</blockquote>
+<p>8.8 秒无声短片。原画由 AI 选取、检查分件、判断遮挡与转心，再按分镜试摆和返修。两只眼睛的原始结构不同，虹膜和反光按画面左右分别重组。没有套用现成角色绑定或导入第三方运行库。</p>
+<h2 id="s1">离线复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录运行，输出使用新目录。需要 Studio 使用的 Python、Node、Playwright 和本机 Chrome。静态构建加 <code>--build-only</code> 可先生成工程、核对撤销与重做，暂不运行浏览器校样。导片另需 FFmpeg。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/portrait-turn/replay.py --out .out/paper
+node studio/cli.mjs export-media .out/paper/paper.svgrig.json .out/paper/paper.mp4 --width 1600 --height 1600 --fps 60 --supersample 2 --rasterizer display --frame-cache .out/paper/frames</code></pre></section>
+<p>打开 <code>studio.html</code> 可以编辑，<code>player.html</code> 可以独立播放。下一轮改动从 <code>paper.svgrig.json</code> 开始。脚本保留 <code>first.svgrig.json</code> 首稿、<code>second.svgrig.json</code> 接触返修、<code>air.svgrig.json</code> 换稿和 <code>performance.svgrig.json</code> 首片。看 <code>storyboard.png</code> 的八个姿态，对照 <code>before.png</code> 和 <code>landing.png</code> 中的蝶尾，再看 <code>breath.png</code> 的吹气局部。用 <code>eyes-before.png</code> 和 <code>eyes.png</code> 对照第 400–407 帧的睫线。时间从第 0 帧起算。详细复验在 <code>proof.json</code>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th>表演与复核重点</th>
+  <th>可调参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–1.5 秒</td>
+  <td>纸蝶从左下升起。先移眼再转头，近眼保持宽度，远眼收窄。</td>
+  <td><code>gazeX</code>、<code>gazeY</code>、<code>yaw</code></td>
+</tr>
+<tr>
+  <td>1.5–3.3 秒</td>
+  <td>纸蝶掠过月牙。少女抬头追视，额发落后于转向。</td>
+  <td><code>pitch</code>、<code>lean</code>、<code>sway</code></td>
+</tr>
+<tr>
+  <td>3.3–4.6 秒</td>
+  <td>一侧眉梢先抬，纸蝶下坠，她蹙眉吸气。</td>
+  <td><code>ask</code>、<code>brow</code>、<code>breathing</code></td>
+</tr>
+<tr>
+  <td>4.6–5.4 秒</td>
+  <td>合眼，双唇收圆，气流掠过发梢，纸翼张开。</td>
+  <td><code>blink</code>、<code>open</code>、<code>round</code>、<code>breeze</code>、<code>fold</code></td>
+</tr>
+<tr>
+  <td>5.4–6.67 秒</td>
+  <td>纸蝶盘旋折返，右侧耳饰受到轻碰。</td>
+  <td><code>earL</code>、<code>earR</code>、<code>glow</code></td>
+</tr>
+<tr>
+  <td>6.67–8.8 秒</td>
+  <td>蝶尾抵住金扣。她偏头停顿，闭眼笑，再慢慢睁开。</td>
+  <td><code>smile</code>、<code>blink</code>、<code>paper.x</code>、<code>paper.y</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">从失败定位返修<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>从第 406 帧开始的<a href="studio--examples--portrait-turn--eyelashes.html#top">眼睑局部复核与短配方</a>可以由检查结果定位过薄、翻转和断线。示例包含一次禁止写入的失败、同帧对照与历史重开。</p>
+<ol>
+<li><a class="asset" href="../../Studio/source/studio/examples/portrait-turn/dusk.svg" target="_blank" rel="noopener">分层工作稿</a>含叠放的不同唇形和睫线。查看中性表情用 <code>actor.svgrig.json</code>。<a class="asset" href="../../Studio/source/studio/examples/portrait-turn/bind.mjs" download title="保存随包原件">面部绑定</a>采用原画眼白拟合眼窗。<a class="asset" href="../../Studio/source/studio/examples/portrait-turn/contours.mjs" download title="保存随包原件">轮廓脚本</a>以同一透视关系处理发色、发线和投影。原稿颈部截边、眉毛在前额阴影上的旧切口、低头越界的下巴高光，都在转头极值中暴露，工作稿已补画。三分之四角度是由一张正面稿推画的透视近似。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/portrait-turn/first.json" target="_blank" rel="noopener">首稿动作</a>按 30 帧记拍，导出用 60 帧。无接触目标时常规审片通过，实际落脚后却在滑动。把 <code>stud</code> 局部点与 <code>paper</code> 骨根一起送检，旧稿峰值达 11.8365 个原画单位。<a class="asset" href="../../Studio/source/studio/examples/portrait-turn/fix.json" target="_blank" rel="noopener">返修键</a>按实测轨迹将 9 个位置时刻补至 45 个，同步修正闭眼时的双线。终稿在每秒 60 次加关键时刻的检查中，峰值低于 0.08 个原画单位。这个结论针对采样点。</li>
+<li><a class="asset" href="../../Studio/source/studio/examples/portrait-turn/breeze.py" download title="保存随包原件">换稿</a>补入暮色衣料和短促气流。首次换稿遇到自动编号冲突。确认根元素、画幅和其余图层后只接纳 <code>native-svg-1</code>。重放会先校验原文件摘要，换图需要重新定点。</li>
+<li>首片第 406 帧的上睫被压得过细，显得只剩眼白。<a class="asset" href="../../Studio/source/studio/examples/portrait-turn/lashes.py" download title="保存随包原件">睫线返修</a>使另绘的主睫与尖梢在眨眼量 0.16–0.47 之间接手，末段收起眼白和虹膜。先后试过四版，第一版和第三版仍有虹膜露在睫线上沿。最终版调整弧度与厚度，在同一眨眼轴上保留四组可调轮廓键。撤销最后一次编辑即可回到首片。</li>
+</ol>
+<p>耳扣跟随位置已写成可编辑的骨骼键。若改头部或耳饰动作，应从第 400 帧开始重查接触。可只读上次报告定位最大间隙。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai .out/paper/before.json issues &#x27;{&quot;id&quot;:&quot;tail&quot;,&quot;at&quot;:&quot;peak&quot;}&#x27;
+node studio/cli.mjs ai .out/paper/paper.svgrig.json see --audit &#x27;{&quot;from&quot;:6.666666666666667,&quot;to&quot;:8.8,&quot;fps&quot;:60,&quot;tolerance&quot;:0.12,&quot;contacts&quot;:[{&quot;id&quot;:&quot;tail&quot;,&quot;a&quot;:{&quot;target&quot;:&quot;stud&quot;,&quot;point&quot;:[355,65]},&quot;b&quot;:{&quot;bone&quot;:&quot;paper&quot;,&quot;point&quot;:[0,0]}}]}&#x27; --report .out/paper/check-again.json --brief</code></pre></section>
+<h2 id="s3">两次看片与成本<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/examples/portrait-turn/evidence.json" target="_blank" rel="noopener">实测记录</a>保留两版工程和影片摘要。两次都是单进程从零导出。按缓存写入次序比较 528 张无损画面，370 帧完全一致，另 158 帧的改动落在双眼一带。第 406 帧两块眼周区域的深色像素从 367 和 317 增至 1,603 和 1,391。这项辅助计数也包括眼珠，要结合连续帧看眼神。终片全部解码，静音、时钟和 18 个对照姿态通过。工程在本机离线重开，编辑器倒序跳转和播放器冷跳使用同一批五官、耳扣与纸蝶标记点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>过程</th>
+  <th class="numeric">CLI 次数</th>
+  <th class="numeric">失败</th>
+  <th class="numeric">请求词元</th>
+  <th class="numeric">回执词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>陌生原稿到首片</td>
+  <td class="numeric">109</td>
+  <td class="numeric">7</td>
+  <td class="numeric">3,558</td>
+  <td class="numeric">12,527</td>
+</tr>
+<tr>
+  <td>看片后返修睫线并再次导出</td>
+  <td class="numeric">16</td>
+  <td class="numeric">2</td>
+  <td class="numeric">1,265</td>
+  <td class="numeric">848</td>
+</tr>
+<tr>
+  <td>已知配方静态重放</td>
+  <td class="numeric">10</td>
+  <td class="numeric">0</td>
+  <td class="numeric">275</td>
+  <td class="numeric">320</td>
+</tr>
+<tr>
+  <td>已知配方重放含校样</td>
+  <td class="numeric">16</td>
+  <td class="numeric">0</td>
+  <td class="numeric">841</td>
+  <td class="numeric">737</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两行合计 125 次。其中 65 次查帮助，约占 60% 的回执。九次失败涉及帮助字段或主题、框选计数、建模查询、参数尚未创建、自动编号冲突、校样一次超过八个时刻和 PowerShell 引号转义。另一位 AI 提醒可用审片接触点，复看首片时也指出了第 406 帧的睫线。无人手工拆图、调键或操作界面。</p>
+<p>后两行各自独立，均不含视频渲染。用 <code>replay.py --tokens</code> 和本机 tiktoken 可复核重放。命令词元按 <code>o200k_base</code> 计入参数、标准输入和控制台回执。文件负载另计，实际试算和重试共 417,305 词元，固定流程的六份配方共 82,770 词元。仅展开转头与发梢等绑定就有 72,749 词元。制作所写七份脚本的留存版本共 12,113 词元。图像、选稿、对话、推理和零散终端操作未计入。首次定位复杂轮廓和睫线仍需查路径与眼窗接口，按所查片段估算的源码量列在 <code>sourceRequested</code>。</p>
+<h2 id="s4">画稿与参考<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>原作是 DG-RA 于 2023 年 9 月 12 日发布的 <span class="external" title="外部资料，网址见原文">Portrait of Anime Manga Girl 2</span>。<span class="external" title="外部资料，网址见原文">图库说明</span>采用 <span class="external" title="外部资料，网址见原文">CC0 1.0</span>。<span class="external" title="外部资料，网址见原文">原始 SVG</span> 的 SHA-256 为 <code>e1cc45d56641aa8ee5846444cf3f31c6ecd29e14d90cff34733e71ad0f0866bb</code>。仓库收录改作静稿，保留角色造型，重组五官与发饰，另绘月夜、金扣、纸蝶、补面及表情。没有嵌入外部图像。</p>
+<p>动作设计可对照 Live2D 官方的<span class="external" title="外部资料，网址见原文">脸部横纵运动</span>与<span class="external" title="外部资料，网址见原文">表情制作</span>。本例只使用 Studio 自有 SVG、轮廓关键形、眼窗、骨骼和时间轴。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--portrait-echo--brows.html"><small>上一章</small>听见时，先动一边眉毛</a><a href="../read/studio--examples--portrait-turn--eyelashes.html"><small>下一章</small>《纸蝶》从第 406 帧找回睫线</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">离线复跑</a><a href="#s2" class="l2">从失败定位返修</a><a href="#s3" class="l2">两次看片与成本</a><a href="#s4" class="l2">画稿与参考</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

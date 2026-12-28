@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>翻掌与接腕 · 八组对看、七组实拍 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-hands--references--十五组手势练习.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>翻掌与接腕 · 八组对看、七组实拍</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-hands/references/%E5%8D%81%E4%BA%94%E7%BB%84%E6%89%8B%E5%8A%BF%E7%BB%83%E4%B9%A0.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-hands/references/十五组手势练习.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 16</summary><a href="#s1" class="l2">01 自然舒展 · 用指尖的弧线表现放松</a><a href="#s2" class="l2">02 掌心和手背 · 翻掌时，用拇指辨认左右</a><a href="#s3" class="l2">03 上托和下压 · 侧掌靠遮挡说明前后</a><a href="#s4" class="l2">04 轻轻握拳 · 拇指落在弯下去的指背上</a><a href="#s5" class="l2">05 指向和胜利手势 · 伸出一根手指，其他指节跟着让位</a><a href="#s6" class="l2">06 虚握和点赞 · 虎口的空隙也能交代手势</a><a href="#s7" class="l2">07 手腕和前臂 · 先固定腕心，再看轮廓怎么转弯</a><a href="#s8" class="l2">08 俯仰和透视 · 手指朝向镜头时，长度会缩短</a><a href="#s9" class="l2">观察真实手势</a><a href="#s10" class="l3">09 拇指上举</a><a href="#s11" class="l3">10 食指伸开</a><a href="#s12" class="l3">11 食指和中指并伸</a><a href="#s13" class="l3">12 单指指向</a><a href="#s14" class="l3">13 双指靠拢</a><a href="#s15" class="l3">14 屈起食指</a><a href="#s16" class="l3">15 只伸小指</a></details><div class="prose"><p>把同一机位锁定在角色正面。以<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/example.json" target="_blank" rel="noopener">手势起点</a>中的肘腕坐标为演示位置。在模型台点「载入参数」选下面的 JSON，再打开骨骼和肘腕定位。每次只改一个数。A 放在角色右手、B 放在角色左手。左右轮廓会镜像，需要逐像素对照时，把 B 参数抄到右手，锁好同一只手再看。</p>
+<p>下面均为 PDF 阅读器页码，可能与纸书页脚不同。每课的原书标题链接到来源。在整套手册的「原书」里用书名和页码可直接打开本地页面。</p>
+<h2 id="s1">01　自然舒展 · 用指尖的弧线表现放松<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/01_%E8%87%AA%E7%84%B6%E8%88%92%E5%B1%95.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">结构解剖 · PDF 第 41 页</span></p>
+<ul>
+<li>A　自然舒展　翻掌 0°　俯仰 0°　腕角 0°</li>
+<li>B　展开手掌　翻掌 0°　俯仰 0°　腕角 0°</li>
+</ul>
+<p>想象一条穿过四个指尖的弧线。比较 A、B 两图，无名指和小指各自比中指缩回了多少？</p>
+<p>摆成 A，慢慢增加「小指弯曲」。只看手的外缘，找出小指刚好被无名指遮住的位置。</p>
+<p>放松的手也有长短起伏。检查四个指尖有没有排成一条直线。</p>
+<h2 id="s2">02　掌心和手背 · 翻掌时，用拇指辨认左右<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/02_%E6%8E%8C%E5%BF%83%E5%92%8C%E6%89%8B%E8%83%8C.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">艺术学生解剖学手册 · PDF 第 286 页</span></p>
+<ul>
+<li>A　展开手掌　翻掌 0°　俯仰 0°　腕角 0°</li>
+<li>B　展开手掌　翻掌 180°　俯仰 0°　腕角 0°</li>
+</ul>
+<p>看左图拇指根部占了多大一块掌面。翻到手背后，拇指会移到画面的另一边，指甲也逐渐露出来。</p>
+<p>摆成 A，再选「角色左手」。把翻掌从 0° 拖到 180°。经过 90° 时暂停，看拇指和小指谁在前面。</p>
+<p>只转一只手，另一只留作对照。画面右边是角色的左手。</p>
+<h2 id="s3">03　上托和下压 · 侧掌靠遮挡说明前后<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/03_%E4%B8%8A%E6%89%98%E5%92%8C%E4%B8%8B%E5%8E%8B.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">结构解剖 · PDF 第 51 页</span></p>
+<ul>
+<li>A　自然舒展　翻掌 70°　俯仰 -7°　腕角 0°</li>
+<li>B　自然舒展　翻掌 -67°　俯仰 -7°　腕角 0°</li>
+</ul>
+<p>侧面看过去，近处的手指会挡住远处的指节。顺着最外面的轮廓找指尖，再数画面里需要几条指缝。</p>
+<p>选「自然舒展」，把俯仰调到 -7°，腕角归零。先点「上托」，再点「下压」。慢慢转回去，观察拇指根部的起伏。</p>
+<p>在侧面，几根手指可以共用一段外缘。被遮住的指节不用画。</p>
+<h2 id="s4">04　轻轻握拳 · 拇指落在弯下去的指背上<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/04_%E8%BD%BB%E8%BD%BB%E6%8F%A1%E6%8B%B3.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">结构解剖 · PDF 第 45 页</span></p>
+<ul>
+<li>A　轻轻握拳　翻掌 -18°　俯仰 8°　腕角 0°</li>
+<li>B　轻轻握拳　翻掌 45°　俯仰 12°　腕角 0°</li>
+</ul>
+<p>左图画了从不同方向看到的拳头。先看拳峰的高低，再找横过食指的拇指。斜着看时，小指会藏到掌边。</p>
+<p>在 04 全身动作台载入「手势试摆.motion.json」，慢放第 5 到第 6 拍。看拇指怎样绕开食指，搭到中指旁。</p>
+<p>在拇指快碰到指背时暂停，前后拖几帧。指尖应该逐渐被挡住。</p>
+<h2 id="s5">05　指向和胜利手势 · 伸出一根手指，其他指节跟着让位<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/05_%E6%8C%87%E5%90%91%E5%92%8C%E8%83%9C%E5%88%A9%E6%89%8B%E5%8A%BF.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">结构解剖 · PDF 第 67 页</span></p>
+<ul>
+<li>A　食指指向　翻掌 0°　俯仰 0°　腕角 0°</li>
+<li>B　胜利手势　翻掌 0°　俯仰 0°　腕角 0°</li>
+</ul>
+<p>从食指根沿着指背看到指尖。中指也伸开时，虎口的轮廓和拇指的落点都会变，无名指和小指仍向掌心弯曲。</p>
+<p>从 A 切到 B，再把「中指弯曲」调到一半，观察中指经过拇指旁边时还剩多少空隙。</p>
+<p>只看外轮廓也能认出这两个手势。检查从手腕到食指的线是否顺畅。</p>
+<h2 id="s6">06　虚握和点赞 · 虎口的空隙也能交代手势<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/06_%E8%99%9A%E6%8F%A1%E5%92%8C%E7%82%B9%E8%B5%9E.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">结构解剖 · PDF 第 65 页</span></p>
+<ul>
+<li>A　虚握　翻掌 54°　俯仰 -21°　腕角 0°</li>
+<li>B　竖起拇指　翻掌 -15°　俯仰 0°　腕角 0°</li>
+</ul>
+<p>先找虎口的空白。虚握时想象指腹围着一颗小球，换成点赞时，其余四指朝掌心弯曲，拇指向外打开。</p>
+<p>摆成 A，单独调「拇指对掌」。再切到 B，转向侧面，观察拇指根部怎样接回手掌。</p>
+<p>把手缩到全身画面中的大小。如果虎口形状依然好认，掌纹可以少画。</p>
+<h2 id="s7">07　手腕和前臂 · 先固定腕心，再看轮廓怎么转弯<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/07_%E6%89%8B%E8%85%95%E5%92%8C%E5%89%8D%E8%87%82.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">艺用解剖手册 · PDF 第 111 页</span></p>
+<ul>
+<li>A　自然舒展　翻掌 28°　俯仰 0°　腕角 -26°</li>
+<li>B　自然舒展　翻掌 28°　俯仰 0°　腕角 26°</li>
+</ul>
+<p>从前臂宽处向掌根看。腕部收窄后再展开，手腕内侧和外侧的线条弯曲程度不同。</p>
+<p>保持翻掌 28°、俯仰 0°，把腕角从 -26° 调到 26°。切回全身动作台，拖动手腕和肘部，看袖口外的连接。</p>
+<p>弯腕时让内侧压短、外侧拉长。腕心要留在前臂末端，掌根不能滑出。</p>
+<h2 id="s8">08　俯仰和透视 · 手指朝向镜头时，长度会缩短<a href="#s8" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/08_%E4%BF%AF%E4%BB%B0%E5%92%8C%E9%80%8F%E8%A7%86.json" target="_blank" rel="noopener">对照参数</a>　<span class="external" title="外部资料，网址见原文">结构解剖 · PDF 第 49 页</span></p>
+<ul>
+<li>A　打电话　翻掌 -12°　俯仰 0°　腕角 0°</li>
+<li>B　打电话　翻掌 -12°　俯仰 56°　腕角 0°</li>
+</ul>
+<p>看拇指和小指的指尖离腕部有多远。对比 A、B 两图，手指朝向镜头时，掌长在画面中缩短，指节会互相遮挡。</p>
+<p>选「打电话」，翻掌调到 -12°，腕角归零。把俯仰从 0° 调到 56°，再慢慢退回。点「骨骼」核对转向。</p>
+<p>如果从正前方看不清手势，稍稍减小俯仰，让指尖之间留出空隙。</p>
+<h2 id="s9">观察真实手势<a href="#s9" class="hash" aria-label="本节链接">#</a></h2>
+<p>原摄影 <span class="external" title="外部资料，网址见原文">Mariusz Swornóg</span>，许可 <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span>。按照片找拇指根和遮挡先后。参数是工作区摆姿记录，便于比较。照片中的体型、光照和透视不会自动迁入。</p>
+<h3 id="s10">09　拇指上举<a href="#s10" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/09_%E6%8B%87%E6%8C%87%E4%B8%8A%E4%B8%BE.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>四指握住时，食指和小指露出的长度不同。先看小指侧掌缘的凹凸，再看拇指根部接到手腕的弧线。</p>
+<h3 id="s11">10　食指伸开<a href="#s11" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/10_%E9%A3%9F%E6%8C%87%E4%BC%B8%E5%BC%80.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>只伸开食指。中指仍然弯曲，虎口从一条短缝变成扇形。可以比较食指到手腕的斜线。</p>
+<h3 id="s12">11　食指和中指并伸<a href="#s12" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/11_%E9%A3%9F%E6%8C%87%E5%92%8C%E4%B8%AD%E6%8C%87%E5%B9%B6%E4%BC%B8.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>试着调「四指分开」，再调「拇指外展」。两指可以靠近，虎口仍能打开。注意照片里的中指比食指伸得更远。</p>
+<h3 id="s13">12　单指指向<a href="#s13" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/12_%E5%8D%95%E6%8C%87%E6%8C%87%E5%90%91.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>拇指压在弯曲的中指旁边，食指单独伸直。翻到侧面看看拇指的末节有没有穿过中指。</p>
+<h3 id="s14">13　双指靠拢<a href="#s14" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/13_%E5%8F%8C%E6%8C%87%E9%9D%A0%E6%8B%A2.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>和上一张比较，中指腾出来后，拇指落到了无名指附近。调「拇指对掌」，留意被挡住的指甲。</p>
+<h3 id="s15">14　屈起食指<a href="#s15" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/14_%E5%B1%88%E8%B5%B7%E9%A3%9F%E6%8C%87.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>看弯下来的食指指甲朝哪边。照片里的拇指更靠掌心，角色线稿露出的拇指更多。翻到侧面检查两指的先后。</p>
+<h3 id="s16">15　只伸小指<a href="#s16" class="hash" aria-label="本节链接">#</a></h3>
+<p><span class="external" title="外部资料，网址见原文">原摄影</span>　<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%BB%83%E4%B9%A0/15_%E5%8F%AA%E4%BC%B8%E5%B0%8F%E6%8C%87.json" target="_blank" rel="noopener">载入这一姿势</a></p>
+<p>另外三指的指甲同时朝向镜头。看三个指尖的高低关系，比较照片里被压住的掌肉和角色简化后的轮廓。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-garments--references--衣装打版实作.html"><small>上一章</small>衣装打版实作</a><a href="../read/svg-live2d-hands--references--参数与复建.html"><small>下一章</small>参数与复建</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">01 自然舒展 · 用指尖的弧线表现放松</a><a href="#s2" class="l2">02 掌心和手背 · 翻掌时，用拇指辨认左右</a><a href="#s3" class="l2">03 上托和下压 · 侧掌靠遮挡说明前后</a><a href="#s4" class="l2">04 轻轻握拳 · 拇指落在弯下去的指背上</a><a href="#s5" class="l2">05 指向和胜利手势 · 伸出一根手指，其他指节跟着让位</a><a href="#s6" class="l2">06 虚握和点赞 · 虎口的空隙也能交代手势</a><a href="#s7" class="l2">07 手腕和前臂 · 先固定腕心，再看轮廓怎么转弯</a><a href="#s8" class="l2">08 俯仰和透视 · 手指朝向镜头时，长度会缩短</a><a href="#s9" class="l2">观察真实手势</a><a href="#s10" class="l3">09 拇指上举</a><a href="#s11" class="l3">10 食指伸开</a><a href="#s12" class="l3">11 食指和中指并伸</a><a href="#s13" class="l3">12 单指指向</a><a href="#s14" class="l3">13 双指靠拢</a><a href="#s15" class="l3">14 屈起食指</a><a href="#s16" class="l3">15 只伸小指</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>在完整原画上核对被挡住的绘片 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--manual-surface-span--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>在完整原画上核对被挡住的绘片</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/manual-surface-span/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/manual-surface-span/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">准确率与来源</a><a href="#s2" class="l2">真实编辑器与回放</a><a href="#s3" class="l2">命令</a></details><div class="prose"><p>打开本地 Studio 的「在原画上点三处核对连接」。先点前件，再分别点遮挡外侧的两个可见像素。在放大的视图里可以改放单个点，也可以直接输入原画坐标。「核对三处原画」显示三点的实际绘片、两端能否贯通，以及从作者原稿量到的连续路线。没有自动候选时也能使用。保存时可以写下依据、标为待定或驳回。正例可直接选中原 SVG 绘片，随后编辑原图或使用建模面板。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/xox/studio-review.png">Studio 操作截图<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/xox/studio-review.png</code></span></p>
+<h2 id="s1">准确率与来源<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>xox 的完整渐变肖像在实现前登记。三处正例的判据是路线上的像素至少 95% 对应独立原稿中的指定绘片，且全部在原前件的覆盖区内。另三项分别检查同一复合路径上隔开的色条、两种不同绘片、完整原图上没有遮挡的情况。六项均通过才达到这组局部辅助检查的门槛。该作者此前只做过开放路径数量筛选。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/protocol.json">预登记、素材 SHA-256 和固定坐标<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/protocol.json</code></span> · <span class="external" title="外部资料，网址见原文">作者原作</span> · <span class="external" title="外部资料，网址见原文">CC0 许可</span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>完整原画取景</th>
+  <th>第一次独立测量</th>
+  <th>修正后在同一素材复验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>左侧亮纹</td>
+  <td>28/28 个样点对应原绘片</td>
+  <td>28/28</td>
+</tr>
+<tr>
+  <td>右侧阴影</td>
+  <td>28/28</td>
+  <td>28/28</td>
+</tr>
+<tr>
+  <td>额前细高光</td>
+  <td>16/21，另有 4 个落到底色片，1 个归属不明</td>
+  <td>21/21</td>
+</tr>
+<tr>
+  <td>同 ID 的两条平行色带</td>
+  <td>待定</td>
+  <td>待定</td>
+</tr>
+<tr>
+  <td>两端来源不同</td>
+  <td>区分出两个源件</td>
+  <td>区分出两个源件</td>
+</tr>
+<tr>
+  <td>完整原稿控制</td>
+  <td>待定</td>
+  <td>待定</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一次独立结果为 <strong>5/6</strong>。褪去目标色后相邻抗锯齿像素也会改变，旧检测将这些像素算入细高光。修正后，在临时画布上保持其他所有绘片及作者滤镜，将所选绘片保留原透明度先着黑、再着白。两次响应与显隐测量一起限定其主要贡献像素。在有嵌套平移与旋转的渐变绘片上，贡献滤镜使用原稿画幅在该绘片局部坐标里的边界。已有原稿提供颜色、alpha 和来源，算法计算前件影响区及连通路径。三处点击由操作者指定，发束语义保留未知。同一素材复验为 <strong>6/6</strong>。三个正例上，现有纯 RGB 整图轮廓法都没有给出与两端同时相距不超过 3 像素的候选。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/first-pass/scores.json">独立首测<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/first-pass/scores.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/colour-response/scores.json">后验复验与逐点原稿对照<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/colour-response/scores.json</code></span></p>
+<h2 id="s2">真实编辑器与回放<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>脚本通过鼠标点选三幅完整角色，保存判断、撤销、重做、重新打开，再执行结构分析。已存记录保留了原稿指纹、三点及测量依据。修改原稿后界面提示重新测量，命令端拒绝把旧观察再次写成当前证据。xox 额外保存了同源但不贯通的负例，删除并撤销后重开可读。无真人判断用时记录。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原作及介入</th>
+  <th>实测连通路线</th>
+  <th>前件移开后的回放</th>
+  <th>可编辑结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>xox，左侧亮纹，三点</td>
+  <td>27.828 px</td>
+  <td>616 个原遮挡像素与完整作者 SVG 逐通道相同</td>
+  <td>原生 <code>path2255</code> 改紫色填充，28,818 个静止像素变化超过 8 色阶。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/xox/edited.svgrig.json">工程<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/xox/edited.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/xox/edited.mp4">回放<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/xox/edited.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/xox/edited-reveal.png">局部对照<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/xox/edited-reveal.png</code></span></td>
+</tr>
+<tr>
+  <td>adam_lowe，之前漏检的第二处遮挡，三点</td>
+  <td>26.314 px</td>
+  <td>448 个原遮挡像素逐通道相同</td>
+  <td>原生渐变绘片 <code>path12691</code> 改填充后有 480 个静止像素变化超过 8 色阶。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/edited.svgrig.json">工程<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/edited.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/edited.mp4">回放<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/edited.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/edited-reveal.png">局部对照<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/edited-reveal.png</code></span></td>
+</tr>
+<tr>
+  <td>FEN，发纹间的透明开口，三点</td>
+  <td>22.728 px</td>
+  <td>812 个原遮挡像素逐通道相同</td>
+  <td>两个端点的原始 alpha 均为 0，界面保留透明判断。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/fen/reviewed.svgrig.json">工程<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/fen/reviewed.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/fen/reviewed.mp4">回放<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/fen/reviewed.mp4</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>三次回放分别检查了 49 个时间点、3 次倒跳与循环接点，三个导出的 MP4 均为 2 秒、24 fps、48 帧。两幅改色工程的默认画面以及移开前件后的原遮挡区域，都与独立作同样编辑的原 SVG 逐通道相同。当前选中的是已有源对象，xox 的 <code>path2255</code> 自身包含大片相连和分离的颜料，局部识别一条路线不赋予其独立图层身份。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/xox/checks.json">xox 数值<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/xox/checks.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/checks.json">adam_lowe 数值<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/schoolgirl/checks.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/manual-surface-span/replay/fen/checks.json">FEN 数值<small>原文路径</small><code>studio/examples/continuation-evidence/manual-surface-span/replay/fen/checks.json</code></span></p>
+<h2 id="s3">命令<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录运行。像素检查需要本地 Python、Playwright 和 Chrome，视频导出及检查需要 FFmpeg 和 ffprobe。测量文件使用新的输出路径。已有项目记录可离线查看。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs serve studio/examples/continuation-evidence/manual-surface-span/replay/xox/reviewed.svgrig.json 4173
+python -B -X utf8 studio/verify_native_surface_spans.py .out/span-registration
+python -B -X utf8 studio/test_surface_span_service.py .out/span-studio --video
+&#x27;[[461.6,445.6],[458.4,469.6],[461.6,420.0]]&#x27; | Set-Content -Encoding utf8NoBOM .out/span-points.json
+node studio/cli.mjs surface-span studio/examples/continuation-evidence/manual-surface-span/replay/xox/reviewed.svgrig.json .out/span-result.json --points .out/span-points.json --pixel-size 640</code></pre></section>
+<p>本地服务的 <code>structure.surfaceSpan</code> 接收 <code>points</code> 和 <code>pixelSize</code>，返回数据可用 <code>structure.spanReview</code> 的 <code>value</code>、<code>decision</code>、<code>note</code> 保存。更新已有记录时传 <code>id</code>，移除时传 <code>id</code> 和 <code>remove:true</code>。坐标使用静止原 SVG 的用户单位。对只有一张扁平图片、没有可单独揭开的源件，或者原件确实缺失的情况，目前保留待定。全自动发束配对仍按原先的独立成绩评价。<a href="studio--examples--continuation-evidence--semantic-contacts--README.html#top">全自动结果</a></p>
+</div><footer class="prevnext"><a href="../read/studio--examples--continuation-evidence--jza-holdout--README.html"><small>上一章</small>手挡住发丝时，两个可见端点是否来自同一笔</a><a href="../read/studio--examples--continuation-evidence--native-brush--README.html"><small>下一章</small>原生笔触跨遮挡配对</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">准确率与来源</a><a href="#s2" class="l2">真实编辑器与回放</a><a href="#s3" class="l2">命令</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

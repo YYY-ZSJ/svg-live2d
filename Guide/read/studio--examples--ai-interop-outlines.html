@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>升眉动作交接前，查清哪条路径会少动 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-interop-outlines.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>升眉动作交接前，查清哪条路径会少动</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-interop-outlines.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-interop-outlines.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">从仓库根目录复跑</a><a href="#s2" class="l2">取舍和复核</a></details><div class="prose"><p>在 <code>studio</code> 目录中，已知原生工程和动作名时只需先试算一次。下例把 <code>actor.json</code> 的 <code>lift</code> 片段导出目标设为 motion3，按绘片 <code>ink</code> 过滤提示。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;id&quot;:&quot;lift&quot;,&quot;requireClean&quot;:true}&#x27; | node cli.mjs asset plan-export actor.json motion3 --stdin issues ink</code></pre></section>
+<p><code>issues</code> 是全部提示数，<code>matched</code> 只统计命中关键词的提示。<code>ready:false</code> 时去掉最后的 <code>ink</code> 可以看其他原因。正式导出也要传 <code>requireClean:true</code>，有提示时不会创建文件。</p>
+<p>原创样例里的 <code>rise</code> 同时使根骨转动 10°，把 <code>ink</code> 第一段三次曲线的首个手柄从 y=11 移到 y=3。Spine 4.2 保留骨角，motion3 保留参数曲线。两者都无法从这些数据还原原生 SVG 控制点绑定。若收件人需要继续编辑该轮廓，请随附原生工程。单独的加权 Spine PathAttachment 与 Deform 仍按原方式往返。</p>
+<h2 id="s1">从仓库根目录复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>PowerShell 7.4 以上。示例会新建测试目录，重复运行请更换目录名。示例使用本仓库代码生成工程，无需外部模型或 SDK。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory .out/next/spine26/check-outline | Out-Null
+Push-Location .out/next/spine26/check-outline
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {eyebrow,linked} from &#x27;../../../../studio/test_interop_outline_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+for(const [id,s] of [[&#x27;ink&#x27;,eyebrow()],[&#x27;linked&#x27;,linked()]])
+  writeFileSync(id+&#x27;.json&#x27;,JSON.stringify(s.model),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+
+&#x27;{&quot;requireClean&quot;:true}&#x27; | node $cli asset plan-export ink.json spine --stdin issues ink
+&#x27;{&quot;id&quot;:&quot;lift&quot;,&quot;requireClean&quot;:true}&#x27; | node $cli asset plan-export ink.json motion3 --stdin issues rise
+&#x27;{&quot;id&quot;:&quot;away&quot;,&quot;requireClean&quot;:true}&#x27; | node $cli asset export ink.json motion3 look.motion3.json --stdin
+&#x27;{&quot;bake&quot;:{&quot;channels&quot;:[&quot;look&quot;],&quot;fps&quot;:10},&quot;requireClean&quot;:true}&#x27; | node $cli asset plan-export linked.json motion3 --stdin issues ink
+
+# 第五条应拒写。第六条单独验证允许有损时仍能取出两条骨动作。
+$PSNativeCommandUseErrorActionPreference = $false
+&#x27;{&quot;requireClean&quot;:true}&#x27; | node $cli asset export ink.json spine protected.spine.json --stdin
+$code = $LASTEXITCODE
+$PSNativeCommandUseErrorActionPreference = $true
+if ($code -eq 0 -or (Test-Path protected.spine.json)) { throw &#x27;严格模式未拒写&#x27; }
+node $cli asset export ink.json spine partial.spine.json
+Pop-Location</code></pre></section>
+<p>前三条先定位升眉问题，再只交接不影响轮廓的 <code>away</code> 视线片段。第四条预演更隐蔽的情形，<code>look</code> 经过 <code>aim</code>、<code>dial</code> 和控制骨滑块，取出原有 <code>mixed</code> 片段的 <code>rise</code>。临时烘焙片段恰好也叫 <code>mixed</code>。报告仍可通过 <code>ink</code> 或 <code>look</code> 找到联动。最后两条分别验证严格拒写和自愿接受损失后另存。原稿始终不变。</p>
+<h2 id="s2">取舍和复核<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>Spine 整模、cdi3、绑定快照与迁移 ZIP 按绘片和轮廓轴报告。ZIP 在 <code>display</code> 列一次，内部片段与预设不重复报告。</li>
+<li>单个 motion3、exp3、pose3、physics3 按所选通道筛查参数联动、滑块及摆链。报告描述丢失的绑定关系。具体姿势可能不发生位移，例如所选动作一直停在中立位。多条来源汇入同一轴时优先列直接命中，否则举出一条关联来源。</li>
+<li>在 <code>studio</code> 中执行 <code>node test_interop_outline.mjs</code>。另有可信本机 4.2 读取器时可选执行 <code>node interop-reader-outlines.mjs 本地路径/spine-core.js</code>。读取器交叉核对世界矩阵，手柄差值由原生姿态与未变形 SVG 原始坐标比较。未做像素等价承诺。</li>
+<li>六次 CLI 实测共输入 688 字节、168 tokens，输出 1349 字节、402 tokens。前三次分别为 349 字节、86 tokens 与 549 字节、166 tokens。逐条命令、计量方式及复核数字见 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-outline.json" target="_blank" rel="noopener">资产迁移证据</a>。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-help-visit.html"><small>上一章</small>一次查几个制作步骤</a><a href="../read/studio--examples--ai-latch.html"><small>下一章</small>在第 12 帧扣紧绶带，再把开合延后 10 毫秒</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从仓库根目录复跑</a><a href="#s2" class="l2">取舍和复核</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

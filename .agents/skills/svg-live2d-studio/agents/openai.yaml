@@ -1,0 +1,5 @@
+interface:
+  display_name: "SVG Live2D Studio"
+  short_description: "在本地套件选择合适的动画技能，试算局部改动、看校样和交付作品"
+  brand_color: "#FFB36B"
+  default_prompt: "用 $svg-live2d-studio 找到这份原稿适合的技能，建立副本，输出三帧校样并指出要先修的部位。"

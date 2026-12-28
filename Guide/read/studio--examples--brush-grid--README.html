@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只让手背随肩 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--brush-grid--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只让手背随肩</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/brush-grid/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/brush-grid/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">准备镜像全景</a><a href="#s2" class="l2">从成片点回手背</a><a href="#s3" class="l2">先试后存</a><a href="#s4" class="l2">复验</a></details><div class="prose"><blockquote>
+<p>接星时，让手背轻轻跟着肩走一点。袖口别塌、别裂，星核还沿原来的弧线飞。</p>
+</blockquote>
+<p>在<a href="studio--examples--artist-star-catch--README.html#top">《接住一颗星》</a>的 1.25 倍镜像副本上试刷。<code>hand</code> 原来整件跟随腕骨，掌背、腕轴、两爪和星核各有归属。先找准掌背，再把肩骨影响限制在手背一小片。</p>
+<h2 id="s1">准备镜像全景<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从<a href="studio--examples--transfer-seams--README.html#top">双袖迁移</a>第一条命令取得 <code>ink.json</code>，不用生成那一课的试件。以下在源码仓库根目录用 PowerShell 7 运行，用新文件名保留前稿。<a class="asset" href="../../Studio/source/studio/examples/brush-grid/prepare.mjs" download title="保存随包原件">试件脚本</a>沿用双袖画法，保留整幅原画的图层与绘序。先装 11 件蒙皮和持星约束，再迁入原片主轴，保持 4.8 秒循环。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/examples/brush-grid/prepare.mjs
+node studio/cli.mjs ai mirror.svg do bind.json --out rigged.json --brief
+node studio/cli.mjs ai rigged.json do play.json --out mirror.json --brief</code></pre></section>
+<h2 id="s2">从成片点回手背<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>原先在接住的第 156 帧选点，掌背被腕轴和星光挡住。改到星核腾空的第 120 帧。帧号和像素从零起算，以下取 1536 × 1536 画幅的像素中心。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai mirror.json pick &#x27;{&quot;frame&quot;:[120,60],&quot;pixels&quot;:[1536,1536],&quot;points&quot;:[[622,813],[633,797],[648,786],[666,780],[650,216],[644,860]],&quot;weights&quot;:true}&#x27;</code></pre></section>
+<p>前三个点依次命中 <code>glove</code>、<code>glove</code>、<code>palm</code>，都属于 <code>copy-hand</code>。第四点是钳爪，后两点是星核与腕轴，只用于核对。取前三个点回执中的 <code>stage</code>，按画布单位略作取整形成折线。像素点仅用于选取。给出 <code>at</code> 时，笔迹和半径都在这帧的画布上。省略 <code>at</code> 的 <code>path</code> 沿用静止材料局部坐标。</p>
+<h2 id="s3">先试后存<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai mirror.json do &#x27;{&quot;weights&quot;:{&quot;stroke&quot;:{&quot;id&quot;:&quot;hand&quot;,&quot;bone&quot;:&quot;copy-shoulder&quot;,&quot;at&quot;:2,&quot;grid&quot;:[10,8],&quot;path&quot;:[[167,208],[170.2,203.5],[174.5,200.3]],&quot;pressures&quot;:[0.35,1,0.2],&quot;radius&quot;:10,&quot;weight&quot;:0.025},&quot;strict&quot;:true,&quot;fps&quot;:60}}&#x27; --out unsafe.json --brief
+node studio/cli.mjs ai mirror.json do &#x27;{&quot;weights&quot;:{&quot;stroke&quot;:{&quot;id&quot;:&quot;hand&quot;,&quot;bone&quot;:&quot;copy-shoulder&quot;,&quot;at&quot;:2,&quot;grid&quot;:[10,8],&quot;path&quot;:[[167,208],[170.2,203.5],[174.5,200.3]],&quot;pressures&quot;:[0.35,1,0.2],&quot;radius&quot;:10,&quot;weight&quot;:0.008},&quot;strict&quot;:true,&quot;fps&quot;:60}}&#x27; --brief
+node studio/cli.mjs ai mirror.json do &#x27;{&quot;weights&quot;:{&quot;stroke&quot;:{&quot;id&quot;:&quot;hand&quot;,&quot;bone&quot;:&quot;copy-shoulder&quot;,&quot;at&quot;:2,&quot;grid&quot;:[10,8],&quot;path&quot;:[[167,208],[170.2,203.5],[174.5,200.3]],&quot;pressures&quot;:[0.35,1,0.2],&quot;radius&quot;:10,&quot;weight&quot;:0.008},&quot;strict&quot;:true,&quot;fps&quot;:60}}&#x27; --out hand.svgrig.json --html hand-edit.html --player hand.html --brief
+node studio/cli.mjs ai hand.svgrig.json weights &#x27;{&quot;id&quot;:&quot;hand&quot;,&quot;at&quot;:2,&quot;pick&quot;:[170.2,203.5],&quot;radius&quot;:10,&quot;bone&quot;:&quot;copy-shoulder&quot;}&#x27;</code></pre></section>
+<p>第一条是<strong>预期拒写</strong>。目标肩权重 <code>0.025</code> 在 2.58333 秒触及第 87 面的边向量限制，建议比例约 0.374。保留三点压力曲线，改目标权重为 <code>0.008</code>。第二条通过再保存。该笔全量采用，<code>share:1</code>，320 个时刻，最小面面积比约 0.751。保存是一次编辑。重新打开后点撤销，手掌恢复原刚性蒙皮。重做恢复网格与整笔。</p>
+<ul>
+<li>首次局部刷刚性件，显式指定 <code>stroke.grid:[列,行]</code>，每轴 1 到 32 格。仅对 <code>id</code> 指定的原刚性蒙皮建网，按可测局部绘片边界留出余量，逐点继承原骨混合，不重算骨距。已有网格去掉 <code>grid</code> 再刷。</li>
+<li>可在同笔设置 <code>weights.lock</code> 先锁点。要让两层都参与，用 <code>also</code> 列出已有网格的其他层。若这一笔只碰到旁件，建网请求拒写。遇到独立绑定子件、不可测边界、重复 ID 或原姿态需要防翻回推，也先解决原因。</li>
+<li>压力沿线段连续插值。控制点附近的材料会受三角面插值影响。笔迹外的顶点保留旧权重。第二个点在画布上复查得到约 0.5905% 肩权重，其余由腕骨承担。</li>
+<li>两骨各半、相对旋转 165° 的压缩对照中，初版试刷只改两个点，防翻却把网格其他位置最多推移 3.45。现在检查该新网格前后两次保护记录，0.5 秒即拒写。另有既有网格的保护介入时按各自网格区分。</li>
+</ul>
+<h2 id="s4">复验<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/examples/brush-grid/evidence.json" target="_blank" rel="noopener">实测记录</a>按 120 fps 分两段检查，加上动作边界共 608 个时刻。99 点中改了 16 点，另外 83 点与原腕骨解算位置的最大偏差约 1.27 × 10⁻¹³ 个画布单位。最大改变量 1.8224 出现在 2.59167 秒屈肘约 −127.33° 时。七根骨的世界矩阵逐项相同，13 对袖口胶合点的最大间隙为零，没有翻面和未解决的面积不足。</p>
+<p>关闭 GPU，在本机离线浏览器比较 1000 × 1000 全景。10 个姿态都看得到手部改变。单独隐藏 <code>hand</code> 后，同一时刻的 PNG 逐字节相同。加入极端压缩保护后复拍，前后两轮 40 张 PNG 逐张相同。两轮都从镜像编辑页下载工程、撤销、重做并从下载文件重开。</p>
+<p>另给父组加反射、错切、非等比变换和肩肘混合绑定。6 个时刻的加网未刷画面与原姿态完全相同，完成同笔后与无父组的版本累计 10 个像素有单通道差 1，轮廓不变。</p>
+<p>最终复跑的同名保存，<code>weights.stroke.grid</code> 输入 115、输出 138 个词元，显式写出 <code>skin.auto</code> 输入 184、输出 131 个词元。两者的原画、绑定与动画相同，含历史的工程分别为 96,877 和 109,398 字节。带双 HTML 的那次另计 128 入、138 出。记录按 <code>verify_cli_cost.py --tokens</code>、<code>o200k_base</code> 统计。探索、看片和正式复跑分列，准备脚本、图像与独立测试未计入 CLI。</p>
+<p>可用 <code>node --test studio/test_ai_weight_grid.mjs</code> 复核不同尺度双层同刷、压感、上锁、拒写和撤销。笔刷羽化与局部锁定的操作思路可参照 <span class="external" title="外部资料，网址见原文">Spine 权重工具</span>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--batch-motion-proof.html"><small>上一章</small>怎样确认 30 个角色持续运动</a><a href="../read/studio--examples--contact-evidence--README.html"><small>下一章</small>肩带夹点与交叉腿的动作归属</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">准备镜像全景</a><a href="#s2" class="l2">从成片点回手背</a><a href="#s3" class="l2">先试后存</a><a href="#s4" class="l2">复验</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

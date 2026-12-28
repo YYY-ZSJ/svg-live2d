@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从一条路径拆出绘片，再做单眼眨眼 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-drawing.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>从一条路径拆出绘片，再做单眼眨眼</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-drawing.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-drawing.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">找到切口</a><a href="#s2" class="l2">补画后同批绑定</a><a href="#s3" class="l2">让坏拆片在写入前停下来</a><a href="#s4" class="l2">只给缺少上睫的眼窗生成笔画</a></details><div class="prose"><p>先观察原画中哪些墨色连成一片、哪些是留空的孔，确认转头和抬翼时需要补出的遮挡面。Studio 可以给出段号、两套坐标、重合关系和成品差异。绘片的含义、补线走向和动作意图由制作者判断。</p>
+<h2 id="s1">找到切口<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用短词取当前命令。换成自己工程中的名字和坐标。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help --find &quot;拆片+按段号截取+查内孔+生成眼线+单眼眨眼&quot;
+&#x27;{&quot;ids&quot;:[&quot;body&quot;,&quot;wing&quot;],&quot;contours&quot;:true}&#x27; | node studio/cli.mjs ai work.json find -
+&#x27;{&quot;contours&quot;:&quot;body&quot;,&quot;nested&quot;:true}&#x27; | node studio/cli.mjs ai work.json find -
+&#x27;{&quot;contours&quot;:&quot;body&quot;,&quot;segments&quot;:[4,9]}&#x27; | node studio/cli.mjs ai work.json find -</code></pre></section>
+<p>多件用 <code>ids</code> 加 <code>contours:true</code>，按输入顺序列出每条路径的轮廓号、首末绘制段、是否显式 Z 闭合及原画包围盒。<code>firstDraw</code> 和 <code>lastDraw</code> 排除 M、Z。开放轮廓只能查看，不能按闭合段切出。一次可查 1–20 条路径，默认返回 8 行，每页最多 24 行。用 <code>next</code> 作下一次 <code>cursor</code>。</p>
+<p>单件 <code>contours:&quot;body&quot;</code> 的 <code>start</code>、<code>end</code> 保留原始范围，包含原有 M、Z。<code>contours</code> 返回的子路径号与段号是两种编号。<code>nested</code> 给出包含候选，反向绕行只是线索。用眼窗、重叠实色和背景留白辨明用途。重新查到 <code>revision</code> 后再修改。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原画结构</th>
+  <th><code>do</code> 请求中的一种操作</th>
+  <th>注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一条 path 含几块独立实色</td>
+  <td><code>{&quot;revision&quot;:0,&quot;separate&quot;:[{&quot;id&quot;:&quot;ink&quot;,&quot;newId&quot;:&quot;feather&quot;,&quot;contour&quot;:0}]}</code></td>
+  <td>新件放在原件同一层级。拆出其中一块后原件至少留一条子路径</td>
+</tr>
+<tr>
+  <td>一条轮廓只切连续几段</td>
+  <td><code>{&quot;revision&quot;:0,&quot;separate&quot;:[{&quot;id&quot;:&quot;body&quot;,&quot;newId&quot;:&quot;head&quot;,&quot;segments&quot;:[4,9],&quot;space&quot;:&quot;svg&quot;,&quot;join&quot;:[24,35,62,35],&quot;back&quot;:[62,44,24,44]}]}</code></td>
+  <td><code>segments</code> 首尾都算，不能跨 M、Z。<code>join</code> 从段首到段尾修原件，<code>back</code> 从段尾回到段首收新件</td>
+</tr>
+</tbody>
+</table></div>
+<p>两处连接各填三次曲线的两个控制点，直线用 <code>&quot;line&quot;</code>。不写 <code>back</code> 会沿 <code>join</code> 反向走。默认填绘片局部坐标，<code>space:&quot;svg&quot;</code> 用原画坐标。原件和新件可保持不同的回接弧，为转动留出重叠。驱动前再做编组和装骨。原件改了路径后，再切同一件要重查段号。</p>
+<p>原有局部绑定和网格会先做兼容检查。能复用的整片骨权重会复制，可共用的网格会连接到同一主网格。已绑定轮廓键、补片管理或无法安全拆开的其他直接绑定会返回原因。先用副本确认原稿，再选择上移到父组、重绑或改切口。</p>
+<h2 id="s2">补画后同批绑定<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 <code>node studio/cli.mjs ai help svg draw</code> 取一条可直接在 <code>studio/examples/ai-arm.svgrig.json</code> 试算的请求。先挂一根绳，再让下端的短穗从原姿势摆动 12 度。试算后再决定是否另存。</p>
+<p><code>identify</code> 给匿名件命名，<code>separate</code> 按已查的原稿轮廓拆片，顶层 <code>create</code> 依次补画，随后才执行 <code>groups</code>、<code>head</code> 和 <code>rig</code>。<code>create</code> 的元素用 <code>id</code>、<code>tag</code>、<code>attrs</code>，需要时加 <code>parent</code>、<code>before</code> 或 <code>text</code>。原生 <code>ops</code> 仍在 <code>rig</code> 之后执行，适合顺序依赖原生操作的请求。新件也要装骨时，把创建行移到顶层 <code>create</code>，去掉每行的 <code>op</code>。无需把其他命令搬到另一批。</p>
+<p><code>rig</code> 的骨根和骨尖取原画坐标。局部 <code>angle</code> 取决于父骨方向，向下的父骨下，水平向右的子骨静止角是 −90°。只需相对摆动时用 <code>dAngle</code>。关键形 <code>form.set</code> 的 <code>pivot</code> 在绘片局部，带缩放或平移的组先换算支点。</p>
+<h2 id="s3">让坏拆片在写入前停下来<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>直接由 <code>use</code> 引用的原路径在拆开后会少一片。只匹配旧件的部分 CSS 规则也会让新件变色。遇到这类依赖会指到具体的 <code>separate[i]</code>。可把复用关系放到两件共有的父组，确立两件相同的样式，再做实际渲染检查。静态检查无法还原所有选择器和浏览器环境。</p>
+<p>对应该保持静止画面的任务，先设 <code>--audit</code> 为下面内容，加 <code>--sheet</code>、<code>--report</code> 看改动位置。局部图用 <code>region</code> 指定。已有动画还要抽查运动包络和遮挡。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;frames&quot;:[0,0],&quot;fps&quot;:60,&quot;change&quot;:{&quot;maxPixels&quot;:0,&quot;pixels&quot;:[240,120]}}</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/test_ai_drawing_proof.py" download title="保存随包原件">真实浏览器练习</a>以一条 evenodd 复合路径测试。抽出内孔会把 40 × 40 像素的空白填满。<code>change-excess</code> 阻止输出，报告定位在 <code>[40,40,40,40]</code>。抽出旁边的实色块则通过，同一文件重新加载后可以撤销和重做。描边、半透明边缘、对象包围盒渐变和重叠填色都可能在拆片时改变观感。先看图，再决定业务上是否容许差异。</p>
+<h2 id="s4">只给缺少上睫的眼窗生成笔画<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;head&quot;: {
+    &quot;eyes&quot;: {
+      &quot;L&quot;: {&quot;white&quot;:&quot;whiteL&quot;,&quot;iris&quot;:&quot;irisL&quot;,&quot;blink&quot;:&quot;blinkL&quot;,&quot;lash&quot;:{&quot;id&quot;:&quot;edgeL&quot;,&quot;stroke&quot;:&quot;#31102d&quot;,&quot;width&quot;:5}},
+      &quot;R&quot;: {&quot;white&quot;:&quot;whiteR&quot;,&quot;iris&quot;:&quot;irisR&quot;,&quot;blink&quot;:&quot;blinkR&quot;,&quot;lash&quot;:{&quot;id&quot;:&quot;edgeR&quot;,&quot;stroke&quot;:&quot;#31102d&quot;,&quot;width&quot;:5}}
+    }
+  },
+  &quot;keys&quot;: {&quot;params&quot;:{&quot;blinkL&quot;:[[0,0],[0.5,1],[1,0]]}}
+}</code></pre></section>
+<ul>
+<li>眼窗支持 <code>path</code>、<code>ellipse</code> 和 <code>circle</code>。左右眼指定不同的参数名可独立闭合，省略时共用 <code>blink</code>。使用原稿时按实际情况填上高光 <code>light</code>、厚边 <code>rim</code>、下睫 <code>lower</code> 等绘片。</li>
+<li><code>lash</code> 从眼窗上缘采样，用新建的描边路径和可编辑的形变键移动中线，避免全闭时把笔画压扁。默认在眼白、虹膜、高光之上，遇到前景可用 <code>before</code> 指定同级 ID。要转头时把眼窗、虹膜和睫线放在同一个具名眼组下，驱动整组。眼窗已有独立变形或动态轮廓时请另画和校准。改了眼窗形状也要重查睫线。若 CSS 管理路径或坐标，先把几何落实成 SVG 属性。闭合线偏出时工具会重选上缘采样，仍无解时请手工定锚。已有轮廓键与新睫线重名会终止这一批，换一个 <code>lash.id</code> 后重试。</li>
+<li>有手绘上睫的原稿使用 <code>upper</code>，不要同时给同一眼设置 <code>lash</code>。手绘睫线在深闭时需要另查厚度、翻转和接替，见<a href="studio--examples--portrait-turn--eyelashes.html#top">睫线校验</a>。<code>ai help head wink</code> 的例子适用于 <code>examples/face-plan.svg</code>。</li>
+<li>通过 <code>--audit</code> 的 <code>watch</code> 检查两条线在原图中的实际贡献。门槛随取景和分辨率调整。对比半闭左右和全闭附近一到两帧，再看眼角、眼白和瞳孔是否露出。<code>watch</code> 只用来定位异常，线型和闭眼节奏要靠校样确认。</li>
+</ul>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;frames&quot;:[0,60],&quot;fps&quot;:60,&quot;watch&quot;:{&quot;ids&quot;:[&quot;edgeL&quot;,&quot;edgeR&quot;],&quot;pixels&quot;:[480,240],&quot;minPixels&quot;:10}}</code></pre></section>
+<p>可在 <code>studio</code> 内运行 <code>python -B -X utf8 -m unittest test_ai_drawing_proof</code>，并用 <code>node --test test_ai_separate.mjs test_face_lash.mjs</code> 核对原生路径、撤销与错误定位。完整实作见<a href="studio--examples--artist-catch28--README.html#top">夜空接星</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-cubism-shared-blink.html"><small>上一章</small>共用眨眼轴，只返修右眼</a><a href="../read/studio--examples--ai-dynamics-bridge.html"><small>下一章</small>跳过活动中节，局部烘焙反折长穗</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">找到切口</a><a href="#s2" class="l2">补画后同批绑定</a><a href="#s3" class="l2">让坏拆片在写入前停下来</a><a href="#s4" class="l2">只给缺少上睫的眼窗生成笔画</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

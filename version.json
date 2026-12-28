@@ -1,0 +1,8 @@
+{
+  "browser": "index.html",
+  "name": "SVG Live2D Studio",
+  "platform": "web",
+  "repository": "https://github.com/YYY-ZSJ/svg-live2d",
+  "showcase": "index.html#showcase",
+  "version": "0.2.0"
+}

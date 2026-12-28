@@ -1,0 +1,20 @@
+{
+  "performance": {
+    "repair": {
+      "from": 3.3017,
+      "to": 3.6354,
+      "channels": [
+        "yaw"
+      ],
+      "drivePendulums": false
+    }
+  },
+  "expect": [
+    {
+      "at": 3.46855,
+      "values": {
+        "yaw": 0.4178401616819322
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "失跟与发梢",
+  "width": 1200,
+  "height": 390,
+  "fps": 60,
+  "models": {
+    "take": "take.svgrig.json",
+    "fixed": "fixed.svgrig.json"
+  },
+  "shots": [
+    {
+      "name": "听到声音",
+      "frames": 120,
+      "actors": [
+        {
+          "model": "take",
+          "name": "原录制",
+          "x": 200,
+          "y": 195,
+          "scale": 1,
+          "volume": 0,
+          "loop": false,
+          "offset": 2.6
+        },
+        {
+          "model": "fixed",
+          "name": "桥接转头",
+          "x": 600,
+          "y": 195,
+          "scale": 1,
+          "volume": 0,
+          "loop": false,
+          "offset": 2.6,
+          "clip": "repair",
+          "overlay": {
+            "start": 3.3017,
+            "end": 3.6354
+          }
+        },
+        {
+          "model": "fixed",
+          "name": "桥接转头并保留发梢",
+          "x": 1000,
+          "y": 195,
+          "scale": 1,
+          "volume": 0,
+          "loop": false,
+          "offset": 2.6,
+          "clip": "repair",
+          "overlay": {
+            "start": 3.3017,
+            "end": 3.6354,
+            "drivePendulums": false
+          }
+        }
+      ]
+    }
+  ],
+  "focus": {
+    "shot": 0,
+    "actor": 2,
+    "frame": 52,
+    "parameters": [
+      "yaw",
+      "hair1",
+      "hair2",
+      "hair3"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "head": {"turn":true,"roll":"portrait","eyes":true,"gaze":true,"mouth":"mouth"},
+  "cues": [
+    {"id":"listen","at":0.46,"in":0.22,"hold":0.45,"out":0.3,"face":{"yaw":-0.46,"roll":-0.23}},
+    {"id":"blink","at":1.02,"face":{"blink":1}},
+    {"id":"greet","at":1.56,"in":0.4,"hold":0.72,"out":0.58,"face":{"yaw":0.58,"roll":0.32}},
+    {"id":"mew","at":1.88,"in":0.18,"hold":0.09,"out":0.23,"face":{"mouth":0.75}},
+    {"id":"reply","at":2.4,"in":0.2,"hold":0.17,"out":0.26,"face":{"mouth":0.46}},
+    {"id":"settle","at":3.03,"in":0.11,"hold":0.04,"out":0.18,"face":{"blink":1}}
+  ],
+  "ops": [{"op":"project.set","title":"巡夜猫 · 回应"}],
+  "times": [0,0.46,1.02,1.56,1.88,2.4,3.03,3.9]
+}

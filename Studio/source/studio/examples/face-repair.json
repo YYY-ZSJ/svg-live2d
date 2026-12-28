@@ -1,0 +1,4 @@
+{
+  "performance":{"repair":{"from":0.2,"to":0.55,"channels":["yaw","blink"]}},
+  "expect":[{"at":0.35,"values":{"yaw":0.35,"blink":0,"open":0.91}},{"at":1,"values":{"blink":1}}]
+}

@@ -1,0 +1,100 @@
+{
+  "encoder": "o200k_base",
+  "reference": "hotta, A Girl Dancing / 321883",
+  "source": "Working model with nine controls and a shared parent binding",
+  "calls": [
+    {
+      "region": [
+        452,
+        257,
+        51,
+        43
+      ],
+      "limit": 12,
+      "matches": 14,
+      "returned": 12,
+      "before": {
+        "op": "ai",
+        "inputBytes": 118,
+        "outputBytes": 5573,
+        "inputTokens": 43,
+        "outputTokens": 1910,
+        "rawSVGPaths": 0
+      },
+      "after": {
+        "op": "ai",
+        "inputBytes": 123,
+        "outputBytes": 1478,
+        "inputTokens": 43,
+        "outputTokens": 563,
+        "rawSVGPaths": 0
+      },
+      "columns": [
+        "id",
+        "declared",
+        "region"
+      ],
+      "common": [
+        "kind",
+        "tag",
+        "depth",
+        "parent",
+        "bindings",
+        "bindingCount"
+      ]
+    },
+    {
+      "region": [
+        184,
+        694,
+        17,
+        40
+      ],
+      "limit": 8,
+      "matches": 10,
+      "returned": 8,
+      "before": {
+        "op": "ai",
+        "inputBytes": 117,
+        "outputBytes": 3728,
+        "inputTokens": 43,
+        "outputTokens": 1277,
+        "rawSVGPaths": 0
+      },
+      "after": {
+        "op": "ai",
+        "inputBytes": 122,
+        "outputBytes": 1129,
+        "inputTokens": 43,
+        "outputTokens": 422,
+        "rawSVGPaths": 0
+      },
+      "columns": [
+        "id",
+        "declared",
+        "region"
+      ],
+      "common": [
+        "kind",
+        "tag",
+        "depth",
+        "parent",
+        "bindings",
+        "bindingCount"
+      ]
+    }
+  ],
+  "before": {
+    "inputBytes": 235,
+    "outputBytes": 9301,
+    "inputTokens": 86,
+    "outputTokens": 3187
+  },
+  "after": {
+    "inputBytes": 245,
+    "outputBytes": 2607,
+    "inputTokens": 86,
+    "outputTokens": 985
+  },
+  "sameDetails": true
+}

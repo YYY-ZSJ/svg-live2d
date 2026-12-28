@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>蓝发与黄衣领的曲线遮挡 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--material-order-evidence--curved-collar--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>蓝发与黄衣领的曲线遮挡</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/material-order-evidence/curved-collar/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/material-order-evidence/curved-collar/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>在原作中，蓝发束压在黄色衣领前。实时编辑器在未确认材质的原图上测到这一方向；制作人核对了这处材质和两个源绘片，并指定一个可编辑的父局部曲线及其生效范围。这个动作演示的是创作者改变绘序。单张静止原图只能提供原姿依据。<span class="external" title="外部资料，网址见原文">原作、作者与许可</span></p>
+<p>打开工程后播放两秒循环，或将 <code>collar</code> 从 0 调到 1。前后两件是同一父组里相隔 172 个绘图元素的原生路径。裁剪资源 <code>collar-window</code> 中的曲线 <code>collar-edge</code> 可以继续改节点。实际编辑器完成了深度测量、局部复核、草案预览、正式绑定、撤销重做、固定尺寸采样、保存和重开。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/editable.svgrig.json">可编辑工程<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/editable.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/comparison.mp4">两秒同条件回放<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/comparison.mp4</code></span></p>
+<p>回放从左到右为旧版、独立原图参照、当前版本。三个画面使用同一原稿、相机、运动与 528 × 640 输出，24 fps。独立参照直接交换原 SVG 中的两条路径，在原曲线的覆盖像素内合成。除两秒 49 个姿态，还从前向后、向前和返回起点检查三次跳转。局部图的两行分别为衣领与其外的眼睛。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/details.png">放大局部<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/details.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/checks.json">逐帧测量<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/checks.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>渲染条件</th>
+  <th class="numeric">峰值预乘通道差（满量程 255）</th>
+  <th class="numeric">单帧差大于 8 的像素峰值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>旧局部组内遮罩</td>
+  <td class="numeric">68</td>
+  <td class="numeric">7,756</td>
+</tr>
+<tr>
+  <td>全画幅原生矢量合成，无固定尺寸采样</td>
+  <td class="numeric">10</td>
+  <td class="numeric">2</td>
+</tr>
+<tr>
+  <td>全画幅合成，使用固定尺寸曲线采样</td>
+  <td class="numeric">2</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>单独打开当前导出的峰值 SVG，使用固定尺寸采样</td>
+  <td class="numeric">2</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧版有 7,605 个超差像素在曲线外。新的绘序直接复用当前已变形的几何与材质；在输出画布中完成合成，静止帧与原图逐像素一致。固定尺寸采样由浏览器独立渲染原稿裁剪路径并存成覆盖行，未采集角色颜色。改动源稿、父级姿态或相机后回到矢量绘制；改变设备像素比也会停用旧采样。矢量模式的两个超差边缘像素仍计入记录。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/comparison.json">同源码归档的对照<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/comparison.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/before.json">修复前逐帧记录<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/before.json</code></span></p>
+<p>另用三层真实半透明 SVG 材质、移动的中间层、CSS 渐变和有孔曲线测 49 个姿态。姿态峰值改变 4,105 个像素，曲线外和孔内合计有 1,514 个绘序不同的原画像素受到保护。原图节点编辑和父级移动均使旧采样失效。专项动作的峰值差为 2/255。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/curved-collar/translucent.json">半透明夹具结果<small>原文路径</small><code>studio/examples/material-order-evidence/curved-collar/translucent.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs pack studio/examples/material-order-evidence/curved-collar/editable.svgrig.json 衣领播放器.html player
+python -B -X utf8 studio/test_reviewed_order.py ./衣领复现
+python -B -X utf8 studio/replay_reviewed_order.py ./衣领复现
+python -B -X utf8 studio/test_crossing_span.py ./三层半透明.json</code></pre></section>
+<p>复核第一条曲线的全流程需要本机已有的动漫解析与深度权重。已保存工程、回放与独立 SVG 输出可离线使用。复现旧版对照需要包含 Git 提交 <code>e654457</code> 的源码检出和 FFmpeg。原画作者 Niabot，本例的图像、局部修改、派生工程和回放沿用 <span class="external" title="外部资料，网址见原文">CC BY-SA 3.0</span>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--material-order-evidence--README.html"><small>上一章</small>同材质绘图临时移除后的可见遮挡</a><a href="../read/studio--examples--material-order-evidence--gradient-planes--README.html"><small>下一章</small>原生绘片覆盖与原画拾取</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

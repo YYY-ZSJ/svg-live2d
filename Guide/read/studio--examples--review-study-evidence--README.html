@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>局部修正的计时与独立画面验收 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--review-study-evidence--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>局部修正的计时与独立画面验收</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/review-study-evidence/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/review-study-evidence/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">换片与改轴的回归</a></details><div class="prose"><p><span class="historic" tabindex="0" title="studio/examples/review-study-evidence/operator-kit.zip">下载五作者作业包<small>原文路径</small><code>studio/examples/review-study-evidence/operator-kit.zip</code></span>，解压后用桌面 Chrome 打开 <code>editor.html</code>。参照<a href="studio--review-study.html#top">操作与计分</a>选择登记作业，将推理和修正纳入同一个计时区间。作业包给出原画、目标区域与动作，不附参考绑定。P01、P02、P03 是预留代号。</p>
+<p>自动化浏览器实际完成了一次 Allorge 鞋面的基线作业，从空绑定工程计时、读取推理输出，下载最终工程及日志。局部误差面积峰值 9.115%，超过预登记的 1%；完整参考自身 49 帧误差为零。操作者结束按钮只记录提交，作品另由帧评分判定。登记的真人配对结果为零，修正工时收益尚无数据。<span class="historic" tabindex="0" title="studio/examples/review-study-evidence/log.json">计时原始记录<small>原文路径</small><code>studio/examples/review-study-evidence/log.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/review-study-evidence/inference.json">推理回执<small>原文路径</small><code>studio/examples/review-study-evidence/inference.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/review-study-evidence/quality.json">49 帧评分<small>原文路径</small><code>studio/examples/review-study-evidence/quality.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/review-study-evidence/reference-control.json">独立正对照<small>原文路径</small><code>studio/examples/review-study-evidence/reference-control.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/review-study-evidence/collection.json">收集状态<small>原文路径</small><code>studio/examples/review-study-evidence/collection.json</code></span></p>
+<h2 id="s1">换片与改轴的回归<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="studio--structure.html#s4">离线图上选片与换轴</a> · <span class="historic" tabindex="0" title="studio/examples/review-study-evidence/pin-results.json">四组各 49 帧的原始数值<small>原文路径</small><code>studio/examples/review-study-evidence/pin-results.json</code></span> · <a href="studio--examples--holdout--cohort-5--README.html#top">原图出处及许可</a> · <span class="historic" tabindex="0" title="studio/examples/holdout/cohort-5/first-pass/editable-projects.zip">原始 A/B/C 工程<small>原文路径</small><code>studio/examples/holdout/cohort-5/first-pass/editable-projects.zip</code></span></p>
+<p>从原来留存的 C 工程开始，各做四次独立对照，统一用 B 工程评分。第一列是旧的材料投票，第二列把目标改为已登记的正确绘片并使用它的默认范围轴，第三列给原选择使用参考轴。第四列由 Playwright 在离线编辑器点击登记的可见点，聚焦后从登记的支点拖到骨端，再试摆、提交、保存、撤销和重做。五次都保留原稿及原参数轨，每次提交只增一条历史。表内是 49 帧中局部误差面积的峰值，按预乘通道最大差超过 8/255 计入。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>作者与动作</th>
+  <th class="numeric">原自动结果</th>
+  <th class="numeric">只换片</th>
+  <th class="numeric">只改轴</th>
+  <th class="numeric">点选并拖轴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lionel Allorge · 鞋面</td>
+  <td class="numeric">9.1154%</td>
+  <td class="numeric">4.8073%</td>
+  <td class="numeric">9.8195%</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>bogdan · 平板外壳</td>
+  <td class="numeric">7.9196%</td>
+  <td class="numeric">11.0934%</td>
+  <td class="numeric">7.9939%</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>Niabot · 和服袖端</td>
+  <td class="numeric">4.6355%</td>
+  <td class="numeric">4.6355%</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>seyer8 · 外发轮廓</td>
+  <td class="numeric">8.1163%</td>
+  <td class="numeric">5.8992%</td>
+  <td class="numeric">8.0299%</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>stilg4r · 围巾垂端</td>
+  <td class="numeric">12.9220%</td>
+  <td class="numeric">5.9031%</td>
+  <td class="numeric">12.9097%</td>
+  <td class="numeric">0.0022%</td>
+</tr>
+</tbody>
+</table></div>
+<p>原自动 0/5、只换片 0/5、只改轴 1/5、点选并拖轴 5/5 通过<a href="studio--review-study.html#top">局部动作要求</a>。最后一组按作者顺序，全图峰值为 0、4、1、0、31 个通道级。围巾在第 34、38 帧各有 4 个像素超过 8 级。五幅画在指定区域外都没有超差像素，中性姿态和循环首尾完全一致。原稿可见点和轴均已知，结果只反映工具和回放精度。没有新增真人作业，也没有测遮挡后真实几何。</p>
+<p>在仓库根用 <code>python -B -X utf8 studio/verify_pin_bindings.py ./pin-check</code> 写入新目录。可编辑的交互结果位于各自作者目录的 <code>drag.json</code>。两份署名相同方式共享的原作继续按各自许可使用。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--profile-view--README.html"><small>上一章</small>银铃信使的额外视角</a><a href="../read/studio--examples--scene-instance--README.html"><small>下一章</small>从影片帧重开一次出场</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">换片与改轴的回归</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

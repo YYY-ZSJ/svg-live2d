@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "sourceRevision": 1,
+  "sourceHash": "cfb0d52db47e6cbd559803890011eafdae0393466045fb1990b82df6c9ef4988",
+  "inputSha256": "3dcbed7b8a6a6ec7389983755c7bd150dba814215acf208a69837b3dbd05972c",
+  "rule": {
+    "id": "skirt-thigh-contact",
+    "front": "skirt",
+    "back": "leg_front",
+    "material": "native-path-342",
+    "evidence": "工作区沿裙边确认记录：此段裙边位于前侧大腿之前，原画腿上的爱心由大腿承载。观察下面圈定的局部。",
+    "roi": [
+      [
+        538,
+        989
+      ],
+      [
+        580,
+        1005
+      ],
+      [
+        622,
+        1026
+      ],
+      [
+        677,
+        1058
+      ],
+      [
+        683,
+        1086
+      ],
+      [
+        652,
+        1082
+      ],
+      [
+        594,
+        1049
+      ],
+      [
+        540,
+        1020
+      ]
+    ],
+    "times": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4
+    ],
+    "resolution": 160
+  },
+  "referencePose": {
+    "yaw": 0,
+    "pitch": 0,
+    "roll": 0,
+    "blink": 0,
+    "sway": 0,
+    "gesture": 0,
+    "hem": 0,
+    "thigh": 0
+  },
+  "samples": [
+    {
+      "time": 0,
+      "complete": 0,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 0.5,
+      "complete": 0,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 1,
+      "complete": 0,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 1.5,
+      "complete": 0,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 2,
+      "complete": 0,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 2.5,
+      "complete": 1068,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 3,
+      "complete": 1528,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 3.5,
+      "complete": 1068,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    },
+    {
+      "time": 4,
+      "complete": 0,
+      "missing": 0,
+      "otherForeground": 0,
+      "maskedGeometry": 0,
+      "partial": 0
+    }
+  ],
+  "grid": {
+    "width": 160,
+    "height": 108,
+    "unitsPerPixel": 0.90625
+  },
+  "missingUnion": 0,
+  "unsupported": 0,
+  "proposal": null
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>第二次审核前 · 绘制分层 SVG · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--02_绘制分层SVG.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>第二次审核前 · 绘制分层 SVG</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/02_%E7%BB%98%E5%88%B6%E5%88%86%E5%B1%82SVG.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/02_绘制分层SVG.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">画法（上次成功的做法）</a><a href="#s2" class="l2">遮挡面怎么补</a><a href="#s3" class="l2">新建模板稿的文件规格</a></details><div class="prose"><h2 id="s1">画法（上次成功的做法）<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>可以用 Python 按部件生成 SVG 片段再组装。对照带坐标网格的放大原图取点，用三次贝塞尔还原弧线，保留实际尖角和不对称处。按原图分别取底色、阴影、高光和线条色。复杂表面用可见蒙版限定密集采样范围，保留独立的轮廓和材质组。</li>
+<li>每个部件画完，渲染出来和原图同一区域并排对比。外形或镶边位置对不上时先改路径。沿发流、布褶与金属折面分别画出高光和暗部，直接从 SVG 四倍渲染眼角与发梢，查看尖端和切线。<a href="svg-live2d--references--05_按原画还原材质.html#top">矢量材质与部件验收</a></li>
+<li><code>4_被遮挡区域.png</code> 用来找接触位置。保留后方已有路径，原图可见处先画准。需要试摆时先建立测试绑定。</li>
+<li>布料纹理可以用 <code>&lt;pattern&gt;</code>（引擎会让它跟着动）；渐变用 objectBoundingBox 或 userSpaceOnUse 都可以（引擎会搬动 userSpace 渐变的锚点）。</li>
+</ul>
+<h2 id="s2">遮挡面怎么补<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>先按<a href="svg-live2d--references--06_动作范围与补画.html#top">六步排查与极限试摆</a>定位每个后件真实缺失的区域。仅在这些局部沿两侧轮廓、明暗和反光接续，保留必要的接缝叠压。爪趾之间、翼骨与身体之间原有的透空要保留。<span class="external" title="外部资料，网址见原文">Live2D 官方插图加工教程</span></p>
+<p><strong>用户选择用生图作参考时</strong>，按以下方法处理难以从原图判断的局部。</p>
+<ol>
+<li>取一张带周围结构的原图局部，记录它在原画上的位置。给生图工具原图，指明要移开的前件、露出的底面、应保留的边界和光向。每次聚焦一个遮挡关系。多格参考图也要逐格说明对象。</li>
+<li>例如补龙爪下的躯甲时，可以这样描述「保持原图视角、比例和紫甲受光。移开画面左下的前爪，露出掌下的后躯甲。沿左右可见的甲片边缘接出亮边，保留甲片和腹部之间的透空。」保留局部参考和对应的原图坐标，便于返修。</li>
+<li>用遮挡两侧的可见锚点将生成参考对回原图，检查轮廓、透视、材质和真正的空隙。仅采用原图缺失、且能接上周围结构的部分。参考走形时，缩小补画范围或沿原图边缘手工接续。</li>
+<li>把采纳的底面画成闭合 SVG 路径，用原生渐变、墨线和高光续上材质。可见处始终按原画取色。将补画放进真正拥有这块表面的图层，例如披风后面露出的翼骨归龙翼，掌面归爪，颌铰链按与头颌的连接关系分层。生成图留在拆分参考目录，矢量母版的笔画和填色均可编辑。</li>
+</ol>
+<p>把前件遮住的部分先标为推定，再按实际动作确认是否显露。参照<a href="svg-live2d--references--甘多拉图例.html#s2">补画参考的用法</a>和<a href="svg-live2d--references--甘多拉图例.html#s4">同一姿势的前后复核</a>，分开检查轮廓延伸、窄亮边和需要保留的透空。</p>
+<p>补完后隐藏前件单看底层，再把前件放回原位并向预期运动的两端错开。检查底面是否接得上、原有透空是否还在，以及前件的轮廓是否在底层留下重影。准备旋转的法阵可单独在几个角度静态预览，核对环纹是否完整、粉色光晕中是否残留武器墨线。将能看清补画的局部随 <a href="svg-live2d--references--03_审核.html#top">SVG 审核包</a> 交付。</p>
+<h2 id="s3">新建模板稿的文件规格<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>已有 Studio 工程保留源路径、稳定 ID、嵌套变换与原有外观关系。以下命名和坐标约定用于新建模板稿。</p>
+<ol>
+<li>画布和原图同尺寸，<code>viewBox=&quot;0 0 W H&quot;</code>，背景透明；所有部件位置大小与原图一致。</li>
+<li>顶层只有 <code>&lt;title&gt;</code>、<code>&lt;desc&gt;</code>、<code>&lt;defs&gt;</code> 和图层 <code>&lt;g&gt;</code>。为部件设置 <code>&lt;g id=&quot;英文&quot; inkscape:label=&quot;中文&quot;&gt;</code>，按原画的前后关系排列。局部穿插可拆成多个随同一部件运动的绘片。</li>
+<li><strong>不要用 transform</strong>，路径直接写最终坐标；不要嵌位图 <code>&lt;image&gt;</code>。</li>
+<li>底色、阴影、高光、纹理和线稿分别保留可编辑路径和原生样式。渐变、纯矢量图案及墨线按实际复杂度绘制，避免为了压缩文件丢掉原画细节。</li>
+<li>按实测行程保留底面和必要接缝。禁止用固定遮罩切掉被挡部分。需要袖口、眼眶等窗口时使用随所属部件运动的裁剪，并在极限姿态核实。</li>
+<li>每个头发部件拆成发根底座 <code>&lt;id&gt;_base</code> 和发束子组，如 <code>&lt;id&gt;_L1</code>、<code>&lt;id&gt;_R1</code>。主发束从发根画到梢端，根部延伸量由发根宽度和实际行程决定。细支接在原画分叉处，共有的发干由主束承接。在最大展开、交叉和回摆时检查整段接缝、底色和内部亮线。</li>
+<li>每个独立运动的发束、呆毛或飘带组写 <code>data-root=&quot;x,y&quot;</code> 和 <code>data-spine=&quot;x,y x,y ...&quot;</code>。中线用 6–10 个点从实际附着处排到梢端，分支从分叉点起算。子组按遮挡顺序排，底座在最前。</li>
+<li>眼睛：<code>eyes</code> 组里放子组 <code>eye_whites</code>（眼白）、<code>irises_pupils</code>（虹膜瞳孔）、<code>eye_highlights</code>（高光）、<code>upper_lashes</code>（上睫毛）、<code>lower_lashes</code>（下睫毛）、<code>eyebrows</code>（眉毛）。睁着的眼睛都按这个拆，引擎会自动找出每只眼并做眨眼。<ul>
+<li>原画是 wink（一只眼闭）：闭眼线放子组 <code>wink_closed</code>；另画这只眼睁开的版本放 <code>left_eye_open</code>（<code>style=&quot;display:none&quot;</code>），以后用户想让它睁开眨眼时用。</li>
+<li>如果给闭着的那只眼做&quot;睁 → 闭&quot;关键帧眨眼：每个眼皮/睫毛路径里放 <code>&lt;animate attributeName=&quot;d&quot; values=&quot;睁;…;闭;…&quot; data-blink=&quot;d&quot; data-open-index=&quot;0&quot; data-shut-index=&quot;2&quot;/&gt;</code>（opacity 同理），两个关键帧的控制点数必须一致。引擎读这两帧做插值（<code>blink2</code>）。</li>
+<li>对照原画核实眼睛与刘海的层序，不能让眼球裁剪裁掉外眼角和睫毛。</li>
+</ul>
+</li>
+<li>嘴：<code>mouth</code> 组里放 <code>oral_cavity</code>（口腔）、<code>tongue</code>（舌头）、<code>upper_lip</code>（上唇线，嘴的上缘那条深色线放这里）、<code>lower_lip</code>（下唇线）；再补一份闭嘴线 <code>mouth_closed</code>（<code>display:none</code>）。</li>
+<li>会垂挂摆动的系带、绳子、流苏：路径上加 <code>data-dangle=&quot;名字&quot;</code>，并记下它的结的位置（填进 <code>rig.config.js</code> 的 <code>dangles</code>）。</li>
+<li>手臂 <code>arm_*</code> 和手 <code>hand_*</code> 分开。上臂被身体挡住时可放在 <code>body</code> 后面（如 <code>arm_left_upper</code>），在举臂极限检查肩线和袖内的必要接续。</li>
+</ol>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--01_拆分与参考图.html"><small>上一章</small>第一次审核 · 拆分方案与六张参考图</a><a href="../read/svg-live2d--references--03_审核.html"><small>下一章</small>第二次审核 · 分层 SVG 与试摆结果</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">画法（上次成功的做法）</a><a href="#s2" class="l2">遮挡面怎么补</a><a href="#s3" class="l2">新建模板稿的文件规格</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

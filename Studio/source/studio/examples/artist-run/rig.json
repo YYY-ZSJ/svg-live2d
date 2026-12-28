@@ -1,0 +1,36 @@
+{
+  "timeline":{"duration":10,"loop":false},
+  "rig":[
+    {"id":"body","root":[480,348],"targets":["shell","shine","socketA","socketB"]},
+    {"id":"face","root":[482,219],"parent":"body","targets":["visor"]},
+    {"id":"eyes","root":[450,150.9],"parent":"face","targets":["whites"]},
+    {"id":"look","root":[445,155],"parent":"eyes","targets":["pupils"]},
+    {"id":"grin","root":[480,194.65],"parent":"face","targets":["smile"]},
+    {"id":"antenna","root":[478,121],"parent":"face","targets":["aerial"]},
+    {"id":"beat","root":[481,285.3],"parent":"body","targets":["trace"]},
+    {"id":"footA","root":[449,446.5],"targets":["shoeA"]},
+    {"id":"footB","root":[516,446],"targets":["shoeB"]},
+    {"id":"legA","root":[449,346],"parent":"body","tip":[449,418],"targets":["springA"]},
+    {"id":"legB","root":[516,345.5],"parent":"body","tip":[516,417.5],"targets":["springB"]},
+    {"id":"handA","root":[333,361],"targets":["clawA"]},
+    {"id":"handB","root":[626.46,361],"targets":["clawB"]},
+    {"id":"armA","root":[414.08,250.245],"parent":"body","tip":[365.675,323.87],"targets":["strutA"]},
+    {"id":"armB","root":[545.38,250.245],"parent":"body","tip":[593.785,323.87],"targets":["strutB"]},
+    {"id":"staff","root":[333,310],"targets":["baton"]},
+    {"id":"fizz","root":[333,142],"parent":"staff","targets":["spark"]},
+    {"id":"dust","root":[-200,445],"targets":["brake"]},
+    {"id":"shadow","root":[480,449],"targets":["shade"]},
+    {"id":"eyesB","root":[510,149.75],"parent":"face","targets":["whitesB"]},
+    {"id":"lookB","root":[504,155],"parent":"eyesB","targets":["pupilsB"]}
+  ],
+  "ops":[
+    {"op":"constraint.set","id":"holdA","value":{"id":"holdA","type":"pin","from":"handA","bone":"handA","point":[0,0],"targetBone":"staff","target":[0,0],"mix":1}},
+    {"op":"property-set","id":"holdA-mix","value":{"kind":"constraint","target":"holdA","channel":"mix","keys":[[0,1],[5,1,"smooth"],[5.2,0]]}},
+    {"op":"constraint.set","id":"holdB","value":{"id":"holdB","type":"pin","from":"handB","bone":"handB","point":[0,0],"targetBone":"staff","target":[0,60],"mix":0}},
+    {"op":"property-set","id":"holdB-mix","value":{"kind":"constraint","target":"holdB","channel":"mix","keys":[[0,0],[4.4,0,"smooth"],[4.7,1]]}},
+    {"op":"constraint.set","id":"reachlegA","value":{"id":"reachlegA","type":"ik","bones":["legA"],"targetBone":"footA","target":[0,-28.5],"stretch":true,"compress":true}},
+    {"op":"constraint.set","id":"reacharmA","value":{"id":"reacharmA","type":"ik","bones":["armA"],"targetBone":"handA","target":[32.675,-37.13],"stretch":true,"compress":true}},
+    {"op":"constraint.set","id":"reachlegB","value":{"id":"reachlegB","type":"ik","bones":["legB"],"targetBone":"footB","target":[0,-28.5],"stretch":true,"compress":true}},
+    {"op":"constraint.set","id":"reacharmB","value":{"id":"reacharmB","type":"ik","bones":["armB"],"targetBone":"handB","target":[-32.675,-37.13],"stretch":true,"compress":true}}
+  ]
+}

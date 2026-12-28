@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>原生 SVG 的局部覆盖证据 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--structure-native-orders.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>原生 SVG 的局部覆盖证据</h1>
+      <div class="meta"><a href="../../Studio/source/studio/structure-native-orders.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/structure-native-orders.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l3">依据与边界</a><a href="#s2" class="l3">实测</a><a href="#s3" class="l2">按当前材质归属观察</a><a href="#s4" class="l3">相接边界的深度假设</a><a href="#s5" class="l3">从复核方向制作局部动画</a></details><div class="prose"><p>在「结构分析与局部确认 → 原图局部遮挡」可测量本地服务打开的 SVG。青色区域显示选中方向的实际支持像素。可分别选中前件、后件，填写依据，确认、拒绝或撤回复核。离线 HTML 可导入事先测好的 JSON。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/import_svg.py studio/examples/native-order-contacts.svg drawing.svgrig.json
+node studio/cli.mjs native-orders drawing.svgrig.json local-paint.json --side 488
+node studio/cli.mjs serve drawing.svgrig.json 4173</code></pre></section>
+<p>在实时编辑器的浏览器控制台，下面的操作生成测量、采用候选，并保存一条局部决策。文档命令也可用 <code>cli.mjs apply 工程 命令.json</code> 执行，支持预览、撤销与重做。测量是只读服务，请求须带当前修订号。</p>
+<section class="code"><header><span>js</span><button type="button" class="copy">复制代码</button></header><pre><code>const response=await fetch(&#x27;/api/command&#x27;,{
+  method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},
+  body:JSON.stringify({op:&#x27;structure.nativeMeasure&#x27;,expectRevision:studio.snapshot().revision})
+});
+if(!response.ok)throw Error((await response.json()).error);
+const cache=await response.json();
+await studio.dispatch({op:&#x27;structure.nativeImport&#x27;,value:cache});
+const contact=cache.candidates.find(c=&gt;c.front===&#x27;sleeve&#x27;&amp;&amp;c.behind===&#x27;cloth&#x27;);
+await studio.dispatch({op:&#x27;structure.nativeReview&#x27;,id:contact.id,status:&#x27;confirmed&#x27;,note:&#x27;复核过静止原画中的同色袖口&#x27;});</code></pre></section>
+<h3 id="s1">依据与边界<a href="#s1" class="hash" aria-label="本节链接">#</a></h3>
+<p>测量复用离线 SVG 资源、画幅和 Chrome。先在保持透明度的着色图中定位可见叶对象的接触边，再在独立渲染副本中临时隐去可能的前件。三个颜色通道可以同时测三个后件；取消前件后有强信号增量的边界内侧像素才产生定向候选。按八连通分开区域，以无损扫描行、静止用户坐标、前后源 ID 和依据指纹保存。此方法利用原生复合和 alpha。SVG 的定义、实例、组透明度与实际绘图树会影响结果。<span class="external" title="外部资料，网址见原文">W3C SVG 2 绘制模型</span> <span class="external" title="外部资料，网址见原文">W3C 合成模型</span></p>
+<p>原画证据保存在 <code>structure.nativeOrders</code>，视觉模型的语义交会保存在 <code>structure.occlusion</code>，实际姿态的移动遮挡规则在 <code>rig.occlusion</code>。复核的含义限于当时的原始画面。改源路径、资源或画幅须重测。手工复核状态只由正式的 <code>nativeReview</code> 指令创建；同一依据上重测，完全相同的支持区域可复用决定。</p>
+<p>默认测量长边 512，每幅最多 40 个前件、每前件最多 18 个邻件，优先接触边支持较长者。结果中分别给出尝试过的方向、预算遗漏、弱混合与源画面不可见的对象。完全遮住的区域缺少可见邻接线索；滤镜、特殊混合或 marker 导致整幅保守拒判。正在被其他 <code>use</code> 引用的绘图，在独立移除会同时改变实例时也拒判。普通位图可作为一个绘图参与，没有源分层就无法据此拆出衣肤或推断隐藏几何。原画更新后仍需结合当前动作检查实际显露。</p>
+<h3 id="s2">实测<a href="#s2" class="hash" aria-label="本节链接">#</a></h3>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_structure_native_orders.py --proof studio/structure-evidence/native-orders</code></pre></section>
+<p>开发夹具的 12 个方向产生 6 个局部区域，含同色重叠、两个分开的裁剪窗口、交错的前后绘图。贴边而不相叠的两种方向均为零增量；透明袖布的增量为 166/255，保留为弱证据。完全遮住的小形状登记为未观察。实际编辑器验证了前后对象选择、复核、拒绝、撤销重做、重开与依据失效。袖口转动 −18° 至 +18°，17 个姿态经复核前后的播放器逐像素相同，极限与静止相差 2,037 个像素。<span class="historic" tabindex="0" title="studio/structure-evidence/native-orders/fixture-check.json">夹具结果<small>原文路径</small><code>studio/structure-evidence/native-orders/fixture-check.json</code></span> <span class="historic" tabindex="0" title="studio/structure-evidence/native-orders/editor.png">编辑器截图<small>原文路径</small><code>studio/structure-evidence/native-orders/editor.png</code></span></p>
+<p>新作者与区域的事前登记、固定判据和原始素材另列。<a href="studio--examples--holdout--native-order-2--README.html#top">独立登记</a></p>
+<h2 id="s3">按当前材质归属观察<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>在“原图局部遮挡”选择“按当前材质归属测量”。先对当前原图运行视觉解析或确认可见部件。程序将同材质的可见源绘图临时一起移开，再读取其他材质在邻近边界出现的贡献。比如袖口底布和上面的花纹恰好完全重叠，单独拿掉花纹时仍看见底布；一起移开两层，就能检测后方皮肤。保留未知和其他材质的绘图可以检查两者间是否还有第三件。过滤器、特殊混合、复用源等限制记录在每次测量中。<a href="studio--examples--material-order-evidence--README.html#top">双层袖口及反例</a></p>
+<p>项目将此结果单独保存在 <code>structure.materialOrders</code>，包括静止源/材质归属指纹、每个来源的推断或确认依据、行区间、可见前件、附近同类后件与复核历史。选中后件定位的是原图附近看得到的绘图；只靠一次成组测量无法唯一指定被盖住的后方路径。原稿或归属改变后要重新测量，原有别处的几何测量仍可检查。静止相机的像素贡献只确定当前姿态。编辑器的确认和撤回沿用工程历史。<span class="external" title="外部资料，网址见原文">原生填色和描边</span> · <span class="external" title="外部资料，网址见原文">SVG 分组与透明度合成</span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs material-input studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json
+node studio/cli.mjs native-orders studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json ./材质遮挡.json --materials
+python -B -X utf8 studio/test_material_orders.py</code></pre></section>
+<h3 id="s4">相接边界的深度假设<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>“边界推断（深度与原绘序）”从已归属材质的相接处取样。原 SVG 绘制顺序在边界两侧的多数票，与原图及镜像的相对深度一致时，保留一个待复核方向。结果存入 <code>structure.borderDepth</code>，与实际移开绘层得到的贡献分别存储。需要本机已校验的 <code>depth.onnx</code> 权重。单目预测不能给出唯一的隐藏结构。每个取样点保留两种方向、半径、原图、模型及当前材质指纹。特殊背景混合或没有足够的两个材质时会给出原因。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/depth-development/summary.json">五作者对照<small>原文路径</small><code>studio/examples/material-order-evidence/depth-development/summary.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs native-orders 工程.json 遮挡推断.json --border-depth --side 640</code></pre></section>
+<h3 id="s5">从复核方向制作局部动画<a href="#s5" class="hash" aria-label="本节链接">#</a></h3>
+<p>在“局部交叉绘序”中选择已经确认的依据、实际前后绘片、裁剪轮廓及参数范围，再预览并保存。来源写入 <code>rig.crossings[].evidence</code>。中间的同父绘片保留实际的运动与原始顺序；不相容的交叉区间、重叠的父级绘序等会报告原因。单独一个交换区间可以复用整幅画面的原生绘片和当前材质来合成。对于离线目标尺寸，可选“采样原稿曲线”或导入采样 JSON。当前固定尺寸采样适用于含一条静止原生路径的父局部裁剪资源，支持该路径的孔洞；原始路径仍可改节点。曲线编辑或父坐标、相机、设备像素比变化后，旧采样自动失效，矢量预览继续工作。<a href="studio--examples--material-order-evidence--curved-collar--README.html#top">蓝发与黄衣领实测</a></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs crossing-coverage 工程.json 曲线覆盖.json --rule turn-under-collar --width 528 --height 640</code></pre></section>
+<p>本地服务可执行 <code>crossing.measureCoverage</code>，传 <code>rule</code>、<code>width</code>、<code>height</code> 和当前 <code>expectRevision</code>。将结果作为 <code>{op:'crossing.coverage',id:规则ID,value:结果}</code> 提交；<code>value:null</code> 移除已有采样。离线导入、撤销和重做使用同一文档命令。播放观察的 <code>crossingCoverage</code> 对每个生效区间报告 <code>registered-pixels</code> 或 <code>vector</code>。</p>
+</div><footer class="prevnext"><a href="../read/studio--review-study.html"><small>上一章</small>五作者局部动作的交叉制作测评</a><a href="../read/studio--structure.html"><small>下一章</small>结构分析与自动绑定</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l3">依据与边界</a><a href="#s2" class="l3">实测</a><a href="#s3" class="l2">按当前材质归属观察</a><a href="#s4" class="l3">相接边界的深度假设</a><a href="#s5" class="l3">从复核方向制作局部动画</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>立领换稿，两侧分段不同也能保留双向 Glue · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-transfer-align.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>立领换稿，两侧分段不同也能保留双向 Glue</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-transfer-align.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-transfer-align.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">直接换稿并迁移动作</a><a href="#s2" class="l2">复现漏缝，再做局部返修</a><a href="#s3" class="l2">判断结果</a></details><div class="prose"><blockquote>
+<p>换成朱红立领并加一颗高光。颈片和衣领分别在不同位置加过点，左侧要贴住，右侧照旧松开。沿用衣领手调和锁定权重，保留颈片的点头动作。</p>
+</blockquote>
+<p><a class="asset" href="../../Studio/source/studio/example-collar.mjs" download title="保存随包原件">原有立领</a>共有 9 对接缝截点。<a class="asset" href="../../Studio/source/studio/examples/split-collar.mjs" download title="保存随包原件">换稿样例</a>在颈片左侧 45% 和衣领右侧 35% 的位置各加一处细分。两片都是 37 点，实际分段不同。</p>
+<p>已有换稿只缺接缝时，用一条短指令。<code>parts</code> 同时指定两侧 SVG 层名。<code>forms:false</code> 保留目标关键形，省略 <code>motion</code> 以免再次复制动作。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;transfer&quot;:{&quot;from&quot;:&quot;old.json&quot;,&quot;parts&quot;:{&quot;neck&quot;:&quot;neck&quot;,&quot;stand&quot;:&quot;stand&quot;},&quot;forms&quot;:false,&quot;alignSeams&quot;:true}}</code></pre></section>
+<h2 id="s1">直接换稿并迁移动作<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7.4 或更高版本运行。以下命令在新目录中生成原稿、已细分的新工程和新版分层 SVG。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+$cli = (Resolve-Path studio/cli.mjs).Path
+$dir = &quot;.out/next/collar-$(Get-Date -Format yyyyMMdd-HHmmss)&quot;
+node studio/examples/split-collar.mjs $dir
+Push-Location $dir
+node $cli ai help --find 截点不齐
+node $cli ai old.json find &#x27;{&quot;kind&quot;:&quot;sharedEdges&quot;}&#x27;
+node $cli ai old.json find &#x27;{&quot;kind&quot;:&quot;sharedEdges&quot;,&quot;ids&quot;:[&quot;lapel&quot;]}&#x27;
+node $cli ai draft.json find &#x27;{&quot;kind&quot;:&quot;skins&quot;,&quot;detail&quot;:true}&#x27;
+node $cli ai draft.json do &#x27;{&quot;revision&quot;:5,&quot;reimport&quot;:{&quot;from&quot;:&quot;trim.svg&quot;,&quot;map&quot;:&quot;cinnabar=stand&quot;},&quot;transfer&quot;:{&quot;from&quot;:&quot;old.json&quot;,&quot;parts&quot;:{&quot;neck&quot;:&quot;neck&quot;,&quot;stand&quot;:&quot;stand&quot;},&quot;forms&quot;:false,&quot;motion&quot;:&quot;main&quot;,&quot;play&quot;:true,&quot;alignSeams&quot;:true}}&#x27; --brief
+node $cli ai draft.json do &#x27;{&quot;revision&quot;:5,&quot;reimport&quot;:{&quot;from&quot;:&quot;trim.svg&quot;,&quot;map&quot;:&quot;cinnabar=stand&quot;},&quot;transfer&quot;:{&quot;from&quot;:&quot;old.json&quot;,&quot;parts&quot;:{&quot;neck&quot;:&quot;neck&quot;,&quot;stand&quot;:&quot;stand&quot;},&quot;forms&quot;:false,&quot;motion&quot;:&quot;main&quot;,&quot;play&quot;:true,&quot;alignSeams&quot;:true},&quot;times&quot;:[0,0.82,1.1,2.6,3.2],&quot;region&quot;:[108,274,182,139]}&#x27; --out fixed.json --sheet fixed.png --html fixed.html --player player.html --brief
+node $cli ai fixed.json find &#x27;{&quot;kind&quot;:&quot;sharedEdges&quot;,&quot;ids&quot;:[&quot;copy-lapel&quot;]}&#x27;
+node $cli undo fixed.json
+node $cli ai fixed.json find &#x27;{&quot;kind&quot;:&quot;skins&quot;}&#x27;
+node $cli redo fixed.json
+node $cli ai fixed.json find &#x27;{&quot;kind&quot;:&quot;skins&quot;}&#x27;</code></pre></section>
+<ul>
+<li><code>reimport.map</code> 把新版 <code>cinnabar</code> 对回 <code>stand</code>。<code>clasp-glint</code> 为新增高光。<code>copy-main</code> 只装入所选两片相关的直接动作，<code>omitted:2</code> 表示另外两条与本次局部范围无关的内容。<code>skipped:0</code> 表示范围内没有迁移失败项。</li>
+<li><code>transfer.aligned</code> 返回 <code>{&quot;added&quot;:2,&quot;meshes&quot;:2,&quot;pairs&quot;:11}</code>。两侧各补一个依赖顶点，原来的 37 点变成 38 点。主轴 <code>keep-hem</code> 和新片段 <code>nod</code> 都带上新键值。第 1 秒，新顶点的竖向位移分别约为 1.925 和 2.275。衣领 <code>chest</code> 权重锁从 0、1、20 继承到 37。</li>
+<li>在 <code>fixed.png</code> 看新色和动作。打开 <code>fixed.html</code> 可以手调，<code>player.html</code> 可离线播放。撤销一次同时退回换稿前的图层、动作、权重和 37 点网格。重做后恢复 38 点。</li>
+</ul>
+<h2 id="s2">复现漏缝，再做局部返修<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>以下仅用于样例反例。第一条请求预期被拒绝，且不会产生 <code>rejected.json</code>。第二条显式允许部分结果，产生漏掉整条接缝的 <code>broken.json</code>。日常换稿可直接用上面的完整方案。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$PSNativeCommandUseErrorActionPreference = $false
+node $cli ai draft.json do &#x27;{&quot;revision&quot;:5,&quot;reimport&quot;:{&quot;from&quot;:&quot;trim.svg&quot;,&quot;map&quot;:&quot;cinnabar=stand&quot;},&quot;transfer&quot;:{&quot;from&quot;:&quot;old.json&quot;,&quot;parts&quot;:{&quot;neck&quot;:&quot;neck&quot;,&quot;stand&quot;:&quot;stand&quot;},&quot;forms&quot;:false,&quot;motion&quot;:&quot;main&quot;,&quot;play&quot;:true}}&#x27; --out rejected.json --brief
+if ($LASTEXITCODE -ne 1 -or (Test-Path -LiteralPath rejected.json)) { throw &#x27;拒写用例失败&#x27; }
+$PSNativeCommandUseErrorActionPreference = $true
+node $cli ai draft.json do &#x27;{&quot;revision&quot;:5,&quot;reimport&quot;:{&quot;from&quot;:&quot;trim.svg&quot;,&quot;map&quot;:&quot;cinnabar=stand&quot;},&quot;transfer&quot;:{&quot;from&quot;:&quot;old.json&quot;,&quot;parts&quot;:{&quot;neck&quot;:&quot;neck&quot;,&quot;stand&quot;:&quot;stand&quot;},&quot;forms&quot;:false,&quot;motion&quot;:&quot;main&quot;,&quot;play&quot;:true,&quot;allowPartial&quot;:true},&quot;times&quot;:[0,0.82,1.1,2.6,3.2],&quot;region&quot;:[108,274,182,139]}&#x27; --out broken.json --sheet broken.png --player broken.html --brief
+node $cli ai broken.json do &#x27;{&quot;revision&quot;:6,&quot;transfer&quot;:{&quot;from&quot;:&quot;old.json&quot;,&quot;parts&quot;:{&quot;neck&quot;:&quot;neck&quot;,&quot;stand&quot;:&quot;stand&quot;},&quot;forms&quot;:false,&quot;alignSeams&quot;:true},&quot;times&quot;:[0.86,2.6,3.2],&quot;region&quot;:[108,296,182,94]}&#x27; --out patched.json --sheet repair.png --html patched.html --brief
+node $cli ai patched.json do &#x27;{&quot;revision&quot;:7,&quot;weights&quot;:{&quot;seam&quot;:{&quot;id&quot;:&quot;copy-lapel&quot;,&quot;brush&quot;:{&quot;side&quot;:&quot;source&quot;,&quot;field&quot;:&quot;priority&quot;,&quot;path&quot;:[[136.1,321.05]],&quot;radius&quot;:3,&quot;value&quot;:0.3}},&quot;strict&quot;:true},&quot;times&quot;:[0.86,2.6],&quot;region&quot;:[112,290,94,84]}&#x27; --out brushed.json --sheet brush.png --brief
+Pop-Location</code></pre></section>
+<p><code>repair.png</code> 上排为漏缝的红稿，下排只补接缝。看 2.6 秒，左侧扣紧，右侧仍露出衬里。若需局部调整两侧主导权，最后一条 <code>weights.seam.brush</code> 在 <code>neck</code> 局部坐标 <code>[136.1,321.05]</code> 改一个新增截点，<code>count:1</code>。<code>brush.png</code> 只看这一小块。<code>brushed.json</code> 是额外的笔刷试验，和按原稿配比修好的 <code>patched.json</code> 分开保存。</p>
+<h2 id="s3">判断结果<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>两侧截点沿原材料外边合并。新截点按所在原分段插值贴合度、松扣下限和双侧主导权。邻域笔迹按原材料面回采。只有原网格所有旧坐标按原索引完整保留时，重剖分才直接沿用旧地址，避免同一位置的独立切口混用形变和锁。</p>
+<p>旧手修与新配对一致时会沿用，<code>keptSeams</code> 给出数量。需要保留目标权重时省略 <code>rebind</code>。离开原边的截点、歧义材料位置、影响笔迹无法保形、重叠手修或多片扣合冲突都会报告位置并中止本次对齐。<code>allowPartial</code> 可跳过其他允许跳过的项目，显式要求的接缝对齐仍整批验收。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>验收项</th>
+  <th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>试算</td>
+  <td>130 个主轴时刻，未发现翻折</td>
+</tr>
+<tr>
+  <td>独立几何复算</td>
+  <td>241 个时刻，全部 11 对截点与手算双侧权重的最大差小于 10⁻¹² 个原画单位</td>
+</tr>
+<tr>
+  <td>离线 Chrome 实际 SVG 变换</td>
+  <td>243 个时刻，锁紧端漏缝峰值从 9.82231 降至 0.000078 以下，右端仍可松开 17.07816</td>
+</tr>
+<tr>
+  <td>恢复</td>
+  <td>局部补缝与直接换稿的几何一致。编辑器与播放器差小于 10⁻¹²，浏览器重新试算写回与命令行几何一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>从仓库根目录复查 <code>node --test studio/test_ai_transfer_align.mjs</code>。已安装项目现有 Playwright 和 Chrome 时，运行 <code>python -B -X utf8 studio/test_ai_transfer_align_browser.py</code>。浏览器回归采用 30 Hz，另行实测采用 60 Hz 加指定校样时刻。几何结果只涵盖采样时刻和所选接缝，仍需看配色、衬里、可见轮廓和极端姿势。</p>
+<p>两段共 15 次 CLI 调用，含一次预期拒写和反例。按 <code>o200k_base</code> 计请求 592、文本回执 1377 个词元。完整换稿并输出校样与编辑页一次为 110 / 199，已迁动作只补缝一次为 75 / 103。统计 <code>cli.mjs</code> 后的参数和去首尾空白的回执，未计图片、初始样例生成、模型内耗和测试。以上是 Studio 自有样例的可重复验证，尚无外部生产项目统计。</p>
+<p>制作概念可参阅 <span class="external" title="外部资料，网址见原文">Cubism 的 Glue 权重与贴合度说明</span>和 <span class="external" title="外部资料，网址见原文">Spine 的网格编辑与形变说明</span>。上述操作和校验均在 Studio 自有工程内执行。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-support.html"><small>上一章</small>脚跟没滑，鞋尖却穿过了地面</a><a href="../read/studio--examples--ai-transfer.html"><small>下一章</small>把巡卫的挥剑改成邮差的提灯</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">直接换稿并迁移动作</a><a href="#s2" class="l2">复现漏缝，再做局部返修</a><a href="#s3" class="l2">判断结果</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

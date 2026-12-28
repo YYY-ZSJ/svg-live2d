@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>Studio 与任务清单的逐项对照 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--对照清单.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>Studio 与任务清单的逐项对照</h1>
+      <div class="meta"><a href="../../Studio/source/studio/%E5%AF%B9%E7%85%A7%E6%B8%85%E5%8D%95.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/对照清单.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 7</summary><a href="#s1" class="l2">让 AI 直接制作</a><a href="#s2" class="l2">从编辑到交付</a><a href="#s3" class="l2">共用编辑器</a><a href="#s4" class="l2">头像与参数</a><a href="#s5" class="l2">骨架和游戏</a><a href="#s6" class="l2">运行库和迁移</a><a href="#s7" class="l2">复核和资料</a></details><div class="prose"><p>2026-12-28　<a href="studio--roadmap-evidence--2026-12-28-workflow.html#top">本轮记录</a>增加 A01 拆片、A04 保护关键帧前后曲线、A08 绘片测点、A09 与 L05 立领接缝、L02 单眼睫线、L09 独立出场、R05 持续播放、X02 与 X03 局部资产往返和 X04 失跟返修。首次制作和已有配方重放各自计量。</p>
+<p>早期清单于 2026-12-27 基于 <span class="external" title="外部资料，网址见原文">fb0042b</span> 开发，保留原有 <a href="studio--功能矩阵.html#top">Studio 验收矩阵</a>。本表的 36 个编号对应本次差距清单。体验包使用说明见 <a href="studio--离线创作台.html#top">离线创作台</a>与 <a href="studio--Web运行库.html#top">Web 运行库</a>。</p>
+<p><strong>如何读结果</strong>　「样例通过」只涵盖下方列出的操作、样本和环境。性能、真实设备与官方工程各自标明实测范围。原生创作、保存、播放和发布以 SVG 源稿和 Studio 自有工程为准，无须安装 Cubism 或 Spine。外部格式按独立迁移工具验收。</p>
+<h2 id="s1">让 AI 直接制作<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="studio--AI制作.html#top">短指令入口</a>和离线编辑器共用同一批命令、草案和历史。头像、装骨、保形网格、动作和返修有<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-workflow.json" target="_blank" rel="noopener">可复跑的输入与回执成本</a>。原画绑定、分场和资产迁移各有独立工作流。样例结果和首次操作成本分开记录，旧矩阵每个功能的历史验收不自动算作 AI 效率通过。</p>
+<h2 id="s2">从编辑到交付<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li><strong>改稿与修形</strong>　在编辑器展开「更新分层 SVG · 保留绑定」，选择同坐标系 SVG。先看冲突。改名映射每行填 <code>新 ID = 原 ID</code>，试放后整批提交。在「骨、附件与绘序属性帧」选择 24 fps 的回锋片段和网格修形，在 0.5 秒选顶点写入位移及归零间隔。再到「跨轨关键帧与曲线」选择 24 帧，终点填 16，勾选调整时长。原第 12 帧的局部修形会随剑光和命中事件一起落到第 8 帧。</li>
+<li><strong>独立运行</strong>　在「导出动画」顶部<a href="studio--export.html#s1">下载交互页、分场、直播台和 Web 运行库</a>。也可在根目录执行 <code>node studio/cli.mjs sdk 项目.svgrig.json 新目录</code>，打开输出 index.html。模块入口为 web-runtime.mjs，model.json 不含撤销记录。旧的 pack player 继续提供 Studio 脚本控制能力。</li>
+<li><strong>头像</strong>　琥珀先为头部、五官和额发各做中心与四个轴向姿态，再执行 form.corners。按住拖动，松开后观察三段发束回落。开启语音试听四个音节，表情与闭唇独立控制。</li>
+<li><strong>游戏</strong>　金羽守望可在 Phaser 的 WebGL、Canvas 或 SVG DOM 模式中试跑。J 挥剑，K 打断，L 换披风，I 换刃。早于命中点的中断发零次，晚于命中点发一次。</li>
+<li><strong>视频</strong>　用 <code>node studio/cli.mjs scene 工程.svgrig.json 剪辑.html</code> 建立分场页。拖动角色、加镜头、导入配音，再导出透明 WebM 或帧和混音。详见<a href="studio--分场剪辑.html#top">分场剪辑</a>。</li>
+<li><strong>直播</strong>　先用<a href="studio--直播面捕.html#top">本机直播台</a>的试播信号检查参数。按需开启本机协议或摄像头，再接麦克风。动作数据可带回同工程减键、修形。</li>
+</ol>
+<h2 id="s3">共用编辑器<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>结果</th>
+  <th>已验证范围与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A01</td>
+  <td>样例通过</td>
+  <td>分层 SVG 可改名、跳过、补层和预检拓扑冲突。匿名绘片可按父组和元素路径查询并在同一批命名、装配与重做。<a href="studio--examples--ai-arm.html#s3">换稿试算</a>支持按同父组相邻绘片重组、提示蒙皮越界及扩边。组平移被下放给子路径时，用 <a href="studio--examples--ai-arm.html#s4"><code>keepSpace</code></a> 保留原网格坐标。回锋换袖和换瞳练习保留原绑定，五层拆到九层，241 个时刻核对，整批可撤销。<a href="studio--分层PSD.html#top">分层 PSD</a> 支持已验证的 8 位 RGB 子集。<a href="studio--examples--ai-reimport-outlines.html#top">闭合路径换起点或反向</a>按画布上的边与控制柄配对，5 组各 65 档核对。增段、重合和歧义先拒写，可按原绘片分配地址。任意 CSS、滤镜和智能对象仍需复核。</td>
+</tr>
+<tr>
+  <td>A02</td>
+  <td>样例通过</td>
+  <td>底部多轨表可调高，按名称和通道筛选，支持跨屏选键、框选、跨轨拖动、亚帧、复制和曲线。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/sheet-density.json" target="_blank" rel="noopener">180 轨实测</a>。十分钟 <a class="asset" href="../../Studio/source/studio/roadmap-evidence/sheet-long.json" target="_blank" rel="noopener">155,119 键</a>支持逐帧放大、逐键跳转，片尾改一键后撤销恢复。回锋在 24 fps 中从 24 帧压至 16 帧，手腕、剑光、修形、命中从第 12 帧同步到第 8 帧，撤销和重开均复核。音轨摆放单独管理。<a href="studio--examples--ai-bone-keys.html#top">按静止父空间打键</a>和<a href="studio--examples--artist-owl--beats.html#top">多骨拍点</a>可按帧或秒写入，镜像、延时和手修仍是原生键。</td>
+</tr>
+<tr>
+  <td>A03</td>
+  <td>样例通过</td>
+  <td>在局部片段用顶点位移叠加或覆盖关键形，前后零键限制影响区间。回锋只改袖口 7 个点，编辑器和播放器六个时刻 PNG 一致。更换网格需先做拓扑迁移预检。</td>
+</tr>
+<tr>
+  <td>A04</td>
+  <td>样例通过</td>
+  <td>手腕两键间允许越过目标再回落，踏板手腕到 23 后回到 16。眼睑等参数服从各自上下限。时间柄限制在 0 至 1，可联动切线、独立调整或复制。</td>
+</tr>
+<tr>
+  <td>A05</td>
+  <td>样例通过</td>
+  <td>前后各两帧、隔离、轨迹、循环、WAV 波形和音峰吸附。金羽踏板脚跟滑动由 17.088 降为 0，脚步事件从 0.6 秒移到 0.5 秒。关闭辅助显示前后导出图相同。</td>
+</tr>
+<tr>
+  <td>A06</td>
+  <td>样例通过</td>
+  <td>透明轮廓、关节加密、锁线、三片同步刷权重和归一化。极限屈肘 241 姿态共 57,840 个三角形，原有 576 次翻面，保护后为 0。可选主轴试刷会在改写前对照实际笔迹与限量结果。固定第三骨的三层样例 73 个时刻，原样笔迹翻面 1,047 次，限量后 0 次。<a href="studio--examples--brush-grid--README.html#top">刚性手背首笔</a>可同时加网，99 点中改 16 点，保留笔外 83 点，复核 608 时刻。跨拓扑迁移关键形、锁、接缝和修形。<a href="studio--modeling.html#s26">主轴动态预检</a>比较两套网格的交点、局部覆盖面积和运动翻折。<a href="studio--modeling.html#s25">保形加密</a>同时保留两套边。袖口 15 点改 45 和 129 点，两组各 73 帧 RGB 差为 0，支持单点释放后改键。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-reimport.json" target="_blank" rel="noopener">朱红袖片扩边</a>只补上缘。<a href="studio--examples--mesh-simplify--README.html#top">回收从属细分</a>使上袖 265 点、484 面降至 62 点、84 面，保留锁点、固定点和 13 对胶合。<a href="studio--examples--find-unmatte--ribbon-cuts.html#top">按局部分割线布网</a>将弯折处集中的 190 面和原 204 面对照，实测交点最大折角从 9.216° 降至 4.863°。<a href="studio--examples--ai-elbow-hold.html#top">极限屈肘</a>正负 120°。181 个姿态的主布自叠由 23 刻降为零。三种拓扑的缝线和布面另验对齐。锁定条件互斥时需调整。</td>
+</tr>
+<tr>
+  <td>A07</td>
+  <td>样例通过</td>
+  <td>原生图集 ZIP 保留 SVG 和 UV，支持多倍率、裁边、外扩和预乘。不同采样器与实时图集比对，<a class="asset" href="../../Studio/source/studio/roadmap-evidence/sampling-turn.json" target="_blank" rel="noopener">AMD 384 组</a>最大通道差 2/255，软件 336 组一致。记录页数、绘制次数和纹理分配字节，未测驱动峰值显存。</td>
+</tr>
+<tr>
+  <td>A08</td>
+  <td>样例通过</td>
+  <td>SDK 可录制输入、惯性和骨矩阵。十秒 301 点、9 根骨，关驱动后世界矩阵烘焙减到 652 键，最大误差 0.039191，局部烘焙 1,278 键，最大误差 0.039769。按 301 个时刻验证。另以 9,607 时刻检查 8.01 秒瞬移等帧间运动，按帧烘焙峰差约 79.11，<a class="asset" href="../../Studio/source/studio/roadmap-evidence/bone-bake-subframes.json" target="_blank" rel="noopener">加密与保持键</a>使世界和局部峰差均降至 0.03358，低于 0.04。<a href="studio--examples--ai-dynamics-isolate.html#top">独立试力</a>只烘焙选段，每种空间各验 738 时刻，选区外 374 时刻保持原姿态。<a href="studio--examples--ai-dynamics-follow.html#top">后代末端复核</a>覆盖路径、IK 和物理串接。<a href="studio--examples--ai-dynamics-bridge.html#top">隔节重烘</a>只写两根指定骨。源设置保留。支持按帧率和参数录制、试放和可选延长覆盖主轴。两份<a class="asset" href="../../Studio/source/studio/roadmap-evidence/stream-takes.json" target="_blank" rel="noopener">真实工程的合成试播</a>共 308,800 个实录值，减键后逐点峰差低于 0.001。</td>
+</tr>
+<tr>
+  <td>A09</td>
+  <td>样例通过</td>
+  <td>导出选区绑定模板，按参数、骨、部件和目标局部范围迁移或镜像，包含蒙皮、关键形、材质、双色、动作及事件。<a href="studio--examples--transfer-seams--README.html#top">左右袖甲互换</a>验证 1.25 倍缩放、镜像、手修点和 13 对双向胶合，4.21 秒接缝从 10.74 降至数值精度范围。<a href="studio--examples--ai-outline-transfer.html#top">轮廓绑定</a>可随同拓扑稿镜像和非等比缩放。未匹配项可跳过。不会自动推断陌生角色的解剖对应关系。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4">头像与参数<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>结果</th>
+  <th>已验证范围与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>L01</td>
+  <td>样例通过</td>
+  <td>五个基础姿态合成四角，保留锁定和手修。星岚的<a href="studio--五官模板.html#top">五官模板</a>提供 16 层、144 个格点及镜像手柄。下颌交叉修形 10,201 个姿态保持正面积。旧稿可继续用稀疏插值。</td>
+</tr>
+<tr>
+  <td>L02</td>
+  <td>样例通过</td>
+  <td>按优先级限重和压制。眨眼、微笑、视线、开口和闭唇叠加，闭眼藏双虹膜。<a href="studio--头像制作.html#s3">琥珀</a>的两片独立厚边按各自轮廓收口，双眼复用旧轴。16 条原生命令与一份短写生成的工程字节一致，同一保存指令的输入从 2,612 降到 388 个词元。星岚导出后比对 241 个时刻。<a href="studio--examples--portrait-echo--README.html#top">《回声》</a>从复合色稿整理眼口层和八档眼睑，450 帧复查。<a href="studio--examples--portrait-echo--brows.html#top">复合路径提眉</a>给 118 点打键，在五个档位核对眉线与内孔。模型需有对应的眼、口图层和形状。</td>
+</tr>
+<tr>
+  <td>L03</td>
+  <td>样例通过</td>
+  <td>发饰可绕圆心走短弧。<a href="studio--整圈转身.html#top">整圈转身</a>支持多段绘序、插键、舞台手修和首尾同步。星岚前后独立画稿，361 帧逐度检查首尾像素一致。<a href="studio--参数管理.html#top">参数管理</a>支持模板、书签、范围替换、批量改名和引用预检。</td>
+</tr>
+<tr>
+  <td>L04</td>
+  <td>样例通过</td>
+  <td>推拉、膨胀、平滑三类连续笔刷，单笔 21 次采样一次撤销。显示越界并按整格扩边。抬眉前后原范围 9 个姿态、810 个采样点不变。<a href="studio--examples--ai-brush-samples.html#top">连续快划</a>保留合并事件内的转折与零压。虚拟触笔逐笔和合批后差为零，未验实体数位板。</td>
+</tr>
+<tr>
+  <td>L05</td>
+  <td>样例通过</td>
+  <td>双向 Glue 可刷两侧权重、传播邻域、自动配边和补点。立领松扣核对 21 档、61 个姿态，左端固定，右端最多松开 17.617 个源单位，回到初始值时贴合。<a href="studio--examples--find-unmatte--ribbon-audit-short.html#top">成组审片</a>复查 16 个接触点，37 帧逐点一致。<a href="studio--examples--ai-glue-corner.html#top">三片交汇</a>按扣合度及主导比合并，指出比例冲突或固定端不相容。</td>
+</tr>
+<tr>
+  <td>L06</td>
+  <td>样例通过</td>
+  <td>二维多路摆链、风、重力和五种预设，120 Hz 求值。发梢星坠的三段发束和挂件共用输出，481 个姿态与三轮循环复核误差低于 2×10⁻¹¹。</td>
+</tr>
+<tr>
+  <td>L07</td>
+  <td>样例通过</td>
+  <td>开度、宽度、圆唇和闭唇四通道，导入手工 CSV、JSON 和 Rhubarb 时间标记。等响啊、衣、乌、双唇闭合及静音可单点调整。工作流使用时间戳，不内置语音识别。</td>
+</tr>
+<tr>
+  <td>L08</td>
+  <td>样例通过</td>
+  <td>组内半透明发束隔离合成，整体透明度仅应用一次。20 种混色 × 5 种 Alpha 算法 × 2 组强度，另测 46 组原稿样式。集显和软件各 246 组，每组六处对照独立公式，最大采样差低于 4/255。<a href="studio--部件切换.html#top">部件切换与联动</a>将主件和跟随件的过渡写入普通参数轨，跨绘序三选一试播 121 帧逐像素吻合。</td>
+</tr>
+<tr>
+  <td>L09</td>
+  <td>样例通过</td>
+  <td><a href="studio--分场剪辑.html#top">分场剪辑</a>共用模型、独立镜头和动作、背景组、多音轨、幕内与全片字幕、SRT / WebVTT、溶解与左右划入。星月谷三幕 8 秒，浏览器透明 WebM 及命令行 MP4、WebM 和 MOV 片段核对画面和音频，测得声音偏移 0。<a href="studio--分场剪辑.html#s16">旋转网格复核与高精度导出</a>覆盖四种窗口、取消和重试。另测<a href="studio--分场剪辑.html#s10">局部放大与音峰定位</a>、<a href="studio--分场剪辑.html#s9">本机恢复</a>和 12 种窗口。<a href="studio--分场剪辑.html#s17">长片断点续渲</a>会核验已存帧，截断及错拷后重建的 9 帧与全新渲染一致。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-plan.json" target="_blank" rel="noopener">分场短计划</a>支持叠加表演和按帧改镜头。<a href="studio--examples--scene-pick.html#top">叠化取点</a>可比较各演员色差、分离独立出场和续接角色撤销历史。<a href="studio--examples--scene-instance--README.html#top">提取和回装同一次出场</a>保留反放与惯性，49 帧中仅第 13–36 帧改变，其他 25 帧逐像素不变。<a href="studio--examples--scene-patch--README.html#top">分场补片</a>按帧输出无损图、声音和字幕。<a href="studio--examples--scene-warm--README.html#top">单幕调色</a>保留其他幕与原声。另用两份本机角色制作 4 幕 288 帧 1080p 片段，按帧号回编后从零重绘，288 张 PNG 与 RGBA 全同，混音逐字节一致。原稿和影片仅留在本机。本机按幕预热的 18 个检查帧与顺播一致。任意时刻和实时惯性仍须复验。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5">骨架和游戏<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>结果</th>
+  <th>已验证范围与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>S01</td>
+  <td>样例通过</td>
+  <td>双骨 IK 六帧从自由摆动到扶墙，覆盖软伸直、拉伸、压缩、面积保持、双轴镜像、零尺度和偏置目标。6,480 个姿态的可解样本最大端点偏差低于 2×10⁻¹³。另有 <a class="asset" href="../../Studio/source/studio/test_skeleton_reach.mjs" download title="保存随包原件">非等比与剪切测试</a> 10,944 个可达姿态、576 个远目标和 28,014 步连续拖动。</td>
+</tr>
+<tr>
+  <td>S02</td>
+  <td>样例通过</td>
+  <td><a href="studio--property-tracks.html#s1">加权三次路径、等速切线和闭环</a>可逐点打键。沧鳞八片联动，481 个姿态最大接缝低于 1.3×10⁻¹³，转角连续，循环依赖列明链路。</td>
+</tr>
+<tr>
+  <td>S03</td>
+  <td>样例通过</td>
+  <td>控制骨在世界或父空间按范围驱动位置、角度、缩放和剪切。潮汐钟楼推杆从 0 到 100，月盘旋转 180°、缩放到 1.25，481 个姿态核对。另可<a href="studio--property-tracks.html#s2">分轴跟随</a>、反向联动、原位接管和单轴打键，241 个时刻在发行页重放。</td>
+</tr>
+<tr>
+  <td>S04</td>
+  <td>样例通过</td>
+  <td>滑块以手动值、参数或约束前局部骨通道采样独立片段。蓄力换刃的腕角、肌肉网格、掌心色和武器联动，193 个姿态核对。可<a href="studio--examples--ai-bake-sliders.html#s5">按控制骨查询片段局部秒</a>和权重。拦截循环回写。</td>
+</tr>
+<tr>
+  <td>S05</td>
+  <td>样例通过</td>
+  <td>换上披风启用三根骨和物理，卸下保留共享父骨、武器和动作时钟。<a class="asset" href="../../Studio/source/studio/example-garb.mjs" download title="保存随包原件">试甲练习</a>可在钢袖、翠羽和赤焰之间切换或拆分权重。同槽可按基础选项覆盖或按当前结果接续，后穿优先可在套装面板勾选。双实例反复切换 600 帧。共用物理状态保留，新启用链按当前姿态初始化。</td>
+</tr>
+<tr>
+  <td>S06</td>
+  <td>样例通过</td>
+  <td>120 Hz 独立骨物理支持世界、父骨、骨空间的外力和六通道响应，可选<a href="studio--modeling.html#s29">按固定步率施力</a>，单独设置骨根平移和骨端姿态。急停、瞬移复位、暂停恢复、循环及约束后烘焙均有回归。<a href="studio--examples--ai-dynamics-bridge.html#top">跳过仍在受力的中节</a>的局部烘焙复查 8 种继承，末端峰差均低于 0.03。发束使用独立摆链。</td>
+</tr>
+<tr>
+  <td>S07</td>
+  <td>样例通过</td>
+  <td>按槽区间或到尾槽裁剪，跟随绘序，支持世界、骨和目标空间、正反遮罩。前臂多骨碰撞框、修形、点查询和画面坐标复核。复杂滤镜或跨层蒙版有 SVG 回退。</td>
+</tr>
+<tr>
+  <td>S08</td>
+  <td>样例通过</td>
+  <td>刀光序列支持按附件切换、速率、循环、往返和倒放。七通道双色闪色保留线稿与 Alpha，六帧刀光在 SVG 和 WebGL 对照。预乘贴图单独验收。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">运行库和迁移<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>结果</th>
+  <th>已验证范围与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R01</td>
+  <td>样例通过</td>
+  <td>共用只读模型，十个实例独立更新。重复创建销毁一万次，20,400 个被跟踪的弱引用全部释放。发行模型不携带撤销记录。结果限定本次试跑的浏览器与资源。</td>
+</tr>
+<tr>
+  <td>R02</td>
+  <td>样例通过</td>
+  <td>30 秒指针和外部参数与呼吸同播。支持优先级、平滑、超时、回中和录制。直播台可用本机数值协议、摄像头和麦克风，设备实测范围见 X04。</td>
+</tr>
+<tr>
+  <td>R03</td>
+  <td>样例通过</td>
+  <td>上身动作分层、权重、清空与跨帧事件可控。金羽守望在三种后端各跑 30 秒以上，腿部与对照实例一致，命中前打断不发事件，跨过命中点只发一次。</td>
+</tr>
+<tr>
+  <td>R04</td>
+  <td>样例通过</td>
+  <td>Phaser 3.90.0 独立构建可选 WebGL、Canvas 或 SVG DOM，覆盖换装、攻击、挂点、渐变和裁剪。三人硬件长测 300.42 秒，P95 为 6.6 ms。未验证原生移动引擎。</td>
+</tr>
+<tr>
+  <td>R05</td>
+  <td>实机有波动</td>
+  <td>AMD 集显、Chrome ANGLE D3D11、1280 × 720、30 fps 预算。<a href="studio--roadmap-evidence--README.html#s52">八点采样四组各 5 分钟</a>累计 157,668 帧。30 实例绯翼四线程与同步 P95 为 10.8 和 19.4 ms，仍有 1 和 57 个长帧。发束和动态眼部均为 6.2 ms。另测<a href="studio--roadmap-evidence--README.html#s54">眉线分片长测</a>，30 角色 P95 为 20.2 毫秒。<a href="studio--roadmap-evidence--README.html#s57">剔除全透明面</a>后重新连续跑五分钟，43,097 帧 P95 为 9.1 毫秒，无超预算帧。<a href="studio--roadmap-evidence--README.html#s59">三片动态渐变与启动复查</a>在两种后端各核 84 张，单人和四人分开列。保留 <a href="studio--roadmap-evidence--README.html#s53">v16 复测</a>。旧版白羽只留压力记录，不用于演示，早期四线程为 30.1 与 <strong>53.6 ms</strong>，后一次超预算。<a href="studio--roadmap-evidence--README.html#s47">整稿复测和长帧</a>均保留。<a href="studio--roadmap-evidence--README.html#s51">v15 三十人复测</a>的旧稿四、六线程分别为 <strong>43.2</strong> 与 27.3 ms，六线程仍有 204 个超预算帧。绯翼同步 21.4 ms。30 实例动态眼睛 P95 由 116.6 降至 6.3 ms。另测<a class="asset" href="../../Studio/source/studio/roadmap-evidence/local-crossing-gpu.json" target="_blank" rel="noopener">局部绘序</a>与<a class="asset" href="../../Studio/source/studio/roadmap-evidence/local-matte-gpu.json" target="_blank" rel="noopener">发束遮挡</a>。<a href="studio--roadmap-evidence--README.html#s9">历史基线</a>及 <a href="studio--roadmap-evidence--README.html#s44">93 组冻结长测</a>包含软件后端与未过场次。</td>
+</tr>
+<tr>
+  <td>R06</td>
+  <td>样例通过</td>
+  <td>缩放与水平翻转后点击头部触发表情，武器尖端粒子跟随。三种 Phaser 后端挂点偏差在 0.36 像素以内，卸下武器或停用专属骨后返回 null。</td>
+</tr>
+<tr>
+  <td>X01</td>
+  <td>样例通过</td>
+  <td>导出时核对几何、出入画、透明度、绘序及静止误判，附独立复画和误差报告。4.2.22 读取七个原样例及五个自制样例共 356 刻。69 次复画的单帧平均误差不超过 0.856/255。局部颜色与遮挡仍可能有差异。</td>
+</tr>
+<tr>
+  <td>X02</td>
+  <td>样例通过</td>
+  <td>两套装、三动作、命中事件可做 JSON 往返。护腕的分骨权重、UV 和 Deform 可编辑，三套共享衣装改前后各 1,089 姿态。可<a href="studio--examples--ai-weight-offsets.html#top">只改三处逐骨偏移</a>，<a href="studio--examples--ai-spine-deform-pixels.html#top">两版 4.2 的逐像素复画</a>另查 624 张，区分裁剪边和内部误差。<a href="studio--examples--ai-spine-clip-names.html#top">重名动作</a>导出时保留别名对应关系。<a href="studio--examples--ai-spine-curves.html#top">骨轨</a>和<a href="studio--examples--ai-spine-deform-curves.html#top">分骨变形曲线</a>仅在采样和时钟一致时恢复原手柄，列明发生改动的区间。<a href="studio--examples--ai-spine-duration.html#top">片尾保时</a>避免静止尾段被截短。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-links-4222.json" target="_blank" rel="noopener">公开三皮肤骨架</a>每轮 224,378 个点。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-outfits-4222.json" target="_blank" rel="noopener">34 套皮肤</a>每轮 1,091 组穿戴组合核对条件骨和已映射附件名。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ik-migration.json" target="_blank" rel="noopener">IK 导回对照</a>记录两版独立读取器与单、双骨目标。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/transform-migration.json" target="_blank" rel="noopener">分轴变换</a>覆盖默认和 7 套衣装。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/path-migration.json" target="_blank" rel="noopener">加权路径</a>覆盖 192 组双向转换、三份外部动画和两版读取器，单列旧读取器继承别名差异。<a href="studio--interop.html#s16">骨物理</a>双向复核 546 帧，4.2.121 数据往返一致，独立模拟有差异，旧版读取器忽略物理。Coin 公开样例复核 732 刻，含双色、绘序、投影、点和边界等分项测试。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-refinements.json" target="_blank" rel="noopener">保形细分</a>可按每根骨的绑定和 Deform 回写。两版读取器分别核对新增点与链接件。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-atlas-alpha.json" target="_blank" rel="noopener">图集低透明度</a>三套裁边、旋转样本共 19,200 像素，普通、预乘和重新打包三种结果各为零差。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/spine-sequences.json" target="_blank" rel="noopener">七种附件序列和同名图集分帧</a>分别用两个 4.2 读取器验证，三页图集打包重开对照 181 刻。<a href="studio--examples--ai-bake-orders.html#top">混合绘序</a>、<a href="studio--examples--ai-bake-deforms.html#top">蒙皮修形</a>、<a href="studio--examples--ai-bake-slots.html#top">槽位与序列</a>和<a href="studio--examples--ai-bake-events.html#top">多层事件</a>可组合导出，两版 4.2 读取器核对。3 秒实例保留 34 次事件含同刻 7 次命中。不能保序的时刻会拒写，未转换项目另列，未验证全部 4.3 约束。</td>
+</tr>
+<tr>
+  <td>X03</td>
+  <td>JSON 样例通过，实档待验</td>
+  <td>标准 ID、别名、范围、分组、动作、事件、表情混合与淡变、参数组及局部透明度可迁移。自建动作 241 刻往返。公开 Hiyori 显示信息核对 70 个参数。<a href="studio--interop.html#s7">pose3 成组切换与联动</a>使用自制双组动作核对 1,921 个时刻、原阶跃和手修键，独立线性淡变。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/cubism-effects.json" target="_blank" rel="noopener">独立编辑眼睛和口型组</a>校验 1,925 个时刻，回读误差低于 0.000001。<a href="studio--examples--ai-cubism-presets.html#top">动作与自有预设</a>可按原 ID 再编辑。<a href="studio--examples--ai-cubism-revision.html#top">修改 exp3</a>后复查相邻曲线。<a href="studio--examples--ai-interop-outlines.html#top">轮廓损失</a>单列，严格模式拒写。physics3 为小角度近似。缺少真实授权工程，编辑器接口仅回环模拟，未提供 .moc3 播放或 .cmo3 原稿网格互转。</td>
+</tr>
+<tr>
+  <td>X04</td>
+  <td>虚拟输入长测，实机短测</td>
+  <td><a href="studio--直播面捕.html#top">本机直播台</a>支持校准、镜像、降噪、回中、本机协议重连、透明输出和动作录制。支持<a href="studio--直播面捕.html#s3">多目标联动、分段响应和嵌入预设</a>。两轮各十分钟合成眨眼、头部和虚拟声音。<a href="studio--roadmap-evidence--2026-12-28-workflow.html#s7">新增两轮虚拟长测与摆链返修</a>记录了连续输入中的中断，断线样稿 407 帧窗外逐像素一致。另有<a class="asset" href="../../Studio/source/studio/roadmap-evidence/camera-return-2.json" target="_blank" rel="noopener">四轮各十分钟的文件摄像头</a>与虚拟声卡，复测连续 98,809 帧双输入有效，移开 58 次并在窗口内外共恢复 58 次。另有 10.21 秒真实设备测试，78 帧识别人脸，1,020 次电平采样。两条媒体轨道已关闭。未做真实设备十分钟长测。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/stream-takes.json" target="_blank" rel="noopener">历史内置试播</a>录下 600.108 秒的 17 通道，最长采样间隔 230.6 毫秒，回编后保存和撤销均通过。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/parameter-motion.json" target="_blank" rel="noopener">参数动作回载</a>在 17 轨长录制中拼接 5 轨，区间外保留原键。<a href="studio--examples--take-spikes--README.html#top">检查单帧疑点</a>从十分钟找到三处异常候选，人工节拍和口型保留，左眼单独返修。合成录制正放成稿复核 36,005 刻，整段反放 72,001 刻，峰差低于 10⁻¹²。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7">复核和资料<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p>运行命令、固定输入、性能和骨架读回数据见 <a href="studio--roadmap-evidence--README.html#top">验收记录</a>。模板、跨引擎迁移只应对有权使用的文件执行。外部格式支持范围见 <a href="studio--interop.html#top">交换说明</a>。</p>
+<p>实现时参考了 <span class="external" title="外部资料，网址见原文">Cubism 的四角生成</span>、<span class="external" title="外部资料，网址见原文">混合形状限重</span>、<span class="external" title="外部资料，网址见原文">5.3 新特性</span>、<span class="external" title="外部资料，网址见原文">Spine IK</span>、<span class="external" title="外部资料，网址见原文">分层动画</span>和<span class="external" title="外部资料，网址见原文">纹理打包</span>。验收依据为仓库脚本、浏览器成品和固定版本读取器，没有在两款商业桌面编辑器中做完整互操作测试。</p>
+</div><footer class="prevnext"><a href="../read/studio--头像制作.html"><small>上一章</small>用分层 SVG 制作可编辑头像</a><a href="../read/studio--整圈转身.html"><small>下一章</small>整圈转身与多段绘序</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">让 AI 直接制作</a><a href="#s2" class="l2">从编辑到交付</a><a href="#s3" class="l2">共用编辑器</a><a href="#s4" class="l2">头像与参数</a><a href="#s5" class="l2">骨架和游戏</a><a href="#s6" class="l2">运行库和迁移</a><a href="#s7" class="l2">复核和资料</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

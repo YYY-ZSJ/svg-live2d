@@ -1,0 +1,148 @@
+{
+  "chrome": "159.0.8154.113",
+  "software": true,
+  "cases": [
+    {
+      "name": "cut",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 6,
+      "overlap": 12,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 6,
+          "one": 6,
+          "max": 0,
+          "visible": 39492
+        },
+        {
+          "count": 4,
+          "drawCalls": 6,
+          "one": 6,
+          "max": 0,
+          "visible": 38812
+        },
+        {
+          "count": 2,
+          "drawCalls": 12,
+          "one": 6,
+          "max": 0,
+          "visible": 37578
+        },
+        {
+          "count": 4,
+          "drawCalls": 18,
+          "one": 6,
+          "max": 0,
+          "visible": 39140
+        },
+        {
+          "count": 30,
+          "drawCalls": 6,
+          "one": 6,
+          "max": 0,
+          "visible": 38236
+        },
+        {
+          "count": 33,
+          "drawCalls": 12,
+          "one": 6,
+          "max": 0,
+          "visible": 38612
+        }
+      ]
+    },
+    {
+      "name": "veil",
+      "restored": true,
+      "width": 579,
+      "height": 348,
+      "adjacent": 8,
+      "overlap": 16,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 8,
+          "one": 8,
+          "max": 0,
+          "visible": 297664
+        },
+        {
+          "count": 4,
+          "drawCalls": 8,
+          "one": 8,
+          "max": 0,
+          "visible": 302193
+        },
+        {
+          "count": 2,
+          "drawCalls": 16,
+          "one": 8,
+          "max": 0,
+          "visible": 468445
+        },
+        {
+          "count": 4,
+          "drawCalls": 24,
+          "one": 8,
+          "max": 0,
+          "visible": 468128
+        },
+        {
+          "count": 30,
+          "drawCalls": 8,
+          "one": 8,
+          "max": 0,
+          "visible": 368690
+        },
+        {
+          "count": 33,
+          "drawCalls": 16,
+          "one": 8,
+          "max": 0,
+          "visible": 293859
+        }
+      ]
+    },
+    {
+      "name": "gate",
+      "restored": true,
+      "width": 386,
+      "height": 232,
+      "adjacent": 7,
+      "overlap": 14,
+      "rows": [
+        {
+          "count": 1,
+          "drawCalls": 7,
+          "one": 7,
+          "max": 0,
+          "visible": 182165
+        },
+        {
+          "count": 4,
+          "drawCalls": 21,
+          "one": 7,
+          "max": 0,
+          "visible": 195116
+        },
+        {
+          "count": 2,
+          "drawCalls": 14,
+          "one": 7,
+          "max": 0,
+          "visible": 160432
+        },
+        {
+          "count": 4,
+          "drawCalls": 21,
+          "one": 7,
+          "max": 0,
+          "visible": 164086
+        }
+      ]
+    }
+  ]
+}

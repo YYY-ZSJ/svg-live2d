@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>轮廓包围框变化时固定已有材质 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--paint-frames--fixed--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>轮廓包围框变化时固定已有材质</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/paint-frames/fixed/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/paint-frames/fixed/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>一个真实的编辑选择会影响整块布料。补回衣角后，如果原 SVG 的图案或渐变相对包围框计算，原本露在外面的纹样也随之移动。这里保留“图案跟着新的轮廓包围框”与“图案保持修前可见位置”两个来源明确的结果。该样片由测试代码绘制，隐藏的完整原画在评估时单独渲染。</p>
+<p>在「局部显露与补全」中勾选确认单一折角，再勾选「轮廓包围框变化时，固定可见材质坐标」。这一步明确选择修前的位置。仍然沿源 SVG 直线的方向求衣角。修复为当前衣片创建独立原生材质，引用原来的矢量纹样或色标，其他共用同一源材质的对象保留自己的映射。移除修复会恢复先前的路径和填色。若固定后的材质已编辑，或被另一个对象使用，编辑器会指出冲突。</p>
+<p>四项实验沿用此前的相机、前后件位移和 17 个时刻，几何由同一带缺口的折边获得。真值采用独立写法：保留对象包围框单位，在完整衣角的包围框下独立调整图块位置、纹样子组或渐变的变换。后件宽度为 82，修前高度为 37。编辑器结果使用用户单位的图块或渐变。每个工程在 150×110 的整图静止对照均为零像素改变。运行命令行和直接操作编辑器得到相同的源 SVG 与固定材质记录。保存重开后经过 396×243 的 17 帧回放，移除、撤销和重做均逐对象恢复源 SVG。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>源填色及样式</th>
+  <th class="numeric">同一分段轮廓，所有帧中的最大通道差（0–255）</th>
+  <th class="numeric">完整原画用两条长直线，差异 &gt;8 的像素峰值</th>
+  <th class="numeric">若改用原画长直线，引起的静止整图差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>相对包围框平铺的图案，直接 fill</td>
+  <td class="numeric">1</td>
+  <td class="numeric">54</td>
+  <td class="numeric">44 像素，最大 4</td>
+</tr>
+<tr>
+  <td>图案内容相对包围框，内联重要样式</td>
+  <td class="numeric">0</td>
+  <td class="numeric">31</td>
+  <td class="numeric">34 像素，最大 4</td>
+</tr>
+<tr>
+  <td>相对包围框线性渐变，CSS class 重要样式</td>
+  <td class="numeric">0</td>
+  <td class="numeric">82</td>
+  <td class="numeric">44 像素，最大 5</td>
+</tr>
+<tr>
+  <td>径向渐变穿过线性模板再次引用径向模板</td>
+  <td class="numeric">0</td>
+  <td class="numeric">65</td>
+  <td class="numeric">40 像素，最大 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一分段轮廓的参考由试件中独立写定的三个顶点和两侧可见线段构成。它使材质坐标误差可以与直线分段引起的栅格边缘差异分别观察。孤立半透明层的预乘 RGBA 峰值在四项材质对照分别为 1、0、0、0。相比使用两条未分段直线的完整参考，仍分别有 5、8、10、5 个孤立层像素的预乘差超过 8，成品命中原画所有像素的严格条件仍未通过。另一个参考直接沿用未经固定的完整图案，显示让材质随包围框变化时的实际外观。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/fixed/results.json">逐帧报告及失败数据<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/fixed/results.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/fixed/box-content-peak.png">图案四栏关键帧<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/fixed/box-content-peak.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/fixed/box-content-motion.mp4">四栏回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/fixed/box-content-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/fixed/box-content.svgrig.json">可继续编辑的工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/fixed/box-content.svgrig.json</code></span></p>
+<p>该能力要求有可测的源路径、可在动作中保持的局部材质框、可解析的本地材质模板。图块为用户单位、图案内容为包围框单位时可用固定长度确定内容视口。对内容视口取决于百分比图块尺寸、材质自身有动画或来源未解析的情况，当前会提示进一步处理。模板仍沿原生 SVG 的 href 取得原图案与色标。<span class="external" title="外部资料，网址见原文">SVG 2 材质及模板规则</span></p>
+<p>在仓库根目录运行。最后一条在新目录内创建核对报告和可编辑工程。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_cloth_paint_frame.py ./衣角材质回归
+node --test studio/test_exposure_paint.mjs studio/test_exposure_contour.mjs
+$case = &quot;studio/examples/exposure-evidence/cloth/paint-frames/fixed&quot;
+python -B -X utf8 studio/exposure.py &quot;$case/box-content-input.svgrig.json&quot; &quot;$case/rule.json&quot; ./衣角导出/报告.json --apply-to ./衣角导出/固定材质.svgrig.json --confirm &quot;沿既有两侧直边补回折角，保持可见纹样的位置&quot;</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--paint-frames--README.html"><small>上一章</small>遮挡衣料的 SVG 图案坐标</a><a href="../read/studio--examples--exposure-evidence--cloth--patterned-kimono--README.html"><small>下一章</small>三层衣料中的白色嵌片与黑色缝边</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

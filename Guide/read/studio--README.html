@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>Studio 操作手册 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作入口</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作入口</p><h1>Studio 操作手册</h1>
+      <div class="meta"><a href="../../Studio/source/studio/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 9</summary><a href="#s1" class="l2">第一次打开</a><a href="#s2" class="l2">画布和下方时间轴</a><a href="#s3" class="l2">启动和保存</a><a href="#s4" class="l3">从指定画面回编</a><a href="#s5" class="l2">创作操作</a><a href="#s6" class="l2">工程和求值</a><a href="#s7" class="l2">Codex 操作</a><a href="#s8" class="l2">复核</a><a href="#s9" class="l3">半透明部件交叉</a></details><div class="prose"><p><a href="studio--离线创作台.html#top">离线创作台与练习</a> · <a href="modeling--README.html#top">六项建模试摆</a> · <a href="studio--release.html#top">固定发行检查</a> · <a href="studio--功能矩阵.html#top">功能矩阵</a> · <a href="studio--研发进度.html#top">最新验收与已知问题</a></p>
+<p>用 AI 制作时可从<a href="studio--examples--ai-part-sheet.html#top">分件图</a>开始，接着<a href="studio--examples--ai-groups.html#top">编组装骨</a>，再做<a href="studio--examples--ai-visible.html#top">接力杖遮眼的局部返修</a>。<a href="studio--AI制作.html#top">完整制作流程</a>还包括批量试算、同刻校样与重开。</p>
+<h2 id="s1">第一次打开<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>完整发行包解压后，从 <code>Studio/index.html</code> 打开工作台。顶栏可以新建工程、打开 SVG 或已有工程，头像入口会打开可编辑的巡夜猫。勾选「紧凑列表」可以并排查看示例与操作。在单文件版直接打开下载的 HTML，拖入 SVG 或选择「新建画布」。</p>
+<p>在编辑器里选择「新建」可设置工程名和画幅，替换前可以另存当前工程。右侧有骨骼、网格、关键帧和物理四项快捷搜索。窄屏时，点画布工具栏最左侧的图层图标打开图层，选中对象或按 Esc 收起。单独用工作台执行本地构建时，入口是目录里的 <code>index.html</code> 和 <code>start.html</code>。</p>
+<h2 id="s2">画布和下方时间轴<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在画布上滚轮缩放，中键拖动平移。也可按 H 切换抓手，拖动中按 Esc 退回起点，再按一次退出抓手。Shift+F 聚焦所选图层，F 在左侧定位。按 0 恢复适应窗口。放大率以适应窗口为 100%，范围 12.5% 至 1600%。工具栏的棋盘图标在白底、透明棋盘和深色底间循环。视图只作用于当前窗口，保存和导出仍用工程画幅。</p>
+<p>在画布或图层区按 <code>/</code>，或点右侧“查找工具”。可搜操作名、面板名、<code>Glue</code>、<code>胶水</code>、<code>试刷</code>、<code>换轴</code>，用空格组合关键词，例如 <code>权重 骨</code>。上下键选择，回车定位，Esc 清空。定位会展开相应面板，保留适用的当前条目，再按选区或列表顺序选用已有条目。查找不会执行按钮或新建网格，未应用的建模命令会提示先核对。只在特定选项下才显示的字段要先选中相应对象。</p>
+<p>按 T 展开或关闭<a href="studio--motion.html#s8">跨轨工作区</a>。调整窗口或展开时间轴时保持焦点。输入框内仍使用浏览器的文本编辑快捷键。滚轮配合 Ctrl 或 Command 使用浏览器本身的缩放。播放中启用 WebGL 时只为当前可见画幅分配屏幕缓冲，暂停后可拖动原稿的手柄。</p>
+<p>从<a href="svg-live2d--references--07_AI拆分与补画提示词.html#top">四种任务提示词</a>选择交付范围。拆图给原画，绑定给分层 SVG，返修给保存的 <code>.svgrig.json</code> 和问题截图。智能体自己定位图层、处理材质和关节、绑定并试摆。Studio 提供命令、历史、测量和回放。<a href="svg-live2d--references--08_智能体绑定与复查.html#top">吊坠绑定与两端试摆示例</a>可在当前离线包解压后的 <code>source/</code> 中执行。</p>
+<p>制作角色时先按<a href="svg-live2d--references--06_动作范围与补画.html#top">检查顺序</a>确认表面、遮挡、连接和绑定。<a href="studio--exposure.html#top">局部显露与补全</a>支持在制作关键帧前试摆多参数极限，按动作范围决定哪些地方需要补画。图片分色结果只作分析草稿。使用「工程与画幅 → 检查纯矢量母版」筛查已知问题。</p>
+<p>研发范围及剩余问题见<a href="studio--功能矩阵.html#top">固定操作矩阵</a>。多选时可用 Shift 增减，再在「多选与排版」中框选、对齐或等距分布。打开「工程与画幅」可查看所有命令的字段、源 SVG 的限制说明并测量当前回放性能。媒体导出可选择姿态 SVG、透明 PNG、PNG 序列、GIF、WAV 或 <a href="studio--export.html#s8">Spine 4.2 逐帧和骨架动画包</a>。<a href="studio--export.html#top">导出与画幅</a></p>
+<p>离线编辑一份文件后，从同一浏览器和同一编辑器文件打开「自动保存与恢复」可选择打开或下载恢复副本。选择「删除恢复记录」只清理确认的那份草稿。不同编辑器路径及不同浏览器配置的记录相互独立，下载的工程可跨设备带走。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/editor-recovery.json" target="_blank" rel="noopener">浏览器重启与恢复检查</a> · <a href="studio--分场剪辑.html#s9">剪辑台恢复</a>。实时会话每次文档编辑都会保存主文件并保留上一有效版本，界面可下载恢复副本。以下命令从仓库根运行。</p>
+<p class="note">原文中的联网获取步骤仅供查阅。本手册使用随包文件。</p><p>写入程序中断且文件仍提示已有写入锁时，使用 <code>--latest-valid</code> 将通过文档和资源校验的当前工程另存到一个新文件；当前工程损坏时会尝试上一版。命令结果中的 <code>source</code> 标明实际取自 <code>current</code> 或 <code>backup</code>，<code>rejected</code> 给出放弃当前文件的具体原因。恢复目的文件必须是新路径。旧锁仍保护原文件，后续可直接编辑恢复出的工程。</p>
+<p>选区中的 A、B 需替换为当前工程的对象 ID。选区状态使用独立序号，图稿历史只记录文档编辑。通过 <code>GET /api/selection</code> 或 <code>studio.getSelection()</code> 查询玩家和编辑器收到的同一选区。对一组参数使用 <code>driver.set</code> 时，时间轴先求输入参数，再按依赖顺序计算目标参数，随后驱动关键形、骨和物理。解除映射可恢复该目标保存的手动值；有独立动画轨道的目标会提示冲突。<a href="studio--examples--holdout--wikipe--README.html#top">真实角色的参数与骨骼组合</a></p>
+<p>Studio 用原生 SVG 编辑角色，在同一份工程中组合参数形状、骨骼、曲线、浅层投影、局部遮挡和弹性动画。打开离线包中的 <code>index.html</code>，选择角色后即可编辑或播放。各工程包含 SVG 源树、控制结构、动作及可撤销的历史。鼠耳、粉发、水晶精灵、自动绑定的 Animegirl 和主子发束教学工程使用同一运行时。<span class="historic" tabindex="0" title="examples/studio-2d5/README.md">发行包与验收<small>原文路径</small><code>examples/studio-2d5/README.md</code></span> · <a href="studio--功能矩阵.html#top">功能矩阵</a></p>
+<p>已具有另一视角原稿时，可以把自包含的 SVG 补片配准到现有部件，预报扩大动作范围的可见变化，再保存、撤销或编辑其局部路径。<a href="studio--examples--profile-view--README.html#top">银铃信使双视图工程与复现步骤</a></p>
+<h2 id="s3">启动和保存<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录执行。编辑器和播放器使用 Node.js 22+ 或已打包的离线页面。PNG、MP4 和视觉分析有单独依赖。<a href="studio--release.html#top">安装、离线资源与校验</a></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>Copy-Item studio/examples/pink-costume.svgrig.json ./我的角色.svgrig.json
+node studio/cli.mjs serve ./我的角色.svgrig.json 4173</code></pre></section>
+<p>在浏览器打开 <span class="external" title="外部资料，网址见原文">编辑器</span> 或 <span class="external" title="外部资料，网址见原文">播放器</span>。实时会话把已提交修改写回指定文件并同步两个视图。离线页面点“保存工程”下载 JSON，点“打开工程”读回 JSON 或静态 SVG。可用以下命令从空工程开始、导入 SVG 或发布离线副本。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs new ./新角色.svgrig.json 新角色 512 768
+python -X utf8 studio/import_svg.py ./角色.svg ./导入.svgrig.json
+node studio/cli.mjs pack ./我的角色.svgrig.json ./编辑器.html editor
+node studio/cli.mjs pack ./我的角色.svgrig.json ./播放器.html player</code></pre></section>
+<h3 id="s4">从指定画面回编<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>离线页面可用 <code>编辑器.html?time=1.315</code> 或 <code>播放器.html?time=1.315</code> 直接暂停在 1.315 秒。按帧回编时传帧号除以帧率的完整值，避免先把秒数四舍五入。可在独立发布页加 <code>&amp;autoplay=1</code> 从这里起播。<a href="studio--分场剪辑.html#top">分场台</a>使用 <code>?frame=32</code>，首帧为 0。</p>
+<p>定位只影响初次打开的视图，不增加撤销记录。空值、重复、非法或超出全长的参数沿用默认行为。读入另一工程、恢复本机稿和实时联机使用各自的工作区。回跳会重建实时物理状态，检查发梢、布料等惯性轨迹时请从片头顺播或对照完整成片。</p>
+<h2 id="s5">创作操作<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>要做的事</th>
+  <th>编辑入口及示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>选中路径、拖控制点、改填充和描边，编辑渐变、图案、蒙版及组层序</td>
+  <td>“SVG 对象与资源”。改源图后会重建派生绘图。<a href="studio--vector-editing.html#top">矢量编辑</a></td>
+</tr>
+<tr>
+  <td>创建参数、指定表面和父级，绑定眼皮、发根与局部遮挡</td>
+  <td>“参数、附着与遮挡”。闭眼曲线可从指定眼白拟合。原绑定随同拓扑改稿更新；拓扑变化可显式重绑。<a class="asset" href="../../Studio/source/studio/examples/crystal.py" download title="保存随包原件">水晶精灵工程生成过程</a> · <span class="historic" tabindex="0" title="studio/examples/binding-evidence/results.json">鼠耳改稿对照<small>原文路径</small><code>studio/examples/binding-evidence/results.json</code></span></td>
+</tr>
+<tr>
+  <td>编辑骨架、绘制权重、IK、换装、合成关键形状及发束分叉</td>
+  <td>“参数形状、骨骼与附件”。骨点、曲线控制站和网格顶点可在画布上编辑。<a href="studio--modeling.html#top">建模与数值验证</a></td>
+</tr>
+<tr>
+  <td>调时间轴、叠加或倒放片段，调整头发、衣料和饰物的惯性</td>
+  <td>“时间轴与关键帧”“动作片段”“片段混合”“跟随惯性”。<a href="studio--motion.html#top">动画与重置规则</a></td>
+</tr>
+<tr>
+  <td>查看归属候选，区分已有图形、遮罩错误和运动露底</td>
+  <td>“结构分析与局部确认”“显露检查”。确认带来源记录，补片保留为可编辑路径。<a href="studio--structure.html#top">识别与自动绑定</a> · <a href="studio--exposure.html#top">显露检查与补片</a></td>
+</tr>
+<tr>
+  <td>替换图像、添加字体资源，交换第三方模型元数据或骨架</td>
+  <td>“工程资源”“外部格式交换”。<a href="studio--release.html#top">资源保存</a> · <a href="studio--interop.html#top">Cubism 与 Spine 适配范围</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">工程和求值<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>自有格式 <code>svg-live2d.studio</code> 版本 2 可打开 v1 工程并延用历史，保存时写入 v2。静止原画的权威数据在 <code>source.svg</code>，其中保存 XML 元素、属性、文本、样式及对象的稳定 ID。<code>source.sha256</code> 记录输入母版，<code>fingerprint</code> 计算当前 SVG、画幅和嵌入资源的内容摘要。位图重建另记原始像素文件摘要、分析分辨率和色表大小。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>数据</th>
+  <th>坐标、关系与时序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>structure</code></td>
+  <td>在原画根 SVG 用户坐标中保存可见目标、补全依据、逻辑归属、连接和局部遮挡观察。候选、已确认、拒绝和未知各自保留。</td>
+</tr>
+<tr>
+  <td><code>rig</code></td>
+  <td>运动父级、蒙皮、曲线、参数、表面投影及遮挡分别保存。骨根用父骨局部坐标，深度朝观察者为正。曲线控制站用静止弧长与横截面，眼睑先在眼部局部求值。</td>
+</tr>
+<tr>
+  <td><code>animation</code>、<code>pose</code></td>
+  <td>秒为时间单位。先采主轨、片段和混合层，再确定参数、形状与骨架约束。弹簧从驱动历史求出相对偏移，组合到同一局部表面。最后按已变形前景与后件的相对坐标处理局部遮挡，按 SVG 样式和绘序渲染。</td>
+</tr>
+<tr>
+  <td><code>history</code>、<code>revision</code>、<code>resources</code>、<code>workspace</code></td>
+  <td>可逆文档事务、修订号、工程内资源字节及摘要、保存时的选择和播放位置。离线播放器、CLI 和编辑器共享求值代码。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7">Codex 操作<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p>下面的命令适用于随包水晶精灵或源码示例。每个新文件名应指向自己的工作副本。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>Copy-Item studio/examples/crystal.svgrig.json ./水晶改稿.json
+node studio/cli.mjs inspect ./水晶改稿.json back_hair_R1
+&#x27;{&quot;op&quot;:&quot;pose&quot;,&quot;values&quot;:{&quot;yaw&quot;:14,&quot;pitch&quot;:8,&quot;blink&quot;:0.83}}&#x27; | node studio/cli.mjs preview ./水晶改稿.json - ./预览.json
+node studio/cli.mjs observe ./预览.json ./预览.png --pose &#x27;{}&#x27;
+&#x27;{&quot;op&quot;:&quot;pose&quot;,&quot;values&quot;:{&quot;yaw&quot;:14,&quot;pitch&quot;:8,&quot;blink&quot;:0.83}}&#x27; | node studio/cli.mjs apply ./水晶改稿.json -
+node studio/cli.mjs undo ./水晶改稿.json
+node studio/cli.mjs redo ./水晶改稿.json
+node studio/cli.mjs render ./水晶改稿.json ./组合动作.mp4 --fps 24</code></pre></section>
+<p>实时模式支持 <code>GET /api/state</code>、<code>/api/project</code>、<code>/api/object?id=…</code>、<code>/api/events</code>，以及 <code>POST /api/preview</code> 和 <code>/api/command</code>。请求体带 <code>op</code> 与 <code>expectRevision</code>。过期版本返回 409，失败批次回滚，草案可在提交前渲染。离线页提供 <code>studio.dispatch(command)</code>、<code>studio.previewCommand(command)</code>、<code>studio.discardPreview()</code>、<code>studio.inspect(id)</code>、<code>studio.seek(t)</code>、<code>studio.observe()</code> 和 <code>studio.snapshot()</code>。单次实时 JSON 请求上限为 32 MiB。</p>
+<h2 id="s8">复核<a href="#s8" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test-model.mjs studio/test_vector.mjs studio/test_modeling.mjs studio/test_motion.mjs studio/test_resources.mjs studio/test_interop.mjs
+python -B -X utf8 studio/test_studio_chain.py ./水晶验收
+python -B -X utf8 studio/verify_pink.py ./粉发验收
+python -B -X utf8 studio/verify_vision_general.py ./可见归属对照
+python -B -X utf8 studio/test_auto_curve.py ./曲线验收
+python -B -X utf8 studio/test_exposure.py ./显露验收 --shape mesh
+python -B -X utf8 studio/verify_holdout.py ./角色初测 --compare-general
+python -B -X utf8 studio/release.py studio/examples/studio-release.json ./Studio.zip
+python -B -X utf8 studio/test_release.py ./Studio.zip ./发行验收.json</code></pre></section>
+<p>参考基线固定为 Zipzi <code>07ca2a4c1a3b3de2342e712f9d7cc1b38797c497</code>，核对了模型契约、网格权重、Draft、SDK 与观察接口。Studio 沿用本项目原生 SVG 后端，以便编辑源曲线、样式和裁剪。Cubism 5 与 Spine 4.2 的功能对照、可执行子集及待验证的范围单列在矩阵。鼠耳首版的接口与像素基线保留供历史复查。<a href="studio--功能矩阵.html#top">功能与来源</a> · <a href="studio--mouse-head.html#top">鼠耳 v1 记录</a> · <a href="studio--研发进度.html#top">研发断点</a></p>
+<h3 id="s9">半透明部件交叉<a href="#s9" class="hash" aria-label="本节链接">#</a></h3>
+<p>图层树多选原稿中先后绘制的两个相邻兄弟片段，在「局部交叉绘序」使用选区，填写同一父组局部坐标中的矩形、参数与生效区间。每条规则指定一个局部，相同的两片可在多处穿插。命令 <code>binding.set</code> 的 <code>kind</code> 为 <code>crossing</code>，<code>value</code> 包含 <code>id,parent,lower,upper,region,parameter,range</code>。两个原生画序的互补覆盖按预乘值合成，原有源路径和绑定仍可修改。普通 source-over 透明图层、相邻画序及局部矩形已验证。<span class="historic" tabindex="0" title="studio/modeling-evidence/mixed-crossing.svgrig.json">同件混合工程<small>原文路径</small><code>studio/modeling-evidence/mixed-crossing.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/modeling-evidence/mixed-crossing.json">独立像素与物理测量<small>原文路径</small><code>studio/modeling-evidence/mixed-crossing.json</code></span></p>
+<p>「头身分层投影」可分配多个局部视角，头部与躯干分别控制。「关键视角风格修正」可在选定角度调整下颌、嘴、眼部或发际线的局部形状，直接预览组合动作。<a href="studio--examples--pose-evidence--README.html#top">可编辑工程、视频和复核命令</a></p>
+</div><footer class="prevnext"><span></span><a href="../read/studio--AI制作.html"><small>下一章</small>用 AI 制作和返修角色</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">第一次打开</a><a href="#s2" class="l2">画布和下方时间轴</a><a href="#s3" class="l2">启动和保存</a><a href="#s4" class="l3">从指定画面回编</a><a href="#s5" class="l2">创作操作</a><a href="#s6" class="l2">工程和求值</a><a href="#s7" class="l2">Codex 操作</a><a href="#s8" class="l2">复核</a><a href="#s9" class="l3">半透明部件交叉</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

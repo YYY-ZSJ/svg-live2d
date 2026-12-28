@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>薄纱下面的印花折角 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--assistant-review--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>薄纱下面的印花折角</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/assistant-review/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/assistant-review/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">看片与选择</a><a href="#s2" class="l2">对照</a><a href="#s3" class="l2">调用与边界</a><a href="#s4" class="l2">再修一次右侧斜边</a><a href="#s5" class="l2">复现及兼容复查</a></details><div class="prose"><p>任务是找出活动搭片滑开后真正露出的缺口，补回同一块布的折角，保持可见花纹、叠色和回程。工程由项目测试图形自制，复用<a href="studio--examples--exposure-evidence--cloth--paint-frames--README.html#top">原生图案坐标试布</a>。输入是<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/assistant-review/input.json">缺口工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/assistant-review/input.json</code></span>，完整折角按独立几何和图案坐标生成<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/assistant-review/reference.json">对照工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/assistant-review/reference.json</code></span>。对照只给像素检查，候选由缺口工程和<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/assistant-review/rule.json">接触规则<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/assistant-review/rule.json</code></span>生成。工作流使用者有明确的两段直边依据。</p>
+<h2 id="s1">看片与选择<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在工作区根目录执行。先查看一个来回，再从画面圈出接触范围。这里的默认姿态与原画几何重合，可以直接复用同一矩形。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path .out -Force | Out-Null
+$source = &#x27;studio/examples/exposure-evidence/cloth/assistant-review/input.json&#x27;
+&#x27;{&quot;times&quot;:[0,0.5,1,2]}&#x27; | node studio/cli.mjs ai $source see - --sheet .out/cloth.png
+&#x27;{&quot;region&quot;:[48,55,20,18],&quot;tag&quot;:&quot;path&quot;,&quot;detail&quot;:true}&#x27; | node studio/cli.mjs ai $source find -
+&#x27;{&quot;region&quot;:[48,55,20,18],&quot;tag&quot;:&quot;g&quot;,&quot;detail&quot;:true}&#x27; | node studio/cli.mjs ai $source find -</code></pre></section>
+<p><code>silk</code> 是后件 <code>reviewed-garment</code> 中的填色路径，填充透明度 0.82。<code>flap</code> 属于前件 <code>moving-detail</code>，它本身不透明。两者共享透明度 0.72 的 <code>sewing</code> 组，上层还有透明度 0.37 的 <code>veil</code>。共同父组先在组内叠画，再一起降低透明度。单看最终 alpha 无法判断搭片下面能否看穿。<span class="external" title="外部资料，网址见原文">SVG 组透明度</span></p>
+<p>默认补角扩大包围框，图案也会移动，因此第一次检查保留原稿。原画中可见的波纹应留在原位置。复用拒判报告并加 <code>--keep-visible</code>，把可见材质坐标固定在原包围框。新轮廓沿用原后件绑定，保留图案中的旋转和斜切。若搭片本身改成 0.62 的透明度，静止时就能透看底布，工具拒绝补角。<span class="external" title="外部资料，网址见原文">SVG 图案单位</span></p>
+<p>接着运行<a href="studio--exposure.html#s1">试放、确认另存、按原条件重开的四条命令</a>。看过试放图后再确认。重开后用 <code>'@textile'</code> 调取原条件，按 <code>proof.residual.worst.index</code> 换到误差最大的样本。</p>
+<h2 id="s2">对照<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><img loading="lazy" decoding="async" src="../assets/proofs/proof.png" alt="工程、重开后和完整对照在白底、黑底和透明通道下的差异"><small>项目自制的印花折角试布 · 重开与原图对照 · <a href="../assets/proofs/proof.png" target="_blank" rel="noopener">打开原图</a></small></p>
+<p>后件接触网格为 150×135。前片滑走后，薄纱一直覆盖着受损部位，所以直接显露为 0。透过遮层仍能影响成品的有 8,915 格，候选补绘中 8,858 格有实测依据。另有 57 格未获支持，完整报告保留这个数字。静止全图没有改变。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>360×360 局部的 0.875 秒姿态</th>
+  <th class="numeric">白底</th>
+  <th class="numeric">黑底</th>
+  <th class="numeric">Alpha</th>
+  <th class="numeric">并集</th>
+  <th class="numeric">最大差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺损画稿相对独立对照</td>
+  <td class="numeric">20,931</td>
+  <td class="numeric">20,734</td>
+  <td class="numeric">21,012</td>
+  <td class="numeric">21,012</td>
+  <td class="numeric">96</td>
+</tr>
+<tr>
+  <td>重开工程相对独立对照</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>17 个姿态的超差像素次数合计从 206,318 降为 18。第 6、10 号样本是 0.75、1.25 秒，各有 9 个超差像素，其中黑底 6 个，Alpha 9 个。两帧最大差都在局部采样图的 (288,195)，差值为 11/255。下面是重开复查的第 6 号样本。</p>
+<p><img loading="lazy" decoding="async" src="../assets/proofs/worst.png" alt="重开后重新采样，底行标出超过阈值的残差"><small>项目自制的印花折角试布 · 最大残差 · <a href="../assets/proofs/worst.png" target="_blank" rel="noopener">打开原图</a></small></p>
+<p>按<span class="external" title="外部资料，网址见原文">透明度合成规范</span>将透明输出分别合成到纯黑和纯白。同时直接比较 alpha。任一通道绝对差大于 8/255，即计入该帧的超差像素并集。图中各格为便于阅读而缩放，计数始终使用校样的实际采样尺寸。所有姿态都需复查，单帧通过不能代表整段。</p>
+<h2 id="s3">调用与边界<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/assistant-review/results.json">逐项实测<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/assistant-review/results.json</code></span>中，初版 7 次 CLI 调用共输入 1,230 个 UTF-8 字节，输出 4,531 字节。o200k_base 分别为 371、1,470 Token。无需手动操作编辑器、展开源路径或完整工程。试放时完整报告为 12,200 字节、4,216 Token，短回执为 1,026 字节、335 Token。计量按脚本的短文件名计算紧凑参数 JSON、换行、标准输入和原始标准输出，不计图像本身与额外回归。共采 17 个姿态，规则使用 <code>&quot;fps&quot;:8</code>，无需逐项填写时刻。</p>
+<h2 id="s4">再修一次右侧斜边<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>红点都落在折角右侧斜边。通过 <code>points</code> 单独读取 <code>silk</code> 的 8 个节点，第 2 号节点与相邻两点共线。另存一个试验版本，在连续的直线上只删除这个中间节点，重新取同一姿态和同一局部镜头。新工程仍能由 <code>@textile</code> 找到接触条件。已有修补的轮廓经过二次编辑，如需移除原修补，应先撤销后续编辑。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs points .out/saved.json silk
+&#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;path.deleteNode&quot;,&quot;id&quot;:&quot;silk&quot;,&quot;segment&quot;:2}]}&#x27; | node studio/cli.mjs ai .out/saved.json do - --out .out/edge.json --brief
+node studio/cli.mjs exposure .out/edge.json &#x27;@textile&#x27; --reference &quot;$cloth/reference.json&quot; --sheet .out/edge-check.png --sample 6 --metrics .out/edge-check.json --brief</code></pre></section>
+<p>第二次试验增加 3 次请求，合计输入 359 字节、105 Token，回执 1,763 字节、666 Token。其中 <code>points</code> 读取一条路径的节点，自身用了 432 个回执 Token。17 个姿态的局部超差全部归零，局部色差峰值为 7/255。另按 150×110 原尺寸导出并逐像素比对静止全图。第一版与输入完全一致，第二版改变了 19 个斜边像素，RGBA 单通道最大差值为 5/255，黑白底与 Alpha 的最大差值为 4/255。</p>
+<p><strong>保留第一版修补。</strong> 原要求为静止全图零变化。第二次试验保存在独立文件，并核对了撤销、重做和未涉及的绑定。若只看局部的超差总数，容易遗漏它对其他区域造成的影响。</p>
+<h2 id="s5">复现及兼容复查<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>完整回归另测透明前件、旋转组、非默认参考姿态、局部网格、撤销重做和错误输出回滚。对已登记的<a href="studio--examples--exposure-evidence--cloth--sobek-flower--README.html#top">公开花袖原稿</a>，读取<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/contact-diagnosis/sobek-pending-contact.svgrig.json">待审工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/contact-diagnosis/sobek-pending-contact.svgrig.json</code></span>内的 <code>'@cloth-contact'</code>，以登记的 256×256 镜头和 17 姿态做只读校样。这一步 1 次调用，输入 193 字节、58 Token，回执 957 字节、322 Token。1 秒时试放相较完整稿的超差从 1,297 降为 191 个像素，17 姿态总计从 7,937 降为 2,453 像素次。静止时试放与输入一致，两者相对独立完整稿均有 83 个超差像素。仍有可见残差，保留原有登记口径。 这里统计完整取景。原登记的接触区域、独立材质与边界检查另计。没有重写历史结果。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_exposure_proof.py .out/cloth-review</code></pre></section>
+<p>输出目录应为新路径。已有独立 tiktoken 环境且本机缓存了 o200k_base 时，可加 <code>--tokens</code>。校样命令和 Studio 运行都无需安装这个包。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--README.html"><small>上一章</small>两幅作者原稿中的隐藏衣料</a><a href="../read/studio--examples--exposure-evidence--cloth--assistant-review--joint.html"><small>下一章</small>调整试袖支点后，接缝还会透底吗</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">看片与选择</a><a href="#s2" class="l2">对照</a><a href="#s3" class="l2">调用与边界</a><a href="#s4" class="l2">再修一次右侧斜边</a><a href="#s5" class="l2">复现及兼容复查</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

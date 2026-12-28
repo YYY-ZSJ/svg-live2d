@@ -1,0 +1,454 @@
+{
+  "title": "月下会合 · 第 90 帧定位",
+  "filmSha256": "46df426502ba0bd9e398b7a2e5fd6294cf6784670f242f6298dc22b67509ce0e",
+  "request": {
+    "source": "film.scene.json",
+    "focus": {
+      "pick": {
+        "frame": 90,
+        "pixels": [
+          1280,
+          720
+        ],
+        "points": [
+          [
+            372,
+            452
+          ],
+          [
+            156,
+            565
+          ],
+          [
+            527,
+            405
+          ],
+          [
+            340,
+            502
+          ],
+          [
+            991,
+            183
+          ]
+        ],
+        "hit": true
+      }
+    }
+  },
+  "focus": {
+    "geometry": true,
+    "absolute": 90,
+    "at": 3.75,
+    "transition": "dissolve",
+    "passes": [
+      {
+        "shot": 1,
+        "name": "林间会合",
+        "local": 6,
+        "left": 0,
+        "right": 1280,
+        "weight": 0.5416666666666666,
+        "cameraOpacity": 1
+      },
+      {
+        "shot": 0,
+        "name": "琥珀传信",
+        "local": 90,
+        "left": 0,
+        "right": 1280,
+        "weight": 0.45833333333333337,
+        "cameraOpacity": 1
+      }
+    ],
+    "samples": [
+      {
+        "point": [
+          372,
+          452
+        ],
+        "stage": [
+          372.5,
+          452.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 6,
+            "mode": "clip",
+            "time": 0.25,
+            "clip": "listen",
+            "clipWeight": 1,
+            "clipTime": 0.25,
+            "weight": 0.5416666666666666,
+            "point": [
+              81.34022588847284,
+              116.90250872662119
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "hit",
+              "unnamed": {
+                "parent": "head",
+                "at": [
+                  1
+                ],
+                "tag": "path"
+              }
+            }
+          },
+          {
+            "shot": 0,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 90,
+            "mode": "master",
+            "time": 3.75,
+            "layers": [
+              {
+                "id": "voice",
+                "clip": "speech",
+                "time": 3.75,
+                "weight": 1
+              }
+            ],
+            "weight": 0.45833333333333337,
+            "point": [
+              81.0251907545202,
+              206.42921884224728
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "hit",
+              "unnamed": {
+                "parent": "head",
+                "at": [
+                  2
+                ],
+                "tag": "path"
+              }
+            }
+          }
+        ],
+        "total": 2
+      },
+      {
+        "point": [
+          156,
+          565
+        ],
+        "stage": [
+          156.5,
+          565.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 6,
+            "mode": "clip",
+            "time": 0.25,
+            "clip": "listen",
+            "clipWeight": 1,
+            "clipTime": 0.25,
+            "weight": 0.5416666666666666,
+            "point": [
+              247.9566173709547,
+              204.3991853361573
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "hit",
+              "unnamed": {
+                "parent": "lid1",
+                "at": [
+                  0
+                ],
+                "tag": "path"
+              }
+            }
+          }
+        ],
+        "total": 1
+      },
+      {
+        "point": [
+          527,
+          405
+        ],
+        "stage": [
+          527.5,
+          405.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 0,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 90,
+            "mode": "master",
+            "time": 3.75,
+            "layers": [
+              {
+                "id": "voice",
+                "clip": "speech",
+                "time": 3.75,
+                "weight": 1
+              }
+            ],
+            "weight": 0.45833333333333337,
+            "point": [
+              156.86436290709102,
+              183.52782558837893
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "hit",
+              "unnamed": {
+                "parent": "iris0",
+                "at": [
+                  3
+                ],
+                "tag": "ellipse"
+              }
+            }
+          }
+        ],
+        "total": 1
+      },
+      {
+        "point": [
+          340,
+          502
+        ],
+        "stage": [
+          340.5,
+          502.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 1,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 6,
+            "mode": "clip",
+            "time": 0.25,
+            "clip": "listen",
+            "clipWeight": 1,
+            "clipTime": 0.25,
+            "weight": 0.5416666666666666,
+            "point": [
+              105.98404557782965,
+              155.54121984112084
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "hit",
+              "unnamed": {
+                "parent": "head",
+                "at": [
+                  2
+                ],
+                "tag": "path"
+              }
+            }
+          },
+          {
+            "shot": 0,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 90,
+            "mode": "master",
+            "time": 3.75,
+            "layers": [
+              {
+                "id": "voice",
+                "clip": "speech",
+                "time": 3.75,
+                "weight": 1
+              }
+            ],
+            "weight": 0.45833333333333337,
+            "point": [
+              65.34545277435586,
+              230.86699630472864
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "hit",
+              "unnamed": {
+                "parent": "head",
+                "at": [
+                  2
+                ],
+                "tag": "path"
+              }
+            }
+          }
+        ],
+        "total": 2
+      },
+      {
+        "point": [
+          991,
+          183
+        ],
+        "stage": [
+          991.5,
+          183.5
+        ],
+        "state": "candidates",
+        "candidates": [
+          {
+            "shot": 0,
+            "actor": 0,
+            "name": "琥珀 · 林间传信",
+            "model": "m1",
+            "local": 90,
+            "mode": "master",
+            "time": 3.75,
+            "layers": [
+              {
+                "id": "voice",
+                "clip": "speech",
+                "time": 3.75,
+                "weight": 1
+              }
+            ],
+            "weight": 0.45833333333333337,
+            "point": [
+              383.9382298609513,
+              75.20478726041631
+            ],
+            "revision": 1,
+            "hit": {
+              "state": "empty"
+            }
+          }
+        ],
+        "total": 1
+      }
+    ],
+    "hit": true
+  },
+  "grid24": {
+    "x": [
+      225,
+      281,
+      346,
+      372,
+      455,
+      527
+    ],
+    "y": [
+      352,
+      405,
+      462,
+      502
+    ]
+  },
+  "budget": [
+    {
+      "points": 5,
+      "hit": false,
+      "detail": "default",
+      "op": "scene-plan",
+      "inputBytes": 175,
+      "outputBytes": 2510,
+      "inputTokens": 59,
+      "outputTokens": 909,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 5,
+      "hit": false,
+      "detail": "table",
+      "op": "scene-plan",
+      "inputBytes": 192,
+      "outputBytes": 1422,
+      "inputTokens": 63,
+      "outputTokens": 543,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 24,
+      "hit": false,
+      "detail": "default",
+      "op": "scene-plan",
+      "inputBytes": 365,
+      "outputBytes": 12909,
+      "inputTokens": 135,
+      "outputTokens": 4722,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 24,
+      "hit": false,
+      "detail": "table",
+      "op": "scene-plan",
+      "inputBytes": 382,
+      "outputBytes": 3924,
+      "inputTokens": 139,
+      "outputTokens": 1623,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 5,
+      "hit": true,
+      "detail": "default",
+      "op": "scene-plan",
+      "inputBytes": 186,
+      "outputBytes": 3072,
+      "inputTokens": 63,
+      "outputTokens": 1079,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 5,
+      "hit": true,
+      "detail": "table",
+      "op": "scene-plan",
+      "inputBytes": 203,
+      "outputBytes": 1883,
+      "inputTokens": 67,
+      "outputTokens": 689,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 24,
+      "hit": true,
+      "detail": "default",
+      "op": "scene-plan",
+      "inputBytes": 376,
+      "outputBytes": 15812,
+      "inputTokens": 139,
+      "outputTokens": 5576,
+      "rawSVGPaths": 0
+    },
+    {
+      "points": 24,
+      "hit": true,
+      "detail": "table",
+      "op": "scene-plan",
+      "inputBytes": 393,
+      "outputBytes": 6023,
+      "inputTokens": 143,
+      "outputTokens": 2276,
+      "rawSVGPaths": 0
+    }
+  ],
+  "verification": "每种口径各调用一次 node cli.mjs scene-plan - ，o200k_base 计入命令和 JSON、完整标准输出。24 个点按行排列，有 44 个候选。按 ref 展开简表，逐项与未压缩值比较，包括所有浮点数、姿态、匿名地址和裁剪。不计截图、推理、测试或文档。画面与拾取的限制详见 AI制作.md。"
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只修绶带扣开合时的一阵风 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-dynamics-isolate.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只修绶带扣开合时的一阵风</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-dynamics-isolate.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-dynamics-isolate.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">操作</a><a href="#s2" class="l2">选哪一层</a><a href="#s3" class="l2">边界与误差</a></details><div class="prose"><p><a class="asset" href="../../Studio/source/studio/examples/ai-latch.svgrig.json" target="_blank" rel="noopener">绶带扣样例</a> 的父骨带镜像、非均匀缩放和切变。限角和两段外力作用在 <code>fold</code> 和 <code>end</code> 上，滑块 <code>dial</code> 在主轴 0.5003 至 0.5007 秒间驱动一次极快开合。本次只改 0.49 至 0.72 秒，保留前后正在播放的动作、物理状态与 <code>hit</code> 事件。</p>
+<p><code>dynamics.bake.isolate:true</code> 让试用的外力或物理预设仅在求值副本中生效。新建时只把两个骨的最终姿态轨和一层动作写回。关闭 <code>take-gust</code> 即可重新看到原有驱动。省略 <code>isolate</code> 时，显式填写的外力和预设照常写进整份工程，<code>from</code>、<code>to</code> 只限制烘焙范围。</p>
+<h2 id="s1">操作<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录使用 PowerShell 7.4 或以上版本，用一个新目录保留两次返修。已知骨与力的名称时，直接用 <code>$gust</code> 那两条命令试算并另存即可。先看 <code>trialForces</code> 和 <code>bake.refresh.beforeWorst</code>，确认受力坐标与改动最大时刻，才执行带 <code>--out</code> 的命令。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory -Path .out/next/spine26/wind-demo | Out-Null
+Push-Location .out/next/spine26/wind-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+$src = &#x27;../../../../studio/examples/ai-latch.svgrig.json&#x27;
+$view = &#x27;{&quot;times&quot;:[0.39,0.49,0.5005,0.72,0.75],&quot;bones&quot;:[&quot;end&quot;],&quot;sliders&quot;:[&quot;dial&quot;],&quot;digits&quot;:6}&#x27;
+$gust = &#x27;{&quot;dynamics&quot;:{&quot;bones&quot;:&quot;end&quot;,&quot;count&quot;:2,&quot;id&quot;:&quot;drag&quot;,&quot;space&quot;:&quot;parent&quot;,&quot;forceX&quot;:-1450,&quot;bake&quot;:{&quot;id&quot;:&quot;gust&quot;,&quot;isolate&quot;:true,&quot;from&quot;:0.49,&quot;to&quot;:0.72,&quot;tolerance&quot;:0.08}}}&#x27;
+$again = &#x27;{&quot;dynamics&quot;:{&quot;bones&quot;:&quot;end&quot;,&quot;count&quot;:2,&quot;id&quot;:&quot;drag&quot;,&quot;space&quot;:&quot;parent&quot;,&quot;forceX&quot;:1200,&quot;bake&quot;:{&quot;id&quot;:&quot;gust&quot;,&quot;isolate&quot;:true,&quot;refresh&quot;:true,&quot;tolerance&quot;:0.08}}}&#x27;
+
+node $cli ai $src find &#x27;{&quot;kind&quot;:&quot;constraints&quot;,&quot;q&quot;:&quot;drag&quot;}&#x27;
+$view | node $cli ai $src sample -
+$gust | node $cli ai $src do - --brief
+$gust | node $cli ai $src do - --brief --out gust.json
+$view | node $cli ai gust.json sample -
+$again | node $cli ai gust.json do - --brief --out again.json
+node $cli undo again.json
+$view | node $cli ai again.json sample -
+node $cli redo again.json
+$view | node $cli ai again.json sample -
+Pop-Location</code></pre></section>
+<p><code>sample</code> 里 <code>world.end</code> 的最后两项是末骨原点在角色画布的坐标。第一次改动把横向外力临时设为父坐标的 −1450，原有纵向力 90 保留。第二次用 1200 重录同一层。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>主轴秒</th>
+  <th>原稿</th>
+  <th>首次返修或撤销第二次</th>
+  <th>第二次返修或重做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.39</td>
+  <td>75.426977, 43.696725</td>
+  <td>相同</td>
+  <td>相同</td>
+</tr>
+<tr>
+  <td>0.49</td>
+  <td>72.380049, 50.798787</td>
+  <td>相同</td>
+  <td>相同</td>
+</tr>
+<tr>
+  <td>0.5005</td>
+  <td>95.184577, 87.389878</td>
+  <td>96.808094, 88.286852</td>
+  <td>94.236555, 86.911206</td>
+</tr>
+<tr>
+  <td>0.72</td>
+  <td>66.738290, 71.534223</td>
+  <td>相同</td>
+  <td>相同</td>
+</tr>
+<tr>
+  <td>0.75</td>
+  <td>66.306839, 74.319431</td>
+  <td>相同</td>
+  <td>相同</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有版本在 0.5005 秒的滑块局部时间都是 0.28 秒。修订号随保存、撤销和重做依次为 1、2、3、4。重开后仍只有一层 <code>take-gust</code>，可直接编辑它的 <code>final</code> 轨。</p>
+<h2 id="s2">选哪一层<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>新建时给新片段名，省略 <code>layer</code> 会自动挂回。先确保所选骨和试用的已有约束在当前套装中启用。若同一骨同一时段已有最终姿态覆盖，先核对原层，避免多层争写。</li>
+<li>唯一挂载、原速、满权、无淡变、无循环、无偏移的已有烘焙层，可以给原片段名和 <code>refresh:true</code>。省略起止即重录整层，重新从该层下方的原动作衔接。只更新长层内部的一段时，<code>refresh.bridgeBase:&quot;current&quot;</code> 表示保留当前动作作为两端的衔接对象，多次调整会沿用上次的过渡。需要反复比较不同力时，从同一底稿另存，或用下一项单独建层。</li>
+<li>共用、变速或倒放的原烘焙层用 <code>&quot;bake&quot;:{&quot;id&quot;:&quot;gust&quot;,&quot;instance&quot;:&quot;two&quot;,&quot;isolate&quot;:true,&quot;from&quot;:0.49,&quot;to&quot;:0.72}</code>。这里 <code>two</code> 是原图层 ID，<code>gust</code> 是独立返修片段。源层在整个选区须满权覆盖，选区须避开片段外持帧。求值副本移除这次出场的所选最终姿态，读取其下的主轴驱动与临时外力，返回 <code>refresh.instance.local</code> 供核对。结果在主轴覆盖，不跟随旧层移动。再改这一次时保留 <code>instance</code> 和 <code>id</code>，加 <code>refresh:true</code>，骨与区间保持原样。其他引用和原片段留在原处。</li>
+<li><code>space</code> 选外力方向，可用 <code>world</code>、<code>parent</code>、<code>bone</code>。<code>bake.space</code> 选姿态空间，新建默认 <code>world</code>，也可用 <code>local</code>。求值从主轴起点按试用设置积累惯性，已有驱动和时间键仍可覆盖静态外力。同一事务里另写的 <code>ops</code>、<code>cues</code> 等照常生效。</li>
+</ul>
+<h2 id="s3">边界与误差<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>from</code>、<code>to</code> 均为主轴秒。独立层含起点，遇到中途的终点即交还控制，覆盖到片尾时保留末姿态。原位替换长层内部时包含所选两端。默认在区间内各留一帧淡变，碰到整部动画起点或终点的那一侧免衔接。<code>bridgeFrames</code> 为非负整数，0 表示硬切。两端淡变不能占满窗口。</p>
+<p>衔接先记录试力姿态，再利用原生淡变逐时混合并录成满权层。原型只用端点插值，0.5005 秒处对原稿的最大骨轴偏差达 67.88，几乎抹掉这次开合。现有实现会保留衔接帧内的短峰和真实阶跃。<code>bake.refresh.trial.error</code> 与 <code>bake.maxError</code> 分别对应两次录制，各用一半容差。无衔接只录一次。<code>beforeError</code> 表示改动幅度，<code>outsideError</code> 只检查区间外的若干保护时刻。超差、时间键无法分开、已有最终姿态争写时会拒绝。</p>
+<p>独立复核在原稿和临时受力稿上分别取实时姿态，按同一主轴时刻混合，再与写回重开的动作比较。每种空间检查 738 个时刻，骨原点、沿骨轴末端和等长横轴末端的最大距离以原画单位计。世界空间峰差 0.02612，父局部空间 0.03406，目标 0.08。374 个窗口外时刻全部零差。另各顺播 241 帧，物理状态和窗口外骨矩阵逐项相同。有限取样不能保证任意连续时刻的误差上限。</p>
+<p>从仓库根目录执行 <code>node --test --test-concurrency=1 studio/test_ai_dynamics_isolate.mjs</code> 可重跑七项专测。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-dynamics-isolate.json" target="_blank" rel="noopener">本机计量</a> 记录了逐步成本。以 o200k_base 计算，试算和另存两次共输入 526 字节、176 tokens，输出 1818 字节、606 tokens。十次完整查询、返修和回滚共输入 1567 字节、521 tokens，输出 5237 字节、2098 tokens。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-dynamics-follow.html"><small>上一章</small>只烘绶带折节，同时检查活动末端</a><a href="../read/studio--examples--ai-dynamics-marks.html"><small>下一章</small>披风急停，按画出来的衣摆控制烘焙误差</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">操作</a><a href="#s2" class="l2">选哪一层</a><a href="#s3" class="l2">边界与误差</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

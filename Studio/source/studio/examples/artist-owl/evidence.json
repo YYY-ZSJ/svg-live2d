@@ -1,0 +1,12 @@
+{
+  "source": {"artist":"tadmac","detail":"https://openclipart.org/detail/293356/the-owl-is-reading-a-book","license":"https://openclipart.org/share","sha256":"16b08dc15853ca0c0c3fb4d8a952e7d3e2d86514db993a7f8e658401eb133158","sourceElements":89,"retainedGeometry":86},
+  "firstVisit": {"tokenizer":"o200k_base","inputBytes":9061,"outputBytes":23444,"inputTokens":3069,"outputTokens":7699,"recipeBytes":53671,"recipeTokens":29581,"calls":67,"failed":6,"recipeCalls":9,"humanArtEdits":0,"addedHelperScripts":15,"helperSourceTokens":14888,"callsByType":{"do":10,"export-media":1,"find":6,"help":37,"pack":1,"redo":1,"see":9,"summary":1,"undo":1},"recipeTokensByFile":{"pivot-trial.json":515,"pivot2.json":528,"pivot3.json":1110,"first.json":20918,"gaze-pairs.json":486,"gaze-shared.json":267,"arc.json":5447,"resolve.json":155,"resolve2.json":155},"failedCalls":[30,32,33,54,55,60]},
+  "gaze": {"keys":62,"pairTokens":486,"sharedTokens":267,"sameProject":true,"samePng":true},
+  "revisions": {"writtenKeys":[1093,62,210,15],"bones":19,"skins":24,"outlineTargets":6,"parameterKeys":140,"boneKeys":993},
+  "full": {"times":617,"points":6,"passed":true,"maxError":0.0001381101880393158},
+  "perch": {"times":108,"points":2,"passed":true,"maxError":1.9073486328125e-06},
+  "replay": {"commands":9,"byteEqual":["first.svgrig.json","moon.svgrig.json","player.html","storyboard.png","landing.png","afterglow.png"],"embeddedProjectEqual":true,"history":true},
+  "offline": {"chrome":"159.0.8154.113","distinct":12,"reopenSameFrame":true,"externalRequests":0,"pageErrors":0},
+  "movie": {"width":1080,"height":1440,"fps":30,"seconds":8,"decoded":240,"distinct":240,"supersample":2,"rasterizer":"display","elapsedMs":150098,"silentAAC":true,"maxTimeErrorSeconds":3.33333333379926e-07,"maxOfflineRGBMeanAbsoluteError":2.6417},
+  "sha256": {"night2.svg":"0a8aa559ba2380f961d0ec2fc00032f87d8b749e090a46bc1405be8785c182d7","moon.svgrig.json":"845f1e63c3f764dea9e0a09ddbdcbde7dfa1f42d2fad019d85454d8909f39019","moon.mp4":"0dac79d72b1d26bf43538d9452dc88797ed7c18343a22a9a048e36cd24670416","player.html":"c2d8938d14f73fc5e2e304a5b35546f29a68c637a3d8da650858af8fbddca598","storyboard.png":"c296b5c6be6f6c2b0089e967a2a6d65f1bb9e7a12ec41557c5915537ddf1359e","landing.png":"22db6b375cb40e6392e5eb1a7d3e318b25b7aa42c203fb40e4b4e6b436ab8a00"}
+}

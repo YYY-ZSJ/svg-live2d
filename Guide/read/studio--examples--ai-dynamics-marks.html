@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>披风急停，按画出来的衣摆控制烘焙误差 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-dynamics-marks.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>披风急停，按画出来的衣摆控制烘焙误差</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-dynamics-marks.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-dynamics-marks.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">制作和看样</a><a href="#s2" class="l2">局部返修和重开</a><a href="#s3" class="l2">取点和验收边界</a></details><div class="prose"><blockquote>
+<p>在 1.4 至 2.3 秒只烘焙披风最后一节，尖角偏移控制在 0.1 个原画单位内。保留前两节的实时物理。若 1.66 秒附近改坏，只修急停的一小段。</p>
+</blockquote>
+<p><a class="asset" href="../../Studio/source/studio/example-cape.mjs" download title="保存随包原件">披风工程</a> 的刚性尾片伸到骨轴之外。仅查骨根和两条轴端时峰差约 0.06692，画中尖角 <code>[17,106]</code> 的独立回放偏差却达 0.11342。给 <code>dynamics.bake</code> 加 <code>marks:[&quot;capeTail&quot;]</code>，Studio 在同一批中试挂、定位超差点、收紧减键容差并再次回读，只为 <code>cloth3</code> 写最终姿态键。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;dynamics&quot;:{&quot;bones&quot;:&quot;cloth3&quot;,&quot;bake&quot;:{&quot;id&quot;:&quot;brake&quot;,&quot;space&quot;:&quot;local&quot;,&quot;from&quot;:1.4,&quot;to&quot;:2.3,&quot;layer&quot;:true,&quot;marks&quot;:[&quot;capeTail&quot;]}}}</code></pre></section>
+<h2 id="s1">制作和看样<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7.4 以上版本运行。以下命令会在新目录生成一份可编辑样例。已有工程可直接从 <code>find</code> 开始，替换文件名、骨名、绘片和版本号。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+$cli = (Resolve-Path studio/cli.mjs).Path
+$dir = New-Item -ItemType Directory -Path &quot;.out/next/marks-$(Get-Date -Format yyyyMMdd-HHmmss)&quot;
+node --input-type=module -e &quot;import {cape} from &#x27;./studio/example-cape.mjs&#x27;; import {writeFileSync} from &#x27;node:fs&#x27;; writeFileSync(process.argv[1],JSON.stringify(cape()),{flag:&#x27;wx&#x27;})&quot; &quot;$dir/cape.json&quot;
+Push-Location $dir
+node $cli ai help --find 衣摆漂移
+node $cli ai help dynamics
+node $cli ai cape.json find &#x27;{&quot;kind&quot;:&quot;skins&quot;,&quot;q&quot;:&quot;cape&quot;,&quot;detail&quot;:true}&#x27;
+node $cli ai cape.json see &#x27;{&quot;times&quot;:[1.4,1.6,1.66,2.3]}&#x27; --sheet start.png --brief
+$take = &#x27;{&quot;revision&quot;:0,&quot;dynamics&quot;:{&quot;bones&quot;:&quot;cloth3&quot;,&quot;bake&quot;:{&quot;id&quot;:&quot;brake&quot;,&quot;space&quot;:&quot;local&quot;,&quot;from&quot;:1.4,&quot;to&quot;:2.3,&quot;layer&quot;:true,&quot;marks&quot;:[&quot;capeTail&quot;]}}}&#x27;
+node $cli ai cape.json do $take --brief
+node $cli ai cape.json do $take --out brake.json --sheet brake.png --brief</code></pre></section>
+<ul>
+<li><code>find</code> 给出 <code>capeTail</code> 的 <code>weights.cloth3=1</code>。对逐点蒙皮，<code>peakWeights</code> 列每根骨在各顶点的最大归一化份额，最多五根。各峰值可能在不同顶点，不能直接相加。需要查某一点时用<a href="studio--examples--ai-weight-pick.html#top">局部权重查询</a>。</li>
+<li><code>refinement.initialWorst</code> 定位第一次候选中偏差最大的对象和时刻。此例四角峰差 0.13072，减键预算自动收紧到 0.02348，保留键由 36 增到 73。最终 <code>marks.count</code> 为 4，<code>marks.maxError</code> 为 0.03563。总 <code>maxError</code> 还覆盖所选骨和<a href="studio--examples--ai-dynamics-follow.html#top">活动后代</a>。</li>
+<li>看 <code>brake.png</code> 上下两行，核对首尾、初次超差位置和最终偏差峰值。显式指定 <code>times</code> 可改校样时刻。默认 <code>fps</code> 为 30，核验另含 480 Hz 采样、动作关键时刻、相邻样点中点与阶跃邻侧。本段 435 个采样，回放复查 869 次。</li>
+</ul>
+<h2 id="s2">局部返修和重开<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>只在示例副本执行第一条故障注入命令。片段内 0.26 秒对应主轴 1.66 秒。重烘使用主轴秒，另存后可直接重开检查，也可撤销和重做。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai brake.json do &#x27;{&quot;revision&quot;:1,&quot;ops&quot;:[{&quot;op&quot;:&quot;property-key&quot;,&quot;clip&quot;:&quot;brake&quot;,&quot;id&quot;:&quot;final-cloth3&quot;,&quot;time&quot;:0.26,&quot;value&quot;:[-36,0,-35,1,1,0]}]}&#x27; --out bad.json --brief
+$fix = &#x27;{&quot;revision&quot;:2,&quot;dynamics&quot;:{&quot;bones&quot;:&quot;cloth3&quot;,&quot;bake&quot;:{&quot;id&quot;:&quot;brake&quot;,&quot;from&quot;:1.56,&quot;to&quot;:1.84,&quot;refresh&quot;:true,&quot;marks&quot;:[&quot;capeTail&quot;]}},&quot;region&quot;:[22,85,154,145]}&#x27;
+node $cli ai bad.json do $fix --out fixed.json --sheet fixed.png --brief
+$sample = &#x27;{&quot;times&quot;:[1.66],&quot;bones&quot;:[&quot;cloth3&quot;],&quot;digits&quot;:5}&#x27;
+node $cli ai fixed.json sample $sample
+node $cli undo fixed.json
+node $cli ai fixed.json sample $sample
+node $cli redo fixed.json
+node $cli ai fixed.json sample $sample
+node $cli pack fixed.json editor.html editor
+node $cli pack fixed.json player.html player
+Pop-Location</code></pre></section>
+<p><code>fixed.png</code> 的局部校样显示原先的反折和修复结果。<code>refresh.beforeError</code> 量到刚性包围盒四角中最大的偏差约 45.37762，返修后约 0.03145。首尾两次 <code>sample</code> 的骨姿态应一致，中间一次保留错误姿态。试外力可另用 <a href="studio--examples--ai-dynamics-isolate.html#top">isolate</a>，共享片段或变速层用 <a href="studio--examples--ai-ribbon-instance.html#top">instance</a>。每次试算和刷新都要显式传入需要核验的 <code>marks</code>。</p>
+<h2 id="s3">取点和验收边界<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>marks</code> 接受唯一的绘片或蒙皮 ID。默认查刚性绘片静态局部包围盒四角，网格查全部材料顶点，包括内部点。约束求解、权重、变形和接缝均按 Studio 的实际回放求值。</li>
+<li>只在意某个挂坠时，可填 <code>marks:[{target:&quot;tassel&quot;,point:[0,93]}]</code>。坐标取自绘片局部静止几何。网格点按所在三角形重心插值，越界会报告材料地址。单点核验只约束给出的点及原有的骨检查项。</li>
+<li>误差按原画坐标计。采样有限，无法证明任意连续时刻、描边、滤镜、遮罩或最终像素都在同一误差内。请复看成片姿势和轮廓。复杂父组无法独立量测时会中止试算。</li>
+<li>参考 <span class="external" title="外部资料，网址见原文">Spine 的物理约束</span>和<span class="external" title="外部资料，网址见原文">顶点权重</span>的制作概念。示例使用 Studio 自有格式和运行时。</li>
+</ul>
+<p>运行 <code>node --test studio/test_ai_dynamics_marks.mjs</code>。测试独立重开 Studio Web SDK，按 1920 Hz 和额外边界时刻重新计算几何。表内前后两列是同一个材料点的峰差，未用烘焙回执代替实测。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>工况</th>
+  <th class="numeric">仅骨骼</th>
+  <th class="numeric">加材料点</th>
+  <th class="numeric">容差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>披风尖角 <code>[17,106]</code>，局部空间</td>
+  <td class="numeric">0.11342</td>
+  <td class="numeric">0.03102</td>
+  <td class="numeric">0.10</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/bridged-tassel.mjs" download title="保存随包原件">反折长穗</a>手柄缩短至 8，圆坠仍在 93，世界空间</td>
+  <td class="numeric">0.11419</td>
+  <td class="numeric">0.00881</td>
+  <td class="numeric">0.04</td>
+</tr>
+<tr>
+  <td><a class="asset" href="../../Studio/source/studio/examples/weighted-silk.mjs" download title="保存随包原件">加权绣片</a>内部顶点，含主轴或滑块驱动的 3 微秒 Deform</td>
+  <td class="numeric">4.63711</td>
+  <td class="numeric">0.03700</td>
+  <td class="numeric">0.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>另在离线 Chrome 重开编辑器和播放器，用真实 SVG 变换跟踪五个轮廓顶点。全片 120 Hz，急停段 1920 Hz，另加边界邻侧，共 2839 个不重复时刻。注入错误后峰差 40.07013，修后全片 0.02882，修复区间内 0.02759，窗外相对故障版保持不变。这里量的是五个轮廓顶点，包围盒四角的结果列在上文。</p>
+<p>绣片的四个边角完全静止，中央宝石同时受两根骨和滑块变形控制。用 Chrome 在 1930 个时刻核验实际 SVG 三角片上的宝石中心，峰差从 4.63712 降至 0.03701，3 微秒变形窗口内从 3.88420 降至 0.000072。加材料点后保留了 64 个键，原先仅有 3 个键。在安装了 Playwright 与 Chrome 的环境，可在 <code>studio</code> 目录运行 <code>python -B -m unittest test_ai_dynamics_marks_browser</code> 复查 240 Hz 与阶跃邻侧。</p>
+<p>本例两段共 13 次 CLI 调用，按 <code>o200k_base</code> 计请求 368、文本回执 1962 个词元。另存并出校样一次为 62 / 256，局部重烘并出校样一次为 68 / 322。口径为 <code>cli.mjs</code> 后参数以单空格连接，回执去首尾空白。计入帮助、查询、试算、注入错误、撤销与重做，未计初始样例生成、打包、图片、模型内部消耗及回归测试。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-dynamics-isolate.html"><small>上一章</small>只修绶带扣开合时的一阵风</a><a href="../read/studio--examples--ai-elbow-hold.html"><small>下一章</small>翻袖 · 藏金扣</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">制作和看样</a><a href="#s2" class="l2">局部返修和重开</a><a href="#s3" class="l2">取点和验收边界</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

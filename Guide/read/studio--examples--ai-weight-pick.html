@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>在屈肘的画面上找网格、锁住局部再落笔 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-weight-pick.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>在屈肘的画面上找网格、锁住局部再落笔</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-weight-pick.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-weight-pick.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">先判断会改到什么</a><a href="#s2" class="l2">试一下保护，再决定保留多大的改动</a><a href="#s3" class="l2">另存、复核和解锁</a><a href="#s4" class="l2">坐标、范围和限制</a><a href="#s5" class="l2">独立对照</a></details><div class="prose"><p>这一例把前臂笔迹范围内的上臂份额向 0.11 调整，同时保留肘部原来的过渡。三片材料分别是外袖、衬里和金边。它们在画面上覆盖同一个落点。直接在动作最弯的位置量和画，不需要先查出顶点编号。</p>
+<p>从仓库根目录用 PowerShell 生成一份<a class="asset" href="../../Studio/source/studio/example-elbow.mjs" download title="保存随包原件">织金袖练习稿</a>。校样需要项目现有的 Python 和 Chromium 环境。重复练习时换一个新目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path .out/next/paint-lab/demo -Force | Out-Null
+Push-Location .out/next/paint-lab/demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+node --input-type=module -e &quot;import {elbowLesson} from &#x27;../../../../studio/example-elbow.mjs&#x27;;import {writeFileSync} from &#x27;node:fs&#x27;;writeFileSync(&#x27;sleeve.json&#x27;,JSON.stringify(elbowLesson()),{flag:&#x27;wx&#x27;})&quot;
+$frames = &#x27;{&quot;times&quot;:[0,0.5,1,2],&quot;region&quot;:[15,10,85,82]}&#x27;
+$frames | node $cli ai sleeve.json see - --brief --sheet sleeve-original.png</code></pre></section>
+<h2 id="s1">先判断会改到什么<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>看 <code>sleeve-original.png</code> 第三格，按 <code>region</code> 把肘部中央换算成画布点 <code>[56,48]</code>。它在 1 秒处，手臂弯到 120°。先省略 <code>id</code> 找所有覆盖该点的可编辑网格，再查看外袖上准备保护的范围。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;at&quot;:1,&quot;pick&quot;:[56,48]}&#x27; | node $cli ai sleeve.json weights -
+$probe = &#x27;{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1,&quot;pick&quot;:[56,48],&quot;radius&quot;:12,&quot;bone&quot;:&quot;upper&quot;}&#x27;
+$probe | node $cli ai sleeve.json weights -
+&#x27;{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:2,&quot;material&quot;:[50.20677,0.02555318]}&#x27; | node $cli ai sleeve.json weights -</code></pre></section>
+<ul>
+<li>第一条应列出 <code>woven</code>、<code>lining</code>、<code>trim</code>。<code>woven</code> 绑定的 SVG 目标是 <code>sleeve</code>，两种名字都可用。列表按网格覆盖判断，不能据此断定某片画稿在最上层。</li>
+<li>第二条得到材料点约 <code>[50.20677,0.02555]</code>。上臂份额约 0.4924，下臂约 0.5076。画布半径 12 命中 6 个顶点，上臂锁为 0。<code>pinned</code> 提示默认会保留的接缝或防翻固定点，<code>locks</code> 只列当前命中范围内已有的锁。</li>
+<li>第三条在反向弯曲时复看同一材料点。用上一步返回的完整 <code>material</code> 数对可以保持定位精度。复看同一屏幕位置时用 <code>pick</code>，跟踪同一片布时用 <code>material</code>。</li>
+</ul>
+<h2 id="s2">试一下保护，再决定保留多大的改动<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>把三层的肘部上臂权重锁住。沿前臂横跨一笔，目标值设为 0.11。下例先以严格模式检查，若需要缩小改动则整批拒绝，先前的锁也不会写入。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$edit = &#x27;{&quot;weights&quot;:{&quot;lock&quot;:{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1,&quot;pick&quot;:[56,48],&quot;radius&quot;:12,&quot;bone&quot;:&quot;upper&quot;,&quot;locked&quot;:true,&quot;also&quot;:[&quot;lining&quot;,&quot;trim&quot;]},&quot;stroke&quot;:{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1,&quot;bone&quot;:&quot;upper&quot;,&quot;path&quot;:[[82,49],[46,66]],&quot;radius&quot;:14,&quot;weight&quot;:0.11,&quot;also&quot;:[&quot;lining&quot;,&quot;trim&quot;]}},&quot;times&quot;:[0,0.5,1,2],&quot;region&quot;:[15,10,85,82]}&#x27;
+$strict = $edit | ConvertFrom-Json
+$strict.weights | Add-Member -NotePropertyName strict -NotePropertyValue $true
+$strict | ConvertTo-Json -Compress -Depth 8 | node $cli ai sleeve.json do - --brief --out rejected.json
+$edit | node $cli ai sleeve.json do - --brief --sheet sleeve-review.png</code></pre></section>
+<p>初次试刷最受限制的是 1 秒处外袖第 77 号面。虽然没有翻面，边向量改动已经过大。取消严格模式后的试算将<strong>实际权重改动</strong>缩到约 15.28%，按这个比例复测后才给出可保存的结果。共锁住 18 点，改变 63 点，91 个检查时刻未见残余翻面。主要观察 <code>sleeve-review.png</code> 下排的肘部、前臂外沿以及金边和衬里能否同步。改动过小可以改落笔位置再试。</p>
+<h2 id="s3">另存、复核和解锁<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$edit | node $cli ai sleeve.json do - --brief --out layered.json --commands weights-native.json --html layered.html
+$probe | node $cli ai layered.json weights -
+$frames | node $cli ai layered.json see - --brief --compare sleeve.json --sheet sleeve-repeat.png
+&#x27;{&quot;weights&quot;:{&quot;lock&quot;:{&quot;id&quot;:&quot;sleeve&quot;,&quot;at&quot;:1,&quot;pick&quot;:[56,48],&quot;radius&quot;:12,&quot;bone&quot;:&quot;upper&quot;,&quot;locked&quot;:false,&quot;also&quot;:[&quot;lining&quot;,&quot;trim&quot;]}}}&#x27; | node $cli ai layered.json do - --brief
+Pop-Location</code></pre></section>
+<p>外袖测点的 <code>bone.locked</code> 从 0 变成 6，局部份额保持原值。最后一条只试算局部解锁，不改变刚保存的工程。若想退回整次编辑，在 <code>layered.html</code> 撤销一次即可。<code>--commands</code> 为等价回放保留原生命令，日常可省略。</p>
+<h2 id="s4">坐标、范围和限制<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>pick</code> 接受画布单点，缺省时刻为 0 秒。<code>lock</code> 和 <code>stroke</code> 的 <code>path</code> 带 <code>at</code> 时，坐标、半径和连续笔迹在那一刻的画布上计算，<code>also</code> 中每片也按自己的最终位置命中。<code>path</code> 省略 <code>at</code> 时沿用<a href="studio--examples--ai-weights.html#top">静止材料笔刷</a>。半径必须为正。</li>
+<li>只查一个点时，<code>weights</code> 为其所在面片各顶点归一权重的重心插值，和局部矫正、约束对实际姿态的贡献不同。省略 <code>radius</code> 时，<code>hits</code> 和锁数统计插值所用顶点。给出半径后，统计实际笔刷覆盖范围。若无命中，先看 <code>nearest.distance</code> 再选半径。</li>
+<li><code>seams</code> 列出所在网格最近的接缝站。<code>side</code> 区分来源和目标，<code>other</code> 是另一片，<code>distance</code> 到最近配对顶点。双向接缝的 <code>sourceShare</code> 为来源主导比例，<code>amount</code> 是该站受参数驱动后的贴合强度。</li>
+<li>候选列表可用 <code>cursor</code> 和 <code>limit</code> 翻页。指定部件后，权重和锁各列最多 5 根骨。要看特定骨请传 <code>bone</code>。网格交叠、退化、侧对镜头、姿态隐藏或外层网格也在非仿射变形时，切换到清晰姿态，或直接用材料坐标。这里判断材料网格和绑定可见性，不推断裁剪、半透明像素或其他图层遮挡下的取色结果。</li>
+<li>只上锁不会改变动作，所以 <code>samples</code> 为 0。刷权重时会复核整段主轴或显式的 <code>weights.from</code> 至 <code>weights.to</code>，长片超出 513 个时刻需分段。回执覆盖离散取样。另见<a class="asset" href="../../Studio/source/studio/test_ai_weight_pick.mjs" download title="保存随包原件">独立坐标与原生事务测试</a>。</li>
+</ul>
+<h2 id="s5">独立对照<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>实际编辑器里取三张表面的 165 个画布点，按点到笔迹线段的最近距离复算柔边覆盖、锁和保形比例。第一次复算漏掉了 9 个只有上臂正权重的顶点，最大差达 0.090827。只有一根非零骨时，直接减小它的份额没有接收方。这 9 点另外核对为完全不动。需要改变这些点时，先给目标骨增加正份额。其余点复算最大差约为 1.31 × 10⁻⁸，锁定差异为 0。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/ai-weight-pick.json" target="_blank" rel="noopener">实际 10 次调用、拒写和复测</a> 包括校样、重开和试解锁。含画框的请求为 292 字节、109 token。等价的六条原生命令为 12697 字节、5592 token。两条路径生成的工程逐字节一致。单独锁定这三层的请求为 41 token，展开后为 98 token。文本使用 o200k_base 计数，图片另计。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-weight-offsets.html"><small>上一章</small>备用动作中只改三处逐骨修形</a><a href="../read/studio--examples--ai-weights.html"><small>下一章</small>按材料位置修改权重和接缝</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先判断会改到什么</a><a href="#s2" class="l2">试一下保护，再决定保留多大的改动</a><a href="#s3" class="l2">另存、复核和解锁</a><a href="#s4" class="l2">坐标、范围和限制</a><a href="#s5" class="l2">独立对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>分帧导出 MP4 并查看进度 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-export-movie.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>分帧导出 MP4 并查看进度</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-export-movie.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-export-movie.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 7</summary><a href="#s1" class="l2">一段同时测试画面和混音的短片</a><a href="#s2" class="l2">单独交付同一时段的声音</a><a href="#s3" class="l2">监看长片</a><a href="#s4" class="l2">时钟、画质与限制</a><a href="#s5" class="l2">画面停顿时怎样复用</a><a href="#s6" class="l2">连续动作的高清导出</a><a href="#s7" class="l2">怎样复验</a></details><div class="prose"><p>在已有工程后加上 <code>--progress 新文件.json</code>。仍然只在标准输出返回一次最终摘要。渲染时可从另一个终端、任务面板或制作代理读取小型进度文件，不需要分析日志或反复打开成片。</p>
+<h2 id="s1">一段同时测试画面和混音的短片<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录打开 PowerShell。先按<a href="studio--release.html#top">本机运行说明</a>配置 Chrome、Playwright 和 FFmpeg，核验时另用 ffprobe。下面使用原创的星岚回眸和随动挂坠。声轨是短促的双声道测试脉冲，包含反向播放的叠层，不需要录音或联网。重跑请改用新输出目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/movie-lab/demo | Out-Null
+Push-Location .out/next/movie-lab/demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+node --input-type=module -e &quot;import {writeMovieDemo} from &#x27;../../../../studio/examples/ai-export-movie-demo.mjs&#x27;; writeMovieDemo(&#x27;actor.json&#x27;)&quot;
+node $cli export-media actor.json first.mp4 --start 0.07 --end 0.913 --width 175 --height 143 --fps 11.97 --supersample 2 --progress first.json
+Get-Content -Raw -Encoding utf8 first.json | ConvertFrom-Json
+ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,time_base,duration_ts -of compact first.mp4</code></pre></section>
+<p>这段成片长 0.843 秒。检查 H.264 的 11 帧、176 × 144 输出尺寸，以及音视频的起止时钟。奇数宽高沿用原来的白色衬底和偶数边长。视频时间基准为 1/48000 秒，末包截止到 40,464 个采样间隔。在这个例子里，最后一帧的显示时长小于常规帧长。</p>
+<p>在 PowerShell 中传递长小数时，给起止时间加引号。例如 <code>--start &quot;0.49&quot; --end &quot;0.5066666666666667&quot; --fps 60</code> 恰好取一帧。省略引号可能使终点在调用程序前被舍入，额外留下不足一个 48 kHz 音频采样的尾段。出现末帧精度提示时，先核对传入的字面值。详见<a href="studio--export.html#s4">分段采样与首播核验</a>。</p>
+<h2 id="s2">单独交付同一时段的声音<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>继续在示例目录执行这两行。导出的 WAV 以 48 kHz 立体声存储 16 位 PCM，跟随 MP4 的样本时钟。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli export-media actor.json take.wav --start 0.13 --end 63.917 --progress sound.json
+ffprobe -v error -show_entries stream=sample_rate,channels,duration_ts,time_base -of compact take.wav</code></pre></section>
+<p>这里应读到 3,061,776 个双声道采样帧。混音按原生主轴的绝对采样位置计算，即使片段反向、循环、带有淡入淡出或在非整数帧处裁切，跨分块也不重新累计时间。默认每块至多两秒，包含 96,000 个双声道采样帧，约 375 KiB 的 PCM。最后一块按实际长度写入。</p>
+<p>选区里没有启用的声音时，WAV 仍提供完整静音样本。MP4 用 FFmpeg 的 <span class="external" title="外部资料，网址见原文">anullsrc</span> 和 <span class="external" title="外部资料，网址见原文">atrim</span> 按原样本数生成静音轨道，省下临时 WAV 的写入。已有声音文件即使恰好全为零，也会照常混音。</p>
+<h2 id="s3">监看长片<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli export-media actor.json take.mp4 --start 0.13 --end 63.917 --width 480 --height 360 --fps 12 --progress take.json
+Pop-Location</code></pre></section>
+<p>运行期间，等文件首次出现后，在仓库根目录的另一个终端执行以下命令读取一条快照。制作代理可复用同一个 <code>read_progress</code> 函数，每次读完立即关闭文件。这段成片有 766 帧。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 -c &quot;import sys,json;sys.path.insert(0,&#x27;studio&#x27;);from export_progress import read_progress;print(json.dumps(read_progress(&#x27;.out/next/movie-lab/demo/take.json&#x27;),ensure_ascii=False))&quot;</code></pre></section>
+<p>Windows 上频繁读取与替换文件可能短暂冲突。实测曾在第 99 帧被读锁阻止写入，补上写入端重试后，另一轮监看程序也遇到过一次读取失败，成片正常完成。现在读写双方都会有限次重试，最多额外等待约 315 毫秒。监看程序遇到持续占用时，稍后重新读取即可。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>phase</code></td>
+  <td><code>loading</code> 读取工程，<code>audio</code> 混音，<code>render</code> 求值并传递画面，<code>encode</code> 等待编码结束，<code>publish</code> 发布并校验，<code>done</code> 完成，<code>failed</code> 失败</td>
+</tr>
+<tr>
+  <td><code>frame</code> / <code>frames</code></td>
+  <td>已送出的画面数和总数。总数未知或纯声音任务为 0。图集按倍率项计数。</td>
+</tr>
+<tr>
+  <td><code>elapsedMs</code></td>
+  <td>到本次更新为止实际经过的毫秒数</td>
+</tr>
+<tr>
+  <td><code>percent</code></td>
+  <td>阶段与帧数换算的整数进度。达到 100 表示发布和校验都已结束。</td>
+</tr>
+<tr>
+  <td><code>error</code></td>
+  <td>失败时的一行摘要，最多 240 个字符。原始命令仍以非零状态退出。</td>
+</tr>
+</tbody>
+</table></div>
+<p>进度文件独占新路径，不能使用已有文件、工程或输出路径。相同阶段最多约每秒写四次，阶段切换立即写入。写入在同一目录下原子替换，读者每次重新打开即可。不要长期独占句柄。如果系统强制终止进程、删除进度文件或磁盘本身无法写入，最后一条可读状态可能停在中间阶段。应结合命令退出状态与成片摘要判断。</p>
+<h2 id="s4">时钟、画质与限制<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>MP4 逐帧沿用原生主轴和物理求值，<code>start</code> 包含在内，<code>end</code> 不重复。请勿同时使用 <code>--include-end</code>、<code>--time</code> 或 <code>--pose</code>。</li>
+<li>默认 <code>display</code> 使用离线 SVG 舞台合成。采用 2 倍或 4 倍超采样时，沿用原先的透明度加权缩采样。连续两次产生完全相同的自包含 SVG 时，本机 MP4 可复用上一帧缩采样后的 PNG。每一个时刻仍然执行动画和物理求值。<code>--rasterizer tiled</code> 和 <code>canvas</code> 也能逐帧编码。</li>
+<li>浏览器按接收端的处理速度交出下一帧。PNG 通过 <span class="external" title="外部资料，网址见原文">FFmpeg 标准输入管道</span>进入编码器。MP4 不再生成整段 PNG ZIP 或解压出的逐帧文件。工程快照、临时播放器、有声片段的 48 kHz 双声道 WAV 和成片本身仍需要磁盘空间。分块限制了 CLI 输出端的混音缓冲区。源素材、编码器、图像大小和浏览器仍会占用内存，网页直接下载的 WAV 与分场混音仍走各自原有路径。</li>
+<li>MP4 不受普通 ZIP 的 65,534 帧限制。PNG 序列和动画包仍保留原有上限。画面含超采样后的单边不得超过 16,384 像素，总计不得超过 67,108,864 像素。帧率须为正且不超过音频时钟，每帧和末包都要能在 48 kHz 时钟上区分。普通 PCM WAV 仍要求 <code>44 + 4 × 样本帧数 &lt; 2³²</code>。可用内存、磁盘、浏览器和编码器也会限制实际片长。</li>
+</ul>
+<h2 id="s5">画面停顿时怎样复用<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>复用仅限当前时刻与紧邻的上一帧。姿势从 A 切到 B 再回到 A 时，第三帧会重新绘制。每次复用也会向编码器送出一张完整图像，所以长停顿占用的帧数不会减少。</p>
+<ul>
+<li>纯矢量和能确认静态的工程内嵌 PNG、JPEG 可以参与复用。PNG 检查遵循 <span class="external" title="外部资料，网址见原文">W3C 的动画控制块顺序</span>，最多查看 Base64 的前 4,096 个字符。发现动画控制块或无法判定时逐帧绘制。</li>
+<li>自带动画的贴图、未知外部来源和仅提供 <code>pixels(time, pose)</code> 的自定义画布沿用逐帧绘制。单帧、传统 PNG 序列、GIF 等入口维持原有流程。</li>
+<li><a class="asset" href="../../Studio/source/studio/roadmap-evidence/export-hold.json" target="_blank" rel="noopener">两组实测对照</a>中，2 倍超采样的 72 帧包含 57 个重复画面，4 倍超采样的 1280 × 720 短片包含 2 个重复画面。逐帧源像素、解码后的画面和音频以及最终 MP4 都与原版一致。连续运动、没有重复画面时无法节省这部分绘制。</li>
+</ul>
+<h2 id="s6">连续动作的高清导出<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>命令和倍率保持不变。连续运动时，默认 <code>display</code> 的本机 MP4 经过 <span class="external" title="外部资料，网址见原文">Playwright 的 CDP 会话</span>请求 Chromium <span class="external" title="外部资料，网址见原文">快速无损 PNG 截图</span>。协议不可用或截图失败时，该次导出继续用标准透明截图。2 倍和 4 倍超采样会将原有 Base64 数据直接交还画布，画完即关闭临时位图，解码受限时沿用图像元素。缩采样算法、编码参数和成片时钟保持不变。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/export-motion.json" target="_blank" rel="noopener">连续运动实测记录</a>将截图、回传、缩采样与编码拆开比较。以本机 4 倍超采样头像的 4 帧为例，原流程的截图中位用时为 9.10 秒，回传 1.68 秒，缩采样 0.65 秒。将这些帧单独编码仅需 0.27 秒。优化后截图用时降至 3.87 秒，代价是 PNG 压缩率下降，回传增至 2.18 秒。15 组短片对照中，渲染至编码完成的总用时中位降幅为 35.12%。</p>
+<p>以下实测含读入工程、打包、启动浏览器、混音、逐帧校验、编码和发布。片段含三张位图、透明布料、遮罩、裁切、渐变和双声道。2 倍片段全长 12.21 秒，147 帧各不相同，第二轮调换先后顺序。各组源画面、解码后的画面和声音及成片文件逐字节一致。内存取 Windows 单个浏览器渲染进程的最大峰值工作集。其他分辨率、浏览器和机器负载会影响结果。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>超采样</th>
+  <th>帧数</th>
+  <th>原用时 → 新用时</th>
+  <th>原峰值 → 新峰值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 倍</td>
+  <td>12</td>
+  <td>4.19 → 3.51 秒</td>
+  <td>149.50 → 149.62 MiB</td>
+</tr>
+<tr>
+  <td>2 倍</td>
+  <td>147</td>
+  <td>104.73 → 55.80 秒</td>
+  <td>1458.42 → 1033.26 MiB</td>
+</tr>
+<tr>
+  <td>2 倍，先跑优化版</td>
+  <td>147</td>
+  <td>95.67 → 49.46 秒</td>
+  <td>1481.22 → 1159.72 MiB</td>
+</tr>
+<tr>
+  <td>4 倍</td>
+  <td>8</td>
+  <td>17.68 → 10.68 秒</td>
+  <td>960.48 → 503.69 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <code>studio</code> 目录复验时使用四个新目录，分别保留两份 MP4、进度和 <code>report.json</code>。其中 <code>after.usedNative</code> 指示浏览器是否成功使用快速截图。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 benchmark_export_motion.py ../.out/next/motion-first
+python -B -X utf8 benchmark_export_motion.py ../.out/next/motion-second --fast-first
+python -B -X utf8 benchmark_export_motion.py ../.out/next/motion-1x --samples 1 --end 1.137 --fast-first
+python -B -X utf8 benchmark_export_motion.py ../.out/next/motion-4x --samples 4 --end 0.791</code></pre></section>
+<h2 id="s7">怎样复验<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 目录内串行执行下面三条命令。第一组验证非整数帧率、时钟精度、非法区间和 ZIP 上限仍有效。第二组使用真实浏览器和 FFmpeg，也会模拟写满磁盘、读取占用和编码器提前退出。它还在同一个浏览器页面连续取消导出、打断截图和进度写入，检查每次临时舞台是否完全释放。最后一条只测试编码器，将同一幅 8 × 8 PNG 重复传入 65,535 次，再用 ffprobe 逐帧计数。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test --test-concurrency=1 test_export_movie_hold.mjs test_export_movie_clock.mjs test_export_wave_blocks.mjs test_performance.mjs
+python -B -X utf8 -m unittest test_export_progress test_export_wave_blocks test_export_movie_stream test_export_movie_capture
+python -B -X utf8 test_export_movie_capacity.py</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/export-stream.json" target="_blank" rel="noopener">实测记录</a>保留了解码结果与具体设置。六组短片共 76 帧，核对了编码前的每张 RGBA、原始混音 WAV、解码画面和声音。上面的长片还核对了 766 帧解码画面、双声道 PCM 和最终 MP4，全部与原版相同。长片原链路共写入 144,778,415 字节临时 PNG 和 ZIP。一次本机运行的旧链路用时约 356 秒，逐帧传递用时约 276 秒。两次运行时机器还有其他任务，画面复杂度和系统负载都影响耗时。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/export-wave.json" target="_blank" rel="noopener">分块混音的实测记录</a>还核对了反向循环、非整数起点、淡入淡出、单个采样帧的尾段和整段静音。长片的原始 WAV 为 12,247,148 字节，分 32 块传递，最后一块 343,104 字节。命令行导出的 WAV 与整段混音逐字节相同。复用同一个浏览器中途停止导出时，打开的临时渲染页也会一同关闭。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-elbow-hold.html"><small>上一章</small>翻袖 · 藏金扣</a><a href="../read/studio--examples--ai-eye-window.html"><small>下一章</small>眼白收窄和目光移动的同一帧</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一段同时测试画面和混音的短片</a><a href="#s2" class="l2">单独交付同一时段的声音</a><a href="#s3" class="l2">监看长片</a><a href="#s4" class="l2">时钟、画质与限制</a><a href="#s5" class="l2">画面停顿时怎样复用</a><a href="#s6" class="l2">连续动作的高清导出</a><a href="#s7" class="l2">怎样复验</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

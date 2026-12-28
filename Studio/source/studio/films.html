@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>放映室 · SVG Live2D Studio</title>
+<style>__CSS__</style>
+<script type="importmap">__IMPORTS__</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M2 16l14 8 14-8M2 22l14 8 14-8M2 10l14 8 14-8-14-8Z"/></svg>
+    <span>SVG Live2D <b>Studio</b></span></a>
+  <nav id="nav" aria-label="创作入口"></nav>
+</div></header>
+<main class="wrap">
+  <section id="screen" aria-labelledby="name">
+    <div class="viewer" id="viewer">
+      <video id="video" controls playsinline preload="auto" aria-label="动画成片"></video>
+      <div id="marks" aria-hidden="true" hidden></div>
+      <div class="transport">
+        <button id="play" aria-label="播放" title="播放"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7Z"/></svg></button>
+        <input id="position" type="range" min="0" step="1" aria-label="按帧定位">
+        <button id="sound" aria-label="静音" title="静音"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2Z"/><path id="wave" d="M14 6q4 4 0 8"/></svg></button>
+        <button id="expand" aria-label="全屏" title="全屏"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+      </div>
+      <div class="transport frames">
+        <button id="previous" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 20 20"><path d="M4 4v12m12-12L7 10l9 6Z"/></svg></button>
+        <span id="meter"></span>
+        <button id="next" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 20 20"><path d="M16 4v12M4 4l9 6-9 6Z"/></svg></button>
+        <button id="pick" aria-pressed="false" hidden>查绘片</button>
+        <a id="bookmark" title="此帧的链接，可右键复制" aria-label="固定此帧的链接">定位此帧</a>
+      </div>
+    </div>
+    <div class="info">
+      <div class="eyebrow"><span id="number"></span><span id="technique"></span></div>
+      <h1 id="name"></h1>
+      <p id="note"></p>
+      <p id="spec"></p>
+      <div id="poses">
+        <h2>关键姿态</h2>
+        <div id="cues"></div>
+      </div>
+      <div class="actions">
+        <a class="primary" id="edit" target="_blank" rel="noopener">编辑这一帧 <span>↗</span></a>
+        <a id="player" target="_blank" rel="noopener">实时预览 <span>↗</span></a>
+        <a id="project" download>下载工程</a>
+      </div>
+      <div id="links"></div>
+      <div id="sample" hidden>
+        <div><strong id="sampleTitle"></strong><button id="undoPoint">退一点</button><button id="copy">复制命令</button></div>
+        <p>点选画面，在解压目录用 PowerShell 7 运行。换帧可查同一位置。</p>
+        <label><input id="pickDetail" type="checkbox"><span id="detailLabel"></span></label>
+        <label hidden title="依次移除命中的演员，比较该像素的颜色和透明度变化"><input id="pickImpact" type="checkbox">比较演员色差</label>
+        <textarea id="command" rows="3" aria-label="取点查询命令" readonly placeholder="点选视频中的绘片"></textarea>
+      </div>
+      <small id="credit"></small>
+      <p id="error" role="alert" hidden>无法播放此文件。请完整解压，在支持 H.264 的浏览器中打开。</p>
+    </div>
+  </section>
+  <section id="collection" aria-labelledby="title">
+    <div class="caption"><h2 id="title"></h2><span id="count"></span></div>
+    <div id="shelf"></div>
+  </section>
+</main>
+<footer class="wrap">SVG Live2D Studio <span>离线放映室</span></footer>
+<script type="application/json" id="data">__FILMS__</script>
+<script type="module">import 'studio/film-library.mjs';</script>
+__DOWNLOAD__
+</body>
+</html>

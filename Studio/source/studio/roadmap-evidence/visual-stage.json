@@ -1,0 +1,81 @@
+{
+  "qa": "Private local 06 C control project. Independent poses without playback history.",
+  "patch": {
+    "yaw": 9,
+    "mouth": 0.18,
+    "asked": 3.22,
+    "toleranceSeconds": 0.02
+  },
+  "times": [
+    1.5,
+    3.22,
+    3.23,
+    4.9
+  ],
+  "reverseTimes": [
+    4.9,
+    3.23,
+    1.5,
+    3.22
+  ],
+  "reorderedTilesByteEqual": 16,
+  "receipt": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 2,
+    "changed": true,
+    "commands": 2,
+    "verified": 2,
+    "keys": {
+      "count": 2,
+      "snapped": {
+        "moved": 1,
+        "first": [
+          {
+            "kind": "params",
+            "id": "yaw",
+            "from": 3.22,
+            "to": 3.23
+          }
+        ]
+      }
+    },
+    "pixels": [
+      0,
+      36188,
+      36281,
+      0
+    ],
+    "matte": "both",
+    "alpha": [
+      {
+        "clear": 46597,
+        "partial": 1817,
+        "lost": 0,
+        "gained": 0
+      },
+      {
+        "clear": 44302,
+        "partial": 1993,
+        "lost": 2435,
+        "gained": 4513
+      },
+      {
+        "clear": 44258,
+        "partial": 1982,
+        "lost": 2437,
+        "gained": 4549
+      },
+      {
+        "clear": 43490,
+        "partial": 2000,
+        "lost": 0,
+        "gained": 0
+      }
+    ]
+  },
+  "context": "Local trusted HTML with pinned model hash. Disposable repair copy. Runtime and original take not changed.",
+  "orderCheck": "Four times. Compare after reordering times for both before and after, light and dark background. RGBA exact.",
+  "earlierFailure": "A 4.9 s control showed 3529 changed pixels when hair velocity carried over from the prior pose. The stage resets hair at rest only for independent stills.",
+  "scope": "Geometric audit applies to the control project only. This check tests pose transfer, visual isolation and exact controls, not full mesh correctness."
+}

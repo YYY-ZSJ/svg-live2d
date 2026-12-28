@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>听见了 · 一条复合路径的表演 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--artist-portrait--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>听见了 · 一条复合路径的表演</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/artist-portrait/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/artist-portrait/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">重放与复核</a><a href="#s2" class="l2">为什么这样处理</a><a href="#s3" class="l2">计量范围</a></details><div class="prose"><p>第一次用这幅稿件试作，自定要求是让人物听见右侧的动静，先移眼再轻转头，眨眼、微笑，发梢略有滞后，最后回到静止。画稿来自 <span class="external" title="外部资料，网址见原文">molumen 的 Woman face</span>，站方标注 <span class="external" title="外部资料，网址见原文">CC0</span>。从作品页下载原始 SVG 存为 <code>source.svg</code>。使用的原稿 SHA-256 为 <code>fb01a02a3ddfdfdbf5a16169511bc0fc641f693b69750f2437b546471d4ffa8a</code>。</p>
+<h2 id="s1">重放与复核<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根运行，原画和所有输出留在本机。每个输出均使用新文件名。网页校样和 MP4 需要本机浏览器及相应导出环境。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai source.svg see --sheet still.png
+node studio/cli.mjs ai source.svg find &#x27;{&quot;tag&quot;:&quot;path&quot;,&quot;detail&quot;:true}&#x27;
+node studio/cli.mjs ai source.svg do studio/examples/artist-portrait/answer.json --out listening.svgrig.json --html studio.html --player watch.html --sheet whole.png --brief
+node studio/cli.mjs ai listening.svgrig.json see &#x27;{&quot;region&quot;:[53,85,104,36],&quot;times&quot;:[0,0.38,1.25,1.29,1.4,2.1]}&#x27; --sheet eyes.png
+node studio/cli.mjs export-media listening.svgrig.json listening.mp4 --width 1120 --height 1280 --fps 30 --supersample 2</code></pre></section>
+<h2 id="s2">为什么这样处理<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>唯一的黑色路径 <code>path243</code> 中，眼白、轮廓与卷发在一次填色中共同成形。直接把每个子轮廓独立填色会堵住留白。让 Studio 按画幅位置生成局部网格位移，并在材质网格上重绘贝塞尔曲线。笔触、附着点、表演节拍和故障处理由 AI 看图决定。</p>
+<ul>
+<li>0.38 秒对照瞳孔与脸廓，眼神先动。1.15 秒转头接近峰值。左侧和右侧发束用同一参数下的不同拉动量，在头部之后回稳。</li>
+<li>初稿 158 个采样点没有翻面。1.29 秒仍可见眼白，放宽作用区域后眼睑过于平直。回到未绑定的原稿，用 <code>detail</code> 将网格集中到眼部，仍用 957 个顶点。只改变既有形状时可直接对工程重提单个 <code>sculpt.forms</code> 参数。</li>
+<li>AI 另绘一条黑色双睫线，配上闭眼显隐、纵向缩放和转头跟随。第一版半闭时有灰影，返修后先收窄再显现。原路径没有拆分，保留每条控制的编辑能力。眼睑和发梢只为这个小幅动作验收，不能据此推断大角度转面或遮挡后的结构。</li>
+<li>从原稿一次生成最终版本，另存后重新打开，核对 10 个参数值、275 个动作时刻、8 组新旧版对照。编辑器一次撤销回原画，重做后再比。播放首尾逐像素相同。121 个时刻中，104 个使用贝塞尔重绘，17 个沿用原始变换。</li>
+</ul>
+<h2 id="s3">计量范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/artist-portrait.json" target="_blank" rel="noopener">本机实测</a>记录 13 次 Studio 命令，含看片、失败效果、返修、独立输出和导出，共输入 3,306、回执 950 个 <code>o200k_base</code> Token。定稿时一次内联调用含参数与文件选项 1,064 个，回执 110 个。后续增加的 <code>--player</code> 可合并原来的单独打包步骤。</p>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-portrait/answer.json" target="_blank" rel="noopener">短配方</a>正文 927 个 Token，对应 25 条原生命令展开后 64,416 个，重放生成相同工程和命令字节。展开数量衡量传输体积，不等同于另一位作者的实付用量。CLI 计量不包含图片、模型内部推理、验证程序或工具开发。试作中开发了局部修形入口并读过其实现。没有用户代为标点或作图。该记录属于 AI 与工具联合制作，独立算法盲测另列。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--artist-parrot--README.html"><small>上一章</small>枝头侧听</a><a href="../read/studio--examples--artist-robot--README.html"><small>下一章</small>看，左上角！</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">重放与复核</a><a href="#s2" class="l2">为什么这样处理</a><a href="#s3" class="l2">计量范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

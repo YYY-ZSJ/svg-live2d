@@ -1,0 +1,119 @@
+{
+  "scope": "本机可选读取器，三段原创纯数据动作 × 两种穿戴，60 fps",
+  "command": "node interop-reader-physics.mjs /local/spine-core.js",
+  "frames": 546,
+  "matrices": 1638,
+  "valuesTested": 9555,
+  "metrics": {
+    "posePeak": "读取器对源和回写数据的世界矩阵最大分量差",
+    "propertyPeak": "读取器对源和回写数据的七个物理属性最大差",
+    "rootDelta": "Studio 与读取器的根骨位移峰差，应用动画后推进 1/60 秒",
+    "shiftedDelta": "每步增加 1e-12 秒",
+    "clockFirstDelta": "先推进，再应用动画",
+    "bothDelta": "同时改变前两项",
+    "firstDisagreement": "根骨差值首次超过 1e-5 的帧号，从 0 开始"
+  },
+  "readers": {
+    "4.2.22": {
+      "reader": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890",
+      "fixture": "1355abdea91d016236066cea46b9225abb569bf62a5a6e8efad8dde1c8f56017",
+      "supported": false,
+      "timelineCounts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "4.2.121": {
+      "reader": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66",
+      "fixture": "1355abdea91d016236066cea46b9225abb569bf62a5a6e8efad8dde1c8f56017",
+      "supported": true,
+      "cases": [
+        {
+          "name": "gust",
+          "ticket": false,
+          "frames": 91,
+          "matrices": 273,
+          "valuesTested": 1274,
+          "posePeak": 0,
+          "propertyPeak": 0,
+          "rootDelta": 0.06911346296239987,
+          "firstDisagreement": 5,
+          "shiftedDelta": 0.029395136332494205,
+          "clockFirstDelta": 0.14068728144965195,
+          "bothDelta": 0.06911346296239987
+        },
+        {
+          "name": "gust",
+          "ticket": true,
+          "frames": 91,
+          "matrices": 273,
+          "valuesTested": 1911,
+          "posePeak": 0,
+          "propertyPeak": 0,
+          "rootDelta": 0.06911346296239987,
+          "firstDisagreement": 5,
+          "shiftedDelta": 0.029395136332494205,
+          "clockFirstDelta": 0.14068728144965195,
+          "bothDelta": 0.06911346296239987
+        },
+        {
+          "name": "drift",
+          "ticket": false,
+          "frames": 121,
+          "matrices": 363,
+          "valuesTested": 1694,
+          "posePeak": 0,
+          "propertyPeak": 0,
+          "rootDelta": 0.08913001297199072,
+          "firstDisagreement": 5,
+          "shiftedDelta": 0.08913001297199072,
+          "clockFirstDelta": 0.08913001297199072,
+          "bothDelta": 0
+        },
+        {
+          "name": "drift",
+          "ticket": true,
+          "frames": 121,
+          "matrices": 363,
+          "valuesTested": 2541,
+          "posePeak": 0,
+          "propertyPeak": 0,
+          "rootDelta": 0.08913001297199072,
+          "firstDisagreement": 5,
+          "shiftedDelta": 0.08913001297199072,
+          "clockFirstDelta": 0.08913001297199072,
+          "bothDelta": 0
+        },
+        {
+          "name": "shared",
+          "ticket": false,
+          "frames": 61,
+          "matrices": 183,
+          "valuesTested": 854,
+          "posePeak": 0,
+          "propertyPeak": 0,
+          "rootDelta": 0.017479833668883032,
+          "firstDisagreement": 5,
+          "shiftedDelta": 0.00625,
+          "clockFirstDelta": 0.03474469538994869,
+          "bothDelta": 0.017479833668883032
+        },
+        {
+          "name": "shared",
+          "ticket": true,
+          "frames": 61,
+          "matrices": 183,
+          "valuesTested": 1281,
+          "posePeak": 0,
+          "propertyPeak": 0,
+          "rootDelta": 0.017479833668883032,
+          "firstDisagreement": 5,
+          "shiftedDelta": 0.00625,
+          "clockFirstDelta": 0.03474469538994869,
+          "bothDelta": 0.017479833668883032
+        }
+      ]
+    }
+  }
+}

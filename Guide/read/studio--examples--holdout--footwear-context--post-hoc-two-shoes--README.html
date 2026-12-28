@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>同一源路径上的两只鞋分别运动 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--footwear-context--post-hoc-two-shoes--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>同一源路径上的两只鞋分别运动</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/footwear-context/post-hoc-two-shoes/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/footwear-context/post-hoc-two-shoes/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">运动、外观与对照</a></details><div class="prose"><p>解压可编辑工程后，在 Studio 中打开 <code>student-two-shoes.svgrig.json</code>。播放两秒循环，或分别调节“画面左鞋”和“画面右鞋”。工程保留全部作者路径。压缩包还含修改鞋色后在双脚反向极限导出的 SVG。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/editable.zip">工程与单帧矢量<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/editable.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/feet.gif">双脚回放<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/feet.gif</code></span></p>
+<p>原图把全身轮廓叠绘了七次。棕色 <code>path3000</code> 同时参与两只鞋、头部和背包，黑色 <code>path2998</code> 的孔形成鞋面与鞋口。已归档的足部模型判断一件绘片含有双侧证据，并拒绝给整件生成单脚轴。这次由 Codex 根据原画确认共有绘图组、两处踝轴、运动区和过渡宽度。归属输入、动作和评价区都保存在案例数据中。可见鞋口在材质评分中的歧义仍然保留。<span class="external" title="外部资料，网址见原文">原作与许可</span> · <a href="studio--examples--holdout--footwear-context--first-pass--README.html#top">前次独立首测</a> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/case.json">案例数据<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/case.json</code></span></p>
+<p>两处刚性范围内的顶点分别随各自的鞋骨运动，外围顶点随固定骨，中间过渡带由三角形连续插值。100 个顶点和 162 个三角形共享同一套原生蒙皮。对这幅实色图，运行时按实际跨越的不同仿射区分段七条路径。同一条曲线经过运动一致的三角形时，可保留原曲线和原相对命令，以减少静止轮廓的抗锯齿变化。所有路径的源数据和稳定 ID 都可继续编辑。</p>
+<h2 id="s1">运动、外观与对照<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>两种尺寸均为 24 fps，取 49 帧，动作达正负 6 度。比较条件共用画幅、原图和时刻。整件错绑条件专门演示把原始棕色绘片强行绑定到画面左鞋时的成品；原自动识别在这里选择了拒判。鞋面核心区的独立参考为原始 SVG 连同全部作者画层围绕该侧踝轴做原生刚体旋转。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/whole-source-poses.png">整件错绑姿态<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/whole-source-poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/key-poses.png">局部绑定姿态<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/key-poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/checks.json">全部帧与耗时<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/checks.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>逐帧峰值，任一通道差超过 8 的像素</th>
+  <th class="numeric">313 × 640</th>
+  <th class="numeric">500 × 1024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>整件错绑导致固定身体变化</td>
+  <td class="numeric">20,996</td>
+  <td class="numeric">48,254</td>
+</tr>
+<tr>
+  <td>局部蒙皮的固定身体变化</td>
+  <td class="numeric">0</td>
+  <td class="numeric">3</td>
+</tr>
+<tr>
+  <td>局部蒙皮，画面左鞋静止时的变化</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>局部蒙皮，画面右鞋静止时的变化</td>
+  <td class="numeric">1</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>左鞋核心区相对原生刚体旋转，整件 / 局部</td>
+  <td class="numeric">1,147 / 2</td>
+  <td class="numeric">2,755 / 2</td>
+</tr>
+<tr>
+  <td>右鞋核心区相对原生刚体旋转，整件 / 局部</td>
+  <td class="numeric">2,032 / 2</td>
+  <td class="numeric">5,060 / 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种尺寸的静止姿态与原图、循环首尾均逐像素相同。以骨骼刚体公式独立计算全部顶点，最大误差小于 0.000001 个 SVG 单位，全程没有翻折。500 × 1024 回放里固定身体边缘的最大单通道差为 32。313 × 640 的右鞋静止区有一个边缘像素相差 23。与旧贝塞尔写出器单项对照，在相同的两个单脚极限，旧实现让 488 个固定身体像素超过阈值，新实现为 0。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/writer-comparison.json">固定历史代码与测量结果<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/writer-comparison.json</code></span></p>
+<p>在实际编辑器上拖选一侧，填写精确坐标，建立两个局部后，草案、应用、撤销、重做、下载和独立播放器重开均已验证。把原棕色路径改为新填色后，在双脚反向极限单独打开导出 SVG，七个源 ID 与姿态路径数据逐项相符，全画面与播放器的最大像素差为 0。渐变、原生描边、蒙版及专设的 115 度翻折夹具走原 SVG 采样，与显式采样逐像素相同。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/post-hoc-two-shoes/fallbacks.json">回退记录<small>原文路径</small><code>studio/examples/holdout/footwear-context/post-hoc-two-shoes/fallbacks.json</code></span></p>
+<p>本例验证已知原稿中的局部运动。两处过渡带互不重叠。重叠穿插、鞋口的实际隐藏形状和真实人工操作时间尚无证据。上述绝对像素和时间数据只适用于登记的这个作品与取景。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_skin_regions.mjs studio/test_mesh_bezier.mjs
+python -B -X utf8 studio/verify_skin_regions.py &quot;$env:TEMP/student-two-shoes&quot;
+python -B -X utf8 studio/test_skin_region_fallback.py &quot;$env:TEMP/student-two-shoes/fallbacks.json&quot;
+python -B -X utf8 studio/verify_skin_subdivision.py &quot;$env:TEMP/student-two-shoes/writer-comparison.json&quot;</code></pre></section>
+<p>最后一条从 Git 读取 <code>71e7e25</code> 的写出器，其他命令使用当前工作树。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--footwear-context--post-hoc-skin--README.html"><small>上一章</small>一处局部确认对赤足误判的作用</a><a href="../read/studio--examples--holdout--kimono-workflow--README.html"><small>下一章</small>《Girl in Kimono (#1)》完整角色首测</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">运动、外观与对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

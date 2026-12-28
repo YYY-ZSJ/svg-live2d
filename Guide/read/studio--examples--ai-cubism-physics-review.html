@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>对方只改了耳坠，怎样带回这一组 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-cubism-physics-review.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>对方只改了耳坠，怎样带回这一组</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-cubism-physics-review.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-cubism-physics-review.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">先查改动，再按组导回</a><a href="#s2" class="l2">实测和适用范围</a></details><div class="prose"><p><code>Ring</code> 和 <code>Charm</code> 共用转头输入。<code>Ring</code> 的输出参数是 <code>swing</code>。另一组 <code>Charm</code> 有 14° 静止角、23° 限角、循环初态、独立风和重力，混合权重由 <code>pitch</code> 控制。同事把包内 <code>dynamics.physics3.json</code> 的 <code>Ring.Output[0].Scale</code> 从 48 改成 12。</p>
+<p>旧流程没有提示，重开后耳坠仍按倍率 48 播放。现在先查询这份包，再决定哪些组使用外改。默认保留原生链，原包和原工程均不改写。</p>
+<h2 id="s1">先查改动，再按组导回<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 PowerShell 7.4 或以上版本使用仓库根目录。以下准备步骤只用于构造<a class="asset" href="../../Studio/source/studio/test_cubism_conflict_fixture.mjs" download title="保存随包原件">原创复现样本</a>。使用已有包时，从 <code>asset changed.zip issues</code> 开始，换成自己的 CLI、空白或目标工程、输入包和新输出名。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory .out/next/spine26/physics-review-example | Out-Null
+Push-Location .out/next/spine26/physics-review-example
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {base} from &#x27;../../../../studio/test_cubism_channel_fixture.mjs&#x27;;
+import {revisedPhysics} from &#x27;../../../../studio/test_cubism_conflict_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+writeFileSync(&#x27;art.json&#x27;,JSON.stringify(base().model),{flag:&#x27;wx&#x27;});
+writeFileSync(&#x27;changed.zip&#x27;,Buffer.from(await (await revisedPhysics()).arrayBuffer()),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset changed.zip issues
+node $cli asset plan art.json changed.zip &#x27;{&quot;requireClean&quot;:true}&#x27; issues
+node $cli asset plan art.json changed.zip &#x27;{&quot;physics3&quot;:[&quot;Ring&quot;]}&#x27; issues
+node $cli asset import art.json changed.zip fixed.json &#x27;{&quot;physics3&quot;:[&quot;Ring&quot;]}&#x27;
+node $cli ai fixed.json find &#x27;{&quot;kind&quot;:&quot;pendulums&quot;,&quot;q&quot;:&quot;Ring&quot;}&#x27;
+node $cli asset export fixed.json zip updated.zip
+node $cli asset import art.json updated.zip replay.json &#x27;{&quot;requireClean&quot;:true}&#x27;
+node $cli ai replay.json find &#x27;{&quot;kind&quot;:&quot;pendulums&quot;,&quot;q&quot;:&quot;Charm&quot;}&#x27;
+Pop-Location</code></pre></section>
+<ol>
+<li><code>issues</code> 应定位 <code>Ring · Output[0].Scale 48→12，影响 swing</code>。多组可用 <code>issues Ring</code> 过滤。每组列出一处局部差异和一处共用差异，附变化总数。第一条严格预演返回 <code>ready:false</code>，直接严格导入也不会写文件。</li>
+<li>选择 <code>{&quot;physics3&quot;:[&quot;Ring&quot;]}</code> 将该组按标准文件的<strong>整组</strong>设置换算为可编辑的二维摆链。原生特有的限角、混合、预热和初态仍留在交接源包。第二条预演返回 <code>ready:true</code> 且 <code>issues:1</code>，确认接受这项近似后才另存。若要全部沿用原生链，去掉该选项。未选的 <code>Charm</code> 保留完整原生调校。</li>
+<li>找到两个 ID 说明链仍存在。重新打包时仍可见标准显示文件、标准物理副本的转换提示。本例有 7 项。新的自有清单已和新副本配对，严格导回 <code>replay.json</code> 为零提示。</li>
+</ol>
+<h2 id="s2">实测和适用范围<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 下执行 <code>node --test test_cubism_physics_review.mjs</code>。测试包含真实 ZIP 解包、严格拒写、原始文件不变、保存后撤销重做、原生增益再编辑、显式反向映射以及二次交接。两个自研 Web 实例分别以 <code>physicsClock:'timeline'</code> 定位和 <code>live</code> 连续推进。实时播放用 <code>update</code>，反复 <code>seek</code> 会清空惯性。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>2 秒转头，240 Hz，含首尾 481 个时刻</th>
+  <th class="numeric">修改前峰值</th>
+  <th class="numeric">选用 Ring 后峰值</th>
+  <th class="numeric">再次打包重开最大误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>swing</td>
+  <td class="numeric">18.628116</td>
+  <td class="numeric">4.657029</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>charm</td>
+  <td class="numeric">1.911130</td>
+  <td class="numeric">1.911130</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>本机两种时钟下，未选组在每个时刻的改前改后误差均为零。最大改动出现在 1.15833 秒。原生主轴与 Web 主轴逐刻一致，实时连续播放与主轴在本样本上的最大分量差小于 5×10⁻¹⁴。上述八条命令按实际展开的 <code>node ../../../../studio/cli.mjs</code> 和参数逐条拼接，计入 UTF-8 文本、排除 shell 引号与行尾。输入 674 字节、161 tokens，输出 1625 字节、495 tokens，采用 <code>o200k_base</code>。前三次核对加一次另存为 78 tokens 输入、302 tokens 输出。</p>
+<ul>
+<li>自有 ZIP 仍用无压缩存储。只有能生成标准副本时才在 <code>assets.json</code> 保存 <code>PhysicsSnapshot</code>。独立 <code>physics3</code> 不增加私有字段。对方也可编辑解包目录里的 JSON，直接把 <code>assets.json</code> 交给同一组命令。已用目录和 ZIP 分别读取同一份外改，两个文件的绑定、动画和历史均一致。请保留清单原件作核对依据。</li>
+<li>按组 ID 对应，忽略 JSON 字段顺序、独立组顺序和显示标签。<span class="external" title="外部资料，网址见原文">计算帧率会影响物理结果</span>。共用 <code>Meta.Fps</code> 或有效外力改变时，每个相关组都会提示。选择时使用加前缀前的源组 ID。</li>
+<li>改名、新增、删除、重名、无改动组无法直接替换。旧包缺快照时保留已有的原生链并提示，不能按组替换。缺映射、反馈或占用其他输出时，明确选中的整笔导入会被拒绝。只有标准文件的旧工程仍走原有<a href="studio--examples--ai-cubism-physics.html#top">物理近似路径</a>。</li>
+<li>以上测量针对自有可读 JSON 与 Studio 运行库。标准物理按小角度响应和衰减换算，其他模型、极端角度、外力和第三方运行画面需要单独核验。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-cubism-expression.html"><small>上一章</small>把两段表情交接到另一份工程并保留时间键</a><a href="../read/studio--examples--ai-cubism-physics.html"><small>下一章</small>带着调好的摆链换工程</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先查改动，再按组导回</a><a href="#s2" class="l2">实测和适用范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

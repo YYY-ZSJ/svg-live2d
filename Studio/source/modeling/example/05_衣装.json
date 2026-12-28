@@ -1,0 +1,26 @@
+{
+  "name": "雨杉 · 短斗篷袖",
+  "sleeve": {
+    "length": 151,
+    "rootRadius": 34,
+    "openingRadius": 67,
+    "slant": 0.19,
+    "gather": 0.17
+  },
+  "skirt": {
+    "waistHalf": 83,
+    "hemHalf": 159,
+    "frontLength": 206,
+    "backLength": 269,
+    "opening": 0.43,
+    "pleats": 5
+  },
+  "colors": {
+    "cloth": "#21544c",
+    "lining": "#8eb7a2",
+    "trim": "#f6ce87",
+    "thread": "#438577",
+    "edge": "#223b35",
+    "body": "#efba96"
+  }
+}

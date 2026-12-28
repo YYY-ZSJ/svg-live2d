@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>Wikipe-tan 独立输入 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--wikipe--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>Wikipe-tan 独立输入</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/wikipe/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/wikipe/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">首次运行与失败记录</a><a href="#s2" class="l2">漏识别后的局部确认</a></details><div class="prose"><p>原画作者为 Kasuga，矢量重绘为 Editor at Large。这里采用 CC BY-SA 3.0，由 Wikimedia Commons 获取作者原始 SVG。随附原文件未修改；相关图像、派生工程及改动采用同一署名与相同方式共享许可。此前工程与已有研究记录未出现这个角色。视觉标注者为 Codex，观察了原图，标注时未查看识别结果。此例属于单一作者组合的一个角色。<span class="external" title="外部资料，网址见原文">原图、作者与许可</span> · <span class="external" title="外部资料，网址见原文">CC BY-SA 3.0</span></p>
+<p>坐标与画幅、材质判断、固定动作和局部 ROI 见 <span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/reference.json">reference.json<small>原文路径</small><code>studio/examples/holdout/wikipe/reference.json</code></span>。点级实验沿用 <code>verify_holdout.py</code>，保留基线评分器对未知背景的拒判口径。按原 SVG 颜色和对象编码匹配可见目标；不能计作从 RGB 单独推断了原有分层。所有正式对照从同一注册输入开始，人工组和轴的回放另列。</p>
+<h2 id="s1">首次运行与失败记录<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>输入登记提交为 <code>740a5d2</code>。以下是该角色第一次运行识别器的原始结果。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th class="numeric">正确</th>
+  <th class="numeric">错误</th>
+  <th class="numeric">拒判</th>
+  <th class="numeric">总点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>细分类</td>
+  <td class="numeric">27</td>
+  <td class="numeric">13</td>
+  <td class="numeric">22</td>
+  <td class="numeric">62</td>
+</tr>
+<tr>
+  <td>材质投票</td>
+  <td class="numeric">35</td>
+  <td class="numeric">2</td>
+  <td class="numeric">25</td>
+  <td class="numeric">62</td>
+</tr>
+</tbody>
+</table></div>
+<p>材质投票正确率 35/62（56.45%），低于预登记的单角色 65% 门槛。没有产生饰品候选，自动条件无法为指定发饰建骨。背景点沿用旧评分的拒判口径；每个类别均保留逐点记录。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>可见材质</th>
+  <th class="numeric">正确</th>
+  <th class="numeric">错误</th>
+  <th class="numeric">拒判</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>hair</td>
+  <td class="numeric">9</td>
+  <td class="numeric">0</td>
+  <td class="numeric">5</td>
+</tr>
+<tr>
+  <td>face</td>
+  <td class="numeric">6</td>
+  <td class="numeric">0</td>
+  <td class="numeric">2</td>
+</tr>
+<tr>
+  <td>skin</td>
+  <td class="numeric">3</td>
+  <td class="numeric">0</td>
+  <td class="numeric">4</td>
+</tr>
+<tr>
+  <td>clothing</td>
+  <td class="numeric">17</td>
+  <td class="numeric">0</td>
+  <td class="numeric">1</td>
+</tr>
+<tr>
+  <td>accessory</td>
+  <td class="numeric">0</td>
+  <td class="numeric">2</td>
+  <td class="numeric">7</td>
+</tr>
+<tr>
+  <td>background</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>人工依据是原 SVG 中的发饰组和原画判读的转轴。实际在界面创建控制映射、修改现有路径填色、撤销、重做、保存并关闭。重开编辑器和独立播放器后，对照原 SVG 的原生旋转。49 个姿态的两个入口 RGB 最大差 0；与独立原生旋转相比，单帧最多 4 个像素的通道差大于 2，最大通道差 4。原画隐藏面、人工操作时间与其余独立作者仍待验收。<span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/first-pass/score.json">首次推理原始结果<small>原文路径</small><code>studio/examples/holdout/wikipe/first-pass/score.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/replay/wikipe.svgrig.json">可编辑工程<small>原文路径</small><code>studio/examples/holdout/wikipe/replay/wikipe.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/replay/extremes.png">极限帧<small>原文路径</small><code>studio/examples/holdout/wikipe/replay/extremes.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/replay/workflow.json">工作流记录<small>原文路径</small><code>studio/examples/holdout/wikipe/replay/workflow.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_holdout.py &quot;$env:TEMP/wikipe-first&quot; --case studio/examples/holdout/wikipe
+python -B -X utf8 studio/examples/holdout/wikipe/check_workflow.py &quot;$env:TEMP/wikipe-replay&quot;</code></pre></section>
+<h2 id="s2">漏识别后的局部确认<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>从同一原稿重新执行识别后，饰品候选仍为 0。通过图层树选择原有饰品组，在界面指定归属和两个轴端点，预览、应用、撤销、重做，并在改色后保存重开。固定 24 fps 的 4 秒全程含接点共 97 帧，局部确认组与完全手工绑定组的逐帧 RGB 最大差为 0。一次局部确认直接覆盖该发饰。操作者为 Codex；真人工时为空。<span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/replay/review.json">归属与逐帧结果<small>原文路径</small><code>studio/examples/holdout/wikipe/replay/review.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/wikipe/replay/review-poses.png">四个关键时刻<small>原文路径</small><code>studio/examples/holdout/wikipe/replay/review-poses.png</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/holdout/wikipe/review_omission.py &quot;$env:TEMP/wikipe-reviewed&quot;</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--third--README.html"><small>上一章</small>Magicgirl 的独立初测与局部确认</a><a href="../read/studio--examples--limb-ownership--README.html"><small>下一章</small>从可见材料判断肢体归属</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">首次运行与失败记录</a><a href="#s2" class="l2">漏识别后的局部确认</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只改小鸮左上眼睑的光向 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-gradient-template.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只改小鸮左上眼睑的光向</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-gradient-template.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-gradient-template.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 7</summary><a href="#s1" class="l2">从画面到局部返修</a><a href="#s2" class="l2">复核与成本</a><a href="#s3" class="l2">渲染范围</a><a href="#s4" class="l2">2026-12-28 实测</a><a href="#s5" class="l3">同稿、同刻、同视口的纹理变化</a><a href="#s6" class="l3">与独立 SVG 播放器对照</a><a href="#s7" class="l3">旧基线的适用范围</a></details><div class="prose"><blockquote>
+<p>在<a href="studio--examples--artist-owl--README.html#top">《借一页月光》</a>里让萤火的暖光从画面左侧照过来。左上眼睑继续沿用原色标，合眼时保留一侧亮、另一侧暗的过渡。不要改另一只眼、眨眼时序和眼线。三十只错开播放时仍要能走 WebGL 2。</p>
+</blockquote>
+<h2 id="s1">从画面到局部返修<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 PowerShell 7.4 或更高版本，在仓库根目录执行。选全新的输出目录。已有重放的 <code>moon.svgrig.json</code> 时可省去第一行。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/artist-owl/replay.py --out .out/owl
+$owl=&#x27;.out/owl/moon.svgrig.json&#x27;
+node studio/cli.mjs ai help --find 渐变
+node studio/cli.mjs ai $owl find &#x27;{&quot;ids&quot;:[&quot;lidHighL&quot;,&quot;lidHighR&quot;],&quot;detail&quot;:true}&#x27;
+node studio/cli.mjs ai $owl see &#x27;{&quot;region&quot;:[210,261,310,192],&quot;times&quot;:[1.7,6.89,7.07,7.19]}&#x27; --sheet .out/owl/eyes.png --brief</code></pre></section>
+<p>两侧原先都用 <code>url(#lid)</code>，直接修改 <code>lid</code> 会一起变。用 <code>gradient.set</code> 为左上眼睑建立派生渐变。<code>target</code> 默认写填充，描边可加 <code>&quot;paint&quot;:&quot;stroke&quot;</code>。下面先试算，再把两次修改分别另存。<code>revision</code> 来自查询或上一次保存的回执。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$first=&#x27;{&quot;revision&quot;:4,&quot;ops&quot;:[{&quot;op&quot;:&quot;gradient.set&quot;,&quot;id&quot;:&quot;lidTilt&quot;,&quot;type&quot;:&quot;linearGradient&quot;,&quot;href&quot;:&quot;#lid&quot;,&quot;transform&quot;:&quot;rotate(75 .5 .5)&quot;,&quot;target&quot;:&quot;lidHighL&quot;}],&quot;region&quot;:[210,261,310,192],&quot;times&quot;:[1.7,6.89,7.07,7.19]}&#x27;
+node studio/cli.mjs ai $owl do $first --brief
+node studio/cli.mjs ai $owl do $first --out .out/owl/left.svgrig.json --sheet .out/owl/left.png --brief
+$fix=&#x27;{&quot;revision&quot;:5,&quot;ops&quot;:[{&quot;op&quot;:&quot;gradient.set&quot;,&quot;id&quot;:&quot;lidTilt&quot;,&quot;type&quot;:&quot;linearGradient&quot;,&quot;transform&quot;:&quot;rotate(18 .5 .5)&quot;}],&quot;region&quot;:[210,261,310,192],&quot;times&quot;:[1.7,6.89,7.07,7.19]}&#x27;
+node studio/cli.mjs ai .out/owl/left.svgrig.json do $fix --out .out/owl/lit.svgrig.json --sheet .out/owl/adjusted.png --brief</code></pre></section>
+<p>第一稿闭眼时内眼角偏暗。转角从 75° 收到 18° 后保留了侧光，明暗也更接近右眼。1.7 秒睁眼时两次修改的对照片均没有改变像素。7.07 秒合眼时首稿改变 5,113 个像素，返修再改 5,012 个。这里测的是指定取景的校样，不等于母版帧差。<code>href</code> 沿用原始色标，后续若改原渐变，两个眼睑仍能联动。</p>
+<h2 id="s2">复核与成本<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/artist-owl/check_gradient.py $owl .out/side-light
+python -B -X utf8 studio/examples/artist-owl/check_gradient.py $owl .out/side-light-gpu --hardware
+python -B -X utf8 studio/benchmark_batch.py .out/side-light-bench.json --project .out/side-light-gpu/final.svgrig.json --counts 30 --seconds 300 --profile</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/artist-owl/check_gradient.py" download title="保存随包原件">复核脚本</a>读取短入口的例子并检查原稿哈希。输出包括首稿与返修的同刻图、独立工作副本、离线运行库、对照截图和 <code>result.json</code>。刻意让 <code>lidTilt</code> 引用自身时，工具指出 <code>ops[0]</code>，即便要求原位写入，首稿字节也不变。最终版与原片的动画、绑定相同。临时副本逐次撤销、重做并重开，除历史和版本号外分别与首稿、返修稿一致。</p>
+<p>本机 2026-12-28 用 <code>--tokens</code> 和已安装的 tiktoken / o200k_base 复跑，计量方法见 <a class="asset" href="../../Studio/source/studio/verify_cli_cost.py" download title="保存随包原件">Calls</a>。已知意图和眼睑 ID 的脚本重放共 11 次命令，包含一次预期失败、重开查询、撤销、重做及导出。请求共 1,696 字节、586 个词元，回执共 2,112 字节、719 个词元。单独返修并保存校样的请求与回执为 106 和 33 个词元。无需手写 SVG 路径或操作编辑器。画面判断、研发排查、首次找图层的试错与图片本身未计入。分词器只用于计量。</p>
+<h2 id="s3">渲染范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>本机依据 <span class="external" title="外部资料，网址见原文">SVG 渐变模板</span>处理静态本地引用。线性渐变可沿链取色标、分别继承起止坐标、替换整个仿射变换列表。沿固定用户坐标或实时路径包围盒着色。按逆转置变换等色线的法向，再求 <span class="external" title="外部资料，网址见原文">Canvas 线性渐变</span>端点，避免压扁眼睑时色带倾斜错误。用于直接绘制的径向渐变、图案、循环或缺失引用、不可逆变换、非 sRGB、重复与镜像扩展、无法确认的 CSS 覆盖仍交由 SVG 处理。</p>
+<p>动态纹理按各个方向的位移极值保留边界，多轴影响相加。保留完整网格、描边和最粗一级的透明采样余量，沿旧采样格整块收边。已分片的静止材质继续按原规则复用。批绘的 <code>eyeUploadBytes</code> 现在也记录逐角色动态页传给暂存纹理的字节数，不含显卡内部复制和生成缩小纹理的开销。<code>textureBytes</code> 为运行库按纹理尺寸和采样级别估算的分配量，不代表整个浏览器的显存。</p>
+<h2 id="s4">2026-12-28 实测<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>Chrome 159.0.8154.113，AMD 核显用 ANGLE D3D11，另跑 SwiftShader。成片改稿的 SHA-256 为 <code>576754675df77faff00da07c4af02beb8967c0eb2b5cc36a3a1844df39294d85</code>。上版对这份文件在 7.07 秒启动时提示 <code>lidHighL</code> 渐变回退。当前同稿能以 WebGL 2 启动。硬件是否启用以回执中的实际适配器为准。</p>
+<h3 id="s5">同稿、同刻、同视口的纹理变化<a href="#s5" class="hash" aria-label="本节链接">#</a></h3>
+<p>1280 × 720，30 个独立时钟，首次姿态均匀错开。旧范围为已支持本地渐变、尚未分方向收边的版本。三版逐帧记录 WebGL 2 向纹理数组的复制尺寸。静止帧都没有重传，下一拍推进 0.13 秒后都只更新 29 层。当前 <code>eyeUploadBytes</code> 与复制区域乘以每像素 4 字节一致。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th class="numeric">收边前</th>
+  <th class="numeric">分方向收边</th>
+  <th class="numeric">收边后按实际尺寸排布</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>每实例的动态纹理</td>
+  <td class="numeric">912 × 576</td>
+  <td class="numeric">504 × 432</td>
+  <td class="numeric">336 × 552</td>
+</tr>
+<tr>
+  <td>初次送入的动态像素字节</td>
+  <td class="numeric">63,037,440</td>
+  <td class="numeric">26,127,360</td>
+  <td class="numeric">22,256,640</td>
+</tr>
+<tr>
+  <td>下一拍的动态像素字节</td>
+  <td class="numeric">60,936,192</td>
+  <td class="numeric">25,256,448</td>
+  <td class="numeric">21,514,752</td>
+</tr>
+<tr>
+  <td>含静态页等全部纹理的估算字节</td>
+  <td class="numeric">129,379,808</td>
+  <td class="numeric">79,128,272</td>
+  <td class="numeric">73,858,448</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两版在下列相同取样位置逐像素相减。两种后端共 56 对图，Alpha 通道全相同。预乘颜色的最大通道差在 AMD 为 2/255，SwiftShader 为 15/255，单张图平均通道差最高 0.001212/255。缩小纹理会改变归一化纹理坐标，仍有采样差异。</p>
+<h3 id="s6">与独立 SVG 播放器对照<a href="#s6" class="hash" aria-label="本节链接">#</a></h3>
+<p>值为各组中单张图的预乘 RGBA 平均绝对差最高值，满量程 255。强差为任一通道差大于 48 的像素占全图比例。单人和四人沿用<a class="asset" href="../../Studio/source/studio/roadmap-evidence/batch-films.json" target="_blank" rel="noopener">既有时刻表</a>的 moon 条目，30 人另取 0、0.13、0.40、0.81 秒。每张同时对照姿态、骨和事件。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>实例数</th>
+  <th>画面尺寸</th>
+  <th class="numeric">每后端张数</th>
+  <th class="numeric">SwiftShader</th>
+  <th class="numeric">AMD</th>
+  <th class="numeric">AMD 最大强差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>810 × 1080</td>
+  <td class="numeric">19</td>
+  <td class="numeric">0.5201</td>
+  <td class="numeric">0.6116</td>
+  <td class="numeric">0.1377%</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>810 × 1080</td>
+  <td class="numeric">5</td>
+  <td class="numeric">0.7090</td>
+  <td class="numeric">0.8410</td>
+  <td class="numeric">0.1631%</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td>1280 × 720</td>
+  <td class="numeric">4</td>
+  <td class="numeric">1.3435</td>
+  <td class="numeric">1.6703</td>
+  <td class="numeric">1.5868%</td>
+</tr>
+</tbody>
+</table></div>
+<p>把分方向收边后、尚未调整单元排布的版本与当前版本逐像素相减，两个后端共 56 对图，最大通道差为 1/255，Alpha 全相同。<a class="asset" href="../../Studio/source/studio/verify_batch_edges.py" download title="保存随包原件">边缘检查</a>还在每个后端分别取 4 个角色、60 帧、每步 1/30 秒。共 202 张变化页、1,074 个变化单元，外围两圈合计 1,953,416 个像素的 Alpha 全部为零。上传计数与实际页字节数相符。</p>
+<p>另用<a class="asset" href="../../Studio/source/studio/test_batch_parallel.py" download title="保存随包原件">同步与并行对照</a>在软件后端测 4 和 30 个实例、4 个工作线程。共 22 帧、372 次状态比较，画面最大通道差为零，含中途移除、重加及 WebGL 上下文恢复。</p>
+<h3 id="s7">旧基线的适用范围<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p>持续运动和交替版本对照见<a href="studio--examples--batch-motion-proof.html#top">合批复核方法与实测</a>。</p>
+<p>同一改稿，AMD 核显，1280 × 720，错相同步合批，开启分段计时。工程原设 <code>animation.loop=false</code>。首轮基线虽有 30 个独立计时器，8 秒后全部停在动作末尾。这组数据只衡量单次播放和驻留，不能代表 300 秒持续运动。</p>
+<p>300.0009 秒记录 46,638 个帧间隔，实例更新 1,399,140 次。平均 155.46 帧/秒，P95 为 8.1 毫秒，P99 为 14.4 毫秒。按 30 帧/秒预算有 61 帧超时，最长 114.9 毫秒，最多连续 2 帧。前一帧更新本身耗时过多 37 次，回调其余工作超时 1 次，回调之间等待超时 7 次，其余 16 次由多段耗时相加造成。777 次抽检的姿态和骨矩阵与独立重放差为零，无 WebGL 报错和释放残留。同期另有软件逐帧对照和其他测试，不能据此推断独占设备的帧率。</p>
+<p>后续在<a class="asset" href="../../Studio/source/studio/benchmark_batch.py" download title="保存随包原件">合批基准</a>中分别记录计时器 <code>elapsed</code> 和主轴时刻 <code>time</code>。使用 <code>--loop</code> 强制实例和独立参考播放器都循环，工程文件保持原值。检查 <code>playback.minDistinctPlayheads</code> 能及时识别所有角色停在结尾的情形。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-glue-corner.html"><small>上一章</small>三瓣绣扣的交汇点返修</a><a href="../read/studio--examples--ai-groups.html"><small>下一章</small>给分层机械臂装一张网格，半秒碰到十字</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从画面到局部返修</a><a href="#s2" class="l2">复核与成本</a><a href="#s3" class="l2">渲染范围</a><a href="#s4" class="l2">2026-12-28 实测</a><a href="#s5" class="l3">同稿、同刻、同视口的纹理变化</a><a href="#s6" class="l3">与独立 SVG 播放器对照</a><a href="#s7" class="l3">旧基线的适用范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

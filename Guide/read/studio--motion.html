@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>时间轴、片段与惯性 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--motion.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>时间轴、片段与惯性</h1>
+      <div class="meta"><a href="../../Studio/source/studio/motion.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/motion.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 12</summary><a href="#s1" class="l2">独立音效和配乐</a><a href="#s2" class="l2">片段与参数</a><a href="#s3" class="l2">拖动关键帧和贝塞尔切线</a><a href="#s4" class="l2">时间轴事件</a><a href="#s5" class="l2">物理与重开</a><a href="#s6" class="l2">验收证据</a><a href="#s7" class="l2">精确选键、镜像及跨片段复制</a><a href="#s8" class="l2">展开跨轨工作区</a><a href="#s9" class="l3">回锋练习</a><a href="#s10" class="l3">换瞳与抬眉</a><a href="#s11" class="l3">蓄力换刃</a><a href="#s12" class="l3">金羽巡卫 · 踏板与回弹</a></details><div class="prose"><p>复制鼠耳工程并应用已确认的三处示例绑定。在编辑器的“时间轴与关键帧”“动作片段”“片段混合”“跟随惯性”中可以调整这些数据。编辑器、CLI、播放器与导出均读取工程里的同一时间轴。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>Copy-Item studio/examples/mouse-head.svgrig.json ./motion-demo.svgrig.json
+node studio/cli.mjs apply ./motion-demo.svgrig.json studio/motion-mouse.json
+node studio/cli.mjs sample ./motion-demo.svgrig.json 0.5
+node studio/cli.mjs pack ./motion-demo.svgrig.json ./motion-editor.html editor
+node studio/cli.mjs pack ./motion-demo.svgrig.json ./motion-player.html player</code></pre></section>
+<h2 id="s1">独立音效和配乐<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在「洋葱皮、骨端轨迹与声音对帧」展开「独立音效与配乐」。选本机 WAV，设声音 ID 和插入秒数。一次插入包含资源、声音片段和播放层，可整体撤销。无需口型参数。原声长度须能放进主轴，同名资源内容不一致会拒绝插入。「片段混合」可更改起止、入口、正反速度、循环和淡变。定位到起点可交叉检查画面、波形和事件。</p>
+<p>脚本可先用 <code>resource-set</code> 写 WAV，再执行 <code>audio-clip</code> 指定 <code>id</code> 和 <code>uri</code>，最后用 <code>motion-layer</code> 放置片段。声音层可设 <code>volume</code> 0 至 8 倍、<code>pan</code> −1 至 1、<code>muted</code> 布尔值。平衡归零保留原声像，正值衰减左边，负值衰减右边。静音保留同层口型。使用单声道或立体声合成 48 kHz 双声道 WAV，超过两声道的录音需自行缩混。橙色波形提示输出可能削波。详见<a href="studio--performance.html#top">有声导出</a>。</p>
+<h2 id="s2">片段与参数<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>主轨道保存于 <code>animation.tracks</code>，片段定义保存于 <code>animation.clips</code>，排布与混合次序保存于 <code>animation.layers</code>。时间单位为秒。关键帧为 <code>[时间,值,到下一帧的插值]</code>。旧工程的二元数组使用原有平滑插值。可选 <code>linear</code>、<code>smooth</code>、<code>step</code>、<code>inverseStep</code> 或 <code>[x1,y1,x2,y2]</code>。横坐标 x1、x2 在 0 到 1 之间，纵坐标为有限数，可以越过端值。<code>step</code> 保持当前值直到下一键，<code>inverseStep</code> 在当前键之后立即取下一值。贝塞尔曲线先求时间横坐标的反函数。区间之外保持最近关键帧。<span class="external" title="外部资料，网址见原文">W3C 曲线定义</span></p>
+<p>按数组次序混合启用的层。每层只影响自身片段写入的参数。<code>override</code> 依据权重向片段值插值，<code>add</code> 对当前值叠加相对参数默认值的偏移。旧工程缺少参数默认值时取范围中离零最近的值。每层输出均限制在参数范围内。可分别指定时间轴区间、片段入口、正或负的播放速度、循环及线性淡入淡出。排布区间左闭右开，主时间轴的最后一帧保留最后层的终点。主时间轴的 <code>loop</code> 控制自动播放，直接 <code>seek</code> 可精确采样终点。</p>
+<p>默认每层动作都会带动发梢等参数摆链。修补时要保留原有惯性，在「片段混合」取消「让本层动作带动摆链」并保存，或给 <code>motion-layer</code> 写 <code>&quot;drivePendulums&quot;:false</code>。同一片段可以多次出场，每个层都可独立设置。用 <code>ai help performance pendulums</code> 查看<a href="studio--录制返修.html#s7">修补用例</a>。要保留这种分层效果，交接完整工程、离线页或运行库包。<code>ai motion</code> 导出的参数轨已合层，无法记录每个层的开关。</p>
+<p>用 <code>motion-layer</code> 新建负速层时，省略 <code>offset</code> 会从片尾反放。从正速切到负速时，默认入口从 0 换到片尾。反过来切回正速，片尾入口换回 0。中途入口保持原值，同一命令明确给出的 <code>offset</code> 和本次在「片段混合」里手填的入口优先。负速、非循环且入口为 0 时会停在片头，声音也已结束。直接打开工程沿用文件中的入口。变速不改变层的起止时间，必要时同步调整 <code>end</code>。</p>
+<p>在「时间轴与关键帧」点选片段的键时，「主轴混合」会显示实际排入的时刻和所有启用层的混合效果。循环接缝只能显示首尾中的一端，另一端若能在主轴终点看到，就定位到终点。若主轴上没有该键，例如层被禁用或正好在此处切走，界面标出「片段试摆」，只预览当前片段。保存工程会保留此前主轴位置，试摆不会写成新姿态。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>操作</th>
+  <th>可传给 CLI <code>apply</code> 或浏览器 <code>studio.dispatch</code> 的命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>修改循环及时长</td>
+  <td><code>{&quot;op&quot;:&quot;motion-settings&quot;,&quot;duration&quot;:5,&quot;loop&quot;:false}</code></td>
+</tr>
+<tr>
+  <td>创建或更新片段</td>
+  <td><code>{&quot;op&quot;:&quot;motion-clip&quot;,&quot;id&quot;:&quot;turn&quot;,&quot;label&quot;:&quot;侧倾&quot;,&quot;duration&quot;:1}</code></td>
+</tr>
+<tr>
+  <td>写入或移动片段关键帧</td>
+  <td><code>{&quot;op&quot;:&quot;motion-key&quot;,&quot;clip&quot;:&quot;turn&quot;,&quot;name&quot;:&quot;roll&quot;,&quot;time&quot;:0.5,&quot;value&quot;:2,&quot;curve&quot;:&quot;linear&quot;}</code>、<code>{&quot;op&quot;:&quot;motion-key-move&quot;,&quot;clip&quot;:&quot;turn&quot;,&quot;name&quot;:&quot;roll&quot;,&quot;time&quot;:0.5,&quot;to&quot;:0.7}</code></td>
+</tr>
+<tr>
+  <td>编辑主轨道</td>
+  <td><code>motion-key</code> 省略 <code>clip</code>。旧的 <code>track</code> 命令仍可整轨替换。</td>
+</tr>
+<tr>
+  <td>移除关键帧</td>
+  <td><code>{&quot;op&quot;:&quot;motion-key-remove&quot;,&quot;clip&quot;:&quot;turn&quot;,&quot;name&quot;:&quot;roll&quot;,&quot;time&quot;:0.7}</code></td>
+</tr>
+<tr>
+  <td>排布片段</td>
+  <td><code>{&quot;op&quot;:&quot;motion-layer&quot;,&quot;id&quot;:&quot;turn1&quot;,&quot;clip&quot;:&quot;turn&quot;,&quot;start&quot;:1,&quot;end&quot;:3,&quot;offset&quot;:1,&quot;rate&quot;:-1,&quot;mode&quot;:&quot;add&quot;,&quot;weight&quot;:0.5,&quot;loop&quot;:true,&quot;fadeIn&quot;:0.1,&quot;fadeOut&quot;:0.1}</code></td>
+</tr>
+<tr>
+  <td>调整混合顺序</td>
+  <td><code>{&quot;op&quot;:&quot;motion-layer-move&quot;,&quot;id&quot;:&quot;turn1&quot;,&quot;to&quot;:0}</code></td>
+</tr>
+<tr>
+  <td>删除混合层或片段</td>
+  <td><code>motion-layer-remove</code>、<code>motion-clip-remove</code> 均接受 <code>id</code>。先移除引用该片段的层。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">拖动关键帧和贝塞尔切线<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>在“时间轴与关键帧”选择时间轴和参数。横轴是所选片段或主轴的秒数，纵轴是参数值。圆点对应真实关键帧，拖动可同时调整时间和值。选中一个圆点后，其到下一帧的非水平曲线显示两个方形切线控制点。拖动方点会将这一段写为归一化三次贝塞尔。线性、平滑、保持和自定义贝塞尔都按现有运行时的插值显示。保持段可用下方插值菜单切换，常值段可以先移动端点数值。按 Esc 可取消；指针松开时以一个带版本检查的事务提交。两个关键帧占用同一时刻或编辑期间工程版本变化时，会保留已保存的轨道并显示原因。</p>
+<p>同一编辑也可交给 <code>studio.dispatch</code> 或 CLI 的 <code>apply</code>。下面的事务将一帧从 0.7 秒移到 0.95 秒，保存参数值与它右侧一段的切线；此操作可一次撤销。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;op&quot;:&quot;batch&quot;,&quot;commands&quot;:[
+  {&quot;op&quot;:&quot;motion-key-move&quot;,&quot;clip&quot;:&quot;tilt&quot;,&quot;name&quot;:&quot;roll&quot;,&quot;time&quot;:0.7,&quot;to&quot;:0.95},
+  {&quot;op&quot;:&quot;motion-key&quot;,&quot;clip&quot;:&quot;tilt&quot;,&quot;name&quot;:&quot;roll&quot;,&quot;time&quot;:0.95,&quot;value&quot;:2.6,&quot;curve&quot;:[0.2,0.8,0.75,0.9]}
+]}</code></pre></section>
+<p>用鼠耳角色真实拖动切线后，0.25 秒时的侧倾角由 1.42857° 变为 2.66945°。再把关键帧往右下拖，源 SVG 逐对象相同，保存重开后在五个时刻的读数与编辑器、播放器及文件 CLI 一致。两客户端同步拖动、取消、过期手势、一次撤销与重做的复现命令为 <code>python -X utf8 studio/test_motion_graph.py ./曲线验收</code>。<a class="asset" href="../../Studio/source/studio/examples/motion-event-evidence/curve.png" target="_blank" rel="noopener">曲线画面</a> · <a class="asset" href="../../Studio/source/studio/examples/motion-event-evidence/curve.json" target="_blank" rel="noopener">逐项结果</a></p>
+<h2 id="s4">时间轴事件<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>「时间轴编排」列出当前主轴或片段的参数和事件，主轴还显示已排入的片段。Ctrl（macOS 可用 Command）点选圆点可跨轨多选，向左右拖动会平移整组选帧。曲线图还支持 Shift 连选，拖动选中圆点同时调整时间和值，保留相对间距和已有切线。松开指针时统一检查目标范围、已有帧和工程修订号。双击事件行可以在指针时刻添加具名事件，拖动菱形改变时刻。横拖片段条会平移整个播放区间，纵向拖到另一条已排入的片段则改变混合顺序，两类变化可在同一手势内完成。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;op&quot;:&quot;motion-keys-shift&quot;,&quot;clip&quot;:&quot;comp&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;roll&quot;,&quot;time&quot;:0.2},{&quot;name&quot;:&quot;pitch&quot;,&quot;time&quot;:0.35}],&quot;dt&quot;:0.15}</code></pre></section>
+<p>可选 <code>dv</code> 是所选参数各自原单位的数值增量。源帧缺失、与未选帧冲突、值或时间越界均会退回整个事务。选中帧可以移到同组另一帧同时腾出的时间。</p>
+<p>实际鼠耳编辑器验收中，两帧同时右移 0.2 秒并上移约 1°，跨轨选中的两个参数帧随后共同右移约 0.15 秒。事件拖至 1.850001 秒后，保存重开的播放器报告同一触发时间。组合片段拖至 0.699997 秒并换序，1.3 秒的侧倾角从 −4° 改为 1.54044°。编辑器、重开播放器与 CLI 在 7 次采样中一致。用 <code>node --test studio/test_motion_shift.mjs</code> 和 <code>python -B -X utf8 studio/test_motion_arrangement.py ./时间轴编排验收</code> 可复核。<span class="historic" tabindex="0" title="studio/examples/arrangement-evidence/arrangement.png">时间轴<small>原文路径</small><code>studio/examples/arrangement-evidence/arrangement.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/arrangement-evidence/multi-curve.png">曲线<small>原文路径</small><code>studio/examples/arrangement-evidence/multi-curve.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/arrangement-evidence/checks.json">检查记录<small>原文路径</small><code>studio/examples/arrangement-evidence/checks.json</code></span></p>
+<p>在“时间轴事件”面板中选择主时间轴或片段，填写事件 ID、名称、秒数与可选 JSON 数据。保存后可以调整时间、定位、删除或撤销。片段的“定位事件”会跳到第一个实际满足混合权重的触发点。播放时面板显示最近 12 次触发，播放器通过 <code>studio-motion-event</code> 通知订阅者。重新打开已暂停的工程、拖动时间指针、定位、草案预览和区间查询均静默。编辑器与播放器用同一事件求值器。原生事件可携带嵌套 JSON；音效播放等响应由订阅方实现。<span class="external" title="外部资料，网址见原文">Spine 的动画事件说明</span></p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;op&quot;:&quot;motion-event&quot;,&quot;id&quot;:&quot;blink_closed&quot;,&quot;time&quot;:1.02,&quot;name&quot;:&quot;闭眼&quot;,&quot;payload&quot;:{&quot;side&quot;:&quot;both&quot;}}</code></pre></section>
+<p>在命令中增加 <code>&quot;clip&quot;:&quot;片段ID&quot;</code> 即可改动具名片段中的事件。对同一归属下的 ID 再次执行该命令可以调整名称、时间或数据。<code>motion-event-remove</code> 接受相同的 ID 和片段归属。</p>
+<section class="code"><header><span>javascript</span><button type="button" class="copy">复制代码</button></header><pre><code>window.addEventListener(&#x27;studio-motion-event&#x27;, ({detail}) =&gt; console.log(detail));
+const forward = studio.eventsBetween(0, 2.5, {includeStart:true});
+const backward = studio.eventsBetween(2.5, 0);</code></pre></section>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs events ./motion-demo.svgrig.json 0 2.5 --include-start
+node --test studio/test_motion_events.mjs
+python -X utf8 studio/test_motion_events_browser.py ./动作事件验收</code></pre></section>
+<p>区间使用未取模的主时钟秒数。默认排除起点、包含抵达点，反向查询按抵达顺序返回。每条结果包含全程时间 <code>elapsed</code>、主时间轴局部秒数 <code>at</code>、主循环次数 <code>cycle</code>、片段与层 ID、原始键时间 <code>time</code>、局部播放方向和数据。新一轮从零起播会触发零秒标记一次，中途恢复从当时位置继续。落在同一时刻的循环尾键与下一轮首键各触发一次；片段的初次入口与最终出口只取实际经过的一侧。发生在同一层入口和出口之间的反播键按逆序触发。主时间轴结束后保持最后姿态的期间静默。</p>
+<p>主轴循环接点的排序先处理结束的周期，再处理新周期；同一主时间则依次取主轴与混合层顺序。片段内部接点先取离开的端点。禁用层和零权重层静默。可为单个层设置 0 到 1 的 <code>eventMinWeight</code>，只有包括淡入淡出的实际权重达到门槛时才触发。默认 0 允许在有权重的层首尾放置标记。单次查询若超过 10,000 个结果会提示拆分区间。延迟一帧能补报经过的事件，已有应用监听器收到的动作也由该应用管理。</p>
+<h2 id="s5">物理与重开<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>独立的 <a href="studio--performance.html#top">表情与录音口型</a>、<a href="studio--material.html#top">材质颜色帧</a> 和 <a href="studio--property-tracks.html#top">骨、附件与绘序属性帧</a> 都沿用片段的速度、混合和保存机制。用 <code>python -B -X utf8 studio/test_playback_cycle.py ./完整回放</code> 可复核 5 秒鼠耳组合循环的 60 帧编辑器、重开播放器与导出对照。<span class="historic" tabindex="0" title="studio/examples/full-cycle-evidence/cycle.json">完整回放及音画检查<small>原文路径</small><code>studio/examples/full-cycle-evidence/cycle.json</code></span></p>
+<p>每条 <code>rig.physics</code> 记录关联一个稳定 SVG 对象，接受单个驱动参数、物理组的多路输入，或同时接受两者。<code>gain</code> 将混合输入转成目标角度。<code>frequency</code> 以 Hz 表示弹性振荡频率，<code>damping</code> 是阻尼比，<code>limit</code> 为相对摆角上限。在目标的 SVG 局部空间中，<code>rotate</code> 固定 <code>root</code>，<code>bend</code> 固定经过 <code>root</code> 且垂直于 <code>tip-root</code> 的整条截线。后一种方式可保持同一直线上的两个布料固定点。子路径、描边、原有渐变与裁剪共用同一个局部变换。父骨骼、既有发束和表面变形在外层作用一次。</p>
+<p>驱动值为 <code>q</code>，角位置为 <code>x</code>，求解 <code>x″ + 2ζω x′ + ω²(x − q) = 0</code>，其中 <code>ω = 2π × frequency</code>。局部输出取 <code>x − q</code>。以 120 Hz 对驱动做分段线性采样，每段使用阻尼振子的解析解，查询两采样点之间的时刻时沿同一线段求值。欠阻尼、临界阻尼和过阻尼都有对应解。单条惯性可绑定发束、衣片或饰物，现有求解不包括布料碰撞和任意曲面模拟。</p>
+<p><code>initial:&quot;rest&quot;</code> 从驱动初始值和零速度出发。<code>initial:&quot;cycle&quot;</code> 解一个周期的状态固定点，使周期首尾的角位置与速度相等。连续播放要无缝，还要求原始驱动和角色姿态在两端一致。每秒缓存一个求值状态。倒放或跳转从对应检查点重算，重开按工程时间轴和保存时刻重建。手动预览姿态使用静止解；从动画播放才能观察速度和衰减。<code>studio.seek(t).physics</code> 可读每个对象的 <code>input</code>、<code>position</code>、<code>velocity</code> 和 <code>offset</code>。</p>
+<p>把这条命令交给鼠耳示例，可改动原有吊坠的阻尼。<code>physics-remove</code> 接受绑定 <code>id</code>，所有操作进入同一历史。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;op&quot;:&quot;physics-set&quot;,&quot;id&quot;:&quot;gem_inertia&quot;,&quot;damping&quot;:0.55}</code></pre></section>
+<h2 id="s6">验收证据<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>「物理组与输入混合」保存具名输入。每路输入取当前参数值减中心值，再乘有符号增益；选中归一化时，分别用中心到参数最小值、最大值的距离换算到 −1 至 1。中心默认采用参数默认值或范围内最接近零的位置。「跟随惯性」可将多个输出对象接入同一组，分别设置频率、阻尼和权重；单独驱动字段留空则只取组输入。应用角度等于限幅后的惯性偏差乘上输出权重、组强度和可选强度参数。禁用一组会关闭该组的局部形变，求解仍可观察。每个对象可有一个物理输出，演算为每对象独立的角弹簧。Cubism 手册中的输入归一化、多个输入的影响与组输出启发了这一操作流程，原生工程中的公式和 120 Hz 时间采样见上文。<span class="external" title="外部资料，网址见原文">Cubism 物理设置</span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>Copy-Item studio/examples/mouse-head.svgrig.json ./grouped-mouse.svgrig.json
+node studio/cli.mjs apply ./grouped-mouse.svgrig.json studio/motion-mouse.json
+node studio/cli.mjs apply ./grouped-mouse.svgrig.json studio/examples/physics-group-evidence/mouse-group-commands.json
+node studio/cli.mjs physics ./grouped-mouse.svgrig.json 1.375
+node --test studio/test_dynamics_groups.mjs studio/test_motion.mjs
+python -B -X utf8 studio/test_dynamics_groups_browser.py ./物理组验收</code></pre></section>
+<p><code>physics-group</code> 保存组的 <code>inputs, enabled, strength, strengthParameter</code>；<code>physics-set</code> 的 <code>group, weight</code> 保存输出归属和权重，用 <code>group:null</code> 解除并指定有效驱动。移除组用 <code>physics-group-remove</code>，会检查仍在使用该组的输出。只读 <code>studio.physicsAt(t)</code>、<code>GET /api/physics?time=1.375</code> 和 CLI 返回实际输入、角位置、角速度与施加的偏差；带权输出还有 <code>weight, unmixedOffset</code>，用于区分动力学状态和呈现强度。旧工程的独立驱动按原有输入单位求解。</p>
+<p>真实鼠耳工程中，转头与俯仰同时驱动发束和披肩，用关键帧调节组强度。固定视窗内比较同一时刻的启用与禁用，1.667 秒时发梢移动 3.078 像素、披肩尖端移动 4.946 像素，三个固定点的最大差异为 0.000019 像素，独立吊坠对照点相同。121 个姿态、8 个反序跳时、1.375 秒保存重开和组强度撤销重做已验，循环角位置/速度/偏差误差最大 1.25×10⁻¹⁴。Node 与 Chrome 的查询差最大 2.14×10⁻¹⁴。<span class="historic" tabindex="0" title="studio/examples/physics-group-evidence/mouse-groups.png">两组画面对照<small>原文路径</small><code>studio/examples/physics-group-evidence/mouse-groups.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/physics-group-evidence/checks.json">完整数值<small>原文路径</small><code>studio/examples/physics-group-evidence/checks.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test studio/test_motion.mjs
+python -X utf8 studio/test_motion_browser.py ./motion-evidence</code></pre></section>
+<p>数值回归覆盖旧鼠耳曲线、贝塞尔时间反解、反播、重叠和混合顺序、撤销、无效输入和分段求解的速度。浏览器用 5 秒的鼠耳动作采样 121 帧，比较同视窗、同姿态下的无惯性与启用惯性渲染。0.5 秒时，发梢、披肩边、宝石末端的实际位移分别为 7.47、12.76、5.21 屏幕像素，四个被检查固定点的最大误差为 0.000036 像素。循环位置和速度的最大误差为 1.25×10⁻¹⁴。Chrome 已实际操作编辑器关键帧表单、撤销重做、下载与重开，并比较播放器与编辑器状态。脚本输出同条件两张 PNG、像素差异图和 JSON。</p>
+<p>示例发束根梢复用鼠耳工程中的标注，披肩两端和宝石连接点由原 SVG 路径人工指定，宝石多个绘图片段通过 <code>group</code> 合为同一个活动部件。上述结果属于开发样本的运动检查。</p>
+<p>给发束惯性设置 <code>anchor:&quot;strand&quot;</code> 会沿用对应发束解算后的原画固定点与梢点，修改已锚定的 SVG 几何后，两种控制会读取同一位置。<code>anchor:&quot;local&quot;</code> 使用显式的局部坐标。</p>
+<p>鼠耳事件夹具的离线编辑器在 1.2 秒内实播 6 个事件；播放器从已标记的 0.5 秒续播时收到后续 3 个。循环接点依次发出上一轮末键、下一轮首键和下一次反播片段标记。两个实时客户端同步新增事件、撤销与重做后，从 0.5 秒续播均收到相同的 5 个事件。另将实际播放区间延长至 3 秒，验证已连接的两个客户端均触发零秒标记，中途新客户端仅收到入场后的事件。<a class="asset" href="../../Studio/source/studio/examples/motion-event-evidence/events.json" target="_blank" rel="noopener">实际事件记录</a> · <a class="asset" href="../../Studio/source/studio/examples/motion-event-evidence/editor.png" target="_blank" rel="noopener">离线编辑界面</a></p>
+<h2 id="s7">精确选键、镜像及跨片段复制<a href="#s7" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>motion-range</code> 用秒表示源区间 <code>from, to</code> 和目标区间 <code>start, end</code>，两个区间均可为单点。可以用 <code>rows</code> 传轨道列表，或用 <code>items</code> 指定不连续的单键。事件同时指定 event 即使同帧也能分别移动。下例把手腕、特效和命中从第 12 帧移到第 8 帧，保留同帧的其他事件。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;op&quot;:&quot;motion-range&quot;,&quot;clip&quot;:&quot;strike&quot;,&quot;from&quot;:0.5,&quot;to&quot;:0.5,&quot;start&quot;:0.3333333333333333,&quot;end&quot;:0.3333333333333333,&quot;items&quot;:[{&quot;row&quot;:&quot;bone:wrist&quot;,&quot;time&quot;:0.5},{&quot;row&quot;:&quot;material:shine&quot;,&quot;time&quot;:0.5},{&quot;row&quot;:&quot;events&quot;,&quot;time&quot;:0.5,&quot;event&quot;:&quot;hit&quot;}]}</code></pre></section>
+<ul>
+<li>轨道 ID 用“类型:轨道 ID”，参数为 <code>param:参数名</code>，事件为 <code>events</code>。复制要打开 <code>copy</code>。指定 <code>targetClip</code> 可写入其它现有片段，空串写入主轴。目标没有对应轨道时自动创建同名轨道。若只复制一条，<code>target</code> 可改写目的轨，也可用 <code>targets</code> 逐行指定。已有同刻键会中止整批变更。显式 <code>replace:true</code> 才替换。事件可同帧，复制时自动解决 ID 冲突。</li>
+<li><code>reverse</code> 倒转选段时间。<code>fit</code> 让参数按范围、骨按静止姿态和长度适配。<code>mirror</code> 在此基础上将参数区间反转，反射根骨 X、子骨局部 Y 和转角，保持缩放符号。换装、绘序、色键和事件保留内容。跨网格变形按两侧网格局部外框重投影，可选 <code>maxDistance</code> 限制边界外推，<code>bones</code> 重命名分骨修正。路径和边界按同序对应点处理。</li>
+<li><code>resize</code> 需要所有轨道一起调节末段时长，起始位置不变。缩放主轴时同步改变区间内混合层位置、速率及淡变时长。跨越起点的混合层需先调整。缩放命名片段时只换算已有排布指向它的入口位置，排布自身起止仍由主轴决定。已有组合曲线与关联键随同一片段缩放，参数相加、相乘和绝对值模式间不会自动换算。</li>
+</ul>
+<h2 id="s8">展开跨轨工作区<a href="#s8" class="hash" aria-label="本节链接">#</a></h2>
+<p>聚焦画布后按 T 或点击工具栏的时间轴按钮，也可以在编辑器搜索“跨轨关键帧与曲线”，点击“展开工作区”。上方保留舞台，下方按同一帧尺显示各轨。标尺可拖动定位，缩放可以选 1 至 32 倍或逐帧。选命名片段时可以单独试摆，不需要写入主轴的混合层。试摆使用当前片段局部时间和原有姿态，插槽序列跟随局部时钟。这种试摆不触发事件，也不模拟完整主轴的前序物理。</p>
+<p>可拖动工作区上沿调高曲线区。聚焦分隔条后用上下键调 16 像素，Shift 加速，拖动中按 Esc 取消，双击或回车回到默认高度。布局调整不修改工程。筛选框接受多个词，例如 <code>骨 wrist</code> 或 <code>参数 180</code>。改变条件会清空选择，未勾选时只处理匹配轨道。跨屏 Shift 连选和 Ctrl+A 也只选匹配轨道。粘贴中有筛选外的键时会整次取消，清空条件可继续。改变全片时长前请清空筛选。</p>
+<p>长录制先看细点的峰谷。点一下取附近最近的真实键，框选保留框内所有键。选择「逐帧」围绕当前时刻展开，点「上一键」「下一键」或在图上按 <code>[</code> 和 <code>]</code> 定位，不改键值。没有选中键时先取该方向最近的键，包含当前时刻。同刻事件按各自 ID 依次选中。当前帧可以是小数。录制有细微时差时无需将片段整体吸到整数帧。把指针移到独立圆点上可看帧号和数值。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/sheet-long.json" target="_blank" rel="noopener">两组滚动和逐键实测</a>中，一份 17 轨、155,119 个键的十分钟合成录制在本机交错四轮，打开中位数从 2,335 毫秒降至 226 毫秒，切至 8 倍从 455 毫秒降至 103 毫秒。最后两个转头键相隔 0.0062 秒，改倒数第二键、撤销、重做的键差数分别为 1、0、1。另有 180 轨、43,380 键的五轮滚动对照。两版共 1,800 步均未漏行。显示使用合并绘制和可视窗口，保存数据与成片逐帧求值不减键。</p>
+<p>在关键帧表中按左右方向键移动一帧，按住 Shift 移动十帧。有选键时一起移动，未选键时只移动播放头。Ctrl+A 全选，Ctrl+C 复制，Ctrl+X 剪切，Delete 删除。点标尺定位，Ctrl+V 把首键放到当前时间，其余键保持相对位置。macOS 使用 Command。剪贴板只在当前编辑页的内存中，原键修改或删除后副本仍在。切换片段后可以粘贴到对应通道。默认遇到冲突整次取消，同刻的独立事件可以并存。需要替换数值时先勾选「覆盖同帧」。多轨操作只产生一次撤销。</p>
+<p>命令行的 <code>motion-keys-remove</code> 使用精确选键 <code>items</code>，每项包含 <code>row</code>、<code>time</code>，事件还需 <code>event</code> ID。<code>motion-keys-paste</code> 使用 <code>block</code>、<code>time</code> 和可选的 <code>clip</code>。键块按原生 <code>tracks</code>、<code>propertyTracks</code>、<code>events</code>、<code>materials</code> 组织。可用 <code>timeline-key-block.mjs</code> 的 <code>copyKeys(owner,items)</code> 生成。联动和效果轨应至少保留一个键。</p>
+<ol>
+<li>点圆点或事件菱形，Ctrl 或 Command 加选，Shift 连选，空白处拖框。整组左右拖动按帧吸附，按 Alt 保留亚帧。按 Esc 取消拖动。点选后源区间会缩到选中的键，若要调整整段请点“全段”。</li>
+<li>选轨道名定位分量。材质有乘色、加色和透明度，修形选择顶点及坐标，最终骨姿态选择局部属性或矩阵分量。修改后点“打键”。开启“自动打键”时，改工作区数值或舞台旁参数滑块会在所在时间轴写入。关闭面板后暂停自动键。事件名编辑保留原 ID 和载荷。</li>
+<li>选有起伏的键段，拖动方点修改切线。“联动切线”会同步相邻段的斜率。复制后换一组选键粘贴曲线，或在出段曲线填 <code>linear</code>、<code>smooth</code>、<code>step</code>、<code>inverseStep</code> 或四个坐标再点“套用”。同一个多分量键的各分量共享时间曲线。</li>
+<li>选目标时间轴和粘贴方式。原位修改可以缩放、反放和左右镜像。跨片段时会保留源片段。仅选勾选框时按源起止帧处理。既没有精确选键也没有勾选轨道时，处理区间内的全部轨道。</li>
+</ol>
+<p>交互参考 <span class="external" title="外部资料，网址见原文">Spine 关键帧表</span>、<span class="external" title="外部资料，网址见原文">曲线图</span>与<span class="external" title="外部资料，网址见原文">打键</span>。Studio 的保存格式、求值与控件均独立，不需要外部运行库。</p>
+<h3 id="s9">回锋练习<a href="#s9" class="hash" aria-label="本节链接">#</a></h3>
+<p><code>example-strike.mjs</code> 生成 24 帧工程和带徽章的新原稿。选择“更新分层 SVG · 保留绑定”，加载 <code>sleeve-v2.svg</code>，填写 <code>sleeve-v2=sleeve</code>，试放后应用。在跨轨工作区编辑袖口第 7 点的 ΔY，或把第 12 帧的命中与金属声分别移动。点“全段”，目标末帧改为 16，勾选同步时长，应用时腕、刀光和未单独移动的命中从第 12 帧一起改到第 8 帧。可用 <code>python -X utf8 -m unittest test_timeline_sheet_browser</code> 复测实际拖动、撤销和重开。</p>
+<h3 id="s10">换瞳与抬眉<a href="#s10" class="hash" aria-label="本节链接">#</a></h3>
+<p>打开练习工程的五姿态版。在「关键形 · 从五个姿态合成四角」多选 headXY、featuresXY、tuftXY，合成后可继续手修。到「参数形状、骨骼与附件」选择前额控制格 forehead，按喜悦姿态筛选左右眉毛的越界点并向上扩边。重导 eyes-v2.svg 后，虹膜变成琥珀色并加上星形反光，右耳前新增梅花发夹。第 0.25 秒同时转头、抬眉、闭眼和张口，随后是展唇、圆唇、闭唇和再次开口。</p>
+<p>「更新分层 SVG · 保留绑定」按稳定 ID 比较画稿。试放前会列出新增、变化、自动编号和冲突。没有 ID 的子路径与文字改动记在最近的有名图层上。可选待处理层再选新层完成映射，也能逐个保留旧层或确认类型、父层和拓扑改变。拆成相邻多层时用 Ctrl 多选，或填写 <code>布面,缝线 = sleeve</code>。Studio 按新稿原有绘序将它们收进带原 ID 的组。隔着别的图层、不同父级或重复选择会拒绝重组，避免误改遮挡。</p>
+<p>检查试放结果后整批应用。一次撤销恢复原稿。重组不复原新稿丢失的变换、剪裁和蒙版，路径锚点不符时仍需处理绑定。画幅改变需先对齐原坐标。试放不会修改工程，调整输入后需重新试放。</p>
+<p>可用 <code>python -X utf8 -m unittest test_expression_browser</code> 重跑 241 个时刻和四个发音的显隐检查，另见 <a class="asset" href="../../Studio/source/studio/test_studio_revision.mjs" download title="保存随包原件">原稿差异与重组</a>。</p>
+<h3 id="s11">蓄力换刃<a href="#s11" class="hash" aria-label="本节链接">#</a></h3>
+<p>在「参数形状、骨骼与附件 → 动画滑块」新建条目，选「手甲蓄力」和「控制骨」，选中 <code>wrist</code> 的旋转角，输入范围从 −24 到 28。拖到最左端，袖口放松，手持金刃。拖到 62% 时，掌心变色，武器换为冰刃。按「返回原姿态」或收起建模区可丢弃试摆。只保存滑块会复用原有手腕动作，选「保存并打控制键」会一起改主时间轴当前帧。两项合并一次撤销。手动值直接保存进滑块。</p>
+<p>控制骨读取约束前、其他滑块应用前的局部值，支持位置、旋转、分轴缩放、剪切。控制键会扣除参数对该通道的驱动，并考虑统一缩放。其他片段正在控制同一通道时，请进入片段编辑原键。慢拔与直刺可共用同一个蓄力片段，拖动或重放都不产生该片段的事件。</p>
+<section class="code"><header><span>js</span><button type="button" class="copy">复制代码</button></header><pre><code>studio.dispatch({op:&#x27;slider.set&#x27;,value:{
+  id:&#x27;charge-up&#x27;,bone:&#x27;wrist&#x27;,channel:&#x27;angle&#x27;,range:[-24,28],clip:&#x27;power-up&#x27;,mix:1
+}})</code></pre></section>
+<p>把 <code>bone</code> 和 <code>channel</code> 换为 <code>value</code> 或 <code>parameter</code> 可从手动值或参数取值。默认采样整个片段，输入超界时停在端点。<code>window:[0.8,0.2]</code> 可在指定秒数之间反采。开启 <code>loop:true</code> 后超界循环，刚好到达结束输入时保留末帧。<code>mode:'add'</code> 按片段层的叠加规则处理，附件按半权重门槛切换。含参数轨的片段先按依赖关系求值，不能读写摆链输出。只含属性和材质的片段可以读取摆链输出。工程会拒绝互相反馈的参数，以及向任一控制骨的输入通道写回的片段。</p>
+<h3 id="s12">金羽巡卫 · 踏板与回弹<a href="#s12" class="hash" aria-label="本节链接">#</a></h3>
+<ol>
+<li>打开 <code>step</code> 教案。展开「洋葱皮、骨端轨迹与声音对帧」。帧率 24，追踪 <code>front</code>，骨内 X 填 0、Y 填 64。选区填 0.375 至 0.875 秒。在第 15 帧选择「只看受这根骨影响的蒙皮」，显示前后各两帧。也可用「在画面上取接触点」点靴底，按 Esc 取消。</li>
+<li>展开「接触轨迹与滑脚校正」，补偿骨选 <code>hip</code>，固定参照选画面坐标，过渡设为 3 帧。测量选区后跳到偏移最大处。原脚跟在首帧为 (162, 252)，在 0.625 秒达到 (178, 246)，距离约 17.088 个画面单位。红线是原轨迹，蓝线是参照，黑圈标出当前帧。</li>
+<li>点「试摆固定」看绿色轨迹和校正后最大偏移。试摆可以循环，返回、清除辅助层、Esc 或收起面板都能退出草案。点「确认固定接触点」才写入约束和一条主轴权重轨。撤销一次能恢复全部原键。原参数和绘图数据不变。</li>
+<li>事件选择 <code>step</code>。单击波形定位，按住 Shift 在附近吸附，也可用「将事件吸附至选区最强音峰」。脚步从 0.6 秒移到 0.5 秒，保留事件名与载荷。收起面板后仍可导出原声、PNG 和发行页。叠影、定位线和轨迹不写进工程。</li>
+<li>在曲线编辑器看 <code>wrist</code> 角度。0.5 秒为 −18°，1 秒为 16°，两个键的三次曲线先越过 23° 再落回 16°。相同曲线驱动眨眼时，眼皮通道被限制在 0 至 1。</li>
+</ol>
+<p>固定目标取选区首帧，使用移动平台时把接触点换算到参考骨的局部坐标。选区端点都参与固定，过渡帧数为零时在区间外立即释放。最大偏移和均方根按选定帧率采样，选单轴时只计该轴。相对路程是与参照点之差的逐帧变化量之和。请在真实接触持续期间选区，过长会让角色粘在参照上。可分别在脚跟着地和脚尖支撑阶段设两个区间。</p>
+<p>这种校正平移补偿骨的整棵子树。选髋会同时移动上身及另一条腿，选脚自身可能让脚与腿分离。求解后还会检查已有固定点、最终烘焙和投影。有残差或破坏其他已固定接触时会阻止确认。它不会自动识别脚掌，也不会改变膝关节弯曲角。接触区间的处理可对照<span class="external" title="外部资料，网址见原文">威斯康星大学的足底滑动研究</span>。</p>
+</div><footer class="prevnext"><a href="../read/studio--modeling.html"><small>上一章</small>参数形状、骨骼与曲线</a><a href="../read/studio--mouse-head.html"><small>下一章</small>鼠耳头部创作实例 · v1 历史记录</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">独立音效和配乐</a><a href="#s2" class="l2">片段与参数</a><a href="#s3" class="l2">拖动关键帧和贝塞尔切线</a><a href="#s4" class="l2">时间轴事件</a><a href="#s5" class="l2">物理与重开</a><a href="#s6" class="l2">验收证据</a><a href="#s7" class="l2">精确选键、镜像及跨片段复制</a><a href="#s8" class="l2">展开跨轨工作区</a><a href="#s9" class="l3">回锋练习</a><a href="#s10" class="l3">换瞳与抬眉</a><a href="#s11" class="l3">蓄力换刃</a><a href="#s12" class="l3">金羽巡卫 · 踏板与回弹</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

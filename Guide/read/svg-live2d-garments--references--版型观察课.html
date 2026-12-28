@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>版型观察课 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-garments--references--版型观察课.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>版型观察课</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-garments/references/%E7%89%88%E5%9E%8B%E8%A7%82%E5%AF%9F%E8%AF%BE.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-garments/references/版型观察课.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 18</summary><a href="#s1" class="l2">从纸样到真实结构</a><a href="#s2" class="l3">简明制版法</a><a href="#s3" class="l3">服装制图与缝制</a><a href="#s4" class="l3">女装裁剪与设计</a><a href="#s5" class="l3">立体裁剪的几何基础</a><a href="#s6" class="l2">十二件可旋转衣样</a><a href="#s7" class="l3">领口开衩裙</a><a href="#s8" class="l3">吊带大摆裙</a><a href="#s9" class="l3">收身层叠裙</a><a href="#s10" class="l3">长摆挂颈裙</a><a href="#s11" class="l3">及膝挂颈裙</a><a href="#s12" class="l3">荷叶抹肩裙</a><a href="#s13" class="l3">低腰流苏裙</a><a href="#s14" class="l3">多层长裙</a><a href="#s15" class="l3">直筒连衣裙</a><a href="#s16" class="l3">短摆挂颈裙</a><a href="#s17" class="l3">宽袖和服</a><a href="#s18" class="l3">拼接露肩裙</a></details><div class="prose"><h2 id="s1">从纸样到真实结构<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>用浅色底和单色线描各做一份。纸书按 PDF 阅读器的页码定位。完整资料包可从原书页直接跳转，同一件服装看正面、背面和斜侧面。老教材提供裁片关系，尺寸和性别化的剪裁约定要按当前角色重新判断。</p>
+<h3 id="s2"><span class="external" title="外部资料，网址见原文">简明制版法</span><a href="#s2" class="hash" aria-label="本节链接">#</a></h3>
+<p>前裙、后裙分别追到腰侧。画摊开的缝线对。</p>
+<p>8 页 目录　·　12 页 量体　·　17 页 前裙　·　19 页 后裙　·　20 页 分片裙　·　23 页 裙片展开　·　25 页 裙摆　·　30 页 上身　·　33 页 背长　·　35 页 后片　·　37 页 袖片　·　38 页 肘位　·　39 页 袖形　·　40 页 领与带</p>
+<h3 id="s3"><span class="external" title="外部资料，网址见原文">服装制图与缝制</span><a href="#s3" class="hash" aria-label="本节链接">#</a></h3>
+<p>按肩孔与袖山重新配一只袖子，标自由边与滚边。</p>
+<p>11 页 制作顺序　·　12 页 袖子尺寸　·　13 页 袖型　·　15 页 两片裙　·　24 页 后腰　·　25 页 肩孔　·　26 页 立领　·　27 页 袖片　·　28 页 褶裥　·　31 页 翻领　·　74 页 记录表</p>
+<h3 id="s4"><span class="external" title="外部资料，网址见原文">女装裁剪与设计</span><a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>看合体与省道，再分开袖片、拼接和前臂弯曲造成的褶。</p>
+<p>14 页 量体　·　24 页 合体度　·　28 页 省与缝　·　36 页 袖片　·　37 页 袖形　·　38 页 拼袖　·　39 页 袖山　·　42 页 衣裙　·　52 页 领型　·　58 页 外衣　·　60 页 圆披肩　·　66 页 后片　·　74 页 斗篷袖</p>
+<h3 id="s5"><span class="external" title="外部资料，网址见原文">立体裁剪的几何基础</span><a href="#s5" class="hash" aria-label="本节链接">#</a></h3>
+<p>从体型比例、松量和曲面三项解释站姿与动作差异。</p>
+<p>21 页 目录　·　24 页 曲线量体　·　31 页 比例　·　47 页 后片　·　50 页 体型　·　68 页 松量　·　73 页 曲面　·　109 页 图版一　·　136 页 图版二　·　180 页 图版三　·　189 页 图版四　·　197 页 附录</p>
+<h2 id="s6">十二件可旋转衣样<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p><span class="external" title="外部资料，网址见原文">素材包来源</span>　历史包名 dress01_cc0.zip。原始版本校验值 f49ba54a3c93acd3c3307cc5a96cfc65daf8abfed9212a7e580791d821c9e93a。在整套资料目录中从「结构模型」打开相应 OBJ。只安装本技能时从来源页核对版本和原文件许可。</p>
+<p>建议在正交视角以 0°、45°、90°、135°、180° 观察，再切到另侧。先画固定边，再画自由边。书中的裁片、观察网格与角色最终衣装不必同款。</p>
+<h3 id="s7">领口开衩裙<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p>把领缘画一圈，查看开口是不是独立边界。后视图核对扣合处。</p>
+<p>文件 dress_keyhole_neck.obj　9067 点　8944 面　MRT · CC0</p>
+<h3 id="s8">吊带大摆裙<a href="#s8" class="hash" aria-label="本节链接">#</a></h3>
+<p>量肩带固定点，比较前后腰的放量与最宽裙摆。</p>
+<p>文件 dress_camisole_full_skirt.obj　5504 点　5396 面　MRT · CC0</p>
+<h3 id="s9">收身层叠裙<a href="#s9" class="hash" aria-label="本节链接">#</a></h3>
+<p>先隐藏最外一层，看上身收束和下层连接点。</p>
+<p>文件 dress_bodice_ruffle_skirt.obj　4488 点　4420 面　MRT · CC0</p>
+<h3 id="s10">长摆挂颈裙<a href="#s10" class="hash" aria-label="本节链接">#</a></h3>
+<p>沿髋到摆梢看纵褶变宽。把前后片长度分别记下。</p>
+<p>文件 dress_long_fluted_skirt.obj　3279 点　3216 面　MRT · CC0</p>
+<h3 id="s11">及膝挂颈裙<a href="#s11" class="hash" aria-label="本节链接">#</a></h3>
+<p>与另一长度的挂颈裙同角度对照，检查领根与侧面负形。</p>
+<p>文件 dress_midi_halter.obj　2655 点　2592 面　MRT · CC0</p>
+<h3 id="s12">荷叶抹肩裙<a href="#s12" class="hash" aria-label="本节链接">#</a></h3>
+<p>看开口附近如何经荷叶产生折边，单独记自由边。</p>
+<p>文件 dress_strapless_ruffle_top.obj　5301 点　5168 面　MRT · CC0</p>
+<h3 id="s13">低腰流苏裙<a href="#s13" class="hash" aria-label="本节链接">#</a></h3>
+<p>标出低腰接点，区分装饰末端与主要布片。</p>
+<p>文件 flapper_dress_1.obj　6690 点　6434 面　AEthelraed_Unraed · CC0</p>
+<h3 id="s14">多层长裙<a href="#s14" class="hash" aria-label="本节链接">#</a></h3>
+<p>逐层标起止高度。判断每层是缝合，还是独立遮盖。</p>
+<p>文件 dresstierskirt.obj　9643 点　9448 面　MRT · CC0</p>
+<h3 id="s15">直筒连衣裙<a href="#s15" class="hash" aria-label="本节链接">#</a></h3>
+<p>以腰部不收紧的版型检验坐姿与侧摆松量。</p>
+<p>文件 dress_shift.obj　6892 点　6784 面　MRT · CC0</p>
+<h3 id="s16">短摆挂颈裙<a href="#s16" class="hash" aria-label="本节链接">#</a></h3>
+<p>前后视图量胸围、腰宽、膝上余量，作为其他裙长对照。</p>
+<p>文件 dress_knee_halter.obj　2031 点　1968 面　MRT · CC0</p>
+<h3 id="s17">宽袖和服<a href="#s17" class="hash" aria-label="本节链接">#</a></h3>
+<p>从内侧看手穿过的孔，顺袖管找固定边、垂边与开衩。</p>
+<p>文件 f_kimono.obj　3546 点　3461 面　Mindfront (Sweden) · CC0</p>
+<h3 id="s18">拼接露肩裙<a href="#s18" class="hash" aria-label="本节链接">#</a></h3>
+<p>从腋下和肩带追到背面，逐个数镂空与遮挡。</p>
+<p>文件 dress_cut_outs.obj　3151 点　3078 面　MRT · CC0</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-garments--references--检索指南.html"><small>上一章</small>衣装与余摆 · 检索指南</a><a href="../read/svg-live2d-garments--references--衣装打版实作.html"><small>下一章</small>衣装打版实作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从纸样到真实结构</a><a href="#s2" class="l3">简明制版法</a><a href="#s3" class="l3">服装制图与缝制</a><a href="#s4" class="l3">女装裁剪与设计</a><a href="#s5" class="l3">立体裁剪的几何基础</a><a href="#s6" class="l2">十二件可旋转衣样</a><a href="#s7" class="l3">领口开衩裙</a><a href="#s8" class="l3">吊带大摆裙</a><a href="#s9" class="l3">收身层叠裙</a><a href="#s10" class="l3">长摆挂颈裙</a><a href="#s11" class="l3">及膝挂颈裙</a><a href="#s12" class="l3">荷叶抹肩裙</a><a href="#s13" class="l3">低腰流苏裙</a><a href="#s14" class="l3">多层长裙</a><a href="#s15" class="l3">直筒连衣裙</a><a href="#s16" class="l3">短摆挂颈裙</a><a href="#s17" class="l3">宽袖和服</a><a href="#s18" class="l3">拼接露肩裙</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

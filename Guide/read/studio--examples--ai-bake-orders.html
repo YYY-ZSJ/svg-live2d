@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>让护腕换层时的裁剪范围一起导回 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bake-orders.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>让护腕换层时的裁剪范围一起导回</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bake-orders.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bake-orders.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">在仓库里复跑</a><a href="#s2" class="l2">看画面</a><a href="#s3" class="l2">核验边界</a></details><div class="prose"><p>护腕经过遮罩，先从遮罩下方越过，稍后回到遮罩内。旧流程只合入加权网格的修形层，重开后护腕一直被裁掉一截。现在可用 <code>asset plan-export</code> 和 <code>asset export</code> 的同一份选项写入合成后的绘序。</p>
+<ul>
+<li>只需要主轴绘序时，用 <code>{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;orders&quot;:true}}</code>。</li>
+<li>同时需要网格修形时，增加 <code>&quot;deforms&quot;:true</code>，也可指定 <code>&quot;deforms&quot;:[&quot;blue&quot;]</code>。只有修形使用 <code>fps</code> 和 <code>tolerance</code>。</li>
+<li>先查 <code>asset 工程.json clips</code>，按 <code>orderKeys</code>、<code>deformKeys</code> 找片段。用 <code>'{&quot;kind&quot;:&quot;layers&quot;}' | node $cli ai 工程.json find -</code> 看参与混合的图层、变速和入口。</li>
+<li>给输出动作另起一个名，如 <code>take</code>，保留原命名片段。相同名字会优先写主轴。原工程里的分层、权重和可编辑修形继续保留。</li>
+</ul>
+<h2 id="s1">在仓库里复跑<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 执行。夹具全由仓库原创，运行不需要外部 SDK。重跑用新的试验目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/guard | Out-Null
+Push-Location .out/next/spine26/guard
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {sleeveFixture,orderScene} from &#x27;../../../../studio/test_interop_order_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const {model:art,options}=sleeveFixture();
+const {model:guard}=orderScene({reverse:true,shading:true});
+for(const [name,v] of Object.entries({guard,art,map:{...options,animation:&#x27;take&#x27;}}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(v),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<p>示例的五个槽位含两个换装网格、裁剪起点与终点、两件装饰。主轴有两次同刻命中事件，<code>sweep</code> 反向循环，<code>shade</code> 在中间淡入淡出，<code>ripple</code> 叠加逐骨修形。先看不给时间偏移时的诊断。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;orders&quot;:true}}&#x27; | node $cli asset plan-export guard.json spine --stdin</code></pre></section>
+<p>反放时 0.25 秒仍保留该帧姿态，之后的第一处绘序变化只能写到 0.2500000298023224 秒。默认拒写。只有接受这种延迟，才用 <code>snapSteps:true</code> 再预演。以下五次调用包括源片段定位、预演、写出、重新导入和重开查询。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$take = &#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;orders&quot;:true,&quot;deforms&quot;:true,&quot;tolerance&quot;:0.0002,&quot;snapSteps&quot;:true}}&#x27;
+node $cli asset guard.json clips sweep
+$take | node $cli asset plan-export guard.json spine --stdin issues
+$take | node $cli asset export guard.json spine take.spine.json --stdin
+node $cli asset import art.json take.spine.json replay.json map.json
+node $cli asset replay.json clips take</code></pre></section>
+<p>预演有三项提示，包括绘序延迟、修形取样时钟偏移和外部图集。核对后再执行第三行。目标流程要求提示数为零时在选项最外层设 <code>requireClean:true</code>，此示例会被拦截。命令行输出首两条提示，<code>issues</code> 可分页。导入后的 <code>take</code> 含 11 个绘序键、254 个修形键、2 个事件。原绘序轨仍能用 <code>property-key</code> 编辑和撤销。</p>
+<p>五次调用输入 571 字节，输出 2,204 字节，按本机 o200k_base 计为 147 与 771 个文本 Token。另有夹具已生成的映射文件 188 字节。命令行不需要读回 201,103 字节的重开工程。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-orders.json" target="_blank" rel="noopener">计量、回读与独立检查</a>。</p>
+<h2 id="s2">看画面<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>下面同时复现旧的仅修形导出。校样上排是原主轴，下排是重新导入的结果。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;deforms&quot;:true,&quot;tolerance&quot;:0.0002}}&#x27; | node $cli asset export guard.json spine mesh.spine.json --stdin
+node $cli asset import art.json mesh.spine.json old.json map.json
+$view = &#x27;{&quot;times&quot;:[0.1875,0.625,0.95,1.375],&quot;region&quot;:[44,16,98,100]}&#x27;
+$view | node $cli ai old.json see - --brief --compare guard.json --sheet deform-check.png --report deform-check.json
+$view | node $cli ai replay.json see - --brief --compare guard.json --sheet order-check.png --report order-check.json
+Pop-Location</code></pre></section>
+<p>在 0.625 秒，护腕要覆盖装饰并越过裁剪终点，1.375 秒又回到遮罩内。本机四张原生浏览器校样中，旧回读分别相差 27,888、30,664、22,757、0 个像素。合入绘序后四张都为零。</p>
+<h2 id="s3">核验边界<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>绘序按运行时权重达到一半的时刻和动作键切换。反放、循环和淡出要检查切换两侧。每个绘序变化只能延后至第一个不早于变化的单精度时刻。这里 7 处有延迟，最大约 0.12 微秒，<code>orderSourceTime</code> 和 <code>orderSnappedTime</code> 给出偏移最大的位置。</li>
+<li>如果两个切换落在同一个单精度时刻，或与事件的先后关系会改变，即使允许偏移也会拒绝。把本例 <code>sweep</code> 改为 1.75 倍反放会在约 0.571429 秒遇到这个限制。可调整入口或速度，保留原版校样作对照。</li>
+<li>目前要求一个绘序规则覆盖全部导出槽位，同一槽位的备选附件相邻。参数或滑块直接控制的绘序先转为主轴或图层上的绘序键。固定裁剪若在目标文件里会随绘序改变范围，普通导出会提示，显式合入绘序会拒写。原生层内其余未合入的轨道和事件见 <code>issues</code>。</li>
+<li>图集和图片仍需另备。两版本地读取器各检查两套换装共 3,878 组槽序、实际裁剪范围与事件，15,512 个网格顶点。原主轴与合成导出、重开再导出的绘序和裁剪差异全为零，顶点误差小于 0.000181 个画布单位。独立检查未验证商业编辑器或外部纹理像素。</li>
+</ul>
+<p>在 <code>studio</code> 目录运行 <code>node --test --test-concurrency=1 test_interop_asset_spine_order.mjs test_interop_order_clock.mjs</code> 即可复查原生行为。若已有本地获准的官方 4.2.22 或 4.2.121 读取器，分别执行 <code>node interop-reader-order.mjs 本地路径/dist/iife/spine-core.js</code>。偏移相对初始槽位编号，无偏移时恢复初始顺序，参见 <span class="external" title="外部资料，网址见原文">Spine JSON 绘序说明</span>。本次两版读取器实际使用的字段为 <code>drawOrder</code>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-bake-events.html"><small>上一章</small>把动作层实际触发的事件带到主轴</a><a href="../read/studio--examples--ai-bake-path-turns.html"><small>下一章</small>将加权路径的突然转向写回动作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">在仓库里复跑</a><a href="#s2" class="l2">看画面</a><a href="#s3" class="l2">核验边界</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

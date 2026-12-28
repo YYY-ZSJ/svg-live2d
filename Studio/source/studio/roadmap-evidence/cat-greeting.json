@@ -1,0 +1,22 @@
+{
+  "guide": "互动制作.md",
+  "method": "从已绑定并排练的巡夜猫工程开始。Node 24 中央 CLI，输入为标准流 JSON，回执含换行。按 UTF-8 字节和 tiktoken o200k_base 计。计量最终独立复跑，输出文件名会改变回执长度。两轮试片、首轮工程生成、浏览器操作和画面观察另列。",
+  "columns": ["task","calls","inputBytes","inputTokens","replyBytes","replyTokens"],
+  "rows": [
+    ["first",1,460,174,236,77],
+    ["preview",1,1340,545,70,21],
+    ["save",1,1340,545,68,21],
+    ["publish",1,526,185,413,134]
+  ],
+  "reuse": {"rows":["save","publish"],"calls":2,"inputBytes":1866,"inputTokens":730,"replyBytes":481,"replyTokens":155},
+  "commandTextOnly": {"method":"文档中的两条命令，分别计量，不含行尾、配方、回执及素材。","bytes":223,"tokens":61},
+  "fullReplay": {"calls":4,"inputBytes":3666,"inputTokens":1449,"replyBytes":787,"replyTokens":253},
+  "authoring": "由 AI 检查实际浏览器帧。第一轮试片分开耳部与问候动作，第二轮修正侧倾与视线范围，最后将碰到耳尖的一颗背景星向右移动 18、向上移动 15 个画稿单位。两轮试片各另用一次 ai do 和一次 interact。无人手工画关键帧、拖参数或点按验收。",
+  "browser": "Chrome 159 断网。鼠标和模拟触屏分别点 8 个部位，通过实际事件路径核实耳、颊、鼻、脸、嘴和眼。每部位回读 9 次。按实时时钟重放问好并检查 start、你好呀、end 事件各一次。未测试实体手机。",
+  "touchPoints": {"earL":[135,128],"earR":[377,128],"cheekL":[175,324],"cheekR":[337,324],"nose":[256,318],"face":[256,298],"mouth":[256,346],"eyeL":[194,288]},
+  "times": [0.04,0.1,0.18,0.25,0.38,0.54,0.75,0.96,1.1],
+  "earRollAt025": {"first":[-12,-12],"revised":[-8.5,8.5]},
+  "mouthTap": {"at010":{"first":[1,1],"revised":[1,0.17]},"at025":{"first":[1,1],"revised":[0,0.84]},"channels":["blink","open"]},
+  "idle": "4 秒原主轴每 1/60 秒检查一次，含尾帧共 241 组完整参数无差异。原六段动作及绑定保持不变。初版工程文件字节未变。",
+  "reopen": "重开编辑页后撤销和重做，片段计数 9、6、9。原画、动作、绑定与静态姿态重做后全部恢复。"
+}

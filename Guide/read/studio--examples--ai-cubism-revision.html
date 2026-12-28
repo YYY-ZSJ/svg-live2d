@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>一份表情经外部返修后，保住相邻两段动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-cubism-revision.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>一份表情经外部返修后，保住相邻两段动作</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-cubism-revision.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-cubism-revision.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">看改动，再另存</a><a href="#s2" class="l2">曲线和边界</a><a href="#s3" class="l2">复验</a><a href="#s4" class="l2">循环角和单精度时钟</a></details><div class="prose"><p>编辑者在 Studio 给 <code>glance</code> 做了两个通道，<code>yaw</code> 控制转头，<code>pitch</code> 控制俯仰。在 0.5 秒交接时，标准 exp3 的 <code>ParamAngleX</code> 是约 14.0533。另一位作者只把这个值改成 12。原曲线相邻键在 0.2 秒和 0.8 秒，中间没有 0.5 秒这个键。</p>
+<p>之前直接读回自有包会采用旧时间键，外改的数值就被盖住。新包只给带时间键的参数在 <code>assets.json</code> 额外保存 <code>Snapshot</code>，记录静态表情的交接时刻、数值和混合方式。标准 exp3 的内容保持独立，外部可直接编辑。</p>
+<h2 id="s1">看改动，再另存<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录用 PowerShell 7.4 或更高版本运行。前几行只用于构造有实际外改的原创示例。复用已有包时可直接从 <code>asset revised.zip params</code> 开始。示例中的包用 Studio 支持的无压缩 ZIP 存储，文件条目的 CRC 会重新计算。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory .out/next/spine26/revise-expression | Out-Null
+Push-Location .out/next/spine26/revise-expression
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {base} from &#x27;../../../../studio/test_cubism_channel_fixture.mjs&#x27;;
+import {revisedExpression} from &#x27;../../../../studio/test_cubism_conflict_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+writeFileSync(&#x27;art.json&#x27;,JSON.stringify(base().model),{flag:&#x27;wx&#x27;});
+writeFileSync(&#x27;revised.zip&#x27;,Buffer.from(await (await revisedExpression()).arrayBuffer()),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+
+node $cli asset revised.zip params ParamAngleX
+&#x27;{&quot;requireClean&quot;:true}&#x27; | node $cli asset plan art.json revised.zip --stdin issues
+node $cli asset import art.json revised.zip work.json
+$q = &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;glance&quot;,&quot;q&quot;:&quot;yaw&quot;,&quot;at&quot;:0.5}&#x27;
+$q | node $cli ai work.json find -
+&#x27;{&quot;id&quot;:&quot;glance&quot;,&quot;time&quot;:0.5}&#x27; | node $cli asset export work.json exp3 picked.exp3.json --stdin
+&#x27;{&quot;time&quot;:0.5}&#x27; | node $cli asset export work.json zip again.zip --stdin
+node $cli asset import art.json again.zip next.json
+$q | node $cli ai next.json find -
+Pop-Location</code></pre></section>
+<ol>
+<li><code>params</code> 显示外部值 12 和原记录的 4 键。严格预演指向 <code>expressions/1.exp3.json</code> 的 <code>ParamAngleX</code>，要求复核 0.5 秒相邻区间，返回 <code>ready:false</code>。把 <code>requireClean:true</code> 留在正式导入也会拒绝写入。上例确认提示后，非严格导入到一个新文件。原包不变。</li>
+<li><code>find</code> 查到 5 键。新增键的内部值是 0.4，换回角度仍为 12。未改俯仰通道。单独导出的 exp3 只是选定时刻的静态结果，回执会说明时间内容的损失。</li>
+<li>再交接时，新的时间键和新取样值一起进入清单。再读回这份 ZIP 已无冲突提示，也不会重复插键。</li>
+</ol>
+<h2 id="s2">曲线和边界<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>数值落在已有时间键时，更新该值。落在线性或阶跃段内部时，保留原来的插值方式。落在三次曲线内部时，先按控制柄反解时间，再分割曲线，移动新增点和它两侧的控制柄，使外侧端点切线不变。相邻段内的姿态会随改动变化。</li>
+<li>若时间柄交叉或端点变成同值，必要时会拆出额外键来表达原弧度，回执列出数量。时间、范围、单精度时钟或控制柄不允许合入时，保留原时间键并指明原因。</li>
+<li>从相加改为相乘等混合变更会改变数值含义。只对该参数采用外部文件的新混合和新静态值，其他参数的时间键保留。原记录仍在源包。</li>
+<li>没有快照的旧包仍读取原时间键并提示无法自动核对。单独的 exp3 文件不含这些自有数据。只有原始标准文件时，无法推断此前的时间键。</li>
+</ul>
+<h2 id="s3">复验<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>运行 <code>node studio/test_cubism_expression_conflict.mjs</code>，覆盖真实 ZIP、改值与插值、二次交接、撤销重做、外部改混合、精度冲突和严格拒写。固定种子的 2,000 条曲线包含 1,001 条交叉时间柄，起止与新增点的切线均在测试容差内。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-cubism-revision.json" target="_blank" rel="noopener">实测记录</a>来自自有 Web 运行库和上例实际文件。1 秒内以每秒 240 次取样，含两端共 241 个时刻。98 个区间外或边界样本的偏差均为零，未选的 <code>pitch</code> 和重开后的 <code>yaw</code> 最大误差均为零。目标区间内的峰值变化 0.0684433 出现在 0.5 秒。八次命令合计输入 732 字节、198 tokens，输出 1,914 字节、672 tokens。没有调用专有编辑器或模型二进制。</p>
+<h2 id="s4">循环角和单精度时钟<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>从动作片段取静态表情时，主控制通道使用工程参数的循环范围和时间精度。乘法、加法和两眼共用一条控制时的副眼仍按各自标量轨道读值。复核命令为 <code>node studio/test_cubism_parameter_clock.mjs</code>。</p>
+<p>在示例的 <code>turn</code> 片段里，转角范围为 ±180 度，从 170 度到 −170 度会走最短弧，半程为 180 度。另一个开关在 0.3 秒仍取 0，到单精度的 0.30000001192092896 秒才取 1。返修刚好靠近此类跳变的值时，若实际时钟的回读与修改目标不符，工具会给出可选时刻并保留源键。在精确的跳变时刻再次交接，即可命中原键。</p>
+<p>对实际工程，形如 <code>node $cli asset plan-export source.json exp3 '{&quot;id&quot;:&quot;turn&quot;,&quot;time&quot;:0.5}' params</code> 的命令可以预览取样。单独的 motion3 仍按原键交付。若交接的是跨界的循环片段，先看 <code>issues</code> 并核对目标的参数范围与循环设置。自有迁移包可保留参数设置。当前主轴烘焙不接受循环参数。</p>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-cubism-clock.json" target="_blank" rel="noopener">时钟实测</a>覆盖自有运行库在工程和重开版本的各 244 个时刻，包括阶跃前后。两项参数的最大误差均为零。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-cubism-presets.html"><small>上一章</small>把提眉预设交给另一位作者，仍能按原 ID 修改</a><a href="../read/studio--examples--ai-cubism-shared-blink.html"><small>下一章</small>共用眨眼轴，只返修右眼</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">看改动，再另存</a><a href="#s2" class="l2">曲线和边界</a><a href="#s3" class="l2">复验</a><a href="#s4" class="l2">循环角和单精度时钟</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

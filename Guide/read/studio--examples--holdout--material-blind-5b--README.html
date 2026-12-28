@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>后续五位作者的材质与局部确认实验 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--material-blind-5b--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>后续五位作者的材质与局部确认实验</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/material-blind-5b/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/material-blind-5b/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>首次运行已经完成。原样本和门槛继续保留。<a href="studio--examples--holdout--material-blind-5b--first-pass--README.html#top">首测数字、失败与回放</a></p>
+<p>本批封存五幅单人角色原稿、312 个可见材质点、20 个局部确认种子和 19 处可判断的前后接触。每幅图有一个动作目标、关节轴与评价区。登记人只查看作者原稿、白底视图和原生绘制对象的命中结果。模型负责人另行封存算法、阈值、权重或输入依赖与本清单的提交，再进行初测。首批 323 点的输入和成绩独立保留。<span class="historic" tabindex="0" title="studio/examples/holdout/material-blind-5b/freeze.json">本批登记表<small>原文路径</small><code>studio/examples/holdout/material-blind-5b/freeze.json</code></span> · <a href="studio--examples--holdout--material-blind-5--README.html#top">首批</a> · <a href="docs--结构验收.html#top">项目评价规约</a></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>作者与作品</th>
+  <th>画幅</th>
+  <th class="numeric">可判点</th>
+  <th>动作与材料依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>mairin，《Summer Girl》</td>
+  <td>384 × 640</td>
+  <td class="numeric">63</td>
+  <td>摆动耳后短发。紫色底板、棕发、裸臂、深色凉鞋、灰裙和白衣分开取点。胸前爱心属于上衣。作者原稿已作分件，其信息来自输入。<span class="external" title="外部资料，网址见原文">作品页</span></td>
+</tr>
+<tr>
+  <td>frankes，《Comic Girl Tini at School》</td>
+  <td>482 × 640</td>
+  <td class="numeric">62</td>
+  <td>画面左侧粉鞋绕踝轻摆。红发箍、棕发、拿笔的手和搭在桌边的手分别取点。鞋口的粉红色带归属留空。<span class="external" title="外部资料，网址见原文">作品页</span></td>
+</tr>
+<tr>
+  <td>anarres，《A cartoon person》</td>
+  <td>350 × 640</td>
+  <td class="numeric">61</td>
+  <td>左侧前景袖片绕肩轻摆。卷发、耳和袖口露出的手在原稿中有清晰边界，发和肤色相近。<span class="external" title="外部资料，网址见原文">作品页</span></td>
+</tr>
+<tr>
+  <td>OlKu，《witch flying on a broom》</td>
+  <td>640 × 374</td>
+  <td class="numeric">55</td>
+  <td>帽下银灰发束轻摆，画面包括横向飞姿、裸足、长衣和夜空。原图中部分远端深色飘带归属有歧义，这些位置另存。<span class="external" title="外部资料，网址见原文">作品页</span></td>
+</tr>
+<tr>
+  <td>barnheartowl，《Girl in pigtails sitting at student desk》</td>
+  <td>398 × 640</td>
+  <td class="numeric">71</td>
+  <td>左侧花形发饰绕辫根轻摆。黑辫和黑鞋属于不同材质类别，桌后颈部和桌下手指与小腿可见。<span class="external" title="外部资料，网址见原文">作品页</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>选择时核对了仓库既有作者、作品编号与原始 SVG 摘要。五幅原稿与登记前库内的 81 个源 SVG 均无相同字节摘要。疑似共用同一套模板的人物、署名链不清的转载以及当前视角难以判定表面的线稿，在登记前排除。所有作品随附下载原始 SVG、渲染 PNG 和人工判读格式的参考 JSON。判读来自 Codex，未经独立真人标注。原作者和下载地址在登记表中，作品使用 Openclipart 的公有领域授权。<span class="external" title="外部资料，网址见原文">平台许可</span> · <span class="external" title="外部资料，网址见原文">CC0 1.0</span></p>
+<p>取样采用原 viewBox、长边 640 像素、白底和完整画面，左上角为坐标原点。按顺序保存前景类别、后景类别和可见交界坐标。每位作者四个种子各自命中不同的原生绘片。动作统一在 0、0.5、1、1.5、2 秒取 0°、+6°、0°、−6°、0°，动作方向、范围和局部评价区在各自的参考文件中固定。共 17 处歧义点单列。隐藏形状真值与真人修正耗时均留空。</p>
+<p>评分类别为头发、脸、裸肤、服装、饰品和背景，按作者等权。自动结果的平均正确率至少 80%，错误率至多 8%，单位作者正确率至少 65%。每人最多在四处种子给予确认，扣除直接确认对象后平均正确率至少 85%、错误率至多 5%。可判遮挡同时要求精确率与召回率至少 80%。原始 SVG、RGB 加匿名绘片 ID、纯 RGB 各自评分。算法版本和首测结果由评分方另行归档。</p>
+<p>在仓库根目录执行下列命令，可离线重新导入五幅原稿，比较像素、画布、文件摘要、参考和动作绘片。依赖安装方式沿用 Studio 的 Python、Node 和 Chromium 环境。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/holdout/material-blind-5/verify_inputs.py --registry studio/examples/holdout/material-blind-5b/freeze.json --render</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--material-blind-5--first-pass--README.html"><small>上一章</small>五位新作者的首次材质与绑定实测</a><a href="../read/studio--examples--holdout--material-blind-5b--first-pass--README.html"><small>下一章</small>第二组五位作者的首次回放</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

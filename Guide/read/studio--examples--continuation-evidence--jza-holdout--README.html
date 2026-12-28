@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>手挡住发丝时，两个可见端点是否来自同一笔 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--jza-holdout--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>手挡住发丝时，两个可见端点是否来自同一笔</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/jza-holdout/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/jza-holdout/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">用源绘片实际制作</a><a href="#s2" class="l2">整图识别的断点</a></details><div class="prose"><p>JZA 的《Manga Girl》有七条青绿色开放发纹。保留笔触的粗细、透明度和画序，用同一手形的三个位置及一个窄条遮挡它们。算法只收到匿名可见轨迹、同色端点及前件的遮挡范围。作者原本画好的隐藏段独立存放，用于评分。先在开发图上冻结匹配器 <code>6070fbd</code>，再登记新作者、线条选择、遮挡和通过条件 <code>d1de41b</code>，最后封存输入 <code>dacc70b</code>。另一个来源 xox 的图只有闭合路径，这项实验无法取得所需开放笔触的真值。<span class="external" title="外部资料，网址见原文">原画与作者</span> · <span class="external" title="外部资料，网址见原文">许可</span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/manga-girl.svg">完整原生 SVG<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/manga-girl.svg</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/protocol.json">登记及指纹<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/protocol.json</code></span></p>
+<p>新增规则沿假设的三次曲线，以至多半个分析像素的步长采样前件。曲线从遮挡中间穿出再进入，会被剔除。两端各保留最多 6 像素的提取余量。端点方向、完整配对和放弃配对的评分沿用既有求解器。在同一条连续遮挡内穿向错误发丝仍可能通过。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/bridge-protocol.json">开发前登记<small>原文路径</small><code>studio/examples/continuation-evidence/bridge-protocol.json</code></span> · <span class="external" title="外部资料，网址见原文">有关可见交点和轮廓补全的研究</span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>自动配对条件</th>
+  <th>开发图 7 对，正确 / 错接 / 漏接</th>
+  <th>新作者 13 对，正确 / 错接 / 漏接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>覆盖比例，96 px</td>
+  <td>5 / 1 / 2</td>
+  <td>7 / 4 / 6</td>
+</tr>
+<tr>
+  <td>单次连续遮挡，96 px</td>
+  <td>6 / 0 / 1</td>
+  <td>7 / 2 / 6</td>
+</tr>
+<tr>
+  <td>覆盖比例，192 px</td>
+  <td>6 / 2 / 1</td>
+  <td>8 / 3 / 5</td>
+</tr>
+<tr>
+  <td>单次连续遮挡，192 px</td>
+  <td>7 / 1 / 0</td>
+  <td>8 / 1 / 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>JZA 在相同 96 px 范围达到登记的错接减少条件。扩大搜索距离后还漏 5 对。若把待选项也给制作者，能看到 10 对真的、6 对错的，仍缺 3 对。扩大范围的正确候选中，推测段与作者隐藏采样的最大双向距离为 4.23 个分析像素。识别正确的两端也可能来自弧形不同的隐藏笔画。数据分母包含没有配偶的端点。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/scores.json">四个遮挡逐项预测<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/scores.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/single-interval/scores.json">开发图同条件预测<small>原文路径</small><code>studio/examples/continuation-evidence/single-interval/scores.json</code></span></p>
+<h2 id="s1">用源绘片实际制作<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>独立作者的第一次绑定在预览时失败。截面拟合用数值转换读 SVG 描边，拒绝了原作者的 <code>stroke-width:1px</code>。现已复用 SVG 用户单位和像素长度解析，原始样式保存在工程里。按登记顺序选择偏右手形的第一个推断，使用 Studio 确认并驱动 <code>ink-1</code> 和 <code>ink-6</code>，执行预览、撤回、撤销重做、保存重开，并在独立播放器检查 ±14°、500 × 400、24 fps 的两秒循环。两片共享网格在 49 个姿态和 3 次倒跳中一致，手形保持静止，根梢控制网格最大移动 9.69 个 SVG 单位。与额外放回作者原笔触的参照比较，最多还有 26 个像素相差超过 8/255。自动补画和真人时长尚未验收。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/before-binding.json">首次绑定失败<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/before-binding.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/reviewed.svgrig.json">可编辑工程<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/reviewed.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/reviewed.mp4">回放<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/reviewed.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/poses.png">极限姿态<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/checks.json">逐帧检查<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/checks.json</code></span></p>
+<p>开发角色在同样动作下，偏右手形处新找回的一对也已实绑，仍有最多 10 个像素超过上述显露阈值。原始遮挡只用来提出隐藏走向，对真实画色的补全另作记录。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/single-interval/reviewed.svgrig.json">开发工程<small>原文路径</small><code>studio/examples/continuation-evidence/single-interval/reviewed.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/single-interval/reviewed.mp4">开发回放<small>原文路径</small><code>studio/examples/continuation-evidence/single-interval/reviewed.mp4</code></span></p>
+<p>在仓库根目录可复算两个来源。模型推理使用带本地视觉服务的 Studio；在“结构分析与局部确认”选择“遮挡两侧发丝配对”，结果保存在工程的 <code>structure.hairTracks</code>。首轮的可见轮廓由参考素材制备。完整原图的视觉分析另行计分。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_hair_intervals.py ./开发续线 --replay
+python -B -X utf8 studio/verify_hair_intervals.py ./独立续线 --inputs studio/examples/continuation-evidence/jza-holdout --replay
+node studio/cli.mjs pack ./独立续线/reviewed.svgrig.json ./发丝编辑器.html editor
+node studio/cli.mjs analyze-anime ./独立续线/reviewed.svgrig.json ./整图候选.json --hair-mode single-interval</code></pre></section>
+<h2 id="s2">整图识别的断点<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在原角色的绘制位置放回匿名可见段，保留脸、发块、服装及其遮挡。固定整幅 864 × 634、同一前件及 13 对真连接。19 类解析器从四个完整画面抽出 185、181、170、174 条轮廓，关联到登记的可编辑发纹源件数均为 0。三种配对模式各得到 0 对正确、0 对已归属的错误和 13 对漏检。将准确的可见发纹交给匹配器、仅换成预测前件后也没有命中。预测前件和真实前件在四个局部的 IoU 分别为 0.0563、0.0002、0.0012、0.1620。给定正确掩膜和匿名轮廓得到的配对成绩见上表，这项差异能定位前件估计与源件关联的问题。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/full-scene-protocol.json">封存条件<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/full-scene-protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/full-scene/inputs.json">四幅输入与原图像素误差<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/full-scene/inputs.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/full-result/scores.json">三模式逐部件结果<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/full-result/scores.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/full-result/character.svgrig.json">完整角色可编辑工程<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/full-result/character.svgrig.json</code></span></p>
+<p>复算整图时输出到新目录。第二条命令在实际本地 Studio 中切换两个解析器，核对保存、撤销、重做、重开和无效参数的错误反馈。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/first-pass/service.json">本地编辑器记录<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/first-pass/service.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_full_strand_scene.py ./整图续线
+python -B -X utf8 studio/test_hair_interval_service.py ./整图服务.json</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--continuation-evidence--contour-contacts--README.html"><small>上一章</small>用遮挡边缘定位色纹，再核对真实底材</a><a href="../read/studio--examples--continuation-evidence--manual-surface-span--README.html"><small>下一章</small>在完整原画上核对被挡住的绘片</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">用源绘片实际制作</a><a href="#s2" class="l2">整图识别的断点</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,230 @@
+{
+  "scope": "X02 同一工程的图层、袖片链接网格与加权变形、绘序、附件序列、同刻事件、同名骨动画",
+  "example": "examples/ai-spine-clip-names.md",
+  "fixture": "test_interop_event_fixture.mjs ensembleScene()",
+  "run": "node --test --test-concurrency=1 test_interop*.mjs test_spine*.mjs",
+  "passed": 166,
+  "independent": "node interop-reader-animations.mjs <trusted local spine-core.js>",
+  "before": {
+    "nativeClips": 6,
+    "master": "take",
+    "output": 6,
+    "missing": "SpineClip.loop 的 1.5 秒袖片被同名骨动画覆盖，缺少重名提示"
+  },
+  "after": {
+    "animations": 7,
+    "renamed": 1,
+    "issue": "重名动作 loop → loop_2，loop 保留给 SpineClip.loop",
+    "tracks": [
+      {
+        "clip": "loop",
+        "duration": 1.5,
+        "bones": 0,
+        "slots": 2,
+        "events": 0,
+        "deformKeys": 12,
+        "attachmentKeys": 19
+      },
+      {
+        "clip": "loop_2",
+        "duration": 2,
+        "bones": 1,
+        "boneKeys": 4,
+        "slots": 1,
+        "events": 0,
+        "attachmentKeys": 4
+      }
+    ],
+    "slotSnapped": 9,
+    "slotMaxShift": 1.1920928932873665e-7,
+    "readbackIssues": 0,
+    "again": 7,
+    "untouchedSource": true
+  },
+  "checks": "每版三轮读取。对照原生主轴每秒 240 次取样，双套装的附件、绘序及事件名称和 int 顺序相同，maxError 为网格点与原生动作的最大画布距离。未测真实贴图或声音。",
+  "readers": {
+    "4.2.22": {
+      "boneError": 0.005910094842258517,
+      "clips": [
+        "loop",
+        "pingpongReverse",
+        "flip",
+        "cover",
+        "beat",
+        "loop_2",
+        "take"
+      ],
+      "stages": [
+        {
+          "key": "first",
+          "angle": -36,
+          "samples": 1442,
+          "vertices": 3840,
+          "maxError": 0.011697195683750036,
+          "eventsPerSkin": 34
+        },
+        {
+          "key": "second",
+          "angle": -36,
+          "samples": 1442,
+          "vertices": 3840,
+          "maxError": 0.011697195683750036,
+          "eventsPerSkin": 34
+        },
+        {
+          "key": "edited",
+          "angle": -12,
+          "samples": 1442,
+          "vertices": 3840,
+          "maxError": 0.011697195683750036,
+          "eventsPerSkin": 34
+        }
+      ]
+    },
+    "4.2.121": {
+      "boneError": 0.005910094842258517,
+      "clips": [
+        "loop",
+        "pingpongReverse",
+        "flip",
+        "cover",
+        "beat",
+        "loop_2",
+        "take"
+      ],
+      "stages": [
+        {
+          "key": "first",
+          "angle": -36,
+          "samples": 1442,
+          "vertices": 3840,
+          "maxError": 0.011697195683750036,
+          "eventsPerSkin": 34
+        },
+        {
+          "key": "second",
+          "angle": -36,
+          "samples": 1442,
+          "vertices": 3840,
+          "maxError": 0.011697195683750036,
+          "eventsPerSkin": 34
+        },
+        {
+          "key": "edited",
+          "angle": -12,
+          "samples": 1442,
+          "vertices": 3840,
+          "maxError": 0.011697195683750036,
+          "eventsPerSkin": 34
+        }
+      ]
+    }
+  },
+  "limits": [
+    "同名活动主轴沿用原有替代规则",
+    "骨合入主轴仍需新名称",
+    "部分附件切换按显式 snapSteps 对齐到单精度时钟，原生图层关系在工程中"
+  ],
+  "accounting": {
+    "method": "o200k_base 按每条命令的空格连接 argv 加 LF、紧凑 UTF-8 标准输入加 LF、标准输出与错误流原文计。生成样例与磁盘文件不计。",
+    "previewSaveAndFind": {
+      "input": {
+        "bytes": 508,
+        "tokens": 140
+      },
+      "output": {
+        "bytes": 2194,
+        "tokens": 751
+      }
+    },
+    "all": {
+      "input": {
+        "bytes": 929,
+        "tokens": 251
+      },
+      "output": {
+        "bytes": 3159,
+        "tokens": 1075
+      }
+    },
+    "rows": [
+      {
+        "command": "asset plan-export show.json spine --stdin issues 重名",
+        "input": {
+          "bytes": 223,
+          "tokens": 62
+        },
+        "output": {
+          "bytes": 183,
+          "tokens": 58
+        }
+      },
+      {
+        "command": "asset export show.json spine take.spine.json --stdin",
+        "input": {
+          "bytes": 220,
+          "tokens": 62
+        },
+        "output": {
+          "bytes": 1748,
+          "tokens": 602
+        }
+      },
+      {
+        "command": "asset take.spine.json clips loop",
+        "input": {
+          "bytes": 65,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 263,
+          "tokens": 91
+        }
+      },
+      {
+        "command": "asset import art.json take.spine.json opened.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 293,
+          "tokens": 103
+        }
+      },
+      {
+        "command": "ai opened.json do - --brief --out changed.json",
+        "input": {
+          "bytes": 183,
+          "tokens": 56
+        },
+        "output": {
+          "bytes": 68,
+          "tokens": 21
+        }
+      },
+      {
+        "command": "asset export changed.json spine again.spine.json",
+        "input": {
+          "bytes": 81,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 341,
+          "tokens": 109
+        }
+      },
+      {
+        "command": "asset again.spine.json clips loop",
+        "input": {
+          "bytes": 66,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 263,
+          "tokens": 91
+        }
+      }
+    ]
+  }
+}

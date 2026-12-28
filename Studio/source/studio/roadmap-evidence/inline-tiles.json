@@ -1,0 +1,246 @@
+[
+  {
+    "hardwareEnabled": false,
+    "editor": false,
+    "results": [
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 1,
+        "frames": 6,
+        "interior": 347928,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 1.25,
+        "frames": 6,
+        "interior": 541824,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 1.5,
+        "frames": 6,
+        "interior": 780876,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 2,
+        "frames": 6,
+        "interior": 1389660,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      }
+    ]
+  },
+  {
+    "hardwareEnabled": false,
+    "editor": true,
+    "results": [
+      {
+        "viewport": [
+          1360,
+          890
+        ],
+        "scale": 1,
+        "frames": 6,
+        "interior": 1293312,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1280,
+          827
+        ],
+        "scale": 1,
+        "frames": 6,
+        "interior": 1056132,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scale": 1.25,
+        "frames": 6,
+        "interior": 1613040,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1475,
+          1001
+        ],
+        "scale": 1.5,
+        "frames": 6,
+        "interior": 3775680,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1544,
+          864
+        ],
+        "scale": 1.75,
+        "frames": 6,
+        "interior": 4350444,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1287,
+          746
+        ],
+        "scale": 2,
+        "frames": 6,
+        "interior": 3808764,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      }
+    ]
+  },
+  {
+    "hardwareEnabled": true,
+    "editor": false,
+    "results": [
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 1,
+        "frames": 6,
+        "interior": 347928,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 1.25,
+        "frames": 6,
+        "interior": 541824,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 1.5,
+        "frames": 6,
+        "interior": 780876,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          428,
+          321
+        ],
+        "scale": 2,
+        "frames": 6,
+        "interior": 1389660,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      }
+    ]
+  },
+  {
+    "hardwareEnabled": true,
+    "editor": true,
+    "results": [
+      {
+        "viewport": [
+          1360,
+          890
+        ],
+        "scale": 1,
+        "frames": 6,
+        "interior": 1293312,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1280,
+          827
+        ],
+        "scale": 1,
+        "frames": 6,
+        "interior": 1056132,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scale": 1.25,
+        "frames": 6,
+        "interior": 1613040,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1475,
+          1001
+        ],
+        "scale": 1.5,
+        "frames": 6,
+        "interior": 3775680,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1544,
+          864
+        ],
+        "scale": 1.75,
+        "frames": 6,
+        "interior": 4350444,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      },
+      {
+        "viewport": [
+          1287,
+          746
+        ],
+        "scale": 2,
+        "frames": 6,
+        "interior": 3808764,
+        "maxChannelDeviation": 0,
+        "aboveTwo": 0
+      }
+    ]
+  }
+]

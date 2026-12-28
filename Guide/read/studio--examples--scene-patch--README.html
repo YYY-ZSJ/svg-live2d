@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>分场局部返修 · 林间回声 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--scene-patch--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>分场局部返修 · 林间回声</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/scene-patch/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/scene-patch/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">接回与再次返修</a><a href="#s2" class="l2">怎样定返修范围</a><a href="#s3" class="l2">独立对照</a></details><div class="prose"><p>在仓库根目录运行，输出目录和交付文件都要取新名字。需要现有的 Node、Python、Playwright 和本地 Chrome。无损 ZIP 不依赖 FFmpeg。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/scene-patch/replay.py --out .out/patch
+node studio/cli.mjs scene-plan .out/patch/revised.scene.json --patch .out/patch/first.scene.json
+node studio/cli.mjs scene-render .out/patch/revised.scene.json .out/patch/fix.zip --start 11 --end 19 --keep-background --supersample 2
+node studio/cli.mjs scene-render .out/patch/revised.scene.json .out/patch/joined.zip --splice .out/patch/first.scene.json .out/patch/old.zip .out/patch/fix.zip
+python -B -X utf8 studio/examples/scene-patch/check.py .out/patch .out/patch/fix.zip
+Get-FileHash .out/patch/full.zip,.out/patch/joined.zip</code></pre></section>
+<p>第一行生成自研小狐的两幕工程，用<a class="asset" href="../../Studio/source/studio/examples/scene-patch/revise.json" target="_blank" rel="noopener">两处修改</a>改第二幕的一句字幕和一处音效音量，然后导出整片对照与六个独立选区。已有两版影片和旧整包时，只需中间三条 Studio 命令。先按新旧工程查范围，再按建议分段导出，最后接回。末两行供小样独立复核，检查各帧和采样，再比对两份完整 ZIP 的摘要。</p>
+<h2 id="s1">接回与再次返修<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>scene-render 新片.json 完稿.zip --splice 旧片.json 旧整片.zip 补片.zip [补片2.zip …]</code> 会重查两版工程的差异。分段可乱序、可相邻、可扩大到整段，须覆盖所有建议区间且互不重叠。以下三块含一个单帧补片，结果应和上面的单块接回相同。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs scene-render .out/patch/revised.scene.json .out/patch/three.zip --splice .out/patch/first.scene.json .out/patch/old.zip .out/patch/patch-b.zip .out/patch/one.zip .out/patch/patch-a.zip</code></pre></section>
+<ul>
+<li>原包与补片只读。输出需用新路径。接回不启动浏览器和 FFmpeg，也不接受取景或选区参数。逐帧复制原 PNG 字节，按绝对采样位置分块复制双声道 PCM，用新工程生成全片索引、SRT 和 VTT。下一次用本次新工程和完稿包作为旧版。</li>
+<li>CLI 将来源摘要写入 <code>frames.json</code> 的 <span class="external" title="外部资料，网址见原文">ZIP 目录注释</span>。核对工程内嵌播放器、浏览器版本、启动参数、画幅、透明度和采样配置，并逐项校验包内容。包里不附工程和本机路径。摘要用于检测错配与损坏，不能认证作者或检测外部字体替换。</li>
+<li>首次使用时，请保留同一工具版本导出的原完整 ZIP 和原工程。旧版、浏览器导出的包或重新打包丢失注释的文件仍能按原方式读回，但缺少可信的对照，需先用当前版本重新导出整包。切点、重叠长度、帧率或画幅改变时，直接重出整片。</li>
+</ul>
+<h2 id="s2">怎样定返修范围<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>--patch</code> 只读两版工程，按已有时间轴和出场编排计算，不启动浏览器。也可以在 <code>scene-plan 计划.json 新片.scene.json</code> 后直接加 <code>--patch 旧片.scene.json</code>，一次完成返修和比较。旧片路径相对当前目录。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>回执</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>patch.video</code>、<code>patch.audio</code></td>
+  <td>分别是画面（含字幕文件）和声音的影片帧区间。首帧为 0，含入点，不含出点。</td>
+</tr>
+<tr>
+  <td><code>patch.ranges</code></td>
+  <td>两者并集。每个 <code>start</code>、<code>end</code> 可传给 <code>scene-render</code>。空数组表示无需重出。</td>
+</tr>
+<tr>
+  <td><code>ranges[i].samples</code></td>
+  <td>整段 ZIP 对应的 48 kHz 原片采样边界，即使只改了画面也会给出。有声音改动且区间和并集不同时，另给与 <code>audio</code> 逐项对应的 <code>audioSamples</code>。</td>
+</tr>
+<tr>
+  <td><code>patch.why</code>、<code>patch.replace</code></td>
+  <td>列出选区原因。遇到画幅、帧率、切点或重叠长度变化时，<code>replace:true</code> 要求整片替换，以免旧片残留。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里第一幕 17 帧，第二幕叠进 7 帧，所以第二幕从第 10 帧开始。幕内 <code>[1,9)</code> 对应整片 <code>[11,19)</code>，采样区间为 <code>[17618,30430)</code>。时间坐标区分参考 <span class="external" title="外部资料，网址见原文">OpenTimelineIO 的片段与父时间线</span>。</p>
+<p>范围是安全覆盖估计。比较出场的实际动作层，改动骨骼、原画或动作时保留整次出场，覆盖物理回落。镜头和背景按整幕，单换转场方式按重叠区，字幕和音效取新旧时段。离散区间超过 8 段时，合并首尾之间的空隙并在 <code>why</code> 中说明。两版需使用同一引擎、浏览器、字体、背景开关和采样设置。外部绘制器或渲染设置发生变化时应重新导出整片。</p>
+<ul>
+<li>默认输出透明 PNG。保留背景用 <code>--keep-background</code>，画幅、超采样、浏览器和字体应与整片一致。同一版可加 <code>--frames-dir .out/cache</code> 复用完整帧。换版后缓存按来源分开。</li>
+<li><code>frames.json</code> 内的 <code>frame</code>、<code>time</code> 和 <code>audio.start/end</code> 都是整片坐标。包内 PNG 从 <code>frame-000001.png</code> 起。<code>mix.wav</code> 是 48 kHz 双声道 16 位 PCM，按整片两端各自取整再相减。拼接应替换对应的 PCM 采样，去掉各段 WAV 头。可参照 <span class="external" title="外部资料，网址见原文">FFmpeg 的 atrim 采样边界</span>。</li>
+<li>选区有字幕时附 <code>captions.srt</code> 和 <code>captions.vtt</code>，时间从选区开头算。画面是否烧字按工程显示设置。合并文字时按帧复位并合并跨段同句，避免累计毫秒舍入。</li>
+<li>浏览器普通 ZIP 限 4 GiB 以内，含字幕至多 65,531 帧，无字幕 65,533 帧。长片请用命令行，按帧写图，每次最多读取 1,024 行索引，声音约 8 秒一块，按需启用 <span class="external" title="外部资料，网址见原文">ZIP64</span>。压缩包目录仍随条目数增长。单个 WAV 必须小于 4 GiB，超出请分段。编辑器超过 60 秒的视窗先显示提示，放大后计算局部波形。</li>
+</ul>
+<h2 id="s3">独立对照<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/examples/scene-patch/evidence.json" target="_blank" rel="noopener">本机实测</a> 采用 240×136、2 倍超采样和 30000/1001 帧率，含非整帧入点、反放、淡入淡出和三层字幕。旧片与修订片只在第 11–18 帧发生变化。六段拼合后 25 张 PNG、40,040 对采样、13 帧字幕均与修订整片一致。第 13 帧单独取出为 <code>[20821,22422)</code>，正好 1,601 对采样。</p>
+<p><code>replay.py --tokens</code> 可选安装好的 tiktoken。统计只含 9 次 Studio 命令及回执，不计夹具生成、独立校验、上面另跑的单包或对话。环境变化可能改变文字栅格和 PNG 摘要。</p>
+<p>还可以通过 <a class="asset" href="../../Studio/source/studio/examples/scene-patch/compare.py" download title="保存随包原件">compare.py</a> 独立复测小样。先运行上面的重放和<a href="studio--examples--scene-instance--README.html#top">绶带扣改稿</a>。下列每行都会导出旧片、修订整片和建议的补片，逐张比较 PNG 文件字节，逐帧比较 PCM 及 SRT、VTT 文字，调用接回命令并与修订整包逐字节比较，写出 <code>proof.json</code>。对照脚本会将小样读入内存，长片只需用前面的三条 Studio 命令。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B studio/examples/scene-patch/compare.py .out/patch/first.scene.json .out/patch/revised.scene.json .out/patch-echo
+python -B studio/examples/scene-patch/compare.py shared.scene.json back.scene.json .out/patch-ribbon</code></pre></section>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>同一版工具复测</th>
+  <th>画面区间</th>
+  <th>声音区间</th>
+  <th class="numeric">接回后一致的画面与采样对</th>
+  <th class="numeric">查范围</th>
+  <th class="numeric">接回</th>
+  <th class="numeric">查、导、接合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>林间回声</td>
+  <td><code>[11,19)</code></td>
+  <td><code>[11,19)</code></td>
+  <td class="numeric">25 帧、40,040 对</td>
+  <td class="numeric">19 / 89</td>
+  <td class="numeric">30 / 99</td>
+  <td class="numeric">88 / 394</td>
+</tr>
+<tr>
+  <td>绶带扣</td>
+  <td><code>[13,37)</code></td>
+  <td>空</td>
+  <td class="numeric">49 帧、98,000 对</td>
+  <td class="numeric">19 / 73</td>
+  <td class="numeric">30 / 105</td>
+  <td class="numeric">88 / 371</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后三列为请求 / 回执词元。用 <code>compare.py --tokens</code> 和 <code>o200k_base</code> 实测，三次命令合计从已有旧包算起，包含导出一块补片。另两次整片导出仅供验收，首次学习和本机脚本未计入。文件名、路径和摘要不同，实际词元可能变化。</p>
+<p>本次接回的整包与同版直出 ZIP 字节完全相同。林间回声的三块乱序补片也复现了同一结果。与此前无注释的两份参考整包逐项对照，82 个文件的内容保持一致，另用 FFmpeg 逐帧解码为 RGBA、逐采样解码为 PCM，摘要也一致。换播放器版本会改变来源摘要，应在同一版工具中比较。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--scene-instance--README.html"><small>上一章</small>从影片帧重开一次出场</a><a href="../read/studio--examples--scene-pick.html"><small>下一章</small>从影片上的一个像素定位到演员和动作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">接回与再次返修</a><a href="#s2" class="l2">怎样定返修范围</a><a href="#s3" class="l2">独立对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,44 @@
+{
+  "right": {
+    "gesture": "展开手掌",
+    "turn": 0,
+    "tilt": 0,
+    "wrist": 0
+  },
+  "left": {
+    "gesture": "展开手掌",
+    "turn": 180,
+    "tilt": 0,
+    "wrist": 0
+  },
+  "layout": {
+    "viewBox": [
+      0,
+      0,
+      1080,
+      420
+    ],
+    "right": {
+      "elbow": [
+        500,
+        315
+      ],
+      "wrist": [
+        283,
+        195
+      ],
+      "scale": 1.12
+    },
+    "left": {
+      "elbow": [
+        580,
+        315
+      ],
+      "wrist": [
+        802,
+        208
+      ],
+      "scale": 1.12
+    }
+  }
+}

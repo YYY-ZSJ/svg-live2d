@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>遮挡衣料的 SVG 图案坐标 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--paint-frames--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>遮挡衣料的 SVG 图案坐标</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/paint-frames/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/paint-frames/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>同一块受控布料有五种源材质。前面的衣片滑开时，后面布料的一个缺口露出。缺损工程只有可见边和各自原生的 SVG 材质。完整工程单独渲染作为比较。五个条件使用相同的相机、透明度、局部范围和动作。本实验验证材质坐标的保存。独立作者角色的首测另见<a href="studio--examples--exposure-evidence--cloth--third-author--README.html#top">第三角色</a>与<a href="studio--examples--exposure-evidence--cloth--cape--README.html#top">第四角色</a>。</p>
+<p>缺口位于衣片内部，修回后原填色路径的包围框相同。旧版 576f42f 对这四种通过 href 继承内容的图案均拒绝，已有的渐变可以通过。新版解析实际引用与单位，只修改源路径的 d。图案的平铺变换包含 −11° 旋转和 4° 斜切，原路径填充透明度为 0.82。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/before/pattern.json">旧版实测<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/before/pattern.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/after/pattern.json">修后逐条件记录<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/after/pattern.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>源材质</th>
+  <th class="numeric">缺损时峰值图中差异 &gt;8/255 的像素</th>
+  <th class="numeric">真值孤立层中的部分透明像素</th>
+  <th>改变轮廓包围框时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>图块的单位为对象包围框，内容使用 viewBox</td>
+  <td class="numeric">2,295</td>
+  <td class="numeric">57,240</td>
+  <td>拒判，需先固定材质坐标</td>
+</tr>
+<tr>
+  <td>图块使用用户单位，内容使用对象包围框</td>
+  <td class="numeric">2,166</td>
+  <td class="numeric">53,891</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>图块使用用户单位，viewBox 覆盖内容的包围框单位</td>
+  <td class="numeric">2,295</td>
+  <td class="numeric">57,240</td>
+  <td>通过</td>
+</tr>
+<tr>
+  <td>图块和内容均使用用户单位</td>
+  <td class="numeric">2,295</td>
+  <td class="numeric">57,240</td>
+  <td>通过</td>
+</tr>
+<tr>
+  <td>对象包围框的透明线性渐变</td>
+  <td class="numeric">2,295</td>
+  <td class="numeric">57,240</td>
+  <td>拒判，需先固定材质坐标</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一部分所有条件均完成 0–2 秒、8 fps 的 17 个姿态采样，含循环接点。396×243 局部画面的所有 RGBA 通道与完整工程逐像素一致；峰值姿态的孤立半透明布料也逐像素一致。编辑器直接应用第二项，其余四项通过命令应用。保存重开、移除和撤销均通过。每个工程保留原生图案、矢量纹样、渐变、源轮廓、参数及确认来源。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/after/box-content.svgrig.json">纹样内容随包围框的可编辑工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/after/box-content.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/after/box-content-peak.png">关键帧三栏对照<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/after/box-content-peak.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/after/box-content-motion.mp4">动作回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/after/box-content-motion.mp4</code></span></p>
+<p>如果修正会改变包围框，现在可明确选择固定修前的可见材质坐标，单独记录该决定。四种源材质的完整检查也保留原画的直线栅格边缘差异。<a href="studio--examples--exposure-evidence--cloth--paint-frames--fixed--README.html#top">固定坐标的四栏回放及测量</a></p>
+<p>“改变轮廓包围框”使用第二个独立几何条件。作者确认缺口内只有一个折角，由材料两边现存的直线前向求交。若图块、图案内容或渐变依赖对象包围框，修复外轮廓会移动整件布料上的图案。这三项得到明确拒判。另两项的内容处于固定用户坐标，通过了几何和静止画面检查。SVG 的 viewBox 会覆盖 patternContentUnits 对内容的坐标定义。<span class="external" title="外部资料，网址见原文">W3C SVG 2 的图案坐标与继承</span></p>
+<p>另外保存了把整个布片旋转 4° 的反例。虽然后件缺口在默认姿态完全被前件遮住，Chromium 独立绘制的原始完整层和已挖缺层在整个轮廓的抗锯齿像素间已有细微差异。五个条件的接触区默认姿态均零差，整图分别为 136、116、130、130、108 个不同像素，任一通道最大差 3、3、3、3、2。补回完整层会改变这些像素，当前全图默认姿态逐像素保护会拒绝应用。半透明真实衣袖、独立的固定围巾按原先登记的 17 个姿态重跑，两者的注册 ROI 错画比例、最大二值洞和最大软 alpha 欠绘继续为 0。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/paint-frames/role-regression.json">原角色回归<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/paint-frames/role-regression.json</code></span></p>
+<p>从仓库根目录运行下列命令。旧版命令在临时目录展开指定提交，只复制同一套测试，不切换当前分支。测量使用未压缩 RGBA。H.264 为便于查看，在奇数高度底部补一行。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_cloth_pattern.py ./图案基线 --baseline-revision 576f42f
+python -B -X utf8 studio/test_cloth_pattern.py ./图案复验
+python -B -X utf8 studio/test_cloth_contour.py ./衣袖围巾复验
+node --test studio/test_exposure_contour.mjs studio/test_vector_topology.mjs</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--overlying-cloth--README.html"><small>上一章</small>前件移走后，另一层薄布仍盖住底布</a><a href="../read/studio--examples--exposure-evidence--cloth--paint-frames--fixed--README.html"><small>下一章</small>轮廓包围框变化时固定已有材质</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>SVG Live2D · 角色建模与整合 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--SKILL.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>SVG Live2D · 角色建模与整合</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/SKILL.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/SKILL.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">Studio 短入口</a><a href="#s2" class="l2">选取工作范围</a><a href="#s3" class="l2">部件怎么接</a><a href="#s4" class="l2">运行独立练习</a><a href="#s5" class="l2">教程与出处</a></details><div class="prose"><p>先查用户最近认可的造型、已有图层和实际生成入口。保留未涉及的画稿与动作。只问做法时直接解释。修改已发布作品先创建工作副本，旧版只作对照。判断依据分为原画事实、可撤回推定、用户决定和实测结果。</p>
+<p>观察原画后自行判断材质、归属、转轴、遮挡与表演。用<a href="svg-live2d--references--08_智能体绑定与复查.html#top">局部试摆与复查</a>验证判断。保留原稿，在副本批量试算，查看关键姿态和异常位置，只返修受影响部位。交付前复看整段、重开工程，说明可复现的操作和未验证范围。候选失效时直接从原画继续。</p>
+<h2 id="s1">Studio 短入口<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>有 project.json 的作品先走下方 auto。独立作品在含 <code>studio/</code> 的目录操作。</p>
+<ol>
+<li>用 <code>node studio/cli.mjs ai 原画.svg see --sheet 原稿.png</code> 看图。已有工程先用 <code>node studio/cli.mjs ai 工程</code> 看摘要。</li>
+<li><code>find</code> 只读局部。成片按帧取点查 <code>ai help pick frame</code>，多幕查 <code>ai help scene pick</code>。用 <code>ai help --find &quot;拆片+单眼眨眼+保护前后&quot;</code> 一次取几种操作。已知部分字段时用 <code>ai help --brief head gaze eyes + audit lid</code>，缺项单列。</li>
+<li>带 <code>revision</code> 批量 <code>do</code>，先试算再另存。同批补画和装骨查 <code>ai help svg draw</code>。按表演阶段取参数、骨方向与首尾差异查 <code>ai help find groups</code>。<code>--brief</code> 看短回执，<code>--sheet</code> 看同帧对照，<code>--audit</code> 查异常。局部改键先用 <code>ai help find frame</code> 找邻近键，再用 <code>keys.guard</code> 留住两端，用 <code>audit.change</code> 逐帧比较可见差异。录制修补要保留发梢原有惯性时查 <code>ai help performance pendulums</code>。重开副本核对只改了选区，并复验极值和回程。</li>
+</ol>
+<p>按需读<a href="svg-live2d--references--08_智能体绑定与复查.html#s2">短指令试作和常用返修</a>。完整手册随 Studio 源码提供，位于 <code>studio/AI制作.md</code>。</p>
+<h2 id="s2">选取工作范围<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>已接入木偶动画工作区且有 project.json 的工程，先在工作区根运行 <code>python build.py auto &quot;用户原话&quot; --project &quot;工程目录&quot;</code>，再读本地 <code>workflow/README.md</code> 中相应步骤。独立作品直接用现有入口。由你选模式，可以组合。</li>
+<li><strong>CREATE</strong>　新立绘先看<a href="svg-live2d--references--01_拆分与参考图.html#top">拆分与参考图</a>，按<a href="svg-live2d--references--完整制作流程.html#top">完整流程</a>做六图、定归属与试摆范围。只要求局部时缩到受影响的层和依赖。</li>
+<li><strong>EDIT</strong>　查<a href="svg-live2d--references--02_绘制分层SVG.html#top">分层绘制</a>、<a href="svg-live2d--references--05_按原画还原材质.html#top">材质还原</a>、<a href="svg-live2d--references--06_动作范围与补画.html#top">露底补画</a>。需要生成参考时看<a href="svg-live2d--references--07_AI拆分与补画提示词.html#top">拆分与补画提示</a>。</li>
+<li><strong>MOTION</strong>　按<a href="svg-live2d--references--08_智能体绑定与复查.html#top">绑定复查</a>和<a href="svg-live2d--references--04_动画.html#top">动画</a>处理转心、父级、节奏、表情、跟随和回稳。摄像机、骨骼、画面投影分别核对。</li>
+<li><strong>PREVIEW / RELEASE</strong>　预览只看实际播放器。明确交付才做相应导出，按<a href="svg-live2d--references--03_审核.html#top">审核</a>及项目要求检查首尾、极值、录屏或成片。模板可作回归样本。</li>
+</ul>
+<h2 id="s3">部件怎么接<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>需要处理</th>
+  <th>调用</th>
+  <th>交接数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五官、额发、发束、躯干以上的二维跟随</td>
+  <td><a href="svg-live2d--references--正面脸发实作.html#top">正面脸发实作</a></td>
+  <td>眼线、颈根、发根、独立表情和输入范围</td>
+</tr>
+<tr>
+  <td>五指、手型、翻掌</td>
+  <td><code>$svg-live2d-hands</code></td>
+  <td>角色左右、腕心、肘向、手型与手势</td>
+</tr>
+<tr>
+  <td>臂腿、脚、独立鞋靴</td>
+  <td><code>$svg-live2d-limbs</code></td>
+  <td>四段骨长、腕踝环、足底与根变换</td>
+</tr>
+<tr>
+  <td>肩带、胸廓、骨盆</td>
+  <td><code>$svg-live2d-torso</code></td>
+  <td>标尺、截面、肩窝与髋心</td>
+</tr>
+<tr>
+  <td>服装、袖口、裙片、配饰</td>
+  <td><code>$svg-live2d-garments</code></td>
+  <td>纸样、固定边、自由边、前后片层序</td>
+</tr>
+<tr>
+  <td>局部肤色与肌肉</td>
+  <td><code>$svg-live2d-skin-wash</code></td>
+  <td>骨轴、转折、裁剪范围、色样与强度</td>
+</tr>
+</tbody>
+</table></div>
+<p>新角色可以从<a href="svg-live2d--references--换角色演练.html#top">换角色演练</a>和<a href="svg-live2d--references--跨项目对照课.html#top">跨项目对照课</a>入手。组合任务先读<a href="svg-live2d--references--跨角色交接.html#top">跨角色交接</a>。跨骨架、跨角色搬运动作再查<a href="svg-live2d--references--动作迁移.html#top">动作迁移</a>。已安装的专项按名称定位，也可直接从同级技能文件夹读其 SKILL.md。只装主包时，分层与脸发练习仍独立可用。按实际任务取需要的章节。历史体型、版本号、示例配色、标识和关节角都不能代替用户原稿。</p>
+<p>默认以可见原画 100% 还原为目标。可密集采样颜色、按误差加色标、使用可编辑曲面和原生渐变图案、闭合贝塞尔高光与明暗恢复墨线。母版禁嵌图、裁片贴图、逐像素色块和无部件归属的碎片。只有同尺寸渲染逐像素无差异才称像素一致。返修按同帧先检查归属、层序、绑定和补画范围，再看运动。不能用缩小幅度、隐藏图层或整体模糊来掩盖问题。</p>
+<h2 id="s4">运行独立练习<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>在本技能根目录用 PowerShell 执行。Node.js 24 可直接运行本例，无需联网或安装 npm 包。正式改型把输入复制到工作区，换成目标稿的值。输出使用新目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$s = (Get-Location).Path
+$out = Join-Path $env:TEMP (&quot;svg-live2d-&quot; + [guid]::NewGuid().ToString(&quot;N&quot;))
+node &quot;$s/scripts/face-study.mjs&quot; --out &quot;$out&quot; --design &quot;$s/assets/潮汐.json&quot;
+if ($LASTEXITCODE -ne 0) { throw &quot;生成失败&quot; }
+node &quot;$s/scripts/check-face.mjs&quot; --dir &quot;$out&quot;
+if ($LASTEXITCODE -eq 0) { Write-Output &quot;$out/脸发试摆.html&quot; }</code></pre></section>
+<p>这个正面练习演示局部参数和遮挡。它独立于 Studio 和原有 template。完整立绘的重绘、审核与视频工具按对应章节准备依赖。</p>
+<h2 id="s5">教程与出处<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="svg-live2d--references--正面脸发实作.html#top">正面脸发实作</a>　·　<a href="svg-live2d--references--发组与发片观察.html#top">发组与发片观察</a>　·　<a href="svg-live2d--references--跨角色交接.html#top">跨角色交接</a>　·　<a href="svg-live2d--references--历次返工记录.html#top">历次返工记录</a>　·　<a href="svg-live2d--references--完整制作流程.html#top">完整制作流程</a></p>
+<p>需要更多教程、参考和复盘时，按<a href="svg-live2d--references--检索指南.html#top">检索指南</a>查<a class="asset" href="../../Studio/source/svg-live2d/references/%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.jsonl" target="_blank" rel="noopener">本专题索引</a>，先按问题和作者筛选，再读对应条目。历史结论与用户最新决定冲突时以后者为准。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-torso--SKILL.html"><small>上一章</small>躯干量体 · 从正侧图到可动截面</a><a href="../read/svg-live2d-garments--references--动作与接入.html"><small>下一章</small>衣物随动与接入角色</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">Studio 短入口</a><a href="#s2" class="l2">选取工作范围</a><a href="#s3" class="l2">部件怎么接</a><a href="#s4" class="l2">运行独立练习</a><a href="#s5" class="l2">教程与出处</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

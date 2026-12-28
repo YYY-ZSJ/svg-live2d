@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>离线发行 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--release.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>编辑与动画</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">编辑与动画</p><h1>离线发行</h1>
+      <div class="meta"><a href="../../Studio/source/studio/release.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/release.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 6</summary><a href="#s1" class="l2">从当前源码打包</a><a href="#s2" class="l2">固定七角色发行验证</a><a href="#s3" class="l2">单独打包与历史发行</a><a href="#s4" class="l3">带成片的放映室</a><a href="#s5" class="l2">导入和管理工程内的资源</a><a href="#s6" class="l2">中断写入与可选依赖</a></details><div class="prose"><p>使用本套件中已解压的版本，历史下载信息见原文。</p>
+<p>使用本套件中已解压的版本，历史下载信息见原文。</p>
+<p>使用本套件中已解压的版本，历史下载信息见原文。</p>
+<p>在编辑器顶栏点「导出动画」，可以选择 <a href="studio--export.html#s8">Spine 4.2 逐帧保真或可编辑骨架</a>。Windows 用户可另用包内的 <code>成片转Spine.cmd</code> 转换视频和 PNG 序列，环境要求见包内使用说明。</p>
+<h2 id="s1">从当前源码打包<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>当前源码重新生成的编辑器支持<a href="studio--export.html#s1">原生独立交付</a>。无需安装 Spine 或 Cubism。上方历史发行包维持原状。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/source-rebuild.json" target="_blank" rel="noopener">单工程便携包实测</a>从压缩包内的源码重新生成编辑器、播放器，再修改、撤销、下载和重开。</p>
+<p>在仓库根目录用 Python 3.11+ 和 Node.js 24 运行以下命令。输出使用新文件名，避免覆盖历史包。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/release.py studio/examples/creator-release.json Studio.zip
+python -B -X utf8 studio/package_skills.py downloads</code></pre></section>
+<p>第一条生成 Studio，第二条在 <code>downloads/</code> 生成主技能和六项合集。正式清单启用 <code>&quot;modeling&quot;: true</code>，现场从将要发出的六个技能重建示例，检查来源和几何再提取离线页。历史清单中的展示动画选项用于原仓库的两份演示文件。便携版未附这些文件。复建离线页时省略 <code>showcase</code> 字段，保留已选的工程和主技能。</p>
+<p>在解压后的 <code>source/</code> 或六项合集根目录，运行 <code>node modeling/rebuild.mjs --input modeling/example --out study</code>，再用 <code>node modeling/rebuild.mjs --check study</code> 回读。详见<a href="modeling--README.html#top">建模练习</a>。</p>
+<p>完整解压并打开 <code>index.html</code>，可以离线编辑、播放或选取四种给智能体的任务说明。包中 <code>source/svg-live2d/</code> 随附技能、脚本、模板和图例，<code>source/studio/</code> 保留工程命令。单独安装技能时复制整个 <code>source/svg-live2d/</code>。给已有工程做绑定时保留两者，从 <code>source/</code> 执行<a href="svg-live2d--references--08_智能体绑定与复查.html#top">示例</a>。本地构建不等于完成下方验收。需要已验证的构建可在 <span class="external" title="外部资料，网址见原文">Actions</span> 选择对应提交通过的任务，下载仍在保留期内的 <code>studio-creator-&lt;提交号&gt;</code>。</p>
+<h2 id="s2">固定七角色发行验证<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>从 Git 仓库根目录运行。使用 Python 3.12+、Node.js 24、Chrome、FFmpeg 与 FFprobe。建议在虚拟环境安装验收依赖。双击便携包的用户无需安装这些构建依赖。</p>
+<p class="note">原文中的联网获取步骤仅供查阅。本手册使用随包文件。</p><p>指定新的空目录。脚本锁定当前 HEAD 的完整提交号，以 <span class="external" title="外部资料，网址见原文">git archive</span> 导出干净快照，未提交改动不参与。验证脚本本身也必须与 HEAD 一致。每一阶段的日志和总体结果保存在输出目录，失败返回非零。核对 <code>verification.json</code> 的 <code>passed</code>、提交号和 SHA-256，再使用该目录的 ZIP。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>固定检查</th>
+  <th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Node、SVG 导入与检查</td>
+  <td>同时运行非夹具的 <code>test_*.mjs</code> 与 <code>test-*.mjs</code>，至少 150 项，跳过或待办均失败。覆盖重复分析的历史、重做和备份。原稿诊断与草稿再编辑进入浏览器验证</td>
+</tr>
+<tr>
+  <td>智能体与曲线绑定</td>
+  <td>检查技能内相对链接、提示词复制、文档绑定示例的预览与撤销重做、相对图片资源的替换重开。用实际曲面末端的两个顶点复核 41 个姿态的行程，并检查纯色绘片在 7 个角度的内部覆盖</td>
+</tr>
+<tr>
+  <td>发束与手部穿插</td>
+  <td>改动部件归属、撤销和重做后同姿态画面不变。整组与分层绘制分别对照原生绘序，核对 49 帧与 3 次时间跳转。两种画法互相比对时不允许预乘通道差超过 8/255 的像素</td>
+</tr>
+<tr>
+  <td>拆分和变形器</td>
+  <td>丢失骨权重的负对照必须产生差异，修后原例 6 帧一致。弯曲与逐顶点网格各 6 帧和独立分片绑定对照。另测混合骨骼、失败回滚、鼠耳眨眼、衣袖嵌套变形、编辑器和播放器</td>
+</tr>
+<tr>
+  <td>完整创作与默认导出</td>
+  <td>围巾和鞋面分别从原稿导入并改稿，各 25 个姿态，验证重开和命令重建。独立检查正反极限 SVG、默认 PNG 及 H.264，另测发束和默认舞台合成</td>
+</tr>
+<tr>
+  <td>动作预检</td>
+  <td>无关键帧试摆、补后原范围复查、透明衣料与完整粉发工程。不能只凭静止无差宣告通过</td>
+</tr>
+<tr>
+  <td>发行物本身</td>
+  <td>按 <span class="historic" tabindex="0" title="studio/examples/creator-release.json">creator-release.json<small>原文路径</small><code>studio/examples/creator-release.json</code></span> 构建。断网重开七角色，逐字节重建 14 个 HTML 入口，实改路径画色并核查三时刻、历史和保存。只保留验收通过的同一份 ZIP</td>
+</tr>
+</tbody>
+</table></div>
+<p>推送、拉取请求和手动运行使用同一条命令。配置见 <span class="historic" tabindex="0" title=".github/workflows/studio-release.yml">GitHub Actions 工作流<small>原文路径</small><code>.github/workflows/studio-release.yml</code></span> 及<span class="external" title="外部资料，网址见原文">官方工作流语法</span>。结果和日志分开留存，工作流不发布公开 Release。仓库是否要求合并前通过检查由 GitHub 分支规则决定。下文的自选工程打包与仅查哈希均不能代替固定检查。</p>
+<p>网格拆分同时记录与未拆原稿的四倍渲染差异。互不相交的实色轮廓样例在变形器和逐顶点权重两种情况下都须与未拆和手工分绑的 6 帧逐像素一致。<code>contour-surface.json</code> 仍记录 <code>unsplitWithin2</code> 供旧报告对照。请结合原稿复核。自动发行验证只确认已接入的回归条件，不能作为母版全像素还原或全部产品能力达标的结论。</p>
+<h2 id="s3">单独打包与历史发行<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 Python 3.11+ 和 Node.js 22+ 将一个或多个工程打进同一份 ZIP。解压后双击 <code>index.html</code> 可以选择不同角色的编辑器或播放器。离线页面使用原生 ES 模块，已在 Chrome 验证。保存的 JSON 工程可再次编辑。</p>
+<p>使用本套件中已解压的版本，历史下载信息见原文。</p>
+<p><code>profile.json</code> 中的文件路径相对清单所在目录解析，也可写绝对路径。每个工程给出在发行包内部使用的独立 ID、素材来源与已有许可说明。<code>assets</code> 可选，列出的文件随包提供。</p>
+<p>可用 <code>&quot;paintCheck&quot;:{&quot;id&quot;:&quot;某条原路径&quot;,&quot;name&quot;:&quot;stroke&quot;,&quot;value&quot;:&quot;#00f1a8&quot;}</code> 登记一次源稿改色验收，<code>name</code> 可取 <code>fill</code> 或 <code>stroke</code>。发行验收会核实三个登记时刻都能看到编辑结果，再通过界面执行撤销、重做与保存，分别重建编辑器和独立播放器，并比较改稿后的像素。原角色工程保留发布时的画色。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;title&quot;: &quot;SVG Live2D Studio&quot;,
+  &quot;projects&quot;: [
+    {&quot;id&quot;:&quot;mouse&quot;,&quot;project&quot;:&quot;studio/examples/mouse-head.svgrig.json&quot;,&quot;source&quot;:&quot;仓库内鼠耳示例；发束及眼睑已有人工标注&quot;,&quot;license&quot;:&quot;按原工程所附说明使用&quot;},
+    {&quot;id&quot;:&quot;my-character&quot;,&quot;project&quot;:&quot;角色/我的工程.svgrig.json&quot;,&quot;source&quot;:&quot;填入实际作者与来源&quot;,&quot;license&quot;:&quot;填入素材已有许可说明&quot;,&quot;assets&quot;:[&quot;角色/素材许可.txt&quot;]}
+  ]
+}</code></pre></section>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 studio/release.py ./profile.json ./SVG-Live2D-Studio.zip
+python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip ./发行验收.json
+python -X utf8 studio/test_release.py ./SVG-Live2D-Studio.zip --hash-only</code></pre></section>
+<p>每个 <code>projects/&lt;id&gt;</code> 包含编辑器、播放器和完整可编辑工程。发行器首先复制 <code>source/studio</code>，然后使用这份源码快照执行各工程的可选 <code>commands</code> 配方并打包。<code>manifest.json</code> 记录原始工程和随包工程的 SHA-256、配方执行后的实际资源哈希、修订号、素材来源及许可说明，并覆盖除清单自身外的每个文件。相同输入与工具环境可重建相同字节的 ZIP。正式发行前宜运行完整验收。<code>--hash-only</code> 只读取清单和 ZIP。</p>
+<p>对于 SVG 中引用的相对图片、CSS 图片和字体，打包器读取工程目录中的对应文件并将 MIME、原始字节和 SHA-256 写入工程资源表。位于工程目录以外的资源可通过 <code>assets</code> 明确提供。渲染时在派生 DOM 中解析本地资源，源 SVG 内的原 URI、路径和稳定 ID 继续保留。工程资源已随下载的 JSON 一起保存，换目录重开时仍能工作。原始模型中的 <code>#id</code> 和已内嵌资源继续由浏览器解析。外置 SVG 片段与 CSS <code>@import</code> 需要先合并至源文件；外网资源需显式提供字节。发行器会报出无法解析的依赖。</p>
+<p>完整验收会校验哈希，解压到新目录，在完全断网的 Chrome 中打开每个角色的页面，比较 3 个时刻的状态，执行一次可撤销的编辑、保存与关闭重开，还会用包内源码逐字节重建两个页面。资源专项用鼠耳工程和一个图片测试夹具构建两次 ZIP，移走原图后检查页面实际像素。</p>
+<p><code>manifest.json</code> 的 <code>dependencies</code> 分项列出离线浏览器、命令行、截图、视频、视觉模型及外部兼容读取器所需条件。视觉分析所用 Python 包直接读取本次发行附带的 <code>vision/requirements.txt</code>，下载位置与字节校验值指向同包的 <code>vision/weights.py</code>。默认发行包含分析源码和回归工具，权重依赖通过 <code>PUPPET_MODEL_DIR</code> 管理。进入 Studio、修改原生 SVG 和播放已有角色时不需要这些权重。使用系统字体的文本外观受系统字体安装情况影响；需要固定字形时可将字体登记为工程资源。</p>
+<p>双解析器材质复核的线性系数随包保存在 <code>source/studio/vision/material-fusion-v1.json</code>。需要重新分析时，在本机配置这两套解析器。已计算的候选、已确认的材质和绑定随工程保存，断网可继续编辑和播放。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -X utf8 studio/test_release_assets.py</code></pre></section>
+<h3 id="s4">带成片的放映室<a href="#s4" class="hash" aria-label="本节链接">#</a></h3>
+<p>在对应的工程条目中加入 <code>movie</code>。只有构建含影片的发行包时才用到 FFmpeg 和 FFprobe，看片、逐帧检查和回编都可离线完成。影片应来自该工程执行完配方后的完整主轴，从 0 秒起，不带片头或片尾补帧。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;movie&quot;: {
+    &quot;file&quot;: &quot;角色/招手.mp4&quot;,
+    &quot;category&quot;: &quot;肩袖接线&quot;,
+    &quot;note&quot;: &quot;先看肩部，手抬起来时再看袖口。&quot;,
+    &quot;cover&quot;: 1.56,
+    &quot;markers&quot;: [[0.68,&quot;抬臂&quot;],[1.56,&quot;挥手&quot;],[1.89,&quot;屈肘&quot;],[3.13,&quot;收臂&quot;]]
+  }
+}</code></pre></section>
+<p>只填 <code>file</code> 即可。影片用 H.264 MP4，可有 AAC 音轨。封面和书签按秒取最近的画面，不能取到结束时间。默认按视频轨的标称帧率检查，若探测值不准确，可在 <code>movie</code> 内写 <code>&quot;fps&quot;: &quot;30000/1001&quot;</code> 或数字。发行器解码每帧并比对显示时间戳、帧数和片尾，保留短尾帧。封面取自影片的实际帧。相同帧数和时长无法辨别两份画面内容不同的稿件，交付时仍需对照关键姿态。</p>
+<p>解压后从首页打开 <code>films.html</code>，用进度条的左右键逐帧移动，用「定位此帧」记下链接。比如 <code>films.html#mouse/47</code> 对应工程 <code>mouse</code> 的第 47 帧，首帧从 0 计数。「编辑这一帧」进入暂停的主轴，「实时预览」尝试从该帧用 WebGL 2 继续播，遇到不支持的效果会提示并切换为 SVG。「下载工程」保留编辑历史。影片另附于 <code>projects/&lt;id&gt;/film.mp4</code>，不写入工程。</p>
+<p>暂停后用「查绘片」定位单角色，勾选「同时查骨权重」查看笔刷附近的骨骼影响。分场片点「查演员」按前后顺序列出候选，勾选「同时查绘片」分别解析当前姿态下的绘片。可以连续选 24 点，逐个撤回。定位采用实际送显帧，排除黑边，换帧保留坐标，换片清空。</p>
+<p>点「复制命令」后，在解压目录的 PowerShell 7 执行。命令只读工程，演员几何查询只需 Node.js。绘片和权重还需要 Python、Playwright 与本机浏览器。参阅<a href="studio--AI制作.html#s12">局部返修</a>。</p>
+<p>已经有多幕剪辑或自定义目录时，可单独运行 <code>node studio/build-films.mjs 展台/index.html</code>，从标准输入读取 JSON。所有路径相对输出页，文件要先放进展台目录。需要生成取点命令时在顶层加 <code>&quot;cli&quot;:&quot;source/studio/cli.mjs&quot;</code>。单角色出片用过 <code>--view</code> 时，在对应片目加上 <code>&quot;view&quot;:[342,86,682,682]</code> 等实际裁片参数，避免把特写中的像素误当整幅原稿的位置。分场片由镜头决定取景。以下示例对应一部含叠化的分场片。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;title&quot;:&quot;动画作品选&quot;,
+  &quot;films&quot;:[{
+    &quot;id&quot;:&quot;scene&quot;,&quot;title&quot;:&quot;月下会合&quot;,
+    &quot;video&quot;:&quot;scene/film.mp4&quot;,&quot;project&quot;:&quot;scene/film.scene.json&quot;,&quot;editor&quot;:&quot;scene/index.html&quot;,
+    &quot;cover&quot;:5,&quot;markers&quot;:[[3.75,&quot;叠化&quot;],[5,&quot;会合&quot;]]
+  }]
+}</code></pre></section>
+<p>分场用工程的画幅、帧率和扣除转场重叠后的总帧数，编辑器链接为 <code>?frame=90</code>。普通工程的链接为 <code>?time=3.75</code>，可再给 <code>player</code> 指向独立播放页。构建器将核验后的片单写入标准输出，并生成放映页和 <code>posters/</code> 封面，不覆盖同名文件。用 <code>python -m unittest test_release_films</code> 复验短尾帧、错误影片拒收和断网回编。</p>
+<h2 id="s5">导入和管理工程内的资源<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>编辑器中的“工程资源”面板可以选择文件、指定原 URI、导入或替换字节、查看真实摘要与引用对象。选定 <code>image</code> 或 <code>feImage</code> 可切换其资源，或解除引用。资源仍被样式或对象引用时，移除操作会列出需要先修改的对象。上传、替换、解除和删除均可撤销与重做。浏览器与 CLI 在提交事务时校验相同的内容摘要。<span class="external" title="外部资料，网址见原文">SHA-256 规范</span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs resources ./角色.svgrig.json
+node --test studio/test_resources.mjs</code></pre></section>
+<p>接口范例 <code>{&quot;op&quot;:&quot;resource-set&quot;,&quot;uri&quot;:&quot;art/ink.png&quot;,&quot;mime&quot;:&quot;image/png&quot;,&quot;data&quot;:&quot;…文件字节的 base64…&quot;}</code> 接受可选的 <code>sha256</code>。<code>{&quot;op&quot;:&quot;resource-attach&quot;,&quot;id&quot;:&quot;image1&quot;,&quot;uri&quot;:&quot;art/ink.png&quot;}</code> 为现有图像切换内容，<code>uri:null</code> 可解除。<code>{&quot;op&quot;:&quot;resource-remove&quot;,&quot;uri&quot;:&quot;art/ink.png&quot;}</code> 删除表项。浏览器内调用 <code>studio.resources(&quot;art/ink.png&quot;)</code> 可读取 MIME、字节数、SHA-256 和源 SVG 引用 ID。随包代码包含 <code>studio/vision</code> 的视觉分析模块和依赖清单。历史回归素材可按文件名在源码仓库核对。<span class="historic" tabindex="0" title="studio/examples">示例工程与研究素材<small>原文路径</small><code>studio/examples</code></span></p>
+<p>在正式发行的五个工程上，验收固定每个画幅的长边为 384 px，短边按原比例计算。程序记录开始、中途和结束时的 RGB 摘要，并比较编辑器与播放器。保存后在新页面直接读取停帧，验证已保存的视图和求值状态。ZIP 和原生源工程另有独立 SHA-256，断网请求数与实际浏览器版本写入验收记录。<span class="historic" tabindex="0" title="examples/studio-2d5/README.md">发行包及验收记录<small>原文路径</small><code>examples/studio-2d5/README.md</code></span></p>
+<h2 id="s6">中断写入与可选依赖<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根运行以下命令。第一项会实际终止测试工程的写入进程，第二项分别验证缺失、损坏和可用的本地依赖。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python studio/test_disk_recovery.py
+python studio/test_optional_dependencies.py
+node studio/cli.mjs analyze studio/examples/crystal.svgrig.json ./候选.json --offline --general</code></pre></section>
+<p><code>recover 原工程 新文件 --latest-valid</code> 优先取当前完整工程，再尝试上一有效备份。两份都无法验证时会分别报出原因。普通 <code>recover</code> 继续用上一版。恢复前先写同目录临时文件，再独占发布；本轮 Windows NTFS 验证了发布前终止时目标仍不存在。不能创建硬链接的文件系统会回退到独占复制，复制时的掉电行为尚未实测。<span class="external" title="外部资料，网址见原文">Node 文件系统接口</span></p>
+<p>实测覆盖首次生成备份前、主文件原子替换前和替换后强制终止三个时刻，恢复文件与选中的有效版本逐字节一致。随后对恢复副本编辑和撤销均成功。损坏 JSON、错误骨绑定、资源摘要失配、过期事务、竞争恢复到同名文件，以及构建坏工程覆盖已有发行包均有回归。已验证篡改 ZIP 内的工程会报告具体文件。</p>
+<p>视觉分析的 <code>--offline</code> 使用本地检查过 SHA-256 的公开解析和姿态权重，历史单独转换的头像权重由用户提供。SVG 引用的外置素材须已纳入工程资源表。实测空缓存和损坏缓存均给出对应错误；在有权重的机器上运行 Crystal 回归，代理请求为零。有完整工程资源时也验证了停用网络后保留原 HTTP URI 的图片仍能产生正确颜色和对象 ID。该测试只核实依赖和输入来源。MP4 缺少 FFmpeg 时在抓帧前给出提示；本机使用已有 FFmpeg、FFprobe 实际导出并读回三帧 H.264 和 AAC。依赖完整性和可选模型仍需在目标机器上分别检验。</p>
+</div><footer class="prevnext"><a href="../read/studio--property-tracks.html"><small>上一章</small>骨、附件与绘序属性帧</a><a href="../read/studio--replay.html"><small>下一章</small>固定工程的命令重放</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从当前源码打包</a><a href="#s2" class="l2">固定七角色发行验证</a><a href="#s3" class="l2">单独打包与历史发行</a><a href="#s4" class="l3">带成片的放映室</a><a href="#s5" class="l2">导入和管理工程内的资源</a><a href="#s6" class="l2">中断写入与可选依赖</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

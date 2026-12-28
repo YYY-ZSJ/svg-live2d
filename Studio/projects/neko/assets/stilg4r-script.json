@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "base": {
+    "sourceFingerprint": "0103e5905eeae0beff32615c7b682490d9cdad0868a537cfa8c877ec040ac727"
+  },
+  "commands": [
+    {
+      "op": "structure.analyze"
+    },
+    {
+      "op": "batch",
+      "commands": [
+        {
+          "op": "project.set",
+          "title": "Chibi Neko · 围巾垂端"
+        },
+        {
+          "op": "structure.part",
+          "id": "woven-scarf",
+          "kind": "clothing",
+          "targets": [
+            "g3956"
+          ],
+          "axis": {
+            "root": [
+              140.6656076388889,
+              218.12273437500002
+            ],
+            "tip": [
+              88.00262152777778,
+              407.854890625
+            ]
+          },
+          "note": "沿原画围巾垂端确认整个 g3956。17 个直接子对象共同包含色面、阴影、外轮廓和条纹。颈部缠绕段 g4449 在接触处压住垂端。 stilg4r · CC0-1.0 · https://openclipart.org/detail/172524/chibi-neko"
+        },
+        {
+          "op": "param.set",
+          "id": "sway",
+          "value": {
+            "min": -6,
+            "max": 6,
+            "default": 0
+          }
+        },
+        {
+          "op": "param.set",
+          "id": "flex",
+          "value": {
+            "min": -1,
+            "max": 1,
+            "default": 0
+          }
+        },
+        {
+          "op": "param.set",
+          "id": "response",
+          "value": {
+            "min": 0,
+            "max": 1,
+            "default": 0
+          }
+        },
+        {
+          "op": "structure.bind",
+          "id": "review/woven-scarf",
+          "parameter": "sway",
+          "control": "rigid"
+        },
+        {
+          "op": "form.set",
+          "value": {
+            "id": "shape-correction",
+            "target": "g3956",
+            "pivot": [
+              -106.46440487331816,
+              465.85272724151616
+            ],
+            "axes": [
+              {
+                "parameter": "flex",
+                "keys": [
+                  -1,
+                  0,
+                  1
+                ]
+              }
+            ],
+            "keys": [
+              {
+                "at": [
+                  -1
+                ],
+                "value": {
+                  "scale": [
+                    1.03,
+                    0.98
+                  ]
+                }
+              },
+              {
+                "at": [
+                  1
+                ],
+                "value": {
+                  "scale": [
+                    0.955,
+                    1.025
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "physics-group",
+          "id": "contact-dynamics",
+          "inputs": [
+            {
+              "parameter": "sway",
+              "gain": 1
+            }
+          ],
+          "strengthParameter": "response"
+        },
+        {
+          "op": "physics-set",
+          "id": "local-response",
+          "target": "g3956",
+          "kind": "bend",
+          "root": [
+            -106.46440487331816,
+            465.85272724151616
+          ],
+          "tip": [
+            -159.12739098442927,
+            655.5848834915162
+          ],
+          "group": "contact-dynamics",
+          "gain": 1.2,
+          "frequency": 1.75,
+          "damping": 0.52,
+          "limit": 8,
+          "initial": "cycle"
+        },
+        {
+          "op": "binding.set",
+          "kind": "crossing",
+          "value": {
+            "id": "contact",
+            "parameter": "sway",
+            "range": [
+              2,
+              6
+            ],
+            "lower": "g4449",
+            "upper": "g3956",
+            "parent": "g3981",
+            "region": [
+              302.49932139078777,
+              446.5584618377685,
+              33.95376736111115,
+              23.543406250000032
+            ]
+          }
+        },
+        {
+          "op": "motion-settings",
+          "duration": 2,
+          "loop": true
+        },
+        {
+          "op": "track",
+          "name": "sway",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              6
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1.5,
+              -6
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "op": "track",
+          "name": "flex",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.375,
+              1
+            ],
+            [
+              0.875,
+              0.3
+            ],
+            [
+              1.375,
+              -1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "op": "track",
+          "name": "response",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.125,
+              1
+            ],
+            [
+              1.875,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "batch",
+      "commands": [
+        {
+          "op": "point",
+          "id": "path3949",
+          "segment": 2,
+          "role": "c2",
+          "x": -137.1433,
+          "y": 497.48499999999996
+        },
+        {
+          "op": "style",
+          "id": "path3949",
+          "name": "fill",
+          "value": "#b691bf"
+        }
+      ]
+    },
+    {
+      "op": "undo"
+    },
+    {
+      "op": "redo"
+    },
+    {
+      "op": "structure.confirm",
+      "id": "review/woven-scarf",
+      "value": {},
+      "note": "沿原画围巾垂端确认整个 g3956。17 个直接子对象共同包含色面、阴影、外轮廓和条纹。颈部缠绕段 g4449 在接触处压住垂端。 改稿后重核同一部件、根、梢与接触范围。 stilg4r · CC0-1.0 · https://openclipart.org/detail/172524/chibi-neko"
+    }
+  ],
+  "views": [
+    {
+      "id": "full",
+      "width": 576,
+      "height": 640,
+      "view": [
+        0.0,
+        0.0,
+        399.13,
+        443.17
+      ]
+    }
+  ],
+  "timeline": {
+    "start": 0,
+    "end": 2,
+    "fps": 12,
+    "includeEnd": true
+  },
+  "inspect": [
+    "g3956",
+    "path3949"
+  ],
+  "includeProject": true
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>手型与线稿 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-hands--references--手型与线稿.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>手型与线稿</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-hands/references/%E6%89%8B%E5%9E%8B%E4%B8%8E%E7%BA%BF%E7%A8%BF.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-hands/references/手型与线稿.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">先定有体积的手</a><a href="#s2" class="l2">八种手势的落点</a><a href="#s3" class="l2">从手模得到可编辑墨线</a><a href="#s4" class="l2">模板和来源</a></details><div class="prose"><p>用<a class="asset" href="../../Studio/source/svg-live2d-hands/references/%E6%89%8B%E5%8A%BF%E5%9F%BA%E5%87%86.png" target="_blank" rel="noopener">手势基准图</a>看线稿与几何结构的对应关系。先在整个人物实际展示尺寸看轮廓，再放大看指缝和腕部。白羽星使的目标是自然、纤细、无阴影。其他角色以用户认可的原画为准。</p>
+<h2 id="s1">先定有体积的手<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>同帧标出袖口两侧、肘心、腕心、拇指根部、四个掌指关节和可见指尖。记录原画腕宽、掌宽、腕心到中指尖的长度。区分因透视而变短和真实比例偏小。侧掌只能确认厚度，另找同角色的正面或背面确认掌宽。</li>
+<li>先搭掌根、掌弓和大鱼际，再接五条指链。掌指关节在掌肉内部，指缝从外侧的蹼缘起笔，两者不能共用一排起点。拇指从腕侧进入掌根。自然放松时，四指的弯曲和前后遮挡逐指变化。</li>
+<li>先保留已验证的表面。需要换比例时在项目副本调网格，保持顶点顺序、面片绕向、指甲标记与蒙皮权重配套。掌宽、厚度和指长变化应一起移动相关骨点及笔触附着点。改完复看掌心、手背、侧掌、拳心和握拳过渡。单纯压扁 SVG 会把腕宽、指甲和侧掌厚度一起压坏。</li>
+<li>缺少某个角度时，可看<span class="external" title="外部资料，网址见原文">真实左右手照片</span>、<span class="external" title="外部资料，网址见原文">掌弓与拇指结构</span>和<span class="external" title="外部资料，网址见原文">布里奇曼原书</span>的 PDF 第 45、51、57 页。优先同侧、相同掌向、相似视高。用实拍校核遮挡和间隙，生成图只作风格参考。已在白羽工作区时可直接打开 V22 的 <code>08_双手图册与教材.html</code>。</li>
+</ol>
+<h2 id="s2">八种手势的落点<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>表中是基准图的观察角度，依次为翻掌与俯仰，单位为度。腕角还要随手臂姿势调整。手型的具体数值读 <a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/controls.mjs" download title="保存随包原件">controls.mjs</a> 的 <code>gestures</code>，保持单一来源。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>手势</th>
+  <th>观察角度</th>
+  <th>先检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>自然舒展</td>
+  <td>32 / −10</td>
+  <td>四指逐渐收拢，小指短而略屈，掌缘留有起伏。白羽站姿另用 −71 / −6 的侧放角</td>
+</tr>
+<tr>
+  <td>展开手掌</td>
+  <td>−161 / 5</td>
+  <td>从手背看指根弧和甲面。指间留白大小有别</td>
+</tr>
+<tr>
+  <td>轻轻握拳</td>
+  <td>−18 / 8</td>
+  <td>四指沿掌弓收回，拇指越过食指后落在食指与中指附近。拳背仍要读得出指根</td>
+</tr>
+<tr>
+  <td>食指指向</td>
+  <td>8 / 6</td>
+  <td>中、无名、小指收拢，拇指压在弯曲的手指上，食指从掌骨方向伸出</td>
+</tr>
+<tr>
+  <td>胜利手势</td>
+  <td>15 / −12</td>
+  <td>两指间隙从蹼缘起，拇指约束收拢的两指</td>
+</tr>
+<tr>
+  <td>竖起拇指</td>
+  <td>−15 / 0</td>
+  <td>掌根到拇指连续转折，指腹和甲面朝向不同</td>
+</tr>
+<tr>
+  <td>虚握</td>
+  <td>54 / −21</td>
+  <td>先确认掌心围出的空腔，再看四指错位</td>
+</tr>
+<tr>
+  <td>打电话</td>
+  <td>1 / 12</td>
+  <td>拇指与小指分别伸开，中间三指收拢，虎口保留体积</td>
+</tr>
+</tbody>
+</table></div>
+<p>复查拇指时，先让食指与中指并拢，单独调 <code>thumbFan</code>。再固定虎口调 <code>spread</code>。最后增加 <code>oppose</code>，确认拇指向掌内旋入。对掌很深时，外展的实际位移会自然变小。看握拳中间帧，拇指要先让开食指，再搭上去。</p>
+<h2 id="s3">从手模得到可编辑墨线<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>现象</th>
+  <th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>手看着像梳子，握拳像一团</td>
+  <td><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/skeleton.mjs" download title="保存随包原件">指链</a>的掌弓、指根错位和指尖内收。分别调近节、中节和末节，保持各节长度</td>
+</tr>
+<tr>
+  <td>翻掌后指根塌陷或虎口穿插</td>
+  <td><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/skin.mjs" download title="保存随包原件">蒙皮</a>按骨段混合双四元数，<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/surface.mjs" download title="保存随包原件">腕掌表面</a>在握紧时局部压缩大鱼际。先检查碰撞发生的角度，再调关节或权重</td>
+</tr>
+<tr>
+  <td>侧掌太薄，前后指乱穿</td>
+  <td><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/subdivide.mjs" download title="保存随包原件">细分</a>后按<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/depth.mjs" download title="保存随包原件">深度</a>求可见面。前臂同样参与遮挡，避免只按整根手指换层</td>
+</tr>
+<tr>
+  <td>指缝双线、手背出现掌纹、甲面漂浮</td>
+  <td><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/outline.mjs" download title="保存随包原件">轮廓</a>把极窄缝合成单线，小到只剩点的甲缘不画。<a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/detail.mjs" download title="保存随包原件">结构线</a>绑定表面并按深度分段</td>
+</tr>
+<tr>
+  <td>手像戴了塑料手套</td>
+  <td>先看轮廓变化。线稿只保留 <code>skin</code>、<code>tips</code>、<code>creases</code>、<code>lines</code>。按目标角色修改项目副本中 <a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/render.mjs" download title="保存随包原件">paint</a> 的颜色与笔宽。不要把模型台下排的阴影或光泽烘进 V22</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4">模板和来源<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/hand/shape.json" target="_blank" rel="noopener">手模网格</a>有 1,709 个顶点和 1,698 个四边面，仅在前臂端开口。一次细分后为 6,792 个四边面。底层几何取自 <span class="external" title="外部资料，网址见原文">MPFB 核心资产</span>并在 V22 重新拟合。<a href="svg-live2d-hands--assets--LICENSE.ASSETS.html#top">CC0 文本</a>对应底层美术资产。蒙皮方法可参考 <span class="external" title="外部资料，网址见原文">Kavan 等人的双四元数研究</span>。</p>
+<p><a class="asset" href="../../Studio/source/svg-live2d-hands/assets/%E7%8B%AC%E7%AB%8B%E5%8F%8C%E6%89%8B.blend" download title="保存随包原件">独立双手.blend</a>是 V22 的可编辑骨骼样板。用 Blender 5.2 打开，另存到工作副本。每手 21 根控制骨、3 个校正形态，24 fps，共 192 帧，时间轴有八个姿势标记。Blender 名称按角色自身左右。网页从 <code>shape.json</code> 和指链函数计算，修改 .blend 不会自动更新网页。若要重建白羽工程的两种表示，按原工程 <code>制作/复建说明.md</code> 运行贴合、骨架数据和双手工程脚本，最后复开对照。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-hands--references--双手换型实作.html"><small>上一章</small>双手换型实作</a><a href="../read/svg-live2d-hands--references--接腕与动画.html"><small>下一章</small>接腕与动画</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先定有体积的手</a><a href="#s2" class="l2">八种手势的落点</a><a href="#s3" class="l2">从手模得到可编辑墨线</a><a href="#s4" class="l2">模板和来源</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,359 @@
+{
+  "scope": "半透明局部遮挡，双矩形区间，验证刚性和深度投影下的前景回放、发束运动、重叠与复位。",
+  "commands": [
+    "python -B -X utf8 test_batch_crossings.py output --mattes",
+    "python -B -X utf8 test_batch_crossings.py output-sw --mattes --software"
+  ],
+  "hardware": {
+    "chrome": "159.0.8154.113",
+    "software": false,
+    "results": [
+      {
+        "name": "matte",
+        "frames": 14,
+        "worst": {
+          "mae": 0.4880875651041667,
+          "strong": 0.0007942708333333334,
+          "alphaMAE": 0.4991796875,
+          "alphaStrong": 0.0007942708333333334
+        },
+        "parallel": {
+          "count": 4,
+          "workers": 2,
+          "comparisons": 39,
+          "frames": 10,
+          "peak": 0,
+          "visible": 1583096,
+          "events": 0
+        },
+        "composition": {
+          "name": "cross",
+          "sampling": "mipmap",
+          "restored": true,
+          "width": 386,
+          "height": 232,
+          "adjacent": 6,
+          "overlap": 12,
+          "updates": null,
+          "rows": [
+            {
+              "count": 1,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 6,
+              "max": 0,
+              "visible": 98660
+            },
+            {
+              "count": 4,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 0,
+              "visible": 102243
+            },
+            {
+              "count": 2,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 12,
+              "max": 1,
+              "visible": 92227
+            },
+            {
+              "count": 4,
+              "drawCalls": 18,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 1,
+              "visible": 93294
+            },
+            {
+              "count": 30,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 180,
+              "max": 0,
+              "visible": 107883
+            },
+            {
+              "count": 33,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 198,
+              "max": 0,
+              "visible": 109687
+            }
+          ]
+        }
+      },
+      {
+        "name": "projected",
+        "frames": 14,
+        "worst": {
+          "mae": 0.49230631510416667,
+          "strong": 0.0007877604166666666,
+          "alphaMAE": 0.5127994791666667,
+          "alphaStrong": 0.0007877604166666666
+        },
+        "parallel": {
+          "count": 4,
+          "workers": 2,
+          "comparisons": 39,
+          "frames": 10,
+          "peak": 0,
+          "visible": 1481831,
+          "events": 0
+        },
+        "composition": {
+          "name": "cross",
+          "sampling": "mipmap",
+          "restored": true,
+          "width": 386,
+          "height": 232,
+          "adjacent": 6,
+          "overlap": 12,
+          "updates": null,
+          "rows": [
+            {
+              "count": 1,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 6,
+              "max": 0,
+              "visible": 97870
+            },
+            {
+              "count": 4,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 0,
+              "visible": 97054
+            },
+            {
+              "count": 2,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 12,
+              "max": 1,
+              "visible": 90239
+            },
+            {
+              "count": 4,
+              "drawCalls": 18,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 1,
+              "visible": 90204
+            },
+            {
+              "count": 30,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 180,
+              "max": 0,
+              "visible": 103333
+            },
+            {
+              "count": 33,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 198,
+              "max": 0,
+              "visible": 104541
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "software": {
+    "chrome": "159.0.8154.113",
+    "software": true,
+    "results": [
+      {
+        "name": "matte",
+        "frames": 14,
+        "worst": {
+          "mae": 0.36669596354166667,
+          "strong": 0.00060546875,
+          "alphaMAE": 0.42699869791666667,
+          "alphaStrong": 0.00060546875
+        },
+        "parallel": {
+          "count": 4,
+          "workers": 2,
+          "comparisons": 39,
+          "frames": 10,
+          "peak": 0,
+          "visible": 1582506,
+          "events": 0
+        },
+        "composition": {
+          "name": "cross",
+          "sampling": "mipmap",
+          "restored": true,
+          "width": 386,
+          "height": 232,
+          "adjacent": 6,
+          "overlap": 12,
+          "updates": null,
+          "rows": [
+            {
+              "count": 1,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 6,
+              "max": 0,
+              "visible": 98668
+            },
+            {
+              "count": 4,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 0,
+              "visible": 102227
+            },
+            {
+              "count": 2,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 12,
+              "max": 0,
+              "visible": 92284
+            },
+            {
+              "count": 4,
+              "drawCalls": 18,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 0,
+              "visible": 93268
+            },
+            {
+              "count": 30,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 180,
+              "max": 0,
+              "visible": 108940
+            },
+            {
+              "count": 33,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 198,
+              "max": 0,
+              "visible": 110160
+            }
+          ]
+        }
+      },
+      {
+        "name": "projected",
+        "frames": 14,
+        "worst": {
+          "mae": 0.3599674479166667,
+          "strong": 0.0010286458333333332,
+          "alphaMAE": 0.41809244791666667,
+          "alphaStrong": 0.0010286458333333332
+        },
+        "parallel": {
+          "count": 4,
+          "workers": 2,
+          "comparisons": 39,
+          "frames": 10,
+          "peak": 0,
+          "visible": 1485537,
+          "events": 0
+        },
+        "composition": {
+          "name": "cross",
+          "sampling": "mipmap",
+          "restored": true,
+          "width": 386,
+          "height": 232,
+          "adjacent": 6,
+          "overlap": 12,
+          "updates": null,
+          "rows": [
+            {
+              "count": 1,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 6,
+              "max": 0,
+              "visible": 97920
+            },
+            {
+              "count": 4,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 0,
+              "visible": 97137
+            },
+            {
+              "count": 2,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 12,
+              "max": 0,
+              "visible": 90226
+            },
+            {
+              "count": 4,
+              "drawCalls": 18,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 24,
+              "max": 0,
+              "visible": 90204
+            },
+            {
+              "count": 30,
+              "drawCalls": 6,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 180,
+              "max": 0,
+              "visible": 103779
+            },
+            {
+              "count": 33,
+              "drawCalls": 12,
+              "atlasPages": 1,
+              "one": 6,
+              "independent": 198,
+              "max": 0,
+              "visible": 104759
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

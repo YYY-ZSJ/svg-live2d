@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>第二次审核 · 分层 SVG 与试摆结果 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--03_审核.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>第二次审核 · 分层 SVG 与试摆结果</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/03_%E5%AE%A1%E6%A0%B8.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/03_审核.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">生成</a><a href="#s2" class="l2">自查后再交</a><a href="#s3" class="l2">提交与反馈</a></details><div class="prose"><h2 id="s1">生成<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p class="note">原文中的联网获取步骤仅供查阅。本手册使用随包文件。</p><p><code>--detail x,y,宽,高</code> 填本角色眼角或发梢在 viewBox 中的实际坐标，可重复指定。每个区域输出一张四倍对照 PNG，左侧是原图，右侧由 SVG 在目标尺寸直接渲染。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>1_对照.png</code></td>
+  <td>原图 / SVG / 差异图。比较人物比例、轮廓和明暗，按约定核对背景</td>
+</tr>
+<tr>
+  <td><code>2_分层.png</code></td>
+  <td>单独看每个顶层图层。核实后脑、额头、裙下大腿、上臂和所属材质，查找已有隐藏路径</td>
+</tr>
+<tr>
+  <td><code>3_发缕.png</code></td>
+  <td>每缕一种颜色、中线画成黑线、发梢写编号。中线要沿着发缕走，每缕从发根到发尖完整，相邻发缕分得清</td>
+</tr>
+<tr>
+  <td><code>4_错位测试.png</code></td>
+  <td>相邻图层左右或上下错开 10 px。棋盘格表示透明，需区分刻意透空、错层、错绑和缺画</td>
+</tr>
+<tr>
+  <td><code>结构检查.txt</code></td>
+  <td>原尺寸或缩放提示、预乘 RGBA 差异、透明度、眼部层序与遮罩、必要 ID、变换、位图和发束中线</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">自查后再交<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li><strong>对齐原图。</strong> 使用相同尺寸、裁切和透明背景。若报告提示缩放，先校正画幅再测。前后复测保持相同的浏览器版本和渲染方式，避免混用截屏与 Canvas 结果。差异图把预乘 RGB 和透明度中的最大通道差放大三倍，完全透明处的隐藏颜色不计入差异。</li>
+<li><strong>按位置返修。</strong> 查看 <code>结构检查.txt</code> 中的预乘 RGB 和 Alpha 平均绝对误差（MAE）、最大通道差和超过 8/255 的像素数。复制报告建议的 <code>--detail</code> 参数重新审核，优先检查差异集中的最多三块区域。另查眼角、发梢、镶边与复杂接缝，小面积错误可能被全图均值掩盖。8/255 只用于定位，不能以此判定合格或将 MAE 换算成还原百分比。</li>
+<li><strong>同位置复测。</strong> 双边重影先查轮廓和位置，透明度差先查遮挡、蒙版和描边，色带或亮边缺失再查渐变与细节路径。修正后另存版本，用相同原图、尺寸和局部坐标重跑，打开对照图确认改善且相邻部件没有退化。仍有可修的明显差异就继续修。</li>
+<li><strong>实改验证。</strong> 资源检查会拦截位图、外部绘画资源、归属不匹配的材质和已标记的分色草稿。仅凭语法无法识别所有自动描摹。即使差异为零也要做独立路径与样式编辑、撤销、重做及保存重开试验。<a href="svg-live2d--references--05_按原画还原材质.html#top">局部编辑验收</a></li>
+</ol>
+<p>结构报告按模板检查常用人形部件的 id。按本角色的结构复核适用项目，修正缺失部件、错误绑定或意外露底。原图已有的指缝、翼间空隙应当能透出背景。</p>
+<p>错位图只作初筛。按<a href="svg-live2d--references--06_动作范围与补画.html#top">动作范围与补画</a>附上每个风险接触区的原位、实际单项极限和组合试摆局部，记录已有几何、裁剪错误、真实缺口与不确定处。对确认补画的部分，同帧核实修前、修后及换向过程。</p>
+<p>先做<a href="svg-live2d--references--甘多拉图例.html#s3">原位对照</a>，再选一帧遮挡变化最大的姿势，分别移开两版的同一前件，按<a href="svg-live2d--references--甘多拉图例.html#s4">补画前后检查表</a>核对露底、残线和叠色。</p>
+<h2 id="s3">提交与反馈<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>同时交付可编辑 SVG 和审核包，附返修前后同一局部的证据。说明可见原画与推定补画各自的依据，例如「披风边缘沿原图描绘，掀开后露出的翼骨依据局部生图参考补画」。受原图分辨率、遮挡或渲染差异限制时，标出尚未解决的位置和原因。</p>
+<p>请用户审核 SVG 和已经试摆过的动作清单，包括范围和静止例外。沿用<a href="svg-live2d--SKILL.html#top">技能入口</a>里已约定的动作。范围改动后重新试摆。</p>
+<p>有修改意见就更新相应图层及受影响的遮挡面，重新交付 SVG 和对应局部。等 SVG 通过，再按约定的动作进入<a href="svg-live2d--references--04_动画.html#top">动画制作</a>。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--02_绘制分层SVG.html"><small>上一章</small>第二次审核前 · 绘制分层 SVG</a><a href="../read/svg-live2d--references--04_动画.html"><small>下一章</small>测试绑定与分层 SVG 通过后的动画制作</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">生成</a><a href="#s2" class="l2">自查后再交</a><a href="#s3" class="l2">提交与反馈</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

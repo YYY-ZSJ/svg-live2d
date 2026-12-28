@@ -1,0 +1,1 @@
+{"sculpt":{"target":"silk","grid":[6,12],"forms":{"bend":[[93,94,43,58,12,-2]]}},"cues":[{"at":0.75,"in":0.75,"out":0.75,"values":{"bend":1}}],"rig":[{"id":"pin","root":[93,24],"parent":"carrier","targets":["silk"]}]}

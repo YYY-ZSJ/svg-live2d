@@ -1,0 +1,53 @@
+{
+  "width": 1200,
+  "height": 390,
+  "fps": 60,
+  "models": {
+    "a": "take.svgrig.json",
+    "b": "fixed.svgrig.json"
+  },
+  "shots": [
+    {
+      "frames": 60,
+      "actors": [
+        {
+          "model": "a",
+          "x": 200,
+          "scale": 1,
+          "volume": 0
+        },
+        {
+          "model": "b",
+          "scale": 1,
+          "volume": 0,
+          "clip": "repair",
+          "overlay": {
+            "start": 0.2,
+            "end": 0.55
+          }
+        },
+        {
+          "model": "b",
+          "x": 1000,
+          "scale": 1,
+          "volume": 0,
+          "clip": "repair",
+          "overlay": {
+            "start": 0.2,
+            "end": 0.55,
+            "drivePendulums": false
+          }
+        }
+      ]
+    }
+  ],
+  "focus": {
+    "shot": 0,
+    "actor": 2,
+    "frame": 21,
+    "parameters": [
+      "yaw",
+      "hair1"
+    ]
+  }
+}

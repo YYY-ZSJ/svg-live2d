@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Live2D · 四肢与鞋靴"
+  short_description: "按四段骨长和围度适配手脚，分别建脚与鞋，复测肘膝和腕踝接点"
+  default_prompt: "使用 $svg-live2d-limbs 按我的角色参考重定四肢比例，保留原有手型与关节设计，拆开脚和鞋，在弯曲和穿脱时核对接点。"

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>结构与验收 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-limbs--references--结构与验收.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>结构与验收</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-limbs/references/%E7%BB%93%E6%9E%84%E4%B8%8E%E9%AA%8C%E6%94%B6.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-limbs/references/结构与验收.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">恢复基准</a><a href="#s2" class="l2">结构顺序</a><a href="#s3" class="l2">验收</a></details><div class="prose"><h2 id="s1">恢复基准<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>默认输出左右各五件，包括完整手臂、整腿、赤足、鞋靴和脚靴分开。每件都有带独立对象的 OBJ 和透明 SVG。--atlas 追加八个水平角共 80 幅。关节角决定姿势，yaw、pitch 只决定观察角。观察页可播放 16 个预设及屈肘循环。传入 --blender 时额外创建 V24 独立四肢骨架，需本机 Blender，开发时用 5.2 LTS。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node &quot;$s/scripts/build.mjs&quot; --out &quot;四肢骨架验证&quot; --blender &quot;$blender&quot;
+node &quot;$s/scripts/check.mjs&quot; --dir &quot;四肢骨架验证&quot;</code></pre></section>
+<p>$blender 取可执行文件路径。建骨后会在新进程中复开，核对 50 根控制骨、24 个独立网格、192 帧及循环端点。对照坐标和踝口误差分别小于 0.01 毫米。报告在 04_验证/动态检查/独立四肢.json。--pose 用于当前分件和观察页，骨架保留八组固定校正动作。要改变骨架演示，在输出副本的 制作/四肢取样/骨架数据.mjs 内改 arm 或 leg 的源姿势，保留同一顶点顺序，依次重建骨架数据、四肢工程.py，并在独立进程跑 检查/独立四肢.py。</p>
+<h2 id="s2">结构顺序<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>起点是同一套实测手臂、双手、脚和腿截面。arm-mesh.mjs 跨腕细分一次，再按源面组分离。whole-arm.mjs 在两根定长骨上分布翻掌。先测手掌尺寸和指缝，再看腕根。肘窝出现凹坑时固定骨长，检查 flexion.mjs 中角平分面内侧的挤压和前臂肌腹转向。外侧鼓包优先检查截面和姿势校正，勿盲加球体。</li>
+<li>leg-pose.mjs 用髋踝轴和膝向做双骨求解。leg.mjs 让踝轴和脚靴同步，鞋筒上沿随胫骨。legModel 的 shin、foot、shoe 是分件，mask 仅为靴口遮挡。足踝同圈固定编号。发现赤足悬空时先校准鞋底高度、足弓和地面，避免只隐藏靴子。</li>
+<li>回到矢量画面用 vector.mjs 做可见性裁剪。finish.mjs 设平涂、指甲和遮挡线。结构窗的观察灯不进入角色 SVG。曲线简化后要检查指尖、腘窝、鞋跟和深屈时的负空间。</li>
+</ul>
+<h2 id="s3">验收<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>check.mjs 从原始 V24 提取的六组独立几何及线稿摘要比对，又对双侧腕踝做 612 次采样，检查实际输出文件、纯矢量、脚靴数量和重算结果。姿态覆盖合法并不保证无穿插。对高难度动作另看伸展、深屈、旋前、旋后、抬腿、负重和回落，重点检查手与服装、靴口与胫骨、肩袖与颈侧。自定义画稿不应拿原版哈希充当自身验收。原版不通过时检查数据版本、模板依赖、Node 版本，保留旧基准定位差异。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-limbs--references--检索指南.html"><small>上一章</small>四肢与鞋靴 · 检索指南</a><a href="../read/svg-live2d-skin-wash--references--基准说明.html"><small>下一章</small>基准说明</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">恢复基准</a><a href="#s2" class="l2">结构顺序</a><a href="#s3" class="l2">验收</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

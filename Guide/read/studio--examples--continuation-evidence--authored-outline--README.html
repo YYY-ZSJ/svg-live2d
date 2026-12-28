@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>借用原稿填色轮廓核对断开的描边 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--authored-outline--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>借用原稿填色轮廓核对断开的描边</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/authored-outline/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/authored-outline/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">预登记的整图结果</a><a href="#s2" class="l2">完整角色的制作与回放</a><a href="#s3" class="l2">复现</a></details><div class="prose"><p>Studio 的「检查遮挡下的原生笔触」中，勾选「核对现有色片的轮廓」，保持前件和后方路径为空，运行整幅检查。程序找出画在端点前方的图形，逐笔移除源描边，确认两端都对可见画面有贡献。对于邻近的原生填色，程序检查两端可见墨线是否沿同一条 SVG 子路径，是否有一致的走向和法向偏移，以及连接是否只穿过一段实心前件。色片几何与贡献是原稿事实，遮蔽的墨线仍是推测。多个轮廓解释冲突时，工程保留候选。</p>
+<p>当一段三次曲线对所测轮廓的误差超过 1.25 分析像素时，连接可保存带源对象、子路径和误差的分段几何。「结构分析与局部确认」可以查看源件，预览并确认两段发纹、另选控制轴及共同运动的填色。确认这段几何与确认该驱动哪块颜料是两个可追踪的操作。<a class="asset" href="../../Studio/source/studio/authored_outline_pairs.py" download title="保存随包原件">算法与测量</a> · <span class="external" title="外部资料，网址见原文">原生路径与子路径规范</span></p>
+<h2 id="s1">预登记的整图结果<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>固定整幅原稿、前件、相机、可见描边与运动，A 为前件加切向配对，B 加入已有填色的边界证据。表中依次是正确、误配、漏配。每位作者另跑完整未加测试遮挡的原画。B 在五张原画上均为 0 误配。冻结门槛为每位作者召回至少 80%，已接受配对中错误不超过 8%。每个被测前件、所有失败和条件可在原始结果中复查。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/protocol.json">冻结协议<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/development/scores.json">开发角色<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/development/scores.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/holdout/scores.json">新作者首测<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/holdout/scores.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>作者与作品</th>
+  <th>A</th>
+  <th>B</th>
+  <th>B 达到该作者门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>JZA，四处遮挡</td>
+  <td>8 / 2 / 5</td>
+  <td>8 / 2 / 5</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>OpenMoji，三处</td>
+  <td>1 / 0 / 2</td>
+  <td>3 / 0 / 0</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>sammo241《annie》，三处</td>
+  <td>2 / 1 / 1</td>
+  <td>2 / 1 / 1</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>ftolosa，一处</td>
+  <td>1 / 0 / 0</td>
+  <td>1 / 0 / 0</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>juliovivian13，首次检查，三处</td>
+  <td>四次查询均因其他位置含滤镜中止，三处全漏</td>
+  <td>3 / 0 / 0</td>
+  <td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenMoji 第二处保留两条描边，单独移除橙色原件后，程序失去这条轮廓证据。仍能从切向提出正确的两端，但与隐藏原线的双向最远距离由 3.99 增至 7.07 像素。Julio 三处的对应距离依次为 0.30、0.37、0.36 像素，其中第一、三处的几何依据是复合色片 <code>path618</code>。完整原始描边只参与样本制备和评分。</p>
+<h2 id="s2">完整角色的制作与回放<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>测试从真实 Studio 的整图扫描开始。操作者按原稿复核一对发纹，并因闭合或回折的控制中线各指定一次静止驱动轴。动作保持 ±14° 和 2 秒。每个绑定版本检查 49 个含首尾的姿态和三次倒序跳帧。两幅完整作品在静止姿态与原稿逐通道相同，实心前件保持相同像素，循环接点及倒序跳转一致。下面是相同极限姿态中新增的越界墨迹像素。容许距离来自原稿描边宽度，各自固定。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>完整作品</th>
+  <th>+14° 单独驱动描边 → 共同填色</th>
+  <th>−14° 单独驱动描边 → 共同填色</th>
+  <th>改源描边颜色，重新打开后静止与 +14° 的差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>OpenMoji</td>
+  <td>1,272 → 538</td>
+  <td>3,170 → 408</td>
+  <td>8,915 像素</td>
+</tr>
+<tr>
+  <td>Julio</td>
+  <td>5,664 → 184</td>
+  <td>9,381 → 413</td>
+  <td>31,972 像素</td>
+</tr>
+</tbody>
+</table></div>
+<p>Julio 的首次材质检查因眼部滤镜中止。局部测量现保留其他原画对象，临时隐藏目标并改变其黑白着色，检查缺少它时的实际画面差异及其经过合成后的可见贡献。四个候选进入逐件测量，源填色 <code>path612</code> 的两端边界支持为 20.5% 和 87.4%，只提供局部轮廓依据的 <code>path618</code> 为 1.2% 和 1.3%。系统保留了这两个候选，操作者最终确认 <code>path612</code>。源画、候选、人工选择与绑定随工程保存，旧候选在版本变化后会被拒绝。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/initial-rejection.json">原失败<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/initial-rejection.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/measurement.json">逐件贡献<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/measurement.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/editor.json">编辑器操作<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/editor.json</code></span></p>
+<p><strong>Julio 的完整发型仍有材质错位。</strong> 实际回放中，发际线出现两道边，头顶在一个极限姿态出现白隙。复合色片 <code>path618</code> 仍在原位。分别隐藏它，核对发生可见颜色变化的像素，其中在 +14° 与 −14° 新落在移动色片 <code>path612</code> 不透明轮廓外的有 17,659、10,562 个。这是整块复合色片的相对运动指标，里面也可能包含原设计的跨界细节。两段源墨线的外缘达标，完整发型仍需拆清复合色片中发纹、阴影与其他子路径的运动归属。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/other-paint.json">其他色片的实际贡献<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/other-paint.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/poses.png">完整姿态对照<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/poses.png</code></span></p>
+<p>OpenMoji 的橙色色块由测量建议，操作者确认。两张工程均实际改过一段源笔触的颜色，验证了撤销重做、重新打开及继续播放。剩余越界仍计入结果。此实验覆盖原生分层 SVG，完整作品上的人工遮挡有原始描边可评分，真实照片和扁平位图的自动恢复另有未通过记录。操作由测试驱动实际界面执行，尚无真人修正时间。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/openmoji/after.svgrig.json">OpenMoji 工程<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/openmoji/after.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/openmoji/poses.png">姿态对照<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/openmoji/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/openmoji/replay.mp4">回放<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/openmoji/replay.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/openmoji/playback.json">逐帧指标<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/openmoji/playback.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/after.svgrig.json">Julio 工程<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/after.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/poses.png">姿态对照<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/replay.mp4">回放<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/replay.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/authored-outline/replay/julio/playback.json">逐帧指标<small>原文路径</small><code>studio/examples/continuation-evidence/authored-outline/replay/julio/playback.json</code></span></p>
+<h2 id="s3">复现<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录运行，使用新的结果目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_authored_outline_pairs.py ./轮廓结果/开发
+python -B -X utf8 studio/verify_authored_outline_pairs.py ./轮廓结果/独立 --holdout
+python -B -X utf8 studio/test_authored_outline_editor.py ./轮廓结果/制作 --author openmoji --video
+python -B -X utf8 studio/test_authored_outline_editor.py ./轮廓结果/制作 --author julio --video
+node studio/cli.mjs serve studio/examples/continuation-evidence/authored-outline/replay/julio/after.svgrig.json 0
+node studio/cli.mjs native-pairs 角色.svgrig.json ./整图候选.json --whole --authored-outlines --pixel-size 864</code></pre></section>
+<p>服务结构化查询为 <code>structure.nativePairs</code>，使用 <code>whole: true</code>、<code>authoredOutlines: true</code>。将响应中的 <code>automatic</code> 送入 <code>structure.nativePairImport</code> 即可在结构面板复核。OpenMoji 15.1.0 原作与此目录对应改编按 CC BY-SA 4.0 发布。Julio 原作来自 Openclipart，适用 CC0。测试改编包含分段描边、局部前件、绑定与渲染。<a href="studio--examples--continuation-evidence--native-pairs--README.html#top">OpenMoji 来源及署名</a> · <span class="external" title="外部资料，网址见原文">Julio 作者原作</span> · <span class="external" title="外部资料，网址见原文">Openclipart 许可</span></p>
+</div><footer class="prevnext"><a href="../read/studio--examples--continuation-evidence--README.html"><small>上一章</small>被手挡住的两段发丝能否接对</a><a href="../read/studio--examples--continuation-evidence--authored-outline--compound--README.html"><small>下一章</small>把发色的一个原生轮廓接入既有动画</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">预登记的整图结果</a><a href="#s2" class="l2">完整角色的制作与回放</a><a href="#s3" class="l2">复现</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

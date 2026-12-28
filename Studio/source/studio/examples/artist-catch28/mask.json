@@ -1,0 +1,38 @@
+{
+  "revision": 2,
+  "separate": [{"id":"path3133","newId":"faceInk","segments":[23,45],"space":"svg","join":[246,236,247,226],"back":[240,224,240,237]}],
+  "paint": [{"id":"faceInk","style":{"fill":"#000"}}],
+  "ops": [
+    {"op":"reorder","id":"path3957","before":"faceInk"},
+    {"op":"reorder","id":"path3967","before":"faceInk"},
+    {"op":"reorder","id":"path3977","before":"faceInk"},
+    {"op":"reorder","id":"path3127","before":"path3135"},
+    {"op":"reorder","id":"path3129","before":"path3135"},
+    {"op":"reorder","id":"path3131","before":"path3135"},
+    {"op":"create","id":"honey","tag":"g","attrs":{"transform":"translate(6.6510695 111.2196)"},"parent":"layer1","before":"chestInk"},
+    {
+      "op": "create",
+      "id": "amber",
+      "tag": "path",
+      "attrs": {
+        "d": "M569 131Q589 116 604 126C619 132 617 152 614 181Q608 136 569 131Z M640 180Q648 146 664 144Q682 140 689 166Q672 138 640 180Z",
+        "fill": "#ffad44"
+      },
+      "parent": "honey"
+    },
+    {
+      "op": "create",
+      "id": "goldRim",
+      "tag": "path",
+      "attrs": {"d":"M573 128Q606 113 615 144Q599 121 573 128Z M645 166Q661 131 680 150Q663 145 645 166Z","fill":"#fff4a0"},
+      "parent": "honey"
+    },
+    {
+      "op": "create",
+      "id": "dew",
+      "tag": "path",
+      "attrs": {"d":"M605 151Q611 153 610 165Q607 157 605 151Z M661 155Q660 163 653 164Q654 158 661 155Z","fill":"#ffcf65"},
+      "parent": "honey"
+    }
+  ]
+}

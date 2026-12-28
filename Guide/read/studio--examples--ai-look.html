@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把转头和闭眼接进水晶精灵 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-look.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把转头和闭眼接进水晶精灵</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-look.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-look.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">先核对开合的正负方向</a><a href="#s2" class="l2">确认输出要保留的内容</a><a href="#s3" class="l2">交付主轴混合后的动作</a><a href="#s4" class="l2">调用成本</a></details><div class="prose"><p>把一段含非匀速转头、眼睑开合和事件的<a class="asset" href="../../Studio/source/studio/examples/ai-look.motion3.json" target="_blank" rel="noopener">原创动作</a>接到现有<a class="asset" href="../../Studio/source/studio/examples/crystal.svgrig.json" target="_blank" rel="noopener">水晶精灵</a>。先按名称找缺失的对应关系，确认哪一帧闭眼，再判断交付要用单张表情、可播放的参数动作，还是包含多份可读文件的迁移包。</p>
+<p>在仓库根目录打开 PowerShell。使用空目录，重跑时换一个新名字。参数和文件迁移只需要 Node，图片校样使用 Studio 现有的 Python 和 Chromium 环境。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory -Path .out/next/look-lab/demo -Force | Out-Null
+Push-Location .out/next/look-lab/demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+Copy-Item -LiteralPath ../../../../studio/examples/crystal.svgrig.json -Destination actor.json
+Copy-Item -LiteralPath ../../../../studio/examples/ai-look.motion3.json -Destination take.motion3.json
+node $cli asset help motion3 import
+node $cli asset plan actor.json take.motion3.json issues
+node $cli asset actor.json params blink</code></pre></section>
+<h2 id="s1">先核对开合的正负方向<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>默认预演能建立片段，<code>ready:true</code>，同时有一条提示。转头参数 <code>ParamAngleX</code> 已命中 <code>yaw</code>。第二条 <code>Openness</code> 是原动作的开眼量，1 表示睁眼。原画的 <code>blink</code> 表示闭合量，1 表示闭眼。只按同名或相同数值范围匹配会丢掉眨眼或把方向写反。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$map = &#x27;{&quot;id&quot;:&quot;look&quot;,&quot;layer&quot;:&quot;shot&quot;,&quot;start&quot;:1.4,&quot;map&quot;:{&quot;Openness&quot;:{&quot;target&quot;:&quot;blink&quot;,&quot;source&quot;:[0,1],&quot;invert&quot;:true}},&quot;requireClean&quot;:true}&#x27;
+$map | node $cli asset plan actor.json take.motion3.json --stdin params
+$map | node $cli asset import actor.json take.motion3.json edit.json --stdin
+&#x27;{&quot;times&quot;:[1.8,2,2.2],&quot;params&quot;:[&quot;yaw&quot;,&quot;blink&quot;]}&#x27; | node $cli ai edit.json sample -
+&#x27;{&quot;times&quot;:[1.8,2,2.2],&quot;region&quot;:[0,0,256,256]}&#x27; | node $cli ai edit.json see - --brief --compare actor.json --sheet look.png</code></pre></section>
+<p>检查 <code>gain:-1</code> 和 <code>origin:1</code>，两者共同表示闭合量等于 1 减开眼量。动作在 1.4 秒进入主轴。片段内 0.6 秒对应主轴 2 秒，闭眼时工程的 <code>yaw</code> 是 15 度，<code>blink</code> 是 1。检查 <code>look.png</code> 中间一格与左右两格的眼睑及转头。原有控制键仍在主轴，导入只增加可编辑的 <code>look</code> 片段和 <code>shot</code> 层。</p>
+<h2 id="s2">确认输出要保留的内容<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$still = &#x27;{&quot;id&quot;:&quot;look&quot;,&quot;time&quot;:0.6,&quot;requireClean&quot;:true}&#x27;
+$still | node $cli asset plan-export edit.json exp3 --stdin issues
+$still | node $cli asset plan-export edit.json exp3 --stdin params Openness</code></pre></section>
+<p><code>exp3</code> 预计会保留一个静态姿态。这里只设了两条曲线和一个事件，因此有三条提示。原始开眼量恢复到 0。若交付要求保留转头过程和事件，改用 <code>motion3</code>。如果实际只需静态表情，复核提示后可明确省略 <code>requireClean</code> 再写入 <code>.exp3.json</code>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$strict = &#x27;{&quot;requireClean&quot;:true}&#x27;
+$strict | node $cli asset plan-export edit.json motion3 --stdin clips
+$strict | node $cli asset export edit.json auto look.motion3.json --stdin
+node $cli asset look.motion3.json clips
+node $cli asset plan-export edit.json zip issues
+node $cli asset plan-export edit.json zip clips look
+node $cli asset export edit.json auto actions.zip
+node $cli asset import actor.json actions.zip reopened.json
+node $cli asset reopened.json clips look</code></pre></section>
+<p>这份 ZIP 预演会提示显示信息 cdi3 只能保存 ID、名称和分组。Studio 另外保存迁移映射与可迁移的范围。此处确认只交换参数动作和辅助资料，接受该项说明后写包。回读到原角色，核对 <code>look</code> 仍有两条轨和一次 <code>look</code> 事件。ZIP 保留片段，主轴层的排布和 SVG 仍应从原生工程继续编辑。</p>
+<h2 id="s3">交付主轴混合后的动作<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>只需要写出最终参数和文本事件时，用<a href="studio--examples--ai-mixed.html#top">直接导出混合动作</a>的 <code>bake:true</code>。下面的手工流程适合还想在工程里单独编辑烘焙片段的场景。</p>
+<p>只要原主轴直接参数键，可以在导出选项里写 <code>main:true</code>。这次还要叠上刚才的转头。先检查 <code>shot</code> 层有没有被遗漏，再查事件实际落在哪一秒。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;main&quot;:true,&quot;requireClean&quot;:true}&#x27; | node $cli asset plan-export edit.json motion3 --stdin issues
+node $cli asset edit.json events look</code></pre></section>
+<p>预演提示 <code>shot</code> 尚未合入主轴直轨。事件本身的 <code>time</code> 是片段内的 0.6 秒，<code>first</code> 是主轴首次触发的 2 秒。用原生 <code>motion-bake</code> 将四个通道采到新片段。烘焙只采曲线，用 <code>motion-event</code> 保留本例的一次文本标记。若动作重复或反向播放，请按实际需要确认其他触发时刻。<code>first</code> 只代表首次命中。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;motion-bake&quot;,&quot;id&quot;:&quot;mix&quot;,&quot;channels&quot;:[&quot;yaw&quot;,&quot;pitch&quot;,&quot;roll&quot;,&quot;blink&quot;],&quot;fps&quot;:120,&quot;tolerance&quot;:0.001,&quot;protectChanges&quot;:true},{&quot;op&quot;:&quot;motion-event&quot;,&quot;clip&quot;:&quot;mix&quot;,&quot;id&quot;:&quot;look&quot;,&quot;time&quot;:2}]}&#x27; | node $cli ai edit.json do - --brief --out baked.json
+&#x27;{&quot;id&quot;:&quot;mix&quot;,&quot;requireClean&quot;:true}&#x27; | node $cli asset export baked.json auto mixed.motion3.json --stdin
+node $cli asset mixed.motion3.json events look
+Pop-Location</code></pre></section>
+<p>输出 <code>mixed.motion3.json</code> 是这四个原生参数名下的单次混合片段。不要把它与保留原动作开眼量的 <code>look.motion3.json</code> 混用。参数应匹配目标角色的名称和数值范围。烘焙的 <code>tolerance</code> 用于精简采样键。在独立 330 Hz 的 1321 个时刻复核，本例实际峰差约为转头 0.002112 度、俯仰 0.000765 度、侧倾 0.000746 度、闭眼 0.000743。数值仅覆盖本例和取样时刻。</p>
+<p><a class="asset" href="../../Studio/source/studio/test_interop_asset_motion.mjs" download title="保存随包原件">自动化验证</a>对两条原轨在片段内 241 个时刻各自取样，核对事件，检查一次撤销后主轴恢复。<a class="asset" href="../../Studio/source/studio/test_interop_asset_cli.py" download title="保存随包原件">命令行测试</a>覆盖严格模式拒写、标准输入和 500 条失败中的定向查询。动作概念参考 <span class="external" title="外部资料，网址见原文">Live2D SDK 动作说明</span>。上述过程只用 Studio 处理可读 JSON，未检验专有模型、专有工程或官方运行时。</p>
+<h2 id="s4">调用成本<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-preview.json" target="_blank" rel="noopener">22 次真实调用和逐项回执</a> 包含首次映射不完整、静态表情三条损失、迁移包显示信息提示、未合入的混合层和修正后导出。命令加请求合计 2394 字节、613 token，短回执合计 3838 字节、1224 token。最长一条回执 378 字节。混合动作文件本身 49433 字节，全程通过路径传递。文本使用 o200k_base 计数，源文件和校样图片另计。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-local-repair.html"><small>上一章</small>改一个表情，守住前后画面</a><a href="../read/studio--examples--ai-mixed.html"><small>下一章</small>水晶精灵 · 导出实际播放的转头、闭眼和事件</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先核对开合的正负方向</a><a href="#s2" class="l2">确认输出要保留的内容</a><a href="#s3" class="l2">交付主轴混合后的动作</a><a href="#s4" class="l2">调用成本</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

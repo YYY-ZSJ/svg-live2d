@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Live2D · 双手与接腕"
+  short_description: "按参考量掌宽和厚度，独立调整五指翻掌与接腕，回读手势并检查穿插"
+  default_prompt: "使用 $svg-live2d-hands 量取目标角色的手掌和肘腕，建立可编辑双手，在指定姿势、侧掌和握拳之间检查指尖、腕线和朝向。"

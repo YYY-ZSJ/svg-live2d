@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>被手挡住的两段发丝能否接对 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>被手挡住的两段发丝能否接对</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">局部制作与回放</a></details><div class="prose"><p>新增以手指间的可见空隙排除错连的对照。在事先冻结的独立作者 JZA 上，96 像素内从 7 对 4 错变为 7 对 2 错，仍漏 6 对。<a href="studio--examples--continuation-evidence--jza-holdout--README.html#top">输入、四组评分、真实工程与回放</a></p>
+<p>现有 SVG 可能已经画好手后的笔触。Studio 现在能沿源路径的独立子路径测量被遮弧段，并让整笔随同一条曲线运动。完整源笔触和真实剪断版本保留各自的验收结果。<a href="studio--examples--continuation-evidence--native--README.html#top">原生笔触与显露对照</a></p>
+<p>从 paulliu 的原作选取八条连续笔触，用开发角色的真实手形作三种遮挡，再加一个窄条对照。匹配器只看到匿名可见线段、遮挡 alpha 和视窗。各端使用同样的灰色，避免沿笔触颜色直接找回原路径 ID。作者画的隐藏采样单独保存，评分前未提供给两种方法。手形的位置由实验指定，原画和作者已参与研发。这个实验测的是给出可见线段之后的配对能力。原图到可见发丝的识别还需独立评估。<a href="studio--examples--hair-fork-evidence--README.html#top">原始笔触及 CC0 来源</a> · <a href="studio--examples--hair-hand-evidence--README.html#top">手形出处</a> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/protocol.json">输入及计分预登记<small>原文路径</small><code>studio/examples/continuation-evidence/protocol.json</code></span></p>
+<p>从提交 <code>eef77b08ad547201aa1f94b54b5f69045eb5283f</code> 的独立归档运行。距离基线取同一遮挡边缘附近最近的空闲端点。已有方向与顺序方法比较可行的完整配对和放弃配对的代价。新增候选保留两端局部代价接近最优、仍待消歧的配对。距离、方向与画色是轮廓分组的可观察依据。遮挡下的实际笔触在一般单张立绘里依然未知。<span class="external" title="外部资料，网址见原文">轮廓分组的统计研究</span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>遮挡条件</th>
+  <th class="numeric">作者真实配对</th>
+  <th>最近端点，正确 / 错接 / 漏接</th>
+  <th>顺序法自动接受</th>
+  <th>自动加待选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>窄条</td>
+  <td class="numeric">5</td>
+  <td>3 / 2 / 2</td>
+  <td>5 / 0 / 0</td>
+  <td>5 / 0 / 0</td>
+</tr>
+<tr>
+  <td>手偏左</td>
+  <td class="numeric">1</td>
+  <td>1 / 4 / 0</td>
+  <td>0 / 1 / 1</td>
+  <td>1 / 2 / 0</td>
+</tr>
+<tr>
+  <td>手偏右</td>
+  <td class="numeric">1</td>
+  <td>0 / 1 / 1</td>
+  <td>0 / 0 / 1</td>
+  <td>0 / 0 / 1</td>
+</tr>
+<tr>
+  <td>手偏下</td>
+  <td class="numeric">0</td>
+  <td>0 / 1 / 0</td>
+  <td>0 / 0 / 0</td>
+  <td>0 / 0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>自动接受的 6 个连接里有 5 个正确，对 7 个真实连接的召回为 71.4%。保留其他可行配对后，显示的 8 个候选中有 6 个正确。所有正确配对中，推测三次曲线和隐藏原画采样的双向 Hausdorff 距离为 0.026–0.103 个分析像素。错误和漏接保留在分母。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/first-pass/scores.json">逐配对结果<small>原文路径</small><code>studio/examples/continuation-evidence/first-pass/scores.json</code></span></p>
+<h2 id="s1">局部制作与回放<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>打开“结构分析与局部确认”。选择候选，可在原图上查看两段实线、推测的虚线和共用同一端点的其他配对。选发根侧，预览，再“确认并绑定两段”。两张可编辑绘片沿同一条静止曲线弯曲，各自在原绘序显示。撤回会一起移走此决定生成的曲线和材质连接，撤销能恢复。两个相斥的候选不能同时确认。算法漏掉的连线可通过“从可见端点补建续线”，在原图点选两个端点、记录依据，再单独确认。测试中，手偏右的漏接用作者保留的真值辅助选择，计入人工条件。另一次结构分析后仍可查阅和撤回这项决定。</p>
+<p>按预登记选择的窄条实例在 500 × 400、±14°、24 fps 下检查 49 帧和三次倒跳。两片共用网格逐点一致，两端姿态下，第一片分别有 326/322 个像素改变超过 8/255，第二片有 159/160 个。固定前件相差 0，静止画面与输入原 SVG 相差 0。单独将被剪去的原笔触加回比较页，至少一帧仍有 4 个像素相差超过 8/255。隐藏曲线控制运动，工程保留原可见笔触，新增色料应走显露检查及补全流程。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/first-pass/reviewed.svgrig.json">可编辑工程<small>原文路径</small><code>studio/examples/continuation-evidence/first-pass/reviewed.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/first-pass/reviewed.mp4">两秒视频<small>原文路径</small><code>studio/examples/continuation-evidence/first-pass/reviewed.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/first-pass/poses.png">两端近景<small>原文路径</small><code>studio/examples/continuation-evidence/first-pass/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/first-pass/checks.json">重开、撤回及逐帧验证<small>原文路径</small><code>studio/examples/continuation-evidence/first-pass/checks.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/prepare_continuation_cases.py ./重建输入
+python -B -X utf8 studio/score_hair_continuations.py ./续线评分
+python -B -X utf8 studio/test_continuation_play.py ./续线回放
+node --test studio/test_continuation_history.mjs
+node studio/cli.mjs pack ./续线回放/reviewed.svgrig.json ./续线编辑器.html editor
+node studio/cli.mjs export-media ./续线回放/reviewed.svgrig.json ./续线.mp4 --width 500 --height 400 --fps 24</code></pre></section>
+<p>在候选工程副本上可执行同一组命令。命令端还可以通过 <code>structure.addContinuation</code> 提供 <code>ends</code>、判断依据 <code>note</code>，可选 <code>handles</code> 指定两枚原稿坐标控制柄。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>Copy-Item studio/examples/continuation-evidence/first-pass/candidates.svgrig.json ./续线练习.json
+&#x27;{&quot;op&quot;:&quot;batch&quot;,&quot;commands&quot;:[{&quot;op&quot;:&quot;structure.connection&quot;,&quot;id&quot;:&quot;hair/7cf9d088c483e3707834bb17&quot;,&quot;status&quot;:&quot;confirmed&quot;,&quot;note&quot;:&quot;已核对两个可见端点&quot;},{&quot;op&quot;:&quot;structure.bindConnection&quot;,&quot;id&quot;:&quot;hair/7cf9d088c483e3707834bb17&quot;,&quot;root&quot;:&quot;part&quot;,&quot;parameter&quot;:&quot;swing&quot;}]}&#x27; | node studio/cli.mjs apply ./续线练习.json -</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--contact-evidence--README.html"><small>上一章</small>肩带夹点与交叉腿的动作归属</a><a href="../read/studio--examples--continuation-evidence--authored-outline--README.html"><small>下一章</small>借用原稿填色轮廓核对断开的描边</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">局部制作与回放</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

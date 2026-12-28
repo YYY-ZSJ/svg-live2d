@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>在角色上编辑原生裁剪边界 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--posed-edit-evidence--clip-instances--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>在角色上编辑原生裁剪边界</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/posed-edit-evidence/clip-instances/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/posed-edit-evidence/clip-instances/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><div class="prose"><p>暂停 Studio，打开“显示控制点”，选择“定位裁剪边界”，再点画面中露出的着色区域。也可以按住 Alt 点击。候选按鼠标到当前姿态下路径边缘的屏幕距离排列。拖动端点或切线柄并松开，生成一条普通源路径编辑记录。多个着色对象引用同一条路径时，所有引用处都会显示这次源图修改。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>原稿与局部</th>
+  <th>普通点选</th>
+  <th>裁剪源</th>
+  <th class="numeric">真实鼠标拖到目标后的屏幕误差</th>
+  <th>每个登记姿态中变化超过 2/255 的像素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>《Girl in Kimono》活动末珠，1.5 秒</td>
+  <td>黑色填色 <code>native-path-25</code></td>
+  <td><code>tassel-backing</code>，由 <code>use</code> 引入</td>
+  <td class="numeric">0.000006 CSS px</td>
+  <td>20、20、21、20</td>
+</tr>
+<tr>
+  <td>j4p4n《Full Standing Kid》头部着色组</td>
+  <td><code>path4644</code></td>
+  <td>变换组 <code>g4650</code> 使用的 <code>path4618</code></td>
+  <td class="numeric">0.000036 CSS px</td>
+  <td>1,922、1,922、1,922、1,922</td>
+</tr>
+<tr>
+  <td>一个归一化裁剪被两件不同尺寸图形共用</td>
+  <td><code>second</code></td>
+  <td>带缩放的 <code>source</code>，置于旋转父组</td>
+  <td class="numeric">0.000008 CSS px</td>
+  <td>370、370、370、370</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二幅原稿在此交互改动前独立登记，两幅角色此前均参与过本项目其他研究。每个案例实际选择、拖动、撤销、重做、保存并关闭，重开的编辑器和独立播放器在四个登记姿态逐像素一致。归一化对照还对两个大小不同的着色对象分别沿四条边向内、外采样，与 Chromium 的原生点击对象和屏幕 RGB 核对。裁剪根自身的平移作用在接收对象的用户坐标中，子路径的平移受对象包围盒缩放；实验中主舞台曾把根平移也放大，独立像素检查发现了该偏差。<span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/clip-instances/protocol.json">预登记与源文件摘要<small>原文路径</small><code>studio/examples/posed-edit-evidence/clip-instances/protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/clip-instances/results.json">逐案结果和边缘采样<small>原文路径</small><code>studio/examples/posed-edit-evidence/clip-instances/results.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/clip-instances/tassel-backing-edited.png">和服修改后<small>原文路径</small><code>studio/examples/posed-edit-evidence/clip-instances/tassel-backing-edited.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/posed-edit-evidence/clip-instances/path4618-edited.png">男孩修改后<small>原文路径</small><code>studio/examples/posed-edit-evidence/clip-instances/path4618-edited.png</code></span> · <span class="external" title="外部资料，网址见原文">W3C 裁剪坐标</span></p>
+<p>Codex 与界面使用相同选区。双窗口测试检查切换引用对象、清除裁剪选区和实时读回，单独切换实例只更新工作区选区版本。裁剪支持原生 <code>clipPath</code> 中的直接路径，以及直接引用一个可编辑路径的 <code>use</code>。舞台按实际生效的 CSS 裁剪解析。退化包围盒、三维矩阵和非零 CSS 变换原点会提示回到原稿画布。</p>
+<section class="code"><header><span>js</span><button type="button" class="copy">复制代码</button></header><pre><code>const contours = studio.clipContours(&#x27;native-path-25&#x27;)
+const {source, owner, member} = contours.find(c =&gt; c.source === &#x27;tassel-backing&#x27;)
+await studio.dispatch({op:&#x27;selection.set&#x27;, ids:[source], point:0, clipInstance:{owner, member}})</code></pre></section>
+<p>从仓库根目录复现。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_clip_instance_edit.py --evidence studio/examples/posed-edit-evidence/clip-instances
+python -B -X utf8 studio/test_nested_posed_handles.py -v
+python -B -X utf8 studio/test_stage_mesh_picking.py -v
+node --test studio/test_vector_selection.mjs</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--posed-edit-evidence--README.html"><small>上一章</small>弯曲姿态中的舞台节点</a><a href="../read/studio--examples--profile-view--README.html"><small>下一章</small>银铃信使的额外视角</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

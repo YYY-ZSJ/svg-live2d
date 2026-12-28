@@ -1,0 +1,70 @@
+{
+  "cases": {
+    "4.2.22": {
+      "normal": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "onlyTranslation": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "noScale": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "noScaleOrReflection": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "noRotationOrReflection": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      }
+    },
+    "4.2.121": {
+      "normal": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "onlyTranslation": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "noScale": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "noScaleOrReflection": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      },
+      "noRotationOrReflection": {
+        "samples": 504,
+        "max": 0.000003025574670800779
+      }
+    }
+  },
+  "test": "node interop-reader-axes.mjs /path/to/spine-core.js",
+  "scope": "Generated setup transforms with two field spellings, four mirror combinations and re-export. No textures.",
+  "browser": {
+    "boneMatrixMax": 0.000001221004225726574,
+    "meshSurfaceMax": 0.000003106809925980145,
+    "palmOriginMax": 0.0000034271949032624847,
+    "materialSamples": 24,
+    "materialMaxChannel": 1,
+    "firstMotionChangedPixels": 38234,
+    "restVsOriginalMaxRGB": 0,
+    "editorPlayerTimelineSamples": 7,
+    "editorPlayerAndLoopMaxRGB": 0,
+    "uiUndoRedoAndReopen": true,
+    "reflectedTipDragError": 0.0006022191722287829,
+    "tipDragByMode": {
+      "normal": 0.0006022191722287829,
+      "direction": 0.0004441887791486201,
+      "directionUpright": 0.0004441887791486201,
+      "worldStretch": 0.0003472563542020993
+    },
+    "browser": "159.0.8154.113"
+  }
+}

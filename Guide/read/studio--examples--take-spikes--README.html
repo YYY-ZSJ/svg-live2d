@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只修一次反眨 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--take-spikes--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只修一次反眨</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/take-spikes/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/take-spikes/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 6</summary><a href="#s1" class="l2">准备可复开的录制工程</a><a href="#s2" class="l2">从候选回看原动作</a><a href="#s3" class="l2">试算一次，保存一次</a><a href="#s4" class="l2">换回同参数角色</a><a href="#s5" class="l2">十分钟复跑记录</a><a href="#s6" class="l2">同一录制整段反放</a></details><div class="prose"><blockquote>
+<p>长录制里有一次闭眼时左眼突然睁开。只修这一帧，保留同时的转头、另一只眼、口型和前后键。复开再播，再给同参数角色一份动作。</p>
+</blockquote>
+<p>用<a class="asset" href="../../Studio/source/studio/examples/face-plan.svg" target="_blank" rel="noopener">巡夜猫原图</a>的双眼独立绑定和<a class="asset" href="../../Studio/source/studio/examples/take-spikes/prepare.mjs" download title="保存随包原件">合成录制</a>复跑。录制从非零时刻开始，按毫秒时钟模拟 30 Hz 采样，包含一次刻意的右眼节拍和一处本次不改的口型瞬降。全程不需要相机、麦克风或网络。</p>
+<h2 id="s1">准备可复开的录制工程<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 7 执行。生成器只建新目录。已有回编工程及对应录制时，直接从下一节筛查。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$studio = (Resolve-Path studio).Path
+node &quot;$studio/examples/take-spikes/prepare.mjs&quot; demo-take
+Push-Location demo-take
+node &quot;$studio/cli.mjs&quot; face-plan &quot;$studio/examples/face-plan.svg&quot; eyes.json cat.json
+node &quot;$studio/cli.mjs&quot; ai cat.json take capture.json &#x27;{&quot;brief&quot;:true}&#x27;
+node &quot;$studio/cli.mjs&quot; ai cat.json do &#x27;{&quot;timeline&quot;:{&quot;reset&quot;:true,&quot;duration&quot;:600,&quot;loop&quot;:false},&quot;performance&quot;:{&quot;recording&quot;:{&quot;file&quot;:&quot;capture.json&quot;}}}&#x27; --out base.json --brief</code></pre></section>
+<p>场记显示跟踪持续有效，没有采样空档。从第零秒回编整段，<code>duration</code> 直接取场记原值。闭眼统计把两侧合并，左眼错帧时右眼仍闭着，所以这一段看起来连续。</p>
+<h2 id="s2">从候选回看原动作<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node &quot;$studio/cli.mjs&quot; ai base.json take capture.json &#x27;{&quot;spikes&quot;:0.5,&quot;limit&quot;:3,&quot;brief&quot;:true}&#x27;
+$points = &#x27;{&quot;times&quot;:[367.533,374.967,375,375.033,378.4],&quot;params&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;yaw&quot;,&quot;open&quot;],&quot;digits&quot;:6}&#x27;
+node &quot;$studio/cli.mjs&quot; ai base.json sample $points</code></pre></section>
+<p><code>spikes:0.5</code> 筛出与左右相邻样本各相差至少半个参数量程的单帧峰或谷。思路参考 <span class="external" title="外部资料，网址见原文">SciPy 对相邻峰差的定义</span>。Studio 还按参数量程归一，循环参数按短弧比较。平台、多帧漂移和缓慢卡顿需要另看局部采样。</p>
+<ul>
+<li><code>count</code> 按通道和时刻计数。以两侧较小的相对差值降序排列，默认保留前两条，<code>limit</code> 可选 1 到 8。只关心口型时可改查 <code>{&quot;spikes&quot;:0.5,&quot;channels&quot;:[&quot;open&quot;],&quot;from&quot;:378,&quot;to&quot;:379,&quot;brief&quot;:true}</code>。</li>
+<li><code>values</code> 是前、中、后三个实测值，<code>anchors</code> 是前后相邻样本的原始相对秒数。三点都须在选区内且不跨 <code>gap</code>。记录了跟踪状态时要求三点都为 <code>tracked</code>，旧录制仍可按数值查找。</li>
+<li><strong>候选需要复核，筛查本身不会改键。</strong> 375 秒左眼是 1 → 0 → 1，右眼始终为 1，转头持续变化。仅处理这一处。367.533 秒右眼的 0.94 是有意动作。378.4 秒的口型 0.02 留给另一轮处理。</li>
+<li>候选按录制首帧计秒，修补按主轴计秒。本例两者重合，锚点直接原样填写。若整段从零开始等速反放，录制长度为 D，锚点为 a、b，则主轴取 D − b 至 D − a。遇到裁切、移位或混合层，先核对实际时钟和 <code>sample</code>，避免改错位置。</li>
+</ul>
+<h2 id="s3">试算一次，保存一次<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$fix = &#x27;{&quot;performance&quot;:{&quot;repair&quot;:{&quot;from&quot;:374.967,&quot;to&quot;:375.033,&quot;channels&quot;:[&quot;blinkL&quot;]}},&quot;expect&quot;:[{&quot;at&quot;:375,&quot;values&quot;:{&quot;blinkL&quot;:1,&quot;blinkR&quot;:1,&quot;yaw&quot;:0.673177,&quot;open&quot;:0.793891}},{&quot;at&quot;:367.533,&quot;values&quot;:{&quot;blinkR&quot;:0.94}},{&quot;at&quot;:378.4,&quot;values&quot;:{&quot;open&quot;:0.02}}]}&#x27;
+node &quot;$studio/cli.mjs&quot; ai base.json do $fix --brief
+node &quot;$studio/cli.mjs&quot; ai base.json do $fix --out fixed.json --brief
+node &quot;$studio/cli.mjs&quot; ai fixed.json take capture.json &#x27;{&quot;check&quot;:{},&quot;brief&quot;:true}&#x27;
+node &quot;$studio/cli.mjs&quot; ai fixed.json sample $points</code></pre></section>
+<p><code>check</code> 核对原录制片段，<code>sample</code> 回读叠加修补层后的主轴。保留 <code>fixed.json</code> 的完整历史。重开后撤销一次即可只移除两键修补层和对应片段。</p>
+<h2 id="s4">换回同参数角色<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node &quot;$studio/cli.mjs&quot; ai fixed.json motion --out share.motion.json
+node &quot;$studio/cli.mjs&quot; ai cat.json do &#x27;{&quot;timeline&quot;:{&quot;reset&quot;:true,&quot;fromKeys&quot;:true},&quot;keys&quot;:{&quot;from&quot;:&quot;share.motion.json&quot;}}&#x27; --out restored.json --brief
+node &quot;$studio/cli.mjs&quot; ai restored.json sample $points
+node &quot;$studio/examples/take-spikes/verify.mjs&quot;
+Pop-Location</code></pre></section>
+<p>动作只含驱动前的参数、时长与循环设定。接收工程的参数含义和范围应一致。<a class="asset" href="../../Studio/source/studio/examples/take-spikes/verify.mjs" download title="保存随包原件">独立检查</a>读取保存的文件，逐键比较，核对每个采样、帧间中点和修补边界的相邻可表示时刻，再执行撤销、重做。另可运行 <code>node --test studio/test_take_spikes.mjs</code> 检查不规则帧距、反向眼睛、转角跨界和反放短片。</p>
+<h2 id="s5">十分钟复跑记录<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p><a class="asset" href="../../Studio/source/studio/examples/take-spikes/evidence.json" target="_blank" rel="noopener">逐次命令和计量</a>保留初次探索、正式复跑和一次故意误选的对照。18,001 帧共 8 轨。原场记有 301 段闭眼。修补前后核对原片段 144,008 个参数采样，误差为零。共享动作保留 7 轨的全部原键，左眼轨仅少了 375 秒的一键，总键数从 112,461 变为 112,460。重开核对 36,005 个时刻，8 轨的最大绝对差为零。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>环节</th>
+  <th class="numeric">调用</th>
+  <th class="numeric">输入词元</th>
+  <th class="numeric">输出词元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>建头像、查场记和回编</td>
+  <td class="numeric">3</td>
+  <td class="numeric">99</td>
+  <td class="numeric">257</td>
+</tr>
+<tr>
+  <td>定位、回看、试算、保存及两次复查</td>
+  <td class="numeric">6</td>
+  <td class="numeric">407</td>
+  <td class="numeric">507</td>
+</tr>
+<tr>
+  <td>另存动作、重载和回看</td>
+  <td class="numeric">3</td>
+  <td class="numeric">127</td>
+  <td class="numeric">235</td>
+</tr>
+<tr>
+  <td>独立误选对照，拒写</td>
+  <td class="numeric">1</td>
+  <td class="numeric">122</td>
+  <td class="numeric">65</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>verify_cli_cost.py --tokens</code> 按 <code>o200k_base</code> 统计命令参数与实际回执。录制和工程只传路径，准备脚本和独立检查另计。原录制 3,832,037 字节，本机分词为 1,653,730 个词元。筛查三条候选的那次调用只用 34 个输入词元和 143 个输出词元。</p>
+<p>误选对照在同一修补中加入 <code>yaw</code> 与 <code>open</code>，保留全部预期值。转头会从 0.673177 附近变成 0.671711，<code>expect[0].values.yaw</code> 指出问题，未写文件。另一次整段反放对照中，修补时刻正确换算到主轴 225 秒。初次导出时整段反放触发 65,534 个采样点的烘焙上限，这一结果单独保留在记录的 <code>reverse</code> 字段中。</p>
+<h2 id="s6">同一录制整段反放<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>继续使用上面的 <code>base.json</code>，只在副本中改变播放方向。先看主轴，修补时沿用 600 − 375.033 和 600 − 374.967 的完整浮点结果。屏幕显示的秒数可以取整，切口保留原精度。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>Push-Location demo-take
+node &quot;$studio/cli.mjs&quot; ai base.json do &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;motion-layer&quot;,&quot;id&quot;:&quot;take&quot;,&quot;rate&quot;:-1,&quot;offset&quot;:600}],&quot;expect&quot;:[{&quot;at&quot;:225,&quot;values&quot;:{&quot;blinkL&quot;:0,&quot;blinkR&quot;:1}}]}&#x27; --out back.json --brief
+$backPoints = &#x27;{&quot;times&quot;:[221.6,224.967,225,225.033,232.467],&quot;params&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;yaw&quot;,&quot;open&quot;],&quot;digits&quot;:6}&#x27;
+node &quot;$studio/cli.mjs&quot; ai back.json sample $backPoints
+$backFix = &#x27;{&quot;performance&quot;:{&quot;repair&quot;:{&quot;from&quot;:224.96699999999998,&quot;to&quot;:225.03300000000002,&quot;channels&quot;:[&quot;blinkL&quot;]}},&quot;expect&quot;:[{&quot;at&quot;:225,&quot;values&quot;:{&quot;blinkL&quot;:1,&quot;blinkR&quot;:1,&quot;yaw&quot;:0.673177,&quot;open&quot;:0.793891}},{&quot;at&quot;:232.467,&quot;values&quot;:{&quot;blinkR&quot;:0.94}},{&quot;at&quot;:221.6,&quot;values&quot;:{&quot;open&quot;:0.02}}]}&#x27;
+node &quot;$studio/cli.mjs&quot; ai back.json do $backFix --brief
+node &quot;$studio/cli.mjs&quot; ai back.json do $backFix --out back-fixed.json --brief
+node &quot;$studio/cli.mjs&quot; ai back-fixed.json motion --out back.motion.json
+node &quot;$studio/cli.mjs&quot; ai cat.json do &#x27;{&quot;timeline&quot;:{&quot;reset&quot;:true,&quot;fromKeys&quot;:true},&quot;keys&quot;:{&quot;from&quot;:&quot;back.motion.json&quot;}}&#x27; --out back-restored.json --brief
+node &quot;$studio/cli.mjs&quot; ai back-restored.json sample $backPoints
+node &quot;$studio/examples/take-spikes/verify.mjs&quot; --reverse
+Pop-Location</code></pre></section>
+<p><a class="asset" href="../../Studio/source/studio/examples/take-spikes/evidence.json" target="_blank" rel="noopener">复验记录</a>的 <code>reverseRetest</code> 保留了这次成功的反放。7 次 CLI 调用共 504 个输入词元、517 个输出词元。重新打开动作后，核对每个反放键、帧间中点和原采样对应主轴时刻的两侧，共 72,001 个时刻，8 轨最大绝对差约 8.10 × 10⁻¹³。修补轨只少一个键，撤销与重做均通过。</p>
+<ul>
+<li><code>reversed:8</code> 表示 8 轨按原键反排并通过复核，计入 <code>baked</code>。<code>spliced:1</code> 指其中一轨还拼接了局部修补。线性修补只在原键或线性段上切入、切出，保留外侧的手调曲线。</li>
+<li>只对覆盖全段的原速反放层应用原键反排，要求全权重覆盖、无循环、无淡变和额外混合规则，参数使用双精度且不循环。时间方向翻转时，贝塞尔手柄换序并镜像，保持和立即跳转也互换。曲线约定可参考 <span class="external" title="外部资料，网址见原文">W3C 缓动函数</span>。</li>
+<li>反放时相邻的多个主轴时刻可能映射到同一个原键。导出检查这段区间的两端、相邻时刻和贝塞尔时间轴最慢处，必要时给孤立的阶跃值保留两个端点。单轨最多同时保留 65,534 个采样点。各轨逐条复核，<code>samples</code> 和 <code>checks</code> 按全片累加。</li>
+<li>不适用或超差时退回原有烘焙流程，超出预算仍拒写。额外对照只导出 <code>yaw</code> 并设 <code>tolerance:1e-15</code>，约 27.6 秒处误差达 9.09 × 10⁻¹⁴，回执提示超差且未写文件。该次另计 41 个输入词元、95 个输出词元。</li>
+</ul>
+<p>可运行 <code>node --test studio/test_motion_reverse.mjs</code> 复核原键、非整数时钟、阶跃、极陡手柄、接缝、事件损失提示和超预算拒写。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--sewn-elbow--README.html"><small>上一章</small>绣锦机械臂 · 双向缝袖与局部返修</a><a href="../read/studio--examples--transfer-seams--README.html"><small>下一章</small>把接星动作借给另一侧袖甲</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">准备可复开的录制工程</a><a href="#s2" class="l2">从候选回看原动作</a><a href="#s3" class="l2">试算一次，保存一次</a><a href="#s4" class="l2">换回同参数角色</a><a href="#s5" class="l2">十分钟复跑记录</a><a href="#s6" class="l2">同一录制整段反放</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

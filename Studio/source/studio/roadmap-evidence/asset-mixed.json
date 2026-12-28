@@ -1,0 +1,263 @@
+{
+  "title": "水晶精灵 · 直接交付主轴混合参数和事件，复查完整动作和局部选区",
+  "workflow": "examples/ai-mixed.md",
+  "method": "从仓库根目录下四级临时目录逐条调用 cli.mjs，分别按 UTF-8 字节、o200k_base 计数后求和。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，请求文件按原始字节，重复调用逐次计入。只计命令、请求和实际短回执。图片、输入资产、工程文件、脚本和额外的验收步骤另计。",
+  "totals": {
+    "calls": 13,
+    "commands": {
+      "bytes": 1040,
+      "tokens": 232
+    },
+    "requests": {
+      "bytes": 623,
+      "tokens": 227
+    },
+    "totalInput": {
+      "bytes": 1663,
+      "tokens": 459
+    },
+    "replies": {
+      "bytes": 2782,
+      "tokens": 982
+    },
+    "maxReplyBytes": 373
+  },
+  "columns": [
+    "stage",
+    "commandBytes",
+    "commandTokens",
+    "inputBytes",
+    "inputTokens",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "log": [
+    ["00-source", 91, 20, 129, 40, 169, 58],
+    ["01-loss", 82, 18, 35, 10, 163, 52],
+    ["02-proof", 75, 17, 35, 11, 327, 117],
+    ["03-write", 85, 19, 35, 11, 368, 127],
+    ["04-event", 67, 15, 0, 0, 103, 32],
+    ["05-read", 95, 20, 40, 11, 168, 53],
+    ["06-sheet", 101, 23, 68, 44, 129, 71],
+    ["07-range", 75, 17, 91, 32, 332, 121],
+    ["08-face", 85, 19, 91, 32, 373, 131],
+    ["09-eyes", 71, 16, 0, 0, 189, 54],
+    ["10-mark", 67, 15, 0, 0, 120, 39],
+    ["11-remap", 92, 20, 51, 16, 181, 59],
+    ["12-check", 54, 13, 48, 20, 160, 68]
+  ],
+  "comparison": {
+    "sourceBytes": 25087,
+    "manual": {
+      "calls": 3,
+      "input": {
+        "bytes": 445,
+        "tokens": 120
+      },
+      "replies": {
+        "bytes": 349,
+        "tokens": 110
+      }
+    },
+    "mixedExport": {
+      "calls": 1,
+      "input": {
+        "bytes": 120,
+        "tokens": 30
+      },
+      "replies": {
+        "bytes": 368,
+        "tokens": 127
+      }
+    },
+    "mixedWithPreview": {
+      "calls": 2,
+      "input": {
+        "bytes": 230,
+        "tokens": 58
+      },
+      "replies": {
+        "bytes": 695,
+        "tokens": 244
+      }
+    },
+    "note": "相同源工程。旧操作取 asset-preview 第 19 至 21 步，先找首次事件，再用 120 fps、0.001 精简阈值新建可编辑片段并导出。新操作 60 fps、0.001 回读阈值，保留循环和实际文本事件，不新建工程片段。两条路线目标相近，输出文件和回执内容不同。"
+  },
+  "directLoss": {
+    "topic": "issues",
+    "matched": 1,
+    "offset": 0,
+    "rows": [
+      {
+        "issue": "shot 混合层未合入主轴直轨"
+      }
+    ],
+    "format": "cubism-motion3",
+    "ready": false,
+    "bytes": 1343,
+    "issues": 1
+  },
+  "fullMotion": {
+    "format": "cubism-motion3",
+    "out": "full.motion3.json",
+    "bytes": 52298,
+    "verified": "cubism-motion3",
+    "id": "mixed",
+    "tracks": 4,
+    "bake": {
+      "from": 0,
+      "to": 4,
+      "fps": 60,
+      "loop": true,
+      "tolerance": 0.001,
+      "channels": 4,
+      "events": 1,
+      "samples": 2008,
+      "added": 77,
+      "firstError": 0.002162290547806478,
+      "maxError": 0.0009838371003390023,
+      "checks": 8029,
+      "channel": "yaw",
+      "time": 2.5635416666666666
+    },
+    "issues": 0
+  },
+  "fullEvent": {
+    "time": 2,
+    "value": "look"
+  },
+  "faceMotion": {
+    "format": "cubism-motion3",
+    "out": "face.motion3.json",
+    "bytes": 14476,
+    "verified": "cubism-motion3",
+    "id": "mixed",
+    "tracks": 3,
+    "bake": {
+      "from": 1.4,
+      "to": 2.6,
+      "fps": 60,
+      "loop": false,
+      "tolerance": 0.001,
+      "channels": 2,
+      "events": 1,
+      "samples": 656,
+      "added": 77,
+      "firstError": 0.0021622905478082544,
+      "maxError": 0.0009838371003390023,
+      "checks": 2621,
+      "channel": "yaw",
+      "time": 2.5635416666666666
+    },
+    "issues": 0
+  },
+  "faceEvent": {
+    "time": 0.6000000000000001,
+    "value": "look"
+  },
+  "faceSample": {
+    "revision": 2,
+    "columns": [
+      "seconds",
+      "yaw",
+      "blink"
+    ],
+    "rows": [
+      [
+        1.8,
+        10.966797761473044,
+        1.110223024625155e-15
+      ],
+      [
+        2,
+        15,
+        0.9999999999999994
+      ],
+      [
+        2.2,
+        10.358129354742486,
+        0
+      ]
+    ]
+  },
+  "validation": {
+    "tests": [
+      "test_bake_effects.mjs",
+      "test_interop_asset_bake.mjs",
+      "test_interop_asset_cli.py"
+    ],
+    "source": "水晶精灵主轴与转头层同时求值。以独立时钟将导出文件中的线性和阶跃段按原生量程计算，再与原主轴及实际重开工程的同一时刻对照。",
+    "independent": {
+      "full": {
+        "samples": 7502,
+        "tracks": 4,
+        "directCurveError": {
+          "yaw": 0.0009611499791173372,
+          "pitch": 0.0007645017388765267,
+          "roll": 0.0007468048890055812,
+          "blink": 0.0007458199919023745
+        },
+        "reopenedError": {
+          "yaw": 0.0009611499791173372,
+          "pitch": 0.0007645017388765267,
+          "roll": 0.0007468048890055812,
+          "blink": 0.0007458199919023745
+        },
+        "curveVsReopened": {
+          "yaw": 3.552713678800501e-15,
+          "pitch": 1.7763568394002505e-15,
+          "roll": 4.440892098500626e-16,
+          "blink": 1.1102230246251565e-16
+        }
+      },
+      "face": {
+        "samples": 3002,
+        "tracks": 3,
+        "directCurveError": {
+          "ParamAngleX": 0.000980410181316671,
+          "ParamEyeLOpen": 1.1102230246251565e-15,
+          "ParamEyeROpen": 1.1102230246251565e-15
+        },
+        "reopenedError": {
+          "yaw": 0.000980410181316671,
+          "blink": 1.1102230246251565e-15
+        },
+        "curveVsReopened": {
+          "yaw": 3.552713678800501e-15,
+          "blink": 1.1102230246251565e-16
+        }
+      }
+    },
+    "visual": {
+      "ok": true,
+      "region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "times": [
+        1.4,
+        1.45,
+        1.8,
+        1.9,
+        2,
+        2.1,
+        2.2,
+        2.55
+      ],
+      "pixels": [
+        0,
+        37,
+        34,
+        4,
+        3,
+        23,
+        16,
+        4
+      ],
+      "sheet": "replay.png"
+    },
+    "note": "画面比较按每个像素最大的预乘通道差至少 4 计数。仅核对列出的时刻及本机可读交换数据，未验收专有模型、工程和官方播放器。"
+  }
+}

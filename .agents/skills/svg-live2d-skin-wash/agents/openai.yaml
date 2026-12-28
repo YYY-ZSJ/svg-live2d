@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Live2D · 关节与肤色"
+  short_description: "局部着色表现骨点与肌肉，用两点对位迁移不同肤色、姿态和朝向"
+  default_prompt: "使用 $svg-live2d-skin-wash 保留原有几何和线条，按目标肤色和骨点局部加色，在镜像、屈伸及衣物遮挡时检查留白。"

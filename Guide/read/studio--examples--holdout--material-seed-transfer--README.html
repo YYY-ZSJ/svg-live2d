@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>四处局部确认后的可见材质归属 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--material-seed-transfer--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>四处局部确认后的可见材质归属</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/material-seed-transfer/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/material-seed-transfer/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">冻结后的首次评分</a><a href="#s2" class="l3">布结和舞鞋的实际回放</a></details><div class="prose"><p>这项独立实验检验一个具体操作。给完整角色标出四处材质后，Studio 能否把归属传到此前未确认的原生 SVG 绘片。两位画师的作品、原生绘片、标注像素和动作在预测前登记。登记者是 Codex，只查看了静止原稿、取样颜色和可见绘片 ID。人工作业时长与隐藏表面真值均未知。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/freeze.json">登记文件<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/freeze.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>作者与原画</th>
+  <th class="numeric">整图硬标点</th>
+  <th class="numeric">有可见绘片的硬标点</th>
+  <th class="numeric">四个种子以外的原生绘片</th>
+  <th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>salvor《Ballerina》</td>
+  <td class="numeric">80</td>
+  <td class="numeric">75</td>
+  <td class="numeric">55 点，19 个绘片</td>
+  <td>腰侧布结绕固定端摆动 ±6°。<span class="external" title="外部资料，网址见原文">作者原作</span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/salvor/original.png">原图<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/salvor/original.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/salvor/reference.json">标注<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/salvor/reference.json</code></span></td>
+</tr>
+<tr>
+  <td>hotta《A Girl Dancing》</td>
+  <td class="numeric">91</td>
+  <td class="numeric">91</td>
+  <td class="numeric">67 点，43 个绘片</td>
+  <td>下方舞鞋绕踝摆动 ±6°。<span class="external" title="外部资料，网址见原文">作者原作</span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/hotta/original.png">原图<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/hotta/original.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/hotta/reference.json">标注<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/hotta/reference.json</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>两份原稿均由作者在 Openclipart 发布，随本目录保留原字节。按仓库作者、作品号、文件历史和原稿指纹核查过来源。模型预训练所见作品未知。作者已在仓库其他实验中出现的候选在选样时排除。两位舞者采用不同的姿势、画法和原生结构，分别有 33 和 624 个可绘制对象。<span class="external" title="外部资料，网址见原文">作品许可</span></p>
+<p>同一源件有时跨越多个可见表面。salvor 的 <code>path2999</code> 同时构成粉色脸部和露出的颈、胸。hotta 的 <code>dp_path002</code> 黑线在已登记点中出现在发丝、眼部和裙面纹样。另有九个共享边、抗锯齿或归属不清的点另存。相机固定原画视框、白底、长边 640 像素。全部标点、可见覆盖和四个种子以外的原生绘片都有独立计数，salvor 有五个白背景标点位于所有绘片外。</p>
+<p>在仓库根目录运行以下命令，可以从原 SVG 离线重渲染，核对输入指纹、每个标点及种子命中的源件、动作拾取和分母。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/holdout/material-blind-5/verify_inputs.py --registry studio/examples/holdout/material-seed-transfer/freeze.json --render</code></pre></section>
+<h2 id="s1">冻结后的首次评分<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>两位作者共 171 个硬标点。扣掉四个直接确认绘片所覆盖的 20 和 24 个点，余下 127 个点。salvor 有五个原画透明背景点按原协议计为拒判。下表数量依次表示正确 / 错判 / 拒判。全部建议都进入评分。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/algorithm.json">事前算法、分母与阈值<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/algorithm.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/first-pass/summary.json">逐条件汇总<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/first-pass/summary.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th>salvor，60 点</th>
+  <th>hotta，67 点</th>
+  <th>按作者等权的正确 / 错判 / 拒判</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>全自动初始归属</td>
+  <td>20 / 8 / 32</td>
+  <td>24 / 11 / 32</td>
+  <td>34.58% / 14.88% / 50.55%</td>
+</tr>
+<tr>
+  <td>四处确认、只改所点绘片</td>
+  <td>20 / 8 / 32</td>
+  <td>24 / 11 / 32</td>
+  <td>34.58% / 14.88% / 50.55%</td>
+</tr>
+<tr>
+  <td>四处确认、邻近画色传播</td>
+  <td>28 / 7 / 25</td>
+  <td>23 / 22 / 22</td>
+  <td>40.50% / 22.25% / 37.25%</td>
+</tr>
+<tr>
+  <td>四处确认、画色与视觉上下文</td>
+  <td>27 / 8 / 25</td>
+  <td>29 / 11 / 27</td>
+  <td>44.14% / 14.88% / 40.98%</td>
+</tr>
+</tbody>
+</table></div>
+<p>局部确认的预定门槛为正确至少 85%、错判至多 5%，本次未通过。salvor 单用画色比上下文多答对一个点，少错一个。hotta 的上下文避免了画色法的部分衣肤误传，仍把九个衣物点归为饰品。含直接确认点的四种分数、每条建议和每个标点都在单人记录中。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/first-pass/salvor.json">salvor<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/first-pass/salvor.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/first-pass/hotta.json">hotta<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/first-pass/hotta.json</code></span></p>
+<p>原生绘片本身也能跨材质。事后按已知标签对每件取多数，在<strong>有源件的已标点上</strong>可算出“每件只给一个类别”的上界。salvor 是 71/75，同一脸颈绘片上有五个脸点和四个身体皮肤点。hotta 是 89/91，一条黑色复合路径上各有一个头发、脸和衣料点。其余错判不能由这项表示限制解释。隐藏面未提供独立真值。</p>
+<h3 id="s2">布结和舞鞋的实际回放<a href="#s2" class="hash" aria-label="本节链接">#</a></h3>
+<p>保持同一张原画、相机、转角 ±6°、24 fps，每个条件采样 49 个时刻。salvor 的人工参照为布结 <code>path3037</code>。全自动条件没有选件；旧画色法选对件、转轴有偏差；上下文法选到另一件 <code>path2993</code>。三个条件相对人工参照，局部通道差大于 8/255 的像素数峰值分别为 1,534、1,919、1,779。hotta 的参照是舞鞋 <code>dp_path131</code>，三个条件都选中 <code>dp_path511</code>，局部峰值均为 1,043 像素。所有条件的循环首尾最大 RGB 差均为 0。新方法两个动作均未自动绑定到登记的目标件。真人修正用时尚未采集。<span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/first-pass/salvor/motion.png">salvor 相同动作对照<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/first-pass/salvor/motion.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/material-seed-transfer/first-pass/hotta/motion.png">hotta 相同动作对照<small>原文路径</small><code>studio/examples/holdout/material-seed-transfer/first-pass/hotta/motion.png</code></span></p>
+<p>要复现首次成绩，请使用 <code>e0a2532</code> 的源码和已登记权重。如下命令的输出目录可以自由指定。两位作者自本次评分后进入回归集。<a href="docs--结构验收.html#top">产品验收条件</a></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_seed_transfer.py studio/examples/holdout/material-seed-transfer ./material-seed-first-pass --protocol studio/examples/holdout/material-seed-transfer/algorithm.json</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--material-blind-5b--first-pass--README.html"><small>上一章</small>第二组五位作者的首次回放</a><a href="../read/studio--examples--holdout--material-seed-transfer--mixed-surface--point-review--README.html"><small>下一章</small>在一条原生路径上确认不同材质</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">冻结后的首次评分</a><a href="#s2" class="l3">布结和舞鞋的实际回放</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

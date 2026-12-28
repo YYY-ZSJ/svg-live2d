@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>从影片上的一个像素定位到演员和动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--scene-pick.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>从影片上的一个像素定位到演员和动作</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/scene-pick.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/scene-pick.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 8</summary><a href="#s1" class="l2">先找第 88 帧的三个位置</a><a href="#s2" class="l2">只改这个演员的局部帧</a><a href="#s3" class="l2">同一个像素可能对应两幕</a><a href="#s4" class="l2">比较演员对一个像素的影响</a><a href="#s5" class="l2">时间、坐标与分页</a><a href="#s6" class="l2">只给第二幕换宝石、调绶带</a><a href="#s7" class="l3">继续改同一出场，保留两次撤销</a><a href="#s8" class="l3">已在独立角色工程完成改稿，装回同一演员</a></details><div class="prose"><p>在 <code>studio</code> 目录打开 PowerShell 7。前三节复用<a class="asset" href="../../Studio/source/studio/examples/scene-plan.json" target="_blank" rel="noopener">微光分场计划</a>，只生成两个新工程。原片和调整版请选尚未使用的文件名。</p>
+<h2 id="s1">先找第 88 帧的三个位置<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node cli.mjs scene-plan examples/scene-plan.json reply.scene.json
+&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:88,&quot;pixels&quot;:[1280,720],&quot;points&quot;:[[888,360],[291,360],[8,9]]}}}&#x27; | node cli.mjs scene-plan -</code></pre></section>
+<p><code>focus.passes</code> 给出当前幕和幕内帧，<code>focus.samples</code> 顺序与输入相同。第 88 帧是第二幕“回应”的第 40 帧。帧号、幕索引和演员索引都从 0 算起。第一个点的返回值可直接用来定位角色和动作。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>画面像素</th>
+  <th>几何候选</th>
+  <th>角色原画坐标</th>
+  <th>角色时钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>[888,360]</td>
+  <td>幕 1、演员 1、模型 b</td>
+  <td>[389.404762,365.595238]</td>
+  <td>主轴 1.666667 秒，叠加片段 dialogue 1.466667 秒</td>
+</tr>
+<tr>
+  <td>[291,360]</td>
+  <td>幕 1、演员 0、模型 a</td>
+  <td>[128.25,128.25]</td>
+  <td>主轴 1.666667 秒</td>
+</tr>
+<tr>
+  <td>[8,9]</td>
+  <td>无</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一个像素取中心 [888.5,360.5]。演员中心在 [889,360]，缩放为 0.84。模型 b 的画布是 [34,45,712,640]，中心为 [390,365]。因此像素对应的原画位置为 [390 − 0.5/0.84, 365 + 0.5/0.84]。有相机推移、旋转或演员镜像时，命令先逆转镜头，再逆转演员变换，并保留角色画布的起点偏移。</p>
+<p><strong>几何结果只说明角色画布覆盖了取样点。</strong> 透明留白、遮罩、其他演员、背景和字幕都可能改变最终画面。需要定位绘片时，在 <code>pick</code> 内加 <code>&quot;hit&quot;:true</code>，读取各候选的 <code>hit.state</code>、<code>hit.target</code>、<code>hit.skin</code> 等，由单角色姿态命中逻辑进一步核对。几何模式不启动浏览器。单角色命中也不能证明该角色贡献了成片像素的全部颜色。</p>
+<h2 id="s2">只改这个演员的局部帧<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>取第一个候选的 <code>shot</code>、<code>actor</code> 和 <code>local</code> 作为编辑位置。这里把该帧的横坐标从 889 改为 895，仍在同一个成片像素取样。第一条只试算，第二条另存，第三条重开复核。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$edit = &#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:1,&quot;frame&quot;:40,&quot;x&quot;:895}],&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:88,&quot;pixels&quot;:[1280,720],&quot;points&quot;:[[888,360]]}}}&#x27;
+$edit | node cli.mjs scene-plan -
+$edit | node cli.mjs scene-plan - adjusted.scene.json
+&#x27;{&quot;source&quot;:&quot;adjusted.scene.json&quot;,&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:88,&quot;pixels&quot;:[1280,720],&quot;points&quot;:[[888,360]]}}}&#x27; | node cli.mjs scene-plan -</code></pre></section>
+<p>试算、保存和重开的 <code>focus</code> 完全相同。角色原画横坐标变为 382.261905，和改前相差 6/0.84。这个操作写入角色变换键，前后插值也会随之更新。若要改镜头，用 <code>passes</code> 中同一幕的 <code>local</code>，并省略 <code>actor</code>。可追加 <code>--sheet 新图.png</code> 查看该绝对帧。</p>
+<h2 id="s3">同一个像素可能对应两幕<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;reply.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;transition&quot;:{&quot;kind&quot;:&quot;dissolve&quot;,&quot;frames&quot;:12}}],&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:42,&quot;pixels&quot;:[1280,720],&quot;points&quot;:[[640,360]]}}}&#x27; | node cli.mjs scene-plan -</code></pre></section>
+<p>新幕从绝对第 36 帧开始。第 42 帧在新幕中为第 6 帧，在旧幕中为第 42 帧。两幕的合成权重分别为 13/24 和 11/24。改用 <code>wipe-left</code> 或 <code>wipe-right</code> 时，取样只保留像素所属一侧。每幕横向裁切范围为左闭右开区间 <code>[left,right)</code>。</p>
+<h2 id="s4">比较演员对一个像素的影响<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p>目标是让琥珀走进林间时，耳内映上暖光，第一幕和第三幕仍保持原样。从离线作品选的「月下会合」下载分场工程，另存为 <code>film.scene.json</code>。以下在源码的 <code>studio</code> 目录执行，便携包中为 <code>Studio/source/studio</code>。示范用 PowerShell 7。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$look = &#x27;{&quot;source&quot;:&quot;film.scene.json&quot;,&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:90,&quot;pixels&quot;:[1280,720],&quot;points&quot;:[[372,452]],&quot;hit&quot;:true,&quot;impact&quot;:true}}}&#x27;
+$look | node cli.mjs scene-plan - --sheet before.png</code></pre></section>
+<p><code>hit</code> 查角色局部，<code>impact</code> 用成片合成器先画原帧，再依次移除候选演员重画。同一位演员对应多个取样点时只多画一帧。原帧返回 8 位直通道 <code>rgba</code>。每个候选的 <code>delta</code> 是移除后预乘 RGB 与 Alpha 四个通道中最大绝对差，取整到 0–255。颜色相同、被遮挡或低于量化精度都可能得到零。数值不可相加，也不能据此断言一条曲线贡献了全部变化。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>同一点的取样结果</th>
+  <th>演员</th>
+  <th>角色局部命中</th>
+  <th class="numeric">移除前后最大色差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第二幕第 6 帧</td>
+  <td>1 / 0</td>
+  <td>head 子路径 1，耳内</td>
+  <td class="numeric">71</td>
+</tr>
+<tr>
+  <td>第一幕第 90 帧</td>
+  <td>0 / 0</td>
+  <td>head 子路径 2，毛色</td>
+  <td class="numeric">91</td>
+</tr>
+</tbody>
+</table></div>
+<p>两幕共用模型 m1，原始修订号为 1。目标是第二幕，选择第一行，即使它的色差更小。根据回执的 <code>unnamed</code> 命名并改色。本批角色修改只指向一个输出模型时，可在查点的同时用 <code>--model</code> 取出该模型最近的可撤销工程。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$edit = &#x27;{&quot;source&quot;:&quot;film.scene.json&quot;,&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:90,&quot;pixels&quot;:[1280,720],&quot;points&quot;:[[372,452]],&quot;hit&quot;:true,&quot;impact&quot;:true}},&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;model&quot;:&quot;m1&quot;,&quot;fork&quot;:&quot;lantern&quot;,&quot;do&quot;:{&quot;revision&quot;:1,&quot;identify&quot;:[{&quot;parent&quot;:&quot;head&quot;,&quot;at&quot;:[1],&quot;tag&quot;:&quot;path&quot;,&quot;id&quot;:&quot;lantern&quot;}],&quot;paint&quot;:[{&quot;id&quot;:&quot;lantern&quot;,&quot;attrs&quot;:{&quot;fill&quot;:&quot;#ffbd69&quot;}}]}}]}&#x27;
+$edit | node cli.mjs scene-plan - --sheet proof.png
+$edit | node cli.mjs scene-plan - warm.scene.json --model lantern.json
+$look.Replace(&#x27;film.scene.json&#x27;,&#x27;warm.scene.json&#x27;) | node cli.mjs scene-plan - --sheet after.png
+node cli.mjs undo lantern.json
+node cli.mjs redo lantern.json</code></pre></section>
+<p>试算和重开校样字节一致，取样颜色由 [240,113,74,255] 变为 [246,158,91,255]。192 帧中只改变第 84–146 帧，均在第二幕第 84–151 帧以内。余下 129 张 PNG、混音 WAV 与编码后 AAC 逐字节相同。独立角色的撤销和重做只改 <code>lantern.json</code>。6 次调用实测输入 397、输出 1,870 个词元。<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-impact.json" target="_blank" rel="noopener">计量与成片指纹</a></p>
+<p>默认比较白底 MP4 编码前的原生画面，画幅来自工程。缩略图点击会映射到原画幅上包含该点的像素。画外返回 <code>rgba:null</code>。需要对齐透明影片时可设 <code>&quot;impact&quot;:{&quot;transparent&quot;:true,&quot;supersample&quot;:2}</code>，倍率可选 1、2、4，校样使用相同设置。字幕、背景、前景、镜头和转场参与比较。仅测本页几何候选，画布外的光晕与其他页的演员不会因此自动加入。压缩后的视频还可能有色差。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 -m unittest test_scene_impact</code></pre></section>
+<h2 id="s5">时间、坐标与分页<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>frame</code> 可填绝对帧号，也可填 <code>[12,&quot;24000/1001&quot;]</code>。用 <code>at</code> 或 <code>time</code> 输入影片秒数时，取该时刻正在显示的一帧。三种输入只选一个，片尾时刻不计入。返回的 <code>absolute</code> 和 <code>at</code> 是成片帧号及该帧起始秒数。</li>
+<li><code>points</code> 接受 1 至 24 个点。给出 <code>pixels:[宽,高]</code> 时，输入从零开始的整数像素，按完整画面宽高还原中心，先去除截图中的黑边和界面。省略 <code>pixels</code> 则填影片自身的连续画布坐标。<code>stage</code> 代表换算后的影片位置，候选里的 <code>point</code> 已在角色画布空间。</li>
+<li><code>state</code> 为 <code>outside</code> 表示画外，<code>empty</code> 表示没有符合几何条件的演员，<code>candidates</code> 表示有候选。先列新幕，再列旧幕，每幕从前排到后排。各点默认最多返回 4 项，<code>total</code> 给出候选总数。可用 <code>limit</code> 指定 1 至 8 项，将 <code>next</code> 作为下次的 <code>cursor</code>。分页值对本次所有点生效。</li>
+<li>多个点重复命中同一演员时可加 <code>detail:&quot;table&quot;</code>。按 <code>cols</code> 解读 <code>rows</code>，每行的 <code>picks</code> 按 <code>pickCols</code> 解读，<code>ref</code> 指向 <code>actors</code> 的零起序号。</li>
+<li><code>weight</code> 是转场、相机透明度、演员透明度的乘积。完全透明的镜头和演员会跳过。该数值不代表绘片透明度或命中概率。</li>
+<li><code>mode</code> 为 <code>master</code> 或 <code>overlay</code> 时，<code>time</code> 是该演员当前主轴的秒数。为 <code>clip</code> 时，演员正在独立播放所选片段，<code>time</code> 指该片段的时间轴。叠加时 <code>clipTime</code> 会计入片段偏移、倒放和循环，窗口外省略该值并返回 <code>clipWeight:0</code>。其他生效的主轴动作层可在 <code>layers</code> 里查看，最多返回末四项。</li>
+<li>需要复用单模型取点时，使用演员当前装配的模型、<code>at:time</code> 和角色画布中的 <code>points:[point]</code>。独立动作或叠加实例可能与原始角色工程的主轴不同，此时优先使用分场 <code>hit:true</code>。</li>
+</ul>
+<p>上面六次几何命令共输入 1,039 字节、308 个 token，输出 4,172 字节、1,458 个 token。示例工程约 2.1 MB，整个流程无需读取工程正文。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-pick.json" target="_blank" rel="noopener">几何验收和计量记录</a>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test --test-concurrency=1 test_scene_pick.mjs</code></pre></section>
+<h2 id="s6">只给第二幕换宝石、调绶带<a href="#s6" class="hash" aria-label="本节链接">#</a></h2>
+<p>以下另用<a class="asset" href="../../Studio/source/studio/examples/ai-latch.svgrig.json" target="_blank" rel="noopener">绶带扣</a>建立两幕，让同一个角色 a 出场两次。先在第 36 帧定位，取第二幕的第 12 帧。<code>scene-plan</code> 省略所有输出参数就只试算。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;width&quot;:240,&quot;height&quot;:190,&quot;models&quot;:{&quot;a&quot;:&quot;examples/ai-latch.svgrig.json&quot;},&quot;shots&quot;:[{&quot;frames&quot;:24,&quot;actors&quot;:[{&quot;model&quot;:&quot;a&quot;,&quot;scale&quot;:1}]},{&quot;frames&quot;:24,&quot;actors&quot;:[{&quot;model&quot;:&quot;a&quot;,&quot;scale&quot;:1}]}]}&#x27; | node cli.mjs scene-plan - ribbon.scene.json
+&#x27;{&quot;source&quot;:&quot;ribbon.scene.json&quot;,&quot;focus&quot;:{&quot;pick&quot;:{&quot;frame&quot;:36,&quot;pixels&quot;:[240,190],&quot;points&quot;:[[172,89]]}}}&#x27; | node cli.mjs scene-plan -
+&#x27;{&quot;source&quot;:&quot;ribbon.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;frame&quot;:12}}&#x27; | node cli.mjs scene-plan - --model a.json
+$gem = &#x27;{&quot;ids&quot;:[&quot;gem&quot;],&quot;detail&quot;:true}&#x27;
+$force = &#x27;{&quot;kind&quot;:&quot;constraints&quot;,&quot;ids&quot;:[&quot;drag.end&quot;],&quot;select&quot;:[&quot;forceX&quot;,&quot;forceY&quot;,&quot;space&quot;]}&#x27;
+node cli.mjs ai a.json find $gem
+node cli.mjs ai a.json find $force</code></pre></section>
+<p>候选的原画位置是 [172.5,89.5]，演员主轴为 0.5 秒。示例已知宝石叫 <code>gem</code>，末节摆链叫 <code>drag.end</code>。第一轮查询得到宝石填色 <code>#fff2d5</code>、骨空间外力 [−248,90]、修订号 0。未知稿可先用 <code>hit:true</code> 查绘片，再用 <code>--model</code> 提取角色查控制器。</p>
+<p>把候选的 <code>shot</code>、<code>actor</code> 和 <code>model</code> 填进同一条编辑，<code>fork</code> 填尚未使用的模型 ID。这里仅将第二幕的这次出场分离为 <code>night</code>。第一条试算，第二条同时另存影片和带撤销记录的独立角色，第三条从新影片重开角色，再查这两处。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$branch = &#x27;{&quot;source&quot;:&quot;ribbon.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;model&quot;:&quot;a&quot;,&quot;fork&quot;:&quot;night&quot;,&quot;do&quot;:{&quot;revision&quot;:0,&quot;paint&quot;:[{&quot;id&quot;:&quot;gem&quot;,&quot;attrs&quot;:{&quot;fill&quot;:&quot;#33ddff&quot;}}],&quot;adjust&quot;:{&quot;kind&quot;:&quot;constraints&quot;,&quot;ids&quot;:[&quot;drag.end&quot;],&quot;set&quot;:{&quot;forceX&quot;:-1450}}}}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;frame&quot;:12}}&#x27;
+$branch | node cli.mjs scene-plan -
+$branch | node cli.mjs scene-plan - retouch.scene.json --model night.json
+&#x27;{&quot;source&quot;:&quot;retouch.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;frame&quot;:12}}&#x27; | node cli.mjs scene-plan - --model again.json
+node cli.mjs ai again.json find $gem
+node cli.mjs ai again.json find $force</code></pre></section>
+<p><code>forks</code> 返回来源模型、目标模型和修订号 0 → 1。重开后填色是 <code>#33ddff</code>，骨空间外力是 [−1450,90]。此次改动作用于该演员整段出场，<code>focus.frame</code> 仅指定复核时刻。原生播放器在两幕各比对 24 帧，第一幕末骨矩阵逐帧相同，第二幕末骨的原点和两轴端点最大位移为 1.35835 个原画单位，出现在幕内第 6 帧。</p>
+<ul>
+<li><code>shot</code> 和 <code>actor</code> 必填。重名时用序号。建议同时提供来源 <code>model</code> 和 <code>do.revision</code>，选错角色或版本过期会在写入前报错。不要同批用 <code>models.a</code> 全局替换原角色。</li>
+<li><code>do</code> 接受角色编辑的内联请求，共用参数校验和试算。需读取外部文件的制作步骤请在独立角色中执行。若操作会写入影片无法保存的角色字段，或删除当前演员正在使用的片段，整批拒绝。</li>
+<li><code>--model</code> 需要 <code>focus:{shot,actor}</code>。独立工程保留角色库的原动作层和声音附件。演员的片段选择和临时叠加时钟保留在影片。上面的 <code>night.json</code> 能一次撤回两项修改，后来从影片提取的 <code>again.json</code> 保留修订号，撤销历史重新开始。</li>
+</ul>
+<h3 id="s7">继续改同一出场，保留两次撤销<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p>独立角色继续用当前 <code>model</code> 和新修订号就能原位试算，仍须另存成片工程。指定 <code>resume</code> 读取上次 <code>--model</code> 的工程并核对版本与实际内容。计划文件里的路径相对计划，标准输入的路径相对当前目录。以下一条同时改外力、保留上一版历史、另存成片和角色。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;retouch.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;model&quot;:&quot;night&quot;,&quot;resume&quot;:&quot;night.json&quot;,&quot;do&quot;:{&quot;revision&quot;:1,&quot;adjust&quot;:{&quot;kind&quot;:&quot;constraints&quot;,&quot;ids&quot;:[&quot;drag.end&quot;],&quot;set&quot;:{&quot;forceX&quot;:-735}}}}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;frame&quot;:12}}&#x27; | node cli.mjs scene-plan - revised.scene.json --model revised.json</code></pre></section>
+<p><code>revisions</code> 给出 <code>night</code> 的 1 → 2，模型总数保持两个。重开 <code>revised.json</code> 撤销一次回到青色宝石和 −1450，再撤销一次回到分离前。省略 <code>resume</code> 时影片仍保留版本号，角色仅能撤回本次操作。同一计划中分离后继续改，自动沿用本批历史。还有其他演员引用时，用新 <code>fork</code>，直接修改会拒绝写盘。</p>
+<h3 id="s8">已在独立角色工程完成改稿，装回同一演员<a href="#s8" class="hash" aria-label="本节链接">#</a></h3>
+<p>先查 <code>night</code> 的引用。核对 <code>matches</code> 只有幕 1 演员 0 的模型 <code>night</code>，且没有 <code>next</code>，再执行后两条。<strong>同名 <code>models</code> 替换会影响所有引用。</strong> 若已新增其他出场，继续用上面的 <code>fork</code> 分离本次修改。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;source&quot;:&quot;retouch.scene.json&quot;,&quot;focus&quot;:{&quot;find&quot;:&quot;night&quot;,&quot;kind&quot;:&quot;actor&quot;}}&#x27; | node cli.mjs scene-plan -
+node cli.mjs ai night.json do &#x27;{&quot;revision&quot;:1,&quot;adjust&quot;:{&quot;kind&quot;:&quot;constraints&quot;,&quot;ids&quot;:[&quot;drag.end&quot;],&quot;set&quot;:{&quot;forceX&quot;:-735}}}&#x27; --brief --out night2.json
+&#x27;{&quot;source&quot;:&quot;retouch.scene.json&quot;,&quot;models&quot;:{&quot;night&quot;:&quot;night2.json&quot;},&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;frame&quot;:12}}&#x27; | node cli.mjs scene-plan - final.scene.json</code></pre></section>
+<p>重开 <code>final.scene.json</code>，该演员修订号为 2，保留蓝色宝石，横向外力变为 −735。第一幕仍用模型 a。以上 13 次调用包含建片、试算、另存、重开和局部查询，实测输入 2,211 字节、636 个 token，回执 3,267 字节、1,121 个 token。计量使用独立目录下的相对路径，详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/scene-actor-edit.json" target="_blank" rel="noopener">命令及核验记录</a>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test --test-concurrency=1 test_scene_actor_edit.mjs</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--scene-patch--README.html"><small>上一章</small>分场局部返修 · 林间回声</a><a href="../read/studio--examples--scene-warm--README.html"><small>下一章</small>只让第二幕的琥珀回应一次</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先找第 88 帧的三个位置</a><a href="#s2" class="l2">只改这个演员的局部帧</a><a href="#s3" class="l2">同一个像素可能对应两幕</a><a href="#s4" class="l2">比较演员对一个像素的影响</a><a href="#s5" class="l2">时间、坐标与分页</a><a href="#s6" class="l2">只给第二幕换宝石、调绶带</a><a href="#s7" class="l3">继续改同一出场，保留两次撤销</a><a href="#s8" class="l3">已在独立角色工程完成改稿，装回同一演员</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

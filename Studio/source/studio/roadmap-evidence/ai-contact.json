@@ -1,0 +1,253 @@
+{
+  "title": "修正支撑脚与随动握把的接触，保留过渡和原有 IK",
+  "workflow": "examples/ai-contact.md",
+  "method": "从仓库根目录下四级临时目录逐条调用 cli.mjs，分别按 UTF-8 字节、o200k_base 计数后求和。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，请求文件按原始字节，重复调用逐次计入。只计命令、请求和实际短回执。图片、输入资产、工程文件、脚本和额外的验收步骤另计。",
+  "totals": {
+    "calls": 14,
+    "commands": {
+      "bytes": 1202,
+      "tokens": 280
+    },
+    "requests": {
+      "bytes": 1359,
+      "tokens": 545
+    },
+    "totalInput": {
+      "bytes": 2561,
+      "tokens": 825
+    },
+    "replies": {
+      "bytes": 2386,
+      "tokens": 892
+    },
+    "maxReplyBytes": 263
+  },
+  "columns": [
+    "stage",
+    "commandBytes",
+    "commandTokens",
+    "inputBytes",
+    "inputTokens",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "log": [
+    ["step-original", 84, 20, 62, 30, 99, 39],
+    ["step-query", 62, 14, 95, 36, 209, 80],
+    ["step-rejected", 77, 19, 109, 39, 105, 29],
+    ["step-review", 90, 21, 166, 66, 196, 70],
+    ["step-save", 133, 29, 166, 66, 167, 58],
+    ["step-reopen", 57, 13, 27, 11, 220, 82],
+    ["step-repeat", 105, 24, 62, 30, 124, 51],
+    ["dial-original", 84, 20, 55, 28, 92, 37],
+    ["dial-query", 62, 14, 99, 35, 235, 97],
+    ["dial-rejected", 77, 19, 110, 39, 130, 33],
+    ["dial-review", 89, 21, 163, 63, 229, 85],
+    ["dial-save", 126, 29, 163, 63, 192, 71],
+    ["dial-reopen", 54, 13, 27, 11, 263, 109],
+    ["dial-repeat", 102, 24, 55, 28, 125, 51]
+  ],
+  "comparison": {
+    "step": {
+      "sourceBytes": 17014,
+      "recipe": {
+        "bytes": 166,
+        "tokens": 66
+      },
+      "expandedOps": {
+        "bytes": 371,
+        "tokens": 138
+      },
+      "byteIdentical": true,
+      "reloadedProofMatchesPreviewPNG": true,
+      "before": {
+        "bone": "front",
+        "point": [
+          0,
+          64
+        ],
+        "axis": "xy",
+        "target": [
+          162,
+          252
+        ],
+        "space": "world",
+        "range": [
+          0.375,
+          0.875
+        ],
+        "samples": 16,
+        "peak": 17.08801,
+        "time": 0.625,
+        "worst": [
+          178,
+          246
+        ],
+        "goal": [
+          162,
+          252
+        ],
+        "rms": 9.512531,
+        "path": 34.17601
+      },
+      "failed": {
+        "ok": false,
+        "error": "rear 不是 front 或其父骨",
+        "at": "contact.move",
+        "hint": "可选 move front hip"
+      },
+      "after": {
+        "pin": "pin-1",
+        "move": "hip",
+        "bone": "front",
+        "point": [
+          0,
+          64
+        ],
+        "axis": "xy",
+        "space": "world",
+        "range": [
+          0.375,
+          0.875
+        ],
+        "restTarget": [
+          162,
+          252
+        ],
+        "samples": 123,
+        "peak": 0,
+        "time": 0.375,
+        "worst": [
+          162,
+          252
+        ],
+        "goal": [
+          162,
+          252
+        ],
+        "rms": 0,
+        "path": 0
+      }
+    },
+    "dial": {
+      "sourceBytes": 15994,
+      "recipe": {
+        "bytes": 163,
+        "tokens": 63
+      },
+      "expandedOps": {
+        "bytes": 381,
+        "tokens": 144
+      },
+      "byteIdentical": true,
+      "reloadedProofMatchesPreviewPNG": true,
+      "before": {
+        "bone": "wrist",
+        "point": [
+          72,
+          0
+        ],
+        "axis": "xy",
+        "target": [
+          8,
+          -3
+        ],
+        "space": "bone:lever",
+        "range": [
+          0.75,
+          3.25
+        ],
+        "samples": 61,
+        "peak": 8.544004,
+        "time": 1.1666666666666667,
+        "worst": [
+          239.4074,
+          160
+        ],
+        "goal": [
+          247.4074,
+          157
+        ],
+        "rms": 8.544004,
+        "path": 3.13182e-12
+      },
+      "failed": {
+        "ok": false,
+        "error": "移动 arm 会带动参考骨 wrist",
+        "at": "contact.target",
+        "hint": "请改用独立的 target 或 reference"
+      },
+      "after": {
+        "pin": "pin-1",
+        "move": "arm",
+        "bone": "wrist",
+        "point": [
+          72,
+          0
+        ],
+        "axis": "xy",
+        "space": "bone:lever",
+        "range": [
+          0.75,
+          3.25
+        ],
+        "restTarget": [
+          8,
+          -3
+        ],
+        "samples": 301,
+        "peak": 5.684342e-14,
+        "time": 1.475,
+        "worst": [
+          286.2531,
+          157
+        ],
+        "goal": [
+          286.2531,
+          157
+        ],
+        "rms": 1.571306e-14,
+        "path": 3.149933e-12
+      }
+    }
+  },
+  "replay": {
+    "method": "从独立空目录复跑示例的 PowerShell 命令。以下产物与逐条计量时保存的对应文件逐字节相同。",
+    "files": ["planted.json","held.json","step-review.png","dial-review.png","step-repeat.png","dial-repeat.png","step-native.json","dial-native.json"]
+  },
+  "validation": {
+    "tests": [
+      "test_ai_contact.mjs",
+      "test_ai_contact_slots.mjs",
+      "test_ai_contact_browser.py"
+    ],
+    "notes": "每个工程另用两条原生命令和相同校样帧重放。失败请求没有生成文件。仅覆盖所测角色、切换和离散时刻。",
+    "chromium": {
+      "viewers": [
+        "editor",
+        "player"
+      ],
+      "sampleCountPerProjectAndViewer": 481,
+      "step": {
+        "holdSamples": 121,
+        "peak": 0,
+        "half": [
+          0.5,
+          0.5
+        ]
+      },
+      "dial": {
+        "holdSamples": 301,
+        "peak": 5.684341886080802e-14,
+        "half": [
+          0.5,
+          0.5
+        ]
+      },
+      "maxWeightError": 0,
+      "maxPinReportDifference": 0,
+      "undoRedo": true,
+      "failureCase": "将接触开始时刻的 mix 改成 0.5。脚跟恰好命中时旧查法仍报峰差 0，终态和按 ID 复验现在均报 contact.from。"
+    }
+  }
+}

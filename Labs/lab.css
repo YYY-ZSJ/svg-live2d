@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+:root{--ink:#102c3c;--muted:#4e6874;--line:#ccdfe3;--sea:#036f6b;--pale:#def3ee;--sun:#ffd88b}
+body{margin:0;background:#f5f8fa;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+button,select,input{font:inherit}button,a,select{touch-action:manipulation}button,select,.button{display:inline-block;font-size:14px;line-height:1.5;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,select:hover,.button:hover{border-color:var(--sea);color:var(--sea)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e88d21;outline-offset:3px}
+button[aria-pressed=true],.primary,.primary:hover{background:var(--sea);border-color:var(--sea);color:white}
+button:disabled{opacity:.4;cursor:auto}
+[hidden]{display:none!important}a{color:var(--sea);text-underline-offset:4px}
+header{background:#122b3c;color:white}
+nav,main{width:min(calc(100% - 64px),1152px);margin:auto}
+nav,.row,.tabs,.actions,.ticks,.details{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding:14px 0;font-size:14px}nav a{color:#c0f6e9;text-decoration:none}nav b{font-size:16px;margin-right:auto}
+main{padding:30px 0 55px}.row{justify-content:space-between}
+h1,h2,p,figure{margin:0}h1{font-weight:700;font-size:clamp(24px,3vw,36px);line-height:1.35;letter-spacing:.015em}
+h2{font-size:19px}p{color:var(--muted)}.lead{margin-top:8px;max-width:65em}
+.kicker{letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--sea);margin:0 0 5px}
+.tabs{margin-top:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+figure,.card{border-radius:14px;border:1px solid var(--line);background:white;overflow:hidden;min-width:0}
+figcaption{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:8px;padding:8px 16px;font-weight:600;border-bottom:1px solid var(--line)}
+figcaption small{display:inline-block;text-align:right;font-weight:500;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+figure:nth-of-type(2) figcaption{background:var(--pale);color:#07594e}
+.stage{width:100%;aspect-ratio:16/9;background:#f7fbfc;position:relative;isolation:isolate;overflow:hidden}
+.stage svg{width:100%;height:100%;display:block}
+#controls{margin-top:14px;padding:16px 20px}#stamp{font-weight:650;font-variant-numeric:tabular-nums}
+#time{cursor:pointer;width:100%;margin:15px 0 11px;accent-color:var(--sea)}
+.ticks{gap:7px} .ticks button{font-size:13px;border-radius:30px;padding:5px 12px}
+.details{align-items:stretch;margin-top:16px}.details section{flex:1;padding:18px 21px;border:1px solid var(--line);border-radius:12px;background:white;min-width:min(100%,345px)}
+.details p{margin-top:5px;font-size:15px}footer{display:flex;flex-wrap:wrap;gap:14px;padding:22px 2px;font-size:14px}
+.parts{margin-top:18px;padding:18px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.tile{aspect-ratio:1;padding:0;border:2px solid transparent;overflow:hidden;position:relative}
+.tile[aria-pressed=true]{border:3px solid var(--sea);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sea)}
+.tile span{display:block;aspect-ratio:1;width:100%}
+.picker{display:grid;grid-template-columns:minmax(230px,.95fr) 1.8fr;gap:25px;align-items:start}
+#owl svg{display:block;width:100%;height:auto}#owl{padding:12px;background:#edf5f6;border-radius:10px}
+#selection{margin:16px 0;font-weight:bold}
+textarea{resize:vertical;display:block;width:100%;min-height:74px;padding:9px;font:14px/1.55 Consolas,monospace;color:#153e45;background:white;border:1px solid var(--line);border-radius:8px}
+@media(max-width:760px){nav,main{width:calc(100% - 28px)}main{padding-top:20px}nav{gap:8px}nav b{font-size:14px}.pair{gap:9px}figcaption{padding:7px 9px;font-size:14px;align-items:flex-start;flex-direction:column;gap:1px}figcaption small{font-size:11px;text-align:left}.picker{grid-template-columns:1fr}#owl{max-width:255px;margin:auto}.tiles{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}#controls,.parts{padding:13px}button,select,.button{padding:7px 10px}.lead{font-size:15px}}
+@media(max-width:520px){.pair{grid-template-columns:1fr}figcaption{min-height:34px;align-items:center;flex-direction:row}.stage{aspect-ratio:2.1}.actions{gap:6px}.ticks{gap:6px}.ticks button{padding:5px 9px}.details section{padding:13px 15px}footer{gap:9px}nav a{font-size:13px}}

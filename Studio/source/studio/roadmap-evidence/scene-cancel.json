@@ -1,0 +1,23 @@
+{
+  "fixture": "test_scene_browser.py 中的双幕样片，480×270，24 fps，共 48 帧，4 倍超采样。Chrome 159.0.8154.113，软件渲染，离线单浏览器。",
+  "nativeInput": "未拦截任何渲染步骤。连续三轮导出，WebM 第一个非零进度出现后用鼠标点取消，ZIP 按 Esc。时间含自动化和调度开销，仅作该次实测，不代表性能保证。",
+  "before": {
+    "webmFirstReadFrame": [23,23,23],
+    "webmFirstReadMs": [611.2,647.2,619.8],
+    "webmClickFrame": [23,23,23],
+    "escape": "另一次复核连续第三次收到 cancelable=false 的原生 cancel 事件，导出框被关闭。"
+  },
+  "after": {
+    "webmFirstReadFrame": [2,2,2],
+    "webmFirstReadMs": [150.4,126.8,110.9],
+    "webmClickFrame": [9,9,9],
+    "zipEscapeFrame": [3,2,3],
+    "cancelled": 6,
+    "unexpectedDownloads": 0,
+    "dialogRemainedOpen": true,
+    "retryWebmBytes": 279206,
+    "browserErrors": 0
+  },
+  "regression": "test_supersample.SceneSamples.test_cancel_and_retry 在第二帧完成真实解码后等候真实按键。验证按钮、连续三次 Esc、同一时刻的解码错误、重试下载、场景状态和资源清理。另移除浏览器编码器检查测试会明确报告 WebCodecs 不可用。",
+  "scope": "作用于浏览器导出进度。没有改变离线命令行渲染器、导出画质或编码参数。单帧的同步绘制和混音仍需执行完毕。"
+}

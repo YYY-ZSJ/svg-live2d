@@ -1,0 +1,212 @@
+[
+  {
+    "version": "159.0.8154.113",
+    "software": false,
+    "frames": [
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 2064636,
+        "vertexUploadBytes": 1966320,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 393264,
+        "vertexUploadBytes": 393264,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 2064444,
+        "vertexUploadBytes": 1966128,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32768,
+        "triangles": 16384,
+        "uploadBytes": 2064384,
+        "vertexUploadBytes": 1966080,
+        "fullVertexBytes": 1966080,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 65544,
+        "triangles": 32772,
+        "uploadBytes": 4325904,
+        "vertexUploadBytes": 3932640,
+        "fullVertexBytes": 3932640,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 2556144,
+        "vertexUploadBytes": 2359536,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 4,
+        "triangles": 2,
+        "uploadBytes": 393288,
+        "vertexUploadBytes": 393264,
+        "fullVertexBytes": 240,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 0,
+        "triangles": 0,
+        "uploadBytes": 0,
+        "vertexUploadBytes": 0,
+        "fullVertexBytes": 0,
+        "bufferBytes": 4325904,
+        "drawCalls": 0,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32768,
+        "triangles": 16384,
+        "uploadBytes": 589824,
+        "vertexUploadBytes": 393216,
+        "fullVertexBytes": 1966080,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      }
+    ]
+  },
+  {
+    "version": "159.0.8154.113",
+    "software": true,
+    "frames": [
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 2064636,
+        "vertexUploadBytes": 1966320,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 393264,
+        "vertexUploadBytes": 393264,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 2064444,
+        "vertexUploadBytes": 1966128,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32768,
+        "triangles": 16384,
+        "uploadBytes": 2064384,
+        "vertexUploadBytes": 1966080,
+        "fullVertexBytes": 1966080,
+        "bufferBytes": 2064636,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 65544,
+        "triangles": 32772,
+        "uploadBytes": 4325904,
+        "vertexUploadBytes": 3932640,
+        "fullVertexBytes": 3932640,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32772,
+        "triangles": 16386,
+        "uploadBytes": 2556144,
+        "vertexUploadBytes": 2359536,
+        "fullVertexBytes": 1966320,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 4,
+        "triangles": 2,
+        "uploadBytes": 393288,
+        "vertexUploadBytes": 393264,
+        "fullVertexBytes": 240,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 0,
+        "triangles": 0,
+        "uploadBytes": 0,
+        "vertexUploadBytes": 0,
+        "fullVertexBytes": 0,
+        "bufferBytes": 4325904,
+        "drawCalls": 0,
+        "textureBytes": 4,
+        "textures": 1
+      },
+      {
+        "vertices": 32768,
+        "triangles": 16384,
+        "uploadBytes": 589824,
+        "vertexUploadBytes": 393216,
+        "fullVertexBytes": 1966080,
+        "bufferBytes": 4325904,
+        "drawCalls": 1,
+        "textureBytes": 4,
+        "textures": 1
+      }
+    ]
+  }
+]

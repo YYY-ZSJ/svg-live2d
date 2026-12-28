@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>共用眨眼轴，只返修右眼 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-cubism-shared-blink.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>共用眨眼轴，只返修右眼</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-cubism-shared-blink.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-cubism-shared-blink.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">先看片，再交回</a><a href="#s2" class="l2">在空目录重放</a><a href="#s3" class="l2">核对范围</a></details><div class="prose"><p>“把左眼轻挤的动作交给小狐。右眼在半秒时继续睁着，左眼动作原样交回。”</p>
+<p>小狐的两只眼共用 <code>blink</code>，数值越大闭得越紧。源稿用 <code>EyeBlink</code> 控制两眼，另有左眼开度曲线。先按各自的外部 ID 处理开度和淡变，再平均成小狐能显示的姿态。工程仍保存两列可编辑的值。要在画面中看到两只眼分别运动，目标角色需要 <code>blinkL</code>、<code>blinkR</code> 两个独立绑定。</p>
+<h2 id="s1">先看片，再交回<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th class="numeric">0.25 秒</th>
+  <th class="numeric">0.5 秒</th>
+  <th class="numeric">0.75 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原始闭眼值</td>
+  <td class="numeric">0.44</td>
+  <td class="numeric">0.79</td>
+  <td class="numeric">0.44</td>
+</tr>
+<tr>
+  <td>首次试改</td>
+  <td class="numeric">0.44</td>
+  <td class="numeric">0.54</td>
+  <td class="numeric">0.44</td>
+</tr>
+<tr>
+  <td>复修后</td>
+  <td class="numeric">0.44</td>
+  <td class="numeric">0.465</td>
+  <td class="numeric">0.44</td>
+</tr>
+<tr>
+  <td>复修与原稿在眼部校样中的不同像素</td>
+  <td class="numeric">0</td>
+  <td class="numeric">6,897</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td>复修与重新导入的不同像素</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>半秒处左眼开度为 <code>0.2 × 0.35 = 0.07</code>。右眼没有独立曲线，直接取组值 0.35。原先只算左眼会得到 0.93，双眼平均应为 <code>1 − (0.07 + 0.35) / 2 = 0.79</code>。第一次将右眼闭眼值写为 0.15，主轴仍处在小狐的闭眼显示区间，三张校样都没变。复修把它改为 0，对应右眼开度 1，左眼仍为 0.07。邻帧之间会按原有曲线插值。</p>
+<h2 id="s2">在空目录重放<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>从源码仓库根目录运行 PowerShell。下面的第一段只生成自有演示工程和两条 JSON 曲线。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+$trial = New-Item -ItemType Directory -Path &#x27;.out/next/dev28/eye-replay&#x27;
+Push-Location -LiteralPath $trial.FullName
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {fox} from &#x27;../../../../studio/example-fox.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const data={Version:3,Meta:{Duration:1,Fps:60,Loop:false,FadeInTime:0,FadeOutTime:0,
+  CurveCount:2,TotalSegmentCount:6,TotalPointCount:8,AreBeziersRestricted:false,UserDataCount:0,TotalUserDataSize:0},
+  Curves:[{Target:&#x27;Model&#x27;,Id:&#x27;EyeBlink&#x27;,Segments:[0,1,0,.25,.7,0,.5,.35,0,.75,.7,0,1,1]},
+          {Target:&#x27;Parameter&#x27;,Id:&#x27;ParamEyeLOpen&#x27;,Segments:[0,1,0,.5,.2,0,1,1]}]};
+writeFileSync(&#x27;fox.json&#x27;,JSON.stringify(fox()),{flag:&#x27;wx&#x27;});
+writeFileSync(&#x27;wink.motion3.json&#x27;,JSON.stringify(data),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<p>先用 <code>plan</code> 核对分组，再查右眼外部 ID。<code>effect</code> 表示独立动作还会受该组影响，<code>otherFromEffect</code> 表示对侧直接使用组值。<code>find</code> 会返回右眼的目标参数、成员 ID、局部键、增益、偏移和当前修订号。此样例的修订号是 2。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset help motion3 import
+$opt = &#x27;{&quot;id&quot;:&quot;wink&quot;,&quot;layer&quot;:&quot;preview&quot;,&quot;groups&quot;:{&quot;EyeBlink&quot;:[&quot;ParamEyeLOpen&quot;,&quot;ParamEyeROpen&quot;]},&quot;requireClean&quot;:true}&#x27;
+$opt | node $cli asset plan fox.json wink.motion3.json --stdin params blink
+$opt | node $cli asset import fox.json wink.motion3.json work.json --stdin
+&#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;wink&quot;,&quot;q&quot;:&quot;ParamEyeROpen&quot;,&quot;at&quot;:0.5}&#x27; | node $cli ai work.json find -
+$check = &#x27;{&quot;params&quot;:[&quot;blink&quot;],&quot;times&quot;:[0.25,0.5,0.75]}&#x27;
+$check | node $cli ai work.json sample -</code></pre></section>
+<p>通过 <code>member</code> 指定目标侧，<code>value</code> 使用 Studio 轴值。先查看 <code>review2.png</code>，再写入副本。<code>motion-key-move</code> 和 <code>motion-key-remove</code> 也可指定成员。无法唯一匹配或会删空联动轨时整批拒写。省略 <code>member</code> 时仍编辑面板中当前选中的主轨。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$fix = &#x27;{&quot;revision&quot;:2,&quot;ops&quot;:[{&quot;op&quot;:&quot;motion-key&quot;,&quot;clip&quot;:&quot;wink&quot;,&quot;name&quot;:&quot;blink&quot;,&quot;member&quot;:&quot;ParamEyeROpen&quot;,&quot;time&quot;:0.5,&quot;value&quot;:0}],&quot;times&quot;:[0.25,0.5,0.75],&quot;region&quot;:[90,140,220,105],&quot;expect&quot;:[{&quot;at&quot;:0.5,&quot;values&quot;:{&quot;blink&quot;:0.465}}]}&#x27;
+$fix | node $cli ai work.json do - --brief --sheet review2.png
+$fix | node $cli ai work.json do - --brief --out final.json
+&#x27;{&quot;id&quot;:&quot;wink&quot;,&quot;requireClean&quot;:true}&#x27; | node $cli asset export final.json motion3 wink-new.motion3.json --stdin
+&#x27;{&quot;id&quot;:&quot;wink&quot;,&quot;layer&quot;:&quot;preview&quot;,&quot;requireClean&quot;:true}&#x27; | node $cli asset import fox.json wink-new.motion3.json checked.json --stdin
+$check | node $cli ai checked.json sample -
+&#x27;{&quot;times&quot;:[0.25,0.5,0.75],&quot;region&quot;:[90,140,220,105]}&#x27; | node $cli ai checked.json see - --brief --compare final.json --sheet checked.png
+Pop-Location</code></pre></section>
+<h2 id="s3">核对范围<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>仅有 motion3 且未声明成员时，单轴沿用已有的别名推断。若原模型明确有两眼，提供 model3 的分组或示例中的 <code>groups</code>。只让左眼联动时，<code>EyeBlink</code> 数组只填左眼。跳过映射可用 <code>map</code> 中的 <code>false</code>。</li>
+<li>组派生的右眼改动后，导出回执显示 <code>split:[&quot;EyeBlink&quot;]</code>。输出两条独立参数曲线，原组不再叠加。旧动作未改动时保留组曲线。主轴最终值烘焙后只有共用滑杆的值，交还两侧细节时请导出命名片段。</li>
+<li>四个版本分别按每秒 960 次采样，含两端共 961 刻。逐侧表情开度、原生轴值、Web 实例对独立公式的峰差均小于 8 × 10⁻¹¹。编辑器换侧前后均是 0.79，修后为 0.465，导出的两条曲线与命令行按 ID 对照一致，两次撤销成功。另以双轴目标核对 241 刻。自动回归可在仓库根目录执行 <code>node --test studio/test_cubism_shared_blink.mjs</code>。</li>
+<li>实际制作共 17 次 CLI，含 1 次错 ID 拒写和首次试改的交接。请求及回执分别为 2,903 和 2,946 个 UTF-8 字节，使用 <code>o200k_base</code> 分词为 897 和 965 个词元。补充成员换算提示后，以上成功配方重放 11 次，分别为 1,773 和 2,282 字节、536 和 753 个词元。请求按示例目录统一采用 <code>node ../../../../studio/cli.mjs</code> 与参数计算，有标准输入时换行附上紧凑 JSON。回执去掉首尾空白。未计示例构造、程序测试、额外源码核读及图片。制作步骤通过 CLI 完成，未要求用户代为操作。</li>
+<li>参考 <span class="external" title="外部资料，网址见原文">motion3 文件结构</span>和<span class="external" title="外部资料，网址见原文">官方公开的动作求值流程</span>。本次核验使用自建 JSON 与独立播放器，尚未验证专有 Cubism 工程。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-cubism-revision.html"><small>上一章</small>一份表情经外部返修后，保住相邻两段动作</a><a href="../read/studio--examples--ai-drawing.html"><small>下一章</small>从一条路径拆出绘片，再做单眼眨眼</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先看片，再交回</a><a href="#s2" class="l2">在空目录重放</a><a href="#s3" class="l2">核对范围</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

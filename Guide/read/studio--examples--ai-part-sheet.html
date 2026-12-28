@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>找出眼白和上下眼线 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-part-sheet.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>找出眼白和上下眼线</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-part-sheet.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-part-sheet.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">一次看完多页</a><a href="#s2" class="l2">局部检索成本</a></details><div class="prose"><p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/ai-parts.png" alt="左侧为完整原稿，右侧按查询顺序列出两侧眼白、上睑和下眼线，棋盘格呈现透明区域"></p>
+<p>先让 AI 观察完整原画和拆出的绘片。上图里，00 和 03 是眼白，01 和 04 是两笔厚睫毛，02 和 05 是下眼线。睫毛和眼白需要分别设计形变。把编号对回 ID 后，再查这几条路径的控制柄。</p>
+<p>在仓库根目录用 PowerShell 7 运行，输出文件用未占用的名字。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai help --find 分件图
+node studio/cli.mjs ai studio/examples/face-plan.svg find &#x27;{&quot;ids&quot;:[&quot;whiteL&quot;,&quot;upperL&quot;,&quot;lowerL&quot;,&quot;whiteR&quot;,&quot;upperR&quot;,&quot;lowerR&quot;]}&#x27; --sheet eyes.png --brief
+node studio/cli.mjs ai studio/examples/ai-arm.svgrig.json find &#x27;{&quot;parts&quot;:&quot;armature&quot;,&quot;unnamed&quot;:true}&#x27; --sheet hand.png --brief
+node studio/cli.mjs ai studio/examples/artist-owl/night2.svg find --sheet book.png --brief</code></pre></section>
+<ul>
+<li>省略 <code>pages</code> 时，图号每页从 0 开始，与本页 <code>ids</code>、<code>rows</code> 或 <code>items</code> 顺序相同。空页返回 <code>sheet:null</code>。省略整个查询，默认列 12 件。有 <code>next</code> 再传 <code>cursor</code>，指定父组后优先看组内。</li>
+<li>匿名图形的回执是 <code>[at,tag]</code>。例如手臂的两个圆分别是 <code>[[0],&quot;circle&quot;]</code> 和 <code>[[1],&quot;circle&quot;]</code>。确认 <code>revision</code> 后按 <code>at</code> 赋名。需要一起移动的连续同级件可在同批装骨前<a href="studio--examples--ai-groups.html#top">编组</a>。</li>
+<li>用 <code>region</code> 缩小搜索时，按静止画幅的几何范围选取。独显图保留原稿的裁剪、引用和透明度，细线重新按局部图幅栅格化。若原图使用依赖兄弟关系的样式、滤镜或混合，需再看合成图。动态结果用 <code>see</code> 或<a href="studio--examples--ai-visible.html#top">画面贡献检查</a>。</li>
+<li>已决定要查哪几笔后再去掉 <code>--brief</code>，或用 <code>ai help find points</code> 看点号。<code>find</code> 只读，图片不改变工程历史。</li>
+</ul>
+<h2 id="s1">一次看完多页<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>陌生稿先用第一行。原画有多层分组时，先读回执里的 <code>parts</code> 和图中 ID，再按第二行查看选定的组。第三行演示用新的文件名接着查。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs ai studio/examples/artist-owl/night2.svg find &#x27;{&quot;pages&quot;:4}&#x27; --sheet scene.png --brief
+node studio/cli.mjs ai studio/examples/artist-owl/night2.svg find &#x27;{&quot;parts&quot;:&quot;nightSky&quot;,&quot;pages&quot;:3}&#x27; --sheet sky.png --brief
+node studio/cli.mjs ai studio/examples/artist-owl/night2.svg find &#x27;{&quot;parts&quot;:&quot;nightSky&quot;,&quot;cursor&quot;:36,&quot;pages&quot;:1}&#x27; --sheet rest.png --brief</code></pre></section>
+<ul>
+<li><code>pages</code> 需配合 <code>--sheet</code>，一次最多 4 页，默认每页 12 件。只传 <code>pages</code> 会自动穿过唯一的未绑定外组。<code>parts</code> 是实际查询的组，<code>total</code> 只统计该次筛选命中的件数。每页都保留同一修订的静止原画，SVG 动画冻结在 0 秒。</li>
+<li><code>nightSky</code> 有 38 件。第二行依次输出 <code>sky.png</code>、<code>sky-02.png</code>、<code>sky-03.png</code>，图号为 00–11、12–23、24–35，回执给出 <code>next:36</code>。按同一筛选和修订传入 <code>cursor:36</code> 后，从 36 号开始。<code>range</code> 包含首尾，查完后省略 <code>next</code>，没有命中时返回 <code>pages:[]</code>，没有空白图。</li>
+<li>编号对应本次筛选内的全局顺序。换组、换筛选或改稿后按图内 ID 重新定位。匿名件标明 <code>at</code> 和标签。<code>--brief</code> 只为图上截断或缺字的标题补 <code>labels</code>，每项是 <code>[编号,完整标题]</code>。需要坐标时再用 <code>ids</code> 精查，或去掉 <code>--brief</code> 获取每页明细。</li>
+<li>所有实际输出的文件名都要空闲。遇重名或渲染失败，整批停止。写到一半发生冲突时，撤回本次已写且未被他人改动的图。</li>
+</ul>
+<h2 id="s2">局部检索成本<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>以下均生成同样的 PNG，比较的是普通 <code>--sheet</code> 和额外使用 <code>--brief</code> 时的文本往返。<a class="asset" href="../../Studio/source/studio/verify_cli_cost.py" download title="保存随包原件">实际命令采集器</a>用 <code>o200k_base</code> 统计紧凑 JSON、短文件名、命令数组和回执。每格依次为请求 / 回执，各一次调用，图片另计。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>素材与选择</th>
+  <th class="numeric">完整</th>
+  <th class="numeric">精简</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>手臂两件匿名绘片</td>
+  <td class="numeric">33 / 74</td>
+  <td class="numeric">35 / 39</td>
+</tr>
+<tr>
+  <td><a href="studio--examples--artist-owl--README.html#top">小鸮</a>场景前 12 件</td>
+  <td class="numeric">31 / 310</td>
+  <td class="numeric">33 / 71</td>
+</tr>
+<tr>
+  <td>猫脸左右眼六件</td>
+  <td class="numeric">46 / 121</td>
+  <td class="numeric">48 / 35</td>
+</tr>
+<tr>
+  <td><a href="studio--examples--artist-run--README.html#top">接力机器人</a>原稿前 12 件</td>
+  <td class="numeric">31 / 342</td>
+  <td class="numeric">33 / 74</td>
+</tr>
+</tbody>
+</table></div>
+<p>四组的完整与精简图片逐字节相同。精简页只保留选择所需的地址、版本和分页信息。材料归属仍要依据原稿、运动与局部校样判断。</p>
+<p>另一次陌生稿实测中，猫头鹰的 <code>layer1</code> 有 39 件。原流程用三次分件图加一次全量表格，请求 133、回执 1,083 词元。将查询改为 <code>{&quot;parts&quot;:&quot;layer1&quot;,&quot;pages&quot;:3,&quot;limit&quot;:13}</code>，配合 <code>--sheet parts.png --brief</code>，一次请求 43、回执 57 词元，三幅图内的编号与 ID 逐件核对通过。这个比较只计观察原稿时的文本往返，不含图片和后续精查坐标。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-outline-transfer.html"><small>上一章</small>把左眼轮廓键和手修中间位镜像到另一份原画</a><a href="../read/studio--examples--ai-reimport-outlines.html"><small>下一章</small>玉饰换稿后，控制柄还能抬起同样的距离吗</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一次看完多页</a><a href="#s2" class="l2">局部检索成本</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

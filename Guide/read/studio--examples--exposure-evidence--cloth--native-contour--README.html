@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>H06 作者衣料的原生曲线补全 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--native-contour--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>H06 作者衣料的原生曲线补全</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/native-contour/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/native-contour/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">源几何与抗锯齿</a></details><div class="prose"><p>使用 Niabot 的渐变袖褶和 stilg4r 的围巾色带。两张是开发回归素材。初期方法和未通过的阈值保存在 <a href="studio--examples--exposure-evidence--cloth--README.html#top">原登记</a>。本次仍使用原来的 17 个姿态、前后件运动、局部坐标、照相和阈值。开发者指定了部件、运动与接触范围。求解器读取真实剪缺后的 SVG；完整作者层仅在评分器中渲染。没有人工修正用时记录。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th class="numeric">衣袖显示超差峰值</th>
+  <th class="numeric">衣袖最大二值洞 / 软 alpha 欠绘区</th>
+  <th class="numeric">围巾显示超差峰值</th>
+  <th class="numeric">围巾最大二值洞 / 软 alpha 欠绘区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺损输入</td>
+  <td class="numeric">24.113%</td>
+  <td class="numeric">1,104 / 1,148 px</td>
+  <td class="numeric">23.106%</td>
+  <td class="numeric">4,022 / 4,137 px</td>
+</tr>
+<tr>
+  <td>已有相邻补片</td>
+  <td class="numeric">9.018%</td>
+  <td class="numeric">0 / 4 px</td>
+  <td class="numeric">51.785%</td>
+  <td class="numeric">0 / 29 px</td>
+</tr>
+<tr>
+  <td>48 方向衣纹延续</td>
+  <td class="numeric">0.639%</td>
+  <td class="numeric">1 / 100 px</td>
+  <td class="numeric">1.584%</td>
+  <td class="numeric">262 / 360 px</td>
+</tr>
+<tr>
+  <td>原生轮廓补全</td>
+  <td class="numeric">0%</td>
+  <td class="numeric">0 / 0 px</td>
+  <td class="numeric">0%</td>
+  <td class="numeric">0 / 0 px</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐帧比较登记区域内预乘通道误差超过 8/255 的显示像素。二值洞与软透明欠绘取实测已显露区上的最大八连通分量。验收沿用面积 1%、连通区 4 像素。衣袖的孤立材质也逐像素相同。围巾五条注册横截面的图案边缘误差由 1、3、3、4、2 个显示像素降至全 0。在包含注册区外的孤立围巾整幅取景中，最大显露时还有 89 个像素 alpha 多绘超过 8/255，平均绝对 alpha 差为 0.02461/255。注册区内最大多绘几何覆盖 7 个像素，软边双向几何差峰值 77 个像素。这些误差未被计作欠绘。</p>
+<p><span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/sleeve-motion.mp4">衣袖回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/sleeve-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/scarf-motion.mp4">围巾回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/scarf-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/sleeve-roi.json">衣袖逐帧数据<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/sleeve-roi.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/scarf-roi.json">围巾逐帧数据<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/scarf-roi.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/sleeve.svgrig.json">衣袖可编辑工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/sleeve.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/scarf.svgrig.json">围巾可编辑工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/scarf.svgrig.json</code></span></p>
+<h2 id="s1">源几何与抗锯齿<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>袖褶的缺损是在同一路径内部完全闭合的孔。确认后删除该推断孔，原来的渐变只绘制一次。6,704 个新增材质采样中有 6,541 个实际显露。围巾的开口两侧各有一段保留的三次曲线。通过外推寻找对侧端点，再在缺口上的五个位置比较两侧预测；最大差 0.00005171 个材质单位，容差 0.025。以两端的位置与切向构建新曲段。新段按后件坐标中的登记采样间距精确二分，此例得到四段，最大控制凸包到弦段距离 0.04170 个后件单位。旧曲段、填色和对象身份保留在同一个源路径上。</p>
+<p>两种失败表示也可回放。只插入单段曲线时全图静止相同，最大软 alpha 欠绘连通区为 9 像素。将新段与两个旧段合回一条完整三次曲线时，运动指标通过，但全图静止有 28 个像素改变，峰值 4/255。默认方法只细分补出的部分。两张原稿的完整层对照均未产生候选；编辑器确认、保存重开、移除与撤销已实际执行。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/ablation.json">表示消融<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/ablation.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/gap-only/scarf.svgrig.json">未细分工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/gap-only/scarf.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/native-contour/joined-study/scarf.svgrig.json">整条合并工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/native-contour/joined-study/scarf.svgrig.json</code></span></p>
+<p>本轮仅检查凸形局部范围内平顺的单独填色。描边、标记、重复引用、改变包围框材质坐标、动画中自行变化的填色或无法对应的两端均需要进一步处理。被完整前件遮挡的孔也可能来自原设计，来源记录将其标为推断，需局部确认。浏览器光栅化会受可视尺寸和导出方式影响。以上数据来自登记的视口与 Chromium 导出路径。SVG 曲线与填色坐标参考 <span class="external" title="外部资料，网址见原文">SVG Paths</span> 、<span class="external" title="外部资料，网址见原文">SVG Paint Servers</span>。</p>
+<p>在仓库的 studio 目录运行。首个命令检查独立曲线、镜像与历史，后两条分别重建主回放、两种未采用表示的对照。</p>
+<section class="code"><header><span>sh</span><button type="button" class="copy">复制代码</button></header><pre><code>node --test test_exposure_contour.mjs test_vector_topology.mjs
+python test_cloth_contour.py /path/to/output
+python test_cloth_variants.py /path/to/ablation-output</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--local-order--README.html"><small>上一章</small>切换局部绘序后，底布是否真的显露</a><a href="../read/studio--examples--exposure-evidence--cloth--overlying-cloth--README.html"><small>下一章</small>前件移走后，另一层薄布仍盖住底布</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">源几何与抗锯齿</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

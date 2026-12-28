@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>可见裸足与鞋面冲突 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--footwear-context--barefoot-holdout--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>可见裸足与鞋面冲突</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/footwear-context/barefoot-holdout/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/footwear-context/barefoot-holdout/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">完整原画上的同条件结果</a><a href="#s2" class="l2">可见依据、局部确认与工程历史</a></details><div class="prose"><p>《Karate girl》的双脚各有可编辑的原始绘片。既有鞋面复核把两片都归为鞋，其中一片还给出了错误的踝轴。当前 Studio 会查找画面其他位置上颜色一致、两次模型取景都支持裸露手臂或脸部的绘片，保存该绘片的 ID、可见像素数、模型投票和色差。存在冲突时，两脚回到局部确认。作者可在「结构分析与局部确认 → 鞋面与脚部归属」查看依据、确认皮肤或衣料并保存工程。</p>
+<p>候选与参照需要有相互独立的可见像素，色差 ΔE76 ≤ 1。正向和左右翻转取景对参照绘片的覆盖率都要达到 90%，两次取景中裸露手臂或脸部均要赢得至少 65% 的可见投票。参照在预测踝点附近的像素最多占 10%。原始的踝点观测参与筛选，已确认的皮肤另有独立来源记录。相同颜色的手套或鞋会带来歧义，单凭相同画色无法确定裸足。</p>
+<h2 id="s1">完整原画上的同条件结果<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>固定源 SVG、长边 640、实际可见绘片、原始姿态及 ATR 权重，分别执行仓库中的基线 <code>ea1a408</code> 和当前复核。七幅原画共 212 个登记点，4 个模糊袜口单列。其余 208 点的正确、错误、待定分别从 142、12、54 变为 142、0、66。鞋和非鞋是这里的二分类目标。多个点可以来自同一绘片，不能视为相互独立的 208 个角色样本。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/barefoot-holdout/protocol.json">预登记条件<small>原文路径</small><code>studio/examples/holdout/footwear-context/barefoot-holdout/protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/barefoot-holdout/results/summary.json">逐图结果<small>原文路径</small><code>studio/examples/holdout/footwear-context/barefoot-holdout/results/summary.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>输入与角色</th>
+  <th>原复核</th>
+  <th>当前复核</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>已见开发图《Karate girl》，2 块裸足绘片上的 12 点</td>
+  <td>12 个鞋面误判，1 个错误鞋轴</td>
+  <td>12 点待确认，鞋轴撤回。独立可见手掌的 572 个像素提供反证，ΔE76 = 0</td>
+</tr>
+<tr>
+  <td>新登记的 GDJ《Cartoon Child 2》，2 块裸足绘片上的 12 点</td>
+  <td>12 点待确认</td>
+  <td>12 点待确认。两处预测踝点重合于画面右侧的手部，未自动恢复正确脚位</td>
+</tr>
+<tr>
+  <td>五幅穿鞋原稿，57 个鞋面点</td>
+  <td>45 对、12 待定</td>
+  <td>45 对、12 待定，待定的 12 点均来自 Firkin</td>
+</tr>
+<tr>
+  <td>已登记且有明确参考的 10 个袜子点</td>
+  <td>10 待定</td>
+  <td>10 待定</td>
+</tr>
+</tbody>
+</table></div>
+<p>GDJ 原稿和判据在运行新图的任何模型之前提交于 <code>42a6775</code>。作者归档写作 GDJ，作品页另标有 Source Pixabay。标签按完整静止原画标定，脚与小腿在同一块连续的可见肤色上，原画没有逐趾细节。这幅图没有给出隐藏脚形，也没有证明本方法提高了新角色的正向裸足识别率。<span class="external" title="外部资料，网址见原文">原作品</span> · <span class="external" title="外部资料，网址见原文">开放授权</span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/barefoot-holdout/gdj/points.json">登记点、来源与画幅<small>原文路径</small><code>studio/examples/holdout/footwear-context/barefoot-holdout/gdj/points.json</code></span></p>
+<h2 id="s2">可见依据、局部确认与工程历史<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在已见《Karate girl》上，使用先前的动漫解析、肢体复核和当前鞋面复核，又从实际 Studio 界面独立运行同一复核。模型标为上肢参照的 <code>path4853</code> 与两块脚部绘片色差均为 0，正向和镜像判定为上肢或脸的像素占比分别为 90.03% 和 84.62%。界面与命令得到同一逐件记录。实际执行撤销、重做、下载及离线重开，再核对原始绘片和证据。人工确认这块手掌后，证据变为已确认皮肤；两块脚部还需分别确认才能取得已确认皮肤归属。三个局部确认均单独记账，真人操作时间尚未采集。<span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/barefoot-holdout/editor/visible-evidence.png">界面证据<small>原文路径</small><code>studio/examples/holdout/footwear-context/barefoot-holdout/editor/visible-evidence.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/barefoot-holdout/editor/corrected-project.zip">可编辑的已复核工程<small>原文路径</small><code>studio/examples/holdout/footwear-context/barefoot-holdout/editor/corrected-project.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/footwear-context/barefoot-holdout/editor/result.json">各阶段来源<small>原文路径</small><code>studio/examples/holdout/footwear-context/barefoot-holdout/editor/result.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_footwear_skin_evidence.py &quot;$env:TEMP\barefoot-ab&quot;
+python -B -X utf8 studio/test_footwear_skin_confirmation.py &quot;$env:TEMP\barefoot-editor&quot; --cache &quot;$env:TEMP\footwear-first-cache&quot;</code></pre></section>
+<p>第一条命令从 Git 对象读取锁定的旧实现，使用当前本地权重重新测量两种条件。第二条额外使用前述动漫权重或其带摘要的 logits 缓存，覆盖实际命令、在线 Studio 和离线打开。全部原始素材、点位、条件、逐点输出和锁定模型权重摘要均已保存。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--footwear-context--ankle-review--side-protocol.html"><small>上一章</small>双踝局部归属对照</a><a href="../read/studio--examples--holdout--footwear-context--first-pass--README.html"><small>下一章</small>四个足部来源的首次结果</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">完整原画上的同条件结果</a><a href="#s2" class="l2">可见依据、局部确认与工程历史</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,303 @@
+{
+  "scene": {
+    "width": 640,
+    "height": 360,
+    "title": "月下会合",
+    "fps": 29.97002997002997,
+    "shots": 3,
+    "models": 2,
+    "frames": 240
+  },
+  "chrome": "159.0.8154.113",
+  "videos": {
+    "film.mp4": {
+      "sha256": "8e66c05ac8a69ae28bd8192bec7559e0ca25d533f963476b592de394d10b4d29",
+      "codec": "h264",
+      "rate": "30000/1001",
+      "averageRate": "30000/1001",
+      "first": 0,
+      "count": 240,
+      "maxTimestampError": 3.333333342681044e-7,
+      "audio": {
+        "samples": 384384,
+        "correlation": 0.9999268482364921,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 1.8283,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 119,
+          "rgb": 2.014,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 120,
+          "rgb": 1.7694,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 179,
+          "rgb": 1.9222,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 180,
+          "rgb": 2.0694,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 236,
+          "rgb": 1.5101,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 239,
+          "rgb": 0,
+          "alpha": 0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    "film.webm": {
+      "sha256": "c42dfa528e692b1dce1f35d2091ab82defbdcc2c102774b12de831fa98a3d29d",
+      "codec": "vp9",
+      "rate": "30000/1001",
+      "averageRate": "30000/1001",
+      "first": 0,
+      "count": 240,
+      "maxTimestampError": 0.000500000000000167,
+      "audio": {
+        "samples": 384384,
+        "correlation": 0.9954417915868713,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 0.679,
+          "alpha": 0.0081,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 119,
+          "rgb": 0.8874,
+          "alpha": 0.0484,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 120,
+          "rgb": 0.3974,
+          "alpha": 0.0125,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 179,
+          "rgb": 0.6634,
+          "alpha": 0.0646,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 180,
+          "rgb": 0.7127,
+          "alpha": 0.0487,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 236,
+          "rgb": 0.3028,
+          "alpha": 0.0516,
+          "alphaRange": [
+            0,
+            105
+          ]
+        },
+        {
+          "frame": 239,
+          "rgb": 0,
+          "alpha": 0,
+          "alphaRange": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "film.mov": {
+      "sha256": "c3a9e3986bd9e83766fd1ab18d7f012f044da133cf75c17063782798602e674e",
+      "codec": "prores",
+      "rate": "30000/1001",
+      "averageRate": "30000/1001",
+      "first": 146,
+      "count": 21,
+      "maxTimestampError": 3.33333333379926e-7,
+      "audio": {
+        "samples": 33633,
+        "correlation": 1,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 146,
+          "rgb": 0.0099,
+          "alpha": 0.0043,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 156,
+          "rgb": 0.0106,
+          "alpha": 0.0048,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 163,
+          "rgb": 0.0108,
+          "alpha": 0.0051,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 166,
+          "rgb": 0.0108,
+          "alpha": 0.0051,
+          "alphaRange": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "browser.webm": {
+      "sha256": "6b1b23469dc7eeefde1bb5559f2c54a9d5766195e61ffc4731454e886af4bc0d",
+      "codec": "vp9",
+      "rate": "30000/1001",
+      "averageRate": "30000/1001",
+      "first": 0,
+      "count": 240,
+      "maxTimestampError": 0.000500000000000167,
+      "audio": {
+        "samples": 384384,
+        "correlation": 0.9953628273640934,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 0.7412,
+          "alpha": 0.0525,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 119,
+          "rgb": 0.9208,
+          "alpha": 0.0481,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 120,
+          "rgb": 0.3625,
+          "alpha": 0.0119,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 179,
+          "rgb": 0.726,
+          "alpha": 0.1618,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 180,
+          "rgb": 0.5584,
+          "alpha": 0.0221,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 236,
+          "rgb": 0.3106,
+          "alpha": 0.0743,
+          "alphaRange": [
+            0,
+            109
+          ]
+        },
+        {
+          "frame": 239,
+          "rgb": 0,
+          "alpha": 0.0094,
+          "alphaRange": [
+            0,
+            38
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把护腕返修烘成独立动作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bake-deforms.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把护腕返修烘成独立动作</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bake-deforms.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bake-deforms.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">只留下接触点附近的修形</a><a href="#s2" class="l2">让 Spine 文件保留合成结果</a><a href="#s3" class="l2">处理循环阶跃和单精度时刻</a></details><div class="prose"><p>蓝色护腕在挥击时要向外多伸一点。先在原动作上叠加一层修形，确认后有两种交付方式。给下一个原生镜头留一段可编辑片段，或者把修正后的整条主轴写进 Spine 4.2 JSON。两条路径都保留原工程的片段和混合层。</p>
+<p>在仓库根目录的 PowerShell 执行以下步骤。示例使用仓库原创的两套护腕和本地 SVG，不需要外部 SDK。首次准备工程时生成空白映射底稿和循环反例。重跑请更换输出目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/deform-lab/demo | Out-Null
+Push-Location .out/next/deform-lab/demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {meshFixture,importedMesh} from &#x27;../../../../studio/test_interop_mesh_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const {model,options}=meshFixture(),cycle=importedMesh();
+cycle.model.animation.duration=3;cycle.model.animation.loop=false;
+cycle.session.dispatch({op:&#x27;motion-layer&#x27;,id:&#x27;repeat&#x27;,clip:&#x27;SpineClip.ripple&#x27;,loop:true});
+for(const [name,item] of Object.entries({band:importedMesh(&#x27;swing&#x27;).model,art:model,map:{...options,animation:&#x27;take&#x27;},loop:cycle.model})){
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(item),{flag:&#x27;wx&#x27;});
+}
+&#x27;@ | node --input-type=module</code></pre></section>
+<h2 id="s1">只留下接触点附近的修形<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>先按<a href="studio--examples--ai-weight-deform.html#top">画布局部返修</a>找到原画和材料位置。在 0.4 秒让画布点向右移动 3、向上移动 2 个原画单位。只调整前臂骨 <code>arm</code> 对这块材料的贡献。这里省略 <code>key</code>，所以会生成一条从 0.2 秒渐入、0.65 秒退出的加法层。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;weights&quot;:{&quot;from&quot;:0.2,&quot;to&quot;:0.65,&quot;deform&quot;:{&quot;id&quot;:&quot;blue&quot;,&quot;at&quot;:0.4,&quot;pick&quot;:[120,62],&quot;move&quot;:[3,-2],&quot;radius&quot;:32,&quot;bone&quot;:&quot;arm&quot;}}}&#x27; | node $cli ai band.json do - --brief --out edit.json
+$take = &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;motion-bake&quot;,&quot;id&quot;:&quot;cuff&quot;,&quot;from&quot;:0.2,&quot;to&quot;:0.65,&quot;deforms&quot;:[&quot;blue&quot;]}]}&#x27;
+$take | node $cli ai edit.json do - --brief
+$take | node $cli ai edit.json do - --brief --out library.json
+&#x27;{&quot;kind&quot;:&quot;clips&quot;,&quot;q&quot;:&quot;cuff&quot;}&#x27; | node $cli ai library.json find -</code></pre></section>
+<p><code>cuff</code> 从局部时刻 0 开始，长 0.45 秒，保留公共和分骨偏移。它已经含主轴原值、覆盖、叠加、淡变和滑块的实际贡献。新片段只入库，不自动再播放。重用时可在新镜头按覆盖层使用，保留匹配的网格拓扑，避免原动作和滑块再次叠加。可在属性帧编辑器里修改单个顶点和影响骨。仅烘焙修形不会带出骨骼运动、事件或声音。</p>
+<ul>
+<li><code>deforms</code> 接受网格 ID 或唯一原画 ID 数组，设为 <code>true</code> 可取主轴、时段内启用层和滑块指向的全部修形轨。有独立动画的链接网格可单独选，继承修形的链接应选源网格。</li>
+<li><code>from</code>、<code>to</code> 按主轴秒数，默认整段。可同时给原有的 <code>channels</code>、<code>bones</code>、<code>springs</code> 和 <code>space</code>。要在保留骨骼精度的同时单独指定修形误差，使用 <code>deformTolerance</code>。修形按当前工程求值，不接受外部录制的 <code>frames</code>。</li>
+<li><code>fps</code> 默认 30，范围大于 0 且不超过 240。修形还会检查每秒 480 个时刻、切换边界和左右邻点，并在相邻采样间复核三个四分点。容差默认 0.001，取材料局部坐标的二维距离，必须为正。它衡量公共偏移和每根骨的有效偏移。缩放、骨骼约束、投影、接缝和防翻可能改变屏幕误差，仍要看局部校样。</li>
+<li>采样最多 65,534 个时刻，共最多 8,388,608 个坐标标量。最多补采 10 轮、额外 4,096 个时刻。关键帧展开上限为 500,000 对坐标。超限或检查不通过时拆分时段或减少目标。检测基于有限取样。</li>
+</ul>
+<h2 id="s2">让 Spine 文件保留合成结果<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>选中能导出到槽位的网格。在 <code>edit.json</code> 中原动作叫 <code>swing</code>。给混合后的主轴另取 <code>take</code> 这个名字，避免替换原动作。第一次预演列出普通迁移的限制，第二次预演才合入修形。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset plan-export edit.json spine issues
+$mix = &#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;deforms&quot;:[&quot;blue&quot;],&quot;tolerance&quot;:0.00015}}&#x27;
+$mix | node $cli asset plan-export edit.json spine --stdin
+$mix | node $cli asset export edit.json auto take.spine.json --stdin
+node $cli asset take.spine.json events hit
+node $cli asset import art.json take.spine.json replay.json map.json</code></pre></section>
+<p><code>take</code> 保留主轴直接骨骼轨、金色换装修形和 0.4 秒的 <code>hit</code> 事件，事件参数 <code>int</code> 仍为 7。原动作和加法层的源片段另存。导出时未选择的网格沿用主轴直轨。片段层和滑块里的其他网格、参数、材质、事件和表演未合入时会列入 <code>issues</code>。保留原工程可继续编辑组合关系。资产烘焙只支持完整主轴，局部时段请用前面的 <code>motion-bake</code>。</p>
+<p>这份文件仍需外部图集和图片。演练用 <code>art.json</code> 的现成绘片及 <code>map.json</code> 的材质对应关系重新打开。若指定网格没有可导出的槽位，预演会指出哪个网格缺失，并提示检查 <code>regions</code>、<code>meshBounds</code> 和 <code>meshBones</code>。这项检查也适用于部分网格有映射、部分缺失的工程。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$view = &#x27;{&quot;times&quot;:[0.28,0.4,0.48,0.57],&quot;region&quot;:[93,28,54,67]}&#x27;
+$view | node $cli ai replay.json see - --brief --compare band.json --sheet movement.png
+$view | node $cli ai replay.json see - --brief --compare edit.json --sheet check.png</code></pre></section>
+<p>打开 <code>movement.png</code> 看右下角在 0.4 秒向外伸出的幅度。再打开 <code>check.png</code>，上排是修形后的主轴，下排是重新导入的动作。本机放大校样分别有 0、1、25、1 个像素发生变化。官方 Spine 4.2.22、4.2.121 两个本地读取器独立检查三段动作、两套换装，每版本每轮共 5,766 组姿态。画布坐标分量最大偏差从约 3.99 降至 0.000147。拆面、拆边并做非对齐保形重拓扑后，每轮共查 167,214 个点，最大偏差相同。官方读取器仅用于对照。</p>
+<h2 id="s3">处理循环阶跃和单精度时刻<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>金色护腕反例重复播放三次。在主轴 2.40000000596 秒发生的变化可能无法准确写到单精度关键帧。默认严格检查原时钟，不能达到容差会拒绝。只有明确接受单精度相邻时刻的差异时，才使用 <code>snapSteps:true</code> 重新预演。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>&#x27;{&quot;bake&quot;:{&quot;deforms&quot;:[&quot;gold&quot;]}}&#x27; | node $cli asset plan-export loop.json spine --stdin issues
+&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;deforms&quot;:[&quot;gold&quot;],&quot;snapSteps&quot;:true}}&#x27; | node $cli asset plan-export loop.json spine --stdin
+&#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;deforms&quot;:[&quot;gold&quot;],&quot;snapSteps&quot;:true},&quot;requireClean&quot;:true}&#x27; | node $cli asset export loop.json auto blocked.spine.json --stdin
+Pop-Location</code></pre></section>
+<p>最后一步预期拒写。检查 <code>rawMaxError</code> 和 <code>rawTime</code>，原时钟最大局部偏差为 2.5，发生在约 1.400000006 秒。相邻单精度时刻 <code>restoredAt</code> 约 1.400000095 秒可以还原该姿态。切换锚点取样最大移动量 <code>maxShift</code> 为 0.0000000894 秒。对齐后 <code>maxError</code> 约为 0.00000447。对齐本身会提示损失。相邻时刻跨事件、挤掉同刻独立姿态、两处切换无法分开时，显式放行也会失败。</p>
+<p>整套演练 14 次调用，命令、请求和映射合计 2,023 字节，598 个 o200k_base 词元。短回执合计 4,531 字节，1,568 个词元。单次原生片段请求 84 字节、34 个词元。逐项提交同样的 151 个键需要 27,948 字节、12,776 个词元，两个工程逐字节相同。计量方法、已知限制和复验数据见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-mixed.json" target="_blank" rel="noopener">实测记录</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-bake-bones.html"><small>上一章</small>把多层骨动作和加权网格导回可编辑的主轴</a><a href="../read/studio--examples--ai-bake-events.html"><small>下一章</small>把动作层实际触发的事件带到主轴</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">只留下接触点附近的修形</a><a href="#s2" class="l2">让 Spine 文件保留合成结果</a><a href="#s3" class="l2">处理循环阶跃和单精度时刻</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

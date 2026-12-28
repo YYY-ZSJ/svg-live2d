@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>同材质绘图临时移除后的可见遮挡 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--material-order-evidence--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>同材质绘图临时移除后的可见遮挡</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/material-order-evidence/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/material-order-evidence/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l3">五作者的深度与原绘序对照</a></details><div class="prose"><p><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json">双层袖口可编辑工程<small>原文路径</small><code>studio/examples/material-order-evidence/layered-cuff/editable.svgrig.json</code></span>包含前后一致的袖面、同轮廓印花、皮肤和第三件遮挡。只移除单一路径会漏掉袖面前后的关系。按当前衣料归属一起移开两件后，找到左侧前后接触；右侧有另一块不透明材料夹在两层之间，系统保留拒判。四件的材质为人工确认。命令与浏览器在关闭、重开、确认、撤回和修改材质后的失效均已实际检查。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/layered-cuff/measurement.json">观测数据<small>原文路径</small><code>studio/examples/material-order-evidence/layered-cuff/measurement.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/material-order-evidence/layered-cuff/checks.json">浏览器记录<small>原文路径</small><code>studio/examples/material-order-evidence/layered-cuff/checks.json</code></span></p>
+<p>五位此前登记并已用于开发的作者共 18 个已知前后接点。取相同原图、长边 640、原登记的 14 像素圆域，在区域内按不同材质方向计数。两个新条件使用同一次自动动漫解析和独立人体材质复核。自动推理看不到登记接点和正确材质。历史三方交点法找到 0/18。相同类别下分别移开单一源绘图找到 1/18，预期盘内提出一个方向，正确一个；按材质成组移除找到 2/18，盘内提出三个方向，正确两个。盘外区域未逐一标注。18 个参考都是正例，不提供对未知接触的全图精度。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/summary.json">各作者计数<small>原文路径</small><code>studio/examples/material-order-evidence/development/summary.json</code></span></p>
+<p>按当前分类，6 处参考位置没有足够的前件可见贡献、4 处没有足够的后件贡献；6 处在邻近边界去掉指定类时，实际显色增量或相连面积不足。每例保存所有行区间、推断归属、拒判和逐区观测，供再次核查来源。新动作下的深度和缺失的隐藏画稿仍需独立依据。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>作者</th>
+  <th>原图登记区域</th>
+  <th>逐点归属、方向和未通过原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lionel Allorge</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/allorge/regions.png">原图<small>原文路径</small><code>studio/examples/material-order-evidence/development/allorge/regions.png</code></span></td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/allorge/scored.json">数值<small>原文路径</small><code>studio/examples/material-order-evidence/development/allorge/scored.json</code></span></td>
+</tr>
+<tr>
+  <td>Bogdan</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/bogdan/regions.png">原图<small>原文路径</small><code>studio/examples/material-order-evidence/development/bogdan/regions.png</code></span></td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/bogdan/scored.json">数值<small>原文路径</small><code>studio/examples/material-order-evidence/development/bogdan/scored.json</code></span></td>
+</tr>
+<tr>
+  <td>Niabot</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/niabot/regions.png">原图<small>原文路径</small><code>studio/examples/material-order-evidence/development/niabot/regions.png</code></span></td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/niabot/scored.json">数值<small>原文路径</small><code>studio/examples/material-order-evidence/development/niabot/scored.json</code></span></td>
+</tr>
+<tr>
+  <td>seyer8</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/seyer8/regions.png">原图<small>原文路径</small><code>studio/examples/material-order-evidence/development/seyer8/regions.png</code></span></td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/seyer8/scored.json">数值<small>原文路径</small><code>studio/examples/material-order-evidence/development/seyer8/scored.json</code></span></td>
+</tr>
+<tr>
+  <td>stilg4r</td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/stilg4r/regions.png">原图<small>原文路径</small><code>studio/examples/material-order-evidence/development/stilg4r/regions.png</code></span></td>
+  <td><span class="historic" tabindex="0" title="studio/examples/material-order-evidence/development/stilg4r/scored.json">数值<small>原文路径</small><code>studio/examples/material-order-evidence/development/stilg4r/scored.json</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>程序、成果与各原图的再发布条件分别见<a href="studio--structure-native-orders.html#top">运行说明</a>和<a href="studio--examples--holdout--cohort-5--README.html#top">原作者、出处与许可</a>。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_material_orders.py ./五作者材质遮挡</code></pre></section>
+<h3 id="s1">五作者的深度与原绘序对照<a href="#s1" class="hash" aria-label="本节链接">#</a></h3>
+<p>在登记的 18 个圆域同时检查单目相对深度、源 SVG 绘图先后，以及两者同向的情况。两种观测都在小、大两个邻域检查，深度还需在原图和水平镜像上同向。全程未确认材质。成组移开同类源图得到 2 项正确、1 项错误；单用绘序 3 正确、4 错误；单用深度 5 正确、4 错误；两者同向 2 正确、1 错误。Niabot 衣领处出现新的正确方向；Bogdan 的饰品错归为衣料仍产生错报。未标注区域没有计入准确数。五位都是开发作者。这项试验尚不足以用任一推断替代逐处复核。<span class="historic" tabindex="0" title="studio/examples/material-order-evidence/depth-protocol.json">固定判据<small>原文路径</small><code>studio/examples/material-order-evidence/depth-protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/material-order-evidence/depth-development/summary.json">逐作者结果与拒判<small>原文路径</small><code>studio/examples/material-order-evidence/depth-development/summary.json</code></span> · <span class="external" title="外部资料，网址见原文">Depth Anything V2</span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_border_depth.py ./五作者深度对照</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--limb-ownership--span--surface-extension--README.html"><small>上一章</small>盘腿交叉处的材质、外轮廓与补全</a><a href="../read/studio--examples--material-order-evidence--curved-collar--README.html"><small>下一章</small>蓝发与黄衣领的曲线遮挡</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l3">五作者的深度与原绘序对照</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

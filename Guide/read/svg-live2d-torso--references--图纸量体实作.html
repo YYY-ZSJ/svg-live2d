@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>图纸量体实作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-torso--references--图纸量体实作.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>图纸量体实作</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-torso/references/%E5%9B%BE%E7%BA%B8%E9%87%8F%E4%BD%93%E5%AE%9E%E4%BD%9C.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-torso/references/图纸量体实作.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">先辨认体块</a><a href="#s2" class="l2">填一份图纸</a><a href="#s3" class="l2">手算一行，再回读</a><a href="#s4" class="l2">三个入口要分清</a><a href="#s5" class="l2">对齐动作</a></details><div class="prose"><p><strong>目标</strong>　把一套正侧参考转成可以弯腰、提肩、转胸和移胯的独立躯干。保留新角色的肩高、腰高、髋高与前后重心。背面用来检查肩胛和臀背轮廓。没有的结构先列为推定。</p>
+<h2 id="s1">先辨认体块<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>对照 <span class="external" title="外部资料，网址见原文">胸廓与骨盆的空间朝向</span> 用两个简化体块标胸廓和骨盆。先画各自的中线、横线与前后向，再标颈、肩峰、肋弓、腰最细处、腰封、髋关节、髋下缘。用 <span class="external" title="外部资料，网址见原文">肩带的骨点</span> 核对肩点与表面轮廓。</li>
+<li>正、侧图统一画布比例和站姿。不要用一个缩放量套在两张独立生成且比例冲突的图上。先量各自颈顶到髋下的距离，把侧面按同一总长等比校正，比较肩腰髋三点的残差。若侧身动作不同，另选一帧或明确标出估算段。</li>
+<li>宽松衣料和胸饰单独标。肩袖外缘、蓬裙最宽处和腰带边缘都不能直接当成体表。夹克或盔甲遮住连接时，先单看衣模与支点，再调前后片。</li>
+</ol>
+<h2 id="s2">填一份图纸<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>复制<a class="asset" href="../../Studio/source/svg-live2d-torso/assets/%E5%9B%BE%E7%BA%B8%E9%87%8F%E4%BD%93.json" target="_blank" rel="noopener">图纸量体</a>。同一份输入使用同一单位，可以是像素或毫米。Y 由上向下。X 正对画面向右。Z 以侧视图选定的固定轴为零，向角色胸前为正。侧面朝向反了时先换算 Z，再填写前后缘。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>读法</th>
+  <th>这张练习图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>marks</td>
+  <td>颈顶、肩窝、腰封中心、髋心、髋下的 Y，严格递增</td>
+  <td>90、200、402、587、655</td>
+</tr>
+<tr>
+  <td>centers</td>
+  <td>正面两肩窝中心的全距、两髋心的全距，可省</td>
+  <td>189、112</td>
+</tr>
+<tr>
+  <td>slices</td>
+  <td>每行依次为 Y、正面全宽、侧面后缘 Z、侧面前缘 Z</td>
+  <td>肩行 200、216、−54、54</td>
+</tr>
+<tr>
+  <td>首末行</td>
+  <td>至少五行且覆盖颈顶与髋下，按 Y 递增</td>
+  <td>首行 90，末行 655</td>
+</tr>
+</tbody>
+</table></div>
+<p>省略 centers 时按原截面比例估算。实测优先，关节中心须落在该处真实截面内。侧面零点必须固定，否则前后重心被每行重新归零。</p>
+<h2 id="s3">手算一行，再回读<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p><code>--survey</code> 按总长统一换算，系数 <code>q = 546 ÷ (655 − 90) ≈ 0.96637</code>。目标高度 <code>318 + (y − 90) × q</code>。半宽、半深和中线偏移分别是 <code>宽 × q / 2</code>、<code>(前 − 后) × q / 2</code>、<code>(前 + 后) × q / 2</code>。</p>
+<ul>
+<li>肩线应落在 424.30。肩截面半宽约 104.37，半深 52.18。肩窝 X 在正负 91.32。</li>
+<li>髋线应落在 798.29。后缘 −89、前缘 76，中心偏移约 −6.28，不能当作居中截面。</li>
+<li>腰封轴在 619.51。逻辑腰封站位 632 位于两圈之间。量体图中的腰围截面与腰封中心可能不在同一高度。</li>
+</ul>
+<p>脚本沿五个逻辑标尺分段重映射纵向，把实测截面重采样为 33 圈，每圈保留 64 个对应点。圈序决定绑定。独立检查将输出的肩髋坐标和已测截面反算回图纸单位，避免只比较同一份文件的摘要。</p>
+<h2 id="s4">三个入口要分清<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li><code>--survey</code> 用图纸全宽及前后缘。它接受任意实测高度。输出「输入.json」保留原始量取和转换后数据。</li>
+<li><code>--measure</code> 用已经换算好的逻辑站位、半宽、半深和中线偏移。可以另外带 heights，给出重标后的五点高度，首末须为 318 和 864。省略时用原标尺。见<a href="svg-live2d-torso--references--量体与建模.html#top">量体与建模</a>。避免把 q 再乘一次。</li>
+<li><code>--body</code> 单取原模板体型。不提供三种参数时运行历史整套试穿。换体后要独立适配衣片、四肢与头颈。</li>
+</ul>
+<h2 id="s5">对齐动作<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>按技能入口运行，打开量体图和躯干观察页，锁定中立相机。拿「接点.json」看两侧肩窝和髋心。转相机，再单独转胸廓，两者对肩髋的影响不同。做向右回身、向左回身、提单肩、鞠躬、移胯、提腿。独立躯干只演示自身通道，提腿和袖口需要整身对照。输出 Blender 时给 build 加 <code>--blender</code> 与程序完整路径。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>失败</th>
+  <th>优先检查</th>
+  <th>修法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>侧面薄得像纸</td>
+  <td>是否填了半深，是否把 Z 正负反了</td>
+  <td>重新量后缘和前缘，固定正负方向</td>
+</tr>
+<tr>
+  <td>腰线过高</td>
+  <td>把实测 Y 当成逻辑 Y，或重复换算</td>
+  <td>核对五点和输出 heights，比较腰封轴与腰围截面</td>
+</tr>
+<tr>
+  <td>手臂绕错误位置打转</td>
+  <td>使用肩峰外轮廓当关节中心</td>
+  <td>观察肩窝在体内的位置，先改中心间距再接手臂</td>
+</tr>
+<tr>
+  <td>弯腰时腰部塌瘪</td>
+  <td>直接插值世界坐标致中轴缩短</td>
+  <td>按相邻站位的实际长度积分，允许胸骨与骨盆分开旋转</td>
+</tr>
+<tr>
+  <td>肌肉被抹平</td>
+  <td>连接后统一重算轮廓或平均法线</td>
+  <td>保留相交体块自然分界，查正、侧、背和屈伸后再决定局部过渡</td>
+</tr>
+</tbody>
+</table></div>
+<p>同样的肩髋接合方法可用于短身、长身或轻甲人形。当前网格仍采用对称截面与人形中轴。偏侧驼背、异形骨盆和非人躯体要重建站位轮廓。不要将量取误差混进服装松量。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-torso--references--命令与验收.html"><small>上一章</small>复建和交付</a><a href="../read/svg-live2d-torso--references--接点与正面绑定.html"><small>下一章</small>让躯干、衣物和四肢一起动</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">先辨认体块</a><a href="#s2" class="l2">填一份图纸</a><a href="#s3" class="l2">手算一行，再回读</a><a href="#s4" class="l2">三个入口要分清</a><a href="#s5" class="l2">对齐动作</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

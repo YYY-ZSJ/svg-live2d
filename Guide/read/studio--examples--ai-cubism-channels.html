@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把转头与耳坠摆动交接到空白工程 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-cubism-channels.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把转头与耳坠摆动交接到空白工程</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-cubism-channels.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-cubism-channels.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">哪些内容会保留</a><a href="#s2" class="l2">先预演，读回参数和摆链</a><a href="#s3" class="l2">修改原生控制键后再交接</a><a href="#s4" class="l2">换角色时先确认输入方向</a><a href="#s5" class="l2">改名后先检查真实通道</a></details><div class="prose"><p>用 <code>asset</code> 把原生动作、显示分组和物理通道一起打包。先在空白工程中查参数绑定，再单独调整转头的峰值，确认重开后耳坠仍随头部转动。下例只使用仓库自建数据。</p>
+<h2 id="s1">哪些内容会保留<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>耳坠样例的 <code>Head</code> 组包含三个原生参数。只有转头参数带动作键。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>显示 ID</th>
+  <th>Studio 稳定通道</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>ParamAngleX</code></td>
+  <td><code>yaw</code></td>
+  <td>外部范围 −30 至 30 映射到 −1 至 1，驱动摆链</td>
+</tr>
+<tr>
+  <td><code>ParamAngleY</code></td>
+  <td><code>pitch</code></td>
+  <td>没有动作键，保留默认值 0.15、循环选项和时间精度</td>
+</tr>
+<tr>
+  <td><code>ParamEarring</code></td>
+  <td><code>swing</code></td>
+  <td>仅接收耳坠摆链的输出，量程 −80 至 80</td>
+</tr>
+</tbody>
+</table></div>
+<p>原先的迁移包只为带动作规则的别名保存了外部量程。空白工程只能建出 <code>ParamAngleX</code>，物理文件里的 <code>yaw</code> 找不到对应通道。现在 Studio 在包内 <code>parameters.json</code> 按需记录 <code>studio</code> 字段，保存通道、原生量程与有依据的换算关系。<span class="external" title="外部资料，网址见原文">显示信息</span>与 <span class="external" title="外部资料，网址见原文">physics3 参数引用</span>仍使用各自的标准结构。独立 cdi3、motion3、physics3 均与修复前逐项相同。</p>
+<h2 id="s2">先预演，读回参数和摆链<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录打开 PowerShell。使用尚未创建的工作目录。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/earring-demo -ErrorAction Stop | Out-Null
+Push-Location .out/next/spine26/earring-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {earring,base} from &#x27;../../../../studio/test_cubism_channel_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+for(const [name,session] of Object.entries({scene:earring(),blank:base()}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(session.model),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+node $cli asset plan-export scene.json zip issues
+node $cli asset export scene.json zip first.zip
+node $cli asset plan blank.json first.zip params
+node $cli asset import blank.json first.zip replay.json
+node $cli ai replay.json find &#x27;{&quot;kind&quot;:&quot;pendulums&quot;}&#x27;</code></pre></section>
+<p>导出预演会提示单独的 cdi3 只保存显示信息，以及 physics3 对预热、循环初态等存在限制。导入预演里应能找到上表的三条对应关系和一条转头曲线映射。导入后查询得到 <code>Ring</code>，求解类型为 <code>planar</code>。没有实际参数范围的旧包依然可以导入已有匹配通道的模板，空白工程会明确报告缺项。</p>
+<h2 id="s3">修改原生控制键后再交接<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai replay.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;turn&quot;,&quot;q&quot;:&quot;yaw&quot;,&quot;at&quot;:1}&#x27;
+$edit = &#x27;{&quot;keys&quot;:{&quot;clip&quot;:&quot;turn&quot;,&quot;snap&quot;:0,&quot;params&quot;:{&quot;yaw&quot;:[[1,0.35,&quot;linear&quot;]]}}}&#x27;
+node $cli ai replay.json do $edit --brief
+node $cli ai replay.json do $edit --brief --out edit.json
+node $cli asset export edit.json zip second.zip
+node $cli asset import blank.json second.zip reopen.json
+node $cli ai reopen.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;turn&quot;,&quot;q&quot;:&quot;yaw&quot;,&quot;at&quot;:1}&#x27;
+Pop-Location</code></pre></section>
+<p>片段 <code>turn</code> 的 1 秒键从 1 变成 0.35，仍为线性出段。<code>snap:0</code> 要求该时刻已有键。两个包重开后都有三名组员和一条 <code>yaw → Ring → swing</code> 摆链。样例把片段放到 2 秒主轴，每秒检查 240 次，含两端共 481 刻。修改前后，耳坠参数绝对峰值分别为 18.628116 和 5.893410。每次导回的三个参数都与对应源稿逐点一致。</p>
+<h2 id="s4">换角色时先确认输入方向<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>已有模板若给 <code>yaw</code> 改过名，会顺着原通道连接。空白模板按稳定通道建参数。目标已有参数不会因为迁移而改变量程。</li>
+<li>需要改绑时可附 <code>map</code>，例如给有 <code>look</code> 和 <code>charm</code> 的目标模板传入下方选项。动作和摆链共同采用新方向。目标 <code>look</code> 的量程为 −1 至 1，<code>charm</code> 为 −40 至 40。</li>
+</ul>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{&quot;map&quot;:{&quot;ParamAngleX&quot;:{&quot;target&quot;:&quot;look&quot;,&quot;source&quot;:[-30,30],&quot;invert&quot;:true},&quot;ParamEarring&quot;:{&quot;target&quot;:&quot;charm&quot;,&quot;source&quot;:[-80,80],&quot;invert&quot;:true}}}</code></pre></section>
+<ul>
+<li>跳过某个外部 ID 也会断开它的物理引用。若一个稳定通道被分到两个不同的目标，请在 <code>map</code> 中再指定该通道的物理目标，例如 <code>&quot;yaw&quot;:&quot;look&quot;</code>。缺失输入时整条摆链会被跳过并给出原因。</li>
+<li>上述数值只对比 Studio 原生求解。新包优先读取<a href="studio--examples--ai-cubism-physics.html#top">原生摆链</a>。独立 physics3 按小角度频率和衰减近似，需要复核大角度、预热和风力。未验证外部编辑器和专有工程。这个包迁移可读数据，原画、变形器和完整主轴仍应保存为原生工程。</li>
+</ul>
+<p>在 <code>studio</code> 目录执行 <code>node --test --test-concurrency=1 test_cubism_channel_zip.mjs test_cubism_assets.mjs test_cubism_physics.mjs</code>。11 条交接命令实测输入 989 字节、261 个 Token，输出 2,492 字节、759 个 Token。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-cubism-channels.json" target="_blank" rel="noopener">原始对照</a>和<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-cubism-pendulums.json" target="_blank" rel="noopener">原生摆链启用后的复测</a>。</p>
+<h2 id="s5">改名后先检查真实通道<a href="#s5" class="hash" aria-label="本节链接">#</a></h2>
+<p>角色里若把左右和俯仰的 ID 互换，模板还可能把 <code>yaw</code> 用作别的参数名。此时看名字会接错轨道。Studio 迁移包会让原生轨与显示信息使用同一稳定通道。导入后手补的轨道若只对应一个已知的外部显示 ID，也会按它的增益与方向反算。独立导出的 motion3 仍沿用当前 ID 或显式导出选项。</p>
+<p>下面从仓库根目录创建自建样例，在目标模板上核对 0.5 秒的两枚键。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/native-demo -ErrorAction Stop | Out-Null
+Push-Location .out/next/spine26/native-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {base} from &#x27;../../../../studio/test_cubism_channel_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const source=base({yaw:1,pitch:1}),template=base({yaw:1,pitch:1,other:1});
+const keys=v=&gt;[[0,0,&#x27;linear&#x27;],[.5,v,&#x27;linear&#x27;],[1,0]];
+source.dispatch({op:&#x27;motion-clip&#x27;,id:&#x27;wave&#x27;,duration:1,tracks:{yaw:keys(.9),pitch:keys(-.8)}});
+source.dispatch({op:&#x27;param.rename&#x27;,map:{yaw:&#x27;pitch&#x27;,pitch:&#x27;yaw&#x27;}});
+template.dispatch({op:&#x27;param.rename&#x27;,map:{yaw:&#x27;turn&#x27;,pitch:&#x27;nod&#x27;,other:&#x27;yaw&#x27;}});
+for(const [name,s] of Object.entries({source,template}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(s.model),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module
+node $cli asset plan-export source.json zip params
+node $cli asset export source.json zip pair.zip
+node $cli asset plan template.json pair.zip params
+node $cli asset import template.json pair.zip replay.json
+node $cli ai replay.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;wave&quot;,&quot;at&quot;:0.5}&#x27;
+Pop-Location</code></pre></section>
+<p>预演中的显示信息和片段都应给出 <code>yaw → turn</code>、<code>pitch → nod</code>。重开后 <code>turn</code> 为 0.9，<code>nod</code> 为 −0.8，目标现名为 <code>yaw</code> 的第三个参数没有收到动作。导入显示信息会沿用来源标签，撤销时一并恢复。</p>
+<p>若目标缺少原通道，还把同名 ID 用于另一个通道，预演会指明冲突。确实想改绑时，给 <code>asset plan</code> 和 <code>asset import</code> 追加同一份 <code>map</code>，例如 <code>{&quot;map&quot;:{&quot;yaw&quot;:&quot;turn&quot;,&quot;pitch&quot;:&quot;nod&quot;}}</code>。两个外部参数都指向同一条普通轨会产生冲突提示。若多个显示 ID 共用同一通道，给原生新增轨改用外部名时请明确指定映射。</p>
+<p>同一枚键在循环参数上可能沿较短方向运动。测试中，俯仰键从 0.8 变为 −0.7，改绑到没有开启循环的模板后，键间峰差约 1.062。导入时保留目标模板设置，<code>asset plan 模板.json 角色.zip issues</code> 会指出循环插值或时间精度差异。建议对照相邻时刻再决定是否换目标。</p>
+<p>若目标使用单精度时钟，两枚原本不同的键也可能落在同刻。例如 0.25 秒和 0.2500000001 秒在 <code>float32</code> 中相等。<code>issues</code> 会给出文件、目标参数和两枚键的原时间。普通导入跳过这条轨，保留其余轨和事件。要避免写出不完整的交接文件，请先用 <code>asset plan 模板.json 角色.zip '{&quot;requireClean&quot;:true}' issues</code>，将受影响的轨道改绑到双精度参数后再导入。</p>
+<p>在 <code>studio</code> 执行 <code>node --test test_cubism_native_zip.mjs</code>。五条交接命令共输入 389 字节、92 个 Token，输出 1,523 字节、473 个 Token。见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-cubism-native.json" target="_blank" rel="noopener">原生改名和俯仰补键的实测</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-contact.html"><small>上一章</small>用接触点修一段动作</a><a href="../read/studio--examples--ai-cubism-expression.html"><small>下一章</small>把两段表情交接到另一份工程并保留时间键</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">哪些内容会保留</a><a href="#s2" class="l2">先预演，读回参数和摆链</a><a href="#s3" class="l2">修改原生控制键后再交接</a><a href="#s4" class="l2">换角色时先确认输入方向</a><a href="#s5" class="l2">改名后先检查真实通道</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

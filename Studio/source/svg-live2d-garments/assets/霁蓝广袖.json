@@ -1,0 +1,26 @@
+{
+  "name": "霁蓝 · 课用广袖",
+  "sleeve": {
+    "length": 176,
+    "rootRadius": 31,
+    "openingRadius": 82,
+    "slant": 0.26,
+    "gather": 0.28
+  },
+  "skirt": {
+    "waistHalf": 79,
+    "hemHalf": 168,
+    "frontLength": 180,
+    "backLength": 342,
+    "opening": 0.55,
+    "pleats": 6
+  },
+  "colors": {
+    "cloth": "#304771",
+    "lining": "#91b8c9",
+    "trim": "#edc780",
+    "thread": "#637ca0",
+    "edge": "#182c4a",
+    "body": "#b9866f"
+  }
+}

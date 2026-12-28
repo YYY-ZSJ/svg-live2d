@@ -1,0 +1,268 @@
+{
+  "title": "A08 原生滑块、限角和外力合成后记录局部或世界姿态，修改后重烘",
+  "source": "examples/ai-latch.svgrig.json",
+  "example": "examples/ai-latch.md",
+  "measured": "Node CLI 实际命令与 SDK 主轴独立取样。24000/1001 fps 索引 12 为 0.5005 秒，原开合约在主轴 [0.5003,0.5007)。重定时后延迟 0.01 秒。",
+  "before": {
+    "revision": "337250a",
+    "samples": 482,
+    "holds": 0,
+    "checks": 963,
+    "reportedPeak": 0.04733992,
+    "sdkFrame12": 68.70436713184459
+  },
+  "after": {
+    "id": "shine",
+    "space": "world",
+    "from": 0,
+    "to": 1,
+    "fps": 30,
+    "checkHz": 480,
+    "tolerance": 0.08,
+    "layer": "take-shine",
+    "keys": 49,
+    "samples": 490,
+    "holds": 4,
+    "checks": 983,
+    "maxError": 0.05763432,
+    "worst": {
+      "bone": "end",
+      "time": 0.7166666666666667,
+      "between": false
+    },
+    "boneSliders": 1,
+    "boneSliderKeys": 4,
+    "boneSliderProbes": 2098
+  },
+  "moved": {
+    "id": "shine",
+    "space": "world",
+    "from": 0.45,
+    "to": 0.57,
+    "fps": 30,
+    "checkHz": 480,
+    "tolerance": 0.08,
+    "layer": "take-shine",
+    "keys": 55,
+    "samples": 67,
+    "holds": 4,
+    "checks": 147,
+    "maxError": 0.04234765,
+    "worst": {
+      "bone": "end",
+      "time": 0.46458333333333335,
+      "between": false
+    },
+    "boneSliders": 1,
+    "boneSliderKeys": 4,
+    "boneSliderProbes": 405,
+    "refresh": {
+      "range": [
+        0.45,
+        0.57
+      ],
+      "bridgeFrames": 0,
+      "tracks": 2,
+      "beforeError": 68.73217,
+      "beforeWorst": {
+        "bone": "end",
+        "time": 0.5106999999999999,
+        "between": false,
+        "boundary": true
+      },
+      "outsideChecks": 4,
+      "outsideError": 0
+    }
+  },
+  "sdk": {
+    "method": "JSON 落盘重开后的独立播放器与原动作分别用 physicsClock=timeline 求值。手算世界原点、末端和横轴三点距离。每空间含 601 个微秒点、1001 个乱序点、两处切换前后相邻浮点时刻及交付帧。重烘对照通过禁用成片层释放原驱动，包含新旧两个开合区间与选区外复验。",
+    "results": [
+      {
+        "space": "world",
+        "checks": 1617,
+        "peak": 0.05762537791773447,
+        "worst": {
+          "id": "end",
+          "time": 0.717
+        },
+        "frame12": 0.00004119722011148619
+      },
+      {
+        "space": "local",
+        "checks": 1617,
+        "peak": 0.0547093369388711,
+        "worst": {
+          "id": "end",
+          "time": 0.596
+        },
+        "frame12": 0.000040442475563021034
+      },
+      {
+        "move": false,
+        "before": 68.72676,
+        "at": {
+          "bone": "end",
+          "time": 0.500699,
+          "between": false
+        },
+        "after": {
+          "checks": 151,
+          "peak": 0.05284658099380036,
+          "worst": {
+            "id": "fold",
+            "time": 0.477
+          },
+          "frame12": 0.015032009180090677
+        },
+        "outside": 0
+      },
+      {
+        "move": true,
+        "before": 68.73217,
+        "at": {
+          "bone": "end",
+          "time": 0.5106999999999999,
+          "between": false,
+          "boundary": true
+        },
+        "after": {
+          "checks": 151,
+          "peak": 0.04230230537150882,
+          "worst": {
+            "id": "end",
+            "time": 0.465
+          },
+          "frame12": 0.035901896663361
+        },
+        "outside": 0
+      }
+    ]
+  },
+  "visual": {
+    "path": "roadmap-evidence/ai-latch.png",
+    "order": [
+      "原动作",
+      "旧烘焙",
+      "本次修正"
+    ],
+    "width": 360,
+    "height": 285,
+    "changedPixels": [
+      6467,
+      1
+    ],
+    "method": "从 SDK 取骨世界矩阵，与静止矩阵逆相乘。按每个部件刚性权重变换原生 SVG，PyMuPDF 放大 1.5 倍栅格，用 RGB 逐像素比较。未启用浏览器或影片编码。"
+  },
+  "cli": {
+    "method": "独立目录使用源工程的同名内容副本 latch.json。每条命令以 node ../../../../studio/cli.mjs 加空格开头，参数以一个空格连接，末尾 LF。输出为原始 stdout 与 stderr。UTF-8 字节和 o200k_base token 数，不含命令外的对话或文件内容。",
+    "calls": 8,
+    "input": {
+      "bytes": 1365,
+      "tokens": 450
+    },
+    "output": {
+      "bytes": 3785,
+      "tokens": 1484
+    },
+    "records": [
+      {
+        "command": "ai latch.json find {\"kind\":\"sliders\"}",
+        "input": {
+          "bytes": 70,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 107,
+          "tokens": 37
+        }
+      },
+      {
+        "command": "ai latch.json sample {\"times\":[0.5,0.5005,0.501,0.5105],\"sliders\":[\"dial\"],\"bones\":[\"end\"],\"digits\":6}",
+        "input": {
+          "bytes": 135,
+          "tokens": 48
+        },
+        "output": {
+          "bytes": 497,
+          "tokens": 241
+        }
+      },
+      {
+        "command": "ai latch.json do {\"dynamics\":{\"bones\":\"end\",\"count\":2,\"bake\":{\"id\":\"shine\",\"layer\":true,\"tolerance\":0.08}}} --brief",
+        "input": {
+          "bytes": 148,
+          "tokens": 46
+        },
+        "output": {
+          "bytes": 444,
+          "tokens": 149
+        }
+      },
+      {
+        "command": "ai latch.json do {\"dynamics\":{\"bones\":\"end\",\"count\":2,\"bake\":{\"id\":\"shine\",\"layer\":true,\"tolerance\":0.08}}} --brief --out baked.json",
+        "input": {
+          "bytes": 165,
+          "tokens": 50
+        },
+        "output": {
+          "bytes": 442,
+          "tokens": 149
+        }
+      },
+      {
+        "command": "ai baked.json sample {\"times\":[0.5,0.5005,0.501,0.5105],\"sliders\":[\"dial\"],\"bones\":[\"end\"],\"digits\":6}",
+        "input": {
+          "bytes": 135,
+          "tokens": 48
+        },
+        "output": {
+          "bytes": 500,
+          "tokens": 241
+        }
+      },
+      {
+        "command": "ai baked.json do {\"ops\":[{\"op\":\"slider.set\",\"value\":{\"id\":\"dial\",\"clip\":\"flip\",\"parameter\":\"clock\",\"range\":[0.5091,0.5141]}}],\"dynamics\":{\"bones\":\"end\",\"count\":2,\"bake\":{\"id\":\"shine\",\"refresh\":true,\"from\":0.45,\"to\":0.57,\"tolerance\":0.08}}} --brief",
+        "input": {
+          "bytes": 280,
+          "tokens": 94
+        },
+        "output": {
+          "bytes": 654,
+          "tokens": 217
+        }
+      },
+      {
+        "command": "ai baked.json do {\"ops\":[{\"op\":\"slider.set\",\"value\":{\"id\":\"dial\",\"clip\":\"flip\",\"parameter\":\"clock\",\"range\":[0.5091,0.5141]}}],\"dynamics\":{\"bones\":\"end\",\"count\":2,\"bake\":{\"id\":\"shine\",\"refresh\":true,\"from\":0.45,\"to\":0.57,\"tolerance\":0.08}}} --brief --out fixed.json",
+        "input": {
+          "bytes": 297,
+          "tokens": 98
+        },
+        "output": {
+          "bytes": 652,
+          "tokens": 217
+        }
+      },
+      {
+        "command": "ai fixed.json sample {\"times\":[0.5,0.5005,0.501,0.5105],\"sliders\":[\"dial\"],\"bones\":[\"end\"],\"digits\":6}",
+        "input": {
+          "bytes": 135,
+          "tokens": 48
+        },
+        "output": {
+          "bytes": 489,
+          "tokens": 233
+        }
+      }
+    ],
+    "fileBytes": {
+      "latch.json": 4352,
+      "baked.json": 19224,
+      "fixed.json": 35536
+    }
+  },
+  "test": {
+    "command": "node --test --test-concurrency=1 test_ai_dynamics*.mjs test_ai_sliders.mjs test_slider.mjs test_dynamics_groups.mjs test_studio_bone_physics.mjs test_*bake*.mjs test_interop_slider_bones.mjs test_interop_bone*.mjs test_ai_timeline.mjs",
+    "passed": 102
+  },
+  "limits": "不把采样误差当连续区间的上界。滑块未取到的折返、周期参数、过密循环或局部时钟冲突见 examples/ai-latch.md。"
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>测试绑定与分层 SVG 通过后的动画制作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d--references--04_动画.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>测试绑定与分层 SVG 通过后的动画制作</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d/references/04_%E5%8A%A8%E7%94%BB.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d/references/04_动画.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 13</summary><a href="#s1" class="l2">准备</a><a href="#s2" class="l2">配置 rig.config.js</a><a href="#s3" class="l2">原理（改效果前先懂）</a><a href="#s4" class="l2">检查</a><a href="#s5" class="l3">首版飘动的相对位移</a><a href="#s6" class="l3">发束分叉的连续性</a><a href="#s7" class="l3">整段眨眼</a><a href="#s8" class="l3">闭眼方向与睫毛形状</a><a href="#s9" class="l2">循环接点</a><a href="#s10" class="l2">导出与回放</a><a href="#s11" class="l2">GIF 表情包（无限循环）</a><a href="#s12" class="l2">衣摆、髋部与随动白边</a><a href="#s13" class="l2">踩过的坑</a></details><div class="prose"><p>审核前先在副本配置测试绑定，按<a href="svg-live2d--references--06_动作范围与补画.html#top">实际行程</a>试摆并复核接缝。审核通过后把已验证的支点、幅度和相位用于正式动画。编辑过原稿或调整行程时重测。</p>
+<h2 id="s1">准备<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p class="note">原文中的联网获取步骤仅供查阅。本手册使用随包文件。</p><p>渲染用本机 Chrome（找不到时设环境变量 <code>CHROME=&lt;chrome.exe 路径&gt;</code>）。需要 ffmpeg。</p>
+<h2 id="s2">配置 rig.config.js<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>把审核时约定的动作映射到当前角色的部件。袖口有独立摆幅时，让根部跟前臂，布边再做延迟摆动。武器以持握点跟手，宝石光以镶座为原点。沿用用户对动作的取舍，例如指定龙眼常睁并发光时，将它的眨眼时间表留空。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>是什么</th>
+  <th>怎么定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>canvas</code> / <code>view</code></td>
+  <td>SVG 画布 / 输出视频尺寸</td>
+  <td>view 和 canvas 同比例，宽高为偶数</td>
+</tr>
+<tr>
+  <td><code>body.anchor</code>、<code>topY</code></td>
+  <td>身体弹跳的锚点（接触地面的点）、弹跳到全幅的高度</td>
+  <td>站姿取两脚中间，跪姿取膝盖</td>
+</tr>
+<tr>
+  <td><code>head.pivot</code>、<code>nodRange</code></td>
+  <td>头部转轴（脖子中间）、点头影响范围（下巴 y → 头顶 y）</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>neckBlend</code></td>
+  <td>头到身体的过渡（下巴 y、领口 y）</td>
+  <td>body 图层含脖子时用 <code>'neck'</code></td>
+</tr>
+<tr>
+  <td><code>hair</code></td>
+  <td>长发下段搭在背上的比例、滞后</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>layers</code></td>
+  <td>每个顶层图层用哪种变形</td>
+  <td>static / body / neck / head / hair / skirt / arm:i / hand:i / flutter:名字；没列的按 body</td>
+</tr>
+<tr>
+  <td><code>arms[i]</code></td>
+  <td>肩、腕转轴和摆幅</td>
+  <td>幅度 1–2°（手臂）、3–5°（手）</td>
+</tr>
+<tr>
+  <td><code>skirt</code></td>
+  <td>腰线 y、下摆 y、中心 x、摆幅</td>
+  <td>摆幅 5–7 px</td>
+</tr>
+<tr>
+  <td><code>flutters</code></td>
+  <td>饰品绕固定点抖动</td>
+  <td>2–3°</td>
+</tr>
+<tr>
+  <td><code>dangles</code></td>
+  <td>系带的结的位置</td>
+  <td>和 SVG 里 <code>data-dangle</code> 的名字对应</td>
+</tr>
+<tr>
+  <td><code>strands</code></td>
+  <td>每缕发梢最大弯曲角</td>
+  <td>外侧细发 12–15，主体 8–10，刘海 2.5–5，贴肩短发 4；≥ 11 的会更多舒展</td>
+</tr>
+<tr>
+  <td><code>eyes</code></td>
+  <td>显示/隐藏覆盖、要去掉的眼睛遮罩、第二只眼的虹膜、眉毛跟哪只眼</td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>timeline</code></td>
+  <td>时长、节拍、<code>blink</code>（扫描眼）/<code>blink2</code>（关键帧眼）时刻、说话段、视线</td>
+  <td>视线幅度按眼睛大小，几 px 就够</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中的角度和像素数是模板角色的起点。按本次审核结果选动作，在实际交付尺寸下确定摆幅。</p>
+<h2 id="s3">原理（改效果前先懂）<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>每帧把每条路径的每个控制点算一个新位置写回 <code>d</code>：</p>
+<ul>
+<li><code>body</code> 以锚点为底下压回弹；<code>head</code> 绕脖子摆、随节拍点头；<code>neck</code> 在头和身体之间按高度混合；<code>hair</code> 上段跟头、下段部分搭在背上并滞后。</li>
+<li>单缕发丝：<code>data-spine</code> 连成 Catmull-Rom 曲线采样 64 段；弯曲角从发根 0 沿长度增大，叠三层往发梢传的波；再加&quot;发梢舒展&quot;（把原画里的卷曲按时间减掉一部分再恢复）。形变用**刚性移动最小二乘（MLS）**套到整缕上：空间上连续，底色、边线、发丝线永远贴在一起。不要用&quot;每点找最近中线跟着走&quot;——细长边会被扯出锯齿和双线。</li>
+<li>扫描眼通过眼白和上睫毛估算眼睑交会的位置。上睫毛随上睑下落，下睑上抬，眼白、虹膜和高光按眼睑开口裁切。关键帧眼（<code>blink2</code>）在 SVG 的睁、闭姿态之间插值。两种做法都要对照该角色的原画睫毛形状。睫毛形变和眼球裁切可参考 <span class="external" title="外部资料，网址见原文">Live2D 官方表情教程</span>。</li>
+<li>嘴：上唇线不动；口腔、舌头、下唇在上唇以下按比例收拢，中间收得多、嘴角不动。说话每 0.15 s 换一个开口并平滑过渡，段落首尾渐入渐出。</li>
+<li>裙子：腰部跟身体，下摆晚半拍左右摆、每次弹跳略张开。</li>
+<li>系带：绕结旋转，越往下转得越多越晚，像绳子一样甩。</li>
+<li>裁切路径、遮罩形状、userSpace 渐变锚点、userSpace 花纹（每个元素一份拷贝，每帧按局部仿射变换）都跟着使用它的部件动。</li>
+</ul>
+<h2 id="s4">检查<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>静止对照：<code>node render.mjs still 0 --q &quot;amp=0&amp;blink=0&amp;blink2=0&amp;mouth=1&amp;gx=0&amp;gy=0&quot; --prefix rest_</code>，和 SVG 原样渲染逐像素比较（最大差 ≤ 2/255）。</li>
+<li>用 <code>node render.mjs still</code> 按本角色时间表取样，包含运动两端和换向附近。改版时用同一时刻、裁切和倍率，上排旧版、下排新版。</li>
+</ol>
+<h3 id="s5">首版飘动的相对位移<a href="#s5" class="hash" aria-label="本节链接">#</a></h3>
+<p>先以交付尺寸原速看完整构图。首版里，选定的飘动要在一圈内用肉眼明显看出。再比较两个极限姿态。头部对照固定背景，发梢对照肩膀或发根，领带尖对照衣襟。头身也在转动时，先对齐头或躯干，再看自由端的行程。若只看得见身体摇摆，就单独调梢端的弯曲和延迟，再回到全幅复看。</p>
+<h3 id="s6">发束分叉的连续性<a href="#s6" class="hash" aria-label="本节链接">#</a></h3>
+<p>模板按 <code>data-spine</code> 逐束计算。一起摆动的小分叉可以画在同一发束组里。需要独立摆动的细支，在角色工程里记录主束及分叉点，每帧先取主束在该处变形后的位置和切线方向。子束从这里接出，额外弯曲从零逐渐增到梢端。底色、轮廓、高光共用这次形变。把两端和换向前后放大，逐个看分叉处有没有露缝、亮线错开或重影。发现断口先查连接点和所属主束。</p>
+<h3 id="s7">整段眨眼<a href="#s7" class="hash" aria-label="本节链接">#</a></h3>
+<p>先原速播放时间线上每次眨眼，再对照睁眼、合到一半、完全闭合、重新睁到一半和恢复睁眼的画面。慢眨分别调整合拢、全闭停留和睁开的时长。固定 <code>blink=0.5</code>、<code>blink=1</code>（关键帧眼用 <code>blink2</code>）可以定位某个姿态的问题，调好后回到实际时间表复看节奏和衔接。</p>
+<h3 id="s8">闭眼方向与睫毛形状<a href="#s8" class="hash" aria-label="本节链接">#</a></h3>
+<ul>
+<li><strong>方向</strong>　有原画闭眼稿时沿用其方向。用眉线校准时，在脸部局部坐标中让闭合睫毛根部两端的连线与同侧眉头至眉尾的连线平行，保留眼线原有弧度。眉毛不可见时沿用已确认的脸部横向。头部有左右摆动时，在两端分别检查闭眼方向是否随头转动。</li>
+<li><strong>形状</strong>　对照睁眼原画，跟踪上睫毛根部的墨色厚薄、上缘细尖和外眼角长睫直至重新睁开。优先复用整排原画上睫毛，缺失处再按已选的补画方式接续。睫尖中途消失时，单看睫毛层，检查眼球的剪裁、淡出或眼角压缩有没有作用到睫尖。把同一侧眼睛的原稿与试稿对齐，依次截取睁眼、半闭、全闭、重新睁开四个时刻。先独显睫毛比较根部厚薄与尖端长度，再恢复脸部和刘海检查遮挡。每次只改一处，重看整个闭合和张开的过程。</li>
+</ul>
+<h2 id="s9">循环接点<a href="#s9" class="hash" aria-label="本节链接">#</a></h2>
+<p>让动作、渐变、粒子亮度和法阵转角在同一段时长内各自回到起始相位。运动前景及其补画、蒙版应当在接点前后使用同一套图层。在接点淡回静止校稿容易让窄亮边叠成双线。将静止校稿留在对照视图中，高光与主体分别按自己的周期复位。</p>
+<p>一圈有 <code>N</code> 帧时，导出第 <code>0</code> 至 <code>N-1</code> 帧，时刻为帧号除以帧率。下一圈的首帧承接最后一个帧间隔。设计上 <code>t=0</code> 和 <code>t=T</code>（一周期）应是同一姿势，成片中的末帧到首帧仍应有正常的一步位移。</p>
+<p>若回放时接点有亮度突跳或运动停顿，逐帧比较「倒数第二帧、末帧、首帧、第二帧」和相邻正常帧。分别查看运动前景、高光、补画蒙版和特效，定位是哪一层在接点突变，再复核导出的文件。</p>
+<p>按<a href="svg-live2d--references--甘多拉图例.html#s5">循环接点五帧检查</a>对比接点两侧的位移和亮度。随后恢复全幅，用正常速度再看一圈。</p>
+<h2 id="s10">导出与回放<a href="#s10" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code>node render.mjs video --out out/试片_V1.mp4
+ffmpeg -n -i out/试片_V1.mp4 -filter_complex &quot;fps=20,scale=640:-1:flags=lanczos,split[a][b];[b]palettegen=stats_mode=full[p];[a][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle&quot; -loop 0 out/试片_V1.gif</code></pre></section>
+<p>上例从同版 MP4 输出全画幅循环 GIF，宽度和帧率按实际交付规格选择。每版另存脚本到 <code>版本存档/Vn_脚本/</code>（index.html、main.js、puppet.js、rig.config.js、SVG）。</p>
+<p>打开本次实际导出的每份 GIF，按交付尺寸和原速连播三圈。全画幅按选定动作核对发梢相对肩膀的摆动、分叉的连续性、闭眼停留和睫尖，再看首尾是否顺接。若另交眼部特写，也打开特写检查整次眨眼。若缩放吃掉细线、降帧跳过停留或调色后出现闪点，对应调整输出尺寸、帧率或调色板，重新导出并回放最终文件。</p>
+<h2 id="s11">GIF 表情包（无限循环）<a href="#s11" class="hash" aria-label="本节链接">#</a></h2>
+<section class="code"><header><span>bash</span><button type="button" class="copy">复制代码</button></header><pre><code># 全身
+ffmpeg -i out/试片_V3.mp4 -filter_complex &quot;fps=12,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle&quot; -loop 0 表情包_360.gif
+# 半身方形：按画面裁 crop=宽:高:x:y，确认两只手都在框内
+ffmpeg -i out/试片_V3.mp4 -filter_complex &quot;fps=12,crop=940:940:140:0,scale=300:300:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle&quot; -loop 0 表情包_半身_300.gif</code></pre></section>
+<p>全身每帧都在动，GIF 难压小（360 px 约 4 MB、240 px 约 2 MB）。要更小：缩短循环到一个摆动周期（2 个节拍）、降尺寸/帧率、只裁头部。</p>
+<h2 id="s12">衣摆、髋部与随动白边<a href="#s12" class="hash" aria-label="本节链接">#</a></h2>
+<p>将衣片的闭合外形、缝线、明暗和原画白边绑定到同一衣片。用路径控制点驱动柔软的裙摆。上身前倾、摆髋和转头分别绕腰、髋和颈根旋转，保留人体比例。原位与两个动作极限都核对腰侧白边、衣摆下缘与腿部的遮挡。发夹跟随实际夹住的位置和发束切线，耳坠、翼尖可在各自转轴上稍晚回摆。</p>
+<h2 id="s13">踩过的坑<a href="#s13" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>静态干净、运动后出现脏边时，固定同帧局部，依次核对部件归属、遮挡、连接与绑定。排除结构问题后再按实际动作求缺口，补后同条件回放。</li>
+<li>遮罩/裁切写死在固定位置：部件一动就露缝或被切（上臂、眼睛）。</li>
+<li>把上唇线当成&quot;浅色唇线&quot;淡出：嘴的上缘忽隐忽现，非常不自然。</li>
+<li>userSpace 花纹不处理：裙子动了花纹不动，看起来像定格。</li>
+<li>路径里有相对弧线 <code>a</code>、<code>S</code>、<code>T</code>：引擎自带解析器会转成三次曲线；改引擎时别丢掉这部分。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/svg-live2d--references--03_审核.html"><small>上一章</small>第二次审核 · 分层 SVG 与试摆结果</a><a href="../read/svg-live2d--references--05_按原画还原材质.html"><small>下一章</small>按原画还原部件与矢量材质</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">准备</a><a href="#s2" class="l2">配置 rig.config.js</a><a href="#s3" class="l2">原理（改效果前先懂）</a><a href="#s4" class="l2">检查</a><a href="#s5" class="l3">首版飘动的相对位移</a><a href="#s6" class="l3">发束分叉的连续性</a><a href="#s7" class="l3">整段眨眼</a><a href="#s8" class="l3">闭眼方向与睫毛形状</a><a href="#s9" class="l2">循环接点</a><a href="#s10" class="l2">导出与回放</a><a href="#s11" class="l2">GIF 表情包（无限循环）</a><a href="#s12" class="l2">衣摆、髋部与随动白边</a><a href="#s13" class="l2">踩过的坑</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

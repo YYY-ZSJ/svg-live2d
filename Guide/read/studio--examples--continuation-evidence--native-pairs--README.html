@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>前件两侧的原生 SVG 笔触 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--continuation-evidence--native-pairs--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>前件两侧的原生 SVG 笔触</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/continuation-evidence/native-pairs/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/continuation-evidence/native-pairs/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">冻结实验</a></details><div class="prose"><p>在本地 Studio 打开完整角色，展开「检查遮挡下的原生笔触」，选取挡在前面的对象，点击「从前件两侧的原稿端点寻找配对」。Studio 按当前取景测量前件的实际 alpha，查找后方独立的开放描边，再分别移除每一条候选路径，比较它对成品的像素贡献。只有可见端部附近连续贡献至少 4 个分析像素，才会送入配对器。既有匹配器沿推测曲线检查同一段连续遮挡，并给出得分较好的配对和其他可选关系。</p>
+<p>结构面板可以查看两端原稿、隐藏段的推测曲线，选择发根侧，预览并「确认两片为发纹并绑定」。两个源 path 保持独立，可在同一个原稿坐标系里随曲线运动。选择前件属于操作输入，端点位置来自原 SVG，配对与隐藏走向属于算法推测，发纹归属和采用哪一对属于局部复核。复核结果、原稿指纹、描边与源坐标的对应保存在工程中。修改原稿后可重新测量。原件带有填色、是闭合轮廓、含多个子路径或使用难以独立测量的滤镜时，检查会列出不能判断的原因。隐藏段的绘色仍需单独处理。</p>
+<h2 id="s1">冻结实验<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>先登记输入、前件、测试作品、三个切分位置、配对阈值和动作，再运行配对。实际输入只有完整 SVG、操作者选定的前件和分辨率。四个 JZA 画面沿用已有的 13 对原笔触真值。OpenMoji 卷发头像是本次发丝任务的新角色，用三个圆形前件挡住原生卷发外缘。仓库的肢体归属研究曾使用此图库的其他作品，本次独立性以角色为单位。作者原始完整线条仅用于制备输入和事后评分。预登记门槛为正确召回至少 80%，且接受的配对中错误最多占 8%。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/protocol.json">固定协议<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/protocol.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/full-result/scores.json">JZA 整图纯 RGB 基线<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/full-result/scores.json</code></span> · <a href="studio--examples--limb-ownership--README.html#top">已有 OpenMoji 肢体研究</a></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>完整原画</th>
+  <th>自动选出的正确 / 错误 / 遗漏</th>
+  <th>加入所有待选后的正确 / 错误 / 遗漏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>JZA，4 个前件</td>
+  <td>8 / 1 / 5</td>
+  <td>10 / 6 / 3</td>
+</tr>
+<tr>
+  <td>OpenMoji，3 个前件</td>
+  <td>1 / 0 / 2</td>
+  <td>1 / 0 / 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>两组均低于预登记门槛。作为阴性对照，另外把与背景同色的开放笔触放入独立角色，算法以实际成品贡献为零拒绝了这些端点。评分包括所有错误候选。两幅角色的演示各采用一对照作者原稿核过的候选，未测真人修正时间。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/scores.json">完整结果<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/scores.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/editor-service.json">本地编辑器、保存重开与旧结果拒收<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/editor-service.json</code></span></p>
+<p>两份工程都已加入两秒的 ±14° 循环。原始取景、默认姿态、动起来的两条线、实心前件、共同材料网格、循环接点及三次倒跳分别核对。逐帧的 <code>missingPaintPixelsOver8</code> 记录与加入原作者隐藏墨线的参照之间的可见像素差，反映在当前动作下还缺多少绘色。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/jza/reviewed.svgrig.json">JZA 可编辑工程<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/jza/reviewed.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/jza/replay.mp4">JZA 回放<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/jza/replay.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/jza/checks.json">JZA 逐帧记录<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/jza/checks.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/openmoji/reviewed.svgrig.json">OpenMoji 可编辑工程<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/openmoji/reviewed.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/openmoji/replay.mp4">OpenMoji 回放<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/openmoji/replay.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/openmoji/checks.json">OpenMoji 逐帧记录<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/openmoji/checks.json</code></span></p>
+<p>两例的默认姿态与输入逐像素相同，循环接点和实心前件的最大通道误差都是 0。JZA 和 OpenMoji 对照作者隐藏墨线，最多仍有 12 和 153 个像素相差超过 8/255。<strong>OpenMoji 的整体材质在极限姿态未通过。</strong> 黑色卷发外轮廓跟随曲线，独立的橙色发块仍在原位。576 × 576 的同视角下，可见黑线到原色块的最远距离由静止的 13.42 px 增至 43.01 px。以原描边半宽 8 px 加 1 px 抗锯齿余量测量，1.5 秒处新增 6,950 个越界墨线像素。该项为看过回放后的诊断，自动材质归属仍待验证。<span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/openmoji/poses.png">正负极限姿态<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/openmoji/poses.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/native-pairs/results/openmoji/material-check.json">原色块与墨线的实际测量<small>原文路径</small><code>studio/examples/continuation-evidence/native-pairs/results/openmoji/material-check.json</code></span></p>
+<p>在仓库根目录复算，使用新的输出目录。第一组命令构造独立测试、核对七个整图输入并记录推断。第二组展示在已有工程中取得一份候选并送入统一命令接口，<code>front</code> 替换为该工程前件的真实 ID。可用 <code>node studio/cli.mjs serve 工程.json 0</code> 启动本地 Studio。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_native_pairs.py ./原生笔触验证
+python -B -X utf8 studio/test_native_pair_service.py ./原生笔触验证
+python -B -X utf8 studio/replay_native_pairs.py ./原生笔触验证 --video
+python -B -X utf8 studio/check_native_pair_material.py ./原生笔触验证</code></pre></section>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node studio/cli.mjs native-pairs 工程.json 配对.json --foreground front --pixel-size 576
+$report = Get-Content -Raw -Encoding utf8 配对.json | ConvertFrom-Json -Depth 100
+@{op=&#x27;structure.nativePairImport&#x27;;expectRevision=$report.sourceRevision;value=$report} | ConvertTo-Json -Depth 100 | node studio/cli.mjs apply 工程.json -</code></pre></section>
+<p>OpenMoji 的《Woman: Curly Hair》使用 15.1.0 版彩色 SVG。原作及本目录的 OpenMoji 改编素材按 CC BY-SA 4.0 发布。改编包括裁成可见开放端、添加局部测试遮挡及阴性对照、绑定、截图和动画。JZA 原作和使用的测试手形的来源见各自登记文件。<span class="external" title="外部资料，网址见原文">OpenMoji 原始 SVG</span> · <span class="external" title="外部资料，网址见原文">CC BY-SA 4.0</span> · <span class="historic" tabindex="0" title="studio/examples/continuation-evidence/jza-holdout/protocol.json">JZA 素材登记<small>原文路径</small><code>studio/examples/continuation-evidence/jza-holdout/protocol.json</code></span></p>
+</div><footer class="prevnext"><a href="../read/studio--examples--continuation-evidence--native-brush--README.html"><small>上一章</small>原生笔触跨遮挡配对</a><a href="../read/studio--examples--continuation-evidence--native--README.html"><small>下一章</small>原生 SVG 中被手挡住的发丝</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">冻结实验</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

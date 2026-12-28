@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把两段表情交接到另一份工程并保留时间键 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-cubism-expression.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把两段表情交接到另一份工程并保留时间键</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-cubism-expression.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-cubism-expression.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">从空白工程开始</a><a href="#s2" class="l2">补两枚键并重新交接</a><a href="#s3" class="l2">文件边界与验收</a></details><div class="prose"><p>角色的一瞥持续 0.75 秒，停留持续 1.25 秒。交接到 8 秒工程后，播放到 0.9 秒时，一瞥应已退出，停留仍保持 <code>yaw=0.3</code>。再给一瞥补两个时间键，0.25 秒时应达到 0.82。</p>
+<h2 id="s1">从空白工程开始<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录用 PowerShell 创建一份新的临时目录。这里用两段同源的自制表情和一个原生参数 <code>yaw</code>。只有创建样例需要以下脚本。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/expression-demo -ErrorAction Stop | Out-Null
+Push-Location .out/next/spine26/expression-demo
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {base} from &#x27;../../../../studio/test_cubism_channel_fixture.mjs&#x27;;
+import {prepareImport} from &#x27;../../../../studio/interop.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const data={Type:&#x27;Live2D Expression&#x27;,FadeInTime:.11,FadeOutTime:.26,Parameters:[{Id:&#x27;ParamAngleX&#x27;,Value:9,Blend:&#x27;Add&#x27;}]};
+const scene=base({yaw:1}),blank=base();
+blank.dispatch({op:&#x27;motion-settings&#x27;,duration:8,loop:false});
+for(const [id,duration] of [[&#x27;glance&#x27;,.75],[&#x27;linger&#x27;,1.25]])
+  scene.dispatch(prepareImport(scene.model,&#x27;cubism-exp3&#x27;,data,{id,duration}).command);
+for(const [name,s] of Object.entries({scene,blank}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(s.model),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<p>先看迁移提示，确认两段各自的时长。ZIP 会报告一项 cdi3 显示信息的范围提示。要完整保留原图和变形器，应同时保管原生工程。这里接受该提示，仅在空白目标恢复参数和片段。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset plan-export scene.json zip issues
+node $cli asset export scene.json zip first.zip
+node $cli asset first.zip clips
+node $cli asset import blank.json first.zip replay.json</code></pre></section>
+<h2 id="s2">补两枚键并重新交接<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>先试算，在新文件上应用。新增时间键时省略 <code>snap</code>。要修改已有键时，可用 <code>&quot;snap&quot;:0</code> 防止意外插入。用严格预演检查单独的静态快照，再看迁移包中的 <code>expressionKeys</code> 数量。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$change = &#x27;{&quot;keys&quot;:{&quot;clip&quot;:&quot;glance&quot;,&quot;params&quot;:{&quot;yaw&quot;:[[0.25,0.82,&quot;linear&quot;],[0.55,0.06,&quot;linear&quot;]]}}}&#x27;
+node $cli ai replay.json do $change --brief
+node $cli ai replay.json do $change --brief --out edit.json
+node $cli asset plan-export edit.json exp3 &#x27;{&quot;id&quot;:&quot;glance&quot;,&quot;time&quot;:0.25,&quot;requireClean&quot;:true}&#x27; issues
+node $cli asset plan-export edit.json zip clips
+node $cli asset export edit.json zip second.zip
+node $cli asset import blank.json second.zip reopen.json
+node $cli ai reopen.json find &#x27;{&quot;kind&quot;:&quot;tracks&quot;,&quot;clip&quot;:&quot;glance&quot;,&quot;q&quot;:&quot;yaw&quot;,&quot;at&quot;:0.25}&#x27;
+Pop-Location</code></pre></section>
+<ul>
+<li>独立 <code>exp3</code> 的预演返回 <code>ready:false</code>，指出 <code>ParamAngleX</code> 只保留一个时刻。若接受静态快照，该刻的外部值为 24.6。三种混合方式见 <span class="external" title="外部资料，网址见原文">Cubism 表情说明</span>。</li>
+<li>第二个迁移 ZIP 的一瞥片段返回 <code>duration:0.75</code> 和 <code>expressionKeys:3</code>。重开后的 <code>find</code> 只返回 <code>yaw</code> 附近三枚键，其中有 <code>[0.25,0.82,&quot;linear&quot;]</code>。停留仍为 1.25 秒。若要按外部参数核查，可在同一目录追加 <code>node $cli asset second.zip params ParamAngleX</code>。</li>
+<li>第一包和第二包仍各有一项 cdi3 范围提示。对 ZIP 使用 <code>requireClean:true</code> 也会拒写。导回时这两份自制样本都没有损失项。</li>
+</ul>
+<h2 id="s3">文件边界与验收<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>Studio 在自有 ZIP 的 <code>assets.json</code> 为各表情保存 <code>Duration</code>，只在需要保留编辑信息时附上 <code>TimeKeys</code>。键按外部参数 ID 分组，保存片段秒数、外部值和可选插值。加法使用增量，乘法使用倍率，覆盖值按原量程换算。左右眼共用一个原生通道时仍可分别保存曲线。单独的 <code>.exp3.json</code> 保留所选时刻的标准字段。旧包无时间键时只恢复静态值，无片长时沿用目标主轴或显式 <code>duration</code>。</p>
+<p>手动缩短片长可能使键越界。若出现同刻碰撞、越界或坏插值，预检会定位到文件与参数。请调整片长或源轨再迁移。逐通道淡变、关联效果与事件仍有转换限制，留意 <code>issues</code>。这里验收的是 Studio 原生播放与迁移包，未验收第三方编辑器和专有工程。</p>
+<p>从 <code>studio</code> 目录执行 <code>node --test --test-concurrency=1 test_cubism_expression_time.mjs test_cubism_channel_zip.mjs</code>。原生 JS 播放器在每段 1.5 秒内采样 361 刻。两段时长恢复后，最大参数差从 0.3 降到 0。补键后的最大差从 0.52 降到 0。上述 11 条交接命令合计输入 1,027 字节、283 个 Token，输出 2,252 字节、697 个 Token。见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-cubism-expressions.json" target="_blank" rel="noopener">逐项计量和历史版本对照</a>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-cubism-channels.html"><small>上一章</small>把转头与耳坠摆动交接到空白工程</a><a href="../read/studio--examples--ai-cubism-physics-review.html"><small>下一章</small>对方只改了耳坠，怎样带回这一组</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">从空白工程开始</a><a href="#s2" class="l2">补两枚键并重新交接</a><a href="#s3" class="l2">文件边界与验收</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

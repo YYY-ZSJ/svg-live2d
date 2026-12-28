@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>只修第二幕反放时的一次反眨 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-scene-take-repair.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>只修第二幕反放时的一次反眨</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-scene-take-repair.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-scene-take-repair.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">已有影片时的短指令</a><a href="#s2" class="l2">从合成场记生成两幕短片</a><a href="#s3" class="l2">实测</a></details><div class="prose"><p>巡夜猫有两次出场。第一幕正放，第二幕加速入场并叠加一层倒放的录制。第 37 帧左眼意外睁开，右眼仍闭着。目标是让这次闭眼连续，保留另一幕、转头、口型、字幕和原声编排。</p>
+<h2 id="s1">已有影片时的短指令<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>用 <code>node studio/cli.mjs scene-plan -</code> 接收下面的 JSON。试算不写文件。把 <code>fork</code> 换成新名称，<code>revision</code> 用角色库当前的修订号。</p>
+<section class="code"><header><span>json</span><button type="button" class="copy">复制代码</button></header><pre><code>{
+  &quot;source&quot;:&quot;first.scene.json&quot;,
+  &quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;fork&quot;:&quot;fixed&quot;,&quot;do&quot;:{
+    &quot;revision&quot;:2,
+    &quot;performance&quot;:{&quot;repair&quot;:{&quot;from&quot;:0.967,&quot;to&quot;:1.033,&quot;channels&quot;:[&quot;blinkL&quot;]}},
+    &quot;expect&quot;:[{&quot;at&quot;:1,&quot;values&quot;:{&quot;blinkL&quot;:1,&quot;blinkR&quot;:1}}]
+  }}],
+  &quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:37,&quot;parameters&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;yaw&quot;,&quot;open&quot;]}
+}</code></pre></section>
+<p>看 <code>forks[0].instance</code> 和 <code>focus.parameters</code>。前者为 <code>true</code> 表示这次出场原有的单独片段或叠加层已进入新角色副本，新增的修补层在其上生效。<code>expect</code> 核对这次出场的结果。回装时副本使用主轴，原片段和反放时钟保留在副本中。请勿再把同一个片段设为外层 <code>clip</code>，否则会再次改变播放安排。</p>
+<ul>
+<li><code>absolute</code> 是从零起算的整片帧号。<code>from</code>、<code>to</code> 和 <code>expect.at</code> 用演员的本地秒数。先看 <code>focus.time</code>；<code>clipTime</code> 仅表示片段内的时间。已有源素材时，可对照<a href="studio--examples--take-spikes--README.html#top">录制场记的尖峰筛查</a>。</li>
+<li>选片或叠加时请单独用新 <code>fork</code>，不传 <code>resume</code>。原库稿保留在影片中。副本的历史从此次出场开始，已有库稿撤销栈仍在原角色文件。主轴上继续修改副本时，可以传 <code>model</code> 和与当前修订匹配的 <code>resume</code>。</li>
+<li>此规则针对 <code>do.performance.repair</code>。普通上色与绑定修改沿用库稿工作流。要手工改出场编排，可用<a href="studio--examples--scene-instance--README.html#top">提取和回装出场</a>。叠加顺序会改变可见结果，原理可参照 <span class="external" title="外部资料，网址见原文">W3C 动画效果合成顺序</span>。</li>
+</ul>
+<h2 id="s2">从合成场记生成两幕短片<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>从仓库根目录使用 PowerShell 7.4 或更新版本，选择尚未使用的输出目录。自制图层、录制和生成脚本均在仓库内。全程不启用设备。校样需要本机 Chromium 环境，MP4 编码还需 FFmpeg。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory -Path .out/next/scene-demo/repair | Out-Null
+node studio/examples/take-spikes/prepare.mjs .out/next/scene-demo/repair/take
+Push-Location .out/next/scene-demo/repair/take
+$cli = &#x27;../../../../../studio/cli.mjs&#x27;
+node $cli face-plan ../../../../../studio/examples/face-plan.svg eyes.json cat.json
+&#x27;{&quot;from&quot;:374,&quot;to&quot;:376,&quot;spikes&quot;:0.5,&quot;brief&quot;:true}&#x27; | node $cli ai cat.json take capture.json -
+&#x27;{&quot;timeline&quot;:{&quot;reset&quot;:true,&quot;duration&quot;:2,&quot;loop&quot;:false},&quot;performance&quot;:{&quot;recording&quot;:{&quot;file&quot;:&quot;capture.json&quot;,&quot;from&quot;:374,&quot;to&quot;:376}}}&#x27; | node $cli ai cat.json do - --brief --out base.json
+$plan = &#x27;{&quot;title&quot;:&quot;巡夜猫&quot;,&quot;width&quot;:768,&quot;height&quot;:768,&quot;fps&quot;:24,&quot;models&quot;:{&quot;cat&quot;:&quot;base.json&quot;},&quot;shots&quot;:[{&quot;name&quot;:&quot;守夜&quot;,&quot;frames&quot;:24,&quot;actors&quot;:[{&quot;model&quot;:&quot;cat&quot;,&quot;clip&quot;:&quot;take&quot;,&quot;rate&quot;:0.75,&quot;scale&quot;:1.51}],&quot;captions&quot;:[{&quot;start&quot;:1,&quot;end&quot;:19,&quot;text&quot;:&quot;天还没亮。&quot;}]},{&quot;name&quot;:&quot;回眸&quot;,&quot;frames&quot;:39,&quot;transition&quot;:{&quot;kind&quot;:&quot;dissolve&quot;,&quot;frames&quot;:6},&quot;actors&quot;:[{&quot;model&quot;:&quot;cat&quot;,&quot;clip&quot;:&quot;take&quot;,&quot;offset&quot;:0.05,&quot;rate&quot;:1.2,&quot;scale&quot;:1.72,&quot;overlay&quot;:{&quot;start&quot;:0,&quot;end&quot;:2,&quot;offset&quot;:2,&quot;rate&quot;:-1}}],&quot;captions&quot;:[{&quot;start&quot;:6,&quot;end&quot;:38,&quot;text&quot;:&quot;再守一会儿。&quot;}]}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:37,&quot;parameters&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;yaw&quot;,&quot;open&quot;]}}&#x27;
+$plan | node $cli scene-plan - first.scene.json --sheet before.png --html first.html</code></pre></section>
+<p>十分钟录制有 18,001 帧。取 374–376 秒，得到 61 个采样、8 轨和 388 个键。该区间筛到一处 <code>blinkL</code> 为 <code>1 → 0 → 1</code>。复核前后帧后再修，刻意的单眼表演也可能被筛到。</p>
+<p>第二幕从影片第 <code>24 − 6 = 18</code> 帧开始。第 37 帧是该幕第 19 帧，演员时钟为 <code>0.05 + 19 / 24 × 1.2 = 1</code> 秒。反放层从 2 秒倒放，对应原录制的第 375 秒。原始锚点 374.967 和 375.033 秒经过裁切、反向换算和重新排序后，在演员时钟上是 0.967 和 1.033 秒。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$fix = &#x27;{&quot;source&quot;:&quot;first.scene.json&quot;,&quot;edits&quot;:[{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;fork&quot;:&quot;fixed&quot;,&quot;do&quot;:{&quot;revision&quot;:2,&quot;performance&quot;:{&quot;repair&quot;:{&quot;from&quot;:0.967,&quot;to&quot;:1.033,&quot;channels&quot;:[&quot;blinkL&quot;]}},&quot;expect&quot;:[{&quot;at&quot;:1,&quot;values&quot;:{&quot;blinkL&quot;:1,&quot;blinkR&quot;:1}}]}}],&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:37,&quot;parameters&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;yaw&quot;,&quot;open&quot;]}}&#x27;
+$fix | node $cli scene-plan -
+$fix | node $cli scene-plan - final.scene.json --model editable.json --instance still.json --sheet after.png --html film.html --patch first.scene.json
+&#x27;{&quot;source&quot;:&quot;final.scene.json&quot;,&quot;focus&quot;:{&quot;shot&quot;:1,&quot;actor&quot;:0,&quot;absolute&quot;:37,&quot;parameters&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;yaw&quot;,&quot;open&quot;]}}&#x27; | node $cli scene-plan -
+Copy-Item -LiteralPath editable.json -Destination resume.json
+node $cli undo editable.json
+&#x27;{&quot;times&quot;:[1],&quot;params&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;open&quot;]}&#x27; | node $cli ai editable.json sample -
+node $cli redo editable.json
+&#x27;{&quot;times&quot;:[1],&quot;params&quot;:[&quot;blinkL&quot;,&quot;blinkR&quot;,&quot;open&quot;]}&#x27; | node $cli ai editable.json sample -
+node $cli pack editable.json editable.html
+node $cli scene-render final.scene.json night.mp4 --keep-background --supersample 2 --frames-dir frames
+node $cli pack still.json still.html
+Pop-Location</code></pre></section>
+<p>打开 <code>film.html?frame=37</code> 或 <code>still.html</code> 可从同一姿势复核。<code>editable.html?time=1</code> 可撤销和重做。<code>resume.json</code> 是撤销前留存的版本，适合继续用 <code>model:&quot;fixed&quot;</code> 和 <code>resume:&quot;resume.json&quot;</code> 返修。再次添加修补层需要给 <code>repair.id</code> 一个新名称。<code>night.mp4</code> 为 768 × 768、24 帧每秒、2.375 秒、两倍采样的 H.264 短片，含字幕和静音声轨。</p>
+<h2 id="s3">实测<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>浏览器按正式成片的两倍采样比较两版无损帧。57 帧中仅第 37 帧有差异，12,915 个像素均在左眼区域。左眼值由 0 变为约 1，右眼保持 1，转头和口型值不变。撤销、重做、两种角色重开和分场冷开都复核了实际眼值。<code>--patch</code> 仍建议重出 <code>[18,57)</code>，以覆盖可能的物理回落。这一建议与逐帧比较的实际差异范围用途不同。</li>
+<li>两版 SRT、VTT 和 PCM 相同。另用<a class="asset" href="../../Studio/source/studio/test_scene_instance.mjs" download title="保存随包原件">含非零声音采样的分场测试</a>核对反放原声、幕内声效和全片声轨，并拒绝同批意外改动原声音量。</li>
+<li>一次局部返修，没有人工逐帧改键。按 <code>o200k_base</code> 逐条统计完整 CLI 命令、紧凑 JSON 输入和去掉首尾空白的回执。只保存一次为输入 137、输出 290 个 token。试算、保存和回读三条合计 294、685。自 <code>face-plan</code> 至最后一次 <code>pack</code> 共 14 次调用，实测 769、1,528。输出路径不同会影响统计。未计场记生成、文件复制、图片、工程和研发测试。真实设备、其他角色和不同硬件编码效果不在本例验收范围内。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-sample.html"><small>上一章</small>从转头动作中只读关键时刻</a><a href="../read/studio--examples--ai-spine-clip-names.html"><small>下一章</small>同名动作要交出两份</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">已有影片时的短指令</a><a href="#s2" class="l2">从合成场记生成两幕短片</a><a href="#s3" class="l2">实测</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>四肢改型实作 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/svg-live2d-limbs--references--四肢改型实作.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>建模技能</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">建模技能</p><h1>四肢改型实作</h1>
+      <div class="meta"><a href="../../Studio/source/svg-live2d-limbs/references/%E5%9B%9B%E8%82%A2%E6%94%B9%E5%9E%8B%E5%AE%9E%E4%BD%9C.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>svg-live2d-limbs/references/四肢改型实作.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 4</summary><a href="#s1" class="l2">把参考图变成八个倍率</a><a href="#s2" class="l2">为什么不能沿最近的骨段拉长</a><a href="#s3" class="l2">一次完整的验证</a><a href="#s4" class="l2">交给实际皮套</a></details><div class="prose"><p><strong>目标</strong>　把参考角色的肩、肘、腕、髋、膝、踝和着地点转成独立四肢。手掌、脚底和鞋楦可以换尺寸，原有的膝盖形状和腕踝连接需在动作中检查。</p>
+<h2 id="s1">把参考图变成八个倍率<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<ol>
+<li>锁定正交或近正交参考。正侧共用头身标尺。按角色右、左分别记录肩窝 S、肘 E、腕 W、髋心 H、膝 K、踝 A。手腕延伸到指尖、脚跟到最长脚趾另记。标出靴筒和跟高，鞋尖不能当成脚趾。</li>
+<li>如果正侧是同一姿势且已配准，两点距离用 <code>√(Δx² + Δy² + Δz²)</code>。正面量 Δx、Δy，侧面量 Δz。只有正面时尽量用平行画面的中立姿势，朝镜头伸出来的短臂仅作投影参考。</li>
+<li>两张图先用同一段躯干长度归一化。总体缩放 g 与骨长倍率分开。局部倍率等于 <code>目标实长 ÷ (模板实长 × g)</code>。本模板 rest 角色左侧的肩肘、肘腕、髋膝、膝踝在本次测量约为 232.36、210.59、332.90、444.51 个模型单位。姿势解算可能改变骨长，计算当前动作时以该动作自身为基线。</li>
+<li>例中 g 为 1，肩肘目标约 206.8，用 206.8 ÷ 232.36 得 0.89。参照<a class="asset" href="../../Studio/source/svg-live2d-limbs/assets/%E5%BC%82%E6%AF%94%E4%BE%8B%E7%A4%BA%E4%BE%8B.json" target="_blank" rel="noopener">异比例样例</a>，把 shape 放在姿势文件的顶层，与 pose 并列。各项缺省为 1，模板接受 0.72 至 1.30。长度与同段宽度、前臂与手、胫段与足的倍率之比至少 0.74。这个限制只保护当前过渡段。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>取值位置</th>
+  <th>试验值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>upperArm / forearm</td>
+  <td>肩到肘、肘到腕</td>
+  <td>0.89 / 0.95</td>
+</tr>
+<tr>
+  <td>thigh / shin</td>
+  <td>髋到膝、膝到踝</td>
+  <td>1.11 / 1.07</td>
+</tr>
+<tr>
+  <td>armWidth / legWidth</td>
+  <td>同一中立横截面的宽度比</td>
+  <td>0.96 / 1.04</td>
+</tr>
+<tr>
+  <td>handSize / footSize</td>
+  <td>手与脚分别整体缩放，脚和靴共用踝心</td>
+  <td>0.93 / 1.06</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一 shape 作用于双侧。缩放比无法表达新靴筒、不同指节数、假肢或单侧不对称。需要改形时在作品副本重定截面、接环和轴线。保留已有基准用于回退。</p>
+<h2 id="s2">为什么不能沿最近的骨段拉长<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>屈肘时手可能靠近肩，深蹲时鞋跟可能靠近大腿。按空间距离给顶点选最近骨段，会把一部分握拳的手指或靴筒分给错误的骨。模板在未弯曲的数据上给每圈一个纵向站位，按原来的站位处理所有动作。</p>
+<ul>
+<li>根点不动，按第一段倍率移肘或膝。第二段沿原肘腕或膝踝方向延长。远端手脚围绕新腕心、踝心整体变换。</li>
+<li>骨干分摊位移，肘膝两边使用同一关节中心。保留远端 37% 给腕环或靴筒，末端和接缝同变换。这是当前模板测出的过渡区，换拓扑时重新量。</li>
+<li>前臂翻转应沿轴向逐渐传递。肘窝收窄时观察内侧软组织的接触，不要把两段直接求并集后全局平滑。看 <span class="external" title="外部资料，网址见原文">网格权重与清理</span> 和 <span class="external" title="外部资料，网址见原文">大腿前侧与膝盖的衔接</span>，再拿 <span class="external" title="外部资料，网址见原文">大腿内外两侧的错位曲线</span> 对照简化程度。</li>
+<li>腿与靴分别看。鞋跟改变踝高，脚趾着地时前掌是支点。穿靴可裁掉被遮挡的皮肤，脱靴应能恢复完整的脚。原工程已有脚的骨骼时直接读其姿势。</li>
+</ul>
+<h2 id="s3">一次完整的验证<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>按入口命令运行。用四肢观察页依次观察手臂、腿、脚、鞋与分离状态。停在挥手中段，然后转 90° 看腕口。换为蹲下，固定相机查膝窝。用页面保存姿势，在全新输出目录以保存文件重新生成。需要 Blender 时在 build 命令中附加 <code>--blender</code> 和完整程序路径，再运行 check。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>现象</th>
+  <th>定位测试</th>
+  <th>改动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>肘窝出现深坑或小峰</td>
+  <td>正交侧面扫过伸直、90° 和最大屈曲</td>
+  <td>对齐关节中心与相邻截面切线，保留肘尖外弧，检查权重没有跨过关节</td>
+</tr>
+<tr>
+  <td>腕口裂或交叉时断掌</td>
+  <td>对比腕环在两件上的世界坐标</td>
+  <td>用同一腕心和末端倍率。查两层是否各自缩放一次</td>
+</tr>
+<tr>
+  <td>膝盖像管子</td>
+  <td>关闭血色看平涂侧影，再看结构光</td>
+  <td>先检查镜头和投影简化，参考原膝形，保留髌骨前凸与膝后收势</td>
+</tr>
+<tr>
+  <td>穿靴漂浮</td>
+  <td>同帧开关鞋，量后跟和前掌离地</td>
+  <td>解支撑足，再调盆骨和膝向。不能只把鞋整体下移</td>
+</tr>
+<tr>
+  <td>四肢单独对，整人错</td>
+  <td>在同一局部坐标画肩髋和躯干根</td>
+  <td>先去重复父变换，再把新足底落点交给动作解算</td>
+</tr>
+</tbody>
+</table></div>
+<p>基准脚本对两侧手腕各核对 40 个重合点，对脚踝各核对 20 个。动作库固定采样 612 组腕踝连接，同时按两侧指定姿势独立验算骨长及末端倍率。连通和比例正确还需检查轮廓、接触与动作的可读性。</p>
+<h2 id="s4">交给实际皮套<a href="#s4" class="hash" aria-label="本节链接">#</a></h2>
+<p><a href="svg-live2d-limbs--references--分件与接入.html#top">分件与接入</a>里的 scene 可传第 5 个参数 shape。独立观察页和导出使用它。已有角色的实时投影可能走另一条路径，须在该工程构建处接入比例和落足结果。改变单肢长度后重新解站姿与抓握，给出目标动作中同帧的整人和关节近景。</p>
+</div><footer class="prevnext"><a href="../read/svg-live2d-limbs--references--分件与接入.html"><small>上一章</small>分件与接入</a><a href="../read/svg-live2d-limbs--references--数据来源.html"><small>下一章</small>数据来源</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">把参考图变成八个倍率</a><a href="#s2" class="l2">为什么不能沿最近的骨段拉长</a><a href="#s3" class="l2">一次完整的验证</a><a href="#s4" class="l2">交给实际皮套</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

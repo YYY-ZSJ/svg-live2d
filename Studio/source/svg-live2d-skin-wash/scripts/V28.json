@@ -1,0 +1,36 @@
+{
+  "paints": {
+    "joint": {
+      "fill": "#ec797e",
+      "fill-opacity": ".0235",
+      "fill-rule": "evenodd"
+    },
+    "skin": {
+      "fill": "#ec796f",
+      "fill-opacity": ".037",
+      "fill-rule": "evenodd"
+    },
+    "cloth": {
+      "fill": "#8c7aa6",
+      "fill-opacity": ".026",
+      "fill-rule": "evenodd"
+    }
+  },
+  "signatures": {
+    "膝盖-髌骨正面.svg": "9e660aaeee0848fceb0eb101f12998986f6e54aed8d54dc53949d5492cc2680e",
+    "膝盖-屈膝侧面.svg": "3db0eb6cce1450772ea5ba38d60ae66c8e41140749c3c1bef3e739bafd07cef5",
+    "膝盖-膝窝.svg": "2ed54f673412fb9198120f5cc631566f92ae4831f610415e8e8a77ee7035035e",
+    "手肘-肘窝.svg": "7829201ad04f9bf955b09c38d7ccc3a924aa6f7b4d8571a25db34cb19e5e3a76",
+    "手肘-侧屈.svg": "e1266db7d7f0f49b0778d5b7a37fd82ef9e16bcd4d4305b47cbdc885f5330ee0",
+    "手肘-肘尖.svg": "190d6ca81e5517cad9970b70031e96d7a935fd12c4800ec73a80deff40949630",
+    "指间关节-手背.svg": "70c2c5900779ee69e7fb0c5f7048937b57dfe57fa031776eb54cef09282c9a3b",
+    "指间关节-握拳.svg": "0e5ddcbab85852055e17f97047575aca9974f503098bbcdf5bd679fd6d9bf229",
+    "指间关节-掌心.svg": "c5f5ab34222a0516954a128bbac436d8978eb52c6f4a24566409b1d8f013211d",
+    "躯干-正面.svg": "cb9eb70987bd3ea609dadf9267dd94e517291f307aa1c5753faf1475894e0c73",
+    "躯干-侧转.svg": "e82469bccd7eef7ea981f3f69c6e6d8066e6cd79957e37ba5c598e3fbeafb05e",
+    "躯干-背面.svg": "36127d43ab2cc2c059d2f27d0e349731ad19f73aa99e6fece676f3c08379ff81",
+    "衣物遮挡-正面.svg": "34a9273986fa2c359c19c630202fcd7bd1600c950e8d42c17be80daec1092fb8",
+    "衣物遮挡-侧转.svg": "c9bac9ebe8e5c0539ecf20c65e7c72d23afe40c971666fcaaeb6972c8e11f698",
+    "衣物遮挡-背面.svg": "489f30251d236473e53ce8cb9ce05e8b077b39b367e9fd9f3482519124ec1aa1"
+  }
+}

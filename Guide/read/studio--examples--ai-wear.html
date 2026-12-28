@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>同一把霜刃，先试三种护臂，再只改赤焰 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-wear.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>同一把霜刃，先试三种护臂，再只改赤焰</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-wear.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-wear.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 3</summary><a href="#s1" class="l2">两个短入口</a><a href="#s2" class="l2">可复跑的九条命令</a><a href="#s3" class="l2">复核画面和重开</a></details><div class="prose"><p><img loading="lazy" decoding="async" src="../../Studio/source/studio/roadmap-evidence/ai-wear.png" alt="钢袖、翠羽、赤焰和改为紫绸的赤焰在同一时刻的画面"></p>
+<p><a class="asset" href="../../Studio/source/studio/example-garb.mjs" download title="保存随包原件">金羽巡卫 · 试甲</a>原来穿着长披风与翠羽。这里先换上霜刃，比较钢袖、翠羽和赤焰在举剑、回锋时的效果。选中赤焰后只改三块布料，最后一行再试长披风。武器和动作始终相同。</p>
+<h2 id="s1">两个短入口<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在 <code>studio</code> 目录用 <code>node cli.mjs ai help --find 换装试穿</code> 查示例。已有工程可直接用 <code>find</code> 查，<code>do</code> 负责试画和另存。</p>
+<ul>
+<li><code>find '{&quot;kind&quot;:&quot;outfits&quot;}'</code> 或 <code>find 翠羽</code> 找套装 ID、互斥组和覆盖的槽位。<code>find '{&quot;kind&quot;:&quot;slots&quot;,&quot;detail&quot;:true,&quot;q&quot;:&quot;armor&quot;}'</code> 查到基础护臂是 <code>steel</code>，另有 <code>jade</code> 和 <code>scarlet</code>。</li>
+<li><code>find '{&quot;wear&quot;:true,&quot;slots&quot;:[&quot;armor&quot;,&quot;weapon&quot;]}'</code> 看当前穿戴。改用 <code>&quot;wear&quot;:[&quot;frost&quot;,&quot;jade&quot;]</code> 试穿整套，<code>&quot;wear&quot;:[]</code> 查看卸下全部的结果。只查不改。取画面或写入时复用 <code>do</code> 的 <code>outfit.use</code>，整套 ID 按穿戴顺序给出。</li>
+</ul>
+<h2 id="s2">可复跑的九条命令<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录使用 PowerShell 7.4 或更新版本。准备新的输出目录和工程。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$ErrorActionPreference = &#x27;Stop&#x27;
+$PSNativeCommandUseErrorActionPreference = $true
+New-Item -ItemType Directory .out/next/spine26/garb-run | Out-Null
+Push-Location .out/next/spine26/garb-run
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {garb} from &#x27;../../../../studio/example-garb.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+writeFileSync(&#x27;garb.json&#x27;,JSON.stringify(garb()),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<p>钢袖是基础选项，只穿 <code>frost</code> 就能看到它。翠羽只试算，赤焰另存。两张校样上排都是钢袖，下排分别为翠羽和赤焰。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai garb.json find &#x27;{&quot;kind&quot;:&quot;outfits&quot;}&#x27;
+node $cli ai garb.json find &#x27;{&quot;wear&quot;:true,&quot;slots&quot;:[&quot;armor&quot;,&quot;weapon&quot;]}&#x27;
+node $cli ai garb.json do &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;outfit.use&quot;,&quot;ids&quot;:[&quot;frost&quot;]}]}&#x27; --brief --out steel.json
+node $cli ai steel.json do &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;outfit.use&quot;,&quot;ids&quot;:[&quot;frost&quot;,&quot;jade&quot;]}],&quot;times&quot;:[0,0.25,0.5,0.75]}&#x27; --brief --sheet jade.png
+node $cli ai steel.json do &#x27;{&quot;ops&quot;:[{&quot;op&quot;:&quot;outfit.use&quot;,&quot;ids&quot;:[&quot;frost&quot;,&quot;scarlet&quot;]}],&quot;times&quot;:[0,0.25,0.5,0.75]}&#x27; --brief --sheet red.png --out red.json</code></pre></section>
+<p><code>fire-silk</code> 由十条匿名路径组成。查询第 1、2、8 号的颜色，保留金边，改主色和褶皱。下例里的修订号 2 来自前一步，换工程时以实际回执为准。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli ai red.json find &#x27;{&quot;parts&quot;:&quot;fire-silk&quot;,&quot;unnamed&quot;:true,&quot;limit&quot;:10}&#x27;
+node $cli ai red.json do &#x27;{&quot;revision&quot;:2,&quot;identify&quot;:[{&quot;parent&quot;:&quot;fire-silk&quot;,&quot;at&quot;:[1],&quot;tag&quot;:&quot;path&quot;,&quot;id&quot;:&quot;violet&quot;},{&quot;parent&quot;:&quot;fire-silk&quot;,&quot;at&quot;:[2],&quot;tag&quot;:&quot;path&quot;,&quot;id&quot;:&quot;shade&quot;},{&quot;parent&quot;:&quot;fire-silk&quot;,&quot;at&quot;:[8],&quot;tag&quot;:&quot;path&quot;,&quot;id&quot;:&quot;cord&quot;}],&quot;paint&quot;:[{&quot;ids&quot;:[&quot;violet&quot;,&quot;cord&quot;],&quot;attrs&quot;:{&quot;fill&quot;:&quot;#9651c2&quot;}},{&quot;id&quot;:&quot;shade&quot;,&quot;attrs&quot;:{&quot;fill&quot;:&quot;#593475&quot;}}],&quot;times&quot;:[0,0.25,0.5,0.75],&quot;region&quot;:[112,42,154,180]}&#x27; --brief --sheet violet.png --out violet.json
+node $cli ai violet.json find &#x27;{&quot;wear&quot;:true,&quot;slots&quot;:[&quot;armor&quot;,&quot;weapon&quot;,&quot;trail&quot;,&quot;mantle&quot;],&quot;times&quot;:[0,0.5]}&#x27;
+node $cli ai violet.json find &#x27;{&quot;wear&quot;:[&quot;crimson&quot;,&quot;frost&quot;,&quot;scarlet&quot;],&quot;slots&quot;:[&quot;armor&quot;,&quot;weapon&quot;,&quot;trail&quot;,&quot;mantle&quot;],&quot;times&quot;:[0,0.5]}&#x27;</code></pre></section>
+<p>最后两次查询只改变试穿条件。<code>active</code> 和 <code>inactive</code> 列出启用、停用的骨、约束、物理与摆链。未穿披风时 <code>cloth1</code> 至 <code>cloth3</code> 和 <code>wind</code> 停用。穿上后四项都启用，披风从 <code>capeShort</code> 换到 <code>capeRoot</code>。两次试穿的 <code>armor</code> 都是 <code>steel → scarlet → fire-silk</code>，<code>weapon</code> 都是 <code>gold → ice → moon</code>。刀光序列在 0 秒选中 <code>arc1</code>，0.5 秒是 <code>arc5</code>。</p>
+<h2 id="s3">复核画面和重开<a href="#s3" class="hash" aria-label="本节链接">#</a></h2>
+<p>继续在刚才的目录执行。像素脚本用本机离线 Chrome 软件绘制，读取已经生成的 <code>steel.json</code>、<code>red.json</code>、<code>violet.json</code>。<code>--proof</code> 指向一张新图。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B ../../../../studio/test_ai_wear_pixels.py . --proof wear.png
+Pop-Location
+node --test --test-concurrency=1 studio/test_ai_wear.mjs studio/test_outfit_activation.mjs</code></pre></section>
+<ul>
+<li>本机按原尺寸 388×320 输出 40 张画面。0、0.25、0.5、0.75 秒改为紫绸后，预乘 RGBA 中至少一项差值不小于 4 的像素数依次为 977、905、1233、1030。重开、撤销到赤焰、重做回紫绸、切回钢袖和翠羽时，四个时刻整幅画面的 RGBA 均与各自基准逐像素相同。命令校样使用不同的取景和分辨率，像素数应分别比较。</li>
+<li><code>jade</code> 与 <code>scarlet</code> 同属 <code>sleeve</code> 互斥组。同时穿会报错。测试另外建立允许叠穿的 <code>insignia</code>，核对依赖、按基础选项覆盖、反向穿戴和重复试穿。回执的 <code>overlappingSlots</code> 显示同槽参与者，<code>outfit</code> 显示胜出的套装。遇到动作明确隐藏的槽，选项和目标均为空。</li>
+<li><code>find</code> 的 <code>times</code> 默认主轴 0 秒，最多 24 个时刻。<code>slots</code> 默认前 16 个，给 <code>[]</code> 只看激活。长列表显示前 16 个，<code>omitted</code> 给省略数。槽位命中只说明选中了绘片，实际遮挡、透明度和颜色仍需校样确认。</li>
+<li>九条命令按展开后的 <code>node ../../../../studio/cli.mjs</code> 与参数逐条拼接，排除 shell 引号、换行和图片。以 UTF-8 和 <code>o200k_base</code> 计，前五次输入 597 字节、191 tokens，输出 1047 字节、331 tokens。九次合计输入 1418 字节、448 tokens，输出 3021 字节、1044 tokens。</li>
+</ul>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-waist.html"><small>上一章</small>看腰线，判断裂缝，再改接缝</a><a href="../read/studio--examples--ai-weight-deform.html"><small>下一章</small>袖口返修 · 选到正在起作用的修形键</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">两个短入口</a><a href="#s2" class="l2">可复跑的九条命令</a><a href="#s3" class="l2">复核画面和重开</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>作者原稿中的双袖、花瓣与服身 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--exposure-evidence--cloth--sobek-flower--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>作者原稿中的双袖、花瓣与服身</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/exposure-evidence/cloth/sobek-flower/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/exposure-evidence/cloth/sobek-flower/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">在确认过的范围内保留原稿并补绘</a></details><div class="prose"><p>Tomas Sobek 的《Kokeshi doll》保留了完整的服身轮廓、两只描黑边的黄袖和分开绘制的白瓣红芯。袖片和印花之间还有一个在源图中静止的发髻图层。为了让两袖与印花同时摆动，工程保留两组在原绘序中的位置，分别用同一参数平移。头部和服身使用原坐标。输入以 CC0 发布，原作者注明其按 Inkscape 教程绘制。<span class="external" title="外部资料，网址见原文">原作者页面</span> · <span class="external" title="外部资料，网址见原文">许可</span></p>
+<p>本角色没有参与同路径描边算法开发。预登记 <code>c0b9129</code> 固定作者 SVG、实际裁缺、左袖与服身的接触区、两只花袖和静止部位的十个锚点、相机与评分条件。补全算法固定在 <code>79ddbb6</code>。完整作者服身单独用于评分，Studio 只读取裁缺后的工程及确认的接触关系。动作在两秒内向右 10、向上 4 个原图单位后归位，共取 17 个姿态。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/freeze.json">预登记与哈希<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/freeze.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th class="numeric">登记区域错位面积峰值</th>
+  <th class="numeric">最大二值空洞</th>
+  <th class="numeric">最大软 alpha 欠绘区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>裁缺输入</td>
+  <td class="numeric">21.011%</td>
+  <td class="numeric">670 px</td>
+  <td class="numeric">646 px</td>
+</tr>
+<tr>
+  <td>既有连通填片</td>
+  <td class="numeric">59.719%</td>
+  <td class="numeric">215 px</td>
+  <td class="numeric">16 px</td>
+</tr>
+<tr>
+  <td>多方向填色延续</td>
+  <td class="numeric">15.939%</td>
+  <td class="numeric">7 px</td>
+  <td class="numeric">212 px</td>
+</tr>
+<tr>
+  <td>同路径原生填色与实线</td>
+  <td class="numeric">1.833%</td>
+  <td class="numeric">0 px</td>
+  <td class="numeric">43 px</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际 Studio 面板接受了原生候选。移除、撤销和独立播放器重开均已复核。二值洞通过，显示错位面积与软欠绘仍超过登记门槛 1% 和 4 像素。三个横截面的几何边缘定位一致。区域外也有一项输入误差，布尔裁缺工具把原服身曲线重新分段，全幅静止图上已有 125 个像素差超过 8/255，最大 51/255；补全没有额外改变静止像素。没有将这次独立首测用于调参。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/first-score.json">首次评分<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/first-score.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve-roi.json">17 帧分项<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve-roi.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve-motion.mp4">同条件回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve.svgrig.json">可编辑工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve.svgrig.json</code></span></p>
+<p>另将保存的工程装入新的独立播放器，把原作者 SVG 上的十个点投影到各姿态，再检查 616 × 1,257 输出中的真实颜色。双袖、白瓣、红芯、服身和发髻共 170 个观察全部通过，最大位置误差 0.000000043 原图单位，各点 RGB 最大差为 0/255。这里测的是确认过归属后的随动，来源与动作由 Codex 指定。没有真人修正用时。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/anchors.json">逐帧锚点结果<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/anchors.json</code></span></p>
+<p>在另一位作者身上实现“合回一段三次曲线”以后，先以 <code>adf9e12</code> 登记本角色的追加局部确认和求解器 <code>a53e487</code>，再在相同输入上复查。求解器在遮挡与运动证据检查中拒绝该候选，保留裁缺输入，故这一独立条件仍有 21.011% 错位和 646 像素软欠绘。默认局部修复的 1.833% 首测仍可单独选择。这是已见首次结果的独立角色追加确认试验。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/span-confirmation.json">确认条件与版号<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/span-confirmation.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/confirmed-span/left-sleeve/first-score.json">拒判和逐项结果<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/confirmed-span/left-sleeve/first-score.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/confirmed-span/left-sleeve/left-sleeve-motion.mp4">同条件回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/confirmed-span/left-sleeve/left-sleeve-motion.mp4</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_cloth_patterned.py ./花袖首次复测 --source sobek-flower
+python -B -X utf8 studio/verify_flower_motion.py studio/examples/exposure-evidence/cloth/sobek-flower/first-run/left-sleeve/left-sleeve.svgrig.json ./花袖锚点.json
+python -B -X utf8 studio/test_cloth_patterned.py ./花袖单段确认 --source sobek-flower --current --confirm-span left-sleeve</code></pre></section>
+<p>首次评分在两项门槛超出时返回非零。重新运行其他版本的算法时用 <code>--current</code> 和单独的输出目录。</p>
+<h2 id="s1">在确认过的范围内保留原稿并补绘<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p><span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve.svgrig.json">当前可编辑工程<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve-motion.mp4">同条件回放<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve-motion.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/first-score.json">曲线及全幅检查<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/first-score.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve-roi.json">逐帧明细<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve-roi.json</code></span></p>
+<p>这是看过首次失败后，在同一件原稿上的开发复测。作者须在「局部显露与补全」确认切口两侧原属同一条三次曲线。测试中的判断由 Codex 作出。系统先检验所有相邻控制点、可见性和前后归属。原始路径和复原曲线的描边均在接触网格的分辨率下量测，按相同画幅、像素比和字体状态比较修前与修后。参见 <span class="external" title="外部资料，网址见原文">Canvas 描边命中</span>及 <span class="external" title="外部资料，网址见原文">SVG 描边的形状</span>。</p>
+<p>合并曲线在整张静止画面造成 154 个像素变化，最高 51/255。此方案被拒。补绘只允许不透明的实色和同一路径实线、完整被遮挡的接触范围，且原材质不能另带蒙版、裁剪或滤镜。原路径保留原始 d，复原的路径只在接触区内显示。两个用户坐标遮罩重合一个采样间距，防止独立抗锯齿产生透明缝。再次逐通道验证静止画面。若不一致，仍拒绝应用。保存重开和移除撤销均已验证。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th class="numeric">取景边长</th>
+  <th class="numeric">17 姿态中区域超差面积峰值</th>
+  <th class="numeric">区域内二值孔和软欠绘最大连通面积</th>
+  <th class="numeric">静止全幅变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td class="numeric">128</td>
+  <td class="numeric">0</td>
+  <td class="numeric">0 / 0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td class="numeric">256（登记条件）</td>
+  <td class="numeric">0.01851%</td>
+  <td class="numeric">0 / 0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td class="numeric">384</td>
+  <td class="numeric">0.00819%</td>
+  <td class="numeric">0 / 0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td class="numeric">512</td>
+  <td class="numeric">0.00463%</td>
+  <td class="numeric">0 / 0</td>
+  <td class="numeric">0</td>
+</tr>
+<tr>
+  <td class="numeric">1024</td>
+  <td class="numeric">0.00116%</td>
+  <td class="numeric">0 / 0</td>
+  <td class="numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>在接触区外一圈显示像素以内，补绘相对裁缺输入仍有最多 38 个超阈值的边缘差异，越过该圈为 0。独立后件在整个 256 像素取景中与未裁缺原画有 371 个像素差异大于 8/255。登记的成品判定仅覆盖接触区。十个角色锚点共 170 次复核，颜色差均为 0。另将圈选范围上下各缩小 1.3 个单位，描边在第 67 列第 0 行触及采样边界，检查拒绝应用，标记定位、保存重开及 17 帧导出复核通过。<span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/scales.json">五尺寸逐帧表<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/scales.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/anchors.json">锚点<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/anchors.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/diagnosis.json">完整与窄窗<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/diagnosis.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/saved-study.json">重开及撤销<small>原文路径</small><code>studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/saved-study.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/test_cloth_scales.py studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve.svgrig.json ./花袖多尺寸.json
+python -B -X utf8 studio/verify_cloth_contact_points.py ./花袖诊断复测
+python -B -X utf8 studio/verify_cloth_studies.py ./花袖重开复测</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--exposure-evidence--cloth--patterned-kimono--README.html"><small>上一章</small>三层衣料中的白色嵌片与黑色缝边</a><a href="../read/studio--examples--exposure-evidence--cloth--third-author--README.html"><small>下一章</small>Purple girl 衣料迁移首测</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">在确认过的范围内保留原稿并补绘</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

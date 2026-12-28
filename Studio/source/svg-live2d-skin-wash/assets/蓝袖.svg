@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 366" width="462" height="549">
+  <title>蓝袖 · 左右翻转后的肘窝与前臂</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path id="nearArm" fill="#c88766" stroke="#573641" stroke-width="1.55" d="M214 -6 Q191 41 181 78 C173 111 171 146 162 165 Q157 177 146 186 C114 212 92 248 78 276 Q58 317 32 354 L78 368 C117 315 152 267 171 244 Q208 207 215 194 C222 181 227 155 238 133 Q276 55 290 10Z"/>
+    <!--wash:fold-->
+    <!--wash:muscles-->
+    <g fill="#293b63" stroke="#252636" stroke-width="1.55">
+      <path d="M204 -10 Q166 20 160 54 Q197 90 270 90 Q301 49 300 0"/>
+      <path d="M44 306 Q82 308 108 340 L88 369 L21 351Z"/>
+    </g>
+    <g fill="#76d3cf" stroke="#254351" stroke-width="1.2">
+      <path d="M162 46 Q198 80 275 82 L270 90 Q204 90 160 54Z"/>
+      <path d="M44 306 Q82 308 108 340 L103 347 Q78 316 39 313Z"/>
+    </g>
+    <path fill="#ffdb93" stroke="#5c4333" d="M229 54 l5 15 12 9 -16 3 -11 12 -3 -17 -12 -8 16 -3Z"/>
+  </g>
+</svg>

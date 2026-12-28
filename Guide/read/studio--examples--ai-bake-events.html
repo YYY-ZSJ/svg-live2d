@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>把动作层实际触发的事件带到主轴 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--ai-bake-events.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>把动作层实际触发的事件带到主轴</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/ai-bake-events.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/ai-bake-events.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 2</summary><a href="#s1" class="l2">一段带双速回放的信号动画</a><a href="#s2" class="l2">交接边界</a></details><div class="prose"><p>在 Spine 的短命令里加 <code>&quot;bake&quot;:{&quot;events&quot;:true}</code>。这会取一次完整主轴实际触发的事件，保留同刻顺序。导出只操作临时副本，原工程中的片段、层入口、触发阈值和变速都还在。给目标动作另起名字，例如 <code>&quot;animation&quot;:&quot;take&quot;</code>，可以同时保留原命名片段。</p>
+<ul>
+<li>只交接提示点时，用 <code>{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;events&quot;:true}}</code>。主轴要有能保留真实片长的尾键。只有开场事件、片尾留白的工程可以同时合入原有的附件、绘序或变形轨。工具不会添加虚假的末尾事件。</li>
+<li>动作层的事件可与<a href="studio--examples--ai-bake-slots.html#top">换图、绘序及网格形变</a>合并。用 <code>asset 工程.json events</code> 找源事件的局部时间和第一次主轴触发时刻，预演时用 <code>events take</code> 查看最终触发顺序，<code>issues</code> 查看损失。</li>
+<li><code>eventKeys</code> 是单周期总次数。<code>eventCoincident</code> 是每个触发时刻除第一条以外的条数之和。<code>eventLayers</code> 只计实际触发的层。启用的层带有事件却没有触发时，<code>eventSilentLayers</code> 和 <code>firstSilentLayer</code> 可以定位到入口、播放范围或权重门槛。</li>
+</ul>
+<h2 id="s1">一段带双速回放的信号动画<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>在仓库根目录打开 PowerShell，使用空目录复跑。动画和原画为本仓库原创。音频路径仅用来核对事件字段，不读取或播放声音。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>New-Item -ItemType Directory .out/next/spine26/cues | Out-Null
+Push-Location .out/next/spine26/cues
+$cli = &#x27;../../../../studio/cli.mjs&#x27;
+@&#x27;
+import {cueScene} from &#x27;../../../../studio/test_interop_event_fixture.mjs&#x27;;
+import {pulseFixture} from &#x27;../../../../studio/test_interop_slot_fixture.mjs&#x27;;
+import {writeFileSync} from &#x27;node:fs&#x27;;
+const {model:cue}=cueScene(),{model:art,options}=pulseFixture();
+for(const [name,v] of Object.entries({cue,art,map:{...options,animation:&#x27;take&#x27;}}))
+  writeFileSync(name+&#x27;.json&#x27;,JSON.stringify(v),{flag:&#x27;wx&#x27;});
+&#x27;@ | node --input-type=module</code></pre></section>
+<p><code>beat</code> 有五个键，其中两个同帧命中。主轴将这个片段正向循环三次，在局部叠一层反向双速和一层淡入淡出。另一层 <code>quiet</code> 的有效权重始终低于门槛。旧流程合入换图、绘序和网格修形后，主轴只剩 1 次自身命中。合入事件后可以按主轴前两条之后的 7 条查看同刻顺序。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>$take = &#x27;{&quot;animation&quot;:&quot;take&quot;,&quot;bake&quot;:{&quot;events&quot;:true,&quot;slots&quot;:true,&quot;orders&quot;:true,&quot;deforms&quot;:true,&quot;tolerance&quot;:0.0002,&quot;snapSteps&quot;:true}}&#x27;
+$take | node $cli asset plan-export cue.json spine --stdin events take 7 2
+$take | node $cli asset plan-export cue.json spine --stdin issues
+$take | node $cli asset export cue.json spine take.spine.json --stdin
+node $cli asset import art.json take.spine.json replay.json map.json
+node $cli asset replay.json clips take</code></pre></section>
+<p>第一条预演应返回 0.375 秒的 7 个 <code>hit</code>。整数依次为 <code>3, 7, 8, 7, 8, 7, 8</code>，主轴在前，接着按层顺序返回各层的一对命中。1 秒的正向循环缝先退出再进入，0.5625 秒的反放缝按反向出口和入口处理。3 秒片尾只取退出键，下一周期的进入键留给播放器。Spine 动作文件记录一个周期，是否继续循环由播放方设置。导回 Studio 时保留目标工程的循环设置。</p>
+<p>回读的 <code>take</code> 长 3 秒，含 34 个事件、33 个附件键、4 个绘序键和 65 个修形键。上面五次调用实测输入 771 字节、输出 3,115 字节，按 <code>o200k_base</code> 各为 210 和 1,050 个词元。复用的绑定文件另计 318 字节、111 个词元。要单独复查声音路径或事件定义，额外执行下面的查询。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>node $cli asset replay.json events fx/latch.wav 1
+Pop-Location</code></pre></section>
+<h2 id="s2">交接边界<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
+<ul>
+<li>原生支持正逆播放、循环入口、片段权重和 <code>eventMinWeight</code>。事件只保留实际命中，来源层、播放方向和原生键 ID 不能作为独立字段写入目标轨。可在回读的主轴逐键改载荷并撤销，原片段仍能独立编辑。</li>
+<li>示例指定 <code>snapSteps:true</code> 是为了允许 9 次附件换帧对齐。本例 34 个事件都能精确表示。普通小数时刻不能精确写入单精度时钟时，默认预演会阻止保存。显式允许后回执给出提前次数和最大绝对偏移。原本分离的两个事件仍禁止合并。保留的主轴直接槽位与绘序键也会检查冲突。另选 <code>deforms</code> 时，还会核对事件前后两侧的网格偏移。</li>
+<li>整数、浮点和字符串按事件定义与键值回读。声音路径属于同名事件的公共定义，各键可设音量和左右平衡。重复名称却给出不同声音路径、未知载荷字段、重新编号和外部贴图会列入 <code>issues</code>。要求没有任何提示时加 <code>requireClean:true</code>。声音文件、图集和贴图需另外准备。</li>
+<li>一次主轴查询触发超过 10,000 条事件，或循环载荷展开超过 96 MiB 时，预演会要求缩短主轴或精简载荷。长录制整条导入只做一次事件轨历史变更。240 键的实测文件从 5,893,461 字节降至 98,774 字节。另测 8,192 键逐次核对、重开、单键修改、撤销和重做。</li>
+<li>本机原生 SDK 在两个周期逐步推进至第 6 秒，共 69 次回调，包含下一周期入口。两个离线 4.2 读取器分别核对 789 次更新时间，跳转整段、连续前进、重新导入再输出均匹配。外部编辑器界面、实际音频播放和超长跨周期跳时未在这个案例中验证。</li>
+</ul>
+<p>在 <code>studio</code> 下执行 <code>node --test --test-concurrency=1 test_interop_event_import.mjs test_interop_asset_spine_events.mjs test_interop_event_clock.mjs</code>。可选的独立复核命令为 <code>node interop-reader-timed-events.mjs &lt;可信的本地读取器目录&gt;/dist/iife/spine-core.js</code>。Studio 自身运行不需要这个读取器。详见<a class="asset" href="../../Studio/source/studio/roadmap-evidence/asset-spine-events.json" target="_blank" rel="noopener">本次数据</a>、<span class="external" title="外部资料，网址见原文">Spine 事件与声音定义</span>和 <span class="external" title="外部资料，网址见原文">JSON 中的事件轨</span>。</p>
+</div><footer class="prevnext"><a href="../read/studio--examples--ai-bake-deforms.html"><small>上一章</small>把护腕返修烘成独立动作</a><a href="../read/studio--examples--ai-bake-orders.html"><small>下一章</small>让护腕换层时的裁剪范围一起导回</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">一段带双速回放的信号动画</a><a href="#s2" class="l2">交接边界</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>

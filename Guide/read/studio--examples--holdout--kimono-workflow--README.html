@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<title>《Girl in Kimono (#1)》完整角色首测 · SVG Live2D Studio</title><link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/chapters.js"></script><script defer src="../assets/guide.js"></script></head>
+<body id="top" data-href="read/studio--examples--holdout--kimono-workflow--README.html" data-base="../">
+<a class="skip" href="#main">跳至正文</a>
+<aside class="rail" id="rail" aria-label="章节导航"><div class="identity"><a class="brand" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>SVG Live2D Studio<small>离线制作手册</small></span></a><button type="button" id="close" class="mobile" aria-label="关闭目录">×</button></div>
+<div class="searchbar"><label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题或小节" aria-label="搜索标题或小节"><kbd>/</kbd></label></div>
+<a href="../index.html" class="all"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/></svg>全部章节 <span>301</span></a>
+<div class="side-title" id="summary" aria-live="polite">按主题查阅</div>
+<nav id="nav" aria-label="主题"><noscript><a href="../index.html">查看全部章节</a></noscript></nav>
+<a class="exit" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m5 5-5-5 5-5"/></svg>返回 Studio 总目录</a></aside>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<div class="pane"><header class="bar"><button id="menu" type="button" class="mobile" aria-label="打开目录" aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb"><a href="../index.html">离线手册</a><i>›</i><span>制作练习</span></div>
+<button id="find" type="button" class="mobile" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6"/></svg></button>
+<a class="return" href="../../index.html#guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z"/></svg><span>Studio 首页</span></a></header>
+<main id="main"><div class="reader"><article class="paper">
+      <p class="eyebrow">制作练习</p><h1>《Girl in Kimono (#1)》完整角色首测</h1>
+      <div class="meta"><a href="../../Studio/source/studio/examples/holdout/kimono-workflow/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/examples/holdout/kimono-workflow/README.md</a></div>
+      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
+    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+    <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
+    <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
+    <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
+    <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 1</summary><a href="#s1" class="l2">共用黑色底稿的后验修正</a></details><div class="prose"><p>oksmith 将 publicdomainq.net 的作品改绘为这份 SVG。Openclipart 的作品页注明原素材为公有领域，平台采用 CC0。保留下载的原始字节、作者及来源。<span class="external" title="外部资料，网址见原文">作品与来源</span> · <span class="external" title="外部资料，网址见原文">平台许可</span> · <span class="external" title="外部资料，网址见原文">CC0 1.0</span></p>
+<p>纳入时检查了仓库的既有作者和角色记录。此前使用过 asrafil 的 Icecat，排除了同作者的另一个候选。打开原生 SVG 核对人物全身、串珠的色面和轮廓，并用浏览器对原图取点。登记时尚未运行 Studio 的结构分析和绑定。第一次判读来自 Codex，只覆盖这一串饰品。发饰穿过鬓发的动作是创作设定，原稿没有提供被遮挡内容的真值。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/registration.json">输入、动作、评分和失败保留规则<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/registration.json</code></span></p>
+<p>从基线 <code>5af5246</code> 的程序开始，浏览器导入保留了与独立 Python 读取器相同的 SVG 树，正常姿态与原图逐像素相同。以原稿结构提取的 19 个目标全部为未知，也均未获得自动转轴。串珠归属、轴和接触窗由 Codex 查看原图指定。</p>
+<p>第一次尝试将全部成员编组，原有花朵绘图夹在串珠色面与高光之间，Studio 提示先处理不连续的绘制顺序。两段分别编组后，首次建模脚本给并列片段误用了同一遮挡表面。运行时拒绝了该批事务，数据版本保持为 3。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/first-pass/checks.json">首次操作和原始失败<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/first-pass/checks.json</code></span></p>
+<p>辅助流程为原有两个绘制片段各设遮挡表面，保留全部预登记成员、相机与动作。浏览器实际拖动原画末珠端点，撤销和重做均恢复相应 SVG 与峰值像素。改稿后结构确认为过期，经同一成员局部复核后保存。关闭编辑页，再用便携编辑器、播放器及本机服务验证，覆盖 25 帧、五次乱序跳转和实际连续播放。五个时刻的本机默认 PNG、断网便携默认 PNG 均与舞台透明截图逐像素相同。独立静态 SVG、整套 PNG 的最大通道误差也为 0。H.264 共 24 帧、2 秒，对白底参考的单帧平均 RGB 误差最高 1.69/255。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/character.svgrig.json">保存的工程<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/character.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/commands.json">命令记录<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/commands.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/character.mp4">MP4<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/character.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/checks.json">全部测量<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/checks.json</code></span></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>单独去除的作用</th>
+  <th class="numeric">峰值变化超过 8/255 的像素数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>串珠骨骼绑定</td>
+  <td class="numeric">954</td>
+</tr>
+<tr>
+  <td>参数修形</td>
+  <td class="numeric">456</td>
+</tr>
+<tr>
+  <td>旋转惯性</td>
+  <td class="numeric">499</td>
+</tr>
+<tr>
+  <td>局部遮挡</td>
+  <td class="numeric">487，登记接触窗外为 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>整幅外观首测仍有失败。</strong> 在正负极限，串珠移开后，和头发共用的黑色底轮廓仍在原位置显出珠子形状。中性、正向峰值和反向峰值的局部对照能直接看到残影。根点最大漂移为 0.000023 个 SVG 单位，末端行程达 8.71 个单位。几何与输出一致性通过后，仍需修正这处材质归属。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/tassel-poses.png">三个姿态的原尺寸像素放大<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/tassel-poses.png</code></span></p>
+<p>便携 ZIP 解压后从 <code>index.html</code> 进入。已核验 596 个文件的摘要，断网运行时没有外部网络请求。操作日志区分成功提交与回滚。首轮失败运行用时约 10.5 秒，辅助验证约 76.2 秒，均为机器运行耗时。没有真人修正用时或独立审美评分；运行未调用外部收费模型服务。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/portable.zip">便携包<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/portable.zip</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/assisted/package.json">包摘要<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/assisted/package.json</code></span></p>
+<p>从仓库根目录复现，需本机 Chrome、Playwright、Node、Python 图像测试依赖、FFmpeg 和 FFprobe，以及 Git 中锁定的基线提交。第一条命令预期在旧脚本的无效遮挡处返回失败。</p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/verify_registered_workflow.py results/kimono-first --shared-region-baseline
+python -B -X utf8 studio/verify_registered_workflow.py results/kimono-assisted
+python -B -X utf8 studio/test_group_fragments.py -v</code></pre></section>
+<h2 id="s1">共用黑色底稿的后验修正<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
+<p>后续版本已通过中性原画门和 25 帧改稿回放。额外的极小角检查保留了末珠内圈的未通过数据。<a href="studio--examples--holdout--kimono-workflow--shared-paint--README.html#top">单次矢量填色、可编辑工程与新旧实帧</a></p>
+<p>几何检查定位到 <code>native-path-25</code>。作者用一条路径画整个人物的黑色底形，六颗珠子的外侧也属于这条路径。移动另外 19 条珠子路径时，底形留在原位。第一次切分沿鬓发画线，确实清掉了旧珠影，但右摆时会把一条直边从头发上扯出。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/initial-comparison.png">第一次切分的实帧，上排为此前回放<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/initial-comparison.png</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/initial-checks.json">测量<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/initial-checks.json</code></span></p>
+<p>修正工程保留了 <code>native-path-25</code> 的原生几何及 ID。静止与活动的两个绘制实例引用同一原稿。活动部分的蒙版取自六颗珠子各自的原生外环和末珠饰纹。静止部分的可编辑裁剪沿原有鬓发贝塞尔方向衔接。遮住的发缘形状、外环扩展范围和饰品归属是此次辅助编辑的判断。活动底片与珠子用同一根骨骼、同一参数和相同的局部惯性设置。每条修改可由一份 Studio 批事务重放或撤回。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/character.svgrig.json">修正工程<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/character.svgrig.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/correction.json">命令<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/correction.json</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/character.mp4">MP4<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/character.mp4</code></span> · <span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/portable.zip">便携编辑器与播放器<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/portable.zip</code></span></p>
+<p>相机、摆角和帧时刻沿用登记值。25 帧里，以 5×5 邻域排除模糊轮廓后，可以确认要腾空的 95 个像素时刻，原工程仍有 95 个覆盖，新工程为 0。在 13,039 个可判定的移动内部像素时刻，两次均为 0 处漏底。下图的下排依次是中性、正摆和反摆，末珠向右摆开时能看到发侧和珠缘成为各自独立的轮廓。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/comparison.png">局部同帧对照<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/comparison.png</code></span></p>
+<p><strong>登记的中性保真门仍未通过。</strong> 下方验证命令会记录逐项结果，并以状态码 1 报告这一项。 在 260×682 画幅内，10 个像素与修正前中性图的预乘通道或覆盖差超过 2/255，最大 32/255，集中在串珠与头发交界的抗锯齿边缘。该门限仍沿用原登记。单独去掉骨骼、修形、惯性、遮挡，峰值分别影响 1203、533、711、487 个像素，遮挡窗口外为 0。窄幅局部检查裁面右侧也有最多 13 个像素在末珠向右移动时变化，详见各帧记录。没有有分层真值的隐藏发缘，也没有独立真人判分或人工用时记录。</p>
+<p>撤销、重做、保存重开、断网便携编辑器及播放器均还原对应画面，25 个独立 PNG 与同尺寸舞台截图的最大通道差为 0。单帧 SVG 同样为 0。MP4 为 24 帧、2 秒，白底单帧平均 RGB 差最高 1.69/255。包内 596 个文件已校验，断网期间外部请求为 0。后验修正和发布验证的机器运行耗时约 41 秒。<span class="historic" tabindex="0" title="studio/examples/holdout/kimono-workflow/backing-repair/checks.json">修正后的逐帧测量、消融、默认导出及包摘要<small>原文路径</small><code>studio/examples/holdout/kimono-workflow/backing-repair/checks.json</code></span></p>
+<section class="code"><header><span>powershell</span><button type="button" class="copy">复制代码</button></header><pre><code>python -B -X utf8 studio/examples/holdout/kimono-workflow/repair_backing.py results/kimono-backing --require-all</code></pre></section>
+</div><footer class="prevnext"><a href="../read/studio--examples--holdout--footwear-context--post-hoc-two-shoes--README.html"><small>上一章</small>同一源路径上的两只鞋分别运动</a><a href="../read/studio--examples--holdout--kimono-workflow--sampled-paint--README.html"><small>下一章</small>末珠内缘与高光的原生图案采样对照</a></footer>
+      </article><aside class="toc"><div class="toc-label">本页目录</div><a href="#s1" class="l2">共用黑色底稿的后验修正</a><a href="#top" class="up">回到顶部 ↑</a></aside></div></main></div><div id="copy-status" role="status"></div></body></html>
