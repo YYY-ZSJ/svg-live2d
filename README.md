@@ -2,9 +2,15 @@
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-把立绘拆成可编辑的 SVG 图层，在浏览器里调整发束、绑定关节、编排动作，再导出 MP4、循环 GIF 或 Spine 4.2 动画。
+在浏览器里让 SVG 角色动起来。调整眼神和口形，给四肢绑定骨骼，编排动作，再导出交互网页、视频或 Spine 动画。
 
-**[下载 Studio 离线版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [六项建模工具](#modeling) · [可编辑教程](#tutorial) · [Spine 4.2](#spine) · [全部下载](#downloads)
+**[下载 Studio Alpha](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip)**　·　[单文件编辑器](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html)　·　[稳定版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)　·　[版本说明与已知问题](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)
+
+[<img src="examples/previews/studio-v0.1.0-alpha.2.png" width="880" alt="Studio Alpha 实际编辑界面，左侧选择图层，在中央预览头像，用右侧滑杆调整转头、眨眼和视线">](examples/previews/studio-v0.1.0-alpha.2.png)
+
+**v0.1.0-alpha.2**　打开 `启动 Studio.html`，拖入一张 SVG，或点「巡夜猫」试调转头、视线和眨眼。完整包解压后可从 `Studio/index.html` 进入工作台，选择 7 个可编辑工程和 6 组建模工具。
+
+[工作台预览](examples/previews/studio-v0.1.0-alpha.2-workbench.png) · [AI 制作与返修](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/AI制作.md) · [制作 Skill](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/svg-live2d/SKILL.md) · [Web 运行库](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/Web运行库.md) · [六项建模工具](#modeling) · [可编辑教程](#tutorial) · [Spine 4.2](#spine) · [全部下载](#downloads)
 
 ## 《绝区零》千夏 · 六秒循环
 
@@ -18,7 +24,7 @@
 
 ## 六项建模工具
 
-解压 Studio，打开 `index.html`，选择「建模试摆」里的任一工具。比如在衣装里拖动「抬臂」，对照袖口的缝边长度、投影宽度和肘侧回褶。
+从 Alpha 包打开 `Studio/index.html`，或从稳定版打开 `index.html`。选择「建模试摆」里的任一工具。比如在衣装里拖动「抬臂」，对照袖口的缝边长度、投影宽度和肘侧回褶。
 
 [<img src="examples/previews/modeling-tools.png" width="850" alt="离线建模工具，脸与头发、双手、四肢与鞋靴、躯干、衣装、局部肤色">](modeling/README.md)
 
@@ -28,20 +34,25 @@
 
 ## 下载与安装
 
+> [Alpha 版说明](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)　使用近期的 Chrome 或 Edge。打开文件和编辑工程都在本机完成。
+
 | 用途 | 入口 | 打开方式 |
 | --- | --- | --- |
+| 离线创作台 · Alpha | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip) | 在 Alpha 工作台顶部选择「新建工程」或「打开 SVG 或工程」。头像练习已内置在单文件编辑器里。 |
+| 单文件编辑器 | [HTML](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html) | 下载后直接用浏览器打开，无需解压。 |
+| Alpha 源码 | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/svg-live2d-0.1.0-alpha.2-source.zip) · [查看源码](https://github.com/YYY-ZSJ/svg-live2d/tree/v0.1.0-alpha.2) | 包含本版源码、测试和示例。 [校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt) |
 | 正式版 Studio | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | 解压后用桌面 Chrome 或 Edge 打开 `index.html`，内含 6 个试摆工具和 7 个可编辑工程 |
 | 六项建模技能 | [下载技能合集](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | 将六个 `svg-live2d*` 目录放入 `.agents/skills/`。保留 `modeling/` 和同级技能即可在解压目录复建 |
 | 独立 AI Skill | [独立 Skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 将解压出的 `svg-live2d/` 放进项目的 `.agents/skills/`，在 Codex 中调用 `$svg-live2d` |
 | Spine 4.2 双模式示例 | [下载示例 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-spine-examples.zip) · 2026-12-18.1 | 解压后，在 Spine 中导入逐帧版 `frames/skeleton.json` 或骨架版 `rig/skeleton.json`，缩放设为 1 |
 | MDPro3 召唤动画 Skill | [下载独立 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | 解压到 `.agents/skills/`，调用 `$mdpro3-summon`。透明角色、属性底效、名条与声音合成 MP4。[安装与试跑](mdpro3-summon/) |
 | Windows x64 便携工具集 | [下载 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 解压后运行 `svg-live2d.cmd doctor`。内含 Python、Node.js、Chromium 和 FFmpeg |
-| 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在编辑器中打开 `projects/neko/assets/stilg4r.svgrig.json` |
+| 示例工程与素材 | [围巾教程](examples/chibi-neko/README.md) | 在 Alpha 包中打开 `Studio/projects/neko/assets/stilg4r.svgrig.json`。 |
 | Studio 开发验证版 | [通过检查的构建](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | 登录 GitHub，选最新成功的 main 运行，下载 `studio-creator-…`。解压后用 Chrome 或 Edge 打开 `index.html` |
 
 开发验证包保留 14 天，过期可从源码生成。正式版请看[发行说明与文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1)。离线页面不调用 AI。
 
-[文件校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [本地打包](studio/release.md) · [作品版本与导出](workflow/README.md) · [当前 Skill 源码](svg-live2d/) · [MIT 代码许可](LICENSE) · [素材与第三方声明](docs/RIGHTS.md) · [历史七角色体验版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+[稳定版校验值](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [本地打包](studio/release.md) · [作品版本与导出](workflow/README.md) · [当前 Skill 源码](svg-live2d/) · [MIT 代码许可](LICENSE) · [素材与第三方声明](docs/RIGHTS.md) · [历史七角色体验版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
 <a name="tutorial"></a>
 

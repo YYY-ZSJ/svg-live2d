@@ -2,9 +2,15 @@
 
 [简体中文](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Turn an illustration into a layered SVG puppet. Refine hair curves, rig joints and animate in the browser, then export MP4, looping GIF or Spine 4.2 animation.
+Animate layered SVG characters in your browser. Direct a glance, rig the limbs and keyframe a performance. Export an interactive page, a video or a Spine animation.
 
-**[Download Studio](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [Modeling tools](#modeling) · [Editable tutorial](#tutorial) · [Spine 4.2](#spine) · [All downloads](#downloads)
+**[Download Studio Alpha](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip)**　·　[Standalone editor](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html)　·　[Stable ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)　·　[Release notes & known issues](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)
+
+[<img src="examples/previews/studio-v0.1.0-alpha.2.png" width="880" alt="Studio Alpha editing a portrait with a layer panel, live preview, timeline and controls for head rotation, blinking and gaze">](examples/previews/studio-v0.1.0-alpha.2.png)
+
+**v0.1.0-alpha.2**　Open `启动 Studio.html` and drop in an SVG, or click **巡夜猫** to adjust the portrait’s head, gaze and blink. Extract the full ZIP and open `Studio/index.html` for seven editable projects and six modeling tools.
+
+[Workbench preview](examples/previews/studio-v0.1.0-alpha.2-workbench.png) · [AI editing workflow](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/AI制作.md) · [Authoring Skill](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/svg-live2d/SKILL.md) · [Web runtime](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/Web运行库.md) · [Modeling tools](#modeling) · [Editable tutorial](#tutorial) · [Spine 4.2](#spine) · [All downloads](#downloads)
 
 ## Sunna from Zenless Zone Zero · Six-second loop
 
@@ -18,7 +24,7 @@ Watch the weight shift and the wings in the full frame. The close-up shows how t
 
 ## Six modeling tools
 
-Unzip Studio, open `index.html` and pick a tool under **建模试摆**. In **衣装** (clothing), raise the arm with **抬臂**. Compare the cuff’s seam length with its apparent width and watch the fabric gather at the elbow.
+Open `Studio/index.html` in the Alpha package or `index.html` in the stable package. Choose a tool under **建模试摆**. In **衣装** (clothing), raise the arm with **抬臂**. Compare the cuff’s seam length with its apparent width and watch the fabric gather at the elbow.
 
 [<img src="examples/previews/modeling-tools.png" width="850" alt="Offline studies for face and hair, hands, limbs and footwear, torso, clothing and skin tones">](modeling/README.md)
 
@@ -28,20 +34,25 @@ Unzip Studio, open `index.html` and pick a tool under **建模试摆**. In **衣
 
 ## Downloads and setup
 
+> [Alpha release notes](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)　Open the editor in a recent version of Chrome or Edge. Your project files stay on your device.
+
 | Use | Get it | First step |
 | --- | --- | --- |
+| Offline Studio · Alpha | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip) | Open `Studio/index.html` to start a project or work on an existing SVG. The standalone editor includes an editable portrait. |
+| Standalone editor | [HTML](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html) | Download the HTML file and open it in Chrome or Edge. |
+| Alpha source | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/svg-live2d-0.1.0-alpha.2-source.zip) · [Browse source](https://github.com/YYY-ZSJ/svg-live2d/tree/v0.1.0-alpha.2) | Source, tests and examples for this release. [Checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt) |
 | Stable Studio | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | Extract all files and open `index.html` in desktop Chrome or Edge. Includes six modeling tools and seven editable projects. The interface is in Chinese. |
 | Six modeling skills | [Download bundle](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | Copy the six `svg-live2d*` folders to `.agents/skills/`. Keep `modeling/` alongside the skill folders in the extracted bundle to rebuild the examples. |
 | Standalone AI skill | [Download skill ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | Extract `svg-live2d/` into your project’s `.agents/skills/` folder and invoke `$svg-live2d` in Codex. |
 | Spine 4.2 examples | [Download examples](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-spine-examples.zip) · 2026-12-18.1 | Unzip the archive and import `frames/skeleton.json` for full frames or `rig/skeleton.json` for an editable rig. Set the import scale to 1. |
 | MDPro3 summon animation skill | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | Extract into `.agents/skills/` and call `$mdpro3-summon` to combine a transparent character, effects, a card nameplate and sound into an MP4. [Setup and demo (Chinese)](mdpro3-summon/) |
 | Windows x64 toolkit | [Download ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | Extract and run `svg-live2d.cmd doctor`. Includes Python, Node.js, Chromium and FFmpeg. |
-| Examples and assets | [Scarf tutorial](examples/chibi-neko/README.md) | In Studio, use “打开 SVG 或工程” to open `projects/neko/assets/stilg4r.svgrig.json`. |
+| Examples and assets | [Scarf tutorial](examples/chibi-neko/README.md) | In the Alpha package, open `Studio/projects/neko/assets/stilg4r.svgrig.json`. |
 | Studio development build | [Verified builds](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | Sign in to GitHub, select the latest successful main run and download `studio-creator-…`. Extract it and open `index.html` in Chrome or Edge. |
 
 [Release notes and checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1) · Development artifacts expire after 14 days. The offline page does not call an AI service.
 
-[Checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [Build locally](studio/release.md) · [Project versions and export](workflow/README.md) · [Skill source](svg-live2d/) · [MIT license for code](LICENSE) · [Art and third-party terms](docs/RIGHTS.md) · [Earlier seven-character demo](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+[Stable checksums](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [Build locally](studio/release.md) · [Project versions and export](workflow/README.md) · [Skill source](svg-live2d/) · [MIT license for code](LICENSE) · [Art and third-party terms](docs/RIGHTS.md) · [Earlier seven-character demo](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
 <a name="tutorial"></a>
 
