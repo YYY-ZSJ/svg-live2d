@@ -141,7 +141,9 @@ python -X utf8 studio/test_export_codec.py
 
 在 Studio 选择「打开 SVG 或工程」，打开 `.svgrig.json`，点击顶栏「导出动画」。选择下方任一模式，核对画幅、时长和预计帧数，再点「导出文件」。按 Esc 或点击「返回编辑」可回到原来的工具位置。也可从右侧「导出画面与动画」进入。做循环通常不用勾选终点帧，勾选后会把终点姿态额外保留一帧。
 
-已有视频、GIF 或 Studio PNG 序列时，在 Windows 双击完整 Studio 发行包根目录的 `成片转Spine.cmd` 选择文件，也可以把文件拖到该入口。拖入时会在源文件旁生成 `.spine-frames.zip`，保留已有文件。转换器需要 Python 3.11+、Pillow、Node.js 22+，文件选择窗口需要 Tk，视频和 GIF 还需要 FFmpeg 和 ffprobe。
+已有视频、GIF 或 Studio PNG 序列时，先在 v0.2.0 Windows x64 套件根目录运行 `setup-windows.cmd`，再双击 `Studio/成片转Spine.cmd` 选择文件。也可以把文件拖到该入口，在源文件旁生成 `.spine-frames.zip`，保留已有文件。网页版不含这个命令。
+
+开发者用 `studio/release.py` 单独构建的内核包将 `成片转Spine.cmd` 放在根目录。运行该包的转换器需要 Python 3.11+、Pillow、Node.js 22+，文件选择窗口需要 Tk，视频和 GIF 还需要 FFmpeg 和 ffprobe。
 
 | 输出 | 适合的用途 | 需要留意 |
 | --- | --- | --- |

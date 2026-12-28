@@ -1,8 +1,8 @@
 # SVG Live2D · 角色建模练习
 
-想先看动作，下载 [Studio 离线版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)，全部解压，用桌面 Chrome 或 Edge 打开 `index.html`，选择「建模试摆」。六个试摆页都可以断网操作。角色的正面、侧面和局部图能帮助核对比例，缺少的深度要单独记录和求证。
+打开 [SVG Live2D Studio](https://yyy-zsj.github.io/svg-live2d/) 的[技能库](https://yyy-zsj.github.io/svg-live2d/#skills)，找到要练习的部位，点「试摆」。需要离线练习时，下载 [v0.2.0](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.2.0)，完整解压后用 Chrome 或 Edge 打开根目录的 `index.html`。六个试摆页都可以断网操作。
 
-需要替换角色尺寸、重画或批量验证时，用 [六项建模技能包](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)。Studio 的 `source/` 里也有同一套源码。浏览器试摆与 Studio 的 `.svgrig.json` 工程编辑分开运行。练习页的参数只作用于各自的示例，接到已有角色时请先对齐图层、坐标系和关节。
+需要替换角色尺寸、重画或批量验证时，从仓库根目录或完整套件的 `Studio/source/` 运行下方命令。练习页的参数只作用于各自的示例，接到已有的 `.svgrig.json` 工程前请先对齐图层、坐标系和关节。用正面、侧面和局部图核对比例，缺少的深度要单独记录和求证。
 
 ## 从一个动作开始
 

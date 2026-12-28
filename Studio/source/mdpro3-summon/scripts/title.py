@@ -17,8 +17,12 @@ def find_font(spec):
         if not path.is_file():
             raise ValueError(f"找不到字体 {path}")
         return path
+    parents = Path(__file__).resolve().parents
+    if len(parents) > 4 and parents[2].name == "source":
+        font = parents[4] / "runtime/fonts/NotoSansCJKsc-Regular.otf"
+        if font.is_file():
+            return font
     for path in (
-        Path(__file__).resolve().parents[4] / "runtime/fonts/NotoSansCJKsc-Regular.otf",
         "C:/Windows/Fonts/msyhbd.ttc",
         "/System/Library/Fonts/PingFang.ttc",
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",

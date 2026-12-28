@@ -19,8 +19,8 @@
 <main id="main"><div class="reader"><article class="paper">
       <p class="eyebrow">制作入口</p><h1>Studio 操作手册</h1>
       <div class="meta"><a href="../../Studio/source/studio/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>studio/README.md</a></div>
-      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
-    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+      <details class="adapter" id="commands"><summary>在 Windows 套件里运行原文命令</summary>
+    <div><p>以下命令仅适用于 Windows x64 套件。网页版可直接看手册、编辑和试摆。首次使用桌面工具，请先在套件根目录运行 <code>setup-windows.cmd</code>，再在同一目录打开 PowerShell，使用 <code>svg-live2d.cmd</code>。</p>
     <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
     <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
     <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
@@ -28,8 +28,9 @@
     <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 9</summary><a href="#s1" class="l2">第一次打开</a><a href="#s2" class="l2">画布和下方时间轴</a><a href="#s3" class="l2">启动和保存</a><a href="#s4" class="l3">从指定画面回编</a><a href="#s5" class="l2">创作操作</a><a href="#s6" class="l2">工程和求值</a><a href="#s7" class="l2">Codex 操作</a><a href="#s8" class="l2">复核</a><a href="#s9" class="l3">半透明部件交叉</a></details><div class="prose"><p><a href="studio--离线创作台.html#top">离线创作台与练习</a> · <a href="modeling--README.html#top">六项建模试摆</a> · <a href="studio--release.html#top">固定发行检查</a> · <a href="studio--功能矩阵.html#top">功能矩阵</a> · <a href="studio--研发进度.html#top">最新验收与已知问题</a></p>
 <p>用 AI 制作时可从<a href="studio--examples--ai-part-sheet.html#top">分件图</a>开始，接着<a href="studio--examples--ai-groups.html#top">编组装骨</a>，再做<a href="studio--examples--ai-visible.html#top">接力杖遮眼的局部返修</a>。<a href="studio--AI制作.html#top">完整制作流程</a>还包括批量试算、同刻校样与重开。</p>
 <h2 id="s1">第一次打开<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
-<p>完整发行包解压后，从 <code>Studio/index.html</code> 打开工作台。顶栏可以新建工程、打开 SVG 或已有工程，头像入口会打开可编辑的巡夜猫。勾选「紧凑列表」可以并排查看示例与操作。在单文件版直接打开下载的 HTML，拖入 SVG 或选择「新建画布」。</p>
-<p>在编辑器里选择「新建」可设置工程名和画幅，替换前可以另存当前工程。右侧有骨骼、网格、关键帧和物理四项快捷搜索。窄屏时，点画布工具栏最左侧的图层图标打开图层，选中对象或按 Esc 收起。单独用工作台执行本地构建时，入口是目录里的 <code>index.html</code> 和 <code>start.html</code>。</p>
+<p>打开 <a href="../../index.html">SVG Live2D Studio 工作台</a>，或下载 <strong>v0.2.0</strong>，完整解压后双击根目录的 <code>index.html</code>。在「开始」选择「新建工程」「打开文件」或「试调头像」。第一次试用可以打开巡夜猫，拖动时间轴看眨眼和转头，再另存一份工程。</p>
+<p>从「作品展示」看成片，从「示例工程」载入可编辑的角色。需要 AI 协作时，前往<a href="../../index.html#skills">技能库</a>选择「复制任务」，把原画或工程和具体要求一起交给 AI。</p>
+<p>在编辑器里选择「新建」可设置工程名和画幅，替换前可以另存当前工程。右侧有骨骼、网格、关键帧和物理四项快捷搜索。窄屏时，点画布工具栏最左侧的图层图标打开图层，选中对象或按 Esc 收起。开发者单独构建的内核包保留 <code>index.html</code> 和 <code>start.html</code>，详见<a href="studio--release.html#top">离线发行</a>。</p>
 <h2 id="s2">画布和下方时间轴<a href="#s2" class="hash" aria-label="本节链接">#</a></h2>
 <p>在画布上滚轮缩放，中键拖动平移。也可按 H 切换抓手，拖动中按 Esc 退回起点，再按一次退出抓手。Shift+F 聚焦所选图层，F 在左侧定位。按 0 恢复适应窗口。放大率以适应窗口为 100%，范围 12.5% 至 1600%。工具栏的棋盘图标在白底、透明棋盘和深色底间循环。视图只作用于当前窗口，保存和导出仍用工程画幅。</p>
 <p>在画布或图层区按 <code>/</code>，或点右侧“查找工具”。可搜操作名、面板名、<code>Glue</code>、<code>胶水</code>、<code>试刷</code>、<code>换轴</code>，用空格组合关键词，例如 <code>权重 骨</code>。上下键选择，回车定位，Esc 清空。定位会展开相应面板，保留适用的当前条目，再按选区或列表顺序选用已有条目。查找不会执行按钮或新建网格，未应用的建模命令会提示先核对。只在特定选项下才显示的字段要先选中相应对象。</p>

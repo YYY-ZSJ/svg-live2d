@@ -19,14 +19,14 @@
 <main id="main"><div class="reader"><article class="paper">
       <p class="eyebrow">建模技能</p><h1>六项建模试摆</h1>
       <div class="meta"><a href="../../Studio/source/modeling/README.md" download title="保存随包原文"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h4M14 3v5h5"/></svg>modeling/README.md</a></div>
-      <details class="adapter" id="commands"><summary>在套件里运行原文命令</summary>
-    <div><p>在包含 <code>svg-live2d.cmd</code> 的套件根目录打开 PowerShell。可先复制下面的命令试查一个问题。</p>
+      <details class="adapter" id="commands"><summary>在 Windows 套件里运行原文命令</summary>
+    <div><p>以下命令仅适用于 Windows x64 套件。网页版可直接看手册、编辑和试摆。首次使用桌面工具，请先在套件根目录运行 <code>setup-windows.cmd</code>，再在同一目录打开 PowerShell，使用 <code>svg-live2d.cmd</code>。</p>
     <section class="code"><header><span>PowerShell</span><button type="button" class="copy">复制代码</button></header><pre><code>.\svg-live2d.cmd ai help --find 眨眼</code></pre></section>
     <p>正文代码保留作者使用的工作目录。按下表替换开头，保留所需参数。其他 Studio 子命令可用 <code>.\svg-live2d.cmd studio 子命令</code>。</p>
     <div class="table" tabindex="0"><table><thead><tr><th>仓库命令开头</th><th>套件命令开头</th></tr></thead><tbody><tr><td><code>node studio/cli.mjs ai</code></td><td><code>.\svg-live2d.cmd ai</code></td></tr><tr><td><code>node studio/cli.mjs export-media</code></td><td><code>.\svg-live2d.cmd studio export-media</code></td></tr><tr><td><code>node studio/interop-cli.mjs</code></td><td><code>.\svg-live2d.cmd interop</code></td></tr><tr><td><code>python build.py</code></td><td><code>.\svg-live2d.cmd flow</code></td></tr><tr><td><code>node modeling/search.mjs</code></td><td><code>.\svg-live2d.cmd model search</code></td></tr><tr><td><code>node modeling/rebuild.mjs</code></td><td><code>.\svg-live2d.cmd model rebuild</code></td></tr><tr><td><code>python mdpro3-summon/scripts/lookup.py</code></td><td><code>.\svg-live2d.cmd summon lookup</code></td></tr><tr><td><code>python mdpro3-summon/scripts/compose.py</code></td><td><code>.\svg-live2d.cmd summon compose</code></td></tr></tbody></table></div>
     <p>路径以当前目录为准。原文里的 <code>studio/examples/</code> 在套件内通常写作 <code>Studio/source/studio/examples/</code>。文件名有空格时加双引号，输出请选新文件名。未随套件提供的历史素材和外部工具需自行准备。</p>
-    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">从一个动作开始</a><a href="#s2" class="l3">试一次广袖</a><a href="#s3" class="l2">用自己的尺寸复建</a><a href="#s4" class="l2">交给智能体</a><a href="#s5" class="l2">按问题查资料</a></details><div class="prose"><p>使用本套件中已解压的版本，历史下载信息见原文。</p>
-<p>使用本套件中已解压的版本，历史下载信息见原文。</p>
+    <p>正文标有“原文路径”的位置没有可直接打开的本地条目。外部参考仅显示文字，完整地址可在原文中查看。</p></div></details><details class="small-toc"><summary>本页目录 · 5</summary><a href="#s1" class="l2">从一个动作开始</a><a href="#s2" class="l3">试一次广袖</a><a href="#s3" class="l2">用自己的尺寸复建</a><a href="#s4" class="l2">交给智能体</a><a href="#s5" class="l2">按问题查资料</a></details><div class="prose"><p>打开 <a href="../../index.html">SVG Live2D Studio</a> 的<a href="../../index.html#skills">技能库</a>，找到要练习的部位，点「试摆」。需要离线练习时，下载 <strong>v0.2.0</strong>，完整解压后用 Chrome 或 Edge 打开根目录的 <code>index.html</code>。六个试摆页都可以断网操作。</p>
+<p>需要替换角色尺寸、重画或批量验证时，从仓库根目录或完整套件的 <code>Studio/source/</code> 运行下方命令。练习页的参数只作用于各自的示例，接到已有的 <code>.svgrig.json</code> 工程前请先对齐图层、坐标系和关节。用正面、侧面和局部图核对比例，缺少的深度要单独记录和求证。</p>
 <h2 id="s1">从一个动作开始<a href="#s1" class="hash" aria-label="本节链接">#</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
