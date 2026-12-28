@@ -5,6 +5,8 @@ function matteFor(node,defs,fresh){
   const mask=element('mask',{id:fresh(),maskUnits:'userSpaceOnUse'}),white=element('rect',{fill:'white'});
   mask.append(white);defs.append(mask);return {node,mask,white,patches:[]};
 }
+export const occlusionWeight=(r,pose)=>smooth((pose[r.driver]*r.direction-r.start)/(r.full-r.start));
+
 export function bindOcclusion(rules,surfaces,get,defs,fresh,svg,reference=id=>id) {
   const mattes=new Map(), root=svg.getScreenCTM();
   rules.forEach((rule,i)=>{
@@ -21,7 +23,7 @@ export function bindOcclusion(rules,surfaces,get,defs,fresh,svg,reference=id=>id
     }
   });
   return (pose,enabled)=>{
-    const weights=rules.map(r=>enabled?smooth((pose[r.driver]*r.direction-r.start)/(r.full-r.start)):0);
+    const weights=rules.map(r=>enabled?occlusionWeight(r,pose):0);
     for(const {node,mask,white,patches} of mattes.values()){
       const active=patches.some(p=>weights[p.i]>0);
       if(!active){node.removeAttribute('mask');continue;}

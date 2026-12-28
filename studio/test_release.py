@@ -11,6 +11,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 from urllib.request import url2pathname
 
+from verify_showcase_pages import check_downloads
+
 
 def validate_zip(archive,root):
     with zipfile.ZipFile(archive) as z:
@@ -180,6 +182,50 @@ def check_modeling(ctx, menu, root):
     return [t['id'] for t in tools]
 
 
+def check_start(menu,root):
+    """Exercise the offline navigation and the same standalone editor included in the bundle."""
+    menu.locator('#compact').check()
+    assert menu.locator('.projects article').first.is_visible()
+    menu.locator('#compact').uncheck()
+    errors=[]
+    menu.on('pageerror',lambda error:errors.append(str(error)))
+    for action in ('new','open','portrait'):
+        menu.locator(f'a[href="start.html#{action}"]').click()
+        menu.wait_for_function('window.studio?.ai')
+        if action=='portrait':
+            assert menu.evaluate('studio.snapshot().rig.eyes.length')==2
+            assert menu.evaluate('studio.seek(1.2).pose.blink')==1
+            for shortcut in menu.locator('.quick-tools button').all():
+                shortcut.click()
+                assert menu.locator('#toolResults button').count()>0
+                menu.locator('#toolSearch').press('Escape')
+        else:
+            dialog=menu.locator('dialog.project-entry[open]')
+            dialog.wait_for()
+            assert dialog.locator('[data-settings]').is_visible()==(action=='new')
+            assert dialog.locator('[data-choose]').is_visible()==(action=='open')
+        menu.goto((root/'index.html').as_uri())
+    menu.goto((root/'start.html').as_uri())
+    menu.locator('.start-example').click()
+    menu.wait_for_function('studio.snapshot().rig.eyes.length===2')
+    menu.set_viewport_size({'width':375,'height':810})
+    selection=menu.evaluate('studio.getSelection()')
+    menu.locator('#showLayers').click()
+    assert menu.locator('#layersPane').is_visible()
+    menu.keyboard.press('Escape')
+    menu.locator('#layersPane').wait_for(state='hidden')
+    assert menu.evaluate('studio.getSelection()')==selection
+    menu.locator('#showLayers').click()
+    menu.locator('#layersPane [data-source-id="portrait"]').click()
+    menu.locator('#layersPane').wait_for(state='hidden')
+    assert menu.evaluate('studio.getSelection()')==['portrait']
+    menu.locator('#newProject').click()
+    assert menu.locator('dialog.project-entry [data-backup]').is_visible()
+    menu.locator('dialog.project-entry [data-cancel]').click()
+    assert menu.evaluate('studio.snapshot().rig.eyes.length')==2
+    assert not errors,errors
+
+
 def verify(archive,hash_only=False):
     with Path(archive).open('rb') as payload:
         archive_hash=hashlib.file_digest(payload,'sha256').hexdigest()
@@ -200,17 +246,22 @@ def verify(archive,hash_only=False):
             ctx.on('request',request)
             menu=ctx.new_page();menu.goto((root/'index.html').as_uri())
             assert menu.locator('a[href$="editor.html"]').count()==len(manifest['projects'])
+            downloads=check_downloads(menu,root)
+            assert downloads==len(manifest['projects'])
             assert menu.evaluate('Array.from(document.images).every(img=>img.naturalWidth>0)'),'启动页预览图无法加载'
             labs=check_modeling(ctx, menu, root)
             if 'source/examples/previews/sunna-v14.gif' in manifest['files']:
-                previews=menu.locator('main img').evaluate_all('images => images.slice(0,2).map(x=>x.getAttribute("src"))')
+                previews=menu.locator('main .intro .frames img').evaluate_all('images => images.map(x=>x.getAttribute("src"))')
                 assert previews==['source/examples/previews/sunna-v14.gif','source/examples/previews/sunna-v14-detail.gif']
             menu.set_viewport_size({'width':320,'height':720})
             assert menu.evaluate('document.documentElement.scrollWidth<=innerWidth'),'启动页超出窄屏'
+            if 'start.html' in manifest['files']:
+                menu.set_viewport_size({'width':1250,'height':800})
+                check_start(menu,root)
             menu.close()
             reports=[browser_project(ctx,root,p,work) for p in manifest['projects']]
             if external:raise ValueError('离线页面尝试加载外部依赖 '+str(external[:3]))
-    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'projects':reports,'modeling':labs}
+    return {'archiveSha256':archive_hash,'files':len(manifest['files']),'hashes':'passed','browser':browser_version,'networkRequests':len(external),'downloads':downloads,'projects':reports,'modeling':labs}
 
 
 if __name__=='__main__':

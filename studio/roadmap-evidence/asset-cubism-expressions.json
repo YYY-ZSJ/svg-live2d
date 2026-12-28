@@ -1,0 +1,289 @@
+{
+  "scope": "X03 · 自有 ZIP 回编表情片长、外部参数时间键与短查询。命令和自建输入见 examples/ai-cubism-expression.md。",
+  "method": "相同原生源工程，在隔离副本取 2b9b74c 与 6e0809d 的 cubism-assets、cubism-files、interop-cubism-motion、interop-cubism-export 四个模块执行导入和导出。比较 Studio 原生 JS 播放器播放每个片段的 yaw 与原稿逐刻绝对差。",
+  "clock": {
+    "start": 0,
+    "end": 1.5,
+    "hz": 240,
+    "samples": 361,
+    "units": "秒，含端点。peak 为参数最大绝对差，time 为首次达到峰差的时刻。"
+  },
+  "static": "2b9b74c 未保存片长，两个片段都沿用 8 秒工程长度。原生值在 0.9 秒分别为 0 和 0.3。",
+  "edit": "6e0809d 已修片长，glance 增加两枚键后，旧迁移包仍只保留 0 秒快照。修复后审查两份标准 exp3 与各自旧版逐字段相同。",
+  "comparison": {
+    "staticOld": {
+      "glance": {
+        "seconds": 8,
+        "peak": 0.3,
+        "time": 0.75,
+        "atQuarter": 0.3,
+        "atPointNine": 0.3
+      },
+      "linger": {
+        "seconds": 8,
+        "peak": 0.3,
+        "time": 1.25,
+        "atQuarter": 0.3,
+        "atPointNine": 0.3
+      }
+    },
+    "staticNew": {
+      "glance": {
+        "seconds": 0.75,
+        "peak": 0,
+        "time": 0,
+        "atQuarter": 0.3,
+        "atPointNine": 0
+      },
+      "linger": {
+        "seconds": 1.25,
+        "peak": 0,
+        "time": 0,
+        "atQuarter": 0.3,
+        "atPointNine": 0.3
+      }
+    },
+    "editOld": {
+      "glance": {
+        "seconds": 0.75,
+        "peak": 0.5199999999999991,
+        "time": 0.25,
+        "atQuarter": 0.3,
+        "atPointNine": 0
+      },
+      "linger": {
+        "seconds": 1.25,
+        "peak": 0,
+        "time": 0,
+        "atQuarter": 0.3,
+        "atPointNine": 0.3
+      }
+    },
+    "editNew": {
+      "glance": {
+        "seconds": 0.75,
+        "peak": 0,
+        "time": 0,
+        "atQuarter": 0.8199999999999991,
+        "atPointNine": 0
+      },
+      "linger": {
+        "seconds": 1.25,
+        "peak": 0,
+        "time": 0,
+        "atQuarter": 0.3,
+        "atPointNine": 0.3
+      }
+    },
+    "editWarnings": {
+      "before": [
+        [
+          "ParamAngleX 表情只保留一个时间点"
+        ],
+        []
+      ],
+      "after": [
+        [],
+        []
+      ]
+    },
+    "standardSnapshotEqual": true,
+    "cliReopenedIdentical": true
+  },
+  "pairedEyes": {
+    "sampleCount": 361,
+    "source": "test_cubism_expression_time.mjs 双眼和脸红样例，含反向量程、阶跃、反向阶跃、平滑和贝塞尔",
+    "keys": 9,
+    "peak": {
+      "blink": 5.551115123125783e-17,
+      "blush": 0
+    }
+  },
+  "limits": [
+    "只验证自建 JSON 在 Studio 的播放与回编，未加载外部 SDK、第三方编辑器或专有模型。",
+    "事件、逐通道淡变、关联效果和原画绑定不属于这次时间键转换能力，须复核 issues。",
+    "标准 exp3 只保存静态值。实测独立严格导出拒写，无目标文件。ZIP 仍有一项既存的 cdi3 显示信息范围提示，严格模式也拒写。"
+  ],
+  "test": [
+    "node --test --test-concurrency=1 test_cubism_expression_time.mjs test_cubism_channel_zip.mjs",
+    "python -B -X utf8 -m unittest -v test_interop_asset_cli"
+  ],
+  "measurement": "不计创建样例、审阅教程和额外拒写试验。每次命令用 node ../../../../studio/cli.mjs 加参数，参数以单空格隔开并加一个 LF。分别计 UTF-8 输入、实际 stdout 和 stderr 合计及本机离线 o200k_base Token。记录按执行先后排列。",
+  "cli": {
+    "calls": 11,
+    "input": {
+      "bytes": 1027,
+      "tokens": 283
+    },
+    "output": {
+      "bytes": 2252,
+      "tokens": 697
+    },
+    "fileBytes": {
+      "scene.json": 2073,
+      "first.zip": 2611,
+      "replay.json": 2955,
+      "edit.json": 3820,
+      "second.zip": 2968,
+      "reopen.json": 3039
+    },
+    "records": [
+      {
+        "command": "asset plan-export scene.json zip issues",
+        "input": {
+          "bytes": 72,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 247,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset export scene.json zip first.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 250,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset first.zip clips",
+        "input": {
+          "bytes": 54,
+          "tokens": 13
+        },
+        "output": {
+          "bytes": 291,
+          "tokens": 90
+        }
+      },
+      {
+        "command": "asset import blank.json first.zip replay.json",
+        "input": {
+          "bytes": 78,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"clip\":\"glance\",\"params\":{\"yaw\":[[0.25,0.82,\"linear\"],[0.55,0.06,\"linear\"]]}}} --brief",
+        "input": {
+          "bytes": 146,
+          "tokens": 51
+        },
+        "output": {
+          "bytes": 132,
+          "tokens": 40
+        }
+      },
+      {
+        "command": "ai replay.json do {\"keys\":{\"clip\":\"glance\",\"params\":{\"yaw\":[[0.25,0.82,\"linear\"],[0.55,0.06,\"linear\"]]}}} --brief --out edit.json",
+        "input": {
+          "bytes": 162,
+          "tokens": 55
+        },
+        "output": {
+          "bytes": 130,
+          "tokens": 40
+        }
+      },
+      {
+        "command": "asset plan-export edit.json exp3 {\"id\":\"glance\",\"time\":0.25,\"requireClean\":true} issues",
+        "input": {
+          "bytes": 120,
+          "tokens": 34
+        },
+        "output": {
+          "bytes": 166,
+          "tokens": 50
+        }
+      },
+      {
+        "command": "asset plan-export edit.json zip clips",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 347,
+          "tokens": 107
+        }
+      },
+      {
+        "command": "asset export edit.json zip second.zip",
+        "input": {
+          "bytes": 70,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 251,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset import blank.json second.zip reopen.json",
+        "input": {
+          "bytes": 79,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "ai reopen.json find {\"kind\":\"tracks\",\"clip\":\"glance\",\"q\":\"yaw\",\"at\":0.25}",
+        "input": {
+          "bytes": 106,
+          "tokens": 32
+        },
+        "output": {
+          "bytes": 210,
+          "tokens": 81
+        }
+      }
+    ],
+    "readBack": {
+      "revision": 2,
+      "total": 1,
+      "items": [
+        {
+          "kind": "tracks",
+          "id": "yaw",
+          "keys": 3,
+          "type": "param",
+          "clip": "glance",
+          "span": [
+            0,
+            0.55
+          ],
+          "around": [
+            [
+              0,
+              0.3
+            ],
+            [
+              0.25,
+              0.82,
+              "linear"
+            ],
+            [
+              0.55,
+              0.06,
+              "linear"
+            ]
+          ],
+          "ease": "smooth",
+          "mode": "add"
+        }
+      ]
+    }
+  }
+}

@@ -21,6 +21,16 @@ test('separating one moveto preserves authored tokens and subsequent relative an
   }
   assert.equal(separateSourceContour(prefix,0).remaining,'');
 });
+
+test('重写相对 m 时隔开紧随其后的隐式小数坐标，原有分隔符保持不变',()=>{
+  for(const gap of ['',' ',',','\n']){
+    const d='M5.5 9.5h2v3z m.5.5'+gap+'.5.5 2 0Z';
+    const piece=separateSourceContour(d,1).selected;
+    assert.equal(piece,'m6 10'+(gap||' ')+'.5.5 2 0Z');
+    assert.equal(separateSourceContour(d,0).remaining,piece);
+    assert.deepEqual(pathSegments(piece).map(s=>s.end),[[6,10],[6.5,10.5],[8.5,10.5],[6,10]]);
+  }
+});
 const close=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-7;
 function sameEdge(before,after,reverse=false){
   for(let j=0;j<=32;j++)assert.ok(close(segmentPoint(before,j/32),segmentPoint(after,reverse?1-j/32:j/32)));

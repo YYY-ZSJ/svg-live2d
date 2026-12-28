@@ -1,3 +1,12 @@
+import {checkSliders} from './animation-slider.mjs';
+import {checkChannelMix} from './motion-channel-mix.mjs';
+import {checkPendulums} from './pendulums.mjs';
+import {recordedClip} from './motion-bake.mjs';
+import {deformClip} from './deform-bake.mjs';
+import {captureTimeline} from './capture-timeline.mjs';
+import {visemeClip} from './viseme-bake.mjs';
+import {pasteKeys,removeKeys} from './timeline-key-block.mjs';
+import {planRange} from './timeline-range.mjs';
 import {setValue,removeValue,listSplice} from './change-data.mjs';
 import {checkSpring,springDefaults} from './dynamics-config.mjs';
 import {checkPhysicsGroup} from './dynamics-groups.mjs';
@@ -7,37 +16,43 @@ import {timelineOwner} from './motion-owner.mjs';
 import {planKeyShift} from './motion-key-shift.mjs';
 import {planProperty,validateProperties} from './property-tracks.mjs';
 
-const nonnegative = n=>Number.isFinite(n) && n>=0;
+import {checkLayer,entryOnTurn} from './motion-layer-check.mjs';
 const validId = s=>typeof s==='string' && /^[\p{L}_][\p{L}\p{N}_.:-]*$/u.test(s) && !['constructor','prototype','__proto__'].includes(s);
 const within = (n,min,max)=>Number.isFinite(n) && n>=min && n<=max;
-const curveValid = c=>c===undefined || ['smooth','linear','step'].includes(c) || (Array.isArray(c) && c.length===4 && c.every(n=>within(n,0,1)));
-const animationPath=['animation'];
+import {curveValid,clockTime} from './value-curve.mjs';
 
-function checkTrack(params,name,keys,duration) {
+export function keyLimits(parameter,name,duration,mix){
+  return channelLimits(parameter,duration,mix?.channels[name]);
+}
+
+function channelLimits({min,max,timePrecision},duration,rule){
+  const relative=['add','multiply'].includes(rule?.mode);
+  return key=>{
+    if(!Array.isArray(key)||key.length<2||key.length>3||!within(key[0],0,duration))throw Error('关键帧时间或顺序无效');
+    if(!(relative?Number.isFinite(key[1]):within(key[1],min,max))||!curveValid(key[2]))throw Error('关键帧数值或插值无效');
+    return clockTime(key[0],timePrecision);
+  };
+}
+
+export function updatedKey(time,value,curve,prior){
+  const t=prior?.[0]??time,c=curve??prior?.[2];
+  return c===undefined?[t,value]:[t,value,c];
+}
+
+function checkTrack(params,name,keys,duration,rule) {
   if (!Object.hasOwn(params,name) || !Array.isArray(keys) || !keys.length) throw Error('参数轨道无效 '+name);
-  const {min,max}=params[name];
+  const check=channelLimits(params[name],duration,rule);
   let last=-1;
-  for (const key of keys) {
-    if (!Array.isArray(key) || key.length<2 || key.length>3 || !within(key[0],0,duration) || key[0]<=last) throw Error('关键帧时间或顺序无效');
-    if (!within(key[1],min,max) || !curveValid(key[2])) throw Error('关键帧数值或插值无效');
-    last=key[0];
+  for(const key of keys){
+    const t=check(key);
+    if(t<=last)throw Error('关键帧时间或顺序无效');
+    last=t;
   }
 }
 
-function checkTracks(params, tracks, duration) {
+function checkTracks(params, tracks, duration,mix) {
   if (!tracks || typeof tracks!=='object' || Array.isArray(tracks) || !Number.isFinite(duration) || duration<=0) throw Error('片段时长或轨道无效');
-  for (const [name,keys] of Object.entries(tracks)) checkTrack(params,name,keys,duration);
-}
-
-function checkLayer(layer, clips, duration) {
-  const clip=clips.find(c=>c.id===layer.clip);
-  if (!clip) throw Error('请指定已有片段');
-  if (!within(layer.start,0,duration) || !within(layer.end,0,duration) || layer.start>=layer.end) throw Error('片段在时间轴上的起止无效');
-  if (!within(layer.offset,0,clip.duration) || !Number.isFinite(layer.rate) || layer.rate===0) throw Error('片段入口或播放速度无效');
-  if (!within(layer.weight,0,1) || !['override','add'].includes(layer.mode)) throw Error('混合权重或方式无效');
-  if (layer.eventMinWeight!==undefined && !within(layer.eventMinWeight,0,1)) throw Error('事件最低权重应在 0 到 1 之间');
-  if (!nonnegative(layer.fadeIn) || !nonnegative(layer.fadeOut) || layer.fadeIn+layer.fadeOut>layer.end-layer.start) throw Error('淡入淡出超出播放区间');
-  if (typeof layer.loop!=='boolean' || typeof layer.enabled!=='boolean') throw Error('循环和启用状态必须是布尔值');
+  for (const [name,keys] of Object.entries(tracks)) checkTrack(params,name,keys,duration,mix?.channels[name]);
 }
 
 function checkIds(records) {
@@ -78,10 +93,10 @@ export function validateMotion(model,index) {
   for (const list of [clips,layers,springs,groups]) checkIds(list);
   for(const g of groups)checkPhysicsGroup(g,params);
   checkEvents(model.animation);
-  for (const clip of clips){checkTracks(params,clip.tracks,clip.duration);checkEvents(clip);}
+  for (const clip of clips){checkChannelMix(clip);checkTracks(params,clip.tracks,clip.duration,clip.mix);checkEvents(clip);}
   for (const layer of layers) checkLayer(layer,clips,duration);
   for (const spring of springs) checkSpring(spring,model,index,springs);
-  validatePerformance(model);
+  checkSliders(model);checkPendulums(model);validatePerformance(model);
   validateMaterials(model,index);
   validateProperties(model);
 }
@@ -111,8 +126,9 @@ function editRecord(model,index,cmd,group) {
     return [listSplice(model,r.path,r.i,1,[])];
   }
   if (group==='clips') {
-    const clip={id:cmd.id,label:cmd.id,duration:anim.duration,tracks:{},...r.old,...fields(cmd,'label duration tracks events performance')};
-    checkTracks(model.rig.parameters,clip.tracks,clip.duration);checkEvents(clip);
+    const original=r.old??{id:cmd.id,label:cmd.id,duration:anim.duration,tracks:{}};
+    const clip={...original,...fields(cmd,'label duration tracks events performance baked propertyTracks mix')};
+    checkChannelMix(clip);checkTracks(model.rig.parameters,clip.tracks,clip.duration,clip.mix);checkEvents(clip);
     for (const layer of anim.layers??[]) if (layer.clip===clip.id) checkLayer(layer,[clip],anim.duration);
     return [r.save(clip)];
   }
@@ -125,28 +141,46 @@ function editRecord(model,index,cmd,group) {
     const g={id:cmd.id,label:cmd.id,enabled:true,strength:1,...r.old,...fields(cmd,'label inputs strength strengthParameter enabled')};
     checkPhysicsGroup(g,model.rig.parameters);return [r.save(g)];
   }
-  const layer={id:cmd.id,start:0,end:anim.duration,offset:0,rate:1,mode:'override',weight:1,fadeIn:0,fadeOut:0,loop:false,enabled:true,...r.old,...fields(cmd,'clip start end offset rate mode weight fadeIn fadeOut loop enabled eventMinWeight')};
+  const clip=anim.clips?.find(c=>c.id===(cmd.clip??r.old?.clip)),mix=clip?.mix;
+  const layer={id:cmd.id,start:0,end:anim.duration,offset:0,rate:1,mode:'override',weight:1,
+    fadeIn:mix?.fadeIn??0,fadeOut:mix?.fadeOut??0,loop:mix?.loop??false,enabled:true,
+    ...r.old,...entryOnTurn(cmd.rate,clip?.duration,r.old),
+    ...fields(cmd,'clip start end offset rate mode weight fadeIn fadeOut fadeCurve loop enabled eventMinWeight volume pan muted drivePendulums')};
   checkLayer(layer,anim.clips??[],anim.duration);
+  if(layer.drivePendulums===true)delete layer.drivePendulums;
   return [r.save(layer)];
 }
 
+export function selectedPartner(rule,member){
+  if(member===undefined)return;
+  const direct=rule?.id===member,other=rule?.partner?.id===member;
+  if(typeof member!=='string'||!member||direct===other)
+    throw Error('member 需要此轨道唯一的外部参数 ID，请先用 find tracks 查 member');
+  if(other)return rule.partner;
+}
+
 function editKey(model,cmd) {
-  const {owner,path:parent}=timelineOwner(model,cmd.clip),path=[...parent,'tracks'];
+  const {owner,path:parent}=timelineOwner(model,cmd.clip);
   if (!Object.hasOwn(model.rig.parameters,cmd.name) || !within(cmd.time,0,owner.duration)) throw Error('关键帧参数或时间无效');
-  const keys=[...(owner.tracks[cmd.name]??[])], existing=keys.findIndex(k=>k[0]===cmd.time);
+  const rule=owner.mix?.channels[cmd.name],partner=selectedPartner(rule,cmd.member);
+  const path=partner?[...parent,'mix','channels',cmd.name,'partner','keys']:[...parent,'tracks',cmd.name];
+  const at=t=>clockTime(t,model.rig.parameters[cmd.name].timePrecision);
+  const keys=[...(partner?.keys??owner.tracks[cmd.name]??[])], existing=keys.findIndex(k=>at(k[0])===at(cmd.time));
   if (cmd.op!=='motion-key' && existing<0) throw Error('所选时间没有关键帧');
   if (cmd.op==='motion-key-remove') keys.splice(existing,1);
   else if (cmd.op==='motion-key-move') {
-    if (keys.some((k,j)=>j!==existing && k[0]===cmd.to)) throw Error('目标时间已有关键帧');
+    if (keys.some((k,j)=>j!==existing && at(k[0])===at(cmd.to))) throw Error('目标时间已有关键帧');
     keys[existing]=[cmd.to,...keys[existing].slice(1)];
   } else {
-    const curve=cmd.curve??keys[existing]?.[2];
-    const key=curve===undefined?[cmd.time,cmd.value]:[cmd.time,cmd.value,curve];
+    const key=updatedKey(cmd.time,cmd.value,cmd.curve,keys[existing]);
     if (existing<0) keys.push(key); else keys[existing]=key;
   }
-  if (!keys.length) return [removeValue(model,[...path,cmd.name])];
-  keys.sort((a,b)=>a[0]-b[0]);checkTrack(model.rig.parameters,cmd.name,keys,owner.duration);
-  return [setValue(model,[...path,cmd.name],keys)];
+  if(!keys.length){
+    if(rule?.partner)throw Error('联动轨至少保留一个关键帧');
+    return [removeValue(model,path)];
+  }
+  keys.sort((a,b)=>a[0]-b[0]);checkTrack(model.rig.parameters,cmd.name,keys,owner.duration,partner??rule);
+  return [setValue(model,path,keys)];
 }
 
 function editEvent(model,cmd) {
@@ -161,12 +195,45 @@ function editEvent(model,cmd) {
   return [setValue(model,[...path,'events'],events)];
 }
 
+function motionSettings(model,cmd){
+  if(cmd.reset!==undefined&&typeof cmd.reset!=='boolean')throw Error('reset 需要布尔值');
+  const patch=fields(cmd,'duration loop');
+  if((!cmd.reset&&!Object.keys(patch).length)||('loop' in patch&&typeof patch.loop!=='boolean'))
+    throw Error('请设置时间轴时长或循环');
+  const anim={...model.animation,...patch};
+  const changes=[];
+  if(cmd.reset){
+    // Keep reusable clips and all rig data. Save only the master channels in history.
+    anim.tracks={};
+    changes.push(setValue(model,['animation','tracks'],anim.tracks));
+    for(const key of ['propertyTracks','materials','events','layers']){
+      if(!Object.hasOwn(anim,key))continue;
+      changes.push(removeValue(model,['animation',key]));
+      delete anim[key];
+    }
+  }
+  checkTracks(model.rig.parameters,anim.tracks,anim.duration);
+  checkEvents(anim);
+  for(const layer of anim.layers??[])checkLayer(layer,anim.clips??[],anim.duration);
+  for(const [key,value] of Object.entries(patch))changes.push(setValue(model,['animation',key],value));
+  return changes;
+}
+
 export function planMotion(model,index,cmd) {
   switch (cmd.op) {
     case 'property-set': case 'property-key': case 'property-remove': return planProperty(model,cmd);
     case 'material-set': case 'material-key': case 'material-remove': return planMaterial(model,index,cmd);
-    case 'expression-set': case 'lip-sync': return editRecord(model,index,performanceClip(model,cmd),'clips');
+    case 'motion-bake': {
+      if(cmd.deforms!==undefined&&cmd.deforms!==false)return editRecord(model,index,deformClip(model,cmd),'clips');
+      const frames=cmd.frames??captureTimeline(model,cmd);
+      return editRecord(model,index,recordedClip(model,{...cmd,frames}),'clips');
+    }
+    case 'viseme-bake': return editRecord(model,index,visemeClip(model,cmd),'clips');
+    case 'expression-set': case 'lip-sync': case 'audio-clip': return editRecord(model,index,performanceClip(model,cmd),'clips');
     case 'motion-key': case 'motion-key-move': case 'motion-key-remove': return editKey(model,cmd);
+    case 'motion-range': return planRange(model,cmd);
+    case 'motion-keys-remove': return removeKeys(model,cmd);
+    case 'motion-keys-paste': return pasteKeys(model,cmd);
     case 'motion-keys-shift': return planKeyShift(model,cmd);
     case 'motion-event': case 'motion-event-remove': return editEvent(model,cmd);
     case 'motion-clip': case 'motion-clip-remove': return editRecord(model,index,cmd,'clips');
@@ -179,13 +246,7 @@ export function planMotion(model,index,cmd) {
       const layers=[...r.list];layers.splice(r.i,1);layers.splice(cmd.to,0,r.old);
       return [setValue(model,r.path,layers)];
     }
-    case 'motion-settings': {
-      const patch=fields(cmd,'duration loop'), anim={...model.animation,...patch};
-      if (!Object.keys(patch).length || ('loop' in patch && typeof patch.loop!=='boolean')) throw Error('请设置时间轴时长或循环');
-      checkTracks(model.rig.parameters,anim.tracks,anim.duration);checkEvents(anim);
-      for (const l of anim.layers??[]) checkLayer(l,anim.clips??[],anim.duration);
-      return Object.entries(patch).map(([k,v])=>setValue(model,[...animationPath,k],v));
-    }
+    case 'motion-settings':return motionSettings(model,cmd);
     default:return null;
   }
 }

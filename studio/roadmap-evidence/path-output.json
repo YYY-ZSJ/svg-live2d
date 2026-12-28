@@ -1,0 +1,135 @@
+{
+  "project": "Parrot Colour · 鹦鹉",
+  "sha256": "0aa580cabc70280d2bb790089f663e9993af5d029f2ee5379e6ee2514eb1e52c",
+  "baseline": "df84f55",
+  "implementation": "mesh-bezier.mjs",
+  "sha256After": "da62fba68be271be971189002f20977a6651ca6b1438138c9375d7c2a2204b95",
+  "browser": "159.0.8154.113",
+  "window": [
+    960,
+    1650
+  ],
+  "dpr": 1,
+  "svgSize": [
+    834.90625,
+    1434.984375
+  ],
+  "method": "以 pack player 生成新旧两份，离线 Chrome 在 ?time=0 加载。observe.CAPTURE_CSS，studio.benchmark({renderer:\"svg\",warmup:8,frames:48})。同一硬件设置内，交错播放后比较每个姿态上 g8078 中 17 条路径的 d 串及透明 PNG 的 SHA-256。单位为毫秒。不同批次的系统负载不恒定。",
+  "times": [
+    0,
+    0.48,
+    1.17,
+    1.73,
+    1.94,
+    2.6,
+    3.58,
+    4
+  ],
+  "runs": [
+    {
+      "hardware": false,
+      "label": "current",
+      "median": 30,
+      "p95": 35.7,
+      "medianInterval": 33.3,
+      "matched": 8
+    },
+    {
+      "hardware": false,
+      "label": "baseline",
+      "median": 57.4,
+      "p95": 70.3,
+      "medianInterval": 66.6,
+      "matched": 8
+    },
+    {
+      "hardware": false,
+      "label": "baseline",
+      "median": 61.1,
+      "p95": 74.8,
+      "medianInterval": 66.6,
+      "matched": 2
+    },
+    {
+      "hardware": false,
+      "label": "current",
+      "median": 30.9,
+      "p95": 40.5,
+      "medianInterval": 33.3,
+      "matched": 2
+    },
+    {
+      "hardware": true,
+      "label": "current",
+      "median": 29.4,
+      "p95": 38,
+      "medianInterval": 30.4,
+      "matched": 8
+    },
+    {
+      "hardware": true,
+      "label": "baseline",
+      "median": 53.4,
+      "p95": 75.2,
+      "medianInterval": 54.8,
+      "matched": 8
+    },
+    {
+      "hardware": true,
+      "label": "baseline",
+      "median": 46.5,
+      "p95": 66.9,
+      "medianInterval": 48.6,
+      "matched": 2
+    },
+    {
+      "hardware": true,
+      "label": "current",
+      "median": 23.2,
+      "p95": 30.3,
+      "medianInterval": 24.3,
+      "matched": 2
+    }
+  ],
+  "numeric": {
+    "coordinates": 1664000,
+    "halfStepInputsBeforeSign": 130741,
+    "mismatches": 0,
+    "property": "与 +value.toFixed(8) 的显示文本一致。含极大极小和舍入边界，自动回归见 test_mesh_bezier.mjs。"
+  },
+  "drawing": {
+    "pieces": 39810,
+    "paths": 17,
+    "poses": 32,
+    "characters": 53796386,
+    "matched": true,
+    "scope": "32 个冻结姿态的实测矩阵，逐条核对路径文本。仅 Node 计时偏爱的整数分段串接在浏览器慢于当前保留方案，未采用。"
+  },
+  "preview": {
+    "note": "以下为对照期已有 WebGL 回放，与 SVG 优化独立。指定 --stage，以舞台占满视口。均差按预乘 RGBA，单位 1/255。",
+    "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "seconds": 10.001800000000745,
+    "frames": 1648,
+    "p95": 6.3,
+    "errors": 0,
+    "checks": 2,
+    "maxPoseDifference": 0,
+    "maxMatrixDifference": 0,
+    "compare": [
+      [0,0.48239,0.36912,0.30194],
+      [0.48,0.48278,0.37031,0.30034],
+      [1.17,0.48767,0.37247,0.30382],
+      [1.73,0.48426,0.3699,0.30392],
+      [1.94,0.48411,0.3697,0.30606],
+      [2.6,0.48405,0.37106,0.30203],
+      [3.58,0.48567,0.37172,0.30304],
+      [4,0.48239,0.36912,0.30194]
+    ],
+    "columns": [
+      "time",
+      "WebGL vs SVG",
+      "WebGL vs 2x SVG",
+      "SVG vs 2x SVG"
+    ]
+  }
+}

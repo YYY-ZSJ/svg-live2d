@@ -113,6 +113,7 @@ export function mountExposurePanel({host,model,index,svg,selected,dispatch,previ
       el('result').textContent=`${checked.samples.length} 个姿态 · 已有后件峰值 ${peak('complete')} px · 其他前件遮挡峰值 ${peak('otherForeground')} px · 已有几何被裁剪峰值 ${peak('maskedGeometry')} px · 缺失并集 ${checked.missingUnion} px · 缺少接触证据 ${checked.unsupported} px`+
         (evidence?' · '+({'enclosed-void':'原路径内孔','two-sided-polynomial':'两侧曲线吻合','confirmed-line-corner':'由两侧直线求得已确认的折角'}[evidence.method])+'，可见运动支持 '+evidence.witnessed+' 像素':'')+
         (evidence?.representation==='source-span'?' · 相邻曲段可合并，最大控制点偏差 '+evidence.maxControlDeviationInBack.toPrecision(3)+' 个后件单位':'')+
+        (checked.proposal?.spanWindow?' · 只在已遮挡的接触区重绘曲线，原路径保留':'')+
         (paint?.server?` · #${paint.server} 使用${paint.dependsOnBox?'对象包围框':'用户坐标'}`:'')+
         (checked.proposal?.paintBox?'，确认后将固定到修前的材质坐标':'')+
         (checked.compositing?' · 已在 '+checked.compositing.groups.length+' 个透明组的合成前核对遮挡':'')+

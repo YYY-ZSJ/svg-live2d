@@ -8,14 +8,17 @@ import {releaseChanged} from './skin-refinement.mjs';
 export function localFormPreview(svg,model,item,skin,position,original,localToRoot){
   const mesh={...skin.mesh},offsets=mesh.vertices.map((_,i)=>[...(original.offsets?.[i]??[0,0])]);
   // Handles edit the key's full authored shape even when the current pose fades its influence.
-  const value={...original,offsets},form={...withoutAxisInfluence(item),keys:[{at:[...position],value}]};
+  // Compiled keyforms snapshot their offsets. Send the live stroke separately
+  // so each move uses current vertices once, before the key's affine transform.
+  const value={...original,offsets:undefined},form={...withoutAxisInfluence(item),keys:[{at:[...position],value}]};
   const pose=Object.fromEntries(item.axes.map((a,i)=>[a.parameter,position[i]]));
   const rig={parameters:model.rig.parameters,forms:[form],skins:[{id:skin.id,target:skin.target,mesh}]};
-  const apply=mountModeling(svg,{rig,animation:model.animation});
+  const apply=mountModeling(svg,{rig,source:model.source,animation:model.animation});
   const matrix=mul(localToRoot,buildKeyform(form)(pose).matrix);
   const drawable=Math.abs(matrix[0]*matrix[3]-matrix[1]*matrix[2])>=1e-9;
   const inverse=drawable?invert(matrix):null;
-  const draw=()=>apply(pose,{inspectGeometry:true}).meshes[item.target].surfaceMap.svg;
+  const editOffsets={[skin.id]:offsets};
+  const draw=()=>apply(pose,{inspectGeometry:true,editOffsets}).meshes[item.target].surfaceMap.svg;
   function valueAt(index,point){
     const local=at(inverse,point),src=mesh.vertices[index];
     return local.map((v,j)=>Math.round((v-src[j])*1000)/1000);

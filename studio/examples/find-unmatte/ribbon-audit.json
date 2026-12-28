@@ -1,0 +1,21 @@
+{
+  "to":1.5,"fps":24,"tolerance":0.01,
+  "contacts":[
+    {"id":"seam0","a":{"target":"cloth","point":[184,119]},"b":{"target":"ribbon","point":[184,119]}},
+    {"id":"seam1","a":{"target":"cloth","point":[188,119]},"b":{"target":"ribbon","point":[188,119]}},
+    {"id":"seam2","a":{"target":"cloth","point":[192,119]},"b":{"target":"ribbon","point":[192,119]}},
+    {"id":"seam3","a":{"target":"cloth","point":[196,119]},"b":{"target":"ribbon","point":[196,119]}},
+    {"id":"seam4","a":{"target":"cloth","point":[200,119]},"b":{"target":"ribbon","point":[200,119]}},
+    {"id":"seam5","a":{"target":"cloth","point":[204,119]},"b":{"target":"ribbon","point":[204,119]}},
+    {"id":"seam6","a":{"target":"cloth","point":[208,119]},"b":{"target":"ribbon","point":[208,119]}},
+    {"id":"seam7","a":{"target":"cloth","point":[212,119]},"b":{"target":"ribbon","point":[212,119]}},
+    {"id":"seam8","a":{"target":"cloth","point":[216,119]},"b":{"target":"ribbon","point":[216,119]}},
+    {"id":"seam9","a":{"target":"cloth","point":[220,119]},"b":{"target":"ribbon","point":[220,119]}},
+    {"id":"seam10","a":{"target":"cloth","point":[224,119]},"b":{"target":"ribbon","point":[224,119]}},
+    {"id":"seam11","a":{"target":"cloth","point":[228,119]},"b":{"target":"ribbon","point":[228,119]}},
+    {"id":"seam12","a":{"target":"cloth","point":[232,119]},"b":{"target":"ribbon","point":[232,119]}},
+    {"id":"tip0","a":{"target":"ribbon","point":[184,163]},"b":{"bone":"tie","point":[-22,72]}},
+    {"id":"tip1","a":{"target":"ribbon","point":[208,148]},"b":{"bone":"tie","point":[2,57]}},
+    {"id":"tip2","a":{"target":"ribbon","point":[232,163]},"b":{"bone":"tie","point":[26,72]}}
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "scene": {
+    "width": 1280,
+    "height": 720,
+    "title": "月下会合",
+    "fps": 24,
+    "shots": 3,
+    "models": 2,
+    "frames": 192
+  },
+  "chrome": "159.0.8154.113",
+  "videos": {
+    "film.mp4": {
+      "sha256": "f293b3c9e3d0efe2d9028147238e1897695f4ff8b9938dc0f2e8c009e450c1bb",
+      "codec": "h264",
+      "first": 0,
+      "count": 192,
+      "maxTimestampError": 3.33333333379926e-07,
+      "audio": {
+        "samples": 384000,
+        "correlation": 0.9999267021575744,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 1.5182,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 95,
+          "rgb": 1.5986,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 96,
+          "rgb": 1.4834,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 143,
+          "rgb": 1.5927,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 144,
+          "rgb": 1.6212,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 188,
+          "rgb": 1.4994,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 191,
+          "rgb": 0.0001,
+          "alpha": 0.0,
+          "alphaRange": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    "film.webm": {
+      "sha256": "fdc12c928a35f7471f6ce3dd556c6c8d29469144f7b79246da506cdaee6c8f96",
+      "codec": "vp9",
+      "first": 0,
+      "count": 192,
+      "maxTimestampError": 0.00033333333333340764,
+      "audio": {
+        "samples": 384000,
+        "correlation": 0.9954425377478143,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 0.5275,
+          "alpha": 0.0043,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 95,
+          "rgb": 0.6569,
+          "alpha": 0.0235,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 96,
+          "rgb": 0.2935,
+          "alpha": 0.0099,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 143,
+          "rgb": 0.4576,
+          "alpha": 0.0372,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 144,
+          "rgb": 0.4619,
+          "alpha": 0.022,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 188,
+          "rgb": 0.304,
+          "alpha": 0.2425,
+          "alphaRange": [
+            0,
+            172
+          ]
+        },
+        {
+          "frame": 191,
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "alphaRange": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "film.mov": {
+      "sha256": "5275425bd012bd8896822eaea697f665bf6e413b746abadb434668f5930ce91e",
+      "codec": "prores",
+      "first": 146,
+      "count": 21,
+      "maxTimestampError": 3.33333333379926e-07,
+      "audio": {
+        "samples": 42000,
+        "correlation": 1.0,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 146,
+          "rgb": 0.0081,
+          "alpha": 0.0027,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 156,
+          "rgb": 0.0092,
+          "alpha": 0.0029,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 163,
+          "rgb": 0.0091,
+          "alpha": 0.0029,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 166,
+          "rgb": 0.009,
+          "alpha": 0.0029,
+          "alphaRange": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "browser.webm": {
+      "sha256": "2f9aeafc7e3a775e9804ecb3dbc0347151ebf6328cba7ad246fef753bfa3e720",
+      "codec": "vp9",
+      "first": 0,
+      "count": 192,
+      "maxTimestampError": 0.00033333333333340764,
+      "audio": {
+        "samples": 384000,
+        "correlation": 0.9953621560157346,
+        "lagSamples": 0
+      },
+      "pixels": [
+        {
+          "frame": 0,
+          "rgb": 0.5786,
+          "alpha": 0.0267,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 95,
+          "rgb": 0.6261,
+          "alpha": 0.0074,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 96,
+          "rgb": 0.2807,
+          "alpha": 0.0058,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 143,
+          "rgb": 0.4127,
+          "alpha": 0.0305,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 144,
+          "rgb": 0.4078,
+          "alpha": 0.0117,
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "frame": 188,
+          "rgb": 0.3156,
+          "alpha": 0.0129,
+          "alphaRange": [
+            0,
+            169
+          ]
+        },
+        {
+          "frame": 191,
+          "rgb": 0.0,
+          "alpha": 0.0004,
+          "alphaRange": [
+            0,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

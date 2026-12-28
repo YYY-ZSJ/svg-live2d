@@ -1,6 +1,7 @@
 import {setValue} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {svgStructure} from './structure-svg.mjs';
+import {reviewRecord} from './reviewed-part.mjs';
 import {digestText} from './resource-digest.mjs';
 import {sourceSpaces} from './binding-anchors.mjs';
 import {pathSegments} from './path-data.mjs';
@@ -89,6 +90,7 @@ export function bindSourceStroke(model,index,cmd){
   const spine=originalSpine(index,model,stroke,record.step/4);if(cmd.root==='end')spine.reverse();
   commands.push({op:'curve.set',fit:true,value:{id,target:stroke.target,spine,space:'svg-rest',tolerance:record.step/4,
     controls:[{u:0,drivers:[]},{u:.5,drivers:[{parameter,gain:gain/2}]},{u:1,drivers:[{parameter,gain}]}],
-    evidence:{source:record.basis,measurement:record.id,pathHash:stroke.pathHash,subpath:p.index,root:cmd.root,sourceFingerprint:record.sourceFingerprint}}});
+    evidence:{source:record.basis,measurement:record.id,pathHash:stroke.pathHash,subpath:p.index,root:cmd.root,
+      sourceFingerprint:record.sourceFingerprint,...(cmd.reviewer?{review:reviewRecord(model,cmd)}:{})}}});
   return commands;
 }

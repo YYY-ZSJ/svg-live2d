@@ -27,13 +27,21 @@ def marker_coordinates(page, material, point):
     }""", [material,point])
 
 
-def inspect(browser,tmp,out,folder,name):
+def narrow_sleeve(spec):
+    # Deliberately cut into the stroke on both sides. The registered full window stays unchanged.
+    inset = 1.3
+    roi = [[x,y+(inset if i<2 else -inset)] for i,(x,y) in enumerate(spec['roi'])]
+    return {**spec, 'roi':roi}
+
+
+def inspect(browser,tmp,out,folder,name,narrow=False):
     root=EVIDENCE/folder
     case=read(root/'freeze.json')['cases'][name]
     project=fixture(tmp,name,True,case=case,asset_root=root,damaged_paths=root/'damaged-paths.json')
-    prior=root/'confirmed-span'/name
+    prior=root/('localized-span' if folder=='sobek-flower' else 'confirmed-span')/name
     baseline=read(prior/'first-score.json')
     spec={**rule(name,'material-contour',case),'contourMode':'source-span'}
+    if narrow:spec=narrow_sleeve(spec)
     page=player(browser,tmp,name,project,'editor')
     page.set_viewport_size({'width':1512,'height':940})
     label=page.locator('[data-e="diagnosis"]')
@@ -45,19 +53,33 @@ def inspect(browser,tmp,out,folder,name):
     file=tmp/(name+'-panel.json')
     download.value.save_as(file)
     ui=read(file)
-    assert report==ui and baseline['accepted']==bool(report['proposal'])
-    assert report['missingUnion']==baseline['missingUnion']
-    result={'accepted':baseline['accepted'],'front':spec['front'],'material':spec['material'],
+    assert report==ui and bool(report['proposal'])==(not narrow)
+    if narrow:
+        first=report['rejectedContours'][0]
+        assert first['code']=='grid-edge' and first['field']=='stroke' and first['sample']['cell'][1]==0
+    else:
+        assert baseline['accepted'] and report['missingUnion']==baseline['missingUnion']
+    result={'accepted':bool(report['proposal']),'roi':spec['roi'],'front':spec['front'],'material':spec['material'],
             'missingUnion':report['missingUnion'],'sampledPoses':len(report['samples']),
             'uiEqualsApi':True,'rejectedContours':report.get('rejectedContours',[])}
-    if baseline['accepted']:
+    if not narrow:
         restored=report['proposal']['d']
         saved=read(prior/(name+'.svgrig.json'))
-        assert restored==path_d(saved['source']['svg'],case['material'])
-        assert baseline['candidate']==report['proposal']['evidence'] and label.is_hidden()
+        layer=report['proposal']['id'] if report['proposal'].get('spanWindow') else case['material']
+        assert restored==path_d(saved['source']['svg'],layer)
+        evidence=report['proposal']['evidence']
+        frozen=baseline['candidate']
+        if folder=='patterned-kimono':
+            # Stroke hit tests now run at the sampling grid's resolution.
+            assert (frozen['changedStrokeCells'],evidence['changedStrokeCells'])==(908,938)
+            def geometry(row):return {k:v for k,v in row.items() if k!='changedStrokeCells'}
+            assert geometry(frozen)==geometry(evidence)
+        else:assert frozen==evidence
+        assert label.is_hidden()
+        result['strokeCells']=evidence['changedStrokeCells']
         result['restoredPathSha256']=hashlib.sha256(restored.encode()).hexdigest()
     else:
-        assert baseline['reason']==report['withheld'] and label.is_visible()
+        assert report['withheld'] and label.is_visible()
         assert page.locator('[data-e="apply"]').is_disabled()
         view={'id':name,'view':case['view'],'width':case['pixels'],'height':case['pixels']}
         _,initial=capture(page,tmp/'unmarked.zip',view,[0,1])
@@ -101,5 +123,6 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as scratch,sync_playwright() as api,browser_for(api) as browser:
         summary={name:inspect(browser,Path(scratch),out,folder,name) for folder,name in
                  [('patterned-kimono','piping'),('sobek-flower','left-sleeve')]}
+        summary['narrow-sleeve']=inspect(browser,Path(scratch),out,'sobek-flower','left-sleeve',narrow=True)
         write_report(out/'result.json',summary)
         print(json.dumps(summary,ensure_ascii=False,indent=2))

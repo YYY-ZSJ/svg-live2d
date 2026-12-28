@@ -1,8 +1,11 @@
+import {mountVisemes} from './viseme-panel.mjs';
+import {mountBakePanel} from './bake-panel.mjs';
 import {readBase64File} from './import-browser.mjs';
 import {voiceTakeCommand} from './performance-clips.mjs';
 import {envelopeDefaults} from './performance-wav.mjs';
 
-export function mountPerformancePanel({host,model,dispatch,notify,observe,seek}) {
+export function mountPerformancePanel(context) {
+  const {host,model,dispatch,notify,observe,seek}=context;
   host.innerHTML='<details><summary>表情与录音口型</summary><label>表情预设<select data-perf="preset"></select></label>'+
     '<label>预设 ID<input data-perf="id" placeholder="smile"></label><label>名称<input data-perf="label"></label>'+
     '<div data-perf="values"></div><button data-perf="capture">读取当前姿态</button> <button data-perf="save">保存所选参数为表情</button> <button data-perf="delete">删除预设</button>'+
@@ -11,6 +14,8 @@ export function mountPerformancePanel({host,model,dispatch,notify,observe,seek})
     '<label>混合方式<select data-perf="mode"><option value="override">覆盖</option><option value="add">叠加</option></select></label>'+
     '<label>淡入 / 秒<input data-perf="fadeIn" type="number" step="any" value="0"></label><label>淡出 / 秒<input data-perf="fadeOut" type="number" step="any" value="0"></label>'+
     '<button data-perf="mix">应用表情到时间轴</button> <button data-perf="unmix">移除此混合层</button>'+
+    '<div data-perf="capturePane"></div>'+
+    '<div data-perf="mouthPane"></div>'+
     '<h4>WAV 口型</h4><label>已有录音片段<select data-perf="voice"></select></label><label>片段 ID<input data-perf="voiceId" placeholder="dialogue"></label>'+
     '<label>口型参数<select data-perf="parameter"></select></label><label>本地录音<input data-perf="file" type="file" accept=".wav,audio/wav,audio/x-wav"></label>'+
     '<label>工程资源 URI<input data-perf="uri" placeholder="audio/line.wav"></label><label>主轴开始 / 秒<input data-perf="offset" type="number" step="any" value="0"></label>'+
@@ -18,6 +23,8 @@ export function mountPerformancePanel({host,model,dispatch,notify,observe,seek})
     '<details><summary>音量包络设置</summary><div data-perf="settings"></div></details>'+
     '<button data-perf="generate">导入录音并生成口型</button> <button data-perf="regenerate">重算本片段的口型关键帧</button><p><output data-perf="summary"></output></p></details>';
   const field=id=>host.querySelector('[data-perf="'+id+'"]'),pane=host.firstElementChild;
+  const refreshMouth=mountVisemes(field('mouthPane'),context);
+  const refreshBake=mountBakePanel(field('capturePane'),context);
   const number=id=>field(id).valueAsNumber, text=id=>field(id).value.trim();
   const choose=(select,options)=>{const value=select.value;select.replaceChildren(...options.map(([id,label])=>new Option(label,id)));if(options.some(([id])=>id===value))select.value=value;};
   const clips=()=>model().animation.clips??[],current=id=>clips().find(c=>c.id===field(id).value);
@@ -53,6 +60,7 @@ export function mountPerformancePanel({host,model,dispatch,notify,observe,seek})
     field('regenerate').disabled=!c;
   }
   function refresh(){
+    refreshBake();refreshMouth();
     if(!pane.open)return;
     choose(field('preset'),[['','新建表情'],...clips().filter(c=>c.performance?.kind==='expression').map(c=>[c.id,c.label])]);
     choose(field('voice'),[['','新建录音片段'],...clips().filter(c=>c.performance?.kind==='wav-envelope').map(c=>[c.id,c.label])]);
@@ -82,5 +90,6 @@ export function mountPerformancePanel({host,model,dispatch,notify,observe,seek})
     await dispatch(command);field('file').value='';refresh();field('voice').value=options.id;voice();seek(start);
   });
   action('regenerate',()=>dispatch({op:'lip-sync',...input()}));
+  refresh.observe=refreshMouth.observe;
   return refresh;
 }

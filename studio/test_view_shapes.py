@@ -80,6 +80,23 @@ MOUNT = r"""async ({mode,size})=>{
     wrappers.set(s.id,island?[island]:s.targets.map(id=>svg.getElementById(id).parentElement));
   }
   const eyes=['eyeL','eyeR'].map(id=>wrappers.get(id)[0]);
+  const matte=g=>{
+    const id=g.getAttribute('mask')?.match(/^url\(#(.+)\)$/)?.[1];
+    return id?svg.getElementById(id):null;
+  };
+  // The oracle replaces projected transforms after draw(). Refit its mask in
+  // that new space using the projected half-extents of the source viewport.
+  function refit(g,mask){
+    const box=svg.viewBox.baseVal,m=g.getCTM().inverse().multiply(svg.getCTM());
+    const c=new DOMPoint(box.x+box.width/2,box.y+box.height/2).matrixTransform(m);
+    const w=(Math.abs(m.a)*box.width+Math.abs(m.c)*box.height)/2;
+    const h=(Math.abs(m.b)*box.width+Math.abs(m.d)*box.height)/2;
+    const x=Math.floor(c.x-w)-1,y=Math.floor(c.y-h)-1;
+    const region={x,y,width:Math.ceil(c.x+w)+1-x,height:Math.ceil(c.y+h)+1-y};
+    for(const n of [mask,mask.firstElementChild]){
+      for(const [k,v] of Object.entries(region))n.setAttribute(k,v);
+    }
+  }
   window.frame=({p,t,c,planes})=>{
     const observation=draw({...model.pose,...p},{animation:true,time:t});
     if(mode==='oracle'){
@@ -89,14 +106,17 @@ MOUNT = r"""async ({mode,size})=>{
         for(const g of wrappers.get(s.id))g.setAttribute('transform',attr(m));
       }
       for(const g of eyes){
-        const id=g.getAttribute('mask')?.match(/^url\(#(.+)\)$/)?.[1];if(!id)continue;
-        for(const use of svg.getElementById(id).querySelectorAll('use')){
+        const mask=matte(g);if(!mask)continue;
+        refit(g,mask);
+        for(const use of mask.querySelectorAll('use')){
           const fg=svg.getElementById(use.getAttribute('href').slice(1));
           use.setAttribute('transform',attr(g.getScreenCTM().inverse().multiply(fg.parentElement.getScreenCTM())));
         }
       }
     }
-    return {root:observation.rootError,tip:observation.tipTravel,far:observation.occlusion};
+    const bounds=eyes.map(matte).map(mask=>mask&&[mask,mask.firstElementChild].map(
+      node=>['x','y','width','height'].map(k=>+node.getAttribute(k))));
+    return {root:observation.rootError,tip:observation.tipTravel,far:observation.occlusion,bounds};
   };
 }"""
 
@@ -129,6 +149,7 @@ def run(out):
                 if surface.get('parent'):mat=np.linalg.solve(world[surface['parent']],mat)
                 planes[name]=mat[:2,:].T.ravel().tolist()
             states=[pg.evaluate('data=>frame(data)',{'p':p,'t':t,'c':c,'planes':planes}) for pg in pages]
+            assert states[0]['bounds']==states[1]['bounds'],(i,states[0]['bounds'],states[1]['bounds'])
             a,b,off=[pixels(pg.screenshot(omit_background=True)) for pg in pages]
             actual_pose=take.evaluate('t=>studio.seek(t).pose',t)
             assert max(abs(p[k]-actual_pose[k]) for k in p)<1e-12

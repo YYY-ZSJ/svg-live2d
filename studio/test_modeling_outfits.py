@@ -23,15 +23,39 @@ def create_slot(panel):
     panel.get_by_label('基础附件',exact=True).select_option('scarlet');panel.get_by_role('button',name='切换基础附件').click()
 
 
-def outfit(panel,name,rules):
+def outfit(panel,name,rules,requires='',group='',base=False):
     panel.get_by_label('建模类别').select_option('outfit');panel.get_by_role('button',name='新建',exact=True).click()
     panel.get_by_label('套装 ID',exact=True).fill(name)
+    panel.get_by_label('依赖套装').fill(requires)
+    panel.get_by_label('互斥组名').fill(group)
+    if base:panel.get_by_label('始终匹配基础选项').check()
     for slot,old,new in rules:
         panel.get_by_label('替换插槽',exact=True).select_option(slot)
         panel.get_by_label('原插槽选项').select_option(old);panel.get_by_label('换为附件').select_option(new)
         panel.get_by_role('button',name='加入附件替换').click()
     panel.get_by_role('button',name='保存套装').click()
     assert panel.get_by_label('建模条目').input_value()==name
+
+
+def dependencies(p,panel):
+    panel.get_by_label('建模类别').select_option('outfit')
+    panel.get_by_role('button',name='脱下全部套装').click()
+    outfit(panel,'parade',[('wardrobe','navy','navy')],requires='festival',group='theme',base=True)
+    assert panel.get_by_label('始终匹配基础选项').is_checked()
+    info=panel.get_by_label('穿戴依赖与冲突')
+    panel.get_by_role('button',name='检查组合').click()
+    assert '自动穿戴 festival' in info.inner_text() and '多套装修改同一槽' in info.inner_text()
+    assert p.evaluate('studio.snapshot().rig.outfitStack')==[]
+    panel.get_by_role('button',name='穿上此套装').click()
+    assert p.evaluate('studio.snapshot().rig.outfitStack')==['parade']
+    check(p,[['navy','jade'],['navy','jade']])
+    outfit(panel,'gala',[],requires='festival',group='theme')
+    assert not panel.get_by_label('始终匹配基础选项').is_checked()
+    panel.get_by_role('button',name='穿上此套装').click()
+    assert '互斥套装 theme' in info.inner_text()
+    assert p.evaluate('studio.snapshot().rig.outfitStack')==['parade']
+    panel.get_by_role('button',name='脱下全部套装').click()
+    check(p,[['navy','scarlet'],['ochre','scarlet']])
 
 
 def check(p,expected):
@@ -65,8 +89,9 @@ def create(browser,folder):
     assert p.evaluate('studio.snapshot().rig.outfitStack')==['blue-layer','festival']
     p.evaluate("studio.dispatch({op:'outfit.remove',id:'festival'})")
     assert p.evaluate('studio.snapshot().rig.outfitStack')==['blue-layer'];p.evaluate("studio.dispatch({op:'undo'})")
-    assert p.evaluate('studio.snapshot().rig.outfitStack')==['blue-layer','festival'];p.close()
-    return saved,{'base':base,'festival':dress,'overlaid':layered,'reordered':reordered}
+    assert p.evaluate('studio.snapshot().rig.outfitStack')==['blue-layer','festival']
+    dependencies(p,panel);p.close()
+    return saved,{'base':base,'festival':dress,'overlaid':layered,'reordered':reordered,'dependenciesAndConflicts':True}
 
 
 def compare(browser,tmp,saved,out):

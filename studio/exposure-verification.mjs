@@ -1,6 +1,7 @@
 import {indexTree} from './model.mjs';
 import {applyDataChange} from './change-data.mjs';
 import {planExposure} from './exposure-commands.mjs';
+import {materialStyle} from './exposure-paint.mjs';
 import {openExportFrame} from './export-frame.mjs';
 import {sampleComposite,viewOfBack} from './exposure-render.mjs';
 
@@ -29,13 +30,25 @@ export function exposureDraft(model,report) {
   return draft;
 }
 
-export async function verifyRest(baseline,model,report,grid,whole) {
+function matchesSource(svg,proposal,sourcePaint){
+  const target=svg.getElementById(proposal.target),patch=svg.getElementById(proposal.id);
+  const original=getComputedStyle(target),added=getComputedStyle(patch);
+  if(original.transform!==added.transform||original.display!==added.display||
+     original.visibility!==added.visibility||original.maskImage==='none'||added.maskImage==='none')return false;
+  return [target,patch].every(path=>{
+    const style=materialStyle(path,true);
+    return Object.keys(sourcePaint).every(k=>sourcePaint[k]===style[k]);
+  });
+}
+
+export async function verifyRest(baseline,model,report,grid,whole,sourcePaint) {
   const draft=exposureDraft(model,report),check=await openExportFrame(draft,{});
   let result;
   try{
     const back=check.svg.getElementById(report.rule.back),{surface}=viewOfBack(back,check.render(null,report.referencePose,true),grid);
     const rgba=await sampleComposite(check.svg,back,grid,surface);
     result={restCheck:pixelDelta(rgba,baseline)};
+    if(report.proposal.spanWindow&&!matchesSource(check.svg,report.proposal,sourcePaint))result.spanStyleMismatch=true;
   }finally{check.close();}
   if(whole){
     const next=await wholeNeutral(draft,report.referencePose);

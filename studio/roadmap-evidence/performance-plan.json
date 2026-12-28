@@ -1,0 +1,196 @@
+{
+  "method": "Node 24 · 每项单独调用中央 CLI。输入仅计标准输入或配方文件，回执含换行。排除参数文本、本机引用素材与成品。采用 UTF-8 字节和 tiktoken o200k_base 分词，文件名与换行影响长度。",
+  "guide": "performance.md",
+  "columns": [
+    "task",
+    "calls",
+    "inputBytes",
+    "inputTokens",
+    "replyBytes",
+    "replyTokens"
+  ],
+  "rows": [
+    [
+      "help",
+      1,
+      0,
+      0,
+      849,
+      249
+    ],
+    [
+      "long",
+      1,
+      116,
+      32,
+      151,
+      45
+    ],
+    [
+      "short",
+      1,
+      85,
+      24,
+      146,
+      44
+    ],
+    [
+      "preview",
+      1,
+      351,
+      136,
+      230,
+      70
+    ],
+    [
+      "compose",
+      1,
+      351,
+      136,
+      262,
+      85
+    ],
+    [
+      "adjust",
+      1,
+      138,
+      52,
+      81,
+      25
+    ],
+    [
+      "read",
+      1,
+      53,
+      20,
+      115,
+      48
+    ],
+    [
+      "invalid",
+      1,
+      63,
+      18,
+      92,
+      28
+    ],
+    [
+      "one",
+      1,
+      85,
+      24,
+      163,
+      50
+    ],
+    [
+      "oneWave",
+      1,
+      57,
+      17,
+      120,
+      36
+    ],
+    [
+      "four",
+      1,
+      85,
+      24,
+      163,
+      50
+    ],
+    [
+      "fourWave",
+      1,
+      57,
+      17,
+      120,
+      36
+    ]
+  ],
+  "tolerance": 0.012,
+  "sampleCheck": "对每个实际输入样本和每条所选参数轨使用原生插值回读。对另一个未被录制接管的活动通道，在原工程时长内按 24 fps 比较每帧。保留所有原主轴轨，未断言依赖转头的物理随动保持相同姿态。",
+  "verified": {
+    "long": {
+      "frames": 17979,
+      "tracks": 17,
+      "beforeKeys": 305643,
+      "afterKeys": 82769,
+      "maxError": 0.01199983550607038,
+      "bodySamples": 576,
+      "bodyError": 0,
+      "animates": true
+    },
+    "short": {
+      "frames": 451,
+      "tracks": 7,
+      "beforeKeys": 3157,
+      "afterKeys": 1428,
+      "maxError": 0.011956151439454332,
+      "bodySamples": 720,
+      "bodyError": 0,
+      "animates": true
+    },
+    "compose": {
+      "frames": 29,
+      "tracks": 4,
+      "beforeKeys": 116,
+      "afterKeys": 31,
+      "maxError": 0.010202020202020212,
+      "bodySamples": 96,
+      "bodyError": 0,
+      "animates": true
+    },
+    "one": {
+      "channels": 1,
+      "seconds": 3.4,
+      "audioIdentical": true,
+      "overdubCopies": 1
+    },
+    "four": {
+      "channels": 4,
+      "seconds": 3.4,
+      "audioIdentical": true,
+      "overdubCopies": 1
+    }
+  },
+  "scope": "long 和 short 为两组本地合成试播的脱敏汇总。compose 用公开例件，one 和 four 用 3.4 秒程序化门控噪声分别测单轨和四轨时标，比较原声与自动包络的完整混音样本。",
+  "compose": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 3,
+    "changed": true,
+    "commands": 6,
+    "verified": 3,
+    "performance": {
+      "recording": {
+        "id": "take",
+        "frames": 29,
+        "tracks": 4,
+        "keys": 31
+      },
+      "mouth": {
+        "id": "talk",
+        "tracks": 1,
+        "keys": 15
+      }
+    },
+    "cueCount": 1,
+    "ids": [
+      "react"
+    ],
+    "pixels": [
+      15949,
+      5724,
+      22235,
+      24189
+    ]
+  },
+  "adjust": "只把 1.88 秒开口键从 0.8 改为 0.72，复原这个值后全部动画字段相等。重开、撤销与重做核对 source、rig、animation、pose、resources。",
+  "invalid": {
+    "ok": false,
+    "error": "录制帧缺失或越界 yaw",
+    "at": "performance.recording.frames[11]"
+  },
+  "invalidCreatedFiles": 0,
+  "browser": "脱机试算内存帧、CSV 与合成静音 WAV，核对只有一个对应混合层，试算与写入采样相等，撤销恢复原时间轴与声音资源。"
+}

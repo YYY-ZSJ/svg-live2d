@@ -1,0 +1,12 @@
+{
+  "cues":[
+    {"id":"notice","at":0.3,"in":0.14,"out":0.42,"face":{"gazeX":0.8,"gazeY":-0.35}},
+    {"id":"right","at":0.75,"in":0.5,"hold":0.2,"out":0.55,"face":{"yaw":0.72,"pitch":-0.42,"roll":0.2,"mouth":0.85,"gazeX":0.5,"gazeY":-0.38}},
+    {"id":"blink","at":1.2,"face":{"blink":1}},
+    {"id":"left","at":1.9,"in":0.48,"hold":0.16,"out":0.45,"face":{"yaw":-0.95,"pitch":0.7,"gazeX":-1,"gazeY":0.7,"roll":-0.46}},
+    {"id":"hello","at":2.55,"in":0.3,"hold":0.15,"out":0.3,"face":{"mouth":1,"blink":1,"roll":0.16}},
+    {"id":"listen","at":3.3,"in":0.5,"out":0.62,"face":{"yaw":0.65,"pitch":-0.2,"roll":0.8,"gazeX":0.55,"gazeY":-0.2}}
+  ],
+  "times":[0,0.3,0.75,1.2,1.9,2.55,3.3,3.95],
+  "expect":[{"at":1.2,"values":{"blink":1}},{"at":2.55,"values":{"open":1,"blink":1}},{"at":3.3,"values":{"roll":24}}]
+}

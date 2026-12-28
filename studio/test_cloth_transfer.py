@@ -49,7 +49,7 @@ def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME,corn
     _,after=capture(editor,tmp/'after.zip',full,[0]);editor.close();truth.close()
     scores=measure(browser,tmp,out,name,state,case=c,make=model)
     result={'protocol':freeze['study'],'solverHashes':hashes,'matchesFrozenSolver':hashes==freeze['solverLfSha256'],
-            'materialDependencies':{p:sha((Path(__file__).resolve().parent/p).read_text(encoding='utf8').encode()) for p in ['exposure-grid.mjs','exposure-outline.mjs'] if (Path(__file__).resolve().parent/p).exists()},
+            'materialDependencies':{p:sha((Path(__file__).resolve().parent/p).read_text(encoding='utf8').encode()) for p in ['exposure-grid.mjs','exposure-outline.mjs','exposure-span-mask.mjs','exposure-verification.mjs'] if (Path(__file__).resolve().parent/p).exists()},
             'damageIncludesAllPairedOutlines':True,'sourceContainsFullFillOrFullOutline':False,
             'reviewedBy':'Codex selected source IDs, contact and local motion range from original artwork before first scoring. '+c['basis'],
             'candidate':report.get('proposal',{}).get('evidence') if proved else None,'reason':report.get('withheld'),
@@ -60,6 +60,10 @@ def study(browser,tmp,out,allow_current,outline=False,*,root=ROOT,name=NAME,corn
             'accepted':proved,'acceptedInEditor':proved and (outline or corner or confirm_ui),'saveReopenRemoveUndo':proved,'sourceVsDamagedNeutral':difference(native[0],prior[0]),
             'sourceEditVsDamagedNeutral':difference(after[0],prior[0]),'wholeRestFromSolver':report.get('fullRestCheck'),
             'isolatedPeak':layer_metrics(shade,original,rows),'thresholds':scores['summary']['NativeContour']}
+    if proved and report['proposal'].get('spanWindow'):
+        result['localSpan'] = {'window': report['proposal']['spanWindow'], 'rejected': report['rejectedRepresentation'],
+                               'sourcePathRetained': path_d(state['source']['svg'], c['material']) == path_d(raw['source']['svg'], c['material'])}
+        assert result['localSpan']['sourcePathRetained']
     write_report(out/'first-score.json',result)
     assert negative['proposal'] is None and np.array_equal(after[0],prior[0])
     return all(result['thresholds'][k] for k in ('withinAreaAndSoftAlphaDeficit','withinAreaAndBinaryHole'))

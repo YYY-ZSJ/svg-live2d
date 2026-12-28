@@ -4,6 +4,7 @@ import {materialPathCompiler,drawMaterialPath,materialAffineWindow,simpleDiskBou
 import {pathSegments} from './path-data.mjs';
 import {segmentPoint} from './path-topology.mjs';
 import {at,unit} from './geometry.mjs';
+import {regularCage} from './keyforms.mjs';
 
 const mesh={vertices:[[0,0],[10,0],[10,10],[0,10]],triangles:[[0,1,2],[0,2,3]]};
 const compile=materialPathCompiler(mesh);
@@ -75,4 +76,48 @@ test('a native paint needs the same motion throughout its footprint within the m
   assert.equal(materialAffineWindow(grid,[1.8,1.1,2.1,1.9])(maps),null);
   assert.equal(materialAffineWindow(grid,[-.2,1,1,2]),null);
   assert.equal(materialAffineWindow(grid,[6,5,7,6]),null);
+});
+
+test('display coordinates retain the exact eight-place source convention across half steps and extreme scales',()=>{
+  const values=[0,-0,Number.MIN_VALUE,1e-8,1e-6,1e9,1e21,Number.MAX_VALUE];
+  for(const k of [0,1,4,123,1e8,1e8+1,1234567890,2**51-1,2**52-1,2**52,2**53]){
+    const half=(k+.5)/1e8,delta=Number.EPSILON*half;
+    values.push(half-delta,half,half+delta);
+  }
+  const pieces=values.map(v=>({type:'M',face:0,point:[v,-v]}));
+  const reference=pieces.map(p=>'M'+p.point.map(x=>+x.toFixed(8)).join(' ')).join(' ');
+  assert.equal(drawMaterialPath(pieces,[unit]),reference);
+});
+
+test('局部候选在极小和极大坐标下仍按原始面序处理共边、回程和闭合',()=>{
+  for(const scale of [1e-120,1,1e9,1e145]){
+    const grid=regularCage(0,0,100*scale,100*scale,10,10);
+    const d='M'+[21*scale,20*scale]+'L'+[39*scale,20*scale]+'Z';
+    const sides=()=>materialPathCompiler(grid)(d).map(p=>p.face);
+    assert.deepEqual(sides(),[25,25,27,27,25,undefined]);
+    grid.triangles.reverse();
+    for(const tri of grid.triangles)tri.reverse();
+    assert.deepEqual(sides(),[155,155,153,153,155,undefined]);
+  }
+});
+
+test('跨区长笔触与局部试探共享原判据，失败后仍可复用编译器',()=>{
+  const grid=regularCage(0,0,100,100,10,10);
+  const draw=materialPathCompiler(grid),d='M41 40.6 C43 43.7 45 44.3 47 47.4Z';
+  const first=draw(d);
+  assert.deepEqual(first.filter(p=>p.points?.length===4).map(p=>p.face),[88,89,88,89]);
+  assert.throws(()=>draw('M1 1 Q50 -100 99 1Z'),/笔触超出/);
+  assert.throws(()=>draw('M-1 4 L20 22Z'),/笔触起点/);
+  const across=draw('M2 2L98 98Z');
+  assert.deepEqual(across[1].whole.faces,Array.from({length:10},(_,i)=>i*22));
+  assert.deepEqual(draw(d),first);
+});
+
+test('mixed control points preserve both transform orders and spaces between commands',()=>{
+  const transform=[1.15,.16,-.43,.97,-22.875,25.09],back=[.3,-.5,.5,1.2,7.125,56.8];
+  const points=[[1.05,.075],[3.8,-32],[.105,4e-4],[-1e-5,7402]];
+  const pieces=[{type:'M',point:points[0],face:0},{face:0,points},
+    {face:0,points:points.slice(1)},{face:0,points:points.slice(2)},{type:'Z'}];
+  const [a,b,c,d]=points.map(p=>at(back,at(transform,p)).map(x=>+x.toFixed(8)).join(' '));
+  assert.equal(drawMaterialPath(pieces,[transform],back),'M'+a+' C'+b+' '+c+' '+d+' Q'+c+' '+d+' L'+d+' Z');
 });

@@ -1,0 +1,257 @@
+{
+  "scope": "X03 原生预设、静态表情、控制曲线与叠加淡变的清单交接",
+  "example": "examples/ai-cubism-presets.md",
+  "fixture": "test_cubism_preset_fixture.mjs presets() / onStage()",
+  "run": "node --test --test-concurrency=1 test_cubism*.mjs test_interop*.mjs test_spine*.mjs test_performance.mjs",
+  "passed": 234,
+  "unit": "node test_cubism_native_presets.mjs",
+  "clips": [
+    {
+      "file": "expressions/1.exp3.json",
+      "id": "lift",
+      "label": "提眉",
+      "native": "expression",
+      "duration": 1,
+      "parameters": 1,
+      "events": 0
+    },
+    {
+      "file": "motions/2.motion3.json",
+      "id": "wave",
+      "label": "停留",
+      "group": "Studio",
+      "native": "motion",
+      "duration": 1,
+      "loop": false,
+      "fps": 30,
+      "curves": 1,
+      "events": 0
+    },
+    {
+      "file": "motions/3.motion3.json",
+      "id": "answer",
+      "label": "应声",
+      "group": "Studio",
+      "native": "expression",
+      "duration": 1,
+      "loop": false,
+      "fps": 30,
+      "curves": 1,
+      "events": 1
+    }
+  ],
+  "preview": [
+    {
+      "at": "display",
+      "issue": "cdi3 只保存显示 ID、名称和分组。数值范围、变形、动画和 SVG 保存在原生工程。"
+    }
+  ],
+  "openedIssues": 0,
+  "editedIssues": 0,
+  "edited": [
+    {
+      "id": "lift",
+      "label": "提眉",
+      "native": "expression",
+      "duration": 1,
+      "tracks": 1,
+      "properties": 0,
+      "events": 0
+    }
+  ],
+  "sample": "Web 运行库 seek 与 evaluateFrames 按相同摆放逐刻比较。每组 241 刻，原生参数 brow。旧路径按普通 motion3 且不携带预设身份模拟。",
+  "oldErrorMessage": "目标 ID 属于另一种片段，请另起 ID",
+  "valuesAt125ms": [
+    "源",
+    "旧路径",
+    "新路径",
+    "原 ID 修改",
+    "再次导回"
+  ],
+  "stages": [
+    {
+      "id": "lift",
+      "mix": false,
+      "oldError": 0.06314378843709129,
+      "firstError": 0,
+      "secondError": 0,
+      "runtimeVsStudio": 0,
+      "valuesAt125ms": [
+        0.15000000000000002,
+        0.08786796564403573,
+        0.15000000000000002,
+        0.0675,
+        0.0675
+      ],
+      "maxChange": 0.33000000000000007
+    },
+    {
+      "id": "wave",
+      "mix": false,
+      "oldError": 0.06314378843709129,
+      "firstError": 0,
+      "secondError": 0,
+      "runtimeVsStudio": 0,
+      "valuesAt125ms": [
+        0.15000000000000002,
+        0.08786796564403573,
+        0.15000000000000002,
+        0.15000000000000002,
+        0.15000000000000002
+      ],
+      "maxChange": 0
+    },
+    {
+      "id": "answer",
+      "mix": false,
+      "oldError": 0.045779246616891166,
+      "firstError": 0,
+      "secondError": 0,
+      "runtimeVsStudio": 0,
+      "valuesAt125ms": [
+        0.04479643771382963,
+        0.026241145666759787,
+        0.04479643771382963,
+        0.04479643771382963,
+        0.04479643771382963
+      ],
+      "maxChange": 0
+    },
+    {
+      "id": "lift",
+      "mix": true,
+      "oldError": 0.07593458743413198,
+      "firstError": 0,
+      "secondError": 0,
+      "runtimeVsStudio": 0,
+      "valuesAt125ms": [
+        0.1696251060460587,
+        0.10342209395993834,
+        0.1696251060460587,
+        0.08712510604605869,
+        0.08712510604605869
+      ],
+      "maxChange": 0.33000000000000007
+    }
+  ],
+  "limits": [
+    "主轴摆放、原画绑定单独保留",
+    "旧包无预设标记",
+    "标准 exp3 仅静态值",
+    "未使用专有 SDK 或二进制"
+  ],
+  "accounting": {
+    "method": "o200k_base 计每条命令的空格连接 argv 加 LF、紧凑 UTF-8 标准输入加 LF、标准输出与错误流原文，生成样例和磁盘文件不计。",
+    "all": {
+      "input": {
+        "bytes": 758,
+        "tokens": 191
+      },
+      "output": {
+        "bytes": 1801,
+        "tokens": 533
+      }
+    },
+    "rows": [
+      {
+        "command": "asset plan-export show.json zip issues",
+        "input": {
+          "bytes": 71,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 247,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset export show.json zip first.zip",
+        "input": {
+          "bytes": 69,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 250,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset first.zip clips",
+        "input": {
+          "bytes": 54,
+          "tokens": 13
+        },
+        "output": {
+          "bytes": 516,
+          "tokens": 153
+        }
+      },
+      {
+        "command": "asset import art.json first.zip opened.json",
+        "input": {
+          "bytes": 76,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 34
+        }
+      },
+      {
+        "command": "ai opened.json do - --brief",
+        "input": {
+          "bytes": 129,
+          "tokens": 39
+        },
+        "output": {
+          "bytes": 70,
+          "tokens": 21
+        }
+      },
+      {
+        "command": "ai opened.json do - --brief --out changed.json",
+        "input": {
+          "bytes": 148,
+          "tokens": 43
+        },
+        "output": {
+          "bytes": 68,
+          "tokens": 21
+        }
+      },
+      {
+        "command": "asset export changed.json zip second.zip",
+        "input": {
+          "bytes": 73,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 251,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset import art.json second.zip replay.json",
+        "input": {
+          "bytes": 77,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 35
+        }
+      },
+      {
+        "command": "asset replay.json clips lift",
+        "input": {
+          "bytes": 61,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 171,
+          "tokens": 50
+        }
+      }
+    ]
+  }
+}

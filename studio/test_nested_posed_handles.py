@@ -61,6 +61,18 @@ class NestedMaterialHandles(unittest.TestCase):
             active=page.evaluate('Object.fromEntries(Object.entries(studio.observe().modeling.meshes).map(([k,v])=>[k,v.affine]))')
             self.assertEqual(active,{'mesh':False,'inner':False})
             origin,destination=painted_centers(page)
+            contacts=page.evaluate("""async()=>{
+              const contacts=[{id:'probe',a:{target:'inner',point:[47,21]},b:{target:'original-probe',point:[47,21]}}];
+              const audit=await studio.auditMotion({schema:1,commands:[],times:[.5,0,.5],audit:{contacts,tolerance:.001}});
+              const stage=document.querySelector('#drawing svg').getScreenCTM();
+              return audit.frames.map(row=>{
+                const {a,error}=row.contacts[0],p=new DOMPoint(...a).matrixTransform(stage);
+                return [p.x,p.y,error];
+              });
+            }""")
+            self.assertEqual(contacts[0],contacts[-1])
+            self.assertLess(contacts[0][2],.001)
+            self.assertLess(math.dist(contacts[0][:2],origin),1.8)
             page.locator('#editMode').click()
             page.mouse.click(*destination)
             self.assertEqual(page.evaluate('studio.getSelection()'),['destination-probe'])

@@ -1,0 +1,45 @@
+{
+  "title": "X02 · 旋转裁边、透明像素和预乘图集",
+  "command": "python -B -X utf8 -m unittest -v test_interop_atlas_alpha test_interop_links_browser test_interop_mesh_browser",
+  "browser": "159.0.8154.113",
+  "offline": true,
+  "input": "三套护腕分三页，旋转 90、180、270 度，并在不同位置裁去透明边。每页包含 0 到 255 的完整透明度梯度。重打包使用一页、零旋转。",
+  "metric": "从工程资源取 PNG 字节，用独立的 Pillow 解码，同一尺寸逐像素比较。changed 为至少一个颜色分量不同的像素数，peak 为最大分量差。每次都单独断言透明度通道完全一致。",
+  "baseline": "6ae9089",
+  "before": {
+    "straight": {
+      "pixels": 19200,
+      "changed": 11835,
+      "peak": 252
+    },
+    "pma": {
+      "pixels": 19200,
+      "changed": 11899,
+      "peak": 255
+    },
+    "repackedPma": {
+      "pixels": 19200,
+      "changed": 11899,
+      "peak": 255
+    }
+  },
+  "after": {
+    "straight": {
+      "pixels": 19200,
+      "changed": 0,
+      "peak": 0
+    },
+    "pma": {
+      "pixels": 19200,
+      "changed": 0,
+      "peak": 0
+    },
+    "repackedPma": {
+      "pixels": 19200,
+      "changed": 0,
+      "peak": 0
+    }
+  },
+  "fallback": "在同一浏览器禁用 VideoFrame 后，可以载入 3 件图像和 2 个链接件。界面提示画布读取可能有低透明度色差，不计入原生帧数据完整性成绩。",
+  "scope": "预乘图集采用原始存储值除以透明度并四舍五入。在首次预乘时丢失的原始颜色精度无法复原。"
+}

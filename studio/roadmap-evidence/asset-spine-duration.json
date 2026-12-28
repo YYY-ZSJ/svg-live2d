@@ -1,0 +1,299 @@
+{
+  "example": "examples/ai-spine-duration.md",
+  "run": "node --test --test-concurrency=1 test_interop*.mjs test_spine*.mjs",
+  "passed": 166,
+  "independent": "node interop-reader-duration.mjs <trusted local spine-core.js>",
+  "readers": {
+    "4.2.22": {
+      "samples": 901,
+      "prior": {
+        "duration": 0.5,
+        "hits": [
+          0.25,
+          0.75,
+          1.25,
+          1.75,
+          2.25,
+          2.75,
+          3.25,
+          3.75
+        ],
+        "maxDegrees": 40
+      },
+      "expected": [
+        0.25,
+        1.5,
+        2.75
+      ],
+      "original": [
+        0,
+        0
+      ],
+      "updated": [
+        1,
+        0
+      ],
+      "first": {
+        "take": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "held": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "wrap": 1.2400000095367432,
+        "before": -40,
+        "on": 0
+      },
+      "second": {
+        "take": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "held": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "wrap": 1.2400000095367432,
+        "before": -40,
+        "on": 0
+      },
+      "tailHolds": 3,
+      "terminalAngle": -18,
+      "unselectedAngle": -40
+    },
+    "4.2.121": {
+      "samples": 901,
+      "prior": {
+        "duration": 0.5,
+        "hits": [
+          0.25,
+          0.75,
+          1.25,
+          1.75,
+          2.25,
+          2.75,
+          3.25,
+          3.75
+        ],
+        "maxDegrees": 40
+      },
+      "expected": [
+        0.25,
+        1.5,
+        2.75
+      ],
+      "original": [
+        0,
+        0
+      ],
+      "updated": [
+        1,
+        0
+      ],
+      "first": {
+        "take": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "held": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "wrap": 1.2400000095367432,
+        "before": -40,
+        "on": 0
+      },
+      "second": {
+        "take": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "held": {
+          "duration": 1.25,
+          "hits": [
+            0.25,
+            1.5,
+            2.75
+          ],
+          "maxDegrees": 0
+        },
+        "wrap": 1.2400000095367432,
+        "before": -40,
+        "on": 0
+      },
+      "tailHolds": 3,
+      "terminalAngle": -18,
+      "unselectedAngle": -40
+    }
+  },
+  "accounting": {
+    "method": "o200k_base 按每条命令的空格连接 argv 加 LF、紧凑 UTF-8 标准输入加 LF、标准输出与错误流原文计。生成样例与磁盘文件不计。",
+    "all": {
+      "input": {
+        "bytes": 727,
+        "tokens": 183
+      },
+      "output": {
+        "bytes": 1727,
+        "tokens": 614
+      }
+    },
+    "rows": [
+      {
+        "command": "asset plan-export show.json spine --stdin clips",
+        "input": {
+          "bytes": 121,
+          "tokens": 28
+        },
+        "output": {
+          "bytes": 349,
+          "tokens": 124
+        }
+      },
+      {
+        "command": "asset export show.json spine take.spine.json --stdin",
+        "input": {
+          "bytes": 126,
+          "tokens": 30
+        },
+        "output": {
+          "bytes": 357,
+          "tokens": 129
+        }
+      },
+      {
+        "command": "asset take.spine.json clips",
+        "input": {
+          "bytes": 60,
+          "tokens": 15
+        },
+        "output": {
+          "bytes": 313,
+          "tokens": 112
+        }
+      },
+      {
+        "command": "asset import art.json take.spine.json opened.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 292,
+          "tokens": 103
+        }
+      },
+      {
+        "command": "ai opened.json do - --brief --out changed.json",
+        "input": {
+          "bytes": 182,
+          "tokens": 55
+        },
+        "output": {
+          "bytes": 68,
+          "tokens": 21
+        }
+      },
+      {
+        "command": "asset export changed.json spine again.spine.json",
+        "input": {
+          "bytes": 81,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 200,
+          "tokens": 72
+        }
+      },
+      {
+        "command": "asset again.spine.json clips held",
+        "input": {
+          "bytes": 66,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 148,
+          "tokens": 53
+        }
+      }
+    ]
+  },
+  "scope": "X02 保持 0.75 秒静止片尾、末帧返修与三轮事件",
+  "fixture": "test_interop_tail_fixture.mjs tailScene()",
+  "after": {
+    "clips": [
+      {
+        "clip": "held",
+        "duration": 1.25,
+        "bones": 1,
+        "boneKeys": 3,
+        "slots": 0,
+        "events": 1
+      },
+      {
+        "clip": "tick",
+        "duration": 1.2400000095367432,
+        "bones": 1,
+        "boneKeys": 3,
+        "slots": 0,
+        "events": 0
+      },
+      {
+        "clip": "take",
+        "duration": 1.25,
+        "bones": 1,
+        "boneKeys": 3,
+        "slots": 0,
+        "events": 1
+      }
+    ],
+    "tailHolds": 3,
+    "firstTail": "held / bones/root/rotate 0.5 → 1.25 秒",
+    "tailMaxShift": 9.536743172944284e-9,
+    "tailTarget": "tick",
+    "tailSeconds": 1.2400000095367432,
+    "untouchedSource": true
+  },
+  "limits": [
+    "时钟为外部单精度，每轮误差可能累积",
+    "不复制事件或物理复位",
+    "仅数值核验，无真实贴图或音频"
+  ]
+}

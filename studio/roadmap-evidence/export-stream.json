@@ -1,0 +1,192 @@
+{
+  "sample": "仓库原创星岚回眸、摆坠和双声道测试脉冲。时间轴用 8 秒片段循环到 65 秒，声音含一条反向叠层。命令和环境见 examples/ai-export-movie.md。",
+  "baseline": "基准版本 f2dbfd3 的 export_media.py、export_movie.py 使用普通 PNG 序列先打包后解压。保留普通序列导出作为输入，使用同一播放器、Chrome、FFmpeg 与画质设置。本机共享任务下的单轮墙钟仅供观察，不能据此承诺固定加速比。",
+  "short": {
+    "methods": "透明遮罩袖口 175×143、11.97 fps。其余为回眸片段 321×219、12.5 fps。比较逐张源 RGBA、源混音 WAV、解码 RGBA、解码双声道 PCM、最终文件字节。六组全部相同。旧临时图像字节为 ZIP 和落盘帧总和，新路径均为 0。",
+    "cases": [
+      {
+        "id": "sleeve",
+        "frames": 11,
+        "sha256": "3fe05adac38bc95d7f45fb0ac5e63147d0b851d482f3da594d1344ae232d0750",
+        "oldFilesBytes": 392973,
+        "oldSeconds": 2.999,
+        "streamSeconds": 2.9713
+      },
+      {
+        "id": "display-1",
+        "frames": 13,
+        "sha256": "e3098ceb5af1e3c19b0d9bb58b678497c38a3732ae8705813429d2fa9694f618",
+        "oldFilesBytes": 1277080,
+        "oldSeconds": 4.7392,
+        "streamSeconds": 4.646
+      },
+      {
+        "id": "display-2",
+        "frames": 13,
+        "sha256": "0acbe879fbc402ca881b943ffdd8a566cf70f4cda5bbe14e417e78d9fd89d176",
+        "oldFilesBytes": 1215044,
+        "oldSeconds": 5.9633,
+        "streamSeconds": 5.7128
+      },
+      {
+        "id": "display-4",
+        "frames": 13,
+        "sha256": "0e713d002d3f15de4e1757ce8b7d014b00fe420ab56162dd9ab338424087c1be",
+        "oldFilesBytes": 1178616,
+        "oldSeconds": 5.9487,
+        "streamSeconds": 5.5296
+      },
+      {
+        "id": "canvas-1",
+        "frames": 13,
+        "sha256": "e3098ceb5af1e3c19b0d9bb58b678497c38a3732ae8705813429d2fa9694f618",
+        "oldFilesBytes": 1277080,
+        "oldSeconds": 3.4967,
+        "streamSeconds": 3.3865
+      },
+      {
+        "id": "tiled-2",
+        "frames": 13,
+        "sha256": "4953a92cd2597bd38e68650b9dd9b7449f721d224f51e4f93520f14042a11d6e",
+        "oldFilesBytes": 1214998,
+        "oldSeconds": 3.5626,
+        "streamSeconds": 3.4516
+      }
+    ]
+  },
+  "first": {
+    "elapsedMs": 8392,
+    "processSeconds": 9.5002,
+    "updates": 13,
+    "phases": [
+      "loading",
+      "audio",
+      "render",
+      "encode",
+      "done"
+    ],
+    "frames": 11,
+    "pngFiles": 0,
+    "tempExtensions": [
+      ".html",
+      ".json",
+      ".mp4",
+      ".wav"
+    ],
+    "wavBytes": 161900,
+    "bytes": 45867,
+    "sha256": "75feef2b66e4ce4b8b57a811b97155bb3d8315310f1df859927e5a48e8d05d64",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 176,
+        "height": 144,
+        "time_base": "1/48000",
+        "duration_ts": 40464,
+        "duration": "0.843000",
+        "nb_frames": "11",
+        "raw": "6d1c97aa75ac5f6bbcb6bf2f0abbe251813bc5f19232f31a3700c6d7cc783b9b"
+      },
+      {
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "duration_ts": 40464,
+        "duration": "0.843000",
+        "nb_frames": "41",
+        "raw": "ccddc825353e83200ce3f2d4355e5be8d9874a8004acd31dec0f78777a2fb5c1",
+        "nonzero": true
+      }
+    ],
+    "samples": [
+      {
+        "phase": "loading",
+        "frame": 0,
+        "frames": 0,
+        "percent": 0,
+        "elapsedMs": 3
+      },
+      {
+        "phase": "render",
+        "frame": 1,
+        "frames": 11,
+        "percent": 10,
+        "elapsedMs": 5343
+      },
+      {
+        "phase": "render",
+        "frame": 6,
+        "frames": 11,
+        "percent": 52,
+        "elapsedMs": 6684
+      },
+      {
+        "phase": "encode",
+        "frame": 11,
+        "frames": 11,
+        "percent": 96,
+        "elapsedMs": 7966
+      },
+      {
+        "phase": "done",
+        "frame": 11,
+        "frames": 11,
+        "percent": 100,
+        "elapsedMs": 8392
+      }
+    ]
+  },
+  "long": {
+    "elapsedMs": 275772,
+    "sha": "da4d6841c2bd3f8a1e0259a8cd03ebca652a576c75bdb0d9af69c4684a2305c4",
+    "bytes": 7247108,
+    "progress": {
+      "phase": "done",
+      "frame": 766,
+      "frames": 766,
+      "percent": 100,
+      "elapsedMs": 275772
+    },
+    "retained": 9,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 480,
+        "height": 360,
+        "time_base": "1/48000",
+        "duration_ts": 3061776,
+        "duration": "63.787000",
+        "nb_frames": "766",
+        "raw": "905c2f9678a1b7934f235199a81537936e571c14442ac408a5c2bc771d4c198c"
+      },
+      {
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "duration_ts": 3061776,
+        "duration": "63.787000",
+        "nb_frames": "2992",
+        "raw": "48f39ee59452252a29abe592344276f834ab793d562af1925190558cb0d94ab5",
+        "nonzero": true
+      }
+    ],
+    "baseline": {
+      "seconds": 356.151,
+      "pngFrames": 766,
+      "zipBytes": 72474196,
+      "pngBytes": 72304219
+    },
+    "checks": "480×360、12 fps 取 0.13 到 63.917 秒。两版解码 766 帧 RGBA、双声道 PCM 与 MP4 文件哈希相同。长片未逐帧记录编码前的图像。此轮进度监看程序中途遇到读取占用，只保留了包括最终状态在内的 9 条快照。"
+  },
+  "encoder": {
+    "time_base": "1/48000",
+    "duration_ts": 1310700,
+    "nb_read_frames": "65535",
+    "bytes": 1018567,
+    "encodeSeconds": 55.505,
+    "scope": "独立 8×8 PNG 流、2,400 fps、真实 FFmpeg + ffprobe，不包含舞台渲染。运行 python -B -X utf8 test_export_movie_capacity.py 复验。"
+  },
+  "status": "每 60 毫秒尝试重新打开状态文件。实测快照数受读取周期影响，首次在第 99 帧复现 Windows 读锁拒绝替换。有限次重试时复核目标身份，竞争替换则拒写。另一次监看程序遇到读取冲突后，为双方提供 315 毫秒内的重试。补测约每 1 毫秒读一次且发布 80 次的回归通过。只有完成发布及 SHA-256 核对后到 100%。",
+  "limits": [
+    "MP4 输出不含逐帧临时文件，仍使用工程快照、播放器、临时整段立体声 WAV、FFmpeg 日志和成片。峰值内存取决于声轨、素材、分辨率和编码器。",
+    "普通 ZIP、GIF 和动画包沿用既有容量。模拟 ENOSPC 和子进程中断使用测试注入，不实际填满用户磁盘。"
+  ]
+}

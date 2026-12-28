@@ -1,5 +1,4 @@
-import {buildKeyform} from './keyforms.mjs';
-import {unit,mul} from './geometry.mjs';
+export {viewKeys} from './projection-stack.mjs';
 import {planRig} from './rig-commands.mjs';
 import {checkForm} from './modeling-check.mjs';
 
@@ -11,10 +10,6 @@ export function validateViewShapes(rig){
     seen.add(f.id);checkForm(f,rig);
     if(f.keys.some(k=>Object.keys(k.value).some(n=>!['angle','move','scale'].includes(n))||k.value.scale?.some(v=>v<=0)))throw Error('视角局部修形支持平移、旋转和正缩放');
   }
-}
-export function viewKeys(rig,surface){
-  const keys=(rig.viewShapes??[]).filter(f=>f.surface===surface).map(buildKeyform);
-  return keys.length?pose=>keys.reduce((m,sample)=>mul(sample(pose).matrix,m),unit):null;
 }
 export function planViewKey(model,index,c){
   if(c.op!=='view.key')return null;

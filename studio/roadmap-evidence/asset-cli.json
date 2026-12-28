@@ -1,0 +1,107 @@
+{
+  "title": "AI 文件资产查询和迁移短命令",
+  "encoding": "o200k_base",
+  "method": "逐次运行真实 node + cli.mjs 绝对路径 + asset 参数。输入为 Windows subprocess.list2cmdline 的 UTF-8 文本。输出为 stdout 和 stderr 的原始 UTF-8，包含换行。选项文件另列首次创建和修复内容。既有资产文件体积单列，未发送到对话。各次独立编码再求和。",
+  "tests": [
+    "python -B -X utf8 -m unittest -v test_interop_asset_cli",
+    "node --test --test-concurrency=1 test_interop_asset.mjs",
+    "python -B -X utf8 -m unittest -v test_cubism_browser test_interop_atlas_sequence test_interop_atlas_alpha"
+  ],
+  "measurements": {
+    "test_sequence": {
+      "calls": 8,
+      "input": {
+        "bytes": 749,
+        "tokens": 228
+      },
+      "output": {
+        "bytes": 2351,
+        "tokens": 781
+      },
+      "maxOutputBytes": 539,
+      "sourceJsonBytes": 4290,
+      "authoredMapping": {
+        "bytes": 37,
+        "tokens": 11
+      }
+    },
+    "test_mapping": {
+      "calls": 7,
+      "input": {
+        "bytes": 699,
+        "tokens": 206
+      },
+      "output": {
+        "bytes": 1087,
+        "tokens": 327
+      },
+      "maxOutputBytes": 249,
+      "sourceJsonBytes": 23965,
+      "authoredMapping": {
+        "bytes": 106,
+        "tokens": 33
+      }
+    },
+    "test_unmapped": {
+      "calls": 2,
+      "input": {
+        "bytes": 192,
+        "tokens": 60
+      },
+      "output": {
+        "bytes": 278,
+        "tokens": 77
+      },
+      "maxOutputBytes": 145,
+      "sourceJsonBytes": 29936
+    },
+    "test_atlas_pixels": {
+      "calls": 2,
+      "input": {
+        "bytes": 221,
+        "tokens": 62
+      },
+      "output": {
+        "bytes": 629,
+        "tokens": 222
+      },
+      "maxOutputBytes": 315
+    },
+    "test_bounds": {
+      "calls": 7,
+      "input": {
+        "bytes": 625,
+        "tokens": 193
+      },
+      "output": {
+        "bytes": 1373,
+        "tokens": 387
+      },
+      "maxOutputBytes": 713
+    },
+    "local_public_queries": {
+      "calls": 2,
+      "input": {
+        "bytes": 247,
+        "tokens": 78
+      },
+      "output": {
+        "bytes": 297,
+        "tokens": 93
+      },
+      "maxOutputBytes": 159
+    }
+  },
+  "coverage": [
+    "两页图集五个区域，四帧序列自动绑定，主网格与三个链接网格回读，展开附件键写入 Spine JSON。",
+    "2001 键动作查询、映射冲突定位、更新映射后导入、导出 motion3、导出 ZIP 并重开。",
+    "500 个未映射参数中筛选指定失败项，未生成新工程。",
+    "三种旋转及裁边，直通和预乘各 19200 像素，回读结果与独立检查相同。",
+    "图集路径逃逸、异常图片尺寸、覆盖目标、查询行数和简短帮助。",
+    "现成本机公开示例，仅查询 goblins.json 的 spear 纹理、hiyori.json 的 ParamAngleX 参数。"
+  ],
+  "limits": [
+    "数值为本机带绝对脚本路径运行结果。不同文件、路径、shell 和分词器会改变实际开销。",
+    "只读外部 JSON 与图集，不含官方二进制解析。Spine 导出 JSON 保留贴图引用，外发带贴图包仍走 Studio 的图集导出。"
+  ]
+}

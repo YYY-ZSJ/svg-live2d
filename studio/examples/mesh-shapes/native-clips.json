@@ -1,0 +1,204 @@
+{
+  "fixture": {
+    "test": "studio/test_shared_native_clips.py",
+    "seconds": [0, 0.5, 0.08, 1, 0.5],
+    "uniqueClipsAtPeak": [24, 8],
+    "reference": "每层独立父组并采样所有三角面",
+    "maxRGBA": 0,
+    "picks": 1798,
+    "guards": [
+      "CSS",
+      "non-scaling-stroke"
+    ],
+    "sampledAfter": [0, 21, 23, 0, 21],
+    "sampledFull": [0, 24, 24, 0, 24],
+    "transformChecks": [
+      {
+        "outer": "rotate(-3 48 36)",
+        "inner": "rotate(28 48 36)",
+        "picks": 1798,
+        "faces": [0, 21, 23, 0, 21],
+        "max": 0
+      },
+      {
+        "outer": "translate(96 0) scale(-1 1)",
+        "inner": "rotate(-90 48 36)",
+        "picks": 1817,
+        "faces": [0, 20, 22, 0, 20],
+        "max": 0
+      },
+      {
+        "outer": "translate(0 72) scale(1 -1)",
+        "inner": "rotate(90 48 36)",
+        "picks": 1789,
+        "faces": [0, 20, 22, 0, 20],
+        "max": 0
+      },
+      {
+        "outer": "translate(5 2) scale(.86 .91)",
+        "inner": "skewX(-17)",
+        "picks": 1389,
+        "faces": [0, 20, 22, 0, 20],
+        "max": 0
+      }
+    ]
+  },
+  "dance": {
+    "size": [602, 960],
+    "paths": 624,
+    "triangles": 1536,
+    "nativeStroke": 0.133333,
+    "seconds": [0, 0.25, 0.56, 1.69, 2.1, 2.79, 3.81, 4],
+    "sampledBefore": [60, 60, 61, 60, 60, 61, 60, 60],
+    "sampledAfter": [51, 51, 51, 51, 51, 51, 51, 51],
+    "identicalPNG": 8,
+    "nativeComparison": {
+      "sizes": [
+        [300, 480],
+        [601, 960],
+        [1202, 1920]
+      ],
+      "seconds": [0, 0.56, 1.69, 2.79],
+      "sampledBefore": [60, 61, 60, 61, 60, 61, 60, 61, 60, 61, 60, 61],
+      "sampledAfter": [51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51],
+      "visiblePx": [1972, 1995, 1995, 1985, 7233, 7328, 7331, 7302, 27419, 27741, 27723, 27650],
+      "maxAlpha": 0,
+      "maxPremultipliedRGBA": 0
+    }
+  },
+  "isolated": {
+    "source": "本地绯翼烘焙动作的单角色透明画面，不含转场、布景或第二角色",
+    "size": [1920, 1080],
+    "ss": 2,
+    "view": [205, -62, 870, 799],
+    "frames": [115, 182, 195, 116],
+    "fps": 30,
+    "scale": [1.1948, 1.705, 1.15964, 1.1948],
+    "actorRaster": [
+      [2079, 1910],
+      [2967, 2725],
+      [2018, 1854],
+      [2079, 1910]
+    ],
+    "browser": "Chrome，默认 GPU。仅关栅格时 GPU 合成仍启用",
+    "order": "同机单页串行，机器另有并发负载。各组依次跑一次。耗时仅用于定位，不作固定速度承诺",
+    "phases": "frameMs 统计取姿到 PNG 编码完成，不含诊断、移除画布与回传。sumMs 是部分阶段之和，画布延迟工作可能计入 compose",
+    "before": {
+      "use": [9355, 9175, 9096, 9361],
+      "clipPath": [9364, 9568, 9584, 9589],
+      "elements": [50368, 50236, 50031, 50836],
+      "xmlChars": [12959382, 16530222, 12597174, 13200476],
+      "frameMs": [4641.7, 6353.1, 5481.3, 4387],
+      "totalMs": 20863.1,
+      "sumMs": {
+        "draw": 4102.9,
+        "xml": 1073.3,
+        "decode": 5292.6,
+        "raster": 1266.2,
+        "compose": 6917.1,
+        "reduce": 475.4,
+        "png": 385.3
+      }
+    },
+    "clipsOnly": {
+      "use": [9355, 9175, 9096, 9361],
+      "clipPath": [1606, 1626, 1627, 1627],
+      "elements": [34852, 34352, 34117, 34912],
+      "xmlChars": [4096504, 4491836, 3926356, 4115905],
+      "frameMs": [4165.3, 6626.3, 3891.4, 4601.5],
+      "totalMs": 19284.5,
+      "sumMs": {
+        "draw": 3031.3,
+        "xml": 480.9,
+        "decode": 3549.6,
+        "raster": 1166.1,
+        "compose": 8932.4,
+        "reduce": 564.1,
+        "png": 567.1
+      }
+    },
+    "clipsOnlySoftwareRaster": {
+      "use": [9355, 9175, 9096, 9361],
+      "clipPath": [1606, 1626, 1627, 1627],
+      "elements": [34852, 34352, 34117, 34912],
+      "xmlChars": [4096504, 4491836, 3926356, 4115905],
+      "frameMs": [5891.7, 6388.3, 4356.3, 5241.1],
+      "totalMs": 21877.4,
+      "sumMs": {
+        "draw": 3116.1,
+        "xml": 622.2,
+        "decode": 4699.5,
+        "raster": 973.2,
+        "compose": 9923,
+        "reduce": 671.6,
+        "png": 561.8
+      }
+    },
+    "after": {
+      "use": [7465, 7449, 7444, 7467],
+      "clipPath": [1477, 1481, 1481, 1481],
+      "elements": [28924, 28884, 28869, 28938],
+      "xmlChars": [3495413, 3868689, 3375566, 3496070],
+      "frameMs": [3363.8, 4020.7, 2660.9, 3335.3],
+      "totalMs": 13380.7,
+      "sumMs": {
+        "draw": 1865.1,
+        "xml": 423.4,
+        "decode": 2457.7,
+        "raster": 825.5,
+        "compose": 6154.4,
+        "reduce": 473.2,
+        "png": 468.9
+      }
+    },
+    "rejectedPerStrokeSegments": {
+      "use": [7311, 7302, 7298, 7313],
+      "clipPath": [1469, 1473, 1473, 1473],
+      "elements": [28446, 28427, 28415, 28460],
+      "xmlChars": [3447203, 3817020, 3329346, 3447922],
+      "frameMs": [4244.8, 4838.9, 3657, 4437.3],
+      "totalMs": 17178,
+      "sumMs": {
+        "draw": 2346.5,
+        "xml": 537.9,
+        "decode": 3530.8,
+        "raster": 1068.4,
+        "compose": 7207.3,
+        "reduce": 596.3,
+        "png": 987.5
+      }
+    },
+    "identicalPNGPerVariant": 4,
+    "maxRGBA": 0,
+    "renderedGroups": {
+      "bezier-paths": 26,
+      "svg-sampling": 16
+    },
+    "folds": 0
+  },
+  "comparison": {
+    "source": "另测双旋转和外遮罩小样，整组采样与分层采样对比，非同绘法优化前后对比",
+    "viewport": [283, 211],
+    "t": 0.08,
+    "before": {
+      "maxPremultiplied": 9,
+      "over2": 7
+    },
+    "after": {
+      "maxPremultiplied": 9,
+      "over2": 7
+    }
+  },
+  "ink": {
+    "test": "studio/test_mesh_path_editor.py",
+    "size": [1024, 768],
+    "seconds": [0.5, 1.5],
+    "sampledBefore": [21, 22],
+    "sampledAfter": [17, 17],
+    "visiblePx": [935, 923],
+    "maxAlpha": 0,
+    "maxPremultipliedRGBA": 0,
+    "saveReopenUndoRedo": true,
+    "exportMax": 0
+  }
+}

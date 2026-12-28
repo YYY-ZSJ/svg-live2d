@@ -1,0 +1,9 @@
+{
+  "performance":{
+    "recording":{"file":"face-take.json","tolerance":0.012,"fadeIn":0.13,"fadeOut":0.25},
+    "mouth":{"file":"face-dialogue.csv","duration":3.4}
+  },
+  "cues":[{"id":"react","at":1.88,"face":{"blink":1}}],
+  "expect":[{"at":1.88,"values":{"blink":1,"open":0.8}},{"at":3.3,"values":{"roll":24}}],
+  "times":[0.32,0.82,1.88,2.41]
+}

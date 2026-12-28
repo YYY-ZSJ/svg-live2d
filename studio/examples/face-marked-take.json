@@ -1,0 +1,22 @@
+[
+  {"time":5,"pose":{"yaw":0,"blink":0,"open":0},"tracking":"tracked"},
+  {"time":5.05,"pose":{"yaw":0.05,"blink":0,"open":0.03}},
+  {"time":5.1,"pose":{"yaw":0.1,"blink":0,"open":0.12}},
+  {"time":5.15,"pose":{"yaw":0.15,"blink":0,"open":0.4}},
+  {"time":5.2,"pose":{"yaw":0.2,"blink":0,"open":0.65}},
+  {"time":5.25,"pose":{"yaw":-1,"blink":1,"open":0.8},"tracking":"missing"},
+  {"time":5.3,"pose":{"yaw":-1,"blink":1,"open":0.85}},
+  {"time":5.35,"pose":{"yaw":-1,"blink":1,"open":0.91}},
+  {"time":5.4,"pose":{"yaw":-1,"blink":1,"open":0.72}},
+  {"time":5.45,"pose":{"yaw":-1,"blink":1,"open":0.32}},
+  {"time":5.5,"pose":{"yaw":-1,"blink":1,"open":0.17}},
+  {"time":5.55,"pose":{"yaw":0.55,"blink":0,"open":0.1},"tracking":"tracked"},
+  {"time":5.6,"pose":{"yaw":0.64,"blink":0,"open":0.52}},
+  {"time":5.65,"pose":{"yaw":0.68,"blink":0,"open":0.37}},
+  {"time":5.95,"pose":{"yaw":0.58,"blink":0.82,"open":0.13}},
+  {"time":6,"pose":{"yaw":0.48,"blink":1,"open":0.3}},
+  {"time":6.05,"pose":{"yaw":0.38,"blink":0.88,"open":0.37}},
+  {"time":6.1,"pose":{"yaw":0.28,"blink":0.27,"open":0.15}},
+  {"time":6.15,"pose":{"yaw":0.14,"blink":0.02,"open":0.05}},
+  {"time":6.2,"pose":{"yaw":0,"blink":0,"open":0}}
+]

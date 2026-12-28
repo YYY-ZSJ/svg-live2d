@@ -23,12 +23,25 @@ export function chainFromRest(bones,{ids,points,parent=null}) {
   });
 }
 
+export function targetFrame(constraint,report){
+  const r=report.modeling?.ik?.[constraint.id],id=constraint.targetBone;
+  if(!id)return;
+  if(r?.targetBone===id)return r.targetFrame;
+  return (report.modeling?.solvedBones??report.modeling?.bones)?.[id];
+}
+
+export function targetInRoot(rig,c,report){
+  const frame=targetFrame(c,report);
+  const p=frame?at(frame,c.target):c.target;
+  return p.map((n,i)=>n+driverValue(c.drivers?.[i?'y':'x'],report.pose,rig.parameters));
+}
+
 // targetOf in the solver adds the parameter-driven offsets after projecting a target bone into the root SVG.
 export function targetFromRoot(rig,constraint,root,report) {
   if(!point(root))throw Error('请在当前姿态指定有效的 IK 目标');
   const origin=root.map((n,i)=>n-driverValue(constraint.drivers?.[i?'y':'x'],report.pose,rig.parameters));
   if(!constraint.targetBone)return origin;
-  const m=report.modeling?.bones?.[constraint.targetBone];
+  const m=targetFrame(constraint,report);
   if(!m)throw Error('当前姿态缺少目标骨 '+constraint.targetBone);
   return at(invert(m),origin);
 }

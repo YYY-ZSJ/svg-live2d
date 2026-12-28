@@ -1,0 +1,1592 @@
+{
+  "query": {
+    "contour": "path618",
+    "surfaceOwner": "path612",
+    "pixelSize": 864
+  },
+  "surfaceCheck": {
+    "target": "path618",
+    "owner": "path612",
+    "sourceRevision": 8,
+    "sourceFingerprint": "fc243b9a449e172c7380f6e9e532782e8ef39009bc6557ea142a1e9eb5d28f7d",
+    "basis": "rest-svg-surface-overlap",
+    "grid": {
+      "x": 0,
+      "y": 0,
+      "w": 864,
+      "h": 864,
+      "step": 0.14814814814814814
+    },
+    "threshold": 8,
+    "total": {
+      "painted": 97764,
+      "uncovered": 6,
+      "detached": 0,
+      "visible": 94102,
+      "edge": 872,
+      "outside": 0
+    },
+    "rows": [
+      {
+        "subpath": 0,
+        "painted": 886,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 781,
+        "edge": 60,
+        "outside": 0
+      },
+      {
+        "subpath": 1,
+        "painted": 937,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 845,
+        "edge": 32,
+        "outside": 0
+      },
+      {
+        "subpath": 2,
+        "painted": 2,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 0,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 3,
+        "painted": 414,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 342,
+        "edge": 1,
+        "outside": 0
+      },
+      {
+        "subpath": 4,
+        "painted": 7,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 0,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 5,
+        "painted": 23,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 5,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 6,
+        "painted": 218,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 183,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 7,
+        "painted": 51416,
+        "uncovered": 5,
+        "detached": 0,
+        "visible": 50179,
+        "edge": 427,
+        "outside": 0
+      },
+      {
+        "subpath": 8,
+        "painted": 75,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 47,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 9,
+        "painted": 1887,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 1770,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 10,
+        "painted": 1,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 0,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 11,
+        "painted": 2,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 0,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 12,
+        "painted": 41737,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 39860,
+        "edge": 340,
+        "outside": 0
+      },
+      {
+        "subpath": 13,
+        "painted": 62,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 37,
+        "edge": 2,
+        "outside": 0
+      },
+      {
+        "subpath": 14,
+        "painted": 10,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 0,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 15,
+        "painted": 20,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 11,
+        "edge": 1,
+        "outside": 0
+      },
+      {
+        "subpath": 16,
+        "painted": 4,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 0,
+        "edge": 0,
+        "outside": 0
+      },
+      {
+        "subpath": 17,
+        "painted": 59,
+        "uncovered": 0,
+        "detached": 0,
+        "visible": 41,
+        "edge": 9,
+        "outside": 0
+      }
+    ],
+    "rest": {
+      "peak": 0,
+      "overTolerance": 0,
+      "tolerance": 2
+    }
+  },
+  "editorPreviewUndoRedoUnlink": true,
+  "originalSvgUnchanged": true,
+  "camera": [
+    864,
+    864
+  ],
+  "fps": 24,
+  "degrees": [
+    -14,
+    14
+  ],
+  "original": {
+    "poses": {
+      "0": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      },
+      "1": {
+        "visibleContribution": 94120,
+        "outsideFill": 2317,
+        "newOutsideFill": 1610,
+        "overTransparent": 1210,
+        "overPartial": 1107,
+        "beyondPixelFringe": 352
+      },
+      "2": {
+        "visibleContribution": 94267,
+        "outsideFill": 3975,
+        "newOutsideFill": 3278,
+        "overTransparent": 2858,
+        "overPartial": 1117,
+        "beyondPixelFringe": 1687
+      },
+      "3": {
+        "visibleContribution": 94432,
+        "outsideFill": 5631,
+        "newOutsideFill": 4924,
+        "overTransparent": 4519,
+        "overPartial": 1112,
+        "beyondPixelFringe": 3269
+      },
+      "4": {
+        "visibleContribution": 94485,
+        "outsideFill": 7170,
+        "newOutsideFill": 6468,
+        "overTransparent": 6080,
+        "overPartial": 1090,
+        "beyondPixelFringe": 4792
+      },
+      "5": {
+        "visibleContribution": 94551,
+        "outsideFill": 8710,
+        "newOutsideFill": 7998,
+        "overTransparent": 7602,
+        "overPartial": 1108,
+        "beyondPixelFringe": 6291
+      },
+      "6": {
+        "visibleContribution": 94599,
+        "outsideFill": 10158,
+        "newOutsideFill": 9444,
+        "overTransparent": 9035,
+        "overPartial": 1123,
+        "beyondPixelFringe": 7719
+      },
+      "7": {
+        "visibleContribution": 94650,
+        "outsideFill": 11539,
+        "newOutsideFill": 10825,
+        "overTransparent": 10453,
+        "overPartial": 1086,
+        "beyondPixelFringe": 9142
+      },
+      "8": {
+        "visibleContribution": 94673,
+        "outsideFill": 12993,
+        "newOutsideFill": 12279,
+        "overTransparent": 11925,
+        "overPartial": 1068,
+        "beyondPixelFringe": 10606
+      },
+      "9": {
+        "visibleContribution": 94678,
+        "outsideFill": 14327,
+        "newOutsideFill": 13610,
+        "overTransparent": 13265,
+        "overPartial": 1062,
+        "beyondPixelFringe": 11950
+      },
+      "10": {
+        "visibleContribution": 94725,
+        "outsideFill": 15704,
+        "newOutsideFill": 14988,
+        "overTransparent": 14656,
+        "overPartial": 1048,
+        "beyondPixelFringe": 13362
+      },
+      "11": {
+        "visibleContribution": 94749,
+        "outsideFill": 17018,
+        "newOutsideFill": 16299,
+        "overTransparent": 15985,
+        "overPartial": 1033,
+        "beyondPixelFringe": 14712
+      },
+      "12": {
+        "visibleContribution": 94819,
+        "outsideFill": 18328,
+        "newOutsideFill": 17611,
+        "overTransparent": 17312,
+        "overPartial": 1016,
+        "beyondPixelFringe": 16051
+      },
+      "13": {
+        "visibleContribution": 94749,
+        "outsideFill": 17018,
+        "newOutsideFill": 16299,
+        "overTransparent": 15985,
+        "overPartial": 1033,
+        "beyondPixelFringe": 14712
+      },
+      "14": {
+        "visibleContribution": 94725,
+        "outsideFill": 15704,
+        "newOutsideFill": 14988,
+        "overTransparent": 14656,
+        "overPartial": 1048,
+        "beyondPixelFringe": 13362
+      },
+      "15": {
+        "visibleContribution": 94678,
+        "outsideFill": 14327,
+        "newOutsideFill": 13610,
+        "overTransparent": 13265,
+        "overPartial": 1062,
+        "beyondPixelFringe": 11950
+      },
+      "16": {
+        "visibleContribution": 94673,
+        "outsideFill": 12993,
+        "newOutsideFill": 12279,
+        "overTransparent": 11925,
+        "overPartial": 1068,
+        "beyondPixelFringe": 10606
+      },
+      "17": {
+        "visibleContribution": 94650,
+        "outsideFill": 11539,
+        "newOutsideFill": 10825,
+        "overTransparent": 10453,
+        "overPartial": 1086,
+        "beyondPixelFringe": 9142
+      },
+      "18": {
+        "visibleContribution": 94599,
+        "outsideFill": 10158,
+        "newOutsideFill": 9444,
+        "overTransparent": 9035,
+        "overPartial": 1123,
+        "beyondPixelFringe": 7719
+      },
+      "19": {
+        "visibleContribution": 94551,
+        "outsideFill": 8710,
+        "newOutsideFill": 7998,
+        "overTransparent": 7602,
+        "overPartial": 1108,
+        "beyondPixelFringe": 6291
+      },
+      "20": {
+        "visibleContribution": 94485,
+        "outsideFill": 7170,
+        "newOutsideFill": 6468,
+        "overTransparent": 6080,
+        "overPartial": 1090,
+        "beyondPixelFringe": 4792
+      },
+      "21": {
+        "visibleContribution": 94432,
+        "outsideFill": 5631,
+        "newOutsideFill": 4924,
+        "overTransparent": 4519,
+        "overPartial": 1112,
+        "beyondPixelFringe": 3269
+      },
+      "22": {
+        "visibleContribution": 94267,
+        "outsideFill": 3975,
+        "newOutsideFill": 3278,
+        "overTransparent": 2858,
+        "overPartial": 1117,
+        "beyondPixelFringe": 1687
+      },
+      "23": {
+        "visibleContribution": 94120,
+        "outsideFill": 2317,
+        "newOutsideFill": 1610,
+        "overTransparent": 1210,
+        "overPartial": 1107,
+        "beyondPixelFringe": 352
+      },
+      "24": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      },
+      "25": {
+        "visibleContribution": 94120,
+        "outsideFill": 1646,
+        "newOutsideFill": 1266,
+        "overTransparent": 1092,
+        "overPartial": 554,
+        "beyondPixelFringe": 616
+      },
+      "26": {
+        "visibleContribution": 94167,
+        "outsideFill": 2690,
+        "newOutsideFill": 2353,
+        "overTransparent": 2197,
+        "overPartial": 493,
+        "beyondPixelFringe": 1716
+      },
+      "27": {
+        "visibleContribution": 94323,
+        "outsideFill": 3721,
+        "newOutsideFill": 3367,
+        "overTransparent": 3240,
+        "overPartial": 481,
+        "beyondPixelFringe": 2752
+      },
+      "28": {
+        "visibleContribution": 94403,
+        "outsideFill": 4615,
+        "newOutsideFill": 4264,
+        "overTransparent": 4159,
+        "overPartial": 456,
+        "beyondPixelFringe": 3686
+      },
+      "29": {
+        "visibleContribution": 94498,
+        "outsideFill": 5436,
+        "newOutsideFill": 5078,
+        "overTransparent": 4981,
+        "overPartial": 455,
+        "beyondPixelFringe": 4524
+      },
+      "30": {
+        "visibleContribution": 94548,
+        "outsideFill": 6202,
+        "newOutsideFill": 5845,
+        "overTransparent": 5756,
+        "overPartial": 446,
+        "beyondPixelFringe": 5304
+      },
+      "31": {
+        "visibleContribution": 94528,
+        "outsideFill": 6959,
+        "newOutsideFill": 6600,
+        "overTransparent": 6516,
+        "overPartial": 443,
+        "beyondPixelFringe": 6047
+      },
+      "32": {
+        "visibleContribution": 94573,
+        "outsideFill": 7722,
+        "newOutsideFill": 7360,
+        "overTransparent": 7272,
+        "overPartial": 450,
+        "beyondPixelFringe": 6797
+      },
+      "33": {
+        "visibleContribution": 94595,
+        "outsideFill": 8496,
+        "newOutsideFill": 8131,
+        "overTransparent": 8029,
+        "overPartial": 467,
+        "beyondPixelFringe": 7534
+      },
+      "34": {
+        "visibleContribution": 94584,
+        "outsideFill": 9273,
+        "newOutsideFill": 8904,
+        "overTransparent": 8822,
+        "overPartial": 451,
+        "beyondPixelFringe": 8326
+      },
+      "35": {
+        "visibleContribution": 94625,
+        "outsideFill": 10112,
+        "newOutsideFill": 9738,
+        "overTransparent": 9630,
+        "overPartial": 482,
+        "beyondPixelFringe": 9113
+      },
+      "36": {
+        "visibleContribution": 94584,
+        "outsideFill": 10920,
+        "newOutsideFill": 10542,
+        "overTransparent": 10420,
+        "overPartial": 500,
+        "beyondPixelFringe": 9883
+      },
+      "37": {
+        "visibleContribution": 94625,
+        "outsideFill": 10112,
+        "newOutsideFill": 9738,
+        "overTransparent": 9630,
+        "overPartial": 482,
+        "beyondPixelFringe": 9113
+      },
+      "38": {
+        "visibleContribution": 94584,
+        "outsideFill": 9273,
+        "newOutsideFill": 8904,
+        "overTransparent": 8822,
+        "overPartial": 451,
+        "beyondPixelFringe": 8326
+      },
+      "39": {
+        "visibleContribution": 94595,
+        "outsideFill": 8496,
+        "newOutsideFill": 8131,
+        "overTransparent": 8029,
+        "overPartial": 467,
+        "beyondPixelFringe": 7534
+      },
+      "40": {
+        "visibleContribution": 94573,
+        "outsideFill": 7722,
+        "newOutsideFill": 7360,
+        "overTransparent": 7272,
+        "overPartial": 450,
+        "beyondPixelFringe": 6797
+      },
+      "41": {
+        "visibleContribution": 94528,
+        "outsideFill": 6959,
+        "newOutsideFill": 6600,
+        "overTransparent": 6516,
+        "overPartial": 443,
+        "beyondPixelFringe": 6047
+      },
+      "42": {
+        "visibleContribution": 94548,
+        "outsideFill": 6202,
+        "newOutsideFill": 5845,
+        "overTransparent": 5756,
+        "overPartial": 446,
+        "beyondPixelFringe": 5304
+      },
+      "43": {
+        "visibleContribution": 94498,
+        "outsideFill": 5436,
+        "newOutsideFill": 5078,
+        "overTransparent": 4981,
+        "overPartial": 455,
+        "beyondPixelFringe": 4524
+      },
+      "44": {
+        "visibleContribution": 94403,
+        "outsideFill": 4615,
+        "newOutsideFill": 4264,
+        "overTransparent": 4159,
+        "overPartial": 456,
+        "beyondPixelFringe": 3686
+      },
+      "45": {
+        "visibleContribution": 94323,
+        "outsideFill": 3721,
+        "newOutsideFill": 3367,
+        "overTransparent": 3240,
+        "overPartial": 481,
+        "beyondPixelFringe": 2752
+      },
+      "46": {
+        "visibleContribution": 94167,
+        "outsideFill": 2690,
+        "newOutsideFill": 2353,
+        "overTransparent": 2197,
+        "overPartial": 493,
+        "beyondPixelFringe": 1716
+      },
+      "47": {
+        "visibleContribution": 94120,
+        "outsideFill": 1646,
+        "newOutsideFill": 1266,
+        "overTransparent": 1092,
+        "overPartial": 554,
+        "beyondPixelFringe": 616
+      },
+      "48": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      }
+    },
+    "frameSha256": [
+      "130387c88e2a351e948b0147d48beb8f122b32689d01407ecb6ac167586d5bb1",
+      "455593f6f6d3054a71625da2118565c5aa55b0888de1cb89c1dbb76f3244a9a8",
+      "8fc154cc3a8f9e92be07e5b99a6d10583c10c5f07bd2e16e68252de3cda941d3",
+      "2753c68850893ad7e580e5bdbdf8af002faebc295817e753b091b753cc4cf623",
+      "2754736a006a38584abc09f47f1019601e295777290ce7d95f5c7dd12ccaef6c",
+      "0a98174d34268dbeeb9b4adaa5e5dfa553b1d5f174a8565b9d966688b7bf99a1",
+      "aa347b4444c8e2ec1b35c8aa19601f251cb34ec3f56fe19c41969bc882d652f0",
+      "4ebb24e437438941d5eb6fd74b92faa7a9d51bd82c939d45ecdef33915935fbd",
+      "d0389760913158d3881c05a6aceb7d5ca6cc532f1c7e51ed1624a8811c8d1e23",
+      "64c51654a123d30c788e558fb85879d01a00a075d5cbc13b7caa548abeeaa9b9",
+      "5eb5157e14777b13ad2f4cd05e7afc0600a837d1a2401f060a95b87d81fd4205",
+      "53f71ad5b24924e5c9f59195d7170604ef2783c6d65fdf64e96d6abbe34345f0",
+      "92921459b42a71817db4298a06f8fa7031a33c2b150cb4ff9b1889bbf40c0980",
+      "53f71ad5b24924e5c9f59195d7170604ef2783c6d65fdf64e96d6abbe34345f0",
+      "5eb5157e14777b13ad2f4cd05e7afc0600a837d1a2401f060a95b87d81fd4205",
+      "64c51654a123d30c788e558fb85879d01a00a075d5cbc13b7caa548abeeaa9b9",
+      "d0389760913158d3881c05a6aceb7d5ca6cc532f1c7e51ed1624a8811c8d1e23",
+      "4ebb24e437438941d5eb6fd74b92faa7a9d51bd82c939d45ecdef33915935fbd",
+      "aa347b4444c8e2ec1b35c8aa19601f251cb34ec3f56fe19c41969bc882d652f0",
+      "0a98174d34268dbeeb9b4adaa5e5dfa553b1d5f174a8565b9d966688b7bf99a1",
+      "2754736a006a38584abc09f47f1019601e295777290ce7d95f5c7dd12ccaef6c",
+      "2753c68850893ad7e580e5bdbdf8af002faebc295817e753b091b753cc4cf623",
+      "8fc154cc3a8f9e92be07e5b99a6d10583c10c5f07bd2e16e68252de3cda941d3",
+      "455593f6f6d3054a71625da2118565c5aa55b0888de1cb89c1dbb76f3244a9a8",
+      "130387c88e2a351e948b0147d48beb8f122b32689d01407ecb6ac167586d5bb1",
+      "92db5fbc615381a1a07590b9209a3cb6bda20cfd37bcd788d4acc6ef0fb08538",
+      "56eb6c2bd746ae85553e76f8c1f000e3ac92713d0bedc6ad1eb0305b84fea3c4",
+      "a40a6a687fd5171676e423357aaedf9a5e513a26d29687f1e420f15bf16723a4",
+      "e9415135b949f179042baafb0ba56e0986a67345285eff3b28868997f0a0ba9e",
+      "bf5ae78b426314fdf3bd7cec9f9a2337a6895ca8ffad13b832d47c50644c5510",
+      "3d858fed8676b22e04359dcae379f7d7ed9cdb4f8c5e9401d7a8889dc0f28af7",
+      "f4065b8a4da6406f16b297bf2392f28c700810d06dc989b86deb94946bca3110",
+      "6968bbcff5e26d71235bf9cfc1d6133835c7aae41296fb4161d9484ea9c745aa",
+      "f306f787ce152db739499463e93f35c3ea15c25cd80667b4a32a5c42c1cc7a88",
+      "4b815aeb8c1b7fa99c9e6f67dfe34f56eff97978153fcf2a6ad228d10257e976",
+      "45eec174f638f74f5f8b63e3f6dd83b224af7b9d655bb51984486b618af0b985",
+      "ac49bb238a5f4b5157c0f7f8ad750b2c2b40f35d2ffdafbf1d4543b6fd0d22f8",
+      "45eec174f638f74f5f8b63e3f6dd83b224af7b9d655bb51984486b618af0b985",
+      "4b815aeb8c1b7fa99c9e6f67dfe34f56eff97978153fcf2a6ad228d10257e976",
+      "f306f787ce152db739499463e93f35c3ea15c25cd80667b4a32a5c42c1cc7a88",
+      "6968bbcff5e26d71235bf9cfc1d6133835c7aae41296fb4161d9484ea9c745aa",
+      "f4065b8a4da6406f16b297bf2392f28c700810d06dc989b86deb94946bca3110",
+      "3d858fed8676b22e04359dcae379f7d7ed9cdb4f8c5e9401d7a8889dc0f28af7",
+      "bf5ae78b426314fdf3bd7cec9f9a2337a6895ca8ffad13b832d47c50644c5510",
+      "e9415135b949f179042baafb0ba56e0986a67345285eff3b28868997f0a0ba9e",
+      "a40a6a687fd5171676e423357aaedf9a5e513a26d29687f1e420f15bf16723a4",
+      "56eb6c2bd746ae85553e76f8c1f000e3ac92713d0bedc6ad1eb0305b84fea3c4",
+      "92db5fbc615381a1a07590b9209a3cb6bda20cfd37bcd788d4acc6ef0fb08538",
+      "130387c88e2a351e948b0147d48beb8f122b32689d01407ecb6ac167586d5bb1"
+    ],
+    "repeatSeeks": [
+      36,
+      12,
+      0
+    ]
+  },
+  "single": {
+    "poses": {
+      "0": {
+        "visibleContribution": 94084,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      },
+      "1": {
+        "visibleContribution": 94003,
+        "outsideFill": 1940,
+        "newOutsideFill": 1445,
+        "overTransparent": 882,
+        "overPartial": 1058,
+        "beyondPixelFringe": 314
+      },
+      "2": {
+        "visibleContribution": 93970,
+        "outsideFill": 3082,
+        "newOutsideFill": 2592,
+        "overTransparent": 2049,
+        "overPartial": 1033,
+        "beyondPixelFringe": 1315
+      },
+      "3": {
+        "visibleContribution": 93955,
+        "outsideFill": 4227,
+        "newOutsideFill": 3739,
+        "overTransparent": 3188,
+        "overPartial": 1039,
+        "beyondPixelFringe": 2415
+      },
+      "4": {
+        "visibleContribution": 93895,
+        "outsideFill": 5292,
+        "newOutsideFill": 4806,
+        "overTransparent": 4258,
+        "overPartial": 1034,
+        "beyondPixelFringe": 3462
+      },
+      "5": {
+        "visibleContribution": 93789,
+        "outsideFill": 6333,
+        "newOutsideFill": 5841,
+        "overTransparent": 5269,
+        "overPartial": 1064,
+        "beyondPixelFringe": 4458
+      },
+      "6": {
+        "visibleContribution": 93719,
+        "outsideFill": 7286,
+        "newOutsideFill": 6794,
+        "overTransparent": 6222,
+        "overPartial": 1064,
+        "beyondPixelFringe": 5416
+      },
+      "7": {
+        "visibleContribution": 93625,
+        "outsideFill": 8178,
+        "newOutsideFill": 7688,
+        "overTransparent": 7157,
+        "overPartial": 1021,
+        "beyondPixelFringe": 6362
+      },
+      "8": {
+        "visibleContribution": 93501,
+        "outsideFill": 9143,
+        "newOutsideFill": 8652,
+        "overTransparent": 8122,
+        "overPartial": 1021,
+        "beyondPixelFringe": 7329
+      },
+      "9": {
+        "visibleContribution": 93400,
+        "outsideFill": 10013,
+        "newOutsideFill": 9522,
+        "overTransparent": 8996,
+        "overPartial": 1017,
+        "beyondPixelFringe": 8214
+      },
+      "10": {
+        "visibleContribution": 93301,
+        "outsideFill": 10906,
+        "newOutsideFill": 10417,
+        "overTransparent": 9893,
+        "overPartial": 1013,
+        "beyondPixelFringe": 9133
+      },
+      "11": {
+        "visibleContribution": 93173,
+        "outsideFill": 11709,
+        "newOutsideFill": 11216,
+        "overTransparent": 10736,
+        "overPartial": 973,
+        "beyondPixelFringe": 10002
+      },
+      "12": {
+        "visibleContribution": 93109,
+        "outsideFill": 12526,
+        "newOutsideFill": 12038,
+        "overTransparent": 11571,
+        "overPartial": 955,
+        "beyondPixelFringe": 10854
+      },
+      "13": {
+        "visibleContribution": 93173,
+        "outsideFill": 11709,
+        "newOutsideFill": 11216,
+        "overTransparent": 10736,
+        "overPartial": 973,
+        "beyondPixelFringe": 10002
+      },
+      "14": {
+        "visibleContribution": 93301,
+        "outsideFill": 10906,
+        "newOutsideFill": 10417,
+        "overTransparent": 9893,
+        "overPartial": 1013,
+        "beyondPixelFringe": 9133
+      },
+      "15": {
+        "visibleContribution": 93400,
+        "outsideFill": 10013,
+        "newOutsideFill": 9522,
+        "overTransparent": 8996,
+        "overPartial": 1017,
+        "beyondPixelFringe": 8214
+      },
+      "16": {
+        "visibleContribution": 93501,
+        "outsideFill": 9143,
+        "newOutsideFill": 8652,
+        "overTransparent": 8122,
+        "overPartial": 1021,
+        "beyondPixelFringe": 7329
+      },
+      "17": {
+        "visibleContribution": 93625,
+        "outsideFill": 8178,
+        "newOutsideFill": 7688,
+        "overTransparent": 7157,
+        "overPartial": 1021,
+        "beyondPixelFringe": 6362
+      },
+      "18": {
+        "visibleContribution": 93719,
+        "outsideFill": 7286,
+        "newOutsideFill": 6794,
+        "overTransparent": 6222,
+        "overPartial": 1064,
+        "beyondPixelFringe": 5416
+      },
+      "19": {
+        "visibleContribution": 93789,
+        "outsideFill": 6333,
+        "newOutsideFill": 5841,
+        "overTransparent": 5269,
+        "overPartial": 1064,
+        "beyondPixelFringe": 4458
+      },
+      "20": {
+        "visibleContribution": 93895,
+        "outsideFill": 5292,
+        "newOutsideFill": 4806,
+        "overTransparent": 4258,
+        "overPartial": 1034,
+        "beyondPixelFringe": 3462
+      },
+      "21": {
+        "visibleContribution": 93955,
+        "outsideFill": 4227,
+        "newOutsideFill": 3739,
+        "overTransparent": 3188,
+        "overPartial": 1039,
+        "beyondPixelFringe": 2415
+      },
+      "22": {
+        "visibleContribution": 93970,
+        "outsideFill": 3082,
+        "newOutsideFill": 2592,
+        "overTransparent": 2049,
+        "overPartial": 1033,
+        "beyondPixelFringe": 1315
+      },
+      "23": {
+        "visibleContribution": 94003,
+        "outsideFill": 1940,
+        "newOutsideFill": 1445,
+        "overTransparent": 882,
+        "overPartial": 1058,
+        "beyondPixelFringe": 314
+      },
+      "24": {
+        "visibleContribution": 94084,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      },
+      "25": {
+        "visibleContribution": 94264,
+        "outsideFill": 1354,
+        "newOutsideFill": 1111,
+        "overTransparent": 735,
+        "overPartial": 619,
+        "beyondPixelFringe": 524
+      },
+      "26": {
+        "visibleContribution": 94434,
+        "outsideFill": 1925,
+        "newOutsideFill": 1712,
+        "overTransparent": 1365,
+        "overPartial": 560,
+        "beyondPixelFringe": 1190
+      },
+      "27": {
+        "visibleContribution": 94675,
+        "outsideFill": 2498,
+        "newOutsideFill": 2282,
+        "overTransparent": 1927,
+        "overPartial": 571,
+        "beyondPixelFringe": 1752
+      },
+      "28": {
+        "visibleContribution": 94869,
+        "outsideFill": 2937,
+        "newOutsideFill": 2722,
+        "overTransparent": 2386,
+        "overPartial": 551,
+        "beyondPixelFringe": 2225
+      },
+      "29": {
+        "visibleContribution": 95035,
+        "outsideFill": 3299,
+        "newOutsideFill": 3081,
+        "overTransparent": 2764,
+        "overPartial": 535,
+        "beyondPixelFringe": 2616
+      },
+      "30": {
+        "visibleContribution": 95272,
+        "outsideFill": 3652,
+        "newOutsideFill": 3436,
+        "overTransparent": 3087,
+        "overPartial": 565,
+        "beyondPixelFringe": 2943
+      },
+      "31": {
+        "visibleContribution": 95375,
+        "outsideFill": 3952,
+        "newOutsideFill": 3731,
+        "overTransparent": 3401,
+        "overPartial": 551,
+        "beyondPixelFringe": 3243
+      },
+      "32": {
+        "visibleContribution": 95577,
+        "outsideFill": 4295,
+        "newOutsideFill": 4070,
+        "overTransparent": 3728,
+        "overPartial": 567,
+        "beyondPixelFringe": 3560
+      },
+      "33": {
+        "visibleContribution": 95682,
+        "outsideFill": 4651,
+        "newOutsideFill": 4420,
+        "overTransparent": 4084,
+        "overPartial": 567,
+        "beyondPixelFringe": 3894
+      },
+      "34": {
+        "visibleContribution": 95767,
+        "outsideFill": 5038,
+        "newOutsideFill": 4803,
+        "overTransparent": 4442,
+        "overPartial": 596,
+        "beyondPixelFringe": 4249
+      },
+      "35": {
+        "visibleContribution": 95817,
+        "outsideFill": 5465,
+        "newOutsideFill": 5225,
+        "overTransparent": 4840,
+        "overPartial": 625,
+        "beyondPixelFringe": 4622
+      },
+      "36": {
+        "visibleContribution": 95787,
+        "outsideFill": 5872,
+        "newOutsideFill": 5625,
+        "overTransparent": 5242,
+        "overPartial": 630,
+        "beyondPixelFringe": 4999
+      },
+      "37": {
+        "visibleContribution": 95817,
+        "outsideFill": 5465,
+        "newOutsideFill": 5225,
+        "overTransparent": 4840,
+        "overPartial": 625,
+        "beyondPixelFringe": 4622
+      },
+      "38": {
+        "visibleContribution": 95767,
+        "outsideFill": 5038,
+        "newOutsideFill": 4803,
+        "overTransparent": 4442,
+        "overPartial": 596,
+        "beyondPixelFringe": 4249
+      },
+      "39": {
+        "visibleContribution": 95682,
+        "outsideFill": 4651,
+        "newOutsideFill": 4420,
+        "overTransparent": 4084,
+        "overPartial": 567,
+        "beyondPixelFringe": 3894
+      },
+      "40": {
+        "visibleContribution": 95577,
+        "outsideFill": 4295,
+        "newOutsideFill": 4070,
+        "overTransparent": 3728,
+        "overPartial": 567,
+        "beyondPixelFringe": 3560
+      },
+      "41": {
+        "visibleContribution": 95375,
+        "outsideFill": 3952,
+        "newOutsideFill": 3731,
+        "overTransparent": 3401,
+        "overPartial": 551,
+        "beyondPixelFringe": 3243
+      },
+      "42": {
+        "visibleContribution": 95272,
+        "outsideFill": 3652,
+        "newOutsideFill": 3436,
+        "overTransparent": 3087,
+        "overPartial": 565,
+        "beyondPixelFringe": 2943
+      },
+      "43": {
+        "visibleContribution": 95035,
+        "outsideFill": 3299,
+        "newOutsideFill": 3081,
+        "overTransparent": 2764,
+        "overPartial": 535,
+        "beyondPixelFringe": 2616
+      },
+      "44": {
+        "visibleContribution": 94869,
+        "outsideFill": 2937,
+        "newOutsideFill": 2722,
+        "overTransparent": 2386,
+        "overPartial": 551,
+        "beyondPixelFringe": 2225
+      },
+      "45": {
+        "visibleContribution": 94675,
+        "outsideFill": 2498,
+        "newOutsideFill": 2282,
+        "overTransparent": 1927,
+        "overPartial": 571,
+        "beyondPixelFringe": 1752
+      },
+      "46": {
+        "visibleContribution": 94434,
+        "outsideFill": 1925,
+        "newOutsideFill": 1712,
+        "overTransparent": 1365,
+        "overPartial": 560,
+        "beyondPixelFringe": 1190
+      },
+      "47": {
+        "visibleContribution": 94264,
+        "outsideFill": 1354,
+        "newOutsideFill": 1111,
+        "overTransparent": 735,
+        "overPartial": 619,
+        "beyondPixelFringe": 524
+      },
+      "48": {
+        "visibleContribution": 94084,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      }
+    },
+    "frameSha256": [
+      "95ee6c98ff991737c1a45af407b759d63c93894373b1dd0a8690fdb3534f64fb",
+      "1c16662ddc51715b28c57fb41a57e21b74af9106bfc9d07502ce0d69b6298640",
+      "0bd8358c58be38825930900c306f3c9161e743d8f940b151630196cf47cec5e7",
+      "00df3345a2048a9bfd56aa7de75072f1d4e9f2155744b5038f7e38736058180c",
+      "3feea3114f3f902fb1e8099ee1fce54fefe3ff2363cd7733260c8be4091599f9",
+      "25e5b0c6791ef651b28f4d0ba892c76d192b6947212c56b2570a7c890665485b",
+      "7d289a014b12080d499504974914c9b4909665eb65e02d6a13ab42568da13b62",
+      "74a667036d5f2395df8c4a3f7041e50cdec7805f4fda401b59e30672ebca54d2",
+      "fb25877155010e48d48ce093062964bb39055f568a591b78491a3ccd080ab4b6",
+      "fcf44103b2e6022c3ea9658be242ce8f1058716c4909d8913d147a9efb011e97",
+      "3f35ac12b083debf35013b055b3a9a50c18bdf792221d93d83fb8794dcc93439",
+      "e0ba751a6d289d8f9bea2b91897541d932bd37ad09b277a6b23a0df23cec4d25",
+      "e746a49c62b9134a1b0c0e94b0131e41cae2c2fd7ca224fd7793718ffbd6ceef",
+      "e0ba751a6d289d8f9bea2b91897541d932bd37ad09b277a6b23a0df23cec4d25",
+      "3f35ac12b083debf35013b055b3a9a50c18bdf792221d93d83fb8794dcc93439",
+      "fcf44103b2e6022c3ea9658be242ce8f1058716c4909d8913d147a9efb011e97",
+      "fb25877155010e48d48ce093062964bb39055f568a591b78491a3ccd080ab4b6",
+      "74a667036d5f2395df8c4a3f7041e50cdec7805f4fda401b59e30672ebca54d2",
+      "7d289a014b12080d499504974914c9b4909665eb65e02d6a13ab42568da13b62",
+      "25e5b0c6791ef651b28f4d0ba892c76d192b6947212c56b2570a7c890665485b",
+      "3feea3114f3f902fb1e8099ee1fce54fefe3ff2363cd7733260c8be4091599f9",
+      "00df3345a2048a9bfd56aa7de75072f1d4e9f2155744b5038f7e38736058180c",
+      "0bd8358c58be38825930900c306f3c9161e743d8f940b151630196cf47cec5e7",
+      "1c16662ddc51715b28c57fb41a57e21b74af9106bfc9d07502ce0d69b6298640",
+      "95ee6c98ff991737c1a45af407b759d63c93894373b1dd0a8690fdb3534f64fb",
+      "92a174714cee30c3ec65e105c69f74af5ccb0c0fea1a50488bee12230e7ba8fc",
+      "661aac8ebc43c2c354e759a9520fc4d9cd8a51728108a83852738781b51d5523",
+      "db2057397b37b0bfa6590173004227a10ba7b307af5ff530d4a8ed0f602bd2e2",
+      "13daaf9ef5a81defb03fcffd9d14c646b3ef90b5a9f0d4476c5cfe877bbce5e9",
+      "4062d467acec2db409e69a3e8cedcd24ae9d1a87e17d737317802340e12a5574",
+      "0fa85c334a728645adfbcc6f96ccdf1404466c4e25d5f3587f4a88a329d363a5",
+      "6b7185b117fe8457540ac48b9d0337be0d19996611e3ea115b8faa8e31197c04",
+      "ff7e62e76bf35ea76dc3bd2d52025f3978d539bb65831d2b03e1430086339aa8",
+      "4116d947c02cfe520757fb19014f3aa375210fb56715a0d18b1dda9cb6330a58",
+      "fdb27b0d87c3bb36fb19f0060a26d71703a1685a4e8ab6cc0b159624091a362d",
+      "092d4711e4e7b6bc6edf3c9501169e2434ca2e9892a7bb8ed4141466536a9f05",
+      "633f05fec091ccbe35d8a5d7371706f4ada2ac6d3b10eb39016a20dc8bb605e9",
+      "092d4711e4e7b6bc6edf3c9501169e2434ca2e9892a7bb8ed4141466536a9f05",
+      "fdb27b0d87c3bb36fb19f0060a26d71703a1685a4e8ab6cc0b159624091a362d",
+      "4116d947c02cfe520757fb19014f3aa375210fb56715a0d18b1dda9cb6330a58",
+      "ff7e62e76bf35ea76dc3bd2d52025f3978d539bb65831d2b03e1430086339aa8",
+      "6b7185b117fe8457540ac48b9d0337be0d19996611e3ea115b8faa8e31197c04",
+      "0fa85c334a728645adfbcc6f96ccdf1404466c4e25d5f3587f4a88a329d363a5",
+      "4062d467acec2db409e69a3e8cedcd24ae9d1a87e17d737317802340e12a5574",
+      "13daaf9ef5a81defb03fcffd9d14c646b3ef90b5a9f0d4476c5cfe877bbce5e9",
+      "db2057397b37b0bfa6590173004227a10ba7b307af5ff530d4a8ed0f602bd2e2",
+      "661aac8ebc43c2c354e759a9520fc4d9cd8a51728108a83852738781b51d5523",
+      "92a174714cee30c3ec65e105c69f74af5ccb0c0fea1a50488bee12230e7ba8fc",
+      "95ee6c98ff991737c1a45af407b759d63c93894373b1dd0a8690fdb3534f64fb"
+    ],
+    "repeatSeeks": [
+      36,
+      12,
+      0
+    ]
+  },
+  "group": {
+    "poses": {
+      "0": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      },
+      "1": {
+        "visibleContribution": 94199,
+        "outsideFill": 879,
+        "newOutsideFill": 744,
+        "overTransparent": 0,
+        "overPartial": 879,
+        "beyondPixelFringe": 0
+      },
+      "2": {
+        "visibleContribution": 94275,
+        "outsideFill": 852,
+        "newOutsideFill": 757,
+        "overTransparent": 0,
+        "overPartial": 852,
+        "beyondPixelFringe": 0
+      },
+      "3": {
+        "visibleContribution": 94388,
+        "outsideFill": 879,
+        "newOutsideFill": 803,
+        "overTransparent": 0,
+        "overPartial": 879,
+        "beyondPixelFringe": 0
+      },
+      "4": {
+        "visibleContribution": 94479,
+        "outsideFill": 877,
+        "newOutsideFill": 807,
+        "overTransparent": 0,
+        "overPartial": 877,
+        "beyondPixelFringe": 0
+      },
+      "5": {
+        "visibleContribution": 94538,
+        "outsideFill": 903,
+        "newOutsideFill": 830,
+        "overTransparent": 1,
+        "overPartial": 902,
+        "beyondPixelFringe": 0
+      },
+      "6": {
+        "visibleContribution": 94624,
+        "outsideFill": 896,
+        "newOutsideFill": 827,
+        "overTransparent": 0,
+        "overPartial": 896,
+        "beyondPixelFringe": 0
+      },
+      "7": {
+        "visibleContribution": 94729,
+        "outsideFill": 849,
+        "newOutsideFill": 783,
+        "overTransparent": 0,
+        "overPartial": 849,
+        "beyondPixelFringe": 0
+      },
+      "8": {
+        "visibleContribution": 94778,
+        "outsideFill": 885,
+        "newOutsideFill": 821,
+        "overTransparent": 0,
+        "overPartial": 885,
+        "beyondPixelFringe": 0
+      },
+      "9": {
+        "visibleContribution": 94890,
+        "outsideFill": 881,
+        "newOutsideFill": 817,
+        "overTransparent": 0,
+        "overPartial": 881,
+        "beyondPixelFringe": 0
+      },
+      "10": {
+        "visibleContribution": 94949,
+        "outsideFill": 896,
+        "newOutsideFill": 833,
+        "overTransparent": 0,
+        "overPartial": 896,
+        "beyondPixelFringe": 0
+      },
+      "11": {
+        "visibleContribution": 95009,
+        "outsideFill": 901,
+        "newOutsideFill": 833,
+        "overTransparent": 0,
+        "overPartial": 901,
+        "beyondPixelFringe": 0
+      },
+      "12": {
+        "visibleContribution": 95094,
+        "outsideFill": 908,
+        "newOutsideFill": 844,
+        "overTransparent": 0,
+        "overPartial": 908,
+        "beyondPixelFringe": 0
+      },
+      "13": {
+        "visibleContribution": 95009,
+        "outsideFill": 901,
+        "newOutsideFill": 833,
+        "overTransparent": 0,
+        "overPartial": 901,
+        "beyondPixelFringe": 0
+      },
+      "14": {
+        "visibleContribution": 94949,
+        "outsideFill": 896,
+        "newOutsideFill": 833,
+        "overTransparent": 0,
+        "overPartial": 896,
+        "beyondPixelFringe": 0
+      },
+      "15": {
+        "visibleContribution": 94890,
+        "outsideFill": 881,
+        "newOutsideFill": 817,
+        "overTransparent": 0,
+        "overPartial": 881,
+        "beyondPixelFringe": 0
+      },
+      "16": {
+        "visibleContribution": 94778,
+        "outsideFill": 885,
+        "newOutsideFill": 821,
+        "overTransparent": 0,
+        "overPartial": 885,
+        "beyondPixelFringe": 0
+      },
+      "17": {
+        "visibleContribution": 94729,
+        "outsideFill": 849,
+        "newOutsideFill": 783,
+        "overTransparent": 0,
+        "overPartial": 849,
+        "beyondPixelFringe": 0
+      },
+      "18": {
+        "visibleContribution": 94624,
+        "outsideFill": 896,
+        "newOutsideFill": 827,
+        "overTransparent": 0,
+        "overPartial": 896,
+        "beyondPixelFringe": 0
+      },
+      "19": {
+        "visibleContribution": 94538,
+        "outsideFill": 903,
+        "newOutsideFill": 830,
+        "overTransparent": 1,
+        "overPartial": 902,
+        "beyondPixelFringe": 0
+      },
+      "20": {
+        "visibleContribution": 94479,
+        "outsideFill": 877,
+        "newOutsideFill": 807,
+        "overTransparent": 0,
+        "overPartial": 877,
+        "beyondPixelFringe": 0
+      },
+      "21": {
+        "visibleContribution": 94388,
+        "outsideFill": 879,
+        "newOutsideFill": 803,
+        "overTransparent": 0,
+        "overPartial": 879,
+        "beyondPixelFringe": 0
+      },
+      "22": {
+        "visibleContribution": 94275,
+        "outsideFill": 852,
+        "newOutsideFill": 757,
+        "overTransparent": 0,
+        "overPartial": 852,
+        "beyondPixelFringe": 0
+      },
+      "23": {
+        "visibleContribution": 94199,
+        "outsideFill": 879,
+        "newOutsideFill": 744,
+        "overTransparent": 0,
+        "overPartial": 879,
+        "beyondPixelFringe": 0
+      },
+      "24": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      },
+      "25": {
+        "visibleContribution": 94057,
+        "outsideFill": 877,
+        "newOutsideFill": 755,
+        "overTransparent": 0,
+        "overPartial": 877,
+        "beyondPixelFringe": 0
+      },
+      "26": {
+        "visibleContribution": 93949,
+        "outsideFill": 838,
+        "newOutsideFill": 760,
+        "overTransparent": 0,
+        "overPartial": 838,
+        "beyondPixelFringe": 0
+      },
+      "27": {
+        "visibleContribution": 93863,
+        "outsideFill": 860,
+        "newOutsideFill": 790,
+        "overTransparent": 0,
+        "overPartial": 860,
+        "beyondPixelFringe": 0
+      },
+      "28": {
+        "visibleContribution": 93807,
+        "outsideFill": 847,
+        "newOutsideFill": 782,
+        "overTransparent": 0,
+        "overPartial": 847,
+        "beyondPixelFringe": 0
+      },
+      "29": {
+        "visibleContribution": 93740,
+        "outsideFill": 859,
+        "newOutsideFill": 797,
+        "overTransparent": 0,
+        "overPartial": 859,
+        "beyondPixelFringe": 0
+      },
+      "30": {
+        "visibleContribution": 93733,
+        "outsideFill": 898,
+        "newOutsideFill": 844,
+        "overTransparent": 0,
+        "overPartial": 898,
+        "beyondPixelFringe": 0
+      },
+      "31": {
+        "visibleContribution": 93598,
+        "outsideFill": 848,
+        "newOutsideFill": 793,
+        "overTransparent": 0,
+        "overPartial": 848,
+        "beyondPixelFringe": 0
+      },
+      "32": {
+        "visibleContribution": 93582,
+        "outsideFill": 881,
+        "newOutsideFill": 830,
+        "overTransparent": 0,
+        "overPartial": 881,
+        "beyondPixelFringe": 0
+      },
+      "33": {
+        "visibleContribution": 93562,
+        "outsideFill": 863,
+        "newOutsideFill": 811,
+        "overTransparent": 0,
+        "overPartial": 863,
+        "beyondPixelFringe": 0
+      },
+      "34": {
+        "visibleContribution": 93560,
+        "outsideFill": 899,
+        "newOutsideFill": 849,
+        "overTransparent": 0,
+        "overPartial": 899,
+        "beyondPixelFringe": 0
+      },
+      "35": {
+        "visibleContribution": 93510,
+        "outsideFill": 895,
+        "newOutsideFill": 844,
+        "overTransparent": 0,
+        "overPartial": 895,
+        "beyondPixelFringe": 0
+      },
+      "36": {
+        "visibleContribution": 93463,
+        "outsideFill": 880,
+        "newOutsideFill": 828,
+        "overTransparent": 0,
+        "overPartial": 880,
+        "beyondPixelFringe": 0
+      },
+      "37": {
+        "visibleContribution": 93510,
+        "outsideFill": 895,
+        "newOutsideFill": 844,
+        "overTransparent": 0,
+        "overPartial": 895,
+        "beyondPixelFringe": 0
+      },
+      "38": {
+        "visibleContribution": 93560,
+        "outsideFill": 899,
+        "newOutsideFill": 849,
+        "overTransparent": 0,
+        "overPartial": 899,
+        "beyondPixelFringe": 0
+      },
+      "39": {
+        "visibleContribution": 93562,
+        "outsideFill": 863,
+        "newOutsideFill": 811,
+        "overTransparent": 0,
+        "overPartial": 863,
+        "beyondPixelFringe": 0
+      },
+      "40": {
+        "visibleContribution": 93582,
+        "outsideFill": 881,
+        "newOutsideFill": 830,
+        "overTransparent": 0,
+        "overPartial": 881,
+        "beyondPixelFringe": 0
+      },
+      "41": {
+        "visibleContribution": 93598,
+        "outsideFill": 848,
+        "newOutsideFill": 793,
+        "overTransparent": 0,
+        "overPartial": 848,
+        "beyondPixelFringe": 0
+      },
+      "42": {
+        "visibleContribution": 93733,
+        "outsideFill": 898,
+        "newOutsideFill": 844,
+        "overTransparent": 0,
+        "overPartial": 898,
+        "beyondPixelFringe": 0
+      },
+      "43": {
+        "visibleContribution": 93740,
+        "outsideFill": 859,
+        "newOutsideFill": 797,
+        "overTransparent": 0,
+        "overPartial": 859,
+        "beyondPixelFringe": 0
+      },
+      "44": {
+        "visibleContribution": 93807,
+        "outsideFill": 847,
+        "newOutsideFill": 782,
+        "overTransparent": 0,
+        "overPartial": 847,
+        "beyondPixelFringe": 0
+      },
+      "45": {
+        "visibleContribution": 93863,
+        "outsideFill": 860,
+        "newOutsideFill": 790,
+        "overTransparent": 0,
+        "overPartial": 860,
+        "beyondPixelFringe": 0
+      },
+      "46": {
+        "visibleContribution": 93949,
+        "outsideFill": 838,
+        "newOutsideFill": 760,
+        "overTransparent": 0,
+        "overPartial": 838,
+        "beyondPixelFringe": 0
+      },
+      "47": {
+        "visibleContribution": 94057,
+        "outsideFill": 877,
+        "newOutsideFill": 755,
+        "overTransparent": 0,
+        "overPartial": 877,
+        "beyondPixelFringe": 0
+      },
+      "48": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0,
+        "overTransparent": 0,
+        "overPartial": 969,
+        "beyondPixelFringe": 0
+      }
+    },
+    "frameSha256": [
+      "130387c88e2a351e948b0147d48beb8f122b32689d01407ecb6ac167586d5bb1",
+      "5efe10645ce57861d51a5c0fdef1485793360fa9b609b011bb2ca65e6493db8b",
+      "9c70a861141078dede3d4188b0b08df3a01f8023614aad5594c82f0e45a0d4c5",
+      "0a0643ecab8dde754ee8233121cfc4239246de979634f542a98cf478616d429d",
+      "6590f298f768cabcb289ae62750c39bc2dee4ac58f7fbfb57f36b6e5a63b300f",
+      "9745a85962bc68af0db20aae0f38fc154116b1267aac42f49b04679b044f58ea",
+      "26949750983eec458d18439ce1368849a86c628d638c79770c6b9497e0facb03",
+      "d080a9baeca257989d127b12cb10014ae6c6b6053028e9e4b599692d979b92f7",
+      "7cefa35746bbe1cc1d72345ba787f3622172dcfad08c839f98c4d8354f631e36",
+      "48416236a6dc5a88298b4c7708dbaa911e2830e14997dcd7139341771b083017",
+      "ebbae7eb52dca64f11f0e33de25c1dbbd185c6777f9d098aeba1ed3f64b8f6bb",
+      "7113d531fd1eb0d38ea300b7503d6d3a57153198011973b7dc48ab4e19b5f782",
+      "5d42af9a165606a8677a7dc23dfe94d60e14a0893b10b3d33385052f8b578034",
+      "7113d531fd1eb0d38ea300b7503d6d3a57153198011973b7dc48ab4e19b5f782",
+      "ebbae7eb52dca64f11f0e33de25c1dbbd185c6777f9d098aeba1ed3f64b8f6bb",
+      "48416236a6dc5a88298b4c7708dbaa911e2830e14997dcd7139341771b083017",
+      "7cefa35746bbe1cc1d72345ba787f3622172dcfad08c839f98c4d8354f631e36",
+      "d080a9baeca257989d127b12cb10014ae6c6b6053028e9e4b599692d979b92f7",
+      "26949750983eec458d18439ce1368849a86c628d638c79770c6b9497e0facb03",
+      "9745a85962bc68af0db20aae0f38fc154116b1267aac42f49b04679b044f58ea",
+      "6590f298f768cabcb289ae62750c39bc2dee4ac58f7fbfb57f36b6e5a63b300f",
+      "0a0643ecab8dde754ee8233121cfc4239246de979634f542a98cf478616d429d",
+      "9c70a861141078dede3d4188b0b08df3a01f8023614aad5594c82f0e45a0d4c5",
+      "5efe10645ce57861d51a5c0fdef1485793360fa9b609b011bb2ca65e6493db8b",
+      "130387c88e2a351e948b0147d48beb8f122b32689d01407ecb6ac167586d5bb1",
+      "e9cccd531c1ef3764197cf43ac3529f95a7300a3c4b9318d03de305eb28d1ccd",
+      "9962a5f00d8a27aa121fb59a45d0ce80284c989d9d71e58ea4bbb9f5c4a71174",
+      "89fb05dd2a6b92e93eace2c8df412cdb67a490bacbe72bcd6f893121f5e8fa3b",
+      "8aadfd30d9a1db39af78c034271d3452758f67d6c1a71aa7e41a3c8ee2d3df7d",
+      "9bdc6b4982ba34bcceab7cd080ddb5cef2a752d376017c93aea1be81768c96dc",
+      "3173191816a8006ab8cf9ad0f33b4dfd243ad19ad2ffdbce29f0004d693a4c5d",
+      "2e6ea853c11ff4dd06fa4a1edcee3af8f65578b3178c54690a1811f4ad6aa095",
+      "0fea97abca8ecede9c7d93545fddf71fab72dbd0e14dff8dc9e4b411227c7984",
+      "f3945441378282e76e592db90e572690b11e6366982161fe59e57a91e73bf898",
+      "04a09be067f1d487d4362ec92c5baf4d07ad479351d651865e576f60f2ab5838",
+      "b1fcf442e7a6b6f7153784e1377f5ceccb03e79896c03a98b8f77b36b9e5d418",
+      "25cd5eb866235628ec062df3771bcf94b5be5246b44cbf5271b0e48ed69402a3",
+      "b1fcf442e7a6b6f7153784e1377f5ceccb03e79896c03a98b8f77b36b9e5d418",
+      "04a09be067f1d487d4362ec92c5baf4d07ad479351d651865e576f60f2ab5838",
+      "f3945441378282e76e592db90e572690b11e6366982161fe59e57a91e73bf898",
+      "0fea97abca8ecede9c7d93545fddf71fab72dbd0e14dff8dc9e4b411227c7984",
+      "2e6ea853c11ff4dd06fa4a1edcee3af8f65578b3178c54690a1811f4ad6aa095",
+      "3173191816a8006ab8cf9ad0f33b4dfd243ad19ad2ffdbce29f0004d693a4c5d",
+      "9bdc6b4982ba34bcceab7cd080ddb5cef2a752d376017c93aea1be81768c96dc",
+      "8aadfd30d9a1db39af78c034271d3452758f67d6c1a71aa7e41a3c8ee2d3df7d",
+      "89fb05dd2a6b92e93eace2c8df412cdb67a490bacbe72bcd6f893121f5e8fa3b",
+      "9962a5f00d8a27aa121fb59a45d0ce80284c989d9d71e58ea4bbb9f5c4a71174",
+      "e9cccd531c1ef3764197cf43ac3529f95a7300a3c4b9318d03de305eb28d1ccd",
+      "130387c88e2a351e948b0147d48beb8f122b32689d01407ecb6ac167586d5bb1"
+    ],
+    "repeatSeeks": [
+      36,
+      12,
+      0
+    ]
+  },
+  "neutral": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  },
+  "reopenedRecolor": {
+    "0": {
+      "max": 96,
+      "over2": 97255,
+      "over8": 96850,
+      "mean": 12.24673943329904
+    },
+    "12": {
+      "max": 96,
+      "over2": 98165,
+      "over8": 97743,
+      "mean": 12.361837169924554
+    },
+    "36": {
+      "max": 96,
+      "over2": 96534,
+      "over8": 96152,
+      "mean": 12.160562146347736
+    }
+  }
+}

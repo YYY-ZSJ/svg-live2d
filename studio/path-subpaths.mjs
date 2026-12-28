@@ -9,7 +9,9 @@ const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function contourMoves(d){return pathSegments(d,{sourceCommands:true}).filter(s=>s.type==='M');}
 function carry(d,move,pen,stop){
   if(move.command==='M'||equal(move.from,pen))return d.slice(move.sourceStart,stop);
-  return 'm'+move.end.map((n,i)=>n-pen[i]).join(' ')+d.slice(move.sourceEnd,stop);
+  const tail=d.slice(move.sourceEnd,stop);
+  // A rewritten integer can absorb the decimal point of the next implicit line.
+  return 'm'+move.end.map((n,i)=>n-pen[i]).join(' ')+(tail.startsWith('.')?' ':'')+tail;
 }
 export function standaloneSourceContours(d){
   const moves=contourMoves(d);
@@ -24,7 +26,7 @@ export function separateSourceContour(d,index){
   return {selected,remaining,count:moves.length};
 }
 
-function subpaths(segments){
+export function subpaths(segments){
   const parts=[];
   for(let i=0;i<segments.length;){
     const first=segments[i],explicit=first.type==='M',edgesStart=explicit?i+1:i;

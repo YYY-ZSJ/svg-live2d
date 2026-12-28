@@ -1,3 +1,5 @@
+import {passiveSvgIssue} from './svg-dom.mjs';
+export {passiveSvgIssue} from './svg-dom.mjs';
 import {shapeTags} from './vector-objects.mjs';
 import {sourceResourceUses} from './release-resources.mjs';
 import {inspectSourceCss} from './vector-css-audit.mjs';
@@ -8,14 +10,19 @@ const passive=new Set(['a','switch','symbol','marker','view','textPath','filter'
 const timing=new Set(['animate','animateMotion','animateTransform','set','mpath']);
 const metadata=new Set(['metadata','title','desc','namedview']);
 
-export function passiveSvgIssue(tag,attrs){
-  if(['script','foreignobject','iframe'].includes(tag.toLowerCase()))return '含主动或嵌入内容 '+tag;
-  for(const [k,v] of Object.entries(attrs)){
-    if(/^on/i.test(k))return '含事件属性 '+k;
-    if(k.split(':').at(-1)==='href'&&/^\s*javascript:/i.test(v))return '含主动链接 '+k;
-  }
-  return null;
+function size(attrs,name,defaultPx) {
+  const match=/^([\d.]+)(px|in|mm|cm|pt|pc)?$/.exec(attrs[name]?.trim()??String(defaultPx));
+  if(!match)throw Error('相对画幅需要 SVG viewBox');
+  const scale={'':1,px:1,in:96,mm:96/25.4,cm:96/2.54,pt:96/72,pc:16};
+  return Number(match[1])*scale[match[2]??''];
 }
+
+export function svgCanvas(attrs){
+  const view=attrs.viewBox!=null?attrs.viewBox.trim().split(/[\s,]+/).map(Number):[0,0,size(attrs,'width',300),size(attrs,'height',150)];
+  if(view.length!==4||!view.every(Number.isFinite)||Math.min(...view.slice(2))<=0)throw Error('SVG 画幅无效');
+  return view;
+}
+
 export function svgSupport(model) {
   const issues=[],ids=new Set(),links=[],styles=[],locations=new Map(),seen=new Set();
   function add(at,code,behavior,message,details={}){

@@ -1,0 +1,10 @@
+{
+  "revision":2,
+  "ops":[
+    {"op":"project.set","title":"巡夜猫 · 听风"},
+    {"op":"attr","id":"native-path-1","name":"d","value":"M70 141l4 14 13 4-13 4-4 13-4-13-13-4 13-4z M452 311l6 20 18 5-18 5-6 19-5-19-19-5 19-5z M379 40l2 8 8 2-8 2-2 8-3-8-7-2 7-2z"},
+    {"op":"motion-clip","id":"lookL","label":"左耳","duration":0.84,"tracks":{"yaw":[[0,-0.39]],"roll":[[0,-8.5]]},"mix":{"fadeIn":0.23,"fadeOut":0.48,"loop":false,"channels":{"yaw":{"mode":"override","origin":0,"gain":1},"roll":{"mode":"override","origin":0,"gain":1}}}},
+    {"op":"motion-clip","id":"lookR","label":"右耳","duration":0.84,"tracks":{"yaw":[[0,0.39]],"roll":[[0,8.5]]},"mix":{"fadeIn":0.23,"fadeOut":0.48,"loop":false,"channels":{"yaw":{"mode":"override","origin":0,"gain":1},"roll":{"mode":"override","origin":0,"gain":1}}}},
+    {"op":"motion-clip","id":"greet","label":"问好","duration":0.74,"tracks":{"blink":[[0,0,"smooth"],[0.1,1],[0.14,1,"smooth"],[0.24,0]],"open":[[0,0,"smooth"],[0.1,0.17,"smooth"],[0.25,0.84,"smooth"],[0.46,0.12]],"pitch":[[0,0.24]]},"events":[{"id":"hello","time":0.25,"name":"你好呀"}],"mix":{"fadeIn":0.08,"fadeOut":0.28,"loop":false,"channels":{"blink":{"mode":"override","origin":0,"gain":1},"open":{"mode":"override","origin":0,"gain":1},"pitch":{"mode":"override","origin":0,"gain":1,"fadeIn":0.18}}}}
+  ]
+}

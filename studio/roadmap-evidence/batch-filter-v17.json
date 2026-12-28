@@ -1,0 +1,162 @@
+{
+  "snapshot": "a894320",
+  "test": "test_batch_browser.py",
+  "browser": "Chrome / WebGL 2, --software 未指定",
+  "module": "batch-webgl.mjs",
+  "version": [
+    {
+      "taps": 4,
+      "sha256": "df2507fb5ccb7a28a7b278e0d8ceb5a026365da3decefe880695954ca90119c9",
+      "filter": "#ifdef FILTER_MIP\n  vec2 dx=dFdx(unshifted),dy=dFdy(unshifted);\n#ifdef SHARED_EYES\n  if(uv.x<0.)return globeColor(uv,dx*.5,dy*.5,int(sliceIndex));\n#elif defined(EYES)\n  if(uv.x<0.)return textureGrad(overlay,vec3(abs(uv),sliceIndex),dx*.5,dy*.5);\n#endif\n#ifdef SOLID_FILL\n  if(all(lessThan(abs(uv-solidBounds.xy),solidBounds.zw)))return vec4(solidColor,1.);\n#endif\n  vec2 size=vec2(textureSize(sheet,0));\n  float span=max(length(size*dx),length(size*dy));\n  float small=smoothstep(1.8,2.6,span);\n  const float lastTap=${maxTapSpan}.;\n  float scale=mix(.5,1./3.,small*(1.-smoothstep(lastTap,16.,span)));\n  // All taps have identical isotropic derivatives. Compute their LOD once.\n  float lod=log2(max(1.,span*scale));\n  if(span<=1.8||span>=lastTap)return textureLod(sheet,uv,lod);\n  float w=small*(1.-smoothstep(8.,lastTap,span));\n  vec2 a=w*(.125*dx+.375*dy),b=w*(.375*dx-.125*dy);\n  return .25*(textureLod(sheet,uv-a,lod)+textureLod(sheet,uv+a,lod)\n             +textureLod(sheet,uv-b,lod)+textureLod(sheet,uv+b,lod));"
+    },
+    {
+      "taps": 8,
+      "sha256": "3801a4c312f6c8e7ea82ec89046d86b759df1bce7b050e89cac680eb44d26776",
+      "filter": "#ifdef FILTER_MIP\n  vec2 dx=dFdx(unshifted),dy=dFdy(unshifted);\n#ifdef SHARED_EYES\n  if(uv.x<0.)return globeColor(uv,dx*.5,dy*.5,int(sliceIndex));\n#elif defined(EYES)\n  if(uv.x<0.)return textureGrad(overlay,vec3(abs(uv),sliceIndex),dx*.5,dy*.5);\n#endif\n#ifdef SOLID_FILL\n  if(all(lessThan(abs(uv-solidBounds.xy),solidBounds.zw)))return vec4(solidColor,1.);\n#endif\n  vec2 size=vec2(textureSize(sheet,0));\n  float span=max(length(size*dx),length(size*dy));\n  float small=smoothstep(1.8,2.6,span);\n  const float lastTap=${maxTapSpan}.;\n  float scale=mix(.5,1./3.,small*(1.-smoothstep(lastTap,16.,span)));\n  // All taps have identical isotropic derivatives. Compute their LOD once.\n  float lod=log2(max(1.,span*scale));\n  if(span<=1.8||span>=lastTap)return textureLod(sheet,uv,lod);\n  float w=small*(1.-smoothstep(8.,lastTap,span));\n  vec2 a=w*(.125*dx+.375*dy),b=w*(.375*dx-.125*dy);\n  vec2 c=w*(.125*dx-.375*dy),d=w*(.375*dx+.125*dy);\n  return .125*(textureLod(sheet,uv-a,lod)+textureLod(sheet,uv+a,lod)\n             +textureLod(sheet,uv-b,lod)+textureLod(sheet,uv+b,lod)\n             +textureLod(sheet,uv-c,lod)+textureLod(sheet,uv+c,lod)\n             +textureLod(sheet,uv-d,lod)+textureLod(sheet,uv+d,lod));"
+    }
+  ],
+  "method": "在同一提交的两个干净目录中，只替换 paintSample() 的 FILTER_MIP 分支。每次运行 python -B -X utf8 test_batch_browser.py 比对.json。按样本、实例数、时刻顺序配对，绘制统计与命中数逐组相同。每帧与同版 SVG DOM 对照。以 0 至 255 的预乘 RGBA 计算 MAE，strong 统计任意通道绝对差超过 48 的像素比例，alpha 前缀只比较透明度。每帧等权。delta 是八点减四点。",
+  "limits": {
+    "mae": 2,
+    "strong": 0.025,
+    "alphaStrong": 0.01
+  },
+  "groups": 55,
+  "frames": 431,
+  "groups30": 18,
+  "summary": {
+    "mae": {
+      "mean": [
+        0.3587061883,
+        0.3527873607
+      ],
+      "max": [
+        1.4697405478,
+        1.4240962577
+      ],
+      "better": 196,
+      "same": 200,
+      "worse": 35,
+      "delta": [
+        -0.0541502701,
+        0.0000289352
+      ]
+    },
+    "strong": {
+      "mean": [
+        0.0023568838,
+        0.0022228958
+      ],
+      "max": [
+        0.0131385031,
+        0.0119830247
+      ],
+      "better": 132,
+      "same": 294,
+      "worse": 5,
+      "delta": [
+        -0.0021604938,
+        0.000003858
+      ]
+    },
+    "alphaMAE": {
+      "mean": [
+        0.3354602888,
+        0.3309649291
+      ],
+      "max": [
+        0.9798726852,
+        0.9586902006
+      ],
+      "better": 145,
+      "same": 249,
+      "worse": 37,
+      "delta": [
+        -0.0538001543,
+        0.0004822531
+      ]
+    },
+    "alphaStrong": {
+      "mean": [
+        0.0014754819,
+        0.0014026404
+      ],
+      "max": [
+        0.0067476852,
+        0.006564429
+      ],
+      "better": 121,
+      "same": 306,
+      "worse": 4,
+      "delta": [
+        -0.0008603395,
+        0.000003858
+      ]
+    }
+  },
+  "columns": [
+    "fixture",
+    "count",
+    "frames",
+    "mean4",
+    "mean8",
+    "maxDelta"
+  ],
+  "rows": [
+    ["banner",1,9,0.2739175026,0.2739175026,0],
+    ["banner",30,9,1.4641114755,1.4192611347,-0.0428178048],
+    ["sleeve",1,6,0.099309494,0.0993094136,0],
+    ["sleeve",30,6,0.9453804977,0.9349923643,-0.0100945216],
+    ["projection",1,7,0.0988117284,0.0988115217,0],
+    ["projection",10,7,0.4477619323,0.4402474647,-0.0070997299],
+    ["elbow",1,6,0.1429856289,0.1428521251,0],
+    ["elbow",30,6,0.729237799,0.7044318255,-0.0247853974],
+    ["garb",1,7,0.1523882551,0.1523890818,0.0000028935],
+    ["garb",30,7,0.7952792934,0.7522273892,-0.0410633681],
+    ["river",1,7,0.3245343502,0.3245343502,0],
+    ["flip",1,7,0.0603419174,0.0600236304,0.0000048225],
+    ["avatar",1,4,0.182436222,0.1824207899,0],
+    ["strike",1,7,0.1382712605,0.1382716738,0.0000028935],
+    ["cape",1,7,0.151804591,0.151804591,0],
+    ["hair",1,7,0.1876483273,0.1876484651,0.0000110918],
+    ["face",1,7,0.2086754575,0.2086743552,0.0000212191],
+    ["veil",1,6,0.2114740869,0.2114609053,0.0000135031],
+    ["veil",10,6,0.6124908372,0.5956139082,-0.0161332948],
+    ["veil",30,6,0.9287430877,0.8924345743,-0.0357971644],
+    ["window",1,7,0.0689196842,0.0689196842,0],
+    ["window",30,7,0.3133831432,0.3127597277,-0.0005984761],
+    ["gate",1,4,0.1687975019,0.1687975019,0],
+    ["resource",1,11,0.1199863873,0.1199863873,0],
+    ["resource",1,11,0.1120720223,0.1120720223,0],
+    ["resource",30,11,0.5716934975,0.5717012135,0.000007716],
+    ["cut",1,4,0.0303976177,0.0303976177,0],
+    ["cut",4,4,0.0577747637,0.0577901958,0.0000154321],
+    ["cut",30,4,0.1735042921,0.1735332272,0.0000289352],
+    ["slash",1,7,0.1521198468,0.1521198468,0],
+    ["collar",1,8,0.1965766059,0.1965746166,0.000001929],
+    ["step",1,9,0.198051376,0.19805293,0.0000115741],
+    ["dial",1,8,0.2881621335,0.2881621335,0],
+    ["grip",1,8,0.1313867187,0.1313849706,0],
+    ["watch",1,8,0.1461610846,0.1461610846,0],
+    ["watch",30,8,0.7338664038,0.6927787423,-0.03519049],
+    ["game",1,6,0.1481021734,0.1481021734,0],
+    ["flower",1,6,0.1793093332,0.1793093332,0],
+    ["flower",30,6,0.9029876382,0.8492007459,-0.0534765625],
+    ["shade",1,6,0.1568117445,0.1552567194,-0.0015118634],
+    ["shade",30,6,0.5376551247,0.5376551247,0],
+    ["eyes",1,17,0.1493131014,0.1489168596,0],
+    ["eyes",30,17,0.6141771911,0.6102961034,-0.0036810378],
+    ["tone",1,7,0.1309174521,0.1309174521,0],
+    ["tone",30,7,0.3638862709,0.3632930308,-0.0005647184],
+    ["ink",1,7,0.1243340774,0.1243340774,0],
+    ["ink",30,7,0.397959725,0.397346988,-0.0005897955],
+    ["trails",1,7,0.0726002397,0.0726002397,0],
+    ["trails",30,7,0.1692267416,0.156997699,-0.0113758681],
+    ["warped",1,7,0.0549492256,0.0549492256,0],
+    ["warped",30,7,0.1785883763,0.178327753,-0.0002242477],
+    ["ratio",1,7,0.0829605517,0.0829605517,0],
+    ["ratio",30,7,0.2204447751,0.2202935543,0.0000024113],
+    ["turn",1,22,0.2793494406,0.2788961884,9.645e-7],
+    ["turn",30,22,1.2251322689,1.2062474791,-0.0183328511]
+  ]
+}

@@ -36,22 +36,39 @@ INSTALL = """async id=>{
   return {p:[closest.p.x,closest.p.y],index:closest.i,edited:[closest.p.x+.08*w,closest.p.y+.065*h]};
 }"""
 
-# Apply each SVG <use>'s real screen CTM and retain the instance whose rendered mask owns it.
-# This uses neither Studio's inverse material map nor its reported/edited handle position.
+# Resolve subpixel endpoints in the rest cage, then use the actual instance CTM.
+# A quantized clip owns a device-pixel centre, not all mathematical points in that pixel.
+# Check that the pixel under this endpoint has exactly one owner as well.
 PAINTED = """([id,xy,owner=id])=>{
   const svg=document.querySelector('#drawing svg'),node=svg.getElementById(id);
-  let local=new DOMPoint(...xy);
+  let local=new DOMPoint(...xy),material;
   for(let el=node;el;el=el.parentElement){
+    if(el.id===owner)material=local;
     const own=getComputedStyle(el).transform;
     if(own!=='none')local=local.matrixTransform(new DOMMatrix(own));
     if(el.id===owner)break;
   }
-  for(const piece of svg.querySelectorAll('[data-model-triangle="'+owner+'"]')){
-    const p=local.matrixTransform(piece.querySelector('use').getScreenCTM());
-    const mask=svg.getElementById(piece.getAttribute('mask').slice(5,-1));
-    if(mask.firstElementChild.isPointInFill(p.matrixTransform(piece.getScreenCTM().inverse())))return [p.x,p.y];
-  }
-  throw Error('No painted source triangle at '+xy);
+  const mesh=studio.snapshot().rig.skins.find(s=>s.target===owner).mesh;
+  const pieces=[...svg.querySelectorAll('[data-model-triangle="'+owner+'"]')];
+  const index=mesh.triangles.findIndex(face=>{
+    const sides=face.map((id,i)=>{
+      const [x,y]=mesh.vertices[id],[u,v]=mesh.vertices[face[(i+1)%3]];
+      return (u-x)*(material.y-y)-(v-y)*(material.x-x);
+    });
+    return sides.every(v=>v>=0)||sides.every(v=>v<=0);
+  });
+  if(index<0||pieces.length!==mesh.triangles.length)throw Error('Missing material triangle at '+xy);
+  const p=local.matrixTransform(pieces[index].querySelector('use').getScreenCTM());
+  const centre=x=>(Math.floor(x*devicePixelRatio)+.5)/devicePixelRatio;
+  const pixel=new DOMPoint(centre(p.x),centre(p.y));
+  const owners=pieces.filter(piece=>{
+    const clip=svg.getElementById(piece.getAttribute('clip-path').slice(5,-1)).firstElementChild;
+    const point=pixel.matrixTransform(piece.getScreenCTM().inverse());
+    const basis=clip.transform.baseVal.numberOfItems?clip.transform.baseVal.getItem(0).matrix:null;
+    return clip.isPointInFill(basis?point.matrixTransform(basis.inverse()):point);
+  });
+  if(owners.length!==1)throw Error('Pixel ownership at '+xy+' was '+owners.length);
+  return [p.x,p.y];
 }"""
 
 

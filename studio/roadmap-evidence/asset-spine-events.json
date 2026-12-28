@@ -1,0 +1,512 @@
+{
+  "scope": "X02 · 主轴实际触发事件、重复同名命中、反向双速、低于门槛和长录制导回",
+  "run": "按 studio/examples/ai-bake-events.md 在仓库中生成独立样例并复核。测试命令以 studio 为起点。",
+  "fixture": {
+    "file": "test_interop_event_fixture.mjs",
+    "source": "cueScene()",
+    "duration": 3,
+    "original": 5,
+    "placement": "lead 正向三周，echo 局部反向双速，gate 按淡入淡出和最低权重触发，quiet 启用但权重不达门槛。",
+    "before": 1,
+    "after": 34,
+    "sameTime": {
+      "at": 0.375,
+      "integers": [
+        3,
+        7,
+        8,
+        7,
+        8,
+        7,
+        8
+      ]
+    },
+    "forwardSeam": {
+      "at": 1,
+      "integers": [
+        2,
+        1
+      ]
+    },
+    "reverseSeam": {
+      "at": 0.5625,
+      "integers": [
+        9,
+        1,
+        2,
+        9
+      ]
+    },
+    "end": {
+      "at": 3,
+      "integers": [
+        2
+      ]
+    }
+  },
+  "outputSha256": {
+    "cue.json": "17d807744786350b82ec28af462b8166d4e0fd73466e2d41e6448718c1347819",
+    "take.spine.json": "23dbd070b44ff2ec35c88b7c2eab47fcbae7abd0ae7fdbf445fd883d52e6ad55",
+    "replay.json": "43ce9f7425816f093cbe86a5f00e41b7426732ff14cff53fd8cb689cebac17b5"
+  },
+  "tests": [
+    {
+      "cmd": "node --test --test-concurrency=1 test_interop*.mjs test_bake*.mjs test_ai_weights*.mjs test_motion*.mjs test_spine*.mjs test_parameter*.mjs test_skeleton_path.mjs test_ik_keys.mjs",
+      "passed": 186,
+      "failed": 0
+    },
+    {
+      "cmd": "python -B -X utf8 -m unittest -v test_interop_asset_cli",
+      "passed": 13,
+      "failed": 0
+    }
+  ],
+  "native": {
+    "test": "test_interop_asset_spine_events.mjs",
+    "runtime": "Studio createInstance，初始 0 秒后以每步 1/16 秒推进到 6 秒，包含第三周期入口",
+    "callbacks": 69,
+    "mismatch": 0,
+    "edit": "同帧第 5 个 hit 的整数改为 44，导回后仍为 44，原命名片段不变，撤销后再次逐步核对，重做后仍为 44"
+  },
+  "history": {
+    "test": "test_interop_event_import.mjs",
+    "method": "相同 JSON 载荷。旧命令逐键录入，新命令在原生事务中一次记录整轨。分别按紧凑 UTF-8 统计工程及撤销历史字节，8192 键仅跑整轨路径。",
+    "sizes": [
+      {
+        "count": 60,
+        "input": 3285,
+        "studio": 25670,
+        "history": 12879,
+        "before": 384681,
+        "beforeHistory": 371890
+      },
+      {
+        "count": 120,
+        "input": 6484,
+        "studio": 49822,
+        "history": 24955,
+        "before": 1488509,
+        "beforeHistory": 1463642
+      },
+      {
+        "count": 240,
+        "input": 12963,
+        "studio": 98774,
+        "history": 49431,
+        "before": 5893461,
+        "beforeHistory": 5844118
+      },
+      {
+        "count": 8192,
+        "input": 462428,
+        "studio": 3452186,
+        "history": 1726137
+      }
+    ]
+  },
+  "repeated": {
+    "test": "test_interop_event_clock.mjs",
+    "method": "把同一秒末尾的单事件排到 8192 周，导回后逐次核对时间与整数载荷。",
+    "hits": 8192,
+    "losses": [
+      "主轴 8192 个事件键重新编号，片段来源、层与播放方向仍在原工程中",
+      "tap/fx 的原生事件键 ID 在导回时重新生成"
+    ],
+    "bytes": 408729,
+    "reopened": 3237363
+  },
+  "compare": "node interop-reader-timed-events.mjs <可信的本地读取器目录>/dist/iife/spine-core.js",
+  "method": "每个独立读取器分别按原生主轴核对合成稿与回导再写出的事件。全段一次，两个周期按 120 Hz 并增加每个有效事件与相邻单精度时间。另对 0.3、0.1+0.2、0.7 的浮点时刻核对邻域。",
+  "readers": [
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890",
+      "expected": 34,
+      "withoutEvents": 1,
+      "mixed": {
+        "single": 34,
+        "original": 5,
+        "frames": 789,
+        "events": 69,
+        "simultaneous": [
+          3,
+          7,
+          8,
+          7,
+          8,
+          7,
+          8
+        ],
+        "audio": 7,
+        "mismatch": 0
+      },
+      "reopened": {
+        "single": 34,
+        "original": 5,
+        "frames": 789,
+        "events": 69,
+        "simultaneous": [
+          3,
+          7,
+          8,
+          7,
+          8,
+          7,
+          8
+        ],
+        "audio": 7,
+        "mismatch": 0
+      },
+      "fractional": {
+        "single": 37,
+        "eventSnapped": 3,
+        "eventEarlier": 1,
+        "eventMaxShift": 1.1920928966180355e-8,
+        "probes": 8,
+        "mismatch": 0
+      }
+    },
+    {
+      "name": "@esotericsoftware/spine-core",
+      "version": "4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66",
+      "expected": 34,
+      "withoutEvents": 1,
+      "mixed": {
+        "single": 34,
+        "original": 5,
+        "frames": 789,
+        "events": 69,
+        "simultaneous": [
+          3,
+          7,
+          8,
+          7,
+          8,
+          7,
+          8
+        ],
+        "audio": 7,
+        "mismatch": 0
+      },
+      "reopened": {
+        "single": 34,
+        "original": 5,
+        "frames": 789,
+        "events": 69,
+        "simultaneous": [
+          3,
+          7,
+          8,
+          7,
+          8,
+          7,
+          8
+        ],
+        "audio": 7,
+        "mismatch": 0
+      },
+      "fractional": {
+        "single": 37,
+        "eventSnapped": 3,
+        "eventEarlier": 1,
+        "eventMaxShift": 1.1920928966180355e-8,
+        "probes": 8,
+        "mismatch": 0
+      }
+    }
+  ],
+  "bake": {
+    "from": 0,
+    "to": 3,
+    "fps": 30,
+    "tolerance": 0.0002,
+    "targets": 1,
+    "keys": 65,
+    "samples": 1481,
+    "added": 0,
+    "firstError": 0.00011268997758318022,
+    "maxError": 0.00011268997758318022,
+    "checks": 5921,
+    "target": "SpineSkin.sleeve.band",
+    "time": 0.5623599886894226,
+    "snapped": 0,
+    "maxShift": 0,
+    "rawMaxError": 0.00011268997758318022,
+    "rawTime": 0.5623599886894226,
+    "rawTarget": "SpineSkin.sleeve.band",
+    "switchChecks": 81,
+    "switchMaxError": 0.000024999999619801372,
+    "unit": "local",
+    "orderSnapped": 0,
+    "orderMaxShift": 0,
+    "orderChecks": 114,
+    "orderKeys": 4,
+    "slotTargets": 2,
+    "slotKeys": 33,
+    "slotChecks": 1458,
+    "slotSnapped": 9,
+    "slotEarlier": 0,
+    "slotMaxShift": 1.1920928932873665e-7,
+    "slotSourceTime": 1.1875000000000002,
+    "slotSnappedTime": 1.1875001192092896,
+    "slotWorst": "sleeve",
+    "eventKeys": 34,
+    "eventCoincident": 19,
+    "eventSnapped": 0,
+    "eventEarlier": 0,
+    "eventMaxShift": 0,
+    "eventLayers": 3,
+    "eventSilentLayers": 1,
+    "firstSilentLayer": "quiet",
+    "clock": "float32"
+  },
+  "scopeLimit": "只核对 JSON、原生 SDK、两版本地读取器与音频路径、音量、平衡字段。未播放声音、未启动编辑器或浏览器，也没有运行时 SDK 依赖。",
+  "cost": "计 node ../../../../studio/cli.mjs asset 开头的命令、紧凑 JSON 标准输入与换行，统计标准输出与标准错误。o200k_base 仅供独立计量。夹具生成命令不计入，映射文件另列。",
+  "cli": {
+    "options": {
+      "animation": "take",
+      "bake": {
+        "events": true,
+        "slots": true,
+        "orders": true,
+        "deforms": true,
+        "tolerance": 0.0002,
+        "snapSteps": true
+      }
+    },
+    "calls": 5,
+    "records": [
+      {
+        "args": "plan-export cue.json spine --stdin events take 7 2",
+        "input": {
+          "bytes": 211,
+          "tokens": 61
+        },
+        "output": {
+          "bytes": 668,
+          "tokens": 247
+        }
+      },
+      {
+        "args": "plan-export cue.json spine --stdin issues",
+        "input": {
+          "bytes": 202,
+          "tokens": 56
+        },
+        "output": {
+          "bytes": 561,
+          "tokens": 165
+        }
+      },
+      {
+        "args": "export cue.json spine take.spine.json --stdin",
+        "input": {
+          "bytes": 206,
+          "tokens": 58
+        },
+        "output": {
+          "bytes": 1385,
+          "tokens": 470
+        }
+      },
+      {
+        "args": "import art.json take.spine.json replay.json map.json",
+        "input": {
+          "bytes": 91,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 293,
+          "tokens": 104
+        }
+      },
+      {
+        "args": "replay.json clips take",
+        "input": {
+          "bytes": 61,
+          "tokens": 14
+        },
+        "output": {
+          "bytes": 208,
+          "tokens": 64
+        }
+      }
+    ],
+    "separateMapFile": {
+      "bytes": 318,
+      "tokens": 111
+    },
+    "sameTime": {
+      "format": "spine-4.2",
+      "topic": "events",
+      "matched": 34,
+      "offset": 2,
+      "rows": [
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-3",
+          "int": 3,
+          "float": 0.375
+        },
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-7",
+          "int": 7,
+          "float": 0.875
+        },
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-8",
+          "int": 8,
+          "float": 1
+        },
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-7",
+          "int": 7,
+          "float": 0.875
+        },
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-8",
+          "int": 8,
+          "float": 1
+        },
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-7",
+          "int": 7,
+          "float": 0.875
+        },
+        {
+          "clip": "take",
+          "name": "hit",
+          "time": 0.375,
+          "value": "cue-8",
+          "int": 8,
+          "float": 1
+        }
+      ],
+      "next": 9,
+      "ready": true,
+      "bytes": 14528,
+      "issues": 4
+    },
+    "issues": {
+      "topic": "issues",
+      "matched": 4,
+      "offset": 0,
+      "rows": [
+        {
+          "issue": "单精度时钟对齐 9 次附件切换，其中提前 0 次，最大偏移 1.1920928932873665e-7 秒，槽位 sleeve"
+        },
+        {
+          "issue": "主轴 34 个事件键重新编号，片段来源、层与播放方向仍在原工程中"
+        },
+        {
+          "issue": "beat 的 5 个原生事件键 ID 在导回时重新生成，首个为 beat/up"
+        },
+        {
+          "issue": "JSON 引用外部图集，区域使用已提供的尺寸与放置数据。SVG 图片和图集文件由外部准备。"
+        }
+      ],
+      "format": "spine-4.2",
+      "ready": true,
+      "bytes": 14528,
+      "issues": 4
+    },
+    "reopened": {
+      "format": "studio",
+      "topic": "clips",
+      "matched": 1,
+      "offset": 0,
+      "rows": [
+        {
+          "id": "SpineClip.take",
+          "label": "take",
+          "duration": 3,
+          "tracks": 2,
+          "properties": 2,
+          "events": 34,
+          "orderKeys": 4,
+          "deformKeys": 65,
+          "attachmentKeys": 33
+        }
+      ]
+    },
+    "input": {
+      "bytes": 771,
+      "tokens": 210
+    },
+    "output": {
+      "bytes": 3115,
+      "tokens": 1050
+    },
+    "bytes": {
+      "cue.json": 28941,
+      "take.spine.json": 14528,
+      "replay.json": 85475
+    }
+  },
+  "failures": {
+    "missing": {
+      "at": "asset.options.bake.events",
+      "message": "主轴没有可触发的事件",
+      "hint": "请用 asset 工程 events 核对首个触发时刻、启用状态和 eventMinWeight"
+    },
+    "tail": {
+      "at": "asset.options.bake.events",
+      "message": "take 最后一键在 0.5 秒，不能保留主轴 1 秒时长",
+      "hint": "请在片尾保留真实事件或动作键，或同时合入已有的 slots、orders、deforms"
+    },
+    "strict": {
+      "at": "asset.options.bake.snapSteps",
+      "message": "事件「hit」从主轴 0.3 秒移至单精度时刻 0.30000001192092896",
+      "hint": "请先核对事件和换图的先后，可显式设 bake.snapSteps:true 预演偏移"
+    },
+    "collision": {
+      "at": "asset.options.bake.events",
+      "message": "单精度时钟会合并事件「hit」 @ 0.300000001 和事件「hit」 @ 0.300000003",
+      "hint": "请将事件错开到不同单精度时刻，或明确设置为主轴同刻事件"
+    },
+    "retainedSlot": {
+      "at": "asset.options.bake.events",
+      "message": "事件「near」 @ 0.300000001 与保留的主轴键「sleeve」 @ 0.300000003 会在单精度下合并",
+      "hint": "请错开或对齐两个时刻，或同时启用 bake.slots 核对实际切换"
+    },
+    "selectedSlot": {
+      "at": "asset.options.bake.slots",
+      "message": "槽位「sleeve」 0.300000003 秒与事件「near」 0.300000001 秒的先后在单精度下改变",
+      "hint": "请分开两个切换，或在主轴同一时刻切换"
+    },
+    "count": {
+      "at": "asset.options.bake.events",
+      "message": "事件查询超出单次 10000 个，按较短时间段查询",
+      "hint": "请缩短主轴或减少片段的循环次数"
+    },
+    "bytes": {
+      "at": "asset.options.bake.events",
+      "message": "循环事件的载荷超过文件上限",
+      "hint": "请缩短主轴或精简重复载荷"
+    }
+  },
+  "unsupportedPayload": [
+    "take/SpineEvent.0.hit 未映射事件字段 custom",
+    "take/SpineEvent.1.hit 未映射事件字段 int",
+    "take/SpineEvent.1.hit 的逐键音频路径无法覆盖同名事件定义"
+  ]
+}

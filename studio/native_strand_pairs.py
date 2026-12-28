@@ -1,5 +1,6 @@
 """Find editable open strokes at one selected front, using the current native SVG and frozen pairing rule."""
 import argparse
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
@@ -13,9 +14,52 @@ from source_stroke import measure
 from vision_evidence import hair_connection
 
 sys.path.insert(0,str(HERE/'vision'))
-from hair_links import END_CLEARANCE_PX, match_candidates
+from hair_links import END_CLEARANCE_PX, MASK_SAMPLE_STEP_PX, TANGENT_SPAN, match_candidates, tangent
 from hair_traces import Fragment
 from authored_outline_pairs import MAX_CUBIC_ERROR_PX,contours_agree,curve_samples,outline_options,resolve_outlines
+
+
+@dataclass
+class NativeFragment(Fragment):
+    brush: dict | None
+
+
+def brush_cost(first,_a,second,_b):
+    a,b=first.brush,second.brush
+    if not a or not b:return 0
+    if a['color']!=b['color'] or a['opacity']!=b['opacity']:return None
+    if not np.isclose(a['width'],b['width'],rtol=1e-6,atol=0):return None
+    return 0
+
+
+def native_tangent(points,end):
+    """Derivative of a quadratic fitted to the original endpoint arc."""
+    seq=points[::-1] if end else points
+    lengths=np.linalg.norm(np.diff(seq,axis=0),axis=1).cumsum()
+    n=min(np.searchsorted(lengths,TANGENT_SPAN)+1,len(lengths))
+    if n<3 or not lengths[n-1]:return tangent(points,end)
+    t=lengths[:n,None]/lengths[n-1]
+    basis=np.hstack([t,t*t])
+    offsets=seq[0]-seq[1:n+1]
+    coefficients,_,rank,_=np.linalg.lstsq(basis,offsets,rcond=None)
+    derivative=coefficients[0]
+    speed=np.linalg.norm(derivative)
+    residual=np.linalg.norm(basis@coefficients-offsets,axis=1)
+    if rank<2 or speed<1e-8 or residual.max()>MASK_SAMPLE_STEP_PX:return tangent(points,end)
+    return derivative/speed
+
+
+def native_bridges(fragments,mask,max_gap,guided):
+    # Preserve the original alternatives for local review. Resolve assignments
+    # again when a continuous solid brush contradicts an endpoint pairing.
+    chosen,options,eligible,directional=match_candidates(fragments,mask,max_gap,single_interval=True)
+    if not guided:return chosen,options,eligible,directional
+    accepted,alternatives,_,directions=match_candidates(fragments,mask,max_gap,single_interval=True,paint_cost=brush_cost,direction=native_tangent)
+    def pair(item):return tuple(map(tuple,item['ends']))
+    selected={pair(row) for row in [*accepted,*alternatives]}
+    for row in [*chosen,*options]:
+        if pair(row) not in selected:alternatives.append({**row,'status':'alternative'})
+    return accepted,alternatives,eligible,directions
 
 
 def propose(observation):
@@ -41,9 +85,10 @@ def propose(observation):
         colors=np.array([end['paint'] if end else [0,0,0] for end in ends],dtype=float)
         traces.append({'id':f'native/{scope}/{row["target"]}','surfaceCandidate':row['target'],
                        'points':row['points'],'endpointPaint':ends,'localToRoot':row['localToRoot']})
-        fragments.append(Fragment(points,flags,colors))
-    chosen,alternatives,eligible,directional=match_candidates(fragments,mask,max_gap,single_interval=True)
+        if row.get('brush'):traces[-1]['brush']=row['brush']
+        fragments.append(NativeFragment(points,flags,colors,row.get('brush')))
     scan=observation.get('outlines')
+    chosen,alternatives,eligible,directional=native_bridges(fragments,mask,max_gap,bool(scan))
     if scan:
         options=outline_options(scan['rows'],observation['traces'],origin,grid['step'],mask,max_gap)
         chosen,alternatives=resolve_outlines(chosen,alternatives,options)
@@ -79,15 +124,20 @@ def propose_whole(observation):
     unmeasured=[f['foreground'] for f in observation['rankedFronts'] if f['foreground'] not in observation['inspectedFronts']
                 and (not reports or len(f['sourceEnds'])//2>=(rank(reports[0])[0] or rank(reports[0])[1]))]
     suggested=None
-    if reports and not unmeasured and rank(reports[0])[1] and (len(reports)==1 or rank(reports[0])!=rank(reports[1])):
-        suggested=reports[0]['foreground']
     for r in reports:
         front=rows[r['foreground']]
         r['frontDiscovery']={'source':'whole-native-svg','maskSha256':front['maskHash'],
                              'equivalentPaint':front['equivalentPaint'],'supportingEnds':front['sourceEnds']}
     automatic=None
     if reports and not unmeasured and rank(reports[0])[1]:
-        tied=[r for r in reports if rank(r)==rank(reports[0])]
+        best=reports[0]
+        def equivalent(r):
+            # More guesses cannot by themselves resolve two masks supported by
+            # exactly the same native endpoints (e.g. a hand and its skin).
+            return rank(r)==rank(best) or ('outlineScan' in best and
+                r['frontDiscovery']['supportingEnds']==best['frontDiscovery']['supportingEnds'])
+        tied=[r for r in reports if equivalent(r)]
+        if len(tied)==1:suggested=best['foreground']
         def identity(c):return tuple(sorted(zip([c['part'],c['owner']],[x[1] for x in c['ends']])))
         accepted=[{identity(c):c for c in r['connections'] if c['hypothesis']=='inferred'} for r in tied]
         shared=set.intersection(*(set(a) for a in accepted))
@@ -120,6 +170,20 @@ def analyze(project,output,foreground,side,view=None,*,whole=False,authored_outl
     return report
 
 
+def brief(report,output):
+    """Return just enough to choose a foreground or open a binding page."""
+    rows=report.get('reports',[report])
+    choice=report.get('automatic',report)
+    result={'report':str(output),'fronts':len(rows),'foreground':choice and choice['foreground'],
+            'inferred':sum(c['hypothesis']=='inferred' for c in choice['connections']) if choice else 0,
+            'next':'binding-brief','automaticSemanticHair':False}
+    if not choice:
+        result['candidates']=[[r['foreground'],len(r['connections'])] for r in rows[:8]]
+    if report.get('unmeasuredCompetitors'):
+        result['unmeasured']=len(report['unmeasuredCompetitors'])
+    return result
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('project',type=Path);parser.add_argument('output',type=Path)
@@ -127,7 +191,9 @@ if __name__=='__main__':
     parser.add_argument('--pixel-size',type=int,default=768)
     parser.add_argument('--view',nargs=4,type=float)
     parser.add_argument('--authored-outlines',action='store_true',help='核对可见描边与原有填色边界')
+    parser.add_argument('--brief',action='store_true',help='完整观测另存，仅打印绑定复核入口和数量')
     args=parser.parse_args()
     report=analyze(args.project,args.output,args.foreground,args.pixel_size,args.view,whole=args.whole,authored_outlines=args.authored_outlines)
-    if args.whole:print(len(report['reports']),'measured foregrounds;',report['suggestedForeground'])
+    if args.brief:print(json.dumps(brief(report,args.output),ensure_ascii=False,separators=(',',':')))
+    elif args.whole:print(len(report['reports']),'measured foregrounds;',report['suggestedForeground'])
     else:print(len(report['visible']),'painted source strokes;',len(report['connections']),'candidate connections')

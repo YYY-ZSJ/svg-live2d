@@ -1,0 +1,90 @@
+{
+  "title": "AI 骨链、权重、控制器与极限姿态预检",
+  "source": "examples/ai-arm.svgrig.json",
+  "recipe": "examples/ai-arm.rig.json",
+  "command": "node cli.mjs ai examples/ai-arm.svgrig.json do examples/ai-arm.rig.json",
+  "cost": {
+    "encoding": "o200k_base",
+    "command": {
+      "bytes": 71,
+      "tokens": 22
+    },
+    "recipe": {
+      "bytes": 147,
+      "tokens": 64
+    },
+    "receipt": {
+      "bytes": 313,
+      "tokens": 105
+    },
+    "expandedOps": {
+      "bytes": 854,
+      "tokens": 305
+    },
+    "sourceBytes": 2364
+  },
+  "method": "从 studio 运行。命令、配方文件、实际回执按 UTF-8 和 o200k_base 独立计数。展开对照使用 --commands 输出中的六项 commands，组成紧凑的 ops 请求，已重新试算。",
+  "checks": {
+    "commands": 6,
+    "undoSteps": 1,
+    "bones": 2,
+    "meshVertices": 28,
+    "rigidParts": 1,
+    "controllers": 1,
+    "targetKeysPerChannel": 3,
+    "ordinarySamples": 9,
+    "strictSamples": 61,
+    "sdkFrames": 241,
+    "browserFramesPerVariant": 241,
+    "variants": [
+      "默认目标",
+      "0.5 秒目标 35,50 的深弯"
+    ],
+    "redoFramesPerVariant": 241,
+    "peakTargetErrorBound": 1e-7,
+    "redoTipAndCorrectionDifferenceBound": 1e-9,
+    "guardedUnresolved": 0,
+    "guardedFolded": 0,
+    "deep": {
+      "withoutGuardFirst": {
+        "time": 0.375,
+        "target": "sleeve",
+        "triangle": 19
+      },
+      "strictGuardPrevented": 68,
+      "strictSampledPeakCorrection": 4.438142,
+      "browserDensePeakCorrection": 4.70958347892655
+    },
+    "sameBatch": {
+      "cueFirstFold": {
+        "time": 0.25,
+        "triangle": 19
+      },
+      "editedTargetError": 51.150746,
+      "strictRefusedWrite": true
+    }
+  },
+  "proof": {
+    "times": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "pixelsComparedPerFrame": 117600,
+    "changedPixels": [
+      0,
+      17339,
+      16290,
+      17339
+    ]
+  },
+  "tests": [
+    "node --test --test-concurrency=1 test_ai_rig.mjs",
+    "python -B -X utf8 -m unittest -v test_ai_rig_browser"
+  ],
+  "limits": [
+    "有限取样并非对整段连续运动的上界。深弯时更密集播放测得的最大防翻修正略高于严格试算。",
+    "预检不含共享边耦合、动态 SVG 路径、图像遮挡和像素外扩检查。"
+  ]
+}

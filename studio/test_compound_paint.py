@@ -6,11 +6,12 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import cv2
 import numpy as np
 from playwright.sync_api import sync_playwright
 from import_svg import import_project
 from observe import HERE,browser_for,open_page,pack
-from paired_paint_playback import comparison_image,isolated_fill
+from paired_paint_playback import comparison_image,isolated_alpha
 from replay_native_pairs import paint_effect
 from score_hair_continuations import write_json
 from test_continuation_play import editor,exec_cmd
@@ -85,7 +86,7 @@ def make_project(browser,work,out):
     return project,amended,query
 
 
-def render_track(browser,work,project,name,targets):
+def render_track(browser,work,project,name,targets,*,inspect_all=False):
     html=work/(name+'.html');pack(project,html);page=truth_page(browser,html,(864,864))
     poses={};hashes=[];measure={};rest=None
     for frame in [*range(49),36,12,0]:
@@ -95,12 +96,18 @@ def render_track(browser,work,project,name,targets):
             assert digest==hashes[frame];continue
         hashes.append(digest)
         if frame in (0,12,36,48):poses[frame]=image
-        if frame in (0,12,36):
+        if inspect_all or frame in (0,12,36):
             contribution=np.abs(paint_effect(page,image,targets)).max(axis=2)>8
-            outside=contribution&~isolated_fill(page,'path612')
+            alpha=isolated_alpha(page,'path612')
+            outside=contribution&(alpha!=255)
             if rest is None:rest=outside
             measure[str(frame)]={'visibleContribution':int(contribution.sum()),'outsideFill':int(outside.sum()),
                                  'newOutsideFill':int((outside&~rest).sum())}
+            if inspect_all:
+                measure[str(frame)]['overTransparent']=int((contribution&(alpha<=8)).sum())
+                measure[str(frame)]['overPartial']=int((outside&(alpha>8)).sum())
+                fringe=cv2.dilate((alpha>8).astype('uint8'),np.ones((3,3),np.uint8))
+                measure[str(frame)]['beyondPixelFringe']=int((contribution&(fringe==0)).sum())
     assert hashes[0]==hashes[-1]
     page.close();return poses,{'poses':measure,'frameSha256':hashes,'repeatSeeks':[36,12,0]}
 
@@ -117,7 +124,9 @@ def verify(out):
         a=SOURCE;frames_a,ra=render_track(browser,work,a,'a',['path618'])
         frames_b,rb=render_track(browser,work,b,'b',['path618',QUERY['splitId']])
         previous=json.loads((STUDY/'replay/julio/other-paint.json').read_bytes())['path618']
-        assert ra['poses']==previous,'原有 A 未重现'
+        controls=json.loads((STUDY/'compound'/'player-comparison.json').read_bytes())
+        assert controls['archived']['poses']==previous, '历史画幅或原始记录发生变化'
+        assert ra['poses']==controls['current']['poses'], '现行像素归属算法未复现同一原件的对照'
         rest=difference(frames_a[0],frames_b[0]);comparison_image(frames_a,frames_b,out/'poses.png')
         html=work/'amended-player.html';pack(amended,html);player=truth_page(browser,html,(864,864))
         change={str(t):difference(frames_b[t],screenshot_surface(player,t/24)) for t in (0,12,36)};player.close()

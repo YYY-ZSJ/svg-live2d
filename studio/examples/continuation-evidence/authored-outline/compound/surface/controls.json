@@ -1,0 +1,28 @@
+{
+  "visible": {
+    "painted": 1472,
+    "uncovered": 0,
+    "detached": 0,
+    "visible": 1472,
+    "edge": 0,
+    "outside": 0
+  },
+  "hiddenConflict": {
+    "subpath": 1,
+    "painted": 1296,
+    "uncovered": 1296,
+    "detached": 1296,
+    "visible": 0,
+    "edge": 0,
+    "outside": 0
+  },
+  "visibleConflict": {
+    "subpath": 1,
+    "painted": 1296,
+    "uncovered": 1296,
+    "detached": 1296,
+    "visible": 1296,
+    "edge": 0,
+    "outside": 1296
+  }
+}

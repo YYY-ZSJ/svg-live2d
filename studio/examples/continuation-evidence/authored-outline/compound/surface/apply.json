@@ -1,0 +1,38 @@
+{
+  "op": "meshLink.set",
+  "value": {
+    "id": "surface/path618",
+    "sourceKind": "curve",
+    "source": "continuation/hair/58e8b912ec3d82e3063197c2",
+    "target": "path618",
+    "render": "path",
+    "evidence": {
+      "basis": "rest-svg-surface-overlap",
+      "sourceFingerprint": "fc243b9a449e172c7380f6e9e532782e8ef39009bc6557ea142a1e9eb5d28f7d",
+      "owner": "path612",
+      "total": {
+        "painted": 97764,
+        "uncovered": 6,
+        "detached": 0,
+        "visible": 94102,
+        "edge": 872,
+        "outside": 0
+      },
+      "subpaths": 18,
+      "unseen": [
+        2,
+        4,
+        10,
+        11,
+        14,
+        16
+      ],
+      "pixelSize": [
+        864,
+        864
+      ]
+    }
+  },
+  "expectRevision": 8,
+  "expectSourceFingerprint": "fc243b9a449e172c7380f6e9e532782e8ef39009bc6557ea142a1e9eb5d28f7d"
+}

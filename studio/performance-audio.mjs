@@ -1,24 +1,12 @@
-import {layerPlacement,playbackTime} from './motion-runtime.mjs';
-import {resourceWav} from './performance-wav.mjs';
+import {playbackTime} from './motion-runtime.mjs';
+import {audioClip,resourceWav,stereoBalance} from './performance-wav.mjs';
+import {planVoices,scheduleGain} from './audio-schedule.mjs';
 
-export function voicePosition(layer,clip,time,duration) {
-    const placed=layerPlacement(layer,clip,time,duration);
-    if(!placed)return null;
-    const phase=layer.offset+(time-layer.start)*layer.rate;
-    if(!layer.loop&&(phase<0||phase>clip.duration||(phase===clip.duration&&layer.rate>0)||(phase===0&&layer.rate<0)))return null;
-    const position=layer.rate<0?clip.duration-placed.local:placed.local;
-    return {id:layer.id,uri:clip.performance.uri,sha256:clip.performance.sha256,position:layer.loop?position%clip.duration:position,
-      clipTime:placed.local,rate:layer.rate,weight:placed.weight,loop:layer.loop,duration:clip.duration};
-}
-export function voicePositions(model,time) {
-  const {animation}=model,positions=[];
-  for(const layer of animation.layers??[]){
-    const clip=animation.clips?.find(c=>c.id===layer.clip);
-    if(clip?.performance?.kind!=='wav-envelope')continue;
-    const v=voicePosition(layer,clip,time,animation.duration);if(v)positions.push(v);
-  }
-  return positions;
-}
+export {voicePosition} from './audio-schedule.mjs';
+export const voicePositions=(model,time)=>planVoices(model,time).map(p=>p.v);
+
+// Prepare onsets before a slow drawing frame can skip a short transient.
+const lookAhead=.15,driftLimit=.075;
 
 // Use the same PCM channels as the generator. Reversed clips read a reversed buffer.
 function webBuffer(context,wav,reverse) {
@@ -34,53 +22,75 @@ function webBuffer(context,wav,reverse) {
   return buffer;
 }
 
+function routeStereo(context,gain,channels,pan){
+  if(!pan){gain.connect(context.destination);return [];}
+  if(channels>2)throw Error('调整左右平衡前请先将多声道录音缩混为立体声');
+  const split=context.createChannelSplitter(channels),merge=context.createChannelMerger(2);
+  gain.connect(split);
+  const sides=stereoBalance(pan).map((value,i)=>{
+    const side=context.createGain();side.gain.value=value;
+    split.connect(side,Math.min(i,channels-1));side.connect(merge,0,i);
+    return side;
+  });
+  merge.connect(context.destination);
+  return [split,...sides,merge];
+}
+
 export function performanceAudio(notify) {
   let context,enabled=false,elapsed=0,lastClock=null;
   const voices=new Map(),buffers=new WeakMap();
   function silence(id) {
     const old=voices.get(id);
-    old.source.stop();old.source.disconnect();old.gain.disconnect();voices.delete(id);
+    old.source.stop();old.source.disconnect();old.gain.disconnect();
+    for(const node of old.route)node.disconnect();
+    voices.delete(id);
   }
   function stop(){enabled=false;lastClock=null;for(const id of [...voices.keys()])silence(id);}
-  function begin(resource,v){
+  function begin(resource,plan,now){
+    const {v,start,layer,delay}=plan,when=now+delay;
     const reverse=v.rate<0,byDirection=buffers.get(resource)??new Map();
     if(!byDirection.has(reverse)){byDirection.set(reverse,webBuffer(context,resourceWav(resource),reverse));buffers.set(resource,byDirection);}
     const source=context.createBufferSource(),gain=context.createGain();
     source.buffer=byDirection.get(reverse);source.loop=v.loop;source.playbackRate.value=Math.abs(v.rate);
-    gain.gain.value=v.weight;source.connect(gain).connect(context.destination);
-    const when=context.currentTime;source.start(when,Math.min(source.buffer.duration,v.position));
-    const voice={source,gain,when,initial:v.position,rate:v.rate,sha256:v.sha256,loop:v.loop,duration:v.duration};
+    scheduleGain(gain.gain,plan,when);source.connect(gain);
+    const route=routeStereo(context,gain,source.buffer.numberOfChannels,v.pan);
+    source.start(when,Math.min(source.buffer.duration,v.position));
+    source.stop(when+layer.end-start);
+    const voice={source,gain,route,pan:v.pan,when,initial:v.position,rate:v.rate,sha256:v.sha256,loop:v.loop,duration:v.duration};
     voices.set(v.id,voice);return voice;
   }
   const position=voice=>{
-    const local=voice.initial+(context.currentTime-voice.when)*Math.abs(voice.rate);
+    const local=voice.initial+Math.max(0,context.currentTime-voice.when)*Math.abs(voice.rate);
     return voice.loop?local%voice.duration:Math.min(local,voice.duration);
   };
   function sync(model,seconds){
     elapsed=seconds;
-    if(!enabled||context.state!=='running')return;
-    const time=playbackTime(model,seconds),desired=voicePositions(model,time.time),wanted=new Set(desired.map(v=>v.id));
+    if(!enabled||context.state==='closed')return;
+    const time=playbackTime(model,seconds),now=context.currentTime;
+    const desired=planVoices(model,time.time,lookAhead),wanted=new Set(desired.map(p=>p.v.id));
     const wrapped=lastClock!==null&&time.time<lastClock;
     lastClock=time.time;
     try{
       for(const id of [...voices.keys()])if(!wanted.has(id))silence(id);
-      for(const v of desired){
+      for(const plan of desired){
+        const {v}=plan;
         let current=voices.get(v.id);
         if(current){
           let error=Math.abs(position(current)-v.position);
           if(v.loop)error=Math.min(error,Math.abs(v.duration-error));
-          if(wrapped||current.sha256!==v.sha256||current.rate!==v.rate||current.loop!==v.loop||error>.075*Math.max(1,Math.abs(v.rate))){
+          const drift=plan.delay?Math.abs(current.when-now-plan.delay):error/Math.max(1,Math.abs(v.rate));
+          if(wrapped||current.pan!==v.pan||current.sha256!==v.sha256||current.rate!==v.rate||current.loop!==v.loop||drift>driftLimit){
             silence(v.id);current=null;
           }
         }
-        current??=begin(model.resources[v.uri],v);
-        current.clipTime=v.clipTime;current.gain.gain.value=v.weight;
+        current??=begin(model.resources[v.uri],plan,now);
+        current.clipTime=v.clipTime;
       }
     }catch(e){stop();notify?.('录音播放失败 · '+e.message);}
   }
   function start(model,seconds){
     stop();elapsed=seconds;
-    if(!model.animation.clips?.some(c=>c.performance?.kind==='wav-envelope'))return;
+    if(!model.animation.clips?.some(audioClip))return;
     try{
       context??=new AudioContext({latencyHint:'interactive'});enabled=true;
       if(context.state!=='running'){
@@ -90,7 +100,16 @@ export function performanceAudio(notify) {
       sync(model,seconds);
     }catch(e){stop();notify?.('无法启用录音播放 · '+e.message);}
   }
-  function state(){return {enabled,context:context?.state??'idle',elapsed,voices:[...voices].map(([id,v])=>({id,sha256:v.sha256,rate:v.rate,clipTime:v.clipTime,
-    audioTime:v.rate<0?v.duration-position(v):position(v),gain:v.gain.gain.value}))};}
-  return {start,sync,stop,state};
+  function state(){
+    const active=[...voices].filter(([,v])=>v.when<=context.currentTime);
+    const playing=active.map(([id,v])=>({id,sha256:v.sha256,rate:v.rate,clipTime:v.clipTime,
+      audioTime:v.rate<0?v.duration-position(v):position(v),gain:v.gain.gain.value,pan:v.pan}));
+    return {enabled,context:context?.state??'idle',elapsed,voices:playing,scheduled:voices.size-playing.length};
+  }
+  function dispose(){
+    stop();
+    if(context&&context.state!=='closed')context.close().catch(e=>notify?.(e.message));
+    context=null;
+  }
+  return {start,sync,stop,state,dispose};
 }

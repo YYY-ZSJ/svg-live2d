@@ -40,6 +40,63 @@ node studio/cli.mjs serve ./角色与候选.json 4173
 
 从彩色 SVG 读取部件时，以 24 位对象编码分八次绘制三组独立二值通道，保留透明渐变、图片、实例与遮罩的实际 alpha。在混色区域读取占主导的绘图对象，接近各半的覆盖或无效编码标为无依据。数值阈值与单元测试由读取器维护。几何控制、逻辑归属和局部前后关系可独立调整。[像素读取](vision_capture.py) · [真实 HTTP / CLI 与透明度验收](test_vision_service.py)
 
+## 图上选片与换轴
+
+在「结构分析与局部确认」打开「图上选片与换轴」。可以直接在静止原稿上建立刚性骨，也可以保留已有参数和动画，纠正绑错的绘片或整组。
+
+1. 默认新增。如果原动画带动了别的绘片，先在「要替换的绑定」选原目标。此时保留父骨、驱动参数、增益和时间轴。
+2. 在左图点要动的填色或轮廓。按住 Shift 点击可选最近的带 ID 的组，让同组的描线、底色和装饰一起走。检查左图上方的源 ID 和着色位置，再选可动归属。可先在主画布或图层列表选好多个对象。按住 Ctrl 或 Command 点选，或打开「联选」再点选，可以增减跟随件并保留当前轴。首片用于估轴，所有片共用一根骨，各自保持原来的父组和绘制顺序。组和它的子件不能同时入选。
+3. 点「聚焦绘片」可放大局部。按下鼠标的地方是支点，拖到骨端再松开。支点可在目标外，例如鞋口上方的脚踝。右图用实际播放器试摆，拖动下方参数看两端。点「完整原稿」能看未选中的相邻对象。普通单击换片会清除当前轴。已有手绘轴时改选要替换的绑定，会保留新绘片和轴。按「载入原组」可取回旧组合及其轴。
+4. 点「替换绑定」一次写入，或按 Esc 取消。换片时会解除旧件的单骨蒙皮和相应的自动骨。只在原件上重画轴会沿用其骨 ID。手工调整的骨、带锁权重、网格、曲线、既有其他蒙皮或无法解除的引用都需要先检查，失败会回滚。原始推断保留，确认只记在实际接手的新件上。
+
+例如在一次本地编辑会话中预检。多片时将下面的 `target` 改为 `targets: ['shoeTrim','shoeLace']`，填入实际 ID。坐标采用静止原图的根用户单位。替换项使用结构部件 ID，省略 `replace` 可新建。命令由原有的确认或补件、必要的解除、绑定组成，带有版本和源指纹。Node 可以从 `structure-pin.mjs` 导入 `pinPlan(model, options)`，对同一工程用会话的 `preview(plan)` 预览，再将同一批命令交给 `apply`。
+
+```js
+const plan = studio.pinPlan({
+  replace: 'shoe', target: 'shoeTrim', kind: 'accessory',
+  parameter: 'swing', root: [94, 22], tip: [99, 62],
+  reviewer: 'agent', note: '根据鞋口外侧定位，将旧鞋底动作移到鞋面'
+})
+studio.previewCommand(plan, 0.5)
+// 确认试摆后可用 await studio.dispatch(plan) 提交
+```
+
+交互参考 [Spine 的选图建骨](https://us.esotericsoftware.com/spine-tips.php) 和 [Cubism 的旋转变形器](https://docs.live2d.com/en/cubism-editor-manual/making-and-rotation-of-rotationdeformer/)。原稿、骨和修正历史均保存在 Studio 工程内，离线编辑无需安装其他编辑器。
+
+分散绘序的联动有两组逐帧核对。
+
+- [自主图形](roadmap-evidence/pin-group.json)中，两个变换不同的父组各取一片，中间穿插腰带，前方另有遮挡。下载重开后播放 ±20°，1024 × 768 的 49 帧与浏览器直接在子层施加局部矩阵逐像素相同。把旋转放在父组时，8 帧累计 28 个像素差超过 8/255，峰值 19/255。两套原生 SVG 参照之间也有相同误差。
+- [发簪串珠](roadmap-evidence/pin-tassel.json)使用 [oksmith 的旧登记稿](examples/holdout/kimono-workflow/registration.json)，从 1,007 个路径里预选第 984–996 和 1002–1007 个，中间五片不动。聚焦、拖轴、撤销、重做后重开工程，与在原作者 SVG 对相同路径直接旋转 ±6° 对照。260 × 682 和 390 × 1024 各 49 帧峰差为 3/255、4/255。本项检验同轴联动，没有重新判定串珠成员或补绘背面。
+
+### 框选动作和点定支点
+
+- 选择可动归属，在左图按「框选动作」拖出矩形。右图试摆排在首位的可见绘片。可在下拉框换片，或点原图的另一片再按「估轴」。范围只用于选片和估轴，**整张绘片**都会随骨转动。下拉框注明框内像素数和该片露在框外的比例。共享线稿、衣领或画面底色有时会覆盖多个部位，请看完整原稿并试摆两端。
+- 不框选时，点一张绘片再按「估轴」，使用它在画幅内的全部可见样本。按「清除范围」保留当前轴并取消下一次估轴的取样限制。组合、极细小的件和被遮住的件可以直接拖轴。
+- 根梢反了就按「反向」。用「点定支点」在原稿上指定关节，可落在绘片外，绿色骨端留在原位。也可从白点应处的位置重新拖到骨端，修正位置和方向。精确摆动需知道转轴，挂点、父子骨还要核对骨长与朝向。
+- 所有建议均基于未摆姿的本地副本，试摆不会写入原稿。取消、改选和关闭会丢弃迟到的建议。内部长边取 640 像素，先按各绘片可见区域和矩形的交并比取前 12 项，再由可见像素的[主方向](https://docs.opencv.org/3.4.6/d1/dee/tutorial_introduction_to_pca.html)取两端各 12% 的中心。纵向头发优先从上端开始，其余优先从较靠画幅中心的一端开始。方向是几何假设。框选没有判断材质或遮挡背后的解剖结构。若要结合现有材质候选，用「按动作范围找部件」。
+- [七组旧稿的 49 帧对照](roadmap-evidence/pin-window/README.md)中，仅凭动作框和类别虽选中 18/23，但估轴后的局部动作均超标。建议至少指定支点。点中绘片再指定支点的 21 例全部通过，也有两份原稿缺少登记点。
+- 断网编辑不依赖视觉服务、模型权重或第三方动画引擎。每次打开面板按需取样一次。实现参考 [Cubism 的摆动生成](https://docs.live2d.com/en/cubism-editor-manual/auto-generation-of-sway-motion/)和 [Spine 的权重与绑定](https://us.esotericsoftware.com/spine-weights)。
+
+### 从同一张画的两个姿态找到支点
+
+1. 以中立稿开始，保留另一姿态的静态 SVG。两稿使用相同 viewBox、绘片 ID 和对应轮廓。两张都从同一份带 ID 的原稿另存最稳妥。未命名绘片依赖导入时的顺序。
+2. 在「图上选片与换轴」选择可动归属。留空选区后按「姿态稿」，会在原稿里找出实际移动的绘片，先看左侧是否选对。若多个部位各自转动，先点要动的那一组再载入另一稿。用联选或 Ctrl 切换成员，移除最后一个成员即可清空。
+3. 看白色支点和右图，沿试摆滑块检查回程、遮挡和连接。新驱动的角度范围会容纳示范角。已有驱动的范围和增益原样保留，超出时显示提示。骨端取距离支点最远的图形点或控制点，挂点与子骨需要另校骨长。点「应用绑定」后可按常规编辑角度键。关闭面板会放弃草案。
+4. 脚本可调用 `const fit = studio.poseAxis(otherProject, ids)`，再生成 `studio.pinPlan({...fit, kind:'accessory', parameter:'swing'})`。传入的工程提供第二份静止原稿，省略 ids 自动查找。Node 入口为 `structure-pose-axis.mjs` 的 `poseAxis(model, otherProject, ids)`。
+
+算法在 SVG 根坐标中配对端点、控制柄和弧上采样点。参考[刚性最小二乘配准](https://igl.ethz.ch/projects/ARAP/svd_rot.pdf)的中心化做法，以平面点积和叉积解角度，再解旋转中心。参照 [Spine 的旋转支点](https://esotericsoftware.com/spine-tools)与 [Cubism 的旋转变形器](https://docs.live2d.com/en/cubism-editor-manual/making-and-rotation-of-rotationdeformer/)，求得的轴可以手动重画。最大偏差用原稿单位表示。转角不足 0.5°、不匹配的几何或最大误差超过两倍原稿点云半径的 0.5% 时不会换轴。算法只利用两个姿态的刚性关系，无法从两张稿判断绕行圈数，也无法区分旋转附带的整体平移。应先对齐父级。字体、嵌套视口、CSS 几何或节点顺序变化时建议先转路径并固定坐标。颜色、材质归属和遮罩不会从姿态稿导入。
+
+复核命令在 `studio` 下运行。
+
+```powershell
+node --test test_pin_suggest.mjs test_structure_pin.mjs test_structure_pose_axis.mjs
+python -B -X utf8 -m unittest test_pin_suggest test_structure_pin test_workspace_keys
+python -B -X utf8 test_pin_group.py ../.out/pin-group-check
+python -B -X utf8 verify_pin_tassel.py ../.out/pin-tassel-check
+python -B -X utf8 verify_pin_suggestions.py ../.out/pin-suggest-check
+python -B -X utf8 verify_pose_axis.py ../.out/pose-axis-check
+```
+
 ## 拟定并提交绑定
 
 在「结构分析与局部确认」展开「局部候选与绑定影响」。选择左右候选后，两幅图使用同一局部画幅与参数。高亮只着色所选原图对象仍可见的部分；在前景遮住的位置，前景照常绘制。虚线表示来源给出的静止轴，实线显示实际刚性试绑轴。在范围纵轴只有几何依据时，面板标明其来源。候选附着点、基于颜色的建议、早先的归属与待定发束连接分别保留依据。列表指出已有绑定与候选试绑将写入的条目。出现现有蒙皮冲突时，面板显示不能试绑的具体原因。
@@ -108,6 +165,8 @@ $paintSample = Get-Content -Raw -Encoding utf8 观测.json | ConvertFrom-Json
 | 整件单骨或多骨权重 | 自动给新片建立独立蒙皮，权重沿用原片。可在两片上分别调整 |
 | 变形器驱动的普通材料网格、逐顶点权重网格 | 以 `meshLink.set` 共用主网格。在原对象编辑变形器或顶点权重，两片一起更新，绘画路径仍可分别编辑 |
 | 关键形、直接绘序、材质轨、局部补片、受区域约束的网格等 | 无法安全迁移时不生成事务。先看报告的 `separation.reason`，按提示把共同控制移到父组或解除相应依赖，拆分后重新绑定 |
+
+互不相交的实色子路径使用同一套边缘绘制方式。带孔、相交或相切的外框、描边、渐变、裁剪和样式表控制的原稿保留原绘制方式。若多条子路径需要一起运动，还可填写「整片随动的主体路径」，先检查整件和每条轮廓的可见贡献，再预览或确认共享网格。[原图操作和三版对照](examples/continuation-evidence/authored-outline/compound/surface/README.md)
 
 执行后按实际角度和输出尺寸复查，并放大核对抗锯齿。静止通过、顶点对齐都不能证明运动中每个边缘像素不变。
 

@@ -1,0 +1,55 @@
+{
+  "input": "replay/julio/after.svgrig.json",
+  "sourceBlob": "a7ccc7cd635ad5e49282f7428ecdf4cc63a4bba1",
+  "camera": [
+    864,
+    864
+  ],
+  "fps": 24,
+  "archived": {
+    "revisions": [
+      "4cda854",
+      "2515efd"
+    ],
+    "poses": {
+      "0": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0
+      },
+      "12": {
+        "visibleContribution": 94819,
+        "outsideFill": 18376,
+        "newOutsideFill": 17659
+      },
+      "36": {
+        "visibleContribution": 94582,
+        "outsideFill": 10946,
+        "newOutsideFill": 10562
+      }
+    }
+  },
+  "current": {
+    "revisions": [
+      "1b53af4",
+      "4c122b4"
+    ],
+    "poses": {
+      "0": {
+        "visibleContribution": 94083,
+        "outsideFill": 969,
+        "newOutsideFill": 0
+      },
+      "12": {
+        "visibleContribution": 94819,
+        "outsideFill": 18328,
+        "newOutsideFill": 17611
+      },
+      "36": {
+        "visibleContribution": 94584,
+        "outsideFill": 10920,
+        "newOutsideFill": 10542
+      }
+    }
+  }
+}

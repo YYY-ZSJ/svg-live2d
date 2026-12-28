@@ -55,6 +55,27 @@ function endpointInk(points,end,grid,front,full,without){
   return null;
 }
 
+// Keep the original endpoint neighbourhoods used for visibility and tangent
+// estimation. Simplifying a long, gently turning line can rotate both tangents.
+function endpointTrace(points,step){
+  const radius=(endpointClearancePx+visibleRunPx)*step;
+  const outside=p=>q=>Math.hypot(q[0]-p[0],q[1]-p[1])>=radius;
+  const a=points.findIndex(outside(points[0])),b=points.findLastIndex(outside(points.at(-1)));
+  if(a<0||b<=a)return points;
+  return [...points.slice(0,a),...simplifyTrace(points.slice(a,b+1),step/4),...points.slice(b+1)];
+}
+
+// A common solid brush is a source property. A gradient, dash or anisotropic
+// mapping does not supply a comparable constant paint and width.
+function solidBrush(node,[a,b,c,d]){
+  const css=getComputedStyle(node),width=parseFloat(css.strokeWidth);
+  if(!/^rgba?\(/.test(css.stroke)||!css.strokeWidth.endsWith('px')||!(width>0)||
+     css.vectorEffect!=='none'||css.strokeDasharray!=='none')return;
+  const x=Math.hypot(a,b),y=Math.hypot(c,d),epsilon=1e-6;
+  if(!x||!y||Math.abs(x-y)>epsilon*Math.max(x,y)||Math.abs(a*c+b*d)>epsilon*x*y)return;
+  return {color:css.stroke,width:width*(x+y)/2,opacity:css.strokeOpacity};
+}
+
 export async function measureSourceEnds(svg,fore,ids,grid,front,geometry,observeOutlines){
   const traces=[],withheld=[],full=await sampleRgba(svg,svg,grid,[svg]);
   for(const id of ids){
@@ -64,7 +85,9 @@ export async function measureSourceEnds(svg,fore,ids,grid,front,geometry,observe
     const removed=await sampleRgba(svg,svg,grid,[svg],[node]);
     const ends=[0,1].map(end=>endpointInk(path.points,end,grid,front,full,removed));
     if(ends.every(e=>!e)){withheld.push({target:id,reason:'两端均缺少可测的连续原画贡献'});continue;}
-    traces.push({target:id,localToRoot:path.localToRoot,points:simplifyTrace(path.points,grid.step/4),ends});
+    const brush=observeOutlines&&solidBrush(node,path.localToRoot);
+    const points=observeOutlines?endpointTrace(path.points,grid.step):simplifyTrace(path.points,grid.step/4);
+    traces.push({target:id,localToRoot:path.localToRoot,points,ends,...brush&&{brush}});
   }
   const outlines=observeOutlines?await observeOutlines(traces,full):null;
   return {foreground:fore.id,grid,maskRuns:alphaRuns(front),traces,withheld,...(outlines?{outlines}:{}),

@@ -1,0 +1,118 @@
+{
+  "modelSHA256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+  "editorSHA256": "eee926d34644d7c98b786c0d2448f9c9ea95d39357d553914391d03b8f7bad4a",
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  },
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info",
+    "--mute-audio"
+  ],
+  "size": [
+    900,
+    827
+  ],
+  "fullViewport": true,
+  "fps": 30,
+  "compileMs": 1131.2000000178814,
+  "seek": {
+    "frames": 240,
+    "warmup": 30,
+    "duration": 30,
+    "viewportCSS": [
+      900,
+      827
+    ],
+    "dpr": 1,
+    "evaluation": {
+      "samples": 240,
+      "medianMs": 1.2000000178813934,
+      "p95Ms": 1.600000023841858,
+      "p99Ms": 2,
+      "maxMs": 2.4000000059604645
+    },
+    "frameInterval": {
+      "samples": 240,
+      "medianMs": 6.099999999999909,
+      "p95Ms": 6.199999999999818,
+      "p99Ms": 6.200000000000273,
+      "maxMs": 12.199999999999818
+    },
+    "peakSvgDescendants": 0,
+    "peakAt": 0,
+    "visibility": "visible",
+    "renderer": "webgl",
+    "webgl": {
+      "width": 900,
+      "height": 827,
+      "count": 1,
+      "vertices": 1465,
+      "triangles": 1948,
+      "uploadBytes": 19884,
+      "vertexUploadBytes": 19884,
+      "fullVertexBytes": 52740,
+      "bufferBytes": 72936,
+      "drawCalls": 1,
+      "textureBytes": 25668300,
+      "textures": 2,
+      "textureScale": 1.5517241379310347,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    }
+  },
+  "replay": {
+    "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "samples": 4,
+    "seconds": 300.00189999997616,
+    "frames": 49385,
+    "meanFps": 164.61562410106043,
+    "p50Ms": 6.0999999940395355,
+    "p95Ms": 6.5,
+    "p99Ms": 7,
+    "maxMs": 24.100000023841858,
+    "overBudget": 0,
+    "budgetMet": true,
+    "glErrors": 0,
+    "hiddenFrames": 0,
+    "comparisonCount": 60,
+    "maxPoseDifference": 0,
+    "maxMatrixDifference": 0,
+    "pauseMs": 14.400000005960464,
+    "pauseTwoFramesMs": 53.5,
+    "stats": {
+      "width": 900,
+      "height": 827,
+      "count": 1,
+      "vertices": 1465,
+      "triangles": 1948,
+      "uploadBytes": 19884,
+      "vertexUploadBytes": 19884,
+      "fullVertexBytes": 52740,
+      "bufferBytes": 72936,
+      "drawCalls": 1,
+      "textureBytes": 25668300,
+      "textures": 2,
+      "textureScale": 1.5517241379310347,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false
+    }
+  },
+  "processPeakBytes": {
+    "browser": 144429056,
+    "renderer": 884027392,
+    "GPU": 263712768,
+    "network.mojom.NetworkService": 42803200,
+    "storage.mojom.StorageService": 22642688
+  }
+}

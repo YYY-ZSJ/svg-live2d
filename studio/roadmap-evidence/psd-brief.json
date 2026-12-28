@@ -1,0 +1,142 @@
+{
+  "encoding": "o200k_base",
+  "request": "UTF-8 JSON argv + LF + stdin",
+  "reply": "stdout UTF-8",
+  "workflow": {
+    "calls": 9,
+    "uiActions": 0,
+    "inputBytes": 1494,
+    "outputBytes": 3327,
+    "rawSVGPaths": 0,
+    "inputTokens": 528,
+    "outputTokens": 1299,
+    "steps": [
+      {
+        "op": "psd",
+        "inputBytes": 126,
+        "outputBytes": 914,
+        "rawSVGPaths": 0,
+        "inputTokens": 40,
+        "outputTokens": 380
+      },
+      {
+        "op": "psd",
+        "inputBytes": 101,
+        "outputBytes": 252,
+        "rawSVGPaths": 0,
+        "inputTokens": 35,
+        "outputTokens": 99
+      },
+      {
+        "op": "psd",
+        "inputBytes": 99,
+        "outputBytes": 244,
+        "rawSVGPaths": 0,
+        "inputTokens": 37,
+        "outputTokens": 101
+      },
+      {
+        "op": "ai",
+        "inputBytes": 480,
+        "outputBytes": 166,
+        "rawSVGPaths": 0,
+        "inputTokens": 185,
+        "outputTokens": 56
+      },
+      {
+        "op": "psd",
+        "inputBytes": 194,
+        "outputBytes": 398,
+        "rawSVGPaths": 0,
+        "inputTokens": 67,
+        "outputTokens": 138
+      },
+      {
+        "op": "psd",
+        "inputBytes": 217,
+        "outputBytes": 417,
+        "rawSVGPaths": 0,
+        "inputTokens": 73,
+        "outputTokens": 143
+      },
+      {
+        "op": "psd",
+        "inputBytes": 57,
+        "outputBytes": 412,
+        "rawSVGPaths": 0,
+        "inputTokens": 19,
+        "outputTokens": 169
+      },
+      {
+        "op": "ai",
+        "inputBytes": 114,
+        "outputBytes": 195,
+        "rawSVGPaths": 0,
+        "inputTokens": 41,
+        "outputTokens": 74
+      },
+      {
+        "op": "export-media",
+        "inputBytes": 106,
+        "outputBytes": 329,
+        "rawSVGPaths": 0,
+        "inputTokens": 31,
+        "outputTokens": 139
+      }
+    ]
+  },
+  "motion": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 1,
+    "changed": true,
+    "commands": 11,
+    "rig": {
+      "samples": 37,
+      "maxError": 0
+    },
+    "cueCount": 2,
+    "ids": [
+      "look-up",
+      "raise"
+    ],
+    "pixels": [
+      0,
+      625,
+      8592,
+      0
+    ]
+  },
+  "changedPixels": [
+    4053,
+    4053,
+    4356,
+    4053
+  ],
+  "undo": true,
+  "redo": true,
+  "filterChecks": 4,
+  "negativeChecks": 6,
+  "public": {
+    "2layers": {
+      "paths": 0,
+      "textures": 2,
+      "samePixels": true
+    },
+    "group": {
+      "paths": 1,
+      "textures": 1,
+      "samePixels": true
+    },
+    "mask": {
+      "paths": 1,
+      "textures": 2,
+      "samePixels": true
+    },
+    "clipping-mask": {
+      "paths": 3,
+      "textures": 2,
+      "samePixels": true
+    }
+  }
+}

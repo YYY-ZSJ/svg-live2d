@@ -1,3 +1,4 @@
+import {aperturePath} from './eye-fit.mjs';
 import {pointsOf} from './path-data.mjs';
 import {parseTransform} from './vector-transform.mjs';
 import {at,invert,mul,unit} from './geometry.mjs';
@@ -21,8 +22,9 @@ function pathSamples(index,spaces,ids,reference) {
   const inv=invert(spaces.get(reference).local), samples=new Map();
   for (const id of ids) {
     const node=index.get(id);
-    if (node?.[0]!=='path') throw Error('附着源路径不存在，请选择现有路径执行 binding.rebind '+id);
-    const transform=mul(inv,spaces.get(id).local), points=pointsOf(node[1].d);
+    const d=id===reference?aperturePath(node):node?.[0]==='path'?node[1].d:undefined;
+    if (!d) throw Error('附着源路径不存在，请选择现有路径执行 binding.rebind '+id);
+    const transform=mul(inv,spaces.get(id).local), points=pointsOf(d);
     samples.set(id,{topology:points.map(p=>p.cmd+p.kind[0]).join('/'),coords:points.map(p=>at(transform,[p.x,p.y]))});
   }
   return samples;
@@ -45,7 +47,8 @@ function resolve(a,samples) {
 const inkPaths=(node,out=[])=>{if (!Array.isArray(node)) return out;if(node[0]==='path'&&node[1].id) out.push(node[1].id);else for (const n of node.slice(2)) inkPaths(n,out);return out;};
 function permittedSources(kind,record,index,chosen) {
   const roots=kind==='strand'?[record.target]:record.members.upper;
-  const ids=roots.flatMap(id=>inkPaths(index.get(id))), selected=chosen??ids;
+  const ids=roots.length?roots.flatMap(id=>inkPaths(index.get(id))):[record.aperture];
+  const selected=chosen??ids;
   if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(id=>!ids.includes(id)))throw Error('请使用当前眼睑或发束所属的源路径执行 binding.rebind');
   return selected;
 }

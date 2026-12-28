@@ -1,5 +1,6 @@
 export function mountInfluencePanel(panel,{model,dispatch,notify}){
   const box=document.createElement('fieldset');panel.append(box);
+  box.dataset.modelTool='form';
   box.innerHTML='<legend>组合修正影响范围</legend><label>参数轴<select aria-label="修正影响参数轴"></select></label>';
   const select=box.querySelector('select');
   const fields=['影响起点','完全生效值','影响终点'].map(text=>{

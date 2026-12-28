@@ -1,0 +1,346 @@
+{
+  "example": "examples/ai-spine-curves.md",
+  "run": "node --test --test-concurrency=1 test_interop*.mjs test_spine*.mjs",
+  "passed": 173,
+  "independent": "node interop-reader-curves.mjs <trusted local spine-core.js>",
+  "readers": {
+    "4.2.22": {
+      "old": {
+        "swipe": {
+          "samples": 241,
+          "axis": 3.3931439880063863e-9,
+          "point": 2.6112471838135045e-7,
+          "worst": 0.4041666666666667
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "first": {
+        "swipe": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "second": {
+        "swipe": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "layer": {
+        "old": {
+          "samples": 241,
+          "axis": 3.3931439880063863e-9,
+          "point": 11.40175425099138,
+          "worst": 0
+        },
+        "first": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "second": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "edited": {
+        "front": {
+          "samples": 120,
+          "axis": 0.04495099656379142,
+          "point": 3.690800378408214,
+          "worst": 0.24166666666666667
+        },
+        "back": {
+          "samples": 121,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "rotationWithSetup": 20.000000400688837
+      }
+    },
+    "4.2.121": {
+      "old": {
+        "swipe": {
+          "samples": 241,
+          "axis": 3.3931439880063863e-9,
+          "point": 2.6112471838135045e-7,
+          "worst": 0.4041666666666667
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "first": {
+        "swipe": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "second": {
+        "swipe": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        }
+      },
+      "layer": {
+        "old": {
+          "samples": 241,
+          "axis": 3.3931439880063863e-9,
+          "point": 11.40175425099138,
+          "worst": 0
+        },
+        "first": {
+          "samples": 241,
+          "axis": 0,
+          "point": 8.881784197001252e-16,
+          "worst": 0.65
+        },
+        "second": {
+          "samples": 241,
+          "axis": 0,
+          "point": 8.881784197001252e-16,
+          "worst": 0.65
+        }
+      },
+      "edited": {
+        "front": {
+          "samples": 120,
+          "axis": 0.04495099656379142,
+          "point": 3.690800378408214,
+          "worst": 0.24166666666666667
+        },
+        "back": {
+          "samples": 121,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "shelf": {
+          "samples": 241,
+          "axis": 0,
+          "point": 0,
+          "worst": 0
+        },
+        "rotationWithSetup": 20.000000400688837
+      }
+    }
+  },
+  "accounting": {
+    "method": "o200k_base 按每条命令的空格连接 argv 加 LF、紧凑 UTF-8 标准输入加 LF、标准输出与错误流原文计。生成样例与磁盘文件不计。",
+    "all": {
+      "input": {
+        "bytes": 635,
+        "tokens": 160
+      },
+      "output": {
+        "bytes": 1714,
+        "tokens": 607
+      }
+    },
+    "rows": [
+      {
+        "command": "asset raw.spine.json clips",
+        "input": {
+          "bytes": 59,
+          "tokens": 15
+        },
+        "output": {
+          "bytes": 256,
+          "tokens": 92
+        }
+      },
+      {
+        "command": "asset import art.json raw.spine.json opened.json map.json",
+        "input": {
+          "bytes": 90,
+          "tokens": 21
+        },
+        "output": {
+          "bytes": 294,
+          "tokens": 104
+        }
+      },
+      {
+        "command": "asset plan-export opened.json spine clips",
+        "input": {
+          "bytes": 74,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 294,
+          "tokens": 105
+        }
+      },
+      {
+        "command": "asset export opened.json spine take.spine.json",
+        "input": {
+          "bytes": 79,
+          "tokens": 18
+        },
+        "output": {
+          "bytes": 229,
+          "tokens": 83
+        }
+      },
+      {
+        "command": "ai opened.json do - --brief --out changed.json",
+        "input": {
+          "bytes": 161,
+          "tokens": 49
+        },
+        "output": {
+          "bytes": 68,
+          "tokens": 21
+        }
+      },
+      {
+        "command": "asset export changed.json spine again.spine.json --stdin",
+        "input": {
+          "bytes": 111,
+          "tokens": 26
+        },
+        "output": {
+          "bytes": 316,
+          "tokens": 110
+        }
+      },
+      {
+        "command": "asset again.spine.json clips",
+        "input": {
+          "bytes": 61,
+          "tokens": 15
+        },
+        "output": {
+          "bytes": 257,
+          "tokens": 92
+        }
+      }
+    ]
+  },
+  "scope": "X02 往返骨骼贝塞尔、单段返修和外部叠放时的延迟平移",
+  "fixture": "test_interop_curve_fixture.mjs curveFixture()",
+  "after": {
+    "source": [
+      {
+        "clip": "swipe",
+        "duration": 1,
+        "bones": 1,
+        "boneKeys": 9,
+        "boneCurves": 8,
+        "slots": 0,
+        "events": 0
+      },
+      {
+        "clip": "shelf/return",
+        "duration": 1,
+        "bones": 1,
+        "boneKeys": 2,
+        "boneCurves": 1,
+        "slots": 0,
+        "events": 0
+      }
+    ],
+    "preview": [
+      {
+        "clip": "swipe",
+        "duration": 1,
+        "bones": 1,
+        "boneKeys": 15,
+        "boneCurves": 8,
+        "slots": 0,
+        "events": 0
+      },
+      {
+        "clip": "shelf/return",
+        "duration": 1,
+        "bones": 1,
+        "boneKeys": 2,
+        "boneCurves": 1,
+        "slots": 0,
+        "events": 0
+      }
+    ],
+    "edited": [
+      {
+        "clip": "swipe",
+        "duration": 1,
+        "bones": 1,
+        "boneKeys": 24,
+        "boneCurves": 7,
+        "slots": 0,
+        "events": 0
+      },
+      {
+        "clip": "shelf/return",
+        "duration": 1,
+        "bones": 1,
+        "boneKeys": 2,
+        "boneCurves": 1,
+        "slots": 0,
+        "events": 0
+      }
+    ],
+    "restored": 9,
+    "lateStarts": 2,
+    "editedCurves": 8,
+    "curveEdits": 1,
+    "firstCurveEdit": "swipe / base / rotate",
+    "untouchedSource": true
+  },
+  "limits": [
+    "精确匹配骨轴的外部标量曲线",
+    "原生仍按十个区间采样",
+    "不处理已明确烘焙的骨",
+    "无贴图或真实视频渲染"
+  ]
+}

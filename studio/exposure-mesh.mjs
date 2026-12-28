@@ -1,25 +1,41 @@
-import {at,invert,mul} from './geometry.mjs';
+import {triangleFrame as frame,at,invert,mul} from './geometry.mjs';
 
 const tolerance=1e-8;
-const frame=([a,b,c])=>[b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1],...a];
+export {tolerance as inverseTolerance};
 const det=m=>m[0]*m[3]-m[1]*m[2];
 const inside=(inverse,p)=>{const [u,v]=at(inverse,p);return u>=-tolerance&&v>=-tolerance&&u+v<=1+tolerance;};
-const close=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<=tolerance*Math.max(1,...a.map(Math.abs),...b.map(Math.abs));
+const close=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<=tolerance*
+  Math.max(1,Math.abs(a[0]),Math.abs(a[1]),Math.abs(b[0]),Math.abs(b[1]));
 
 function triangle(points) {
-  const matrix=frame(points),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const matrix=frame(points),[a,b,c]=points;
   if(!Number.isFinite(det(matrix))||Math.abs(det(matrix))<=tolerance)throw Error('后件网格存在退化三角形，无法得到唯一材料坐标');
-  return {points,matrix,inverse:invert(matrix),minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)};
+  return {points,matrix,inverse:invert(matrix),minX:Math.min(a[0],b[0],c[0]),maxX:Math.max(a[0],b[0],c[0]),
+    minY:Math.min(a[1],b[1],c[1]),maxY:Math.max(a[1],b[1],c[1])};
 }
 
-// A strict separating axis also detects crossed triangles with no vertex inside the other.
-function intersect(a,b) {
+function projection(axis,p){
+  return (axis.dy*(p[0]-axis.x)-axis.dx*(p[1]-axis.y))/axis.length;
+}
+
+// On an edge normal, both endpoints project to zero. Compute each triangle's
+// interval once and reuse it for every neighbouring triangle in the sweep.
+function edgeAxes(points){
+  return points.map(([x,y],i)=>{
+    const p=points[(i+1)%3],dx=p[0]-x,dy=p[1]-y;
+    const axis={x,y,dx,dy,length:Math.hypot(dx,dy)};
+    const other=projection(axis,points[(i+2)%3]);
+    axis.min=Math.min(0,other);axis.max=Math.max(0,other);
+    return axis;
+  });
+}
+
+function intersect(a,b,firstAxes,secondAxes) {
   let tangent=false;
-  for(const points of [a.points,b.points])for(let i=0;i<3;i++){
-    const [x,y]=points[i],[u,v]=points[(i+1)%3],length=Math.hypot(u-x,v-y);
-    const project=([px,py])=>((v-y)*(px-x)-(u-x)*(py-y))/length;
-    const s=a.points.map(project),t=b.points.map(project);
-    const width=Math.min(Math.max(...s),Math.max(...t))-Math.max(Math.min(...s),Math.min(...t));
+  for(let i=0;i<6;i++){
+    const axis=i<3?firstAxes[i]:secondAxes[i-3],points=i<3?b.points:a.points;
+    const x=projection(axis,points[0]),y=projection(axis,points[1]),z=projection(axis,points[2]);
+    const width=Math.min(axis.max,Math.max(x,y,z))-Math.max(axis.min,Math.min(x,y,z));
     if(width < -tolerance)return false;
     tangent ||= width<=tolerance;
   }
@@ -33,11 +49,13 @@ function intersect(a,b) {
 
 function assertUnique(cells) {
   const sorted=[...cells].sort((a,b)=>a.minX-b.minX);
+  const axes=sorted.map(c=>edgeAxes(c.points));
   for(let i=0;i<sorted.length;i++)for(let j=i+1;j<sorted.length;j++){
     const a=sorted[i],b=sorted[j];
     if(b.minX>a.maxX+tolerance)break;
     if(b.minY>a.maxY+tolerance||a.minY>b.maxY+tolerance)continue;
-    if(intersect(a,b))throw Error('后件三角片重叠或接触位置具有多个材料坐标，拒绝补全');
+    if(intersect(a,b,axes[i],axes[j]))throw Object.assign(Error('后件三角片重叠或接触位置具有多个材料坐标，拒绝补全'),
+      {faces:[cells.indexOf(a),cells.indexOf(b)].sort((x,y)=>x-y)});
   }
 }
 

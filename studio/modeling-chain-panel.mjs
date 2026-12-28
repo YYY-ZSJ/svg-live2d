@@ -4,6 +4,7 @@ import {alignBoneOverlay,boneStrokes,scenePoint,sceneScale} from './modeling-cha
 
 export function mountChainCreator(host,{model,dispatch,notify,onSaved}) {
   const panel=document.createElement('details');
+  panel.dataset.modelTool='skeleton';panel.dataset.keywords='建骨 骨链';
   panel.innerHTML='<summary>在静止原稿上建立骨链</summary><label>骨链名称<input value="chain"></label><label>骨链运动父骨<select></select></label><div data-chain-view aria-label="静止骨链画布"></div><output aria-label="待创建骨点"></output><button data-remove>撤回一个骨点</button><button data-build>创建所画骨链</button>';
   host.append(panel);
   const name=panel.querySelector('input'),parent=panel.querySelector('select'),view=panel.querySelector('[data-chain-view]');

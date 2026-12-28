@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "implementation": "42477ff",
+  "scope": "通用驱动前参数动作，私有原画和工程不入库。短录制和长录制均为合成。数值为实际探针，不能代表任意连续时刻或成片像素。",
+  "short": {
+    "layered": {
+      "duration": 7.526299999999988,
+      "loop": false,
+      "channels": 58,
+      "keys": 4072,
+      "copied": 53,
+      "baked": 5,
+      "samples": 50,
+      "checks": 125,
+      "maxError": 1.7763568394002505e-15,
+      "tolerance": 0.0001,
+      "losses": [],
+      "spliced": 5
+    },
+    "probe": {
+      "samples": 15361,
+      "values": 1996930,
+      "peak": 7.105427357601002e-15,
+      "time": 3.152083333333333,
+      "id": "palmTurnR"
+    },
+    "preservedUnedited": 53,
+    "undo": true,
+    "redo": true
+  },
+  "long": {
+    "direct": {
+      "duration": 600.1079,
+      "loop": false,
+      "channels": 17,
+      "keys": 155119,
+      "copied": 17,
+      "baked": 0,
+      "samples": 0,
+      "checks": 0,
+      "maxError": 0,
+      "tolerance": 0.0001,
+      "losses": []
+    },
+    "channels": 5,
+    "from": 360.25,
+    "to": 360.85,
+    "legacyLimit": "烘焙超过 65534 个采样点，请缩短 from、to 区间或减少通道。未写动作，请分段处理或保存完整工程。",
+    "repaired": {
+      "duration": 600.1079,
+      "loop": false,
+      "channels": 17,
+      "keys": 155063,
+      "copied": 12,
+      "baked": 5,
+      "samples": 50,
+      "checks": 125,
+      "maxError": 1.7763568394002505e-15,
+      "tolerance": 0.0001,
+      "losses": [],
+      "spliced": 5
+    },
+    "preserved": true,
+    "check": {
+      "times": 17997,
+      "values": 305949,
+      "peak": 1.7763568394002505e-15
+    },
+    "guard": {
+      "at": "motion",
+      "message": "当前混合需要整段烘焙，超过 65534 个采样点",
+      "outputExists": false
+    }
+  },
+  "boundary": {
+    "first": {
+      "tests": 209,
+      "over": 44
+    },
+    "after": {
+      "tests": 389,
+      "passed": 389,
+      "blocked": 0,
+      "over": 0,
+      "values": 1253899,
+      "worst": 0.0007200821999105433,
+      "byType": {
+        "floor": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.000020832468878073662
+        },
+        "cap": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.000020832468878073662
+        },
+        "fade-in": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.000020831597292880755
+        },
+        "fade-out": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.000020918758757870748
+        },
+        "offset-reverse": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.0000016999999999933735
+        },
+        "splice": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 6.661338147750939e-16
+        },
+        "force-grid": {
+          "count": 22,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.000005933609958042041
+        },
+        "bezier": {
+          "count": 55,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.00007487785390869472
+        },
+        "micro": {
+          "count": 30,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.000011881767449983816
+        },
+        "moving-steps": {
+          "count": 60,
+          "over": 0,
+          "blocked": 0,
+          "worst": 2.0000000001962892e-7
+        },
+        "extra-bezier": {
+          "count": 90,
+          "over": 0,
+          "blocked": 0,
+          "worst": 0.0007200821999105433
+        }
+      }
+    },
+    "note": "分组各有误差限。含淡变、截顶、循环与反放阶跃前后的可表示时刻。"
+  },
+  "meter": {
+    "clock": {
+      "calls": 5,
+      "uiActions": 0,
+      "inputBytes": 604,
+      "outputBytes": 1083,
+      "inputTokens": 193,
+      "outputTokens": 404,
+      "rawSVGPaths": 0,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 45,
+          "outputBytes": 212,
+          "inputTokens": 14,
+          "outputTokens": 78,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 72,
+          "outputBytes": 235,
+          "inputTokens": 21,
+          "outputTokens": 84,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 141,
+          "outputBytes": 232,
+          "inputTokens": 42,
+          "outputTokens": 83,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 192,
+          "outputBytes": 190,
+          "inputTokens": 55,
+          "outputTokens": 60,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 154,
+          "outputBytes": 214,
+          "inputTokens": 61,
+          "outputTokens": 99,
+          "rawSVGPaths": 0
+        }
+      ]
+    },
+    "fromKeys": {
+      "calls": 5,
+      "uiActions": 0,
+      "inputBytes": 576,
+      "outputBytes": 1083,
+      "inputTokens": 184,
+      "outputTokens": 404,
+      "rawSVGPaths": 0,
+      "steps": [
+        {
+          "op": "ai",
+          "inputBytes": 45,
+          "outputBytes": 212,
+          "inputTokens": 14,
+          "outputTokens": 78,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 72,
+          "outputBytes": 235,
+          "inputTokens": 21,
+          "outputTokens": 84,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 141,
+          "outputBytes": 232,
+          "inputTokens": 42,
+          "outputTokens": 83,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 164,
+          "outputBytes": 190,
+          "inputTokens": 46,
+          "outputTokens": 60,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 154,
+          "outputBytes": 214,
+          "inputTokens": 61,
+          "outputTokens": 99,
+          "rawSVGPaths": 0
+        }
+      ]
+    },
+    "saved": {
+      "mode": "saved",
+      "out": "full.motion.json",
+      "duration": 7.526299999999988,
+      "loop": false,
+      "channels": 58,
+      "keys": 4072,
+      "copied": 53,
+      "baked": 5,
+      "samples": 50,
+      "checks": 125,
+      "maxError": 1.7763568394002505e-15,
+      "tolerance": 0.0001,
+      "losses": [],
+      "spliced": 5
+    },
+    "loaded": {
+      "ok": true,
+      "mode": "saved",
+      "revision": 2,
+      "changed": true,
+      "commands": 59,
+      "timeline": {
+        "duration": 7.526299999999988,
+        "loop": false,
+        "cleared": {
+          "rows": 58,
+          "keys": 757,
+          "layers": 0
+        }
+      },
+      "keys": {
+        "count": 4072
+      }
+    },
+    "encoding": "o200k_base",
+    "method": "verify_cli_cost.Calls，五次均试算、全量导出、另存五轨、整段重开、查四个时刻。仅比较命令字符串、标准输入及回执，文件、图像及研发另计。两份重开工程逐字节相同。"
+  },
+  "lesson": {
+    "preview": {
+      "mode": "preview",
+      "duration": 4,
+      "loop": true,
+      "channels": 3,
+      "keys": 62,
+      "copied": 0,
+      "baked": 3,
+      "samples": 1928,
+      "checks": 7717,
+      "maxError": 0.000008399999999297858,
+      "tolerance": 0.0001,
+      "losses": []
+    },
+    "saved": {
+      "mode": "saved",
+      "out": "response.motion.json",
+      "duration": 4,
+      "loop": true,
+      "channels": 3,
+      "keys": 62,
+      "copied": 0,
+      "baked": 3,
+      "samples": 1928,
+      "checks": 7717,
+      "maxError": 0.000008399999999297858,
+      "tolerance": 0.0001,
+      "losses": []
+    },
+    "load": {
+      "ok": true,
+      "mode": "saved",
+      "revision": 2,
+      "changed": true,
+      "commands": 4,
+      "timeline": {
+        "duration": 4,
+        "loop": true,
+        "cleared": {
+          "rows": 0,
+          "keys": 0,
+          "layers": 0
+        }
+      },
+      "keys": {
+        "count": 62
+      }
+    },
+    "source": "examples/face-marked-take.json",
+    "after": [
+      [
+        0.2,
+        0.19999999999999984,
+        0,
+        0.6499999999999992
+      ],
+      [
+        0.35,
+        0.35000000000000003,
+        0,
+        0.9099999999999988
+      ],
+      [
+        0.55,
+        0.5500000000000005,
+        0,
+        0.10000000000000187
+      ],
+      [
+        1,
+        0.47999999999999976,
+        1,
+        0.3
+      ]
+    ],
+    "undo": true,
+    "redo": true,
+    "patch": "examples/face-repair.json",
+    "meter": {
+      "calls": 11,
+      "uiActions": 0,
+      "inputBytes": 1189,
+      "outputBytes": 1967,
+      "inputTokens": 399,
+      "outputTokens": 757,
+      "rawSVGPaths": 0,
+      "steps": [
+        {
+          "op": "face-plan",
+          "inputBytes": 100,
+          "outputBytes": 311,
+          "inputTokens": 29,
+          "outputTokens": 112,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 166,
+          "outputBytes": 143,
+          "inputTokens": 51,
+          "outputTokens": 43,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 116,
+          "outputBytes": 179,
+          "inputTokens": 38,
+          "outputTokens": 57,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 55,
+          "outputBytes": 183,
+          "inputTokens": 18,
+          "outputTokens": 66,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 86,
+          "outputBytes": 210,
+          "inputTokens": 25,
+          "outputTokens": 72,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 185,
+          "outputBytes": 167,
+          "inputTokens": 55,
+          "outputTokens": 53,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 127,
+          "outputBytes": 224,
+          "inputTokens": 49,
+          "outputTokens": 104,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 128,
+          "outputBytes": 240,
+          "inputTokens": 50,
+          "outputTokens": 109,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "undo",
+          "inputBytes": 49,
+          "outputBytes": 35,
+          "inputTokens": 17,
+          "outputTokens": 16,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "redo",
+          "inputBytes": 49,
+          "outputBytes": 35,
+          "inputTokens": 17,
+          "outputTokens": 16,
+          "rawSVGPaths": 0
+        },
+        {
+          "op": "ai",
+          "inputBytes": 128,
+          "outputBytes": 240,
+          "inputTokens": 50,
+          "outputTokens": 109,
+          "rawSVGPaths": 0
+        }
+      ]
+    }
+  }
+}

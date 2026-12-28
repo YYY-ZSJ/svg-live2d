@@ -1,0 +1,249 @@
+{
+  "method": "verify_cli_cost.Calls",
+  "parameters": {
+    "kind": "constraints",
+    "ids": [
+      "drag.fold",
+      "drag.end"
+    ],
+    "set": {
+      "damping": 0.65
+    }
+  },
+  "sameProjectAndHistory": true,
+  "encoding": "o200k_base",
+  "source": "examples/ai-latch.svgrig.json",
+  "before": {
+    "revision": 0,
+    "total": 2,
+    "cols": [
+      "id"
+    ],
+    "rows": [
+      [
+        "drag.fold"
+      ],
+      [
+        "drag.end"
+      ]
+    ],
+    "common": {
+      "damping": 0.57,
+      "frequency": 2.5
+    }
+  },
+  "after": {
+    "revision": 1,
+    "total": 2,
+    "cols": [
+      "id"
+    ],
+    "rows": [
+      [
+        "drag.fold"
+      ],
+      [
+        "drag.end"
+      ]
+    ],
+    "common": {
+      "damping": 0.65,
+      "frequency": 2.5
+    }
+  },
+  "preview": {
+    "ok": true,
+    "mode": "preview",
+    "revision": 1,
+    "changed": true,
+    "commands": 2
+  },
+  "applied": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 1,
+    "changed": true,
+    "commands": 2
+  },
+  "query": {
+    "times": [
+      0.512,
+      0.56,
+      0.72
+    ],
+    "bones": [
+      "end"
+    ],
+    "digits": 6
+  },
+  "old": {
+    "revision": 0,
+    "columns": [
+      "seconds",
+      "world.end"
+    ],
+    "rows": [
+      [
+        0.512,
+        [
+          -1.268975,
+          -0.448822,
+          -0.059765,
+          0.743954,
+          71.718456,
+          52.604118
+        ]
+      ],
+      [
+        0.56,
+        [
+          -1.285888,
+          -0.39939,
+          -0.032062,
+          0.74498,
+          70.319884,
+          56.771983
+        ]
+      ],
+      [
+        0.72,
+        [
+          -1.329455,
+          -0.205758,
+          0.081045,
+          0.742967,
+          66.73829,
+          71.534223
+        ]
+      ]
+    ]
+  },
+  "edited": {
+    "revision": 1,
+    "columns": [
+      "seconds",
+      "world.end"
+    ],
+    "rows": [
+      [
+        0.512,
+        [
+          -1.269433,
+          -0.446393,
+          -0.057764,
+          0.744539,
+          71.698107,
+          52.65468
+        ]
+      ],
+      [
+        0.56,
+        [
+          -1.285871,
+          -0.399454,
+          -0.032107,
+          0.744973,
+          70.322369,
+          56.759593
+        ]
+      ],
+      [
+        0.72,
+        [
+          -1.32921,
+          -0.212117,
+          0.075669,
+          0.742503,
+          66.784719,
+          71.37767
+        ]
+      ]
+    ]
+  },
+  "command": {
+    "calls": 7,
+    "uiActions": 0,
+    "inputBytes": 959,
+    "outputBytes": 1493,
+    "inputTokens": 305,
+    "outputTokens": 534,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 40,
+        "outputBytes": 603,
+        "inputTokens": 13,
+        "outputTokens": 164,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 169,
+        "outputBytes": 117,
+        "inputTokens": 48,
+        "outputTokens": 40,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 110,
+        "outputBytes": 259,
+        "inputTokens": 44,
+        "outputTokens": 124,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 172,
+        "outputBytes": 70,
+        "inputTokens": 51,
+        "outputTokens": 21,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 191,
+        "outputBytes": 68,
+        "inputTokens": 57,
+        "outputTokens": 21,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 168,
+        "outputBytes": 117,
+        "inputTokens": 48,
+        "outputTokens": 40,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 109,
+        "outputBytes": 259,
+        "inputTokens": 44,
+        "outputTokens": 124,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "fullCommand": {
+    "calls": 1,
+    "uiActions": 0,
+    "inputBytes": 746,
+    "outputBytes": 68,
+    "inputTokens": 245,
+    "outputTokens": 21,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 746,
+        "outputBytes": 68,
+        "inputTokens": 245,
+        "outputTokens": 21,
+        "rawSVGPaths": 0
+      }
+    ]
+  }
+}

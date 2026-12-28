@@ -24,3 +24,27 @@ python -B -X utf8 studio/test_cloth_patterned.py ./花袖单段确认 --source s
 ```
 
 首次评分在两项门槛超出时返回非零。重新运行其他版本的算法时用 `--current` 和单独的输出目录。
+
+## 在确认过的范围内保留原稿并补绘
+
+[当前可编辑工程](localized-span/left-sleeve/left-sleeve.svgrig.json) · [同条件回放](localized-span/left-sleeve/left-sleeve-motion.mp4) · [曲线及全幅检查](localized-span/left-sleeve/first-score.json) · [逐帧明细](localized-span/left-sleeve/left-sleeve-roi.json)
+
+这是看过首次失败后，在同一件原稿上的开发复测。作者须在「局部显露与补全」确认切口两侧原属同一条三次曲线。测试中的判断由 Codex 作出。系统先检验所有相邻控制点、可见性和前后归属。原始路径和复原曲线的描边均在接触网格的分辨率下量测，按相同画幅、像素比和字体状态比较修前与修后。参见 [Canvas 描边命中](https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-ispointinstroke)及 [SVG 描边的形状](https://www.w3.org/TR/SVG/painting.html#StrokeShape)。
+
+合并曲线在整张静止画面造成 154 个像素变化，最高 51/255。此方案被拒。补绘只允许不透明的实色和同一路径实线、完整被遮挡的接触范围，且原材质不能另带蒙版、裁剪或滤镜。原路径保留原始 d，复原的路径只在接触区内显示。两个用户坐标遮罩重合一个采样间距，防止独立抗锯齿产生透明缝。再次逐通道验证静止画面。若不一致，仍拒绝应用。保存重开和移除撤销均已验证。
+
+| 取景边长 | 17 姿态中区域超差面积峰值 | 区域内二值孔和软欠绘最大连通面积 | 静止全幅变化 |
+| ---: | ---: | ---: | ---: |
+| 128 | 0 | 0 / 0 | 0 |
+| 256（登记条件） | 0.01851% | 0 / 0 | 0 |
+| 384 | 0.00819% | 0 / 0 | 0 |
+| 512 | 0.00463% | 0 / 0 | 0 |
+| 1024 | 0.00116% | 0 / 0 | 0 |
+
+在接触区外一圈显示像素以内，补绘相对裁缺输入仍有最多 38 个超阈值的边缘差异，越过该圈为 0。独立后件在整个 256 像素取景中与未裁缺原画有 371 个像素差异大于 8/255。登记的成品判定仅覆盖接触区。十个角色锚点共 170 次复核，颜色差均为 0。另将圈选范围上下各缩小 1.3 个单位，描边在第 67 列第 0 行触及采样边界，检查拒绝应用，标记定位、保存重开及 17 帧导出复核通过。[五尺寸逐帧表](localized-span/scales.json) · [锚点](localized-span/anchors.json) · [完整与窄窗](localized-span/diagnosis.json) · [重开及撤销](localized-span/saved-study.json)
+
+```powershell
+python -B -X utf8 studio/test_cloth_scales.py studio/examples/exposure-evidence/cloth/sobek-flower/localized-span/left-sleeve/left-sleeve.svgrig.json ./花袖多尺寸.json
+python -B -X utf8 studio/verify_cloth_contact_points.py ./花袖诊断复测
+python -B -X utf8 studio/verify_cloth_studies.py ./花袖重开复测
+```

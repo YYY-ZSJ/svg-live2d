@@ -1,0 +1,37 @@
+{
+  "chrome": "159.0.8154.113",
+  "flags": [
+    "--disable-gpu",
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "modelSHA256": "d5a75319c2cf1b7131b7a65efa14489048d7a4dfb638498719fff8bfc48b7c36",
+  "sdkHTML": "9c01969e281824ec747af6091f1ba999a1b30869dddde2707f6671597f66d6b2",
+  "samples": [
+    {
+      "count": 30,
+      "seconds": 300.00810000000894,
+      "firstMs": 138.29999999701977,
+      "frames": 9385,
+      "meanFps": 31.282488706137336,
+      "p95Ms": 46.69999998807907,
+      "p95UpdateMs": 17.80000001192093,
+      "budgetMet": false,
+      "peakJSBytes": 39379836,
+      "svgNodes": 3210,
+      "maxMatrixDifference": 0,
+      "reloadMs": 36.599999994039536,
+      "remainingNodes": 0
+    }
+  ]
+}

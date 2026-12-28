@@ -1,0 +1,126 @@
+{
+  "lantern": {
+    "cost": {
+      "commands": 5,
+      "inputBytes": 137,
+      "outputBytes": 226
+    },
+    "fps": 24,
+    "samples": 97,
+    "methods": {
+      "source-affine": 2,
+      "bezier-paths": 95
+    },
+    "contour": {
+      "errors": {
+        "cap": 4.757258731154e-09,
+        "tassel": 7.49524212683936e-05,
+        "paper": 7.167914911860898e-05,
+        "star": 1.2529773472505943e-06,
+        "ray": 7.603169376483459e-07,
+        "light": 7.256958193453858e-05
+      },
+      "restored": true
+    },
+    "size": [
+      640,
+      576
+    ],
+    "peakSeconds": 2,
+    "loopMax": 0,
+    "restVsOriginalMax": 0,
+    "peakVsSampling": {
+      "max": 117,
+      "over2": 3197,
+      "over8": 1491,
+      "mean": 0.11063368055555556
+    }
+  },
+  "silk": {
+    "cost": {
+      "commands": 7,
+      "inputBytes": 217,
+      "outputBytes": 248
+    },
+    "fps": 24,
+    "samples": 37,
+    "methods": {
+      "source-affine": 2,
+      "bezier-paths": 35
+    },
+    "contour": {
+      "errors": {
+        "circle": 6.90609528773726e-05
+      },
+      "restored": true
+    },
+    "size": [
+      744,
+      624
+    ],
+    "peakSeconds": 0.75,
+    "loopMax": 0,
+    "restVsOriginalMax": 0,
+    "peakVsSampling": {
+      "max": 60,
+      "over2": 1488,
+      "over8": 386,
+      "mean": 0.03118753446374414
+    },
+    "maxClampGap": 8.174351364687027e-07
+  },
+  "editor": {
+    "picked": "light",
+    "undo": true,
+    "xmlUnchanged": true,
+    "reopen": true
+  },
+  "fallback": {
+    "css": {
+      "method": "svg-sampling",
+      "reason": "原稿含 CSS 样式表，替换图元可能改变标签或同级选择器",
+      "vsSamplingMax": 0
+    },
+    "opacity": {
+      "method": "svg-sampling",
+      "reason": "混合图元有半透明填充或不透明度，需保留原图层合成",
+      "vsSamplingMax": 0
+    },
+    "stroke": {
+      "method": "svg-sampling",
+      "reason": "circle 图元含原生描边或非实色填充",
+      "vsSamplingMax": 0
+    },
+    "inline": {
+      "method": "svg-sampling",
+      "reason": "混合图元的几何或变换由行内 CSS 控制",
+      "vsSamplingMax": 0
+    },
+    "reference": {
+      "method": "svg-sampling",
+      "reason": "原稿的外部实例或动画引用此材质或其内部笔触",
+      "vsSamplingMax": 0
+    },
+    "animation": {
+      "method": "svg-sampling",
+      "reason": "原稿的外部实例或动画引用此材质或其内部笔触",
+      "vsSamplingMax": 0
+    },
+    "percent": {
+      "method": "svg-sampling",
+      "reason": "circle 的 r 仅可使用用户单位或 px",
+      "vsSamplingMax": 0
+    },
+    "fold": {
+      "method": "svg-sampling",
+      "reason": "材质三角退化或翻折",
+      "vsSamplingMax": 0
+    }
+  },
+  "exportedSvgVsPlayer": {
+    "max": 0,
+    "over2": 0,
+    "over8": 0,
+    "mean": 0.0
+  }
+}

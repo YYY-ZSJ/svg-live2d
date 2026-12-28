@@ -1,0 +1,268 @@
+{
+  "scope": "A08/S06 仅录制折节时验证活动后代骨末端。所有工件由 examples/ai-latch.svgrig.json 在内存派生。",
+  "before": "c690062",
+  "example": "examples/ai-dynamics-follow.md",
+  "fixture": "test_ai_dynamics_follow_fixture.mjs cases()",
+  "run": "node --test --test-concurrency=1 test_ai_dynamics*.mjs test_skeleton*.mjs test_bake*.mjs test_studio_bone_physics.mjs test_studio_constraints.mjs test_studio_final_pose.mjs test_studio_bake.mjs test_outfit_activation.mjs test_ai_guide.mjs",
+  "passed": 109,
+  "unit": "node test_ai_dynamics_follow.mjs",
+  "method": "同一原生 SDK 的 timeline 时钟独立重开、乱序 seek，分别将骨根及两个骨轴端映至求解与显示空间，取欧氏距离最大值。未调用烘焙内部的 boneDeviation。旧版与新版用相同原生样本、网格和命令。",
+  "probe": "每组 1204 次，1196 个独立时刻。0 至 1 秒按 960 Hz 取样，补充滑块 121 次、换装短峰 101 次及七个切点和两侧相邻浮点数。检查范围外 0.49 秒前及 0.95 秒起。单位是原画单位。",
+  "rows": "依次为工况、空间、容差、旧键数、新键数、旧回执峰差、旧 SDK 峰差、新回执峰差、新 SDK 峰差、新 SDK 最坏时刻、骨、窗外峰差。每组只给 fold 写键。",
+  "costume": "festival 把 plain 换成长饰片 long，仅在 [0.52505,0.52530) 可见。tail 由替换蒙皮激活，spare 属于未穿戴套装，other 不在子树。off 未启用 festival。",
+  "limits": "校验当前装束下的活跃后代，其余装束或运行时临时 wear 需重新验证。只测有限时刻的骨坐标，未验证未采样瞬间、矢量形变和像素误差。",
+  "counting": "本机 o200k_base，输入计空格连接的实际 Node 命令及紧凑标准输入 JSON，各以 LF 结尾。输出计 stdout 加 stderr 的原始 UTF-8。main 为试算、另存、取样三次，all 加一次撤销与重做。不计工程及脚本文件。",
+  "checks": [
+    ["latch","local",0.04,10,14,0.02992287,0.045862954,0.01229953,0.01229495,0.5125,"end",0],
+    ["latch","world",0.04,15,15,0.02360332,0.035241185,0.03524671,0.035241185,0.521875,"end",0],
+    ["path-ik","local",0.04,21,42,0.02438189,0.061692283,0.0120388,0.012020987,0.7333333333333333,"tail",0],
+    ["path-ik","world",0.04,25,62,0.02931831,0.092873087,0.01184427,0.0095781721,0.6072916666666667,"tail",0],
+    ["ik-path","local",0.04,14,23,0.02367428,0.04581601,0.01217694,0.012171139,0.6760416666666667,"tail",0],
+    ["ik-path","world",0.04,23,23,0.01113292,0.02354515,0.02356785,0.02354515,0.7291666666666666,"tail",0],
+    ["costume","local",0.04,10,18,0.02992702,0.077713108,0.009646762,0.0096449654,0.6479166666666667,"tail",0],
+    ["costume","world",0.04,15,26,0.02360332,0.062560726,0.008549707,0.0085598514,0.55625,"tail",0],
+    ["off","local",0.04,10,14,0.02992702,0.045862954,0.01209611,0.012098465,0.5125,"end",0],
+    ["off","world",0.04,15,15,0.02360332,0.035241185,0.03524671,0.035241185,0.521875,"end",0],
+    ["extended","local",0.08,10,15,0.02992287,0.12894947,0.02928029,0.029318056,0.5385416666666667,"tail",0],
+    ["extended","world",0.08,13,23,0.05650102,0.096740665,0.02469532,0.024663379,0.5104166666666666,"tail",0],
+    ["projection","local",0.04,10,16,0.02992662,0.069987602,0.01208354,0.012090651,0.5677083333333334,"end",0],
+    ["projection","world",0.04,15,23,0.02360332,0.052942788,0.01339284,0.013371536,0.5104166666666666,"end",0]
+  ],
+  "visible": [
+    {
+      "space": "local",
+      "old": 0.07771310772573102,
+      "now": 0.00016411442187431362
+    },
+    {
+      "space": "world",
+      "old": 0.06256072580687538,
+      "now": 0.0033305094403632833
+    }
+  ],
+  "trial": [
+    {
+      "space": "local",
+      "peak": 0.016950374412461,
+      "outside": 4.263256414560601e-14,
+      "trial": 0.01695171,
+      "stored": 0.000004444361
+    },
+    {
+      "space": "world",
+      "peak": 0.039304519877734576,
+      "outside": 4.263256414560601e-14,
+      "trial": 0.03927161,
+      "stored": 0.0001290712
+    }
+  ],
+  "refresh": {
+    "stats": {
+      "samples": 1210,
+      "peak": 0.028254057695659817,
+      "worst": {
+        "t": 0.7552083333333334,
+        "id": "end"
+      },
+      "tip": 0.028254057695659817,
+      "outside": 7.105427357601002e-14,
+      "visible": 0
+    },
+    "report": {
+      "id": "catch",
+      "space": "local",
+      "from": 0.57,
+      "to": 0.82,
+      "fps": 30,
+      "checkHz": 480,
+      "tolerance": 0.04,
+      "layer": "take-catch",
+      "keys": 15,
+      "samples": 121,
+      "holds": 0,
+      "checks": 245,
+      "maxError": 0.02825362,
+      "worst": {
+        "bone": "end",
+        "time": 0.7554166666666666,
+        "between": false
+      },
+      "followers": {
+        "count": 1,
+        "maxError": 0.02825362
+      },
+      "boneSliders": 1,
+      "boneSliderKeys": 0,
+      "boneSliderProbes": 481,
+      "refresh": {
+        "range": [
+          0.57,
+          0.82
+        ],
+        "bridgeFrames": 0,
+        "tracks": 1,
+        "beforeError": 12.60462,
+        "beforeWorst": {
+          "bone": "end",
+          "time": 0.6775,
+          "between": false
+        },
+        "outsideChecks": 4,
+        "outsideError": 6.606549e-14
+      }
+    }
+  },
+  "preview": {
+    "id": "catch",
+    "space": "local",
+    "from": 0.49,
+    "to": 0.95,
+    "fps": 30,
+    "checkHz": 480,
+    "tolerance": 0.04,
+    "layer": "take-catch",
+    "keys": 14,
+    "samples": 230,
+    "holds": 4,
+    "checks": 463,
+    "maxError": 0.01229953,
+    "worst": {
+      "bone": "end",
+      "time": 0.5129166666666667,
+      "between": false
+    },
+    "followers": {
+      "count": 1,
+      "maxError": 0.01229953
+    },
+    "boneSliders": 1,
+    "boneSliderKeys": 4,
+    "boneSliderProbes": 1058,
+    "refinement": {
+      "initialError": 0.04585635567784781,
+      "added": 0,
+      "cuts": 0,
+      "initialWorst": {
+        "bone": "end",
+        "time": 0.5254166666666666,
+        "between": false
+      },
+      "boneTolerance": 0.01304883
+    }
+  },
+  "main": {
+    "input": {
+      "bytes": 556,
+      "tokens": 177
+    },
+    "output": {
+      "bytes": 1507,
+      "tokens": 528
+    }
+  },
+  "all": {
+    "input": {
+      "bytes": 652,
+      "tokens": 201
+    },
+    "output": {
+      "bytes": 1577,
+      "tokens": 560
+    }
+  },
+  "records": [
+    {
+      "command": "node ../../../../studio/cli.mjs ai ../../../../studio/examples/ai-latch.svgrig.json do - --brief",
+      "stdin": {
+        "dynamics": {
+          "bones": "fold",
+          "bake": {
+            "id": "catch",
+            "space": "local",
+            "tolerance": 0.04,
+            "layer": true,
+            "from": 0.49,
+            "to": 0.95
+          }
+        }
+      },
+      "input": {
+        "bytes": 217,
+        "tokens": 70
+      },
+      "output": {
+        "bytes": 658,
+        "tokens": 220
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs ai ../../../../studio/examples/ai-latch.svgrig.json do - --brief --out catch.json",
+      "stdin": {
+        "dynamics": {
+          "bones": "fold",
+          "bake": {
+            "id": "catch",
+            "space": "local",
+            "tolerance": 0.04,
+            "layer": true,
+            "from": 0.49,
+            "to": 0.95
+          }
+        }
+      },
+      "input": {
+        "bytes": 234,
+        "tokens": 74
+      },
+      "output": {
+        "bytes": 656,
+        "tokens": 220
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs ai catch.json sample -",
+      "stdin": {
+        "times": [
+          0.525,
+          0.95
+        ],
+        "bones": [
+          "end"
+        ],
+        "digits": 6
+      },
+      "input": {
+        "bytes": 105,
+        "tokens": 33
+      },
+      "output": {
+        "bytes": 193,
+        "tokens": 88
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs undo catch.json",
+      "stdin": null,
+      "input": {
+        "bytes": 48,
+        "tokens": 12
+      },
+      "output": {
+        "bytes": 35,
+        "tokens": 16
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs redo catch.json",
+      "stdin": null,
+      "input": {
+        "bytes": 48,
+        "tokens": 12
+      },
+      "output": {
+        "bytes": 35,
+        "tokens": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "flags": [
+    "--disable-partial-raster",
+    "--force-color-profile=srgb",
+    "--disable-lcd-text",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-precise-memory-info"
+  ],
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "fixture": "project",
+  "stagger": true,
+  "fullViewport": true,
+  "modelSHA256": "00a5a5a227a9dc38ce763dad99a6edd02833e4046b645a91643433d384f3f338",
+  "sdkHTML": "360ef4b4c956dd317c5d3a9a71679d55cb6cd5e8a8a12f9c179e8599ee782a9e",
+  "samples": [
+    {
+      "count": 30,
+      "seconds": 300.0040999999978,
+      "firstMs": 1014.3000000007451,
+      "delays": {
+        "budgetMs": 33.333333333333336,
+        "count": 57,
+        "groups": {
+          "initial": 0,
+          "update": 1,
+          "callback": 39,
+          "between": 0,
+          "mixed": 17
+        },
+        "maxConsecutive": 1,
+        "worst": [
+          {
+            "frame": 16200,
+            "atMs": 189837.3999999985,
+            "intervalMs": 47.599999997764826,
+            "previousUpdateMs": 16.299999997019768,
+            "previousOtherMs": 31.0,
+            "betweenMs": 0.30000000074505806,
+            "rafStepMs": 48.59999999997672,
+            "dispatchMs": 0.5999999985215254,
+            "category": "callback"
+          },
+          {
+            "frame": 15420,
+            "atMs": 176786,
+            "intervalMs": 47.5,
+            "previousUpdateMs": 11.399999998509884,
+            "previousOtherMs": 35.69999999925494,
+            "betweenMs": 0.4000000022351742,
+            "rafStepMs": 48.60000000000582,
+            "dispatchMs": 3.8999999999941792,
+            "category": "callback"
+          },
+          {
+            "frame": 12000,
+            "atMs": 119782.19999999925,
+            "intervalMs": 45.899999998509884,
+            "previousUpdateMs": 19.5,
+            "previousOtherMs": 25.899999998509884,
+            "betweenMs": 0.5,
+            "rafStepMs": 48.5,
+            "dispatchMs": 1.2999999992607627,
+            "category": "callback"
+          },
+          {
+            "frame": 14640,
+            "atMs": 163979.3999999985,
+            "intervalMs": 43.69999999925494,
+            "previousUpdateMs": 18.199999999254942,
+            "previousOtherMs": 25.199999999254942,
+            "betweenMs": 0.30000000074505806,
+            "rafStepMs": 42.5,
+            "dispatchMs": 3.0999999985215254,
+            "category": "callback"
+          },
+          {
+            "frame": 17160,
+            "atMs": 205596.69999999925,
+            "intervalMs": 43.600000001490116,
+            "previousUpdateMs": 13.400000002235174,
+            "previousOtherMs": 29.899999998509884,
+            "betweenMs": 0.30000000074505806,
+            "rafStepMs": 42.39999999999418,
+            "dispatchMs": 4.599999999249121,
+            "category": "callback"
+          }
+        ]
+      },
+      "frames": 24042,
+      "updates": 721260,
+      "meanFps": 80.1389047683021,
+      "p95Ms": 19.399999998509884,
+      "p99Ms": 24.100000001490116,
+      "p95UpdateMs": 18.399999998509884,
+      "budgetMet": true,
+      "peakJSBytes": 57903333,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 4,
+      "maxDraws": 1,
+      "width": 1280,
+      "height": 720,
+      "vertices": 45610,
+      "triangles": 60800,
+      "uploadBytes": 596520,
+      "vertexUploadBytes": 596520,
+      "fullVertexBytes": 1824400,
+      "bufferBytes": 2386920,
+      "drawCalls": 1,
+      "sharedEyes": false,
+      "eyeUploadBytes": null,
+      "textureBytes": 25625340,
+      "textures": 3,
+      "textureScale": 1.3516896120150188,
+      "atlasPages": 1,
+      "sampling": "mipmap",
+      "prebuilt": false,
+      "phases": {
+        "advanceMs": {
+          "mean": 6.5926669994213425,
+          "p50": 5.699999999254942,
+          "p95": 10.800000000745058,
+          "p99": 11.5
+        },
+        "layoutMs": {
+          "mean": 0.010032443220142755,
+          "p50": 0,
+          "p95": 0.10000000149011612,
+          "p99": 0.10000000149011612
+        },
+        "geometryMs": {
+          "mean": 3.90436319772843,
+          "p50": 3.400000002235174,
+          "p95": 6.399999998509884,
+          "p99": 6.900000002235174
+        },
+        "submitMs": {
+          "mean": 1.1768114133563277,
+          "p50": 1,
+          "p95": 2,
+          "p99": 2.100000001490116
+        }
+      },
+      "glErrors": 0,
+      "meanGeometryUploadBytes": 635614.3550453373,
+      "meanVertexUploadBytes": 596613.3298394476,
+      "meanFullVertexBytes": 1827431.7078446052,
+      "vertexUploadFraction": 0.32647640252621707,
+      "minDistinctClocks": 30,
+      "maxMatrixDifference": 0,
+      "maxPoseDifference": 0,
+      "replayIndices": [
+        0,
+        15,
+        29
+      ],
+      "comparisonCount": 400,
+      "eventCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replayedEvents": 0,
+      "reloadMs": 514.6000000014901,
+      "remainingNodes": 0,
+      "processPeakBytes": {
+        "browser": 142278656,
+        "renderer": 631443456,
+        "GPU": 338657280,
+        "network.mojom.NetworkService": 41193472,
+        "storage.mojom.StorageService": 20471808
+      }
+    }
+  ],
+  "profile": true,
+  "chrome": "159.0.8154.113",
+  "features": {
+    "webgl": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled"
+  }
+}

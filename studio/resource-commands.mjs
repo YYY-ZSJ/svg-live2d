@@ -1,3 +1,4 @@
+import {audioClip} from './performance-wav.mjs';
 import {setValue,removeValue,nodePath} from './change-data.mjs';
 import {digestBase64} from './resource-digest.mjs';
 import {sourceResourceUses} from './release-resources.mjs';
@@ -27,7 +28,7 @@ export function validateResources(model) {
 function resourceUses(model) {
   const uses=sourceResourceUses(model.source.svg);
   for(const clip of model.animation?.clips??[]){
-    if(clip.performance?.kind!=='wav-envelope')continue;
+    if(!audioClip(clip))continue;
     const uri=clip.performance.uri;
     if(!uses.has(uri))uses.set(uri,new Set());
     uses.get(uri).add('动画片段 '+clip.id);

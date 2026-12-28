@@ -7,6 +7,18 @@ description: 将立绘、三视图或现有 Studio 角色高精度还原为可�
 
 先查用户最近认可的造型、已有图层和实际生成入口。保留未涉及的画稿与动作。只问做法时直接解释。修改已发布作品先创建工作副本，旧版只作对照。判断依据分为原画事实、可撤回推定、用户决定和实测结果。
 
+观察原画后自行判断材质、归属、转轴、遮挡与表演。用[局部试摆与复查](references/08_智能体绑定与复查.md)验证判断。保留原稿，在副本批量试算，查看关键姿态和异常位置，只返修受影响部位。交付前复看整段、重开工程，说明可复现的操作和未验证范围。候选失效时直接从原画继续。
+
+## Studio 短入口
+
+有 project.json 的作品先走下方 auto。独立作品在含 `studio/` 的目录操作。
+
+1. 用 `node studio/cli.mjs ai 原画.svg see --sheet 原稿.png` 看图。已有工程先用 `node studio/cli.mjs ai 工程` 看摘要。
+2. `find` 只读局部。成片按帧取点查 `ai help pick frame`，多幕查 `ai help scene pick`。用 `ai help --find "拆片+单眼眨眼+保护前后"` 一次取几种操作。已知部分字段时用 `ai help --brief head gaze eyes + audit lid`，缺项单列。
+3. 带 `revision` 批量 `do`，先试算再另存。同批补画和装骨查 `ai help svg draw`。按表演阶段取参数、骨方向与首尾差异查 `ai help find groups`。`--brief` 看短回执，`--sheet` 看同帧对照，`--audit` 查异常。局部改键先用 `ai help find frame` 找邻近键，再用 `keys.guard` 留住两端，用 `audit.change` 逐帧比较可见差异。录制修补要保留发梢原有惯性时查 `ai help performance pendulums`。重开副本核对只改了选区，并复验极值和回程。
+
+按需读[短指令试作和常用返修](references/08_智能体绑定与复查.md#先用短指令试作)。完整手册随 Studio 源码提供，位于 `studio/AI制作.md`。
+
 ## 选取工作范围
 
 - 已接入木偶动画工作区且有 project.json 的工程，先在工作区根运行 `python build.py auto "用户原话" --project "工程目录"`，再读本地 `workflow/README.md` 中相应步骤。独立作品直接用现有入口。由你选模式，可以组合。

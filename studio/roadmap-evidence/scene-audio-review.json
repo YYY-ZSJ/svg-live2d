@@ -1,0 +1,33 @@
+{
+  "guide": "分场剪辑.md",
+  "method": "Node 24 单次调用 scene-plan，以 UTF-8 字节和 tiktoken o200k_base 计。输入为紧凑的标准流计划，回执含行尾，不含命令文本、源素材、工程和试听文件。",
+  "columns": ["task","calls","inputBytes","inputTokens","replyBytes","replyTokens"],
+  "rows": [
+    ["listen",1,61,20,229,80],
+    ["loud",1,164,50,354,129],
+    ["tune",1,120,42,373,134],
+    ["repeat",1,62,17,329,123],
+    ["invalid",1,75,25,115,42],
+    ["original",1,78,25,368,137],
+    ["over",1,126,43,347,130],
+    ["change",1,140,50,393,143],
+    ["reopen",1,76,25,349,131]
+  ],
+  "example": {
+    "source": "前五项使用 examples/scene-plan.json 生成的双幕原生工程，先截取 48 帧对白再故意放大进行检测，未播放过载版。",
+    "before": {"peak":[5.583252,5.583252],"clipped":11286,"firstClip":11,"peakFrame":37},
+    "edit": {"shot":0,"cue":"voice","shift":-2,"volume":0.7},
+    "after": {"peak":[0.488535,0.488535],"clipped":0,"firstClip":null,"peakFrame":35,"samples":92000,"wavBytes":368044},
+    "reopenedEqual": true,
+    "invalidShiftAt": "edits[0]"
+  },
+  "local": {
+    "source": "另四项使用本机已交付双角色四幕影片的独立副本。原片声音无过载。额外的 over 仅在试算中故意放大同一音效。",
+    "absoluteRange": [72,124],
+    "before": {"peak":[0.525881,0.767476],"clipped":0},
+    "over": {"clipped":4131,"firstClip":88},
+    "after": {"peak":[0.473757,0.618468],"clipped":0,"samples":104000,"wavBytes":416044},
+    "scope": "只将第二幕中的一个局部音效提前 2 帧并调整音量，所有其它数据不变。比较全片 1,152,000 个左右声道样本，162,739 个改变，全部在绝对第 78 至 118 帧。重开回读一致，原片工程逐字节未变。"
+  },
+  "checks": "4 份试听 WAV 样本与从全片混音按同一绝对时标截取的字节完全一致。独立检查 48 kHz、双声道、16 位 PCM 文件。29.97 fps、叠声、跨计量分块、PCM 正负满幅边界及禁止覆盖见 test_scene_plan.mjs。"
+}

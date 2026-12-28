@@ -75,8 +75,9 @@ class WorkspaceKeys(unittest.TestCase):
                 press('Escape');state('动画暂停');state('点 1')
                 press('Escape');state('未选择');both('studio.getSelection().length===0')
                 self.assertEqual(a.evaluate('studio.snapshot().revision'),before+3)
-                fresh=browser.new_page(viewport={'width':820,'height':650});fresh.goto(url)
+                fresh=browser.new_page(viewport={'width':820,'height':650});fresh.goto(url+'?time=.012345')
                 fresh.wait_for_function("document.getElementById('viewLabel').textContent.includes('未选择')")
+                fresh.wait_for_function('t=>studio.snapshot().workspace.time===t',arg=times[0])
                 self.assertTrue(fresh.locator('#viewLabel').is_visible());self.assertEqual(fresh.evaluate('studio.getSelection()'),[])
                 print(json.dumps({'clients':3,'nestedLayerPage':2,'observedSourcePoint':[35,2],'historyEdits':3,
                     'selectionAddedUndoEntries':0,'nativeTextUndo':True,'transportDifference':abs(times[0]-times[1])}))

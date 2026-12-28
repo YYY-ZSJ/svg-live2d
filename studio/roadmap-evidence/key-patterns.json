@@ -1,0 +1,43 @@
+{
+  "encoding": "o200k_base",
+  "fixture": "Local 130-control portrait, 8 second gesture with looping hair and asymmetric response. Project and source excluded.",
+  "parameterInventory": {
+    "before": {
+      "calls": 7,
+      "inputBytes": 778,
+      "outputBytes": 12476,
+      "inputTokens": 259,
+      "outputTokens": 4400
+    },
+    "after": {
+      "calls": 1,
+      "inputBytes": 119,
+      "outputBytes": 6019,
+      "inputTokens": 37,
+      "outputTokens": 2444
+    },
+    "same": true,
+    "rows": 130,
+    "firstColumn": "id"
+  },
+  "performanceRecipe": {
+    "old": {
+      "bytes": 14430,
+      "tokens": 8399
+    },
+    "new": {
+      "bytes": 13191,
+      "tokens": 7729
+    },
+    "ops": {
+      "bytes": 50469,
+      "tokens": 18854
+    },
+    "equal": true,
+    "cmdSame": true,
+    "sameAsArtist": true,
+    "channels": 58,
+    "keys": 754
+  },
+  "method": "Inventory counts argv + stdin and reply using verify_cli_cost.Calls. Recipe counts compare compact JSON payloads and expanded native command only. The shortened version uses the first pose and two delayed copies. This excludes image and agent context costs."
+}

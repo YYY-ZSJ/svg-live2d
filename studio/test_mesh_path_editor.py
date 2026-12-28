@@ -10,6 +10,7 @@ from observe import browser_for,open_page,pack
 from test_export_media import difference,run_export,screenshot_surface,truth_page
 from test_hair_fork_authored import capture
 from test_visible_ink_motion import AREA,group_with_id
+from test_native_layer import native_layer
 import numpy as np
 
 
@@ -40,12 +41,17 @@ def run(out):
         dispatch({'op':'undo'});assert draw(.5)==extreme
         dispatch({'op':'redo'});assert draw(.5)==edit
         dispatch({'op':'style','id':stroke,'name':'fill','value':'url(#v2back_hair_back_L2)'})
-        fallback=draw(.5)[0];assert fallback['method']=='svg-sampling' and '实色' in fallback['reason'],fallback
+        fallback=draw(.5)[0]
+        assert fallback['method']=='bezier-paths' and fallback['paths']==14 and '实色' in fallback['reason'],fallback
+        assert fallback['nativePaths']==fallback['sampledPaths']==1 and fallback['sampledFaces']>0
+        assert fallback['heaviest']=={'id':stroke,'faces':fallback['sampledFaces']}
+        gradient=page.evaluate('studio.snapshot()')
         dispatch({'op':'undo'});assert draw(.5)==edit
         draw(0);project=out/'edited-ink.svgrig.json'
         with page.expect_download() as dl:page.locator('#save').evaluate('b=>b.click()')
         dl.value.save_as(project);page.close()
         stored=json.loads(project.read_bytes());assert group_with_id(stored['source']['svg'],stroke)[1]['d']==edit_rest
+        check=native_layer(browser,tmp,gradient,'strand-paint-lines',stroke,[(1024,768)],[.5,1.5],['hand-pose','strand-body'])
         player=tmp/'player.html';pack(project,player);page=open_page(browser,player,(1024,768),False)
         assert draw(0)[1]==edit_rest and draw(.5)==edit and draw(2)[1]==edit_rest
         page.close();size=(1024,768);t=.5
@@ -56,7 +62,7 @@ def run(out):
         page=browser.new_page(viewport=dict(zip(('width','height'),size)));page.goto(file.as_uri())
         diff=difference(expected,np.asarray(capture(page),dtype=np.int32));page.close();assert diff['max']==0,diff
         evidence={'extentDegrees':[-14,14],'pathCount':extreme[0]['paths'],'sourceRestored':True,
-                  'saveReopenUndoRedo':True,'gradientFallback':fallback,'exportedPoseRetainsStrokeId':stroke,
+                  'saveReopenUndoRedo':True,'gradientFallback':fallback,'vsNative':check,'exportedPoseRetainsStrokeId':stroke,
                   'directlyOpenedSvgVsRuntime':diff,'editedRest':edit_rest,'posedCommands':len(edit[1].split())}
         (out/'editor.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
         print(evidence)

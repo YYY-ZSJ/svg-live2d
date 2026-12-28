@@ -6,7 +6,7 @@ export function mountMaterialPanel({host,model,selected,dispatch,notify}) {
     '<label>键位置（参数值或秒）<input data-mat="at" type="number" step="any" value="0"></label>'+
     '<label>RGB 乘数（0 到 4）<input data-mat="multiply" value="1, 1, 1"></label><label>RGB 加色（−1 到 1）<input data-mat="add" value="0, 0, 0"></label>'+
     '<label>alpha 乘数<input data-mat="alpha" type="number" min="0" max="1" step="any" value="1"></label>'+
-    '<label>到下一键的插值<select data-mat="curve"><option value="linear">线性</option><option value="smooth">缓动</option><option value="step">保持</option><option value="bezier">贝塞尔</option></select></label>'+
+    '<label>到下一键的插值<select data-mat="curve"><option value="linear">线性</option><option value="smooth">缓动</option><option value="step">保持</option><option value="inverseStep">立即跳至下一值</option><option value="bezier">贝塞尔</option></select></label>'+
     '<label>贝塞尔 x₁, y₁, x₂, y₂<input data-mat="bezier" value="0.42, 0, 0.58, 1"></label>'+
     '<button data-mat="save">写入颜色键</button> <button data-mat="delete">删除此键</button> <button data-mat="remove">移除轨道</button></details>';
   const el=k=>host.querySelector('[data-mat="'+k+'"]'),text=k=>el(k).value.trim(),pane=host.firstElementChild;

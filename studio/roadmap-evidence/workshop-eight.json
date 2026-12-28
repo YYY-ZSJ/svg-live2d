@@ -1,0 +1,173 @@
+{
+  "tool": "verify_workshop.py <showcase> <out> --proof",
+  "browser": "Chrome 159",
+  "network": "offline",
+  "widths": [
+    320,
+    390,
+    760,
+    940,
+    1180,
+    1440
+  ],
+  "replay": [
+    "source",
+    "local patch",
+    "same time pixels",
+    "undo",
+    "redo",
+    "reopen",
+    "player",
+    "focus and return",
+    "alternate transparent dance"
+  ],
+  "cases": [
+    {
+      "id": "owl",
+      "at": 1.42,
+      "auditFrames": 211,
+      "changed": "c8f22cbd534fccbb94c095a0bfe5b545665b4e2c38b07f1f0e422d8a6e0353a7",
+      "poses": 5
+    },
+    {
+      "id": "cat",
+      "at": 1.88,
+      "auditFrames": 163,
+      "changed": "05bc65c870b4c6e918d961a1922a8d07e9c94ccdb0e6d6d4e9cd1fb71b002977",
+      "poses": 5
+    },
+    {
+      "id": "arm",
+      "at": 0.5,
+      "auditFrames": 31,
+      "changed": "1801b0f9db73dcdcdf86a2e7126b431880ed2dced4e21dd2e0ff78cd2d663561",
+      "poses": 5
+    },
+    {
+      "id": "ribbon",
+      "at": 0.85,
+      "auditFrames": 140,
+      "changed": "1a7bfb6fed3e44f0d43d4e55df5006abd4b75d73b167f4fa7037c81e4041760f",
+      "poses": 5
+    },
+    {
+      "id": "portrait",
+      "at": 1.59,
+      "auditFrames": 158,
+      "changed": "4737028c79c62a999b0bd0e1085aa55a9d5783d6cfed5fff4c27d50c0395e030",
+      "poses": 5
+    },
+    {
+      "id": "robot",
+      "at": 1.315,
+      "auditFrames": 176,
+      "changed": "9e884d785b8e7a79d4ee94850b5e746a5b3b77969a6fa97ee6753f4ffba223cb",
+      "poses": 5
+    },
+    {
+      "id": "dance",
+      "at": 2.26,
+      "auditFrames": 195,
+      "changed": "e18cedc1c3495007008acebb80ec180786ae1dfc3f1eb996ef192a4bed6a613c",
+      "poses": 5
+    },
+    {
+      "id": "elbow",
+      "at": 1,
+      "auditFrames": 123,
+      "changed": "a3df96ab13454a6b1533e3343fd99630c5a5111893c9bc9fc731de6b9d741f41",
+      "poses": 5
+    }
+  ],
+  "gpuNote": "较早版本在调整窗口后同页切换机械鸮曾有 36 个像素相差最多 4 级。现在同页版本比较与重复定位各 90 次一致。另开页面首次渲染仍见个别差异。",
+  "downloads": {
+    "before": "Chrome 159.0.8154.113, file:, offline. JSON, SVG and SRT opened the file in place. Clicking immediately after changing exercises could still target the previous project.",
+    "after": "Click and compare the actual file, suggested filename and current page URL. Downloadable originals retain their published bytes. MP4, WebM and MOV open separately from the local scene folder.",
+    "index": 34,
+    "exercises": {
+      "owl": 4,
+      "cat": 3,
+      "arm": 3,
+      "ribbon": 3,
+      "portrait": 3,
+      "robot": 3,
+      "dance": 3,
+      "elbow": 3
+    },
+    "portableRelease": "test_release_assets.py relocated two projects, checked repeatable ZIPs, clicked each project, then saved, reopened and verified history.",
+    "retainedFailure": "程序连续触发折叠菜单内的链接时曾在第 22 项收不到事件。现按用户次序展开、点击、按文件逐字节对照并关闭菜单。未关闭浏览器下载限制。"
+  },
+  "auditFrames": 1197,
+  "hardware": {
+    "command": "python -B -X utf8 verify_showcase.py <build> <out> --gpu",
+    "chrome": "159.0.8154.113",
+    "pages": 72,
+    "visits": 142,
+    "errors": [],
+    "network": "offline",
+    "downloads": 34,
+    "projects": 18,
+    "exercises": 8,
+    "proof": "verify_workshop.py <build> <out> --proof for 1197 audit samples",
+    "raster": {
+      "command": "python -B -X utf8 test_workshop_raster.py <build> <out> --gpu",
+      "enabled": [
+        "gpu_compositing",
+        "rasterization",
+        "webgl"
+      ],
+      "sessions": 3,
+      "firstDraw": [
+        {
+          "page": 1,
+          "view": "draft",
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "page": 1,
+          "view": "complete",
+          "max": 1,
+          "changed": 16
+        },
+        {
+          "page": 1,
+          "view": "draft-zoom",
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "page": 1,
+          "view": "complete-zoom",
+          "max": 48,
+          "changed": 1
+        },
+        {
+          "page": 2,
+          "view": "draft",
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "page": 2,
+          "view": "complete",
+          "max": 1,
+          "changed": 16
+        },
+        {
+          "page": 2,
+          "view": "draft-zoom",
+          "max": 15,
+          "changed": 1
+        },
+        {
+          "page": 2,
+          "view": "complete-zoom",
+          "max": 0,
+          "changed": 0
+        }
+      ],
+      "allFreshEqual": false
+    }
+  }
+}

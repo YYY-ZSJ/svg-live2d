@@ -1,0 +1,167 @@
+{
+  "scope": "X02 / X03 原生 SVG 轮廓键迁移预警与严格拒写",
+  "example": "examples/ai-interop-outlines.md",
+  "fixture": "test_interop_outline_fixture.mjs eyebrow() / linked()",
+  "run": "node --test --test-concurrency=1 test_cubism*.mjs test_interop*.mjs test_spine*.mjs test_performance.mjs test_outline*.mjs",
+  "passed": 259,
+  "unit": "node test_interop_outline.mjs",
+  "unitPassed": 6,
+  "before": "rise 同时驱动根骨转动 10° 和 ink 首段 c1 的纵坐标从 11 到 3。修复前导出 Spine 4.2 整模和 motion3 单片段均返回零损失。移除轮廓绑定前后导出骨架完全相同。",
+  "after": "整模、动作、表情、姿势及物理按导出范围检查轮廓参数。升眉缺失一项，视线无损，混合临时片段与源片段同名时能从 look 反查 rise。ZIP 清单按目标和参数只列一次，未修改标准数据。",
+  "local": {
+    "reopenSamples": 65,
+    "reopenMatrixComponentLimit": 1e-9,
+    "sourceCoordinates": [
+      11,
+      3
+    ],
+    "pathDeformPreserved": true,
+    "strictRefusedNewFile": true,
+    "sourceBytesUnchanged": true
+  },
+  "external": "node interop-reader-outlines.mjs <trusted-local-spine-core.js>",
+  "limits": "世界矩阵按外部骨架逐分量核对，missingHandle 为原生 SVG 控制点相对原画的最大位移。未核验像素等价，未导出 SVG 轮廓驱动，不包含读取器或专有工程。",
+  "counting": "o200k_base，输入计空格连接的 Node 命令和紧凑 JSON 标准输入，各以 LF 收尾。输出计 stdout 和 stderr 的 UTF-8 原始字节。包括一次预期拒写，不含建样脚本和磁盘文件。main 是前三次。",
+  "readers": {
+    "4.2.22": {
+      "first": {
+        "id": "lift",
+        "samples": 241,
+        "worldError": 2.3205103333142417e-8,
+        "missingHandle": 8
+      },
+      "second": {
+        "id": "away",
+        "samples": 241,
+        "worldError": 2.3205103333142417e-8,
+        "missingHandle": 0
+      }
+    },
+    "4.2.121": {
+      "first": {
+        "id": "lift",
+        "samples": 241,
+        "worldError": 2.3205103333142417e-8,
+        "missingHandle": 8
+      },
+      "second": {
+        "id": "away",
+        "samples": 241,
+        "worldError": 2.3205103333142417e-8,
+        "missingHandle": 0
+      }
+    }
+  },
+  "all": {
+    "input": {
+      "bytes": 688,
+      "tokens": 168
+    },
+    "output": {
+      "bytes": 1349,
+      "tokens": 402
+    }
+  },
+  "main": {
+    "input": {
+      "bytes": 349,
+      "tokens": 86
+    },
+    "output": {
+      "bytes": 549,
+      "tokens": 166
+    }
+  },
+  "records": [
+    {
+      "command": "node ../../../../studio/cli.mjs asset plan-export ink.json spine --stdin issues ink",
+      "stdin": {
+        "requireClean": true
+      },
+      "input": {
+        "bytes": 106,
+        "tokens": 25
+      },
+      "output": {
+        "bytes": 208,
+        "tokens": 65
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs asset plan-export ink.json motion3 --stdin issues rise",
+      "stdin": {
+        "id": "lift",
+        "requireClean": true
+      },
+      "input": {
+        "bytes": 121,
+        "tokens": 30
+      },
+      "output": {
+        "bytes": 213,
+        "tokens": 63
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs asset export ink.json motion3 look.motion3.json --stdin",
+      "stdin": {
+        "id": "away",
+        "requireClean": true
+      },
+      "input": {
+        "bytes": 122,
+        "tokens": 31
+      },
+      "output": {
+        "bytes": 128,
+        "tokens": 38
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs asset plan-export linked.json motion3 --stdin issues ink",
+      "stdin": {
+        "bake": {
+          "channels": [
+            "look"
+          ],
+          "fps": 10
+        },
+        "requireClean": true
+      },
+      "input": {
+        "bytes": 149,
+        "tokens": 38
+      },
+      "output": {
+        "bytes": 234,
+        "tokens": 68
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs asset export ink.json spine protected.spine.json --stdin",
+      "stdin": {
+        "requireClean": true
+      },
+      "input": {
+        "bytes": 111,
+        "tokens": 26
+      },
+      "output": {
+        "bytes": 256,
+        "tokens": 66
+      }
+    },
+    {
+      "command": "node ../../../../studio/cli.mjs asset export ink.json spine partial.spine.json",
+      "stdin": null,
+      "input": {
+        "bytes": 79,
+        "tokens": 18
+      },
+      "output": {
+        "bytes": 310,
+        "tokens": 102
+      }
+    }
+  ]
+}

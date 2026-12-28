@@ -1,8 +1,18 @@
+import {pinContact,finishContact} from './contact-pin.mjs';
+import {solveIK} from './skeleton-ik.mjs';
+import {projectBones} from './bone-projection.mjs';
 import {at,invert,mul,unit} from './geometry.mjs';
-import {pathTargets} from './skeleton-path.mjs';
-import {keyedBoneLocal} from './property-tracks.mjs';
+import {outfitActivation} from './outfit-activation.mjs';
+import {applyConstraintKeys} from './animated-constraints.mjs';
+import {pathTargets} from './path-placement.mjs';
+import {weightedGuide,guideOrder} from './skeleton-path.mjs';
+import {followGroup} from './skeleton-follow.mjs';
+import {mapChannels} from './channel-mapping.mjs';
+import {keyedBoneLocal} from './property-sampler.mjs';
 import {setInfluence} from './skin-weights.mjs';
-import {affineDefaults,aimWorld,axisSigns,axisVectorInverse,bearing,boneChannels,boneWorld,checkTwoBoneAffine,degrees,inheritedAxes,relativeBone,shortest} from './skeleton-transform.mjs';
+import {applyBonePhysics} from './bone-physics.mjs';
+import {finalMatrices,overridesBone} from './final-pose.mjs';
+import {affineDefaults,aimWorld,axisSigns,bearing,boneChannels,boneWorld,checkTwoBoneAffine,inheritedAxes,relativeBone,shortest} from './skeleton-transform.mjs';
 
 const clamp = (n,lo,hi) => Math.min(hi,Math.max(lo,n));
 
@@ -36,7 +46,7 @@ function forward(bones,local,signs,applyPath) {
     const p=local.get(b.id),parent=result.get(b.parent)??unit;
     const axes=inheritedAxes(parent,b.inherit,signs.get(b.parent));
     if(applyPath)applyPath(b,p,parent,axes);
-    try {result.set(b.id,boneWorld(parent,axes,p));}
+    try {result.set(b.id,boneWorld(parent,axes,p,b));}
     catch(error){throw Error(error.message+' '+b.id);}
   }
   return result;
@@ -60,25 +70,6 @@ function targetOf(c,world,pose,params) {
   return [target[0]+driverValue(c.drivers?.x,pose,params),target[1]+driverValue(c.drivers?.y,pose,params)];
 }
 
-function solveIK(c,byId,local,world,target,signs) {
-  const [firstId,secondId]=c.bones, first=byId.get(firstId), a=local.get(firstId);
-  const parent=world.get(first.parent)??unit,axes=inheritedAxes(parent,first.inherit,signs.get(first.parent));
-  const origin=world.get(firstId),dx=target[0]-origin[4],dy=target[1]-origin[5],mix=c.mix??1;
-  if (!secondId) {
-    if(Math.hypot(dx,dy)>1e-10)aimWorld(a,axes,bearing([dx,dy]),mix);
-    return;
-  }
-  const second=byId.get(secondId), b=local.get(secondId), link=Math.hypot(b.x,b.y);
-  if (link<=1e-9) throw Error('IK 的两个骨根重合 '+c.id);
-  const direction=axisVectorInverse(axes,dx,dy);
-  const tip=second.length*Math.abs(b.scaleX),d=Math.hypot(...direction)/Math.abs(a.scaleX);
-  const elbow=(c.bend??1)*Math.acos(clamp((d*d-link*link-tip*tip)/(2*link*tip),-1,1));
-  const secondAngle=Math.atan2(b.y,b.x)+elbow;
-  const shoulder=bearing(direction)-bearing([a.scaleX*(b.x+tip*Math.cos(secondAngle)),a.scaleY*(b.y+tip*Math.sin(secondAngle))]);
-  a.angle+=shortest(shoulder-a.angle)*mix;
-  b.angle+=shortest(degrees(secondAngle)-(b.scaleX<0?180:0)-b.angle)*mix;
-}
-
 const distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 function ikState(c,byId,world,target){
   const end=c.bones.at(-1),tip=at(world.get(end),[byId.get(end).length,0]);
@@ -89,7 +80,7 @@ function ikState(c,byId,world,target){
 // Compile affected observers once; independent constraints incur no per-pose IK measurements.
 function constraintSchedule(list,byId){
   const watch=new Map();
-  return list.map((rule,order)=>{
+  return guideOrder(list,byId).map((rule,order)=>{
     const written=rule.bones??[rule.bone],earlier=new Set();
     for(const id of written)for(const observer of watch.get(id)??[])earlier.add(observer);
     if(rule.type==='ik')for(const id of [rule.bones.at(-1),rule.targetBone]){
@@ -113,7 +104,7 @@ function copyTransform(c,byId,local,world,signs){
     }
     if(channels.includes('angle')){
       const bone=byId.get(c.bone),axes=inheritedAxes(parent,bone.inherit,signs.get(bone.parent));
-      aimWorld(follower,axes,bearing(source)+(c.offset?.angle??0),mix);
+      aimWorld(follower,axes,bearing(source)+(c.offset?.angle??0),mix,bone);
     }
     return;
   }
@@ -128,11 +119,28 @@ function copyTransform(c,byId,local,world,signs){
 export function makeSkeleton(rig,resolvePath) {
   const {ordered:bones,byId,signs,world:bind}=restBoneFrames(rig.bones??[]);
   const inverseBind=new Map([...bind].map(([id,m])=>[id,invert(m)]));
-  const schedule=constraintSchedule(rig.constraints??[],byId);
-  for(const {rule:c} of schedule)if(c.type==='ik'&&c.bones.length===2)checkTwoBoneAffine(byId.get(c.bones[0]),byId.get(c.bones[1]),rig.parameters);
-  return (pose,properties)=>{
+  const active=outfitActivation(rig);
+  const enabled=(rig.constraints??[]).filter(c=>active.constraints.has(c.id));
+  const hasPhysics=enabled.some(c=>c.type==='physics');
+  const late=c=>c.type==='path'&&c.space==='display';
+  const schedule=constraintSchedule(enabled.filter(c=>!late(c)),byId);
+  const display=guideOrder(enabled.filter(late),byId);
+  function along(c,world,driver,paths,solved){
+    if(!resolvePath&&!c.guide)throw Error('路径约束缺少源 SVG 几何 '+c.path);
+    const delta=id=>mul(world.get(id),inverseBind.get(id));
+    const guide=c.guide?weightedGuide(c,delta):resolvePath(c,delta);
+    const path=pathTargets(c,guide,byId,driver,world,signs,solved);
+    paths.set(c.id,path.report);
+    return path;
+  }
+  for(const {rule:c} of schedule)if(c.type==='ik'&&c.bones.length===2)checkTwoBoneAffine(byId.get(c.bones[1]));
+  return (pose,properties,constraints,clock,final,projection)=>{
     const local=new Map();
+    // Baked matrices override display, but a live spring must advance while
+    // hidden so the original motion can resume at the exact layer boundary.
+    const frozen=final&&!(clock&&hasPhysics)&&bones.every(b=>!active.bones.has(b.id)||overridesBone(final[b.id]));
     for (const b of bones) {
+      if(frozen||!active.bones.has(b.id)){local.set(b.id,b);continue;}
       const p={};
       for(const name of boneChannels){
         const base=(b[name]??affineDefaults[name])+driverValue(b.drivers?.[name],pose,rig.parameters);
@@ -140,34 +148,64 @@ export function makeSkeleton(rig,resolvePath) {
       }
       local.set(b.id,p);
     }
-    let world=forward(bones,local,signs);
+    let world=frozen?bind:forward(bones,local,signs);
+    let mappings,pins,follows;
     const reports=new Map(),paths=new Map(),driver=ds=>driverValue(ds,pose,rig.parameters);
-    for (const {rule:c,order,earlier} of schedule) {
+    for (const {rule,order,earlier} of frozen?[]:schedule) {
+      const c=applyConstraintKeys(rule,constraints?.[rule.id]);
       const goal=c.type==='ik'?targetOf(c,world,pose,rig.parameters):null;
       if (goal) solveIK(c,byId,local,world,goal,signs);
       if (c.type==='limit') {
         const bone=local.get(c.bone);bone.angle+=(clamp(bone.angle,c.min,c.max)-bone.angle)*(c.mix??1);
       }
-      if(c.type==='copy')copyTransform(c,byId,local,world,signs);
-      let path;
-      if(c.type==='path'){
-        if(!resolvePath)throw Error('路径约束缺少源 SVG 几何 '+c.path);
-        const guide=resolvePath(c,id=>mul(world.get(id),inverseBind.get(id)));
-        path=pathTargets(c,guide,byId,driver);paths.set(c.id,path.report);
+      if(c.type==='pin')(pins??=new Map()).set(c,pinContact(c,byId,local,world));
+      let follow;
+      if(c.type==='copy'){
+        if(c.mixes){
+          follow=followGroup(c,local,world,signs);
+          (follows??=Object.create(null))[c.id]=follow.report;
+        }else if(c.mappings)(mappings??=Object.create(null))[c.id]=mapChannels(c,byId,local,world,signs);
+        else copyTransform(c,byId,local,world,signs);
       }
-      world=forward(bones,local,signs,path?.apply);
-      if(goal){const atSolve=ikState(c,byId,world,goal);reports.set(c.id,{order,atSolve,final:atSolve,changedBy:[]});}
+      if(c.type==='physics'&&clock)applyBonePhysics(c,byId.get(c.bone),local.get(c.bone),world,clock);
+      const path=c.type==='path'?along(c,world,driver,paths):null;
+      world=forward(bones,local,signs,path?.apply??follow?.apply);
+      if(goal){
+        const atSolve=ikState(c,byId,world,goal),report={order,atSolve,final:atSolve,changedBy:[]};
+        if(c.targetBone){report.targetBone=c.targetBone;report.targetFrame=world.get(c.targetBone).slice();}
+        reports.set(c.id,report);
+      }
       for(const rule of earlier){
-        const r=reports.get(rule.id),final=ikState(rule,byId,world,targetOf(rule,world,pose,rig.parameters));
+        const r=reports.get(rule.id),final=ikState(rule,byId,world,targetOf(applyConstraintKeys(rule,constraints?.[rule.id]),world,pose,rig.parameters));
         const tipShift=distance(r.final.tip,final.tip),targetShift=distance(r.final.target,final.target);
         const noise=32*Number.EPSILON*Math.max(1,...final.tip.map(Math.abs),...final.target.map(Math.abs));
         if(tipShift>noise||targetShift>noise)r.changedBy.push({id:c.id,order,tipShift,targetShift,error:final.error});
         r.final=final;
       }
     }
+    if(final){
+      world=finalMatrices(bones,local,final,bind,signs,active.bones);
+      for(const {rule} of schedule)if(reports.has(rule.id)){
+        const c=applyConstraintKeys(rule,constraints?.[rule.id]);
+        reports.get(c.id).final=ikState(c,byId,world,targetOf(c,world,pose,rig.parameters));
+      }
+    }
+    const solvedWorld=world;
+    let projected=projection&&projectBones(bones,world,local,signs,projection,active.bones);
+    if(display.length){
+      const overrides=new Map();
+      for(const rule of display){
+        const c=applyConstraintKeys(rule,constraints?.[rule.id]);
+        const path=along(c,projected?.world??world,driver,paths,world);
+        for(const [id,m] of path.matrices)overrides.set(id,m);
+        projected=projectBones(bones,world,local,signs,projection,active.bones,overrides);
+      }
+    }
+    if(projected)world=projected.world;
     const delta=new Map(),errors=Object.fromEntries([...reports].map(([id,r])=>[id,r.final.error]));
     for (const [id,m] of world) delta.set(id,mul(m,inverseBind.get(id)));
-    return {world,delta,axisSigns:signs,errors,ik:Object.fromEntries(reports),paths:Object.fromEntries(paths)};
+    const contacts=pins&&Object.fromEntries([...pins].map(([c,r])=>[c.id,finishContact(c,r,world)]));
+    return {world,solvedWorld,mappings,follows,contacts,projected:projected?.spaces,local,delta,activeBones:active.bones,axisSigns:signs,errors,ik:Object.fromEntries(reports),paths:Object.fromEntries(paths)};
   };
 }
 

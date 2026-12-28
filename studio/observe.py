@@ -17,19 +17,20 @@ body.capture #board{position:fixed;inset:0;margin:0;width:100vw;height:100vh;z-i
 body.capture #handles{display:none}"""
 
 
-def pack(project, html, mode="player"):
+def pack(project, html, mode="player", *, stderr=None):
     subprocess.run(["node", str(HERE/"cli.mjs"), "pack", str(project), str(html), mode],
-                   check=True, stdout=subprocess.DEVNULL)
+                   check=True, stdout=subprocess.DEVNULL, stderr=stderr)
 
 
-def browser_for(api):
+def browser_for(api, *, hardware=False):
     choice = {"executable_path": os.environ["CHROME"]} if os.getenv("CHROME") else {"channel": "chrome"}
-    return api.chromium.launch(**choice, args=CHROME_FLAGS)
+    flags = [flag for flag in CHROME_FLAGS if not hardware or flag != '--disable-gpu']
+    return api.chromium.launch(**choice, args=flags)
 
 
-def open_page(browser, html, size, capture=True):
-    page = browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1)
-    page.goto(html.resolve().as_uri(), wait_until="load")
+def open_page(browser, html, size, capture=True, offline=False, query=""):
+    page = browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1, offline=offline)
+    page.goto(html.resolve().as_uri() + query, wait_until="load")
     page.wait_for_function("!!window.studio")
     page.evaluate("studio.pause()")
     if capture:
@@ -38,9 +39,9 @@ def open_page(browser, html, size, capture=True):
     return page
 
 
-def screenshot(page):
+def screenshot(page, *, transparent=False):
     page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
-    return page.screenshot(animations="allow")
+    return page.screenshot(animations="allow",omit_background=transparent)
 
 
 def download_blob_url(page,stage,url):

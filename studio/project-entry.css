@@ -1,0 +1,53 @@
+.project-entry{width:min(395px,92vw);border:none;border-radius:16px;color:#173740;box-shadow:0 20px 80px #0c1c3650;padding:25px}
+.project-entry::backdrop{background:#132e4770}
+.project-entry h2{font-size:20px;margin:0 0 18px}
+.project-entry button{padding:8px 14px;border-radius:7px}
+.project-entry button[type=submit]{background:#096e61;color:white;border:1px solid #096e61}
+.project-entry p{overflow-wrap:anywhere;margin:10px 0;font-size:13px;line-height:1.65}
+.project-entry output{display:block;color:#a52d39;overflow-wrap:anywhere}
+.project-entry label{display:block;flex:1;color:#48656d}
+.project-entry input:not([type=file]){display:block;width:100%;padding:9px;border:1px solid #bbcbd0;border-radius:7px;margin:5px 0 12px}
+.project-entry :is(.sizes,.presets,.choices){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.project-entry .choices{margin-top:20px;justify-content:flex-end}
+.project-entry [data-backup]{margin-right:auto}
+.project-entry .drop{background:#f1f8f5;display:block;border:1.5px dashed #5e9e91;width:100%;padding:33px 3px;color:#086754;font-size:15px}
+.project-entry .drop small{display:block;margin-top:8px;color:#537370}
+.project-entry [hidden]{display:none!important}
+
+.start-panel{z-index:1;grid-area:1/1;width:100%;height:100%;display:grid;justify-items:center;align-items:safe center;overflow:auto;cursor:auto;
+  background:radial-gradient(ellipse 70% 75% at 50% 47%,#fff 20%,#f6fcfdcd 56%,#e9f5f517),radial-gradient(#cbdbdf .8px,transparent 1px) #eaf1f4;background-size:cover,16px 16px}
+.start-actions{text-align:center;width:min(320px,92%);padding-block:18px}
+.start-art svg{width:142px;max-width:52%}
+.start-panel h2{font-size:26px;letter-spacing:.04em;color:#112e43;margin-top:12px}
+.start-panel p{margin:8px 0 20px;color:#526b7a;font-size:14px}
+.start-buttons{display:flex;gap:10px}
+.start-buttons button{flex:1;padding:12px 4px;font-size:14px;font-weight:600;border-radius:9px;border-color:#bbcdcf;color:#13595a}
+.start-buttons [data-choose]{background:#0a7971;border-color:transparent;color:white}
+.start-buttons [data-choose]:hover{background:#06665f}
+.start-example{display:flex;width:100%;align-items:center;gap:14px;text-align:left;padding:10px;margin:18px 0 8px;border-radius:12px;border:1px solid #d9e3eb;box-shadow:0 3px 12px #17345009}
+.start-example img{width:55px;aspect-ratio:1;border-radius:8px;object-fit:cover}
+.start-example span{font-size:12px;color:#47637a;line-height:1.65}
+.start-example b{display:block;font-size:14px;color:#12334c}
+.start-example span:last-child{margin-left:auto;padding:0 5px;color:#087a73;font-size:18px}
+.start-skip{color:#4a6777;border-color:transparent;background:transparent;font-size:12px}
+.canvas:has(.start-panel) #board{pointer-events:none}
+body:has(.start-panel) .inspector:not(.exporting)>.section{display:none}
+body:has(.start-panel) #params:empty:before{content:"打开已绑定的工程，在这里调节角色姿态。";color:#607688;line-height:1.7}
+.project-entry{max-height:90dvh}
+.project-entry input:focus{outline:2px solid #138575}
+.project-entry .presets button{flex:1}
+.project-entry .presets button[aria-pressed=true]{border-color:#209e91;color:#00675c;background:#e5f8f4}
+@container (max-height:410px) or (max-width:365px){
+  .start-art{display:none}
+  .start-panel h2{font-size:21px;margin:0}
+  .start-actions{padding-block:9px}
+  .start-panel p{margin:4px 0 11px;font-size:13px}
+  .start-buttons button{font-size:13px;padding-block:8px}
+  .start-example{padding:7px;margin:10px 0 4px}
+  .start-example img{width:40px}
+}
+@container (max-height:235px){
+  .start-panel h2{display:none}
+  .start-panel p{margin-top:0}
+  .start-actions{padding-block:5px}
+}

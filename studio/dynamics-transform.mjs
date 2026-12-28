@@ -41,7 +41,7 @@ export function bindSpringTransform(el) {
     if (installed===null || current!==installed) previous=current;
     if (matrix) {
       installed=(previous?previous+' ':'')+'matrix('+matrix.join(' ')+')';
-      el.setAttribute('transform',installed);
+      if(current!==installed)el.setAttribute('transform',installed);
     } else {
       if (installed!==null) {
         if (previous===null) el.removeAttribute('transform'); else el.setAttribute('transform',previous);

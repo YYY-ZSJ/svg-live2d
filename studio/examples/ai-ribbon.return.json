@@ -1,0 +1,1 @@
+{"ops":[{"op":"property-set","id":"gust","value":{"kind":"constraint","target":"inertia.r3","channel":"wind","keys":[[0,0,"step"],[2.16,5400,"linear"],[2.42,-2900],[2.71,0]]}}],"dynamics":{"bones":"r3","bake":{"id":"gust2","instance":"return","from":2.15,"to":2.85,"bridgeFrames":2}}}

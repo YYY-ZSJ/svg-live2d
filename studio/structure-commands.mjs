@@ -167,6 +167,10 @@ export function boundsAxis(bounds){
   const [left,top,right,bottom]=bounds,x=(left+right)/2;
   return {root:[x,top],tip:[x,bottom],basis:'extent-hypothesis'};
 }
+// Older projects stored full precision. Canonicalize only these two trigonometric results.
+export function bindingPrecision({angle,length}){
+  return {angle:Number(angle.toPrecision(14)),length:Number(length.toPrecision(14))};
+}
 // Generated proposals are ordinary document commands. Preview, batch commit and undo use the same path.
 export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.id===cmd.id)) {
   if(!part||part.status==='rejected'||part.kind==='unknown'||part.kind==='background')throw Error('请先确认该部件的可动归属');
@@ -186,7 +190,10 @@ export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.
   const targets=new Set(part.targets);
   for(const curve of model.rig.curves??[])if(!targets.has(curve.target)&&curve.id===curveIdFor(part,curve.target))commands.push({op:'curve.remove',id:curve.id});
   for(const skin of model.rig.skins??[])if(!targets.has(skin.target)&&skin.id===id+'/'+skin.target)commands.push({op:'skin.remove',id:skin.id});
-  if(!Object.hasOwn(model.rig.parameters,param))commands.push({op:'param.set',id:param,value:{min:-20,max:20,label:param,unit:'°'},initial:0});
+  if(!Object.hasOwn(model.rig.parameters,param)){
+    const limit=Math.max(20,Math.ceil(Math.abs(cmd.poseAngle??0)));
+    commands.push({op:'param.set',id:param,value:{min:-limit,max:limit,label:param,unit:'°'},initial:0});
+  }
   if(control==='curve')return commands.concat(curveProposal(model,part,cmd,id,param));
   for(const target of part.targets){const cid=curveIdFor(part,target);if((model.rig.curves??[]).some(c=>c.id===cid))commands.push({op:'curve.remove',id:cid});}
   const axis=part.axis??boundsAxis(part.bounds);
@@ -204,7 +211,7 @@ export function bindingProposal(model,cmd,part=model.structure?.parts.find(p=>p.
   if(!Number.isFinite(length)||length<=0)throw Error('轴线长度无效');
   // atan2 and hypot may differ in their last bits across browser and CLI math libraries.
   const angle=Math.atan2(tip[1]-y,tip[0]-x)*180/Math.PI;
-  commands.push({op:'skeleton.set',value:{id,parent,x,y,angle:Number(angle.toPrecision(14)),length:Number(length.toPrecision(14)),
+  commands.push({op:'skeleton.set',value:{id,parent,x,y,...bindingPrecision({angle,length}),
     drivers:{angle:[{parameter:param,gain:cmd.gain??1}]},evidence:axis.basis}});
   for(const target of part.targets)commands.push({op:'skin.set',value:{id:id+'/'+target,target,weights:{[id]:1},evidence:part.status}});
   return commands;

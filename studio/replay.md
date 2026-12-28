@@ -12,7 +12,9 @@ CLI 每次从输入文件新建副本，解析并校验资源，再把实际播�
 
 浏览器 API 的 `studio.replayIdentity()` 返回 `revision, sourceFingerprint, modelSha256, modulesSha256`。在脚本 `base` 中列出的字段必须匹配；锁定全部四项可核对同一模型与模块。示例脚本锁定模型与素材，方便在升级后的版本重新生成基线，`--against` 仍会报告实际模块版本变化。每次 `studio.replay(spec)` 返回 `{report,archive}`。命令按清单逐项进入同一文档会话，支持批处理、撤销、重做和选区；每项的序号、修订号和历史游标都可检查。
 
-`timeline` 支持 `start,end,fps,includeEnd`，也可用 `times` 列出指定时刻，包括反序或重复采样。`views` 使用原 SVG 坐标的 `view` 和输出像素 `width,height`。每个视窗中的导出片段在同一挂载的运行时求值，`observation.json` 保存当时的姿态、骨矩阵、物理状态、局部绘序等信息。`inspect` 可列出需查验的 SVG 对象。`eventWindows` 可含正序、倒序或跨循环区间，返回命名事件与负速片段的原始方向。`includeProject:true` 会附上完成命令后的可编辑工程。
+`timeline` 支持 `start,end,fps,includeEnd`，也可用 `times` 列出指定时刻，包括反序或重复采样。`views` 使用原 SVG 坐标的 `view` 和输出像素 `width,height`。只给尺寸时保留原图全幅。显式传 `view` 就按[成片取景](export.md)向内裁到完整像素，哪怕数值等于工程画幅。`studio.auditMotion` 的 `watch` 使用首个视窗，`watch.pixels` 可以单独指定检查分辨率。
+
+每个视窗中的导出片段在同一挂载的运行时求值，`observation.json` 保存当时的姿态、骨矩阵、物理状态、局部绘序等信息。`inspect` 可列出需查验的 SVG 对象。`eventWindows` 可含正序、倒序或跨循环区间，返回命名事件与负速片段的原始方向。`includeProject:true` 会附上完成命令后的可编辑工程。
 
 鼠耳样例在两份干净的同源工程上重放 8 个操作，包含反播片段混合、发束惯性、透明度编辑、事件、撤销和重做。两个固定视窗各采样 5 秒、31 帧（含结束），62 张 PNG 解码后逐像素一致，10 条跨越事件、姿态和对象状态一致。对照测试中改变发束透明度，检测到 65 项差别；单独替换一张 PNG 也被校验发现。脚本没有改写输入工程。[固定命令](examples/replay-evidence/mouse-script.json) · [两处视窗](examples/replay-evidence/mouse-views.png) · [实际帧哈希与事件表](examples/replay-evidence/checks.json)
 

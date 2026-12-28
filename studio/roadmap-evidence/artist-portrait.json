@@ -1,0 +1,252 @@
+{
+  "source": {
+    "author": "molumen",
+    "title": "Woman face",
+    "origin": "https://openclipart.org/detail/338832/woman-face",
+    "license": "https://openclipart.org/share",
+    "download": "https://openclipart.org/download/338832",
+    "brief": "让她听见画面右侧的动静，眼神先到，接着转头，眨眼后带一点笑，再慢慢回到原位。保持原画的线条和色彩，发梢随头部动作略微滞后，能够循环。",
+    "scope": "AI 自主制作与返修，无用户手工标点。单次作品实作不算自动盲测。",
+    "bytes": 111832,
+    "sha256": "fb01a02a3ddfdfdbf5a16169511bc0fc641f693b69750f2437b546471d4ffa8a"
+  },
+  "uiActions": 0,
+  "manualDecisionsByUser": 0,
+  "externalImagesCounted": false,
+  "tokenizer": "o200k_base",
+  "sourceCodeReadForAuthoring": "Local Studio implementation and render diagnostics reviewed during tool development. No original d loaded into authoring prompt. One new correction path authored.",
+  "trial": {
+    "calls": 9,
+    "inputBytes": 4964,
+    "outputBytes": 1669,
+    "inputTokens": 2106,
+    "outputTokens": 578
+  },
+  "final": {
+    "calls": 1,
+    "inputBytes": 2590,
+    "outputBytes": 345,
+    "inputTokens": 1064,
+    "outputTokens": 110
+  },
+  "all": {
+    "calls": 13,
+    "inputBytes": 7922,
+    "outputBytes": 2609,
+    "inputTokens": 3306,
+    "outputTokens": 950
+  },
+  "replay": {
+    "calls": 1,
+    "uiActions": 0,
+    "inputBytes": 2217,
+    "outputBytes": 273,
+    "rawSVGPaths": 0,
+    "inputTokens": 962,
+    "outputTokens": 81,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 2217,
+        "outputBytes": 273,
+        "rawSVGPaths": 0,
+        "inputTokens": 962,
+        "outputTokens": 81
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "see",
+      "op": "ai",
+      "inputBytes": 65,
+      "outputBytes": 130,
+      "rawSVGPaths": 0,
+      "inputTokens": 20,
+      "outputTokens": 42
+    },
+    {
+      "action": "find",
+      "op": "ai",
+      "inputBytes": 81,
+      "outputBytes": 209,
+      "rawSVGPaths": 0,
+      "inputTokens": 24,
+      "outputTokens": 75
+    },
+    {
+      "action": "do",
+      "op": "ai",
+      "inputBytes": 1171,
+      "outputBytes": 311,
+      "rawSVGPaths": 0,
+      "inputTokens": 516,
+      "outputTokens": 102
+    },
+    {
+      "action": "see",
+      "op": "ai",
+      "inputBytes": 99,
+      "outputBytes": 145,
+      "rawSVGPaths": 0,
+      "inputTokens": 41,
+      "outputTokens": 56
+    },
+    {
+      "action": "see",
+      "op": "ai",
+      "inputBytes": 140,
+      "outputBytes": 160,
+      "rawSVGPaths": 0,
+      "inputTokens": 67,
+      "outputTokens": 70
+    },
+    {
+      "action": "do",
+      "op": "ai",
+      "inputBytes": 395,
+      "outputBytes": 226,
+      "rawSVGPaths": 0,
+      "inputTokens": 163,
+      "outputTokens": 73
+    },
+    {
+      "action": "do",
+      "op": "ai",
+      "inputBytes": 1215,
+      "outputBytes": 294,
+      "rawSVGPaths": 0,
+      "inputTokens": 530,
+      "outputTokens": 92
+    },
+    {
+      "action": "do",
+      "op": "ai",
+      "inputBytes": 977,
+      "outputBytes": 96,
+      "rawSVGPaths": 0,
+      "inputTokens": 387,
+      "outputTokens": 34
+    },
+    {
+      "action": "do",
+      "op": "ai",
+      "inputBytes": 821,
+      "outputBytes": 98,
+      "rawSVGPaths": 0,
+      "inputTokens": 358,
+      "outputTokens": 34
+    },
+    {
+      "action": "do",
+      "op": "ai",
+      "inputBytes": 2590,
+      "outputBytes": 345,
+      "rawSVGPaths": 0,
+      "inputTokens": 1064,
+      "outputTokens": 110
+    },
+    {
+      "action": "pack",
+      "op": "pack",
+      "inputBytes": 72,
+      "outputBytes": 27,
+      "rawSVGPaths": 0,
+      "inputTokens": 22,
+      "outputTokens": 10
+    },
+    {
+      "action": "see",
+      "op": "ai",
+      "inputBytes": 154,
+      "outputBytes": 222,
+      "rawSVGPaths": 0,
+      "inputTokens": 67,
+      "outputTokens": 99
+    },
+    {
+      "action": "export-media",
+      "op": "export-media",
+      "inputBytes": 142,
+      "outputBytes": 346,
+      "rawSVGPaths": 0,
+      "inputTokens": 47,
+      "outputTokens": 153
+    }
+  ],
+  "recipeBytes": 2099,
+  "recipeTokens": 927,
+  "nativeBytes": 140356,
+  "nativeTokens": 64416,
+  "reopened": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "safety": {
+    "target": "path243",
+    "skin": "material-path243",
+    "forms": 5,
+    "vertices": 957,
+    "check": {
+      "samples": 275,
+      "folds": 0,
+      "unresolved": 0
+    }
+  },
+  "render": {
+    "chrome": "159.0.8154.113",
+    "renders": 121,
+    "methods": {
+      "source-affine": 17,
+      "bezier-paths": 104
+    },
+    "folds": 0,
+    "editor": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "undo": [
+      5,
+      0,
+      0,
+      0
+    ],
+    "restDifference": 0,
+    "redo": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frames": 120,
+    "fps": 30,
+    "size": [
+      1120,
+      1280
+    ]
+  },
+  "mp4": {
+    "format": "mp4",
+    "sourceProjectSha256": "529a7271400a422dedf71e8e6f894bfb3324e9b4e178d9d01d3ca8702ee63d10",
+    "outputSha256": "62fcb6f9681381ac8c4218def4ff3f6bd8323a8fc398deb1998f5911fa1840a0",
+    "bytes": 1976482,
+    "rasterizer": "display",
+    "supersample": 2
+  }
+}

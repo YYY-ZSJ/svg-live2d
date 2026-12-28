@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import numpy as np
+from exposure_proof import matte_score
 from playwright.sync_api import sync_playwright
 from import_svg import import_project
 from observe import HERE,browser_for,open_page,pack
@@ -44,13 +44,6 @@ def raw_frames(browser,work,project,name,view):
           root.setAttribute('preserveAspectRatio','none');}""",[view[0],view[1],step,w,h])
         frames[side]=pixels(page.screenshot(omit_background=True))
     page.close();return frames
-
-
-def matte_score(a,b):
-    def black(x):return (x[:,:,:3]*x[:,:,3:]+127)//255
-    delta=black(a)-black(b)
-    channel=np.maximum(abs(delta),abs(delta-a[:,:,3:]+b[:,:,3:])).max(axis=2)
-    return {'max':int(channel.max()),'over2':int((channel>2).sum()),'over8':int((channel>8).sum())}
 
 
 def verify(out):

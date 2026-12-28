@@ -1,0 +1,113 @@
+{
+  "title": "X02 · 区域和网格序列的导入、原生换帧与展示",
+  "readerVersions": [
+    {
+      "package": "@esotericsoftware/spine-core 4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890"
+    },
+    {
+      "package": "@esotericsoftware/spine-core 4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66"
+    }
+  ],
+  "commands": [
+    "node --test test_interop_sequence.mjs",
+    "node interop-reader-sequences.mjs READER",
+    "python -B -X utf8 -m unittest -v test_interop_atlas_sequence"
+  ],
+  "scope": "读取器在本机独立运行，未打包。两版结果相同，计数只列一版。原创数据，含七种播放模式、延时继承、在动画中换槽、隐藏和恢复。每种附件含一个完整周期和 240 Hz 加密观测，数值为顶点分量最大绝对误差。",
+  "clocksChecked": 27846,
+  "region": {
+    "mesh": false,
+    "linked": false,
+    "frames": 2527,
+    "hidden": 210,
+    "points": 0,
+    "paths": {
+      "spark03": 750,
+      "other": 420,
+      "spark04": 600,
+      "spark05": 277,
+      "spark02": 270
+    },
+    "peakNative": 0,
+    "peakRoundtrip": 0
+  },
+  "mesh": {
+    "mesh": true,
+    "linked": false,
+    "frames": 2527,
+    "hidden": 210,
+    "points": 7588,
+    "paths": {
+      "spark03": 750,
+      "other": 420,
+      "spark04": 600,
+      "spark05": 277,
+      "spark02": 270
+    },
+    "peakNative": 0.0000018897056861533201,
+    "peakRoundtrip": 1.1903515684252852e-7
+  },
+  "linked": {
+    "mesh": true,
+    "linked": true,
+    "frames": 2527,
+    "hidden": 210,
+    "points": 7588,
+    "paths": {
+      "spark03": 750,
+      "other": 420,
+      "spark04": 600,
+      "spark05": 277,
+      "spark02": 270
+    },
+    "peakNative": 0.0000018897056861533201,
+    "peakRoundtrip": 1.1903515684252852e-7
+  },
+  "clocks": [
+    {
+      "fps": 7,
+      "checked": 2597
+    },
+    {
+      "fps": 10,
+      "checked": 2625
+    },
+    {
+      "fps": 12,
+      "checked": 2646
+    },
+    {
+      "fps": 17,
+      "checked": 2695
+    },
+    {
+      "fps": 23.976,
+      "checked": 2765
+    },
+    {
+      "fps": 24,
+      "checked": 2765
+    },
+    {
+      "fps": 29.97,
+      "checked": 2821
+    },
+    {
+      "fps": 30,
+      "checked": 2821
+    },
+    {
+      "fps": 48,
+      "checked": 2996
+    },
+    {
+      "fps": 60,
+      "checked": 3115
+    }
+  ],
+  "native": "一个只设置插槽序列的空主轴，单次、循环、往返及反向三种，起始索引 1，每种 166 个时刻，另测中途隐藏和恢复。重新导入的选项均匹配。",
+  "browser": "Chrome 159 断网。4 帧同名纹理，编号 3、2、5、4 在两页图集打散。导入后共用 1 份主网格和 3 个链接件。导出 3 页后撤销并重新导入，181 个时刻的槽位名和位置全部相同。",
+  "limitations": "转换保留可编辑的附件和键，不保存序列生成器。延长片段、重新改速时需更新切换键。多皮肤共用同一附件键的冲突会报告。"
+}

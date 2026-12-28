@@ -12,14 +12,19 @@ function extent(bounds,edge) {
 export function boxSelection(model,index,rect,{mode='contains'}={}) {
   return selectionInBox(layoutGeometry(model,index),rect,mode);
 }
-export function selectionInBox(scene,rect,mode){
+export function boxFilter(rect,mode){
   if(!Array.isArray(rect)||rect.length!==4||!rect.every(Number.isFinite)||!['contains','intersects'].includes(mode))throw Error('框选需要有效的根坐标矩形与包含方式');
   const [left,top,right,bottom]=[Math.min(rect[0],rect[2]),Math.min(rect[1],rect[3]),Math.max(rect[0],rect[2]),Math.max(rect[1],rect[3])];
-  const hits=[];
-  for(const {id,group,bounds} of scene.entries.values())if(!group&&bounds){
+  return bounds=>{
+    if(!bounds)return false;
     const [x,y,r,b]=bounds;
-    if(mode==='contains' ? x>=left&&y>=top&&r<=right&&b<=bottom : x<=right&&r>=left&&y<=bottom&&b>=top)hits.push(id);
-  }
+    return mode==='contains' ? x>=left&&y>=top&&r<=right&&b<=bottom : x<=right&&r>=left&&y<=bottom&&b>=top;
+  };
+}
+
+export function selectionInBox(scene,rect,mode){
+  const match=boxFilter(rect,mode),hits=[];
+  for(const {id,group,bounds} of scene.entries.values())if(!group&&match(bounds))hits.push(id);
   return hits;
 }
 

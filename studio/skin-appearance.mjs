@@ -1,4 +1,57 @@
+import {element} from './svg-dom.mjs';
+import {standaloneSourceContours} from './path-subpaths.mjs';
 import {sourceAppearanceRoot} from './vector-runtime-css.mjs';
+
+// A compound path and its separate islands can take different antialiasing paths in
+// the browser. Use the same individual outlines for both, without splitting the artwork.
+export function disjointFill(node,defs,fresh){
+  const d=node.localName==='path'&&node.getAttribute('d');
+  if(!d||!/[Mm].*[Mm]/s.test(d)||node.childElementCount||node.ownerSVGElement.querySelector('style'))return;
+  const css=getComputedStyle(node);
+  if(css.stroke!=='none'||/url\(|context-/i.test(css.fill)||css.mixBlendMode!=='normal'||node.style.getPropertyValue('d'))return;
+  if(['clipPath','maskImage','filter','markerStart','markerMid','markerEnd'].some(name=>css[name]!=='none'))return;
+  const group=element('g');
+  let contours;
+  try{contours=standaloneSourceContours(d);}catch{return;}
+  for(const part of contours)group.append(element('path',{d:part}));
+  defs.append(group);
+  const intersects=(a,b)=>a.x<=b.x+b.width&&b.x<=a.x+a.width&&a.y<=b.y+b.height&&b.y<=a.y+a.height;
+  const boxes=[];
+  for(const child of group.children){
+    const b=child.getBBox();
+    if(!b.width||!b.height||boxes.some(a=>intersects(a,b))){
+      group.remove();return;
+    }
+    boxes.push(b);
+  }
+  group.id=fresh();
+  for(const attr of node.attributes)if(!['id','d'].includes(attr.name))group.setAttribute(attr.name,attr.value);
+  let geometry=d;
+  function sync(){
+    const next=node.getAttribute('d');
+    if(geometry!==next){
+      geometry=next;
+      group.replaceChildren(element('path',{d:next??''}));
+    }
+    for(const name of ['style','transform','fill']){
+      const value=node.getAttribute(name);
+      if(group.getAttribute(name)===value)continue;
+      if(value===null)group.removeAttribute(name);else group.setAttribute(name,value);
+    }
+  }
+  return {id:group.id,sync};
+}
+
+// Flatten a clipped source once in premultiplied colour before any attachment
+// changes its coverage. Otherwise adding a parent mask can round colours again.
+export function isolateClippedPaint(node,holder,defs,fresh){
+  const style=getComputedStyle(node);
+  if(style.clipPath==='none'&&style.maskImage==='none')return;
+  const id=fresh(),mask=element('mask',{id,'mask-type':'alpha',maskContentUnits:'objectBoundingBox'});
+  // Cover the full default SVG mask region, including its ten percent margins.
+  mask.append(element('rect',{x:'-.1',y:'-.1',width:'1.2',height:'1.2',fill:'white'}));
+  defs.append(mask);holder.setAttribute('mask','url(#'+id+')');
+}
 
 // Only woven surfaces temporarily move the source into a non-rendering prototype.
 // Pin declarations whose cascade actually changes when a selector loses its ancestor.
@@ -69,6 +122,7 @@ export function drawVisibility(node) {
   return (alpha,visible,slot)=>{
     write('opacity',Math.abs(alpha-1)<1e-8?null:String(alpha*opacity));
     write('display',!visible||slot===false?'none':slot===true&&display==='none'?'inline':null);
-    write('visibility',slot===true&&visibility!=='visible'?'visible':null);
+    // An explicit visible here would escape a hidden actor when changing outfits.
+    write('visibility',slot===true&&visibility!=='visible'?'inherit':null);
   };
 }

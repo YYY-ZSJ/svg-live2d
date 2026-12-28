@@ -1,0 +1,14 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 1.2, "Fps": 30, "Loop": false,
+    "AreBeziersRestricted": false, "FadeInTime": 0.12, "FadeOutTime": 0.12,
+    "CurveCount": 2, "TotalSegmentCount": 6, "TotalPointCount": 12,
+    "UserDataCount": 1, "TotalUserDataSize": 4
+  },
+  "Curves": [
+    {"Target": "Parameter", "Id": "ParamAngleX", "Segments": [0,0,1,0.18,0,0.42,25,0.6,25,1,0.75,25,1,0,1.2,0]},
+    {"Target": "Parameter", "Id": "Openness", "Segments": [0,1,0,0.4,1,0,0.6,0,0,0.8,1,0,1.2,1]}
+  ],
+  "UserData": [{"Time": 0.6, "Value": "look"}]
+}

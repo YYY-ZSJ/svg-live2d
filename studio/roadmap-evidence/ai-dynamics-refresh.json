@@ -1,0 +1,167 @@
+{
+  "title": "A08 / S06 · 调整驱动，重烘原片段的部分骨和时段，再次打开复验",
+  "source": "examples/ai-ribbon.svgrig.json",
+  "setup": "examples/ai-ribbon.rig.json",
+  "edit": "examples/ai-ribbon.gust.json",
+  "setupCommand": "node cli.mjs ai examples/ai-ribbon.svgrig.json do examples/ai-ribbon.rig.json --brief --out ribbon.json",
+  "previewCommand": "node cli.mjs ai ribbon.json do examples/ai-ribbon.gust.json --brief",
+  "saveCommand": "node cli.mjs ai ribbon.json do examples/ai-ribbon.gust.json --brief --out wind.json --html wind.html --sheet wind.png",
+  "reproducer": "先保留原有 take-sway 再设置 gust。用新 id 烘焙 r3 的 local 姿态，from 0.35、to 1.15 且 layer 为 true。旧层仍在接管，此时对显示姿态的回放峰差为 0.0693149，而相对释放 r3 后的风力驱动，SDK 在这段区间等距检查 101 次的峰差为 8.77882644。旧流程仍适合录下当前画面。",
+  "method": "刷新保留原层和未选骨，使用既有录制和降键逻辑。重烘区回放按原点、两骨轴与投影测量，单位为 SVG 画布单位。衔接段不计入重烘误差。窗外比较同批调整已生效的原轨与回写轨在边缘的姿态，未证明任意连续时刻。",
+  "bake": {
+    "id": "sway",
+    "space": "local",
+    "from": 0.41666666666666663,
+    "to": 1.0833333333333333,
+    "fps": 30,
+    "checkHz": 480,
+    "tolerance": 0.1,
+    "layer": "take-sway",
+    "keys": 99,
+    "samples": 326,
+    "holds": 2,
+    "checks": 651,
+    "maxError": 0.07114926,
+    "worst": {
+      "bone": "r3",
+      "time": 0.7083333333333333,
+      "between": false
+    },
+    "refresh": {
+      "range": [
+        0.35,
+        1.15
+      ],
+      "bridgeFrames": 2,
+      "tracks": 1,
+      "beforeError": 8.778885,
+      "beforeWorst": {
+        "bone": "r3",
+        "time": 0.7895833333333333,
+        "between": false
+      },
+      "outsideChecks": 4,
+      "outsideError": 0
+    }
+  },
+  "cost": {
+    "encoding": "o200k_base",
+    "previewCmd": {
+      "utf8": 67,
+      "tokens": 18
+    },
+    "applyCmd": {
+      "utf8": 117,
+      "tokens": 30
+    },
+    "recipe": {
+      "utf8": 279,
+      "tokens": 103
+    },
+    "expandedOps": {
+      "utf8": 8109,
+      "tokens": 3822
+    },
+    "trial": {
+      "utf8": 596,
+      "tokens": 206
+    },
+    "saved": {
+      "utf8": 619,
+      "tokens": 218
+    },
+    "baseBytes": 54345,
+    "outputBytes": 70691,
+    "equalNative": true
+  },
+  "costMethod": "在 studio 运行，已有 ribbon.json 后用一次试算、一次另存。命令按文中相对路径计量，验收实际写入另一个隔离目录。另以 --commands 取回展开结果，提取 commands 后以紧凑 ops 重新提交。两份工程的动画、绑定、姿态和原画一致。配方含行末换行，回执为 --brief 实际标准输出，未计算图片和成片工程的内容。分词只用于本次验收。",
+  "proof": {
+    "times": [
+      0.35,
+      0.7083333333333333,
+      0.7895833333333333,
+      1.15
+    ],
+    "changedPixels": [
+      0,
+      3212,
+      5959,
+      0
+    ],
+    "imageSha256": "ab2d22b809a2e63c49a93ac06535159a5e4ccf64f0869076ab63f28a5bbd671f"
+  },
+  "offlineEditor": {
+    "times": 363,
+    "peak": 0.07114926343826874,
+    "movement": 8.774498905346455,
+    "outside": 0,
+    "folds": 0,
+    "maxKeyDifference": 1.4210854715202004e-14,
+    "method": "打开 CLI 生成的离线编辑页。依次比较修后、移除单骨最终轨、撤回修正的姿态。重做后与保存的动画完全相同。在浏览器内再试算、丢弃、应用，除重算的六通道存在浮点尾差外，键时刻、插值和其他轨一致。"
+  },
+  "twoBones": {
+    "test": "test_ai_dynamics_refresh.mjs",
+    "inputs": "二维摆链、IK、六通道物理及 0.341 至 0.34104 秒的翻面投影。层区间 0.07 至 0.93 秒，23 fps。第一次硬切选区 0.237 至 0.81 秒，第二次选区 0.237 至 0.811 秒、衔接 2 帧。SDK 指重开后打乱跳帧并额外检查边缘的采样调用，含重复时间。",
+    "probes": [
+      {
+        "space": "local",
+        "first": {
+          "samples": 317,
+          "checks": 633,
+          "keys": 71,
+          "before": 54.95277,
+          "maxError": 0.05858978,
+          "edgeError": 0,
+          "sdk": {
+            "peak": 0.05856739819804925,
+            "outer": 3.62918983917848e-14,
+            "total": 268
+          }
+        },
+        "second": {
+          "samples": 226,
+          "checks": 451,
+          "keys": 82,
+          "before": 6.422583,
+          "maxError": 0.0636645,
+          "edgeError": 0,
+          "sdk": {
+            "peak": 0.06366423742037974,
+            "outer": 1.5211270961449542e-14,
+            "total": 268
+          }
+        }
+      },
+      {
+        "space": "world",
+        "first": {
+          "samples": 309,
+          "checks": 617,
+          "keys": 74,
+          "before": 54.95277,
+          "maxError": 0.05521486,
+          "edgeError": 7.756257e-14,
+          "sdk": {
+            "peak": 0.05510543081866633,
+            "outer": 7.605635480724771e-14,
+            "total": 268
+          }
+        },
+        "second": {
+          "samples": 220,
+          "checks": 439,
+          "keys": 80,
+          "before": 6.472602,
+          "maxError": 0.05664006,
+          "edgeError": 0,
+          "sdk": {
+            "peak": 0.056387470125263975,
+            "outer": 2.3025286797673037e-14,
+            "total": 268
+          }
+        }
+      }
+    ]
+  },
+  "limits": "只改已有满权原速的唯一挂层中所选骨的最终姿态和已有投影轨。拒绝重叠最终姿态、复用、淡变、循环、非原生时间精度及影响选区外的切法。其他驱动依旧存在。"
+}

@@ -1,0 +1,55 @@
+{
+  "revision": 3,
+  "groups": {
+    "talonRear": ["path3119","path3105","path3107","path3109"],
+    "tuft": ["path3103","feather"],
+    "body": ["chestInk","chestFill","path3123","path3121"],
+    "irisL": ["path3919","path3921","path3923","path3925"],
+    "irisR": ["path3143","path3913","path3915","path3917"],
+    "talonNear": ["path3117","path3111","path3113","path3115"],
+    "features": ["faceInk","path3127","path3129","path3131","path3135","path3137","goldMask","rimL","rimR","path3139","path3141","irisR","irisL","path3899","path3918"],
+    "face": ["path3093","path3133","path3957","path3967","path3977"]
+  },
+  "rig": [
+    {"id":"perchFoot","root":[337,710],"targets":["talonNear"]},
+    {"id":"chest","root":[337,654],"targets":["body"]},
+    {"id":"neck","root":[340,383],"targets":["face"],"parent":"chest"},
+    {"id":"kick","root":[443,605],"targets":["talonRear"],"parent":"chest"},
+    {"id":"counter","root":[263,391],"targets":["path3097","path3089","path3091"],"parent":"chest"},
+    {"id":"reach","root":[460,373],"targets":["path3095","path3085","path3087","honey"],"parent":"chest"},
+    {"id":"meteorStar","root":[633,119],"targets":["light","aurora"],"parent":"reach"},
+    {"id":"wake","root":[633,119],"targets":["trails"],"parent":"meteorStar"},
+    {"id":"ray","root":[633,119],"targets":["burst"],"parent":"meteorStar"},
+    {"id":"accent","root":[651,92],"targets":["tuft"],"parent":"reach"},
+    {"id":"look","root":[322,271],"targets":["features"],"parent":"neck"}
+  ],
+  "head": {
+    "eyes": {
+      "L": {"white":"path3141","rim":"rimL","iris":"irisL","blink":"blinkL","lash":{"id":"edgeL","stroke":"#160f16","width":3.7}},
+      "R": {"white":"path3139","rim":"rimR","iris":"irisR","blink":"blinkR","lash":{"id":"edgeR","stroke":"#160f16","width":4.4}}
+    },
+    "gaze": [14,18]
+  },
+  "ops": [
+    {"op":"param.set","id":"twinkle","value":{"min":0,"max":1,"default":0}},
+    {"op":"param.set","id":"fire","value":{"min":0,"max":1,"default":0}},
+    {"op":"param.set","id":"plume","value":{"min":0,"max":1,"default":0}},
+    {"op":"param.set","id":"shimmer","value":{"min":0,"max":1,"default":0}},
+    {"op":"binding.set","kind":"gaze","value":{"surface":"L","x":"gazeX","y":"gazeY","travel":[7,12]}},
+    {"op":"param.set","id":"shine","value":{"min":0,"max":1,"default":0}},
+    {
+      "op": "create",
+      "id": "reflectionR",
+      "tag": "path",
+      "attrs": {"d":"M358 261q1 5 3.5 5q-3.5 0 -3.5 5q-1 -5 -3.5 -5q3.5 0 3.5 -5Z","fill":"#ffffc6","transform":"translate(6.6510695 111.2196)"},
+      "parent": "irisR"
+    },
+    {
+      "op": "create",
+      "id": "reflectionL",
+      "tag": "path",
+      "attrs": {"d":"M284 261q1 3 2.1 3q-2.1 0 -2.1 3q-1 -3 -2.1 -3q2.1 0 2.1 -3Z","fill":"#ffffc6","transform":"translate(6.6510695 111.2196)"},
+      "parent": "irisL"
+    }
+  ]
+}

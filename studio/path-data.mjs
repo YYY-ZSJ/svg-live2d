@@ -54,7 +54,7 @@ export function pathSegments(d,{sourceCommands=false}={}) {
   return segments;
 }
 
-function pointList(segments) {
+export function pointList(segments) {
   const original=[], extra=[];
   segments.forEach((s,segment)=>{
     if (s.type==='Z') return;
@@ -72,34 +72,48 @@ function pointList(segments) {
 // Original absolute coordinate pairs keep their v1 indices. Other handles also have a segment/role address.
 export function pointsOf(d) {return pointList(pathSegments(d));}
 
+// Preserve the source coordinate mode unless subtraction would change a
+// control point when the relative coordinates are read back.
+function canOffset(s,pen){
+  for(const p of [s.end,s.c1,s.c2,s.q]){
+    if(p&&(pen[0]+(p[0]-pen[0])!==p[0]||pen[1]+(p[1]-pen[1])!==p[1]))return false;
+  }
+  return true;
+}
+
+export function segmentText(s,pen,previous,preserveSmooth) {
+  let type=s.type;
+  let values=[];
+  const relative=s.command!==s.type&&(!preserveSmooth||type==='Z'||canOffset(s,pen));
+  const pair=p=>p.map((n,k)=>relative?n-pen[k]:n);
+  if(preserveSmooth&&(type==='S'||type==='T')){
+    const control=type==='S'?previous?.c2:previous?.q,expected=control?reflected(pen,control):pen;
+    const original=type==='S'?s.c1:s.q;
+    if(original.some((n,i)=>n!==expected[i]))type=type==='S'?'C':'Q';
+  }
+  if ((type==='H' && s.end[1]!==pen[1]) || (type==='V' && s.end[0]!==pen[0])) type='L';
+  switch(type) {
+    case 'Z': break;
+    case 'H': values=[pair(s.end)[0]]; break;
+    case 'V': values=[pair(s.end)[1]]; break;
+    case 'A': values=[...s.arc,...pair(s.end)]; break;
+    case 'C': values=[...pair(s.c1),...pair(s.c2),...pair(s.end)]; break;
+    case 'S': values=[...pair(s.c2),...pair(s.end)]; break;
+    case 'Q': values=[...pair(s.q),...pair(s.end)]; break;
+    default: values=pair(s.end);
+  }
+  if(!values.every(Number.isFinite))throw Error('路径坐标超出可表示范围');
+  return (relative?type.toLowerCase():type)+values.join(' ');
+}
+
 export function serializeSegments(segments,preserveSmooth=false) {
-  let pen=[0,0], start=pen,previous=null;
+  let pen=[0,0],start=pen,previous=null;
   return segments.map(s=>{
-    let type=s.type;
-    let values=[];
-    const relative=s.command!==s.type;
-    const pair=p=>p.map((n,k)=>relative?n-pen[k]:n);
-    if(preserveSmooth&&(type==='S'||type==='T')){
-      const control=type==='S'?previous?.c2:previous?.q,expected=control?reflected(pen,control):pen;
-      const original=type==='S'?s.c1:s.q;
-      if(original.some((n,i)=>n!==expected[i]))type=type==='S'?'C':'Q';
-    }
-    if ((type==='H' && s.end[1]!==pen[1]) || (type==='V' && s.end[0]!==pen[0])) type='L';
-    switch(type) {
-      case 'Z': pen=start; break;
-      case 'H': values=[pair(s.end)[0]]; break;
-      case 'V': values=[pair(s.end)[1]]; break;
-      case 'A': values=[...s.arc,...pair(s.end)]; break;
-      case 'C': values=[...pair(s.c1),...pair(s.c2),...pair(s.end)]; break;
-      case 'S': values=[...pair(s.c2),...pair(s.end)]; break;
-      case 'Q': values=[...pair(s.q),...pair(s.end)]; break;
-      default: values=pair(s.end);
-    }
-    if (type==='M') start=s.end;
-    if (type!=='Z') pen=s.end;
-    if(!values.every(Number.isFinite))throw Error('路径坐标超出可表示范围');
+    const text=segmentText(s,pen,previous,preserveSmooth);
+    if(s.type==='M')start=s.end;
+    pen=s.type==='Z'?start:s.end;
     previous=s;
-    return (relative?type.toLowerCase():type)+values.join(' ');
+    return text;
   }).join(' ');
 }
 

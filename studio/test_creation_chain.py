@@ -14,6 +14,8 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from ai_matte import isolate_artwork
+from ai_proof import capture as proof
 from authoring_chain_cases import CASES, COHORT, configure, read, reference
 from import_svg import import_project
 from observe import browser_for, download_blob_url, open_page, pack
@@ -157,26 +159,46 @@ def verify_still(browser, tmp, proj, view, opts, t, canvas, stage):
     return {'file':paused.name,'time':t,'independentSvgDifference':diff,'standaloneSvgVsStage':independent}
 
 
-def verify_export(browser, tmp, proj, view, images):
-    opts=['--view',*map(str,view['view']),'--width',str(view['width']),'--height',str(view['height'])]
-    legacy=tmp/(proj.stem+'-canvas.zip')
+def verify_sequences(browser, tmp, proj, html, view, images):
+    camera=view.get('view')
+    size=(view['width'],view['height'])
+    opts=['--width',str(size[0]),'--height',str(size[1])]
+    if camera:
+        opts.extend(['--view',*map(str,camera)])
+    name=proj.stem+('-camera' if camera else '-full')
+    legacy=tmp/(name+'-canvas.zip')
     run_export(proj,legacy,*opts,'--fps',str(FPS),'--include-end','--rasterizer','canvas')
     with zipfile.ZipFile(legacy) as z:
         rows=json.loads(z.read('frames.json'))['frames']
         assert [r['time'] for r in rows]==TIMES
-        assert all(np.array_equal(a,pixels(z.read(r['name']))) for a,r in zip(images,rows))
-    html=tmp/(proj.stem+'-display.html');pack(proj,html,'player')
-    stage=truth_page(browser,html,(view['width'],view['height']),view['view'])
+        for a,r in zip(images,rows,strict=True):
+            assert np.array_equal(a,pixels(z.read(r['name']))),(name,'canvas',r['time'])
+    stage=truth_page(browser,html,size,camera,camera=camera is not None)
     native=[screenshot_surface(stage,t) for t in TIMES];stage.close()
-    pngs=tmp/(proj.stem+'-frames.zip');run_export(proj,pngs,*opts,'--fps',str(FPS),'--include-end')
+    # Read the same pose twice while a layer is crossing, then seek back into it.
+    review=open_page(browser,html,size,offline=True)
+    isolate_artwork(review)
+    for t in (0,.5,.5,1.5,.5):
+        shot=np.asarray(proof(review,camera,t,True),dtype='int32')
+        err=difference(native[round(t*FPS)],shot)
+        assert err['max']==0,(name,'proof',t,err)
+    review.close()
+    pngs=tmp/(name+'-frames.zip');run_export(proj,pngs,*opts,'--fps',str(FPS),'--include-end')
     with zipfile.ZipFile(pngs) as z:
         rows=json.loads(z.read('frames.json'))['frames']
         assert [r['time'] for r in rows]==TIMES
         for a,r in zip(native,rows):
             err=difference(a,pixels(z.read(r['name'])))
-            assert err['max']==0,(proj.name,r['time'],err)
+            assert err['max']==0,(name,r['time'],err)
+    return opts,native
+
+
+def verify_export(browser, tmp, proj, view, images, full, original_images):
+    html=tmp/(proj.stem+'-display.html');pack(proj,html,'player')
+    verify_sequences(browser,tmp,proj,html,full,original_images)
+    opts,native=verify_sequences(browser,tmp,proj,html,view,images)
     positive,negative=[verify_still(browser,tmp,proj,view,opts,t,images[round(t*FPS)],native[round(t*FPS)]) for t in (.5,1.5)]
-    return {'pngFrames':len(rows),'sequencePixelExact':True,'legacyReplayMatchesCanvas':True,
+    return {'pngFrames':len(native),'fullAndCameraExact':True,'proofSamplesPerView':5,'sequencePixelExact':True,'legacyReplayMatchesCanvas':True,
             **positive,'oppositeExtreme':negative,'video':verify_movie(tmp,proj,view,opts,native)}
 
 
@@ -185,15 +207,17 @@ def author(browser, empty, tmp, out, case, registry):
     score_hash=sha(score_file);score=read(score_file)
     assert sha(src)==score['sourceSha256']==registry['originalSha256']
     initial=import_project(src);data=reference(case,initial['view']);w,h=data['size']
-    view={'id':'full','width':w,'height':h,'view':initial['view']}
+    full={'id':'full','width':w,'height':h}
+    view={**full,'view':initial['view']}
     credit=' · '.join([registry['author'],registry['license'],registry['sourceUrl']])
     ui=open_page(browser,empty,(1040,820),False);ui.locator('#file').set_input_files(src)
     ui.wait_for_function('x=>studio.snapshot().source.sha256===x',arg=registry['originalSha256'])
     assert ui.evaluate('studio.snapshot().source.svg')==initial['source']['svg']
     base_id=ui.evaluate('studio.replayIdentity()')
     originals=native_frame(browser,src,view)
+    _,uncropped=capture(ui,tmp/(case+'-uncropped.zip'),full,[0])
     _,bare=capture(ui,tmp/(case+'-raw.zip'),view,[0])
-    native_difference=difference(originals,bare[0])
+    native_difference=difference(originals,uncropped[0])
     assert native_difference['max']==0,native_difference
     bare_file=tmp/(case+'-native.json');write(bare_file,initial);bare_html=tmp/(case+'-native.html');pack(bare_file,bare_html)
     surface=truth_page(browser,bare_html,(w,h))
@@ -205,6 +229,8 @@ def author(browser, empty, tmp, out, case, registry):
         cmd={'op':'group','id':c['target'],'members':c['members']};dispatch(ui,cmd);commands.append(cmd)
     local_root,local_tip,contact=local_geometry(ui,case,data)
     setup=configure(case,data,local_root,local_tip,contact,credit);dispatch(ui,setup);commands.append(setup)
+    _,natural=capture(ui,tmp/(case+'-natural.zip'),full,[0])
+    assert np.array_equal(natural[0],uncropped[0]),(case,'native frame changed')
     _,bound=capture(ui,tmp/(case+'-bound.zip'),view,[0,.5])
     assert difference(bare[0],bound[0])['max']==0,(case,'default no longer native')
     assert difference(*bound)['over8']>100,(case,'motion not visible')
@@ -229,6 +255,7 @@ def author(browser, empty, tmp, out, case, registry):
     proj=out/(case+'.svgrig.json')
     with ui.expect_download() as dl:ui.locator('#save').click()
     dl.value.save_as(proj)
+    _,original_images=capture(ui,tmp/(case+'-full.zip'),full,TIMES)
     rows,images=capture(ui,tmp/(case+'-author.zip'),view,TIMES)
     assert np.array_equal(images[0],images[-1]) and len(set(r['rgbaSha256'] for r in rows))>16
     results=variants(ui,tmp,case,c,data,view,images)
@@ -240,7 +267,7 @@ def author(browser, empty, tmp, out, case, registry):
     for i in [22,3,19,0,12]:
         assert reopened.evaluate('t=>studio.seek(t)',TIMES[i])==rows[i]['observation']
     reopened.close()
-    exported=verify_export(browser,tmp,proj,view,images)
+    exported=verify_export(browser,tmp,proj,view,images,full,original_images)
     # A second execution consumes the actual data-only command list starting from an untouched raw import.
     spec={'schema':1,'base':{'sourceFingerprint':base_id['sourceFingerprint']},'commands':commands,
           'views':[view],'timeline':{'start':0,'end':2,'fps':FPS,'includeEnd':True},'inspect':[c['target'],c['paint']],'includeProject':True}

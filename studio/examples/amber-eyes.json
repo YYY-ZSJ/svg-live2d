@@ -1,0 +1,42 @@
+{
+  "revision": 0,
+  "identify": [
+    {"parent":"eye0","at":[0],"tag":"ellipse","id":"rim0"},
+    {"parent":"eye0","at":[1],"tag":"ellipse","id":"white0"},
+    {"parent":"eye1","at":[0],"tag":"ellipse","id":"rim1"},
+    {"parent":"eye1","at":[1],"tag":"ellipse","id":"white1"}
+  ],
+  "head": {
+    "eyes": {
+      "eye0": {"white":"white0","iris":"iris0","closedFraction":0.62,"rim":"rim0"},
+      "eye1": {"white":"white1","iris":"iris1","closedFraction":0.62,"rim":"rim1"}
+    },
+    "gaze": {"x":"gaze","y":"pitch","travel":[6,3]}
+  },
+  "forms": [
+    {
+      "ids": ["blink0","blink1"], "parameter": "blink", "reset": true,
+      "keys": [
+        [0,{}],
+        [0.72,{}],
+        [0.83,{"scale":[0.92,0.32],"move":[0,2.8]}],
+        [0.844,{"visible":false}],
+        [1,{"visible":false}]
+      ]
+    },
+    {
+      "ids": ["lid0","lid1"], "parameter": "blink", "reset": true,
+      "keys": [
+        [0,{"opacity":0}],
+        [0.69,{"opacity":0,"move":[0,-2.6],"scale":[1.1,0.24]}],
+        [0.75,{"move":[0,-1.6],"scale":[1.1,0.48]}],
+        [0.89,{"scale":[1.1,0.9]}],
+        [1,{}]
+      ]
+    }
+  ],
+  "ops": [
+    {"op":"form.remove","id":"iris0"},
+    {"op":"form.remove","id":"iris1"}
+  ]
+}

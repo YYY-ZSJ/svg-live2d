@@ -1,3 +1,6 @@
+import {brushHits} from './weight-footprint.mjs';
+export {brushHits} from './weight-footprint.mjs';
+
 const fraction=v=>Number.isFinite(v)&&v>=0&&v<=1;
 const clamp=v=>Math.max(0,Math.min(1,v));
 const share=(row,bone)=>Object.hasOwn(row,bone)?row[bone]:0;
@@ -25,7 +28,7 @@ function distribute(prior,desired,held) {
 export function setInfluence(raw,id,requested,held=new Set(),soft=false) {
   if(!fraction(requested))throw Error('权重必须位于 0 到 1');
   const row=normalizedWeights(raw);
-  if(held.has(id)){if(soft)return row;throw Error('该顶点的骨骼权重已锁定 '+id);}
+  if(held.has(id)){if(soft)return row;throw Error('骨骼权重已锁定 '+id);}
   const budget=clamp(1-Object.entries(row).reduce((s,[k,w])=>s+(held.has(k)?w:0),0));
   if(requested>budget+epsilon&&!soft)throw Error('请求超过未锁定的份额');
   const amount=Math.min(requested,budget),heldWithTarget=new Set([...held,id]),lockedRow={...row,[id]:amount};
@@ -34,11 +37,16 @@ export function setInfluence(raw,id,requested,held=new Set(),soft=false) {
   return Object.fromEntries(Object.entries(result).filter(([,w])=>w>0));
 }
 export function weightAt(skin,cmd) {
-  if(cmd.vertex==null)return {...skin,weights:setInfluence(skin.weights,cmd.bone,cmd.weight)};
+  if(cmd.vertex==null&&!skin.vertexWeights)return {...skin,weights:setInfluence(skin.weights,cmd.bone,cmd.weight)};
+  const update=(row,i)=>{
+    try{return setInfluence(row,cmd.bone,cmd.weight,heldAt(skin,i));}
+    catch(error){throw Error('顶点 '+i+' '+error.message,{cause:error});}
+  };
+  if(cmd.vertex==null)return {...skin,vertexWeights:skin.vertexWeights.map(update)};
   if(!Number.isSafeInteger(cmd.vertex)||!skin.mesh?.vertices[cmd.vertex])throw Error('找不到蒙皮顶点');
   const rows=skin.mesh.vertices.map((_,i)=>vertexWeights(skin,i));
   if(!rows[cmd.vertex])throw Error('请先绑定骨骼或按骨距计算权重');
-  rows[cmd.vertex]=setInfluence(rows[cmd.vertex],cmd.bone,cmd.weight,heldAt(skin,cmd.vertex));
+  rows[cmd.vertex]=update(rows[cmd.vertex],cmd.vertex);
   return {...skin,vertexWeights:rows};
 }
 export function applyAutoWeights(skin,newRows) {
@@ -75,37 +83,42 @@ export function lockWeights(skin,cmd) {
   const out={...skin};if(locks.size)out.weightLocks=Object.fromEntries(locks);else delete out.weightLocks;
   return out;
 }
-// A stroke is sampled once by minimum distance to its polyline. Event density does not change opacity.
-export function brushHits(vertices,path,radius,falloff='linear') {
-  if(!Array.isArray(path)||!path.length||path.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))||
-      !Number.isFinite(radius)||radius<=0||!['linear','constant'].includes(falloff))throw Error('需要源局部笔迹、正半径和有效衰减');
-  const hits=[];
-  vertices.forEach(([x,y],i)=>{
-    let best=Math.hypot(x-path[0][0],y-path[0][1]);
-    for(let j=1;j<path.length;j++){
-      const [a,b]=path[j-1],dx=path[j][0]-a,dy=path[j][1]-b,den=dx*dx+dy*dy;
-      const t=den?clamp(((x-a)*dx+(y-b)*dy)/den):0;best=Math.min(best,Math.hypot(x-a-dx*t,y-b-dy*t));
-    }
-    if(best<radius)hits.push([i,falloff==='constant'?1:1-best/radius]);
-  });
-  return hits;
+
+function smoothInfluences(mesh,rows,bone){
+  const neighbours=rows.map(()=>new Set());
+  for(const tri of mesh.triangles)for(const i of tri)for(const j of tri)if(i!==j)neighbours[i].add(j);
+  const before=rows.map(row=>share(normalizedWeights(row),bone));
+  return neighbours.map((ids,i)=>ids.size?[...ids].reduce((s,j)=>s+before[j],0)/ids.size:before[i]);
 }
-export function brushWeights(skin,cmd) {
+
+export function strokeWeights(skin,cmd,vertices,pins){
   if(!skin.mesh)throw Error('权重笔刷需要网格');
+  return paintInfluences(skin,cmd,brushHits(vertices,cmd.path,cmd.radius,cmd.falloff,cmd),pins);
+}
+
+export function brushWeights(skin,cmd,pins) {
+  const next=strokeWeights(skin,cmd,skin.mesh?.vertices,pins);
+  if(!next)throw Error('本笔没有改变权重，请检查范围、锁和可重新分配的骨权重');
+  return next;
+}
+export function paintInfluences(skin,cmd,hits,pins){
+  if(cmd.keepPins!==undefined&&typeof cmd.keepPins!=='boolean')throw Error('固定边保护需要布尔值');
   const mode=cmd.mode??'set',strength=cmd.strength??1;
-  if(!['set','add','subtract'].includes(mode)||!fraction(cmd.weight)||!fraction(strength)||!strength)throw Error('笔刷模式、权重或力度无效');
-  const hits=brushHits(skin.mesh.vertices,cmd.path,cmd.radius,cmd.falloff),rows=skin.mesh.vertices.map((_,i)=>vertexWeights(skin,i));
+  if(!['set','add','subtract','smooth','prune'].includes(mode)||!fraction(cmd.weight)||!fraction(strength)||!strength)throw Error('笔刷模式、权重或力度无效');
+  const rows=skin.mesh.vertices.map((_,i)=>vertexWeights(skin,i));
+  const smooth=mode==='smooth'?smoothInfluences(skin.mesh,rows,cmd.bone):null;
   let changed=false;
   for(const [i,coverage] of hits){
-    if(lockedAt(skin,cmd.bone,i))continue;
+    if(pins?.has(i)||lockedAt(skin,cmd.bone,i))continue;
     if(!rows[i])throw Error('请先绑定骨骼或按骨距计算权重');
     const row=normalizedWeights(rows[i]),old=share(row,cmd.bone);
-    const amount=mode==='set'?cmd.weight-old:(mode==='add'?cmd.weight:-cmd.weight);
+    let amount=mode==='set'?cmd.weight-old:(mode==='add'?cmd.weight:-cmd.weight);
+    if(smooth)amount=smooth[i]-old;
+    if(mode==='prune')amount=old<cmd.weight?-old:0;
     const next=setInfluence(row,cmd.bone,clamp(old+amount*coverage*strength),heldAt(skin,i),true);
     if(Math.abs(share(next,cmd.bone)-old)>epsilon){rows[i]=next;changed=true;}
   }
-  if(!changed)throw Error('本笔没有改变权重，请检查范围、锁和可重新分配的骨权重');
-  return {...skin,vertexWeights:rows};
+  return changed?{...skin,vertexWeights:rows}:null;
 }
 
 export function protectLocks(before,after) {

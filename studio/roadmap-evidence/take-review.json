@@ -1,0 +1,160 @@
+{
+  "guide": "录制返修.md",
+  "method": "Node 24 中央 CLI，UTF-8 字节和 tiktoken o200k_base 词元。每步单独调用。输入只计标准流请求或配方文件，回执包括换行。命令本身、原录制、工程和输出文件另计。原录制和回执的长度用于估计首次找问题的阅读成本，回执省略了逐帧数据。",
+  "columns": [
+    "task",
+    "calls",
+    "inputBytes",
+    "inputTokens",
+    "replyBytes",
+    "replyTokens"
+  ],
+  "rows": [
+    ["public.help",1,0,0,984,297],
+    ["public.marks",1,0,0,346,141],
+    ["public.local",1,59,31,106,56],
+    ["public.record",1,78,19,143,43],
+    ["public.preview",1,181,68,181,57],
+    ["public.save",1,181,68,179,57],
+    ["public.compare",1,25,9,77,25],
+    ["public.resample",1,59,26,224,104],
+    ["public.invalid",1,22,13,83,29],
+    ["long.marks",1,0,0,518,210],
+    ["long.scan",1,114,47,237,115],
+    ["long.preview",1,145,51,186,58],
+    ["long.save",1,145,51,184,58],
+    ["long.compare",1,42,14,132,48],
+    ["long.resample",1,75,29,277,114],
+    ["short.marks",1,0,0,436,183],
+    ["short.scan",1,102,48,260,128],
+    ["short.preview",1,137,49,180,57],
+    ["short.save",1,137,49,178,57],
+    ["short.compare",1,42,14,129,49],
+    ["short.resample",1,66,29,268,113]
+  ],
+  "review": {
+    "public": {
+      "stable": {
+        "outside": 367,
+        "inside": 34,
+        "peak": 1.5
+      },
+      "compare": {
+        "clip": "take",
+        "samples": 60,
+        "tolerance": 0,
+        "failed": 0,
+        "maxError": 0
+      },
+      "undo": true,
+      "redo": true,
+      "sourceBytes": 1214,
+      "sourceTokens": 524,
+      "interactiveSteps": [
+        7,
+        583,
+        221,
+        1256,
+        483
+      ]
+    },
+    "long": {
+      "stable": {
+        "outside": 17974,
+        "inside": 5,
+        "maxIndependentError": 0,
+        "maxTargetDelta": 0.9991485378154511
+      },
+      "frames": 17979,
+      "tracks": 17,
+      "duration": 600.1079,
+      "states": null,
+      "compare": {
+        "clip": "take",
+        "samples": 305643,
+        "tolerance": 0.012,
+        "failed": 0,
+        "maxError": 0.011999836
+      },
+      "parameters": 130,
+      "undo": true,
+      "redo": true,
+      "gapCount": 1,
+      "sourceBytes": 8634009,
+      "sourceTokens": 3683362,
+      "interactiveSteps": [
+        6,
+        521,
+        192,
+        1534,
+        603
+      ]
+    },
+    "short": {
+      "stable": {
+        "outside": 444,
+        "inside": 7,
+        "maxIndependentError": 0,
+        "maxTargetDelta": 0.9997164982003408
+      },
+      "frames": 451,
+      "tracks": 7,
+      "duration": 15.0391,
+      "states": null,
+      "compare": {
+        "clip": "take",
+        "samples": 3157,
+        "tolerance": 0.012,
+        "failed": 0,
+        "maxError": 0.011956151
+      },
+      "parameters": 9,
+      "undo": true,
+      "redo": true,
+      "gapCount": 0,
+      "sourceBytes": 99037,
+      "sourceTokens": 42226,
+      "interactiveSteps": [
+        6,
+        484,
+        189,
+        1451,
+        587
+      ]
+    }
+  },
+  "interactiveSteps": "每案下方的合计按 columns 的第 2 至第 6 列排列。帮助和故意出错的调用分别列出，未计入完整往返。",
+  "scope": {
+    "public": "使用公开巡夜猫绑定工程和 examples/face-marked-take.json。场记识别一次信号中断、独立的采样空档及两次闭眼。试算和另存 examples/face-repair.json，逐项核对主轴 401 个时刻，原片段、未选参数、未选区间、嘴形和第二次眨眼原样保留。越界定位到 take.frames[9].pose.yaw。",
+    "long": "复用既有本机十分钟合成试播数组与已按 0.012 容差回编的全身工程。场记和局部采样表选出一处大转头，在 0.26 秒区间内单独增加右眼眨眼。原数据没有跟踪标记，只有一处 0.2306 秒采样空档，不能据此推断掉线。",
+    "short": "复用另一真实头像工程的合成试播数组，主轴只修改一次眨眼。两段旧录制均为程序生成的试播，测试期间未使用真实摄像头和麦克风。所有用户文件仅在本机读取。",
+    "proof": "长短两案在原数组全部时间点检查修补前后主轴参数，stable.outside 为区间外采样时刻数，stable.inside 为区间内时刻数。maxIndependentError 排除选区内目标通道。独立比较原始录制与压键片段的误差。原始录制和未修补工程的 SHA-256 未变。未对所有骨骼和渲染像素进行同一性推断，物理派生动作会随输入变化。"
+  },
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "offline": true,
+    "mediaRequests": 0,
+    "externalRequests": 0,
+    "publicPageBytes": 1651187,
+    "desktop": [
+      1360,
+      800
+    ],
+    "mobileLayout": [
+      375,
+      790
+    ],
+    "reopenedStageDiffPixels": 0,
+    "recordedStateTest": [
+      "waiting",
+      "tracked",
+      "missing",
+      "tracked"
+    ],
+    "note": "桌面 Chrome 模拟窄屏，非真机。调试页打开、步进、播放、修改、重开和下载试验均断网。重开后核对桌面舞台区域 [24,94,1000,570]。真实头像工程另做单次眨眼消除，保存独立对照页再打开，闭眼量从 0.912 到 0。直播台跟踪状态测试用 Playwright 模拟本机数值协议，没有真实设备输入。"
+  },
+  "tests": [
+    "node --test studio/test_take_review.mjs studio/test_take_lab.mjs studio/test_performance_plan.mjs",
+    "在 studio 目录运行 python -B -X utf8 -m unittest test_take_lab test_stream_browser.StreamTest.test_optional_tracking_notes test_stream_browser.StreamTest.test_follow_capture_to_editable_clip"
+  ]
+}

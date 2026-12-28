@@ -1,0 +1,414 @@
+{
+  "before": {
+    "camera": "on",
+    "mic": "on",
+    "link": "off",
+    "cameraFrames": 12,
+    "faceFrames": 12,
+    "micReads": 172,
+    "audible": 19,
+    "packets": 0,
+    "connections": 0,
+    "tracked": 123,
+    "voiced": 171,
+    "both": 123,
+    "source": "camera",
+    "channels": 9,
+    "animationFrames": 244,
+    "fps": 149,
+    "renderer": "WebGL 2"
+  },
+  "windows": [
+    {
+      "samples": 9889,
+      "longFrames": 0,
+      "maxFrameMs": 24.399999999999636,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.994,
+          0.825
+        ],
+        "blink": [
+          0,
+          0.918
+        ],
+        "mouth": [
+          0,
+          0.57
+        ]
+      },
+      "slowestAt": 2837.2,
+      "p95": 6.19999999999709,
+      "slow": [],
+      "seconds": 60.073,
+      "faceFrames": 1030,
+      "micReads": 10061,
+      "both": 10012,
+      "audible": 1994
+    },
+    {
+      "samples": 9879,
+      "longFrames": 0,
+      "maxFrameMs": 12.30000000000291,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.992,
+          0.824
+        ],
+        "blink": [
+          0,
+          0.951
+        ],
+        "mouth": [
+          0,
+          0.578
+        ]
+      },
+      "slowestAt": 72880.8,
+      "p95": 6.19999999999709,
+      "slow": [],
+      "seconds": 120.095,
+      "faceFrames": 2051,
+      "micReads": 19940,
+      "both": 19891,
+      "audible": 3962
+    },
+    {
+      "samples": 9888,
+      "longFrames": 0,
+      "maxFrameMs": 11.60000000000582,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.994,
+          0.813
+        ],
+        "blink": [
+          0,
+          0.957
+        ],
+        "mouth": [
+          0,
+          0.578
+        ]
+      },
+      "slowestAt": 146814,
+      "p95": 6.199999999982538,
+      "slow": [],
+      "seconds": 180.109,
+      "faceFrames": 3074,
+      "micReads": 29828,
+      "both": 29779,
+      "audible": 5939
+    },
+    {
+      "samples": 9887,
+      "longFrames": 0,
+      "maxFrameMs": 12.5,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.993,
+          0.824
+        ],
+        "blink": [
+          0,
+          0.952
+        ],
+        "mouth": [
+          0,
+          0.583
+        ]
+      },
+      "slowestAt": 230993.3,
+      "p95": 6.199999999982538,
+      "slow": [],
+      "seconds": 240.126,
+      "faceFrames": 4083,
+      "micReads": 39715,
+      "both": 39666,
+      "audible": 7919
+    },
+    {
+      "samples": 9873,
+      "longFrames": 1,
+      "maxFrameMs": 85.10000000000582,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.992,
+          0.82
+        ],
+        "blink": [
+          0,
+          0.957
+        ],
+        "mouth": [
+          0,
+          0.571
+        ]
+      },
+      "slowestAt": 243277,
+      "p95": 6.2000000000116415,
+      "slow": [
+        {
+          "start": 243198.70000001788,
+          "ms": 81.19999998807907,
+          "blocking": 0,
+          "scripts": 0
+        }
+      ],
+      "seconds": 300.146,
+      "faceFrames": 5102,
+      "micReads": 49588,
+      "both": 49539,
+      "audible": 9894
+    },
+    {
+      "samples": 9888,
+      "longFrames": 0,
+      "maxFrameMs": 6.7999999999883585,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.992,
+          0.83
+        ],
+        "blink": [
+          0,
+          0.964
+        ],
+        "mouth": [
+          0,
+          0.569
+        ]
+      },
+      "slowestAt": 305819.8,
+      "p95": 6.2000000000116415,
+      "slow": [],
+      "seconds": 360.152,
+      "faceFrames": 6127,
+      "micReads": 59475,
+      "both": 59426,
+      "audible": 11872
+    },
+    {
+      "samples": 9887,
+      "longFrames": 0,
+      "maxFrameMs": 12,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.989,
+          0.818
+        ],
+        "blink": [
+          0,
+          0.929
+        ],
+        "mouth": [
+          0,
+          0.57
+        ]
+      },
+      "slowestAt": 389384.5,
+      "p95": 6.2000000000116415,
+      "slow": [],
+      "seconds": 420.162,
+      "faceFrames": 7153,
+      "micReads": 69362,
+      "both": 69313,
+      "audible": 13848
+    },
+    {
+      "samples": 9888,
+      "longFrames": 0,
+      "maxFrameMs": 8.799999999988358,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.993,
+          0.818
+        ],
+        "blink": [
+          0,
+          0.967
+        ],
+        "mouth": [
+          0,
+          0.589
+        ]
+      },
+      "slowestAt": 473408,
+      "p95": 6.2000000000116415,
+      "slow": [],
+      "seconds": 480.179,
+      "faceFrames": 8173,
+      "micReads": 79251,
+      "both": 79202,
+      "audible": 15826
+    },
+    {
+      "samples": 9887,
+      "longFrames": 0,
+      "maxFrameMs": 11.199999999953434,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.989,
+          0.827
+        ],
+        "blink": [
+          0,
+          0.966
+        ],
+        "mouth": [
+          0,
+          0.59
+        ]
+      },
+      "slowestAt": 533185,
+      "p95": 6.199999999953434,
+      "slow": [],
+      "seconds": 540.187,
+      "faceFrames": 9199,
+      "micReads": 89137,
+      "both": 89088,
+      "audible": 17804
+    },
+    {
+      "samples": 9842,
+      "longFrames": 1,
+      "maxFrameMs": 42.5,
+      "losses": 0,
+      "recovered": 0,
+      "maxGapMs": 0,
+      "range": {
+        "yaw": [
+          -0.993,
+          0.828
+        ],
+        "blink": [
+          0,
+          0.971
+        ],
+        "mouth": [
+          0,
+          0.579
+        ]
+      },
+      "slowestAt": 568083.3,
+      "p95": 6.199999999953434,
+      "slow": [],
+      "seconds": 600.017,
+      "faceFrames": 10202,
+      "micReads": 98980,
+      "both": 98931,
+      "audible": 19761
+    }
+  ],
+  "measured": 600.0167120000115,
+  "end": {
+    "camera": "on",
+    "mic": "on",
+    "link": "off",
+    "cameraFrames": 10202,
+    "faceFrames": 10202,
+    "micReads": 98981,
+    "audible": 19762,
+    "packets": 0,
+    "connections": 0,
+    "tracked": 98932,
+    "voiced": 98980,
+    "both": 98932,
+    "source": "camera",
+    "channels": 9,
+    "animationFrames": 99053,
+    "fps": 165,
+    "renderer": "WebGL 2"
+  },
+  "neutralError": 0,
+  "reconnected": {
+    "camera": "on",
+    "mic": "on",
+    "link": "off",
+    "cameraFrames": 10205,
+    "faceFrames": 10205,
+    "micReads": 99046,
+    "audible": 19763,
+    "packets": 0,
+    "connections": 0,
+    "tracked": 98951,
+    "voiced": 99044,
+    "both": 98951,
+    "source": "camera",
+    "channels": 9,
+    "animationFrames": 99478,
+    "fps": 163,
+    "renderer": "WebGL 2"
+  },
+  "final": {
+    "camera": "off",
+    "mic": "off",
+    "link": "off",
+    "cameraFrames": 10206,
+    "faceFrames": 10206,
+    "micReads": 99049,
+    "audible": 19763,
+    "packets": 0,
+    "connections": 0,
+    "tracked": 98954,
+    "voiced": 99047,
+    "both": 98954,
+    "source": "idle",
+    "channels": 9,
+    "animationFrames": 99483,
+    "fps": 163,
+    "renderer": "WebGL 2"
+  },
+  "tracks": [
+    [
+      "audio",
+      "ended"
+    ],
+    [
+      "video",
+      "ended"
+    ],
+    [
+      "audio",
+      "ended"
+    ],
+    [
+      "video",
+      "ended"
+    ]
+  ],
+  "requested": 600,
+  "continuous": true,
+  "chrome": "159.0.8154.113",
+  "errors": [],
+  "videoSHA256": "a3f84acd92a51c25575dd162ea77f89779b3c65d790ba4124b4f5c4b89952036",
+  "source": "file-video + synthetic-audio",
+  "htmlSHA256": "79f8de4492eda0180080a4d3771779c1d856e58fc1719150630d9522b13b5ce3"
+}

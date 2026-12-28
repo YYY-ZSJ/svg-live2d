@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="drawing" viewBox="0 0 144 96">
+  <rect id="paper" width="144" height="96" rx="8" fill="#f7efde"/>
+  <path id="cord" d="M72 0 V20" stroke="#926535" stroke-width="3"/>
+  <circle id="clasp" cx="72" cy="22" r="5" fill="#f7efde" stroke="#ba8537" stroke-width="2"/>
+  <path id="filigree" d="M34 47 Q72 5 110 47 Q72 89 34 47 Z" fill="#ebcf89" stroke="#926535" stroke-width="1.5"/>
+  <g id="stem" transform="translate(42 17)">
+    <path id="leaf" d="M10 30 L11 28 C13 6 48 10 50 30 C50 50 10 50 10 30 Z" fill="#236758" stroke="#16483f" stroke-width="1.5"/>
+  </g>
+  <path id="glint" d="M59 47 Q64 40 72 42 T86 46" stroke="#84c6a0" stroke-width="1.7" fill="none"/>
+  <path id="drop" d="M72 68 Q61 82 72 85 Q83 82 72 68" fill="#176050" stroke="#ba8537" stroke-width="1.5"/>
+</svg>

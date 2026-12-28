@@ -4,7 +4,7 @@ export function indexLayers(root) {
   const rows=[],byId=new Map(),byPath=new Map();
   function visit(node,parent,path,depth) {
     const {id,'inkscape:label':name}=node[1];
-    const row={id:id??null,tag:node[0],label:name??id??node[0],parent:parent?.path??null,path,depth,children:[]};
+    const row={id:id??null,tag:node[0],label:name??node[1]['data-layer-name']??id??node[0],parent:parent?.path??null,path,depth,children:[]};
     rows.push(row);byPath.set(path,row);if(id)byId.set(id,row);
     for(let i=2;i<node.length;i++)if(Array.isArray(node[i]))row.children.push(visit(node[i],row,path+'/'+i,depth+1));
     return row;
@@ -59,7 +59,7 @@ export function layerBrowser({list,count,search,model,selection,pick,onError}) {
     }
     if(offset>0)fragment.append(button('上一页',()=>{offset-=pageSize;refresh();}));
     if(offset+pageSize<result.total)fragment.append(button('下一页',()=>{offset+=pageSize;refresh();}));
-    if(!result.total){const empty=document.createElement('small');empty.textContent=term?'没有匹配的图层':'此层没有子项';fragment.append(empty);}
+    if(!result.total){const empty=document.createElement('small');empty.textContent=term?'没有匹配的图层':model().source.svg.length===2?'导入 SVG 后，图层会显示在这里。':'此层没有子项';fragment.append(empty);}
     count.textContent=result.total?(offset+1)+'–'+Math.min(offset+pageSize,result.total)+' / '+result.total:'0 项';
     list.replaceChildren(fragment);
   }
@@ -73,4 +73,16 @@ export function layerBrowser({list,count,search,model,selection,pick,onError}) {
     return true;
   }
   return {refresh,reveal,query:options=>queryLayers(catalog(),options)};
+}
+
+export function mountLayerDrawer(layerPane){
+  const narrow=matchMedia('(max-width:760px)');
+  function positionLayers(){
+    if(narrow.matches)layerPane.popover='auto';
+    else layerPane.removeAttribute('popover');
+  }
+  positionLayers();narrow.addEventListener('change',positionLayers);
+  layerPane.addEventListener('click',e=>{
+    if(e.target.closest('[data-source-id]')&&layerPane.matches(':popover-open'))layerPane.hidePopover();
+  });
 }

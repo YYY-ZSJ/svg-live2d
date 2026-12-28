@@ -1,0 +1,169 @@
+{
+  "scope": "X03 外部静态表情返修回编原始时间键，检查段外不变、相邻切线和二次交接",
+  "example": "examples/ai-cubism-revision.md",
+  "fixture": "test_cubism_conflict_fixture.mjs revisedExpression() / sampleGlance()",
+  "run": "node --test --test-concurrency=1 test_cubism*.mjs test_interop*.mjs test_spine*.mjs test_performance.mjs",
+  "passed": 242,
+  "unit": "node test_cubism_expression_conflict.mjs",
+  "originalCase": "外部把已有 0.5 秒键从 21 改为 3，旧版重开后再次导出 21。新版保留 3。",
+  "editedCase": "在 0.2–0.8 秒的三次贝塞尔内新增 0.5 秒键。start/end 为原端点和修订后端点斜率，joint 是插点左右两侧斜率。",
+  "source": {
+    "id": "ParamAngleX",
+    "file": "expressions/1.exp3.json",
+    "blend": "Add",
+    "value": 12,
+    "keys": 4
+  },
+  "strict": {
+    "at": "expressions/1.exp3.json",
+    "issue": "ParamAngleX 外部值在 0.5 秒插入新键，请复核相邻区间"
+  },
+  "ready": false,
+  "approvedCopy": 1,
+  "editedKeys": 5,
+  "reopened": 0,
+  "branchTests": {
+    "cases": 2000,
+    "crossed": 1001,
+    "seed": 2314517,
+    "scope": "固定种子非匀时三次曲线，验证起止、插点、内部时间顺序和相对切线误差"
+  },
+  "samples": {
+    "time": 0.5,
+    "from": 14.05329812897284,
+    "to": 12,
+    "exported": 12,
+    "rawYaw": 0.4684432709657613,
+    "newYaw": 0.4,
+    "samples": 241,
+    "peak": 0.0684432709657613,
+    "worst": 0.5,
+    "unaffectedFrames": 98,
+    "unaffectedMax": 0,
+    "pitchMax": 0,
+    "reopenMax": 0,
+    "slopes": {
+      "start": [
+        2.0555555555555554,
+        2.0555555555555545
+      ],
+      "end": [
+        0.5714285714285714,
+        0.5714285714285721
+      ],
+      "joint": [
+        0.9295416774509834,
+        0.9295416774509833
+      ]
+    }
+  },
+  "limits": [
+    "短时钟碰撞或越界时保留源时间键",
+    "改变混合后该参数优先使用新外部静态值",
+    "旧包缺快照无法识别外改",
+    "未运行专有编辑器"
+  ],
+  "accounting": {
+    "method": "o200k_base 计每条命令的空格连接 argv 加 LF、紧凑 UTF-8 标准输入加 LF、标准输出与错误流原文，生成样例和磁盘文件不计。",
+    "all": {
+      "input": {
+        "bytes": 732,
+        "tokens": 198
+      },
+      "output": {
+        "bytes": 1914,
+        "tokens": 672
+      }
+    },
+    "rows": [
+      {
+        "command": "asset revised.zip params ParamAngleX",
+        "input": {
+          "bytes": 69,
+          "tokens": 16
+        },
+        "output": {
+          "bytes": 164,
+          "tokens": 52
+        }
+      },
+      {
+        "command": "asset plan art.json revised.zip --stdin issues",
+        "input": {
+          "bytes": 101,
+          "tokens": 24
+        },
+        "output": {
+          "bytes": 213,
+          "tokens": 68
+        }
+      },
+      {
+        "command": "asset import art.json revised.zip work.json",
+        "input": {
+          "bytes": 76,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 234,
+          "tokens": 74
+        }
+      },
+      {
+        "command": "ai work.json find -",
+        "input": {
+          "bytes": 105,
+          "tokens": 33
+        },
+        "output": {
+          "bytes": 349,
+          "tokens": 150
+        }
+      },
+      {
+        "command": "asset export work.json exp3 picked.exp3.json --stdin",
+        "input": {
+          "bytes": 112,
+          "tokens": 33
+        },
+        "output": {
+          "bytes": 243,
+          "tokens": 71
+        }
+      },
+      {
+        "command": "asset export work.json zip again.zip --stdin",
+        "input": {
+          "bytes": 90,
+          "tokens": 25
+        },
+        "output": {
+          "bytes": 250,
+          "tokens": 73
+        }
+      },
+      {
+        "command": "asset import art.json again.zip next.json",
+        "input": {
+          "bytes": 74,
+          "tokens": 17
+        },
+        "output": {
+          "bytes": 112,
+          "tokens": 34
+        }
+      },
+      {
+        "command": "ai next.json find -",
+        "input": {
+          "bytes": 105,
+          "tokens": 33
+        },
+        "output": {
+          "bytes": 349,
+          "tokens": 150
+        }
+      }
+    ]
+  }
+}

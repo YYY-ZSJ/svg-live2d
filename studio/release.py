@@ -7,13 +7,16 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from string import Template
 from urllib.parse import quote
 
 from release_assets import collect
-from release_modeling import build_labs, copy_showcase, read_tools, stage_skills
+from release_modeling import build_labs, copy_showcase, read_tools
+from release_source import copy_source
 
 HERE=Path(__file__).resolve().parent
 FORMAT='svg-live2d.offline-release'
@@ -65,7 +68,8 @@ def pack_project(root,base,entry,slug):
         if previous!=set(model.get('resources',{})):
             project.write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n')
         paths.append(operation)
-    for mode in ('editor','player'):
+    modes=('editor','player','release') if 'movie' in entry else ('editor','player')
+    for mode in modes:
         subprocess.run(['node',str(cli),'pack',str(project),str(folder/f'{mode}.html'),mode],check=True,stdout=subprocess.DEVNULL)
     assets=[];names=set()
     for asset in paths:
@@ -85,40 +89,37 @@ def pack_project(root,base,entry,slug):
             'resources':resources,'version':model['version'],'revision':model['revision'],'provenance':model.get('provenance',{})}
 
 
-def copy_source(root, modeling=False):
-    target=root/'source'/'studio';target.mkdir(parents=True)
-    (root/'成片转Spine.cmd').write_text(r'''@echo off
-setlocal DisableDelayedExpansion
-python -B -X utf8 "%~dp0source\studio\spine_media.py" %*
-if errorlevel 1 (
-    echo Requires Python 3.11+, Pillow, Node.js and FFmpeg with ffprobe. Use a new output name.
-    pause
-    exit /b 1
-)
-''',encoding='ascii',newline='\r\n')
-    shutil.copyfile(HERE.parent/'LICENSE',target.parent/'LICENSE')
-    stage_skills(target.parent, modeling)
-    docs=HERE.parent/'docs'
-    if docs.is_dir():shutil.copytree(docs,target.parent/'docs')
-    for path in sorted(HERE.iterdir()):
-        if not path.is_file():continue
-        if path.suffix.lower() in {'.mjs','.py','.md'} or path.name in {'shell.html','studio.css','motion-mouse.json','exposure-pink.json','structure-native-probe.js','requirements-release.txt','launcher.css'}:
-            shutil.copyfile(path,target/path.name)
-    for area in ('vision','examples'):
-        for path in (HERE/area).rglob('*'):
-            if not path.is_file() or '__pycache__' in path.parts:continue
-            evidence=path.parent.name in {'exposure-evidence','motion-event-evidence','export-evidence'}
-            if path.parent.name=='chain-evidence' and path.name=='chain.svgrig.json':evidence=True
-            if path.parent.name=='contact-evidence' and path.name in {'protocol.json','sewing-study.svg'}:evidence=True
-            if not evidence and path.suffix not in {'.py','.mjs','.md'} and path.name not in {'requirements.txt','ear-edit.json','anime-see-through.json','material-fusion-v1.json','material-fusion-adjacent-v2.json'}:continue
-            dest=target/path.relative_to(HERE);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
+def package_films(root,base,title,entries,projects):
+    films=[]
+    for source,p in zip(entries,projects,strict=True):
+        if 'movie' not in source:continue
+        spec=source['movie']
+        if not isinstance(spec,dict):raise ValueError(f"{p['id']} 的 movie 应包含 file")
+        options={'cover','markers','note','category','fps'}
+        extra=set(spec)-options-{'file'}
+        if extra:raise ValueError('未知影片字段 '+', '.join(sorted(extra)))
+        folder='projects/'+p['id']+'/'
+        video=folder+'film.mp4'
+        shutil.copyfile((base/text_field(spec,'file')).resolve(strict=True),root/video)
+        films.append(dict(id=p['id'],title=p['title'],credit=p['source']+' · '+p['license'],video=video,
+                          editor=folder+'editor.html',player=folder+'release.html',project=folder+'project.svgrig.json',
+                          **{key:spec[key] for key in options if key in spec}))
+    if not films:return
+    config=dict(title=title,cli='source/studio/cli.mjs',links=[['返回工程库','index.html']],films=films)
+    result=subprocess.run(['node',str(HERE/'build-films.mjs'),str(root/'films.html')],
+                          input=json.dumps(config),capture_output=True,text=True,encoding='utf8')
+    if result.returncode:raise ValueError('放映页生成失败\n'+result.stderr)
+    checked={item['id']:item for item in json.loads(result.stdout)}
+    for project in projects:
+        if project['id'] in checked:project['movie']=checked[project['id']]
 
 
 def dependencies(root):
     requirements='source/studio/vision/requirements.txt';weights='source/studio/vision/weights.py'
     return {'offlineEditorPlayer':{'runtime':'支持离线 ES 模块 import map 的 Chromium 浏览器','externalNetwork':False},
             'commandLine':{'runtime':'Node.js 22+','npmPackages':[]},
-            'releaseBuilder':{'runtime':'Python 3.11+ 与 Node.js 22+，含建模工具时使用 Node.js 24'},
+            'releaseBuilder':{'runtime':'Python 3.11+ 与 Node.js 22+，含建模工具时使用 Node.js 24',
+                              **({'movie':['FFmpeg','FFprobe']} if (root/'films.html').is_file() else {})},
             'localDisplayExport':{'runtime':'Python、Playwright 与 Chrome','externalNetwork':False},
             'capture':{'runtime':['Python','Playwright','Chrome'],'video':['FFmpeg'],'verification':['FFprobe','Pillow']},
             'optionalVision':{'requirementsFile':requirements,'packages':(root/requirements).read_text(encoding='utf-8').split(),
@@ -139,7 +140,7 @@ def prompt_section(root):
     return f'''<details><summary>交给智能体拆图、绑定或修复遮挡</summary>
 <p>把原画、分层 SVG 或已保存的工程和解压后的 source 目录交给能读图、操作文件的智能体。
 点击一段文字全选，按 Ctrl+C 复制。离线页面不会向外发送画稿。</p>
-<p><a href="source/svg-live2d/SKILL.md">打开技能说明</a> · <a href="source/{BINDING_GUIDE}">查看绑定与试摆示例</a></p>
+<p><a href="source/svg-live2d/SKILL.md">打开技能说明</a> · <a href="source/{BINDING_GUIDE}">查看绑定与试摆示例</a> · <a href="source/studio/AI制作.md">短指令与局部返修</a></p>
 {fields}</details>'''
 
 
@@ -174,8 +175,10 @@ def showcase(has_labs):
     <img src="source/examples/previews/sunna-v14-detail.gif" alt="手部和表情特写"></div></section>'''
 
 
-def landing(root,title,entries):
+def landing(root,title,entries,*,has_films=False):
     first=entries[0]['id']
+    subprocess.run(['node',str(HERE/'pack-start.mjs'),str(root/'start.html')],check=True,
+                   env={**os.environ,'PYTHON':sys.executable})
     has_labs=(root/'modeling').is_dir()
     intro=showcase(has_labs) if (root/'source/examples/previews/sunna-v14.gif').is_file() else ''
     tools=modeling_section(read_tools(root/'source')) if has_labs else ''
@@ -183,20 +186,19 @@ def landing(root,title,entries):
                   'node modeling/rebuild.mjs --input modeling/example --out 新角色。详见 source/modeling/README.md。'
                   '六个独立技能分别在 source/svg-live2d 和五个 source/svg-live2d- 开头的目录中。\n\n' if has_labs else '')
     cards=''.join(project_card(p) for p in entries)
+    paths=['projects/'+p['id']+'/project.svgrig.json' for p in entries]
+    downloads=subprocess.run(['node',str(HERE/'pack-downloads.mjs'),str(root)],
+                             input=json.dumps(paths),capture_output=True,text=True,encoding='utf8',check=True).stdout
     heading=html.escape(title)
-    (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title>
-<link rel="stylesheet" href="source/studio/launcher.css">
-<header><div><h1>SVG Live2D Studio</h1><a href="使用说明.txt">使用说明</a></div></header>
-<main>{intro}{tools}
-<section id="projects"><h2>{'示例工程' if intro else heading}</h2>
-<p>打开编辑器，修改图层与动作，再从「导出动画」保存画面或导出 Spine 4.2 动画。</p>
-<div class="projects grid">{cards}</div></section>
-{prompt_section(root)}
-<aside><b>已有视频或 GIF？</b> 在 Windows 双击包内的「成片转Spine.cmd」可转换为逐帧版。所需环境见<a href="使用说明.txt">使用说明</a>。网页内导出工程无需安装工具。</aside></main>
-<footer><a href="manifest.json">素材来源与校验清单</a><a href="source/LICENSE">代码许可</a><a href="source/docs/RIGHTS.md">素材与第三方声明</a></footer></html>''',encoding='utf-8',newline='\n')
+    films='<a href="films.html">放映室 · 逐帧回编</a>' if has_films else ''
+    template=Template((HERE/'launcher.html').read_text(encoding='utf-8'))
+    tool_link='<a href="#tools">建模试摆</a>' if has_labs else ''
+    page=template.substitute(heading=heading,tool_link=tool_link,films=films,count=len(entries),cards=cards,
+                             tools=tools,prompts=prompt_section(root),intro=intro,downloads=downloads)
+    (root/'index.html').write_text(page,encoding='utf-8',newline='\n')
     (root/'使用说明.txt').write_text(f'''{title}
 
-解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
+解压全部文件，用 Chrome 或 Edge 打开 index.html，可以新建工程、打开 SVG，或编辑巡夜猫头像。单独运行 start.html 也可以进入编辑器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
 
 {instructions}智能体拆图、绑定与补画的提示词见 source/{AI_GUIDE}。可以将 source/svg-live2d 整个目录复制到项目的 .agents/skills/ 下，也可直接请智能体读取 source/svg-live2d/SKILL.md。请保留 source/studio 供工程命令使用。六图脚本使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
 
@@ -242,7 +244,8 @@ def build(profile,destination):
             if config['showcase']!='sunna-v14':raise ValueError('未登记的启动页示例')
             copy_showcase(root)
         packaged=[pack_project(root,profile.parent,item,project_id(item,used)) for item in entries]
-        landing(root,title,packaged)
+        landing(root,title,packaged,has_films=any('movie' in item for item in entries))
+        package_films(root,profile.parent,title,entries,packaged)
         hashes={p.relative_to(root).as_posix():digest(p) for p in root.rglob('*') if p.is_file()}
         write_json(root/'manifest.json',{'format':FORMAT,'version':1,'title':title,'projects':packaged,'dependencies':dependencies(root),'files':hashes})
         archive=Path(tmp)/'build.zip'

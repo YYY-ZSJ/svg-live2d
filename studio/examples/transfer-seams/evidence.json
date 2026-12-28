@@ -1,0 +1,307 @@
+{
+  "title": "接住一颗星 · 两片袖甲换比例与镜像",
+  "artifacts": {
+    "source.json": {
+      "bytes": 237855,
+      "sha256": "b7a9a9ef41e4391dbf87718e511677e6752fe7d9fbb46ee876b07459171e952d"
+    },
+    "ink.json": {
+      "bytes": 238709,
+      "sha256": "79d7e260a5fbf3dfbbc7b4f3702d80f06f87ba2796f24cf970cf7c530d7b1bb9"
+    },
+    "ink.library.json": {
+      "bytes": 22139,
+      "sha256": "ce06404c7324b2a0890bfbc006403f0fea459b0e7e2d4e6f2283c8b4964964a8"
+    },
+    "east-ink.json": {
+      "bytes": 52722,
+      "sha256": "b0a4063511e07b52ee269dd03c968a8f5de8742a4758049474e36e235d922e71"
+    },
+    "west-ink.json": {
+      "bytes": 53209,
+      "sha256": "4a4b9803f7ac14a59705384edeb96c576bb730621c011f5b735184b424d8ae43"
+    },
+    "outer-ink.json": {
+      "bytes": 52426,
+      "sha256": "bee612b8ef535e4974a3c996b861ba7030ab2d913895a90d3a7716cd00fbbfc6"
+    }
+  },
+  "scope": {
+    "selectedSkins": [
+      "upper",
+      "fore"
+    ],
+    "selectedBones": [
+      "shoulder",
+      "elbow"
+    ],
+    "tracks": [
+      "lift",
+      "bend"
+    ],
+    "duration": 4.8,
+    "materialPoints": [62,165],
+    "brushPoints": 13,
+    "seamStations": 13,
+    "mode": "both",
+    "sourceView": [-9,-20,352,352],
+    "targetView": [-11.25,-25,440,440],
+    "oldSpan": 80,
+    "oldRadius": 56
+  },
+  "ablation": {
+    "original": {
+      "file": "east-old.json",
+      "count": 319,
+      "gap": 10.739661570945538,
+      "error": 15.439922842990157,
+      "time": 4.21,
+      "station": 0,
+      "at": 2.5833333333333335,
+      "id": "fore",
+      "i": 4
+    },
+    "mirrored": {
+      "file": "west-old.json",
+      "count": 319,
+      "gap": 10.73966157094554,
+      "error": 15.439922842990166,
+      "time": 4.21,
+      "station": 0,
+      "at": 2.5833333333333335,
+      "id": "fore",
+      "i": 4
+    },
+    "addEdge": {
+      "file": "east-old.json",
+      "radius": 56,
+      "count": 319,
+      "gap": 1.4210854715202004e-14,
+      "error": 15.439922842990157,
+      "at": 2.5833333333333335,
+      "id": "fore",
+      "i": 4,
+      "time": 2.6666666666666665,
+      "station": 9
+    },
+    "scaleSpanOnly": {
+      "file": "east-old.json",
+      "count": 319,
+      "gap": 10.739661570945513,
+      "error": 5.369830785472784,
+      "time": 4.21,
+      "station": 12,
+      "at": 4.21,
+      "id": "upper",
+      "i": 49
+    },
+    "scaleSpanAndAddEdge": {
+      "file": "east-old.json",
+      "radius": 56,
+      "count": 319,
+      "gap": 1.4210854715202004e-14,
+      "error": 0.9858673707704106,
+      "at": 4.21,
+      "id": "upper",
+      "i": 47,
+      "time": 2.683333333333333,
+      "station": 8
+    },
+    "all": {
+      "file": "east-old.json",
+      "radius": 70,
+      "count": 319,
+      "gap": 1.4210854715202004e-14,
+      "error": 2.8457214390443806e-13,
+      "at": 3.216666666666667,
+      "id": "fore",
+      "i": 98,
+      "time": 2.683333333333333,
+      "station": 8
+    }
+  },
+  "checks120fps": [
+    {
+      "file": "east-ink.json",
+      "checks": [
+        {
+          "samples": 298,
+          "folds": 0,
+          "unresolved": 0,
+          "gap": 0
+        },
+        {
+          "samples": 296,
+          "folds": 0,
+          "unresolved": 0,
+          "gap": 1.421085e-14,
+          "at": 2.675
+        }
+      ],
+      "radius": 70,
+      "count": 608,
+      "gap": 1.4210854715202004e-14,
+      "error": 2.8457214390443806e-13,
+      "at": 3.216666666666667,
+      "id": "fore",
+      "i": 98,
+      "time": 2.675,
+      "station": 11,
+      "span": 100,
+      "sourceRadius": 70
+    },
+    {
+      "file": "west-ink.json",
+      "checks": [
+        {
+          "samples": 298,
+          "folds": 0,
+          "unresolved": 0,
+          "gap": 0
+        },
+        {
+          "samples": 296,
+          "folds": 0,
+          "unresolved": 0,
+          "gap": 0
+        }
+      ],
+      "radius": 70,
+      "count": 608,
+      "gap": 0,
+      "error": 4.556346636343676e-13,
+      "at": 2.04,
+      "id": "fore",
+      "i": 40,
+      "span": 100,
+      "sourceRadius": 70
+    },
+    {
+      "file": "outer-ink.json",
+      "checks": [
+        {
+          "samples": 298,
+          "folds": 0,
+          "unresolved": 0,
+          "gap": 6.355287e-14,
+          "at": 0.000001
+        },
+        {
+          "samples": 296,
+          "folds": 0,
+          "unresolved": 0,
+          "gap": 6.355287e-14,
+          "at": 2.65
+        }
+      ],
+      "radius": 70,
+      "count": 608,
+      "gap": 6.355287432313019e-14,
+      "error": 2.8563464471519893e-13,
+      "time": 0.000001,
+      "station": 8,
+      "at": 3.216666666666667,
+      "id": "fore",
+      "i": 98,
+      "span": 100,
+      "sourceRadius": 56
+    }
+  ],
+  "browser": {
+    "offline": true,
+    "gpu": false,
+    "size": 1200,
+    "times": [0,1.5,2.4,2.5833333333333335,2.59,2.78,3.06,4.21,4.8],
+    "frames": 45,
+    "methods": [
+      "bezier-paths"
+    ],
+    "folds": 0,
+    "edges": {
+      "east-ink": {
+        "interior": 0,
+        "moreThanOne": 0,
+        "frames": 9,
+        "silhouette": 158,
+        "changed": 18932,
+        "peak": 80,
+        "over3": 5093,
+        "gapPx": 0
+      },
+      "west-ink": {
+        "interior": 0,
+        "moreThanOne": 0,
+        "frames": 9,
+        "silhouette": 47,
+        "changed": 9402,
+        "peak": 55,
+        "over3": 2406,
+        "gapPx": 0
+      },
+      "outer-ink": {
+        "interior": 0,
+        "moreThanOne": 0,
+        "frames": 9,
+        "silhouette": 158,
+        "changed": 18932,
+        "peak": 80,
+        "over3": 5093,
+        "gapPx": 0
+      }
+    },
+    "eastOuterIdenticalPNGs": 9,
+    "editor": {
+      "saved": true,
+      "download": true,
+      "undo": true,
+      "redo": true,
+      "reopened": true
+    },
+    "errors": []
+  },
+  "meter": {
+    "tool": "verify_cli_cost.py --tokens",
+    "encoding": "o200k_base",
+    "exploration": {
+      "calls": 12,
+      "failed": 2,
+      "inputBytes": 3258,
+      "outputBytes": 3453,
+      "inputTokens": 908,
+      "outputTokens": 1090,
+      "rows": [
+        {"args":"'ai' 'east.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"source.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"motion\":\"main\",\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'east-old.json' '--brief'","exitCode":0,"inputBytes":277,"outputBytes":290,"inputTokens":75,"outputTokens":90,"result":{"omitted":13,"samples":305}},
+        {"args":"'ai' 'west.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"arm.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"mirror\":true,\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'west-old.json' '--brief'","exitCode":0,"inputBytes":278,"outputBytes":289,"inputTokens":76,"outputTokens":90,"result":{"omitted":0,"samples":305}},
+        {"args":"'ai' 'east.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"source.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"motion\":\"main\",\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'east-new.json' '--brief'","exitCode":0,"inputBytes":277,"outputBytes":301,"inputTokens":75,"outputTokens":95,"result":{"seams":1,"omitted":13,"samples":305}},
+        {"args":"'ai' 'west.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"arm.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"mirror\":true,\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'west-new.json' '--brief'","exitCode":0,"inputBytes":278,"outputBytes":300,"inputTokens":76,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'source.json' 'do' '{\"weights\":{\"seam\":{\"id\":\"joint\",\"brush\":{\"side\":\"source\",\"field\":\"influence\",\"path\":[[78,-13],[106,-13]],\"radius\":16,\"value\":0.68,\"pressures\":[0.25,0.9]},\"maxGap\":0.001},\"strict\":true,\"fps\":60}}' '--out' 'ink.json' '--brief'","exitCode":0,"inputBytes":302,"outputBytes":355,"inputTokens":97,"outputTokens":123,"result":{"samples":319}},
+        {"args":"'ai' 'east.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'east-ink.json' '--brief'","exitCode":0,"inputBytes":262,"outputBytes":300,"inputTokens":73,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'west.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60},\"mirror\":true}}' '--out' 'west-ink.json' '--brief'","exitCode":0,"inputBytes":278,"outputBytes":300,"inputTokens":77,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'wide.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'wide-ink.json' '--brief'","exitCode":1,"inputBytes":262,"outputBytes":278,"inputTokens":73,"outputTokens":80,"result":"有 1 项无法迁移。接缝 joint　材料横纵缩放不同，单一胶合半径无法保形，请核对部件局部边界"},
+        {"args":"'ai' 'outer.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'outer-ink.json' '--brief'","exitCode":0,"inputBytes":264,"outputBytes":300,"inputTokens":73,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'west-ink.json' 'do' '{\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"bones\":{\"shoulder\":\"copy-shoulder\",\"elbow\":\"copy-elbow\"},\"prefix\":\"again-\",\"mirror\":true,\"check\":{\"fps\":24}}}' '--brief'","exitCode":0,"inputBytes":287,"outputBytes":259,"inputTokens":78,"outputTokens":84,"result":{"keptSeams":1,"omitted":0,"samples":135}},
+        {"args":"'ai' 'west-ink.json' 'do' '{\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"bones\":{\"shoulder\":\"copy-shoulder\",\"elbow\":\"copy-elbow\"},\"prefix\":\"again-\",\"mirror\":true,\"check\":{\"fps\":24},\"rebind\":true}}' '--out' 'overwritten.json' '--brief'","exitCode":1,"inputBytes":330,"outputBytes":257,"inputTokens":90,"outputTokens":76,"result":"有 1 项无法迁移。接缝 joint　已有同名或重叠接缝，请保留目标绑定或核对前缀"},
+        {"args":"'ai' 'east.svg' 'do' '{\"transfer\":{\"from\":\"ink.json\",\"parts\":{\"upper\":\"crest\"},\"create\":true}}' '--out' 'one-side.json' '--brief'","exitCode":0,"inputBytes":163,"outputBytes":224,"inputTokens":45,"outputTokens":72,"result":{"omitted":1,"samples":121}}
+      ]
+    },
+    "proof": {
+      "calls": 9,
+      "failed": 2,
+      "inputBytes": 2417,
+      "outputBytes": 2574,
+      "inputTokens": 680,
+      "outputTokens": 815,
+      "rows": [
+        {"args":"'ai' 'source.json' 'do' '{\"weights\":{\"seam\":{\"id\":\"joint\",\"brush\":{\"side\":\"source\",\"field\":\"influence\",\"path\":[[78,-13],[106,-13]],\"radius\":16,\"value\":0.68,\"pressures\":[0.25,0.9]},\"maxGap\":0.001},\"strict\":true,\"fps\":60}}' '--out' 'ink.json' '--brief'","exitCode":0,"inputBytes":302,"outputBytes":355,"inputTokens":97,"outputTokens":123,"result":{"samples":319}},
+        {"args":"'ai' 'east.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'east-ink.json' '--brief'","exitCode":0,"inputBytes":262,"outputBytes":300,"inputTokens":73,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'west.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60},\"mirror\":true}}' '--out' 'west-ink.json' '--brief'","exitCode":0,"inputBytes":278,"outputBytes":300,"inputTokens":77,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'outer.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'outer-ink.json' '--brief'","exitCode":0,"inputBytes":264,"outputBytes":300,"inputTokens":73,"outputTokens":95,"result":{"seams":1,"omitted":0,"samples":305}},
+        {"args":"'ai' 'wide.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'wide-ink.json' '--brief'","exitCode":1,"inputBytes":262,"outputBytes":278,"inputTokens":73,"outputTokens":80,"result":"有 1 项无法迁移。接缝 joint　材料横纵缩放不同，单一胶合半径无法保形，请核对部件局部边界"},
+        {"args":"'ai' 'west-ink.json' 'do' '{\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"bones\":{\"shoulder\":\"copy-shoulder\",\"elbow\":\"copy-elbow\"},\"prefix\":\"again-\",\"mirror\":true,\"check\":{\"fps\":24}}}' '--brief'","exitCode":0,"inputBytes":287,"outputBytes":259,"inputTokens":78,"outputTokens":84,"result":{"keptSeams":1,"omitted":0,"samples":135}},
+        {"args":"'ai' 'west-ink.json' 'do' '{\"transfer\":{\"from\":\"ink.library.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"bones\":{\"shoulder\":\"copy-shoulder\",\"elbow\":\"copy-elbow\"},\"prefix\":\"again-\",\"mirror\":true,\"check\":{\"fps\":24},\"rebind\":true}}' '--out' 'conflict.json' '--brief'","exitCode":1,"inputBytes":327,"outputBytes":257,"inputTokens":90,"outputTokens":76,"result":"有 1 项无法迁移。接缝 joint　已有同名或重叠接缝，请保留目标绑定或核对前缀"},
+        {"args":"'ai' 'east.svg' 'do' '{\"transfer\":{\"from\":\"ink.json\",\"parts\":{\"upper\":\"crest\"},\"create\":true}}' '--out' 'one-side.json' '--brief'","exitCode":0,"inputBytes":163,"outputBytes":224,"inputTokens":45,"outputTokens":72,"result":{"omitted":1,"samples":121}},
+        {"args":"'ai' 'east.svg' 'do' '{\"timeline\":{\"duration\":4.8},\"transfer\":{\"from\":\"ink.json\",\"parts\":{\"upper\":\"crest\",\"fore\":\"gauntlet\"},\"motion\":\"main\",\"create\":true,\"play\":true,\"check\":{\"fps\":60}}}' '--out' 'direct.json' '--brief'","exitCode":0,"inputBytes":272,"outputBytes":301,"inputTokens":74,"outputTokens":95,"result":{"seams":1,"omitted":13,"samples":305}}
+      ]
+    }
+  }
+}

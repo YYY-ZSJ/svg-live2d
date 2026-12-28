@@ -1,10 +1,11 @@
 // Matrices act on SVG column points. mul(a,b) applies b first.
 export const unit = [1,0,0,1,0,0];
 export const rad = degrees => degrees * Math.PI/180;
-export const at = ([a,b,c,d,e,f],[x,y]) => [a*x+c*y+e,b*x+d*y+f];
+export const at = (m,p) => [m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]];
+export const triangleFrame=([a,b,c])=>[b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1],...a];
 export function mul(a,b) {
-  const [x,y]=at(a,[b[4],b[5]]);
-  return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],x,y];
+  return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],
+    a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
 }
 export function invert([a,b,c,d,e,f]) {
   const k=a*d-b*c;

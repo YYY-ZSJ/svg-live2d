@@ -1,0 +1,147 @@
+{
+  "method": "Node 24 · 每项实启一次中央 CLI，输入计计划文件或 stdin 的 UTF-8 字节，输出计进程返回的 JSON 和换行。文件名与换行会影响计数。命令文本、源资产、生成文件和渲染过程不计入对话量，字节数不能直接换算模型 Token。",
+  "help": {
+    "command": "node studio/cli.mjs ai help scene",
+    "calls": 1,
+    "responseBytes": 1111,
+    "inputTokens": 0,
+    "responseTokens": 320
+  },
+  "replay": {
+    "short": {
+      "command": "node studio/cli.mjs scene-plan studio/examples/scene-plan.json reply.scene.json --html reply.html",
+      "calls": 1,
+      "inputBytes": 465,
+      "responseBytes": 304,
+      "frames": 120,
+      "outputBytes": 2116724,
+      "inputTokens": 151,
+      "responseTokens": 97
+    },
+    "edit": {
+      "command": "node studio/cli.mjs scene-plan - new.scene.json",
+      "stdin": {
+        "source": "reply.scene.json",
+        "edits": [
+          {
+            "shot": 1,
+            "actor": "b",
+            "frame": 40,
+            "x": 895
+          }
+        ],
+        "focus": {
+          "shot": 1,
+          "actor": "b",
+          "frame": 40,
+          "parameters": [
+            "yaw",
+            "mouthOpen"
+          ]
+        }
+      },
+      "calls": 1,
+      "inputBytes": 156,
+      "responseBytes": 381,
+      "frames": 120,
+      "outputBytes": 2116791,
+      "absoluteFrame": 88,
+      "mouthOpen": 0.9870090161335632,
+      "unchangedAfterRemovingNewKey": true,
+      "inputTokens": 50,
+      "responseTokens": 133
+    },
+    "tests": "node --test studio/test_scene_plan.mjs studio/test_scene_overlay.mjs"
+  },
+  "localAggregate": {
+    "scope": "本机两份角色工程及独立道具与音效。此处只留汇总，源文件及成片未纳入公开样例。",
+    "steps": [
+      {
+        "label": "short",
+        "calls": 1,
+        "inputBytes": 341,
+        "responseBytes": 347,
+        "exit": 0,
+        "inputTokens": 123,
+        "responseTokens": 112
+      },
+      {
+        "label": "complete",
+        "calls": 1,
+        "inputBytes": 9834,
+        "responseBytes": 758,
+        "exit": 0,
+        "inputTokens": 3969,
+        "responseTokens": 233
+      },
+      {
+        "label": "camera",
+        "calls": 1,
+        "inputBytes": 114,
+        "responseBytes": 278,
+        "exit": 0,
+        "inputTokens": 40,
+        "responseTokens": 98
+      },
+      {
+        "label": "overlay",
+        "calls": 1,
+        "inputBytes": 296,
+        "responseBytes": 590,
+        "exit": 0,
+        "inputTokens": 103,
+        "responseTokens": 211
+      },
+      {
+        "label": "stdin",
+        "calls": 1,
+        "inputBytes": 124,
+        "responseBytes": 520,
+        "exit": 0,
+        "inputTokens": 35,
+        "responseTokens": 194
+      },
+      {
+        "label": "bad",
+        "calls": 1,
+        "inputBytes": 86,
+        "responseBytes": 89,
+        "exit": 1,
+        "error": {
+          "ok": false,
+          "error": "edits[0] · frame 需要 0 至 95 的局部帧号",
+          "at": "edits[0]"
+        },
+        "inputTokens": 28,
+        "responseTokens": 36
+      }
+    ],
+    "short": {
+      "frames": 120,
+      "models": 2,
+      "outputBytes": 3718943
+    },
+    "complete": {
+      "frames": 288,
+      "shots": 4,
+      "outputBytes": 17539551,
+      "sameFieldsAndValues": true
+    },
+    "camera": {
+      "unchangedAfterRemovingNewKey": true
+    },
+    "overlay": {
+      "times": 730,
+      "count": 94900,
+      "peak": 0,
+      "bodyMove": 97.99998559102649,
+      "stereoSamples": 576000,
+      "stdinFocusEqual": true
+    },
+    "bad": {
+      "createdOutputs": 0
+    }
+  },
+  "limits": "focus 采样原生动作参数。需检查画面、物理和混音时仍应在播放器或成片中验收。",
+  "encoding": "tiktoken o200k_base · encode_ordinary，仅分词计量，不用于项目运行。"
+}

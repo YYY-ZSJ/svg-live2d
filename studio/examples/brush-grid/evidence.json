@@ -1,0 +1,289 @@
+{
+  "title": "接星镜像 · 只让手背随肩",
+  "artifacts": {
+    "ink.json": {
+      "bytes": 238709,
+      "sha256": "79d7e260a5fbf3dfbbc7b4f3702d80f06f87ba2796f24cf970cf7c530d7b1bb9"
+    },
+    "mirror.svg": {
+      "bytes": 18975,
+      "sha256": "2908191e25066ad8edae121efe88e4fb1c5a1a58926547e8e78933f450e9af6f"
+    },
+    "bind.json": {
+      "bytes": 506,
+      "sha256": "42e93a3c09f58cc0c4794601e1402b8630ab81238fff0865f2e41a899cdef239"
+    },
+    "play.json": {
+      "bytes": 498,
+      "sha256": "cd03e9c977e93e06837f559348804fcab72e4ce9e1d6d57a58408c14fcff5aa9"
+    },
+    "rigged.json": {
+      "bytes": 69807,
+      "sha256": "44546f7782bded069a0f97c5272f344c2e1cca2eeb3f4140a4718fcbfe8d04c5"
+    },
+    "mirror.json": {
+      "bytes": 82589,
+      "sha256": "23d8490193e0c31ade2d17db17338f74b54f7d03ab7e613adaa9c26375c0607d"
+    },
+    "hand.svgrig.json": {
+      "bytes": 96877,
+      "sha256": "956dbe4ab432020d842fe2596874df674596a4f6400990aaa66dad3f9434fcfc"
+    }
+  },
+  "olderRequestBytes": 109398,
+  "pickResults": [
+    {
+      "at": 2.6,
+      "targets": [
+        "bearing-ring",
+        "star-lamp",
+        "star-lamp",
+        "star-lamp",
+        "star-pin",
+        "bearing-cap"
+      ],
+      "skins": [
+        "copy-bearing",
+        "copy-glow",
+        "copy-glow",
+        "copy-glow",
+        "copy-star",
+        "copy-bearing"
+      ]
+    },
+    {
+      "at": 2,
+      "targets": [
+        "glove",
+        "glove",
+        "palm",
+        "leftClaw-axle",
+        "star-pin",
+        "bearing-pin"
+      ],
+      "skins": [
+        "copy-hand",
+        "copy-hand",
+        "copy-hand",
+        "copy-leftClaw",
+        "copy-star",
+        "copy-bearing"
+      ]
+    }
+  ],
+  "receipt": {
+    "samples": 320,
+    "stroke": {
+      "meshes": 1,
+      "count": 16,
+      "mean": [0,0.001454085],
+      "share": 1,
+      "raw": {
+        "folds": 0,
+        "prior": 0,
+        "edge": 0.2553866,
+        "minimum": 0.7513629
+      },
+      "verified": {
+        "folds": 0,
+        "edge": 0.2553866,
+        "minimum": 0.7513629
+      },
+      "before": {
+        "folds": 0,
+        "unresolved": 0
+      },
+      "after": {
+        "folds": 0,
+        "unresolved": 0
+      },
+      "at": 2,
+      "grid": [10,8]
+    }
+  },
+  "probe": {
+    "id": "copy-hand",
+    "target": "hand",
+    "at": 2,
+    "material": [-21.488770609736264,4.074965024591705],
+    "weights": {
+      "copy-wrist": 0.9940952,
+      "copy-shoulder": 0.00590478
+    },
+    "nearest": {
+      "vertex": 59,
+      "distance": 0.532653
+    },
+    "hits": 9,
+    "pinned": 0,
+    "bone": {
+      "id": "copy-shoulder",
+      "weight": 0.00590478,
+      "locked": 0
+    }
+  },
+  "audit120fps": {
+    "count": 608,
+    "bones": 7,
+    "exactMatrices": true,
+    "hand": 99,
+    "changed": 16,
+    "maxWeight": 0.006315812018997795,
+    "unpainted": 1.2710574864626038e-13,
+    "peak": 1.8223829540418717,
+    "checks": [
+      {
+        "samples": 308,
+        "folds": 0,
+        "unresolved": 0,
+        "gap": 0
+      },
+      {
+        "samples": 301,
+        "folds": 0,
+        "unresolved": 0,
+        "gap": 0
+      }
+    ],
+    "extreme": [2.591666666666667,-127.32938292837628],
+    "at": 2.591666666666667,
+    "vertex": 59
+  },
+  "guardCase": {
+    "angle": 165,
+    "ratios": [0.5,0.5],
+    "time": 0.5,
+    "touched": 2,
+    "folds": 0,
+    "correction": 3.452318,
+    "unpaintedFrom": [47.81417414896491,27.397004302299248],
+    "unpaintedTo": [46.004039578908056,28.590166146123057],
+    "refused": true
+  },
+  "browser": {
+    "offline": true,
+    "gpu": false,
+    "size": 1000,
+    "times": [0,1.4,2,2.5833333333333335,2.6,2.706,2.78,3.06,4.21,4.8],
+    "frames": 40,
+    "methods": [
+      "bezier-paths"
+    ],
+    "folds": 0,
+    "changed": [447,316,354,363,349,397,396,370,418,447],
+    "maxDifference": [204,30,78,91,102,166,188,96,177,204],
+    "handHiddenIdenticalPNGs": 10,
+    "editor": {
+      "saved": true,
+      "download": true,
+      "undo": true,
+      "redo": true,
+      "reopened": true
+    },
+    "errors": [],
+    "parent": {
+      "times": [0,2,2.5833333333333335,2.6,2.706,4.21],
+      "weight": [0.78,0.22],
+      "matrix": [-1.25,0.15,0,0.8,98,40],
+      "meshDelta": 3.0611117876642906e-13,
+      "parent": {
+        "pngs": 6,
+        "identicalPNGs": 6,
+        "changed": 0,
+        "peak": 0,
+        "silhouette": 0
+      },
+      "gr": {
+        "pngs": 6,
+        "identicalPNGs": 6,
+        "changed": 0,
+        "peak": 0,
+        "silhouette": 0
+      },
+      "edited": {
+        "pngs": 6,
+        "identicalPNGs": 5,
+        "changed": 10,
+        "peak": 1,
+        "silhouette": 0
+      }
+    },
+    "final": {
+      "identicalPNGs": 40,
+      "editor": {
+        "saved": true,
+        "download": true,
+        "undo": true,
+        "redo": true,
+        "reopened": true
+      },
+      "errors": [],
+      "editorSHA256": "efdb640a322fe01e8ee9c3fd91ba8ec259cb3a6e0f92489759976ddfae86c150",
+      "playerSHA256": "591adf164669d5a822ff7018c5dce0a515903be2104642f50ef30f6576852fea"
+    }
+  },
+  "meter": {
+    "tool": "verify_cli_cost.py --tokens",
+    "encoding": "o200k_base",
+    "initial": {
+      "calls": 12,
+      "failed": 1,
+      "inputBytes": 2748,
+      "outputBytes": 3118,
+      "inputTokens": 944,
+      "outputTokens": 1096,
+      "recipeBytes": 1004,
+      "recipeTokens": 314,
+      "rows": [
+        {"args":"'ai' 'mirror.svg' 'do' 'bind.json' '--out' 'rigged.json' '--brief'","exitCode":0,"inputBytes":86,"outputBytes":276,"inputTokens":27,"outputTokens":89,"recipeBytes":506,"recipeTokens":163},
+        {"args":"'ai' 'rigged.json' 'do' 'play.json' '--out' 'mirror.json' '--brief'","exitCode":0,"inputBytes":87,"outputBytes":266,"inputTokens":27,"outputTokens":85,"recipeBytes":498,"recipeTokens":151},
+        {"args":"'ai' 'mirror.json' 'weights' '{\"at\":2.6,\"pick\":[229,235]}'","exitCode":0,"inputBytes":82,"outputBytes":32,"inputTokens":29,"outputTokens":14},
+        {"args":"'ai' 'mirror.json' 'weights' '{\"id\":\"hand\",\"at\":2.6,\"pick\":[229,235],\"radius\":8,\"bone\":\"copy-shoulder\"}'","exitCode":1,"inputBytes":138,"outputBytes":76,"inputTokens":46,"outputTokens":21,"error":"请指定唯一的可编辑蒙皮或 SVG 部件 hand"},
+        {"args":"'ai' 'mirror.json' 'do' '{\"ops\":[{\"op\":\"skin.auto\",\"value\":{\"id\":\"copy-hand\",\"target\":\"hand\",\"foldGuard\":{},\"render\":\"path\"},\"bounds\":[-45,-25,60,48],\"cols\":10,\"rows\":8,\"bones\":[\"copy-wrist\"]}],\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2.6,\"path\":[[229,240],[229,235],[232,230],[237,225]],\"pressures\":[0.3,1,0.8,0.2],\"radius\":9,\"weight\":0.015},\"fps\":60}}' '--brief'","exitCode":0,"inputBytes":460,"outputBytes":442,"inputTokens":157,"outputTokens":160},
+        {"args":"'ai' 'mirror.json' 'do' '{\"ops\":[{\"op\":\"skin.auto\",\"value\":{\"id\":\"copy-hand\",\"target\":\"hand\",\"foldGuard\":{},\"render\":\"path\"},\"bounds\":[-45,-25,60,48],\"cols\":10,\"rows\":8,\"bones\":[\"copy-wrist\"]}]}' '--out' 'grid.json' '--brief'","exitCode":0,"inputBytes":277,"outputBytes":68,"inputTokens":87,"outputTokens":21},
+        {"args":"'ai' 'grid.json' 'weights' '{\"at\":2.6,\"pick\":[229,235]}'","exitCode":0,"inputBytes":80,"outputBytes":97,"inputTokens":29,"outputTokens":34},
+        {"args":"'ai' 'grid.json' 'weights' '{\"id\":\"hand\",\"at\":2.6,\"pick\":[229,235],\"radius\":8,\"bone\":\"copy-shoulder\"}'","exitCode":0,"inputBytes":136,"outputBytes":239,"inputTokens":46,"outputTokens":83},
+        {"args":"'ai' 'grid.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2.6,\"path\":[[229,240],[229,235],[232,230],[237,225]],\"pressures\":[0.3,1,0.8,0.2],\"radius\":9,\"weight\":0.015,\"also\":[\"gauntlet\"]},\"fps\":60}}' '--out' 'multi-hand.json' '--brief'","exitCode":0,"inputBytes":308,"outputBytes":440,"inputTokens":111,"outputTokens":160},
+        {"args":"'ai' 'grid.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"gauntlet\",\"bone\":\"copy-shoulder\",\"at\":2.6,\"path\":[[229,240],[229,235],[232,230],[237,225]],\"pressures\":[0.3,1,0.8,0.2],\"radius\":9,\"weight\":0.015,\"also\":[\"hand\"]},\"fps\":60}}' '--out' 'multi-gauntlet.json' '--brief'","exitCode":0,"inputBytes":312,"outputBytes":440,"inputTokens":113,"outputTokens":160},
+        {"args":"'ai' 'mirror.json' 'do' '{\"ops\":[{\"op\":\"skin.auto\",\"value\":{\"id\":\"copy-hand\",\"target\":\"hand\",\"foldGuard\":{},\"render\":\"path\"},\"bounds\":[-45,-25,60,48],\"cols\":10,\"rows\":8,\"bones\":[\"copy-wrist\"]}],\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2.6,\"path\":[[229,240],[229,235],[232,230],[237,225]],\"pressures\":[0.3,1,0.8,0.2],\"radius\":9,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--out' 'test.json' '--brief'","exitCode":0,"inputBytes":496,"outputBytes":363,"inputTokens":167,"outputTokens":131},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"grid\":[10,8],\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--brief'","exitCode":0,"inputBytes":286,"outputBytes":379,"inputTokens":105,"outputTokens":138}
+      ]
+    },
+    "proof": {
+      "calls": 6,
+      "failed": 1,
+      "inputBytes": 1464,
+      "outputBytes": 2431,
+      "inputTokens": 531,
+      "outputTokens": 877,
+      "recipeBytes": 0,
+      "recipeTokens": 0,
+      "rows": [
+        {"args":"'ai' 'mirror.json' 'pick' '{\"frame\":[156,60],\"pixels\":[1536,1536],\"points\":[[838,925],[838,907],[849,890],[866,872],[855,741],[845,973]],\"weights\":true}'","exitCode":0,"inputBytes":181,"outputBytes":582,"inputTokens":67,"outputTokens":213},
+        {"args":"'ai' 'mirror.json' 'pick' '{\"frame\":[120,60],\"pixels\":[1536,1536],\"points\":[[622,813],[633,797],[648,786],[666,780],[650,216],[644,860]],\"weights\":true}'","exitCode":0,"inputBytes":181,"outputBytes":580,"inputTokens":67,"outputTokens":215},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"grid\":[10,8],\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.025},\"strict\":true,\"fps\":60}}' '--out' 'excess.json' '--brief'","exitCode":1,"inputBytes":308,"outputBytes":233,"inputTokens":112,"outputTokens":74,"error":"copy-hand 在 2.5833333333333335 秒的面 87 受边向量限制，原笔翻面 0，建议比例 0.3740213"},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"grid\":[10,8],\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--brief'","exitCode":0,"inputBytes":286,"outputBytes":379,"inputTokens":105,"outputTokens":138},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"grid\":[10,8],\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--out' 'hand.svgrig.json' '--html' 'hand-edit.html' '--player' 'hand.html' '--brief'","exitCode":0,"inputBytes":362,"outputBytes":377,"inputTokens":128,"outputTokens":138},
+        {"args":"'ai' 'hand.svgrig.json' 'weights' '{\"id\":\"hand\",\"at\":2,\"pick\":[170.2,203.5],\"radius\":10,\"bone\":\"copy-shoulder\"}'","exitCode":0,"inputBytes":146,"outputBytes":280,"inputTokens":52,"outputTokens":99}
+      ]
+    },
+    "final": {
+      "calls": 6,
+      "failed": 2,
+      "inputBytes": 1603,
+      "outputBytes": 1672,
+      "inputTokens": 561,
+      "outputTokens": 563,
+      "recipeBytes": 1004,
+      "recipeTokens": 314,
+      "rows": [
+        {"args":"'ai' 'mirror.svg' 'do' 'bind.json' '--out' 'rigged.json' '--brief'","exitCode":0,"inputBytes":86,"outputBytes":276,"inputTokens":27,"outputTokens":89,"recipeBytes":506,"recipeTokens":163},
+        {"args":"'ai' 'rigged.json' 'do' 'play.json' '--out' 'mirror.json' '--brief'","exitCode":0,"inputBytes":87,"outputBytes":266,"inputTokens":27,"outputTokens":85,"recipeBytes":498,"recipeTokens":151},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--brief'","exitCode":1,"inputBytes":270,"outputBytes":157,"inputTokens":97,"outputTokens":46,"error":"hand 仅有刚性绑定，不能直接局部涂权"},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"grid\":[10,8],\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.025},\"strict\":true,\"fps\":60}}' '--out' 'unsafe.json' '--brief'","exitCode":1,"inputBytes":308,"outputBytes":233,"inputTokens":111,"outputTokens":74,"error":"copy-hand 在 2.5833333333333335 秒的面 87 受边向量限制，原笔翻面 0，建议比例 0.3740213"},
+        {"args":"'ai' 'mirror.json' 'do' '{\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"grid\":[10,8],\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--out' 'hand.svgrig.json' '--brief'","exitCode":0,"inputBytes":313,"outputBytes":377,"inputTokens":115,"outputTokens":138},
+        {"args":"'ai' 'mirror.json' 'do' '{\"ops\":[{\"op\":\"skin.auto\",\"value\":{\"id\":\"copy-hand\",\"target\":\"hand\",\"foldGuard\":{},\"render\":\"path\",\"weights\":{\"copy-wrist\":1}},\"bounds\":[-44.65,-24.65,58.05,46.8],\"cols\":10,\"rows\":8,\"bones\":[\"copy-wrist\"]}],\"weights\":{\"stroke\":{\"id\":\"hand\",\"bone\":\"copy-shoulder\",\"at\":2,\"path\":[[167,208],[170.2,203.5],[174.5,200.3]],\"pressures\":[0.35,1,0.2],\"radius\":10,\"weight\":0.008},\"strict\":true,\"fps\":60}}' '--out' 'long.svgrig.json' '--brief'","exitCode":0,"inputBytes":539,"outputBytes":363,"inputTokens":184,"outputTokens":131}
+      ]
+    }
+  }
+}

@@ -142,13 +142,14 @@ export function makeCurveRig(rig) {
       });
     }
     r.vertexStations=bindCaps(r);
+    r.controlStations=r.source.controls.map(k=>k.u);
   }
   function solve(pose) {
     const frames=new Map();
     for(const [id,r] of items){
       const d=r.source,parent=d.parent&&frames.get(d.parent.id),base=parent?parent.frames[r.station]:unit;
       const values=d.controls.map(k=>[driverValue(k.drivers,pose,rig.parameters)]);
-      const angles=r.u.map(u=>rad(interpolate(d.controls.map(k=>k.u),u,values)[0]));
+      const angles=r.u.map(u=>rad(interpolate(r.controlStations,u,values)[0]));
       // Piece lengths and material stations are fixed in the rest spine.
       const local=[r.rest[0]];
       for(let i=0;i<r.u.length-1;i++){

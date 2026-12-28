@@ -1,0 +1,21 @@
+{
+  "skeleton": {"spine":"4.2.22"},
+  "bones": [
+    {"name":"frame","rotation":8,"scaleX":-0.7,"scaleY":1.2,"shearX":-9,"shearY":13},
+    {"name":"fold","parent":"frame","x":23,"y":-7,"rotation":30,"scaleY":-0.9,"shearX":5,"shearY":116},
+    {"name":"badge","parent":"fold","x":12,"y":7,"rotation":-8,"transform":"onlyTranslation"}
+  ],
+  "animations": {
+    "flip": {"bones":{
+      "frame":{
+        "scale":[{"curve":[0.1,1.2,0.3,0.4,0.1,1.1,0.3,0.8]},{"time":0.5,"x":0,"y":0.75},{"time":1,"x":-1}],
+        "shear":[{"x":4,"y":-5},{"time":1,"x":-2,"y":30}]
+      },
+      "fold":{
+        "scalex":[{"time":0.25,"value":1.25},{"time":1,"value":0.4}],
+        "sheary":[{"value":9,"curve":"stepped"},{"time":0.6696,"value":-18},{"time":1}]
+      },
+      "badge":{"shearx":[{},{"time":1,"value":15}]}
+    }}
+  }
+}

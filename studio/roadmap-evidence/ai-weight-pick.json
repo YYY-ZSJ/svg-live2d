@@ -1,0 +1,193 @@
+{
+  "title": "在屈肘姿势定位材料、锁住局部和跨片涂权重",
+  "workflow": "examples/ai-weight-pick.md",
+  "method": "从仓库根目录下四级临时目录逐条调用 cli.mjs，分别按 UTF-8 字节、o200k_base 计数后求和。命令为 Windows 实际进程命令行。标准输入为紧凑 JSON 加 CRLF，请求文件按原始字节，重复调用逐次计入。只计命令、请求和实际短回执。图片、输入资产、工程文件、脚本和额外的验收步骤另计。",
+  "totals": {
+    "calls": 10,
+    "commands": {
+      "bytes": 775,
+      "tokens": 178
+    },
+    "requests": {
+      "bytes": 1323,
+      "tokens": 508
+    },
+    "totalInput": {
+      "bytes": 2098,
+      "tokens": 686
+    },
+    "replies": {
+      "bytes": 2600,
+      "tokens": 925
+    },
+    "maxReplyBytes": 532
+  },
+  "columns": [
+    "stage",
+    "commandBytes",
+    "commandTokens",
+    "inputBytes",
+    "inputTokens",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "log": [
+    ["source", 88, 20, 46, 24, 85, 35],
+    ["pick", 56, 13, 25, 12, 228, 75],
+    ["query", 56, 13, 66, 26, 257, 93],
+    ["follow", 56, 13, 57, 25, 231, 87],
+    ["reject", 79, 19, 306, 112, 212, 66],
+    ["preview", 85, 20, 292, 109, 532, 192],
+    ["save", 129, 28, 292, 109, 505, 182],
+    ["result", 57, 13, 66, 26, 277, 99],
+    ["reopen", 109, 24, 46, 24, 108, 45],
+    ["release", 60, 15, 127, 41, 165, 51]
+  ],
+  "comparison": {
+    "sourceBytes": 18348,
+    "recipe": {
+      "bytes": 292,
+      "tokens": 109
+    },
+    "expandedOps": {
+      "bytes": 12697,
+      "tokens": 5592
+    },
+    "byteIdentical": true,
+    "reloadedProofMatchesPreviewPNG": true,
+    "lockOnly": {
+      "recipe": {
+        "bytes": 126,
+        "tokens": 41
+      },
+      "expandedOps": {
+        "bytes": 287,
+        "tokens": 98
+      }
+    }
+  },
+  "before": {
+    "id": "woven",
+    "target": "sleeve",
+    "at": 1,
+    "material": [
+      50.206767571050136,
+      0.02555318034738896
+    ],
+    "weights": {
+      "lower": 0.5075898,
+      "upper": 0.4924102
+    },
+    "nearest": {
+      "vertex": 27,
+      "distance": 0.1829102
+    },
+    "hits": 6,
+    "pinned": 0,
+    "bone": {
+      "id": "upper",
+      "weight": 0.4924102,
+      "locked": 0
+    }
+  },
+  "strictRejection": {
+    "ok": false,
+    "error": "woven 在 1 秒的面 77 受边向量限制，原笔翻面 0，建议比例 0.1527886",
+    "at": "weights.stroke",
+    "hint": "取消 strict 以使用已回放的保形比例，或缩小笔刷力度"
+  },
+  "fitted": {
+    "samples": 91,
+    "lock": {
+      "bone": "upper",
+      "locked": true,
+      "meshes": 3,
+      "vertices": 18,
+      "at": 1
+    },
+    "stroke": {
+      "meshes": 3,
+      "count": 63,
+      "mean": [
+        0.2161203,
+        0.2082679
+      ],
+      "share": 0.1527886,
+      "raw": {
+        "folds": 0,
+        "prior": 0,
+        "edge": 1.95368,
+        "minimum": 0.04123004,
+        "worst": {
+          "id": "woven",
+          "time": 1,
+          "face": 77,
+          "cause": "边向量"
+        }
+      },
+      "verified": {
+        "folds": 0,
+        "edge": 0.2985,
+        "minimum": 0.04123004
+      },
+      "before": {
+        "folds": 0,
+        "unresolved": 0
+      },
+      "after": {
+        "folds": 0,
+        "unresolved": 0
+      },
+      "at": 1
+    }
+  },
+  "after": {
+    "id": "woven",
+    "target": "sleeve",
+    "at": 1,
+    "material": [
+      50.206767571050136,
+      0.02555318034738896
+    ],
+    "weights": {
+      "lower": 0.5075898,
+      "upper": 0.4924102
+    },
+    "nearest": {
+      "vertex": 27,
+      "distance": 0.1829102
+    },
+    "hits": 6,
+    "pinned": 0,
+    "locks": {
+      "upper": 6
+    },
+    "bone": {
+      "id": "upper",
+      "weight": 0.4924102,
+      "locked": 6
+    }
+  },
+  "replay": {
+    "method": "从独立空目录复跑示例的 PowerShell 命令。以下产物与逐条计量时保存的对应文件逐字节相同。",
+    "files": ["layered.json","weights-native.json","sleeve-review.png","sleeve-repeat.png"]
+  },
+  "validation": {
+    "tests": [
+      "test_ai_weight_pick.mjs",
+      "test_ai_weight_pick_browser.py"
+    ],
+    "chromium": {
+      "vertices": 165,
+      "changes": 63,
+      "maxInfluenceError": 1.3101545959237626e-8,
+      "badLocks": 0,
+      "locked": 18,
+      "noRecipientVertices": 9,
+      "firstIndependentCheckError": 0.09082708336132861,
+      "correction": "独立检验最初假定每个可见顶点都能转移权重。9 个顶点仅有上臂一根正份额骨，缺少可重新分配的接收骨。这些点另验完全不变，其他点按画布点线距离、压力和保形比例独立复算。",
+      "undoRedo": true
+    },
+    "notes": "另用原生命令重放。严格模式失败没有生成文件。只有指定姿态参与拾取，预检是有限采样。画面遮挡和透明可见性仍需看图确认。"
+  }
+}

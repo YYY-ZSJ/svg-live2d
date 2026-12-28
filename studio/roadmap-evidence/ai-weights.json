@@ -1,0 +1,384 @@
+{
+  "title": "权重试刷、双向接缝及 AI 局部复看",
+  "method": "使用 .out/next/spine26 隔离目录。Node 命令和实际回执按 UTF-8 字节、o200k_base 分别计数。单项短配方读取紧凑 JSON 文件。教程用标准输入，保留 CRLF。只计命令行、请求和回执，未将图片折算为文本 token。",
+  "comparison": "原袖片配方对照为 3 条分网格 skin.brush，预先给定通过回放的全精度力度和保针。逐顶点比较归一化份额。原双向接缝对照为 1 条 seam.set，含配对、主导权及两侧半径。已验证接缝相同。",
+  "proof": {
+    "sleeve": {
+      "name": "sleeve",
+      "encoding": "o200k_base",
+      "call": "node ../../../studio/cli.mjs ai weight-sleeve-input.json do weight-sleeve-recipe.json --brief",
+      "command": {
+        "bytes": 93,
+        "tokens": 24
+      },
+      "recipe": {
+        "bytes": 127,
+        "tokens": 43
+      },
+      "receipt": {
+        "bytes": 433,
+        "tokens": 156
+      },
+      "nativeOps": {
+        "bytes": 441,
+        "tokens": 155
+      },
+      "sourceBytes": 59818,
+      "maxNormalizedWeightDifference": 1.1102230246251565e-16,
+      "proof": {
+        "samples": 91,
+        "stroke": {
+          "meshes": 3,
+          "count": 75,
+          "mean": [
+            0.1181149,
+            0.1437332
+          ],
+          "share": 0.05360904,
+          "raw": {
+            "folds": 648,
+            "prior": 0,
+            "edge": 5.56809,
+            "minimum": -0.4795501,
+            "worst": {
+              "id": "woven",
+              "time": 2,
+              "face": 16,
+              "cause": "边向量"
+            }
+          },
+          "verified": {
+            "folds": 0,
+            "edge": 0.2985,
+            "minimum": 0.04123004
+          },
+          "before": {
+            "folds": 0,
+            "unresolved": 0
+          },
+          "after": {
+            "folds": 0,
+            "unresolved": 0
+          }
+        }
+      }
+    },
+    "seam": {
+      "name": "seam",
+      "encoding": "o200k_base",
+      "call": "node ../../../studio/cli.mjs ai weight-seam-input.json do weight-seam-recipe.json --brief",
+      "command": {
+        "bytes": 89,
+        "tokens": 22
+      },
+      "recipe": {
+        "bytes": 85,
+        "tokens": 28
+      },
+      "receipt": {
+        "bytes": 392,
+        "tokens": 142
+      },
+      "nativeOps": {
+        "bytes": 326,
+        "tokens": 152
+      },
+      "sourceBytes": 4760,
+      "maxNormalizedWeightDifference": 0,
+      "proof": {
+        "samples": 91,
+        "seam": {
+          "id": "waist",
+          "stations": 7,
+          "added": 0,
+          "radius": 12.76673,
+          "sourceRadius": 12.76673,
+          "before": {
+            "folds": 0,
+            "unresolved": 0,
+            "gap": 18.08716,
+            "at": 0.8
+          },
+          "raw": {
+            "folds": 38,
+            "unresolved": 38,
+            "added": 38,
+            "worst": {
+              "time": 1.8,
+              "id": "skirt",
+              "face": 0,
+              "count": 2
+            },
+            "gap": 0
+          },
+          "after": {
+            "folds": 0,
+            "unresolved": 0,
+            "gap": 0
+          }
+        }
+      }
+    }
+  },
+  "tests": [
+    "node --test --test-concurrency=1 test_ai_weights*.mjs test_weight*.mjs test_studio_glue.mjs test_seam_match.mjs",
+    "python -B -X utf8 -m unittest -v test_ai_weights_browser test_ai_proof_browser test_weight_stroke_browser test_glue_browser"
+  ],
+  "realPlayback": {
+    "cases": [
+      "三层袖片 3 秒",
+      "分片百褶裙 3 秒",
+      "三次 SVG 路径及后续物理烘焙 1.5 秒"
+    ],
+    "clockHz": 60,
+    "framesPerSurface": [
+      181,
+      181,
+      91
+    ],
+    "editorAndReopenedPlayer": {
+      "folds": 0,
+      "unresolved": 0,
+      "maxGap": 0
+    },
+    "independentSkirtPoses": 41,
+    "perPoseStations": 7,
+    "minimumAreaSleeve": [
+      0.04123003769964778,
+      0.04123003769964745
+    ],
+    "minimumAreaRail": [
+      0.8900507106474443,
+      0.8900507106474448
+    ]
+  },
+  "combined": {
+    "source": "test_ai_weights.mjs",
+    "newChain": true,
+    "meshColumns": [
+      5,
+      6
+    ],
+    "brushChanged": 11,
+    "newStations": 9,
+    "stations": 11,
+    "beforeGap": 3.617877,
+    "afterGap": 0,
+    "ikProbes": 61,
+    "maxIKError": 0.03395,
+    "postBakeProbes": 77,
+    "unresolved": 0
+  },
+  "viewport": {
+    "region": [
+      25,
+      28,
+      100,
+      57
+    ],
+    "time": 0.8,
+    "oldFirstRepeatChangedPixels": 1857,
+    "firstRepeatChangedPixels": 0,
+    "thresholdRGB": 4
+  },
+  "tutorial": {
+    "source": "test_modeling_seam_fixture.mjs",
+    "costs": {
+      "calls": 8,
+      "command": {
+        "bytes": 578,
+        "tokens": 139
+      },
+      "input": {
+        "bytes": 689,
+        "tokens": 288
+      },
+      "output": {
+        "bytes": 1815,
+        "tokens": 649
+      }
+    },
+    "compareBytesIdentical": true,
+    "reopened": {
+      "clockHz": 120,
+      "samples": 361,
+      "unresolved": 0,
+      "gap": 0,
+      "undoSteps": 1,
+      "unchanged": [
+        "source",
+        "animation"
+      ]
+    },
+    "calls": [
+      {
+        "stage": "waist-see",
+        "cli": "node ../../../studio/cli.mjs ai waist.json see - --brief --sheet waist-source.png",
+        "command": {
+          "bytes": 81,
+          "tokens": 19
+        },
+        "input": {
+          "bytes": 47,
+          "tokens": 24
+        },
+        "output": {
+          "bytes": 83,
+          "tokens": 34
+        }
+      },
+      {
+        "stage": "waist-groups",
+        "cli": "node ../../../studio/cli.mjs ai waist.json find -",
+        "command": {
+          "bytes": 49,
+          "tokens": 12
+        },
+        "input": {
+          "bytes": 49,
+          "tokens": 19
+        },
+        "output": {
+          "bytes": 589,
+          "tokens": 192
+        }
+      },
+      {
+        "stage": "waist-tracks",
+        "cli": "node ../../../studio/cli.mjs ai waist.json find -",
+        "command": {
+          "bytes": 49,
+          "tokens": 12
+        },
+        "input": {
+          "bytes": 19,
+          "tokens": 6
+        },
+        "output": {
+          "bytes": 75,
+          "tokens": 26
+        }
+      },
+      {
+        "stage": "waist-sample",
+        "cli": "node ../../../studio/cli.mjs ai waist.json sample -",
+        "command": {
+          "bytes": 51,
+          "tokens": 12
+        },
+        "input": {
+          "bytes": 60,
+          "tokens": 37
+        },
+        "output": {
+          "bytes": 200,
+          "tokens": 95
+        }
+      },
+      {
+        "stage": "waist-reject",
+        "cli": "node ../../../studio/cli.mjs ai waist.json do - --brief --out bad-waist.json",
+        "command": {
+          "bytes": 76,
+          "tokens": 20
+        },
+        "input": {
+          "bytes": 101,
+          "tokens": 32
+        },
+        "output": {
+          "bytes": 179,
+          "tokens": 55
+        }
+      },
+      {
+        "stage": "waist-check",
+        "cli": "node ../../../studio/cli.mjs ai waist.json do - --brief --sheet waist-fixed-review.png",
+        "command": {
+          "bytes": 86,
+          "tokens": 20
+        },
+        "input": {
+          "bytes": 182,
+          "tokens": 72
+        },
+        "output": {
+          "bytes": 303,
+          "tokens": 105
+        }
+      },
+      {
+        "stage": "waist-save",
+        "cli": "node ../../../studio/cli.mjs ai waist.json do - --brief --out waist-fixed.json",
+        "command": {
+          "bytes": 78,
+          "tokens": 19
+        },
+        "input": {
+          "bytes": 182,
+          "tokens": 72
+        },
+        "output": {
+          "bytes": 272,
+          "tokens": 94
+        }
+      },
+      {
+        "stage": "waist-reopen",
+        "cli": "node ../../../studio/cli.mjs ai waist-fixed.json see - --brief --compare waist.json --sheet waist-reopen.png",
+        "command": {
+          "bytes": 108,
+          "tokens": 25
+        },
+        "input": {
+          "bytes": 49,
+          "tokens": 26
+        },
+        "output": {
+          "bytes": 114,
+          "tokens": 48
+        }
+      }
+    ],
+    "rejected": {
+      "ok": false,
+      "error": "skirt 在 1.8 秒的面 0 仍有折叠或面积不足，累计 38 次",
+      "at": "weights.seam",
+      "hint": "请扩大 radius、调整 priority 或缩小动作幅度"
+    },
+    "accepted": {
+      "ok": true,
+      "mode": "preview",
+      "revision": 1,
+      "changed": true,
+      "commands": 1,
+      "weights": {
+        "samples": 181,
+        "seam": {
+          "id": "waist",
+          "stations": 7,
+          "added": 0,
+          "radius": 24,
+          "sourceRadius": 24,
+          "before": {
+            "folds": 0,
+            "unresolved": 0,
+            "gap": 18.08716,
+            "at": 0.8
+          },
+          "after": {
+            "folds": 0,
+            "unresolved": 0,
+            "gap": 0
+          }
+        }
+      },
+      "pixels": [
+        34326,
+        19575,
+        25730
+      ]
+    }
+  },
+  "limits": "91、181 或 361 个时刻和独立图像仅证明这些样本。严格模式不会自动少采样或扩大半径。预检最多 513 个时刻，局部时间窗不限制动作编辑的作用范围。"
+}

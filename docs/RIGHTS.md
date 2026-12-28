@@ -28,6 +28,8 @@
 | Studio 七角色包 | 查看解压目录的 `manifest.json` 或[发行清单](https://github.com/YYY-ZSJ/svg-live2d/blob/main/studio/examples/creator-release.json)，按各工程的 `source` 和 `license` 核对。Tux 由 Larry Ewing（lewing@isc.tamu.edu）使用 The GIMP 创作，使用或修改应保留作者、联系地址及 The GIMP 署名。见[原作说明](https://commons.wikimedia.org/wiki/File:Tux.png) |
 | 角色演示、Skill 图例与测试原画 | 逐项查看相邻的 README、LICENSE、NOTICE、来源清单和原作者说明。角色、商标、原画、截图与动画的权利依各自来源确定。未列出许可的展示素材没有在本页另行授权 |
 
+AI 制作台的三个可选画稿来自 Openclipart，站方标明 [CC0](https://openclipart.org/share)。原画分别为 [molumen 的 Woman face](https://openclipart.org/detail/338832/woman-face)、[anarres 的 Friendly robot in yellow](https://openclipart.org/detail/289366/friendly-robot-in-yellow) 和 [hotta 的 A Girl Dancing](https://openclipart.org/detail/321883/a-girt-dancing)。制作台增加了形变、骨骼或动作，保留原画和各自修改说明。只使用本地提供的指定版本，来源与原始文件 SHA-256 见各练习的 README。
+
 ## 依赖、工具集和模型
 
 - **内置代码**　[vector-clipper.mjs](https://github.com/YYY-ZSJ/svg-live2d/blob/main/studio/vector-clipper.mjs#L1-L71) 保留了 Clipper 的 Boost Software License 1.0 及 Tom Wu 的 JSBN 声明。分发时按文件内的条款保留相应声明。

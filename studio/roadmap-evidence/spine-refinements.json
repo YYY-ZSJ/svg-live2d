@@ -1,0 +1,146 @@
+{
+  "title": "X02 · 细分点与跨拓扑保形加密回写",
+  "readerVersions": [
+    {
+      "package": "@esotericsoftware/spine-core 4.2.22",
+      "sha256": "701caf353fd48b4404be99271dee0b3710c724297815a647a7c1c67d7c9e8890"
+    },
+    {
+      "package": "@esotericsoftware/spine-core 4.2.121",
+      "sha256": "fc0fc8b45b326d09cee311c15fff59d20dee17a87bc93e738496272a3d06bd66"
+    }
+  ],
+  "commands": [
+    "node --test test_interop_refine.mjs",
+    "node interop-reader-mesh.mjs READER --refine",
+    "node interop-reader-mesh.mjs READER --links --overlay",
+    "node interop-reader-skins.mjs READER GOBLINS --refine"
+  ],
+  "sample": "两版外部读取器各自运行。以下数值相同，计数只列一轮。Goblins 仅使用骨架数据。护腕两片分别使用加权和刚性网格，三套链接包含独立和继承修形。编辑组在细分前改变权重与修形值，偏离原始动画符合预期。",
+  "method": "所有主网格在第一面按 0.35、0.4、0.25 插入一点，再从首个顶点向新点的边上取 0.3。三套护腕额外保形加密到 3 × 2 的非对齐新网格，合计 29 点。护腕按分量计最大误差，Goblins 按二维欧氏距离计。单位均为源坐标。",
+  "baseline42121": {
+    "linkedOverlay": 14.738445469056586,
+    "publicData": 1.5476415436469566
+  },
+  "target": "原稿回写后 Studio 与独立读取器的顶点最大误差小于 0.001。只核对线性蒙皮、分骨绑定、Deform 和链接附件。独立插值规则展开为权重与逐骨坐标，不覆盖关节矫正、Glue 和二次防翻。",
+  "source": "https://github.com/EsotericSoftware/spine-runtimes/blob/5cb78e77d3711ddcd80c7bd043bb11cf70fcc88c/examples/goblins/export/goblins-pro.json",
+  "sha256": "64321cf1cc5864d9c23bb92bc355b9f7f80f61710de413a2bf65e94c734a3472",
+  "publicData": {
+    "original": {
+      "frames": 2046,
+      "slots": 47058,
+      "points": 224378,
+      "linkedPoints": 19096,
+      "maxBone": 0.000026918686558019544,
+      "maxPoint": 0.000039690716973461566,
+      "peak": {
+        "time": 0.28187501430511475,
+        "id": "left-hand-item",
+        "i": 13
+      }
+    },
+    "refined": {
+      "frames": 2046,
+      "slots": 47058,
+      "points": 261206,
+      "linkedPoints": 21824,
+      "maxBone": 0.000026918686558019544,
+      "maxPoint": 0.000039690716973461566,
+      "peak": {
+        "time": 0.28187501430511475,
+        "id": "left-hand-item",
+        "i": 10
+      }
+    }
+  },
+  "rigidAndWeighted": [
+    {
+      "linked": false,
+      "detached": false,
+      "edited": false,
+      "comparisons": 726,
+      "points": 4356,
+      "maxVsStudio": 0.000001928851972365919,
+      "maxVsOriginal": 6.854534149169922e-7,
+      "skinDifference": {
+        "default": 6.854534149169922e-7,
+        "special": 3.814697464576966e-7
+      },
+      "peak": {
+        "name": "swing",
+        "skin": "default",
+        "t": 0.4,
+        "k": 6,
+        "studio": 95.78696533358206,
+        "official": 95.78696340473009
+      }
+    },
+    {
+      "linked": false,
+      "detached": false,
+      "edited": true,
+      "comparisons": 726,
+      "points": 4356,
+      "maxVsStudio": 0.000001928851972365919,
+      "maxVsOriginal": 8.44959679520366,
+      "skinDifference": {
+        "default": 8.44959679520366,
+        "special": 3.814697464576966e-7
+      },
+      "peak": {
+        "name": "swing",
+        "skin": "default",
+        "t": 0.4,
+        "k": 6,
+        "studio": 95.78696533358206,
+        "official": 95.78696340473009
+      }
+    }
+  ],
+  "linkedOverlay": [
+    {
+      "linked": true,
+      "detached": false,
+      "edited": false,
+      "comparisons": 1089,
+      "points": 31581,
+      "maxVsStudio": 0.000002633227538240135,
+      "maxVsOriginal": 0.0000021982760785022037,
+      "skinDifference": {
+        "default": 0.0000021982760785022037,
+        "special": 0.0000021982760785022037,
+        "jade": 0.0000021982760785022037
+      },
+      "peak": {
+        "name": "step",
+        "skin": "default",
+        "t": 0.5,
+        "k": 18,
+        "studio": 117.33333333333331,
+        "official": 117.33333596656085
+      }
+    },
+    {
+      "linked": true,
+      "detached": false,
+      "edited": true,
+      "comparisons": 1089,
+      "points": 31581,
+      "maxVsStudio": 0.0000035819460038055695,
+      "maxVsOriginal": 11.140910047686774,
+      "skinDifference": {
+        "default": 8.44959679520366,
+        "special": 11.140910047686774,
+        "jade": 8.44959679520366
+      },
+      "peak": {
+        "name": "step",
+        "skin": "default",
+        "t": 0.5,
+        "k": 56,
+        "studio": 118.58333333333334,
+        "official": 118.58333691527935
+      }
+    }
+  ]
+}

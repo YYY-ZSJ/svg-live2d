@@ -1,7 +1,9 @@
+import {vertexEdits} from './property-tracks.mjs';
+import {reimportSource} from './source-reimport.mjs';
 import {applyDataChange} from './change-data.mjs';
 import {sourceFingerprint} from './source-identity.mjs';
 import {planVector} from './vector-commands.mjs';
-import {planRig,captureLegacyAnchors} from './rig-commands.mjs';
+import {planRig,captureLegacyAnchors,planDriver} from './rig-commands.mjs';
 import {validateBindings} from './rig-check.mjs';
 import {planMotion,validateMotion} from './motion-commands.mjs';
 import {validateModeling} from './modeling-check.mjs';
@@ -22,48 +24,16 @@ import {planViewKey,validateViewShapes} from './view-shape.mjs';
 import {planViewCorrection,validateViewCorrections} from './view-commands.mjs';
 import {planExposure,validateExposure} from './exposure-commands.mjs';
 import {planSettings,validateView} from './project-settings.mjs';
-import {planDriver,validateDrivers} from './parameter-drivers.mjs';
+import {validateDrivers} from './parameter-drivers.mjs';
 export {pointsOf} from './path-data.mjs';
 export {sampleMotion as sample} from './motion-runtime.mjs';
-// The SVG tree is authoritative. Runtime matrices, clipping windows and playback clocks are derived.
-export function walk(tree, fn) {
-  if (typeof tree === 'string') return;
-  fn(tree);
-  for (const child of tree.slice(2)) walk(child, fn);
-}
-export function indexTree(tree) {
-  const index = new Map();
-  walk(tree, n => {
-    const id = n[1].id;
-    if (!id) return;
-    if (index.has(id)) throw Error('SVG ID 重复 ' + id);
-    index.set(id, n);
-  });
-  return index;
-}
-const escapeXml = v => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-export function svgXml(node) {
-  if (typeof node === 'string') return escapeXml(node);
-  const [tag, attrs, ...children] = node;
-  const fields = Object.entries(attrs).map(([k,v]) => {
-    const value=escapeXml(v).replace(/[\t\n\r]/g,c=>'&#'+c.charCodeAt(0)+';');
-    return ' ' + k + '="' + value + '"';
-  }).join('');
-  return '<' + tag + fields + '>' + children.map(svgXml).join('') + '</' + tag + '>';
-}
-const finite = value => typeof value === 'number' && Number.isFinite(value);
-export function checkedPose(rig, values) {
-  const out = {};
-  for (const [name, value] of Object.entries(values)) {
-    const p = rig.parameters[name];
-    if (!Object.hasOwn(rig.parameters,name) || !finite(value) || value < p.min || value > p.max) throw Error('参数超出范围 ' + name);
-    out[name] = value;
-  }
-  return out;
-}
+import {indexTree,checkedPose} from './document-read.mjs';
+export {walk,indexTree,checkedPose,svgXml} from './document-read.mjs';
+const finite=Number.isFinite;
 
 function plan(model,index,cmd) {
   if (!cmd || typeof cmd.op!=='string') throw Error('需要结构化命令');
+  if(cmd.op==='source.reimport')return reimportSource(model,cmd);
   if(cmd.op==='form.transfer')cmd=transferKey(model,index,cmd);
   if (cmd.op==='pose') {
     const patch=checkedPose(model.rig,cmd.values);
@@ -123,6 +93,7 @@ export function documentSession(model) {
     if(command.expectRevision!==undefined && command.expectRevision!==model.revision) throw Error('工程版本冲突');
     if(command.expectSourceFingerprint!==undefined && command.expectSourceFingerprint!==sourceFingerprint(model)) throw Error('工程源指纹冲突，请重新检查当前图形、画幅和资源');
     const undo=command.op==='undo',redo=command.op==='redo', side=undo?'before':'after', applied=[];
+    let commandIndex;
     try {
       if(undo||redo) {
         const entry=h.entries[undo?h.cursor-1:h.cursor];
@@ -131,8 +102,10 @@ export function documentSession(model) {
       } else {
         const commands=command.op==='batch'?command.commands:[command];
         if(!Array.isArray(commands)||!commands.length) throw Error('需要至少一个编辑命令');
-        for(const command of commands) {
+        for(const [position,command] of commands.entries()) {
+          commandIndex=position;
           let expanded=[command];
+          if(command.vertex!=null&&['property-set','property-key'].includes(command.op))expanded=vertexEdits(model,command);
           if(command.op==='structure.bind')expanded=bindingProposal(model,command);
           if(command.op==='structure.bindConnection')expanded=bindContinuation(model,command);
           if(command.op==='structure.bindSourceStroke'){syncIndex();expanded=bindSourceStroke(model,index,command);}
@@ -150,8 +123,10 @@ export function documentSession(model) {
           }
         }
       }
+      commandIndex=undefined;
       validate();
     } catch(e) {
+      if(command.op==='batch'&&commandIndex!==undefined&&e instanceof Error)e.commandIndex=commandIndex;
       for(const d of applied.reverse()) apply(d,undo?'after':'before');
       syncIndex();throw e;
     }

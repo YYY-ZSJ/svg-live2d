@@ -11,11 +11,17 @@ export function workspaceShortcut(event,board,layers){
     if(key==='y'&&!event.shiftKey)return 'redo';
     return null;
   }
-  if(event.shiftKey)return null;
-  if(key==='escape')return 'escape';
+  if(key==='escape'&&!event.shiftKey)return 'escape';
   const workspace=path.includes(board)||path.includes(layers)||path[0]===document.body||path[0]===document.documentElement;
   if(!workspace)return null;
-  if(key==='f')return 'locate';
+  if(key==='f')return event.shiftKey?'frame':'locate';
+  if(key==='+'||key==='=')return 'zoomIn';
+  if(event.shiftKey)return null;
+  if(key==='-')return 'zoomOut';
+  if(key==='0')return 'fit';
+  if(key==='/'||event.code==='Slash')return 'tools';
+  if(key==='h')return 'hand';
+  if(key==='t')return 'timeline';
   if(key==='['||(key==='arrowleft'&&path.includes(board)))return 'previous';
   if(key===']'||(key==='arrowright'&&path.includes(board)))return 'next';
   if(key===' '&&!path.some(n=>n.matches?.(nativeActivation)))return 'play';
@@ -25,9 +31,11 @@ export function workspaceShortcut(event,board,layers){
 export function installWorkspaceKeys({board,layers,actions,onError}){
   board.tabIndex=0;
   board.setAttribute('aria-label','动画画布');
-  board.title=actions.locate?'空格播放或暂停 · Esc 取消选区 · F 定位所选对象 · [ 和 ] 切换源控制点':'空格播放或暂停';
+  board.title=actions.locate?'空格播放或暂停 · Esc 取消选区 · 滚轮缩放 · 中键平移 · 0 适应窗口 · Shift+F 聚焦选区 · F 定位所选对象 · T 时间轴 · / 查找工具 · [ 和 ] 切换源控制点':'空格播放或暂停';
   board.addEventListener('pointerdown',e=>{if(e.button===0)board.focus({preventScroll:true});});
   document.addEventListener('keydown',e=>{
+    // Disabling a focused button can leave focus on body while a modal is active.
+    if(document.querySelector('dialog:modal')||layers.closest('[popover]')?.matches(':popover-open'))return;
     const key=workspaceShortcut(e,board,layers);
     if(!key||!actions[key])return;
     if(e.repeat&&!['next','previous'].includes(key)){e.preventDefault();return;}

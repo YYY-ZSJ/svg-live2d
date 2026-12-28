@@ -1,0 +1,1 @@
+{"weights":{"joint":{"id":"upper","span":80},"seam":{"id":"joint","source":"upper","target":"fore","radius":56,"maxGap":0.001},"strict":true}}

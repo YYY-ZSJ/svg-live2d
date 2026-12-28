@@ -39,7 +39,7 @@ def choose_and_bind(browser,work,dest,scene,reference,side,*,authored_outlines=F
         exec_cmd(page,{'op':'redo'});before=page.evaluate('studio.snapshot().revision')
         _,c=score(automatic,reference);assert c
         page.get_by_text('结构分析与局部确认',exact=True).click()
-        page.locator('[data-link]').select_option(c['id']);page.locator('[data-driver]').fill('swing')
+        page.locator('select[data-link]').select_option(c['id']);page.locator('input[data-driver]').fill('swing')
         if authored_outlines:
             stored=page.evaluate('id=>studio.snapshot().structure.connections.find(r=>r.id===id)',c['id'])
             assert stored['outlineWitnesses']==c['outlineWitnesses'] and stored.get('outlinePath')==c.get('outlinePath')

@@ -57,6 +57,11 @@ window.test={raw(){svg=importDrawing(art,model.source.svg,model.view);svg.getEle
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        if path.partition('?')[0] == '/svg-live2d/template/vector-art.mjs':
+            return str(HERE.parent/'svg-live2d/template/vector-art.mjs')
+        return super().translate_path(path)
+
     def do_GET(self):
         if self.path != "/":
             return super().do_GET()

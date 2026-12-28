@@ -1,0 +1,60 @@
+{
+  "encoding": "o200k_base",
+  "within": "Studio CLI",
+  "allCalls": {
+    "inputBytes": 3216,
+    "outputBytes": 997799,
+    "inputTokens": 1130,
+    "outputTokens": 418083,
+    "recipeBytes": 908,
+    "recipeTokens": 375,
+    "calls": 22,
+    "success": 22,
+    "failed": 0,
+    "interrupted": 0,
+    "inputWithRecipeBytes": 4124,
+    "inputWithRecipeTokens": 1505
+  },
+  "cols": [
+    "step",
+    "inputBytesWithRecipe",
+    "inputTokensWithRecipe",
+    "outputBytes",
+    "outputTokens"
+  ],
+  "rows": [
+    ["01-baseline",70,23,2781,1201],
+    ["02-box",148,52,205,85],
+    ["03-index",122,43,205,85],
+    ["04-both",188,63,486,175],
+    ["07-fix",802,291,426,143],
+    ["09-reopen",146,48,375,157],
+    ["13-face-base",76,23,987515,413825],
+    ["14-face-crop",151,52,220,93],
+    ["15-robot-base",84,34,554,240],
+    ["17-arm-fix",387,147,204,67],
+    ["20-revise",399,148,206,67],
+    ["21-reopen",123,48,394,191],
+    ["22-arm-crop",160,63,174,75]
+  ],
+  "argvByStep": [
+    ["01-baseline","points","final/wave.svgrig.json","native-path-26"],
+    ["02-box","ai","final/wave.svgrig.json","find","{\"ids\":[\"native-path-26\"],\"points\":{\"region\":[172,257,29,74],\"kind\":\"point\"}}"],
+    ["03-index","ai","final/wave.svgrig.json","find","{\"ids\":[\"native-path-26\"],\"points\":{\"indices\":[14,15]}}"],
+    ["04-both","ai","final/wave.svgrig.json","find","{\"ids\":[\"native-path-25\",\"native-path-26\"],\"points\":{\"region\":[172,257,29,74],\"kind\":\"point\"},\"detail\":\"table\"}"],
+    ["07-fix","ai","final/wave.svgrig.json","do","points/edge.json","--out","points/repaired.svgrig.json","--sheet","points/repaired.png","--audit","--report","points/report.json","--matte","both","--brief"],
+    ["09-reopen","ai","points/repaired.svgrig.json","find","{\"ids\":[\"native-path-25\",\"native-path-26\"],\"points\":{\"indices\":[16,17]}}"],
+    ["13-face-base","points","../portrait26/listening.svgrig.json","path243"],
+    ["14-face-crop","ai","../portrait26/listening.svgrig.json","find","{\"ids\":[\"path243\"],\"points\":{\"region\":[70,85,7,3],\"kind\":\"handle\"}}"],
+    ["15-robot-base","points","../art26/artist/yellow.svgrig.json","path6506-0-1-2-0"],
+    ["17-arm-fix","ai","../art26/artist/yellow.svgrig.json","do","points/arm.json","--out","points/arm.svgrig.json","--html","points/arm.html","--sheet","points/arm-check.png","--audit","--report","points/arm-audit.json","--brief"],
+    ["20-revise","ai","../art26/artist/yellow.svgrig.json","do","points/clear.json","--out","points/clear.svgrig.json","--html","points/clear.html","--sheet","points/clear.png","--audit","--report","points/clear-audit.json","--brief"],
+    ["21-reopen","ai","points/clear.svgrig.json","find","{\"ids\":[\"path6506-0-1-2-0\"],\"points\":true,\"ends\":true}"],
+    ["22-arm-crop","ai","../art26/artist/yellow.svgrig.json","find","{\"ids\":[\"path6506-0-1-2-0\"],\"points\":{\"region\":[80,417,5,5],\"kind\":\"handle\"}}"]
+  ],
+  "arm": {"before":{"samples":100,"armOverlap":77,"shoulderOverlap":26,"extraOverlap":51,"gapAt41":-9.99246},"first":{"samples":100,"armOverlap":31,"shoulderOverlap":26,"extraOverlap":5,"gapAt41":-0.36481},"after":{"samples":100,"armOverlap":26,"shoulderOverlap":26,"extraOverlap":0,"gapAt41":2.80332}},
+  "projectedMaxError": 0.0000032307516405300215,
+  "zeroTimePixelDeltaWaveEdge": 0,
+  "replayFromFreshRig": {"inputBytes":573,"outputBytes":631,"inputTokens":191,"outputTokens":257,"recipeBytes":163,"recipeTokens":75,"calls":3,"success":3,"failed":0,"interrupted":0,"inputWithRecipeBytes":736,"inputWithRecipeTokens":266},
+  "replaySheetSha256": "79b3cd191fd976b86ff654b9e225527b0167bac069f897ca0c95f14b803e7626"
+}

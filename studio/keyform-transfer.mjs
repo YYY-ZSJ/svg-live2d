@@ -1,6 +1,8 @@
 import {at,invert,mix,mul,unit} from './geometry.mjs';
 import {buildKeyform,withoutAxisInfluence} from './keyforms.mjs';
 import {layoutGeometry} from './vector-layout-geometry.mjs';
+import {transferMap} from './material-transfer.mjs';
+import {cageBounds} from './skin-extend.mjs';
 
 const linear=(m,[x,y])=>[m[0]*x+m[2]*y,m[1]*x+m[3]*y];
 const pairMix=(a,b,w)=>a.map((v,i)=>mix(v,b[i],w));
@@ -17,6 +19,13 @@ function transferSpace(model,index,source,dest,mirror){
   const space=id=>{const e=layout.entries.get(id);if(!e?.matrix||e.error)throw Error('无法确定镜像对象的静止坐标 '+id);return e.matrix;};
   const axis=mirror.axis==='x'?[-1,0,0,1,2*mirror.origin,0]:[1,0,0,-1,0,2*mirror.origin];
   return mul(invert(space(dest.target)),mul(axis,space(source.target)));
+}
+
+function fitMaterial(src,dst){
+  if(!src||!dst)throw Error('按材料面插值需要源和目标网格');
+  const [x,y,w,h]=cageBounds(src.vertices),[u,v,width,height]=cageBounds(dst.vertices);
+  const a=width/w,d=height/h;
+  return [a,0,0,d,u-a*x,v-d*y];
 }
 
 function correspondence(src,dst,space,map,mirror){
@@ -55,17 +64,26 @@ export function transferKey(model,index,cmd){
   if(!source.keys.some(k=>sameKey(k.at,cmd.from)))throw Error('来源不是已制作的关键形格点');
   if(!Array.isArray(cmd.at)||cmd.at.length!==dest.axes.length||dest.axes.some((a,i)=>!a.keys.includes(cmd.at[i])))throw Error('目标格点不在目标参数轴上');
   if(!Number.isFinite(w)||w<0||w>1)throw Error('混合权重应在 0 至 1 之间');
-  const s=sampleAt(source,cmd.from),base=sampleAt(dest,cmd.at),space=transferSpace(model,index,source,dest,cmd.mirror);
+  const mesh=id=>model.rig.skins?.find(v=>v.target===id)?.mesh;
+  const src=mesh(source.target),dst=mesh(dest.target);
+  if(cmd.material&&cmd.vertexMap!==undefined)throw Error('材料面插值和手工顶点对应只能选一种');
+  const space=cmd.material&&!cmd.mirror?fitMaterial(src,dst):transferSpace(model,index,source,dest,cmd.mirror);
+  const s=sampleAt(source,cmd.from),base=sampleAt(dest,cmd.at);
   const matrix=mul(space,mul(s.matrix,invert(space)));
   const ref=(space[0]*space[3]-space[1]*space[2]<0?-1:1)*s.angle;
-  const affine=channels(matrix,dest.pivot??[0,0],ref),mesh=id=>model.rig.skins?.find(v=>v.target===id)?.mesh?.vertices;
-  const targetMesh=mesh(dest.target),local=cmd.vertices!==undefined;
+  const affine=channels(matrix,dest.pivot??[0,0],ref);
+  const targetMesh=dst?.vertices,local=cmd.vertices!==undefined;
   if(local&&(!Array.isArray(cmd.vertices)||!cmd.vertices.length||new Set(cmd.vertices).size!==cmd.vertices.length||cmd.vertices.some(i=>!Number.isInteger(i)||!targetMesh||i<0||i>=targetMesh.length)))throw Error('局部修形请指定目标网格上的不同顶点');
   let offsets=[];
   if(s.offsets.length||cmd.vertexMap!==undefined){
     if(!targetMesh)throw Error('带顶点修形的源需要目标网格');
-    const map=correspondence(mesh(source.target),targetMesh,space,cmd.vertexMap,cmd.mirror);
-    offsets=map.map(i=>linear(space,s.offsets[i]??[0,0]));
+    if(cmd.material){
+      const back=invert(space),map=transferMap(src,targetMesh.map(p=>at(back,p)),cmd.maxDistance);
+      offsets=map.vectors(s.offsets).map(p=>linear(space,p));
+    }else{
+      const map=correspondence(src?.vertices,targetMesh,space,cmd.vertexMap,cmd.mirror);
+      offsets=map.map(i=>linear(space,s.offsets[i]??[0,0]));
+    }
   }
   const value={opacity:local?base.opacity:mix(base.opacity,s.opacity,w),visible:(local||w<.5?base.visibility:s.visibility)>=.5};
   if(targetMesh&&(local||!affine||w!==1)){

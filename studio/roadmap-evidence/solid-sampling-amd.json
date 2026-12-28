@@ -1,0 +1,33 @@
+{
+  "chrome": "159.0.8154.113",
+  "software": false,
+  "cases": [
+    {
+      "sampling": "nearest",
+      "visible": 887049,
+      "worst": 0,
+      "frames": 768,
+      "first": null
+    },
+    {
+      "sampling": "linear",
+      "visible": 909473,
+      "worst": 0,
+      "frames": 768,
+      "first": null
+    },
+    {
+      "sampling": "mipmap",
+      "visible": 981035,
+      "worst": 0,
+      "frames": 768,
+      "first": null
+    }
+  ],
+  "solid": {
+    "max": 0,
+    "visible": 3838641,
+    "different": 0,
+    "frames": 180
+  }
+}

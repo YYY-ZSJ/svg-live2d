@@ -1,0 +1,4 @@
+{
+  "paint":[{"id":"hem","unmatte":{"paper":"#f5efe1","keepBand":[202.5,133,251.5,133]}}],
+  "ops":[{"op":"skin.bindRegions","id":"tie.ribbon","target":"ribbon","fixedBone":"tie","replace":true,"note":"绶带过袖边的位置跟袖骨，垂下端仍绕原轴摆动","regions":[{"bone":"arm","box":[202,94,252,136],"margin":28}]}]
+}

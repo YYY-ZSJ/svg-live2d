@@ -1,0 +1,132 @@
+{
+  "sha256": "5614a285f9fb6b1143b04d4359f6a523e15be5dd0a25ad8b652086d354a59d12",
+  "firstMs": 2572.6623000082327,
+  "chrome": "159.0.8154.113",
+  "poses": [
+    {
+      "pose": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stats": {
+        "width": 870,
+        "height": 799,
+        "count": 1,
+        "vertices": 707,
+        "triangles": 844,
+        "drawCalls": 1,
+        "bufferBytes": 40320,
+        "textureBytes": 23304960,
+        "textures": 2,
+        "textureScale": 1.5
+      },
+      "mae": 0.5343338656078719,
+      "strong": 0.0017881547336469437,
+      "alphaMAE": 0.3136348596665372,
+      "alphaStrong": 0.0012386172370635708
+    },
+    {
+      "pose": [
+        1,
+        -0.5,
+        0.3,
+        0.7,
+        0.5
+      ],
+      "stats": {
+        "width": 870,
+        "height": 799,
+        "count": 1,
+        "vertices": 790,
+        "triangles": 948,
+        "drawCalls": 1,
+        "bufferBytes": 40320,
+        "textureBytes": 23304960,
+        "textures": 2,
+        "textureScale": 1.5
+      },
+      "mae": 0.5445571331981068,
+      "strong": 0.0022139743645073584,
+      "alphaMAE": 0.3290535583272194,
+      "alphaStrong": 0.0014558427919957417
+    },
+    {
+      "pose": [
+        -1,
+        1,
+        0.6,
+        -1,
+        1
+      ],
+      "stats": {
+        "width": 870,
+        "height": 799,
+        "count": 1,
+        "vertices": 699,
+        "triangles": 840,
+        "drawCalls": 1,
+        "bufferBytes": 40320,
+        "textureBytes": 23304960,
+        "textures": 2,
+        "textureScale": 1.5
+      },
+      "mae": 0.5961255448621121,
+      "strong": 0.0023808496252499534,
+      "alphaMAE": 0.37928013465107246,
+      "alphaStrong": 0.0016917698847697554
+    },
+    {
+      "pose": [
+        0.3,
+        -1,
+        1,
+        0,
+        0
+      ],
+      "stats": {
+        "width": 870,
+        "height": 799,
+        "count": 1,
+        "vertices": 798,
+        "triangles": 952,
+        "drawCalls": 1,
+        "bufferBytes": 40320,
+        "textureBytes": 23304960,
+        "textures": 2,
+        "textureScale": 1.5
+      },
+      "mae": 0.5255362306331189,
+      "strong": 0.0020586077424366665,
+      "alphaMAE": 0.31985096312919886,
+      "alphaStrong": 0.0014342640944859234
+    },
+    {
+      "pose": [
+        0.7,
+        1,
+        0.2,
+        0.5,
+        0.6
+      ],
+      "stats": {
+        "width": 870,
+        "height": 799,
+        "count": 1,
+        "vertices": 699,
+        "triangles": 840,
+        "drawCalls": 1,
+        "bufferBytes": 40320,
+        "textureBytes": 23304960,
+        "textures": 2,
+        "textureScale": 1.5
+      },
+      "mae": 0.5985006401680262,
+      "strong": 0.0026958986088933003,
+      "alphaMAE": 0.36547839972379265,
+      "alphaStrong": 0.00181117201099075
+    }
+  ]
+}

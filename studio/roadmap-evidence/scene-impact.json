@@ -1,0 +1,188 @@
+{
+  "title": "月下会合 · 只让林间会合这一幕的琥珀耳内映上暖光",
+  "example": "examples/scene-pick.md",
+  "source": "Studio/scene/film.scene.json",
+  "sourceSHA256": "46df426502ba0bd9e398b7a2e5fd6294cf6784670f242f6298dc22b67509ce0e",
+  "newSHA256": "30e8b1639afe2ebf08f7c8c78be61e3f880f0ea2944f5b50880c43cfdbca6d68",
+  "request": {
+    "source": "film.scene.json",
+    "focus": {
+      "pick": {
+        "frame": 90,
+        "pixels": [
+          1280,
+          720
+        ],
+        "points": [
+          [
+            372,
+            452
+          ]
+        ],
+        "hit": true,
+        "impact": true
+      }
+    },
+    "edits": [
+      {
+        "shot": 1,
+        "actor": 0,
+        "model": "m1",
+        "fork": "lantern",
+        "do": {
+          "revision": 1,
+          "identify": [
+            {
+              "parent": "head",
+              "at": [
+                1
+              ],
+              "tag": "path",
+              "id": "lantern"
+            }
+          ],
+          "paint": [
+            {
+              "id": "lantern",
+              "attrs": {
+                "fill": "#ffbd69"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "pointBefore": [
+    240,
+    113,
+    74,
+    255
+  ],
+  "pointAfter": [
+    246,
+    158,
+    91,
+    255
+  ],
+  "withoutActor": [
+    {
+      "shot": 1,
+      "actor": 0,
+      "original": {
+        "parent": "head",
+        "at": [
+          1
+        ],
+        "tag": "path"
+      },
+      "prior": 71,
+      "after": 77
+    },
+    {
+      "shot": 0,
+      "actor": 0,
+      "original": {
+        "parent": "head",
+        "at": [
+          2
+        ],
+        "tag": "path"
+      },
+      "prior": 91,
+      "after": 91
+    }
+  ],
+  "safety": {
+    "unchangedSource": true,
+    "restoredAfterUndo": true,
+    "restoredAfterRedo": true,
+    "proofEqualsReopen": true,
+    "otherControl": [
+      991,
+      183
+    ],
+    "otherDelta": 0
+  },
+  "movie": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 192,
+    "secondShot": [
+      84,
+      152
+    ],
+    "exclusiveEnd": true,
+    "changed": [
+      84,
+      147
+    ],
+    "changedFrames": 63,
+    "samePng": 129,
+    "original": "256dac16122866dea6e25bc0391789af2954f4b81742a6b43113c52c85a090f0",
+    "warm": "5242ce2dcb5a6a03c11abf40d0bba0f38b6bf24110d45e713fcdb22661cfc3c7",
+    "sameWave": "0305fc32f8ee82f0e736387c7198c25ecc3fdf427bd40f67f206b6da2a2c57af",
+    "sameAdts": "d8dc1770cdf5d99f1956d9595aa61d7987b1c71fbfdf30eb04418a50ac412e44"
+  },
+  "measurement": "o200k_base。绝对 CLI 路径统一为 node cli.mjs，输入含相对路径和标准输入。六次为取点、试算、另存、重开、撤销、重做。未计思考、读图、准备原片、渲染复核与测试。",
+  "cli": {
+    "calls": 6,
+    "uiActions": 0,
+    "inputBytes": 1238,
+    "outputBytes": 5378,
+    "inputTokens": 397,
+    "outputTokens": 1870,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "scene-plan",
+        "inputBytes": 183,
+        "outputBytes": 1297,
+        "inputTokens": 57,
+        "outputTokens": 449,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "scene-plan",
+        "inputBytes": 385,
+        "outputBytes": 1366,
+        "inputTokens": 126,
+        "outputTokens": 474,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "scene-plan",
+        "inputBytes": 406,
+        "outputBytes": 1375,
+        "inputTokens": 131,
+        "outputTokens": 476,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "scene-plan",
+        "inputBytes": 182,
+        "outputBytes": 1270,
+        "inputTokens": 57,
+        "outputTokens": 439,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "undo",
+        "inputBytes": 41,
+        "outputBytes": 35,
+        "inputTokens": 13,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "redo",
+        "inputBytes": 41,
+        "outputBytes": 35,
+        "inputTokens": 13,
+        "outputTokens": 16,
+        "rawSVGPaths": 0
+      }
+    ]
+  }
+}

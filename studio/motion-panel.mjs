@@ -1,3 +1,6 @@
+import {showChannelMix} from './motion-channel-panel.mjs';
+import {bindLayerRate} from './motion-layer-input.mjs';
+import {layerPlacement} from './motion-layers.mjs';
 import {mountEventPanel} from './motion-event-panel.mjs';
 import {mountMotionGraph} from './motion-graph.mjs';
 import {mountArrangement} from './motion-arrangement.mjs';
@@ -19,29 +22,39 @@ function fillOptions(el,entries) {
   if ([...el.options].some(o=>o.value===last)) el.value=last;
 }
 
-function seekClipTime(animation,clip,time) {
-  if (!clip) return time;
-  const duration=animation.clips.find(c=>c.id===clip).duration;
+function seekClipTime(animation,id,time) {
+  if (!id) return time;
+  const clip=animation.clips.find(c=>c.id===id),{duration}=clip;
+  const edge=time===0||time===duration;
   for (const layer of animation.layers??[]) {
-    if (!layer.enabled || layer.clip!==clip) continue;
+    if (!layer.enabled || layer.clip!==id) continue;
     const delta=time-layer.offset, direction=Math.sign(layer.rate);
     let distance=delta*direction;
     if (distance<0 && layer.loop) distance+=Math.ceil(-distance/duration)*duration;
     const global=layer.start+distance/Math.abs(layer.rate);
-    if (global>=layer.start && (global<layer.end || (global===layer.end && layer.end===animation.duration))) return global;
+    // At a repeat the timeline owns only one side. Try the next lap and the
+    // final inclusive endpoint before falling back to the isolated clip.
+    const candidates=edge&&layer.loop?[global,global+duration/Math.abs(layer.rate),layer.end]:[global];
+    for(const at of candidates){
+      const hit=layerPlacement(layer,clip,at,animation.duration);
+      if(hit&&(!edge||hit.local===time))return at;
+    }
   }
-  throw Error('此片段的这个关键帧尚未排入主时间轴');
 }
 
-export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,seek,exportPose}) {
-  const clipFields=selectBox('owner','编辑轨道')+selectBox('track','参数')+'<div data-m="graph"></div><div data-m="keys" aria-label="所选轨道的关键帧"></div>'+
+
+export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,seek,seekClip,exportPose}) {
+  const clipFields=selectBox('owner','编辑轨道')+selectBox('track','参数')+'<div data-m="channelMix"></div><div data-m="graph"></div><div data-m="keys" aria-label="所选轨道的关键帧"></div>'+
+    '<small data-m="preview" role="status"></small>'+
     row(num('time','时间 s'),num('value','参数值'))+selectBox('curve','到下一帧的插值')+txt('bezier','贝塞尔 x₁, y₁, x₂, y₂')+
     row(button('writeKey','写入关键帧'),button('deleteKey','删除帧'))+row(num('to','移至秒数'),button('moveKey','移动帧'));
   const library=txt('clipId','片段 ID')+row(txt('clipLabel','名称'),num('clipDuration','时长 s'))+row(button('writeClip','保存片段'),button('deleteClip','删除片段'));
   const layers=selectBox('layer','混合层')+txt('layerId','层 ID')+selectBox('source','使用片段')+
     row(num('start','起点 s'),num('end','终点 s'))+row(num('offset','片段入口 s'),num('rate','播放速度'))+
     row(selectBox('mode','混合方式'),num('weight','权重'))+row(num('fadeIn','淡入 s'),num('fadeOut','淡出 s'))+num('eventMinWeight','触发事件的最低权重')+
-    row(check('repeat','重复片段'),check('enabled','启用'))+row(button('writeLayer','保存混合层'),button('deleteLayer','删除层'))+
+    row(check('repeat','重复片段'),check('enabled','启用'))+
+    check('drivePendulums','让本层动作带动摆链')+'<small>取消勾选后仍显示本层姿态，发梢等保留原有惯性。</small>'+
+    row(button('writeLayer','保存混合层'),button('deleteLayer','删除层'))+
     row(button('lower','提前混合'),button('raise','延后混合'));
   const spring=selectBox('spring','惯性绑定')+txt('springId','绑定 ID')+txt('target','SVG 对象 ID')+button('useObject','从所选对象读取固定点')+
     row(selectBox('driver','单独驱动参数'),selectBox('kind','运动方式'))+row(selectBox('physicsGroup','物理组'),num('outputWeight','输出权重'))+
@@ -62,7 +75,7 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
   const issue=async command=>{await dispatch(command);refresh();};
   const via=(id,build)=>handle(id,()=>issue(build()));
   const getId=id=>val(id).trim();
-  fillOptions(el('curve'),[['smooth','平滑'],['linear','线性'],['step','保持'],['bezier','三次贝塞尔']]);
+  fillOptions(el('curve'),[['smooth','平滑'],['linear','线性'],['step','保持'],['inverseStep','立即跳至下一值'],['bezier','三次贝塞尔']]);
   fillOptions(el('mode'),[['override','覆盖'],['add','相加']]);
   fillOptions(el('kind'),[['bend','固定整段根部的弯曲'],['rotate','绕固定点旋转']]);
   fillOptions(el('initial'),[['rest','从静止开始'],['cycle','周期稳定状态']]);
@@ -73,12 +86,30 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
   function readGraph(){
     const m=model(),name=val('track'),p=m.rig.parameters[name];if(!p)return null;
     const clip=val('owner')||undefined,owner=m.animation.clips?.find(c=>c.id===clip)??m.animation;
-    return {revision:m.revision,clip,name,duration:owner.duration,min:p.min,max:p.max,keys:owner.tracks[name]??[]};
+    const keys=owner.tracks[name]??[];
+    const relative=['add','multiply'].includes(owner.mix?.channels[name]?.mode);
+    let {min,max}=p;
+    if(relative){
+      min=Math.min(-1,min);max=Math.max(2,max);
+      for(const [,v] of keys){min=Math.min(v,min);max=Math.max(v,max);}
+    }
+    return {revision:m.revision,clip,name,duration:owner.duration,min,max,keys,repeat:p.repeat&&!relative};
   }
+  const preview=el('preview');
+  refresh.observe=()=>{if(preview.textContent)preview.textContent='';};
   function showKey([time,value,curve='smooth']){
     set('time',time);set('value',value);set('to',time);set('curve',Array.isArray(curve)?'bezier':curve);
     if(Array.isArray(curve))set('bezier',curve.join(', '));showCurve();
-    try{seek(seekClipTime(model().animation,val('owner'),time));}catch(e){notify(e.message);}
+    try{
+      const id=val('owner'),at=seekClipTime(model().animation,id,time);
+      if(at===undefined){
+        seekClip(id,time);
+        preview.textContent='片段试摆 · '+id+' · '+time+' s。单独预览，保存工程时保留原主轴位置。';
+      }else{
+        seek(at);
+        preview.textContent='主轴混合 · '+at+' s，显示当前启用的动作层。';
+      }
+    }catch(e){notify(e.message);}
   }
   const graph=mountMotionGraph({host:el('graph'),read:readGraph,dispatch,notify,onSelect:showKey});
   const refreshArrangement=mountArrangement({host:el('arrangement'),model,dispatch,notify,
@@ -89,6 +120,7 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
   function showKeys() {
     const anim=model().animation, clip=anim.clips?.find(c=>c.id===val('owner'));
     const keys=(clip??anim).tracks[val('track')]??[], box=el('keys');box.replaceChildren();
+    showChannelMix(el('channelMix'),clip,val('track'),dispatch,notify);
     if (clip) {set('clipId',clip.id);set('clipLabel',clip.label);set('clipDuration',clip.duration);}
     for (const [time,value,curve='smooth'] of keys) {
       const b=document.createElement('button');b.type='button';b.textContent=time+' s';b.title=String(value);
@@ -100,8 +132,11 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
   function showLayer() {
     const a=model().animation, layer=a.layers?.find(l=>l.id===val('layer'));
     set('layerId',layer?.id);if(layer)set('source',layer.clip);
-    for (const [id,v] of Object.entries({start:0,end:a.duration,offset:0,rate:1,weight:1,fadeIn:0,fadeOut:0,eventMinWeight:0,mode:'override'})) set(id,layer?.[id]??v);
-    el('repeat').checked=layer?.loop??false;el('enabled').checked=layer?.enabled??true;
+    const mix=a.clips?.find(c=>c.id===val('source'))?.mix;
+    for (const [id,v] of Object.entries({start:0,end:a.duration,offset:0,rate:1,weight:1,fadeIn:mix?.fadeIn??0,fadeOut:mix?.fadeOut??0,eventMinWeight:0,mode:'override'})) set(id,layer?.[id]??v);
+    el('repeat').checked=layer?.loop??mix?.loop??false;el('enabled').checked=layer?.enabled??true;
+    el('drivePendulums').checked=layer?.drivePendulums??true;
+    el('source').oninput=bindLayerRate(el('rate'),el('offset'),()=>model().animation.clips?.find(c=>c.id===val('source')));
   }
   function showSpring() {
     const s=model().rig.physics?.find(item=>item.id===val('spring'));
@@ -124,6 +159,10 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
     if (!val('clipDuration')) set('clipDuration',a.duration);
     showKeys();showLayer();showSpring();refreshEvents();refreshMaterials();refreshProperties();refreshGroups();refreshArrangement();
   }
+  el('source').onchange=()=>{
+    const mix=model().animation.clips?.find(c=>c.id===val('source'))?.mix;
+    if(!val('layer')){set('fadeIn',mix?.fadeIn??0);set('fadeOut',mix?.fadeOut??0);el('repeat').checked=mix?.loop??false;}
+  };
   el('owner').onchange=el('track').onchange=showKeys;el('layer').onchange=showLayer;el('spring').onchange=showSpring;
   via('settings',()=>({op:'motion-settings',duration:n('duration'),loop:el('loop').checked}));
   const keyBase=()=>({name:val('track'),time:n('time'),clip:val('owner')||undefined});
@@ -131,8 +170,14 @@ export function mountMotionPanel({host,model,index,selected,dispatch,notify,svg,
   via('deleteKey',()=>({op:'motion-key-remove',...keyBase()}));via('moveKey',()=>({op:'motion-key-move',...keyBase(),to:n('to')}));
   handle('writeClip',async()=>{const id=getId('clipId');await issue({op:'motion-clip',id,label:getId('clipLabel')||id,duration:n('clipDuration')});set('owner',id);showKeys();});
   via('deleteClip',()=>({op:'motion-clip-remove',id:getId('clipId')}));
-  handle('writeLayer',async()=>{const id=getId('layerId');await issue({op:'motion-layer',id,clip:val('source'),mode:val('mode'),enabled:el('enabled').checked,loop:el('repeat').checked,
-    ...Object.fromEntries(['start','end','offset','rate','weight','fadeIn','fadeOut','eventMinWeight'].map(k=>[k,n(k)]))});set('layer',id);showLayer();});
+  handle('writeLayer',async()=>{
+    const id=getId('layerId'),layer=model().animation.layers?.find(l=>l.id===id);
+    const command={op:'motion-layer',id,clip:val('source'),mode:val('mode'),enabled:el('enabled').checked,loop:el('repeat').checked,
+      ...Object.fromEntries(['start','end','offset','rate','weight','fadeIn','fadeOut','eventMinWeight'].map(k=>[k,n(k)]))};
+    const drive=el('drivePendulums').checked;
+    if(drive!==(layer?.drivePendulums??true))command.drivePendulums=drive;
+    await issue(command);set('layer',id);showLayer();
+  });
   via('deleteLayer',()=>({op:'motion-layer-remove',id:getId('layerId')}));
   for (const [ctrl,step] of [['raise',1],['lower',-1]]) via(ctrl,()=>({op:'motion-layer-move',id:val('layer'),to:(model().animation.layers??[]).findIndex(l=>l.id===val('layer'))+step}));
   handle('useObject',()=>{

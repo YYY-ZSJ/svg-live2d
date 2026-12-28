@@ -107,7 +107,11 @@ function intoMaterial(scene,svg,back,grid,surface) {
 }
 
 export async function sampleRgba(svg,back,grid,include,exclude=[],clearClip=false,surface=null,footprint=[],compositing=null) {
-  const scene=isolate(svg,include,exclude,clearClip,footprint,compositing),v=svg.viewBox.baseVal;
+  const scene=isolate(svg,include,exclude,clearClip,footprint,compositing);
+  return rasterScene(scene,svg,back,grid,surface);
+}
+export function rasterScene(scene,svg,back,grid,surface){
+  const v=svg.viewBox.baseVal;
   for(const [k,n] of Object.entries({x:v.x,y:v.y,width:v.width,height:v.height,preserveAspectRatio:'none'}))scene.setAttribute(k,n);
   return intoMaterial(scene,svg,back,grid,surface);
 }

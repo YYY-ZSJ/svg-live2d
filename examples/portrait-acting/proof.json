@@ -1,0 +1,357 @@
+{
+  "title": "再叫一声 · 琥珀",
+  "brief": "听到熟悉的声音，从半信半疑到认出来，眼神先到，带一点迟疑的笑，最后安静眨眼回到原位",
+  "scope": "工作区已有原创角色，AI 看图、编排、返修。无用户代标点位、代改动作。没有测试独立算法盲绑。",
+  "input": "studio/example-expression.mjs · expressionLesson(undefined,{gold:true})",
+  "authoring": {
+    "rawSvgRetained": true,
+    "additions": [
+      "opening0",
+      "opening1",
+      "lash0",
+      "lash1"
+    ],
+    "retainedClips": [
+      "speech",
+      "listen",
+      "nod"
+    ],
+    "duration": 7.6,
+    "loop": true,
+    "channels": 12,
+    "keys": 160,
+    "firstLook": {
+      "gazeThreshold": 0.48333333333333334,
+      "turnThreshold": 0.7
+    },
+    "follow": {
+      "yaw": [
+        2.683333333333333,
+        -0.759981
+      ],
+      "hair1": [
+        2.7666666666666666,
+        -13.011085
+      ],
+      "hair2": [
+        2.8333333333333335,
+        -12.321241
+      ],
+      "hair3": [
+        2.9,
+        -11.561378
+      ]
+    }
+  },
+  "authoringNotes": "目光、转头分别以向左达到 95% 与 5% 为准。发梢记录 2.2 至 3.2 秒区间的最小参数和所在秒数，格式为 [秒,值]。",
+  "audit": {
+    "passed": true,
+    "frames": 560,
+    "groups": 0,
+    "findings": 0,
+    "first": []
+  },
+  "reopen": {
+    "undoMatchesInput": true,
+    "redoMatchesEdit": true,
+    "reopenedMatchesEdit": true,
+    "times": 560,
+    "values": 9520,
+    "parameterPeak": 0,
+    "bonePeak": 0,
+    "seam": {
+      "pose": 4.216258960888786e-15,
+      "bone": 1.44524996625265e-20
+    }
+  },
+  "sourceComparison": {
+    "size": [
+      400,
+      390
+    ],
+    "restPixelsChanged": 0,
+    "timeZeroPixelsChanged": 12,
+    "timeZeroWithoutPendulums": 0
+  },
+  "offlineUI": {
+    "browser": "159.0.8154.113",
+    "offline": true,
+    "undo": [
+      "琥珀 · 换瞳与抬眉",
+      4
+    ],
+    "redo": {
+      "times": 457,
+      "posePeak": 0,
+      "screenPeak": 0
+    },
+    "save": true,
+    "reopened": {
+      "times": 457,
+      "posePeak": 0,
+      "screenPeak": 0
+    },
+    "compare": {
+      "times": 457,
+      "posePeak": 0,
+      "screenPeak": 2.842170943040401e-14
+    },
+    "shuffled": {
+      "times": 14,
+      "posePeak": 0,
+      "screenPeak": 0
+    },
+    "seam": {
+      "changed": 0,
+      "max": 0
+    },
+    "irisDifferences": [
+      [
+        0.49,
+        9525
+      ],
+      [
+        5.93,
+        6288
+      ],
+      [
+        6.05,
+        0
+      ],
+      [
+        6.32,
+        9252
+      ]
+    ],
+    "errors": [],
+    "imageSize": [
+      800,
+      780
+    ],
+    "irisThreshold": "隐藏两侧 iris 后任一通道变化大于 16 的像素数，时间单位为秒"
+  },
+  "playback": {
+    "checkOnly": "离线页面播放按钮两圈，采集 requestAnimationFrame 回调，检查六处表演与停播。普通 Chrome 复验期间有 35 个 Python 进程及同机影片导出。记录回调数及最大间隔，不能用作设备性能保证。",
+    "gpuDisabledDuringMovie": {
+      "durationMs": 15245.4,
+      "samples": [
+        115,
+        119
+      ],
+      "longestGapMs": [
+        139.2,
+        130.2
+      ],
+      "fullyClosedSamples": [
+        1,
+        2
+      ],
+      "stopped": true,
+      "errors": 0,
+      "allBeats": true
+    },
+    "ordinaryChrome": {
+      "durationMs": 15193.3,
+      "samples": [
+        1106,
+        1246
+      ],
+      "longestGapMs": [
+        448.8,
+        13
+      ],
+      "fullyClosedSamples": [
+        19,
+        20
+      ],
+      "stopped": true,
+      "errors": 0,
+      "allBeats": true
+    }
+  },
+  "movie": {
+    "video": {
+      "codec": "h264",
+      "width": 1200,
+      "height": 1170,
+      "rate": 60,
+      "duration": 7.6,
+      "frames": 456,
+      "secondsPerTick": "1/48000",
+      "ticksPerFrame": 800,
+      "allPTSChecked": true
+    },
+    "sound": {
+      "codec": "aac",
+      "frequency": 48000,
+      "channels": 2,
+      "duration": 7.6,
+      "pcmPeak": 0
+    },
+    "decoded": {
+      "frames": 456,
+      "areaRange": [
+        0.4774594017094017,
+        0.4850320512820513
+      ],
+      "maxEdgeCount": 0,
+      "adjacentMeanMax": 2.2449805318138654,
+      "adjacentPeakFrame": 146,
+      "loopMAE": 0.41843257359924024
+    },
+    "bytes": 2916594,
+    "sha256": "b1da1d24b4b9a630fa39decbcd25bca99a88ff149a660e681cb8943d729bcc6f"
+  },
+  "cost": {
+    "tokenizer": "o200k_base",
+    "total": {
+      "calls": 75,
+      "failed": 4,
+      "inputBytes": 9963,
+      "outputBytes": 15933,
+      "inputTokens": 3691,
+      "outputTokens": 5483,
+      "recipeBytes": 33251,
+      "recipeTokens": 14676
+    },
+    "stages": {
+      "inspect": {
+        "calls": 27,
+        "failed": 0,
+        "inputBytes": 1635,
+        "outputBytes": 6788,
+        "inputTokens": 553,
+        "outputTokens": 2110
+      },
+      "draftAndRepair": {
+        "calls": 27,
+        "failed": 2,
+        "inputBytes": 4185,
+        "outputBytes": 4974,
+        "inputTokens": 1652,
+        "outputTokens": 1798,
+        "recipeBytes": 13924,
+        "recipeTokens": 5872
+      },
+      "finalAndExport": {
+        "calls": 11,
+        "failed": 2,
+        "inputBytes": 2196,
+        "outputBytes": 2112,
+        "inputTokens": 799,
+        "outputTokens": 801,
+        "recipeBytes": 16968,
+        "recipeTokens": 7426
+      },
+      "recheck": {
+        "calls": 10,
+        "failed": 0,
+        "inputBytes": 1947,
+        "outputBytes": 2059,
+        "inputTokens": 687,
+        "outputTokens": 774,
+        "recipeBytes": 2359,
+        "recipeTokens": 1378
+      }
+    },
+    "errors": {
+      "46": "错误的眉部移除顺序",
+      "50": "旧稿对照超时长",
+      "62": "错误的 see.fps",
+      "63": "错误的 audit.times"
+    },
+    "examples": {
+      "generateOnce": {
+        "calls": 1,
+        "failed": 0,
+        "inputBytes": 320,
+        "outputBytes": 186,
+        "inputTokens": 104,
+        "outputTokens": 59,
+        "recipeBytes": 8484,
+        "recipeTokens": 3713
+      },
+      "sameActor": {
+        "calls": 1,
+        "failed": 0,
+        "inputBytes": 185,
+        "outputBytes": 188,
+        "inputTokens": 62,
+        "outputTokens": 59,
+        "recipeBytes": 2359,
+        "recipeTokens": 1378
+      },
+      "changeOneKey": {
+        "calls": 1,
+        "failed": 0,
+        "inputBytes": 245,
+        "outputBytes": 100,
+        "inputTokens": 93,
+        "outputTokens": 31
+      },
+      "sampleAndAudit": {
+        "calls": 1,
+        "failed": 0,
+        "inputBytes": 275,
+        "outputBytes": 261,
+        "inputTokens": 110,
+        "outputTokens": 105
+      },
+      "extractAndReopen": {
+        "calls": 2,
+        "failed": 0,
+        "inputBytes": 473,
+        "outputBytes": 471,
+        "inputTokens": 165,
+        "outputTokens": 155
+      }
+    },
+    "fileBytesAndTokens": {
+      "acting.json": [
+        2359,
+        1378
+      ],
+      "prepare.mjs": [
+        3480,
+        1274
+      ],
+      "script.json": [
+        8484,
+        3713
+      ],
+      "ops.json": [
+        8652,
+        3729
+      ],
+      "amber.motion.json": [
+        1920,
+        1215
+      ]
+    },
+    "repeatFromREADME": {
+      "calls": 8,
+      "failed": 0,
+      "inputTokens": 584,
+      "outputTokens": 533,
+      "recipeTokens": 8804,
+      "identical": [
+        "source.json",
+        "script.json",
+        "amber.svgrig.json",
+        "amber.motion.json",
+        "check.png"
+      ]
+    },
+    "scope": "Studio CLI 命令和标准输入、回执及按次读取的配方文件分列。配方重复读取重复计数。独立目录复算另计。未计图片、程序源码阅读、辅助脚本与内部推理。",
+    "fileUnits": [
+      "UTF-8 bytes",
+      "o200k_base tokens"
+    ]
+  },
+  "sha256": {
+    "source.json": "0509a57d67e3ea89dafa4598a2e61c40ce2d5e6f21e0362b354fe66a7306a8b1",
+    "script.json": "175eb7e91dad18ec8ee6f87ea0a0489c1adce93498e8293ac2f443b55f90ae16",
+    "amber.svgrig.json": "136a4f9882922e9ffa80c28f63c5f279a4111a2ab3b27c9309c5be5609e26455",
+    "amber.motion.json": "6c854e8b816de9de286ea9610ee40ee5f01a8083513216e06c52170fb516d530"
+  }
+}

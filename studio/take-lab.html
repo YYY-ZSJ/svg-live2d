@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>录制对照 · SVG Live2D</title>
+<style>
+__CSS__
+:root{--accent:#ffc292}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:not(:disabled):active{transform:translateY(1px)}
+#open,#bridge,#play[aria-pressed=true]{background:var(--mint);color:#102a25;font-weight:650;border-color:var(--mint)}
+#preview{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:18px}
+#stage,.captions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#stage{position:static;min-height:0}
+#stage>div{min-height:0;overflow:hidden;border-radius:10px}
+.captions{font-weight:650;letter-spacing:.04em}
+.captions>div{display:flex;align-items:center;gap:8px;color:var(--mint)}
+.captions>div:first-child,.original{color:var(--accent)}
+.captions i{height:8px;width:8px;border-radius:50%;background:currentColor}
+.captions output{color:inherit;width:auto;font-size:14px;margin-left:auto}
+#transport{padding:12px 14px;background:#101924cf;border-radius:12px}
+#transport .row{margin-top:0;gap:6px}
+#transport button{min-width:0;padding:5px 10px}
+#play{width:58px}
+#position{flex:1;width:0;min-width:28px;height:30px;padding:0}
+#clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+#chart{width:100%;height:68px;display:block;cursor:crosshair}
+.plot{margin:6px 0;position:relative;border-block:1px solid #ffffff17}
+#cursor{position:absolute;top:0;bottom:0;width:1px;background:#fff;pointer-events:none}
+#traceLabel{color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#marks,#tracks{display:grid;gap:5px}
+#marks button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:7px 9px;gap:5px;font-size:13px}
+#marks time{color:var(--mid);font:12px Consolas,monospace}
+#marks button[aria-current=true]{border-color:var(--accent)}
+#tracks .track{display:grid;grid-template-columns:1fr 64px 50px 50px;align-items:center;border-radius:5px;font-size:13px;gap:6px;padding:2px}
+#tracks label,.drive{display:flex;align-items:center;gap:6px;cursor:pointer}
+.drive{margin-top:12px}
+#tracks .track:hover,#tracks .track:focus-within{background:var(--blue)}
+#tracks button{padding:5px 2px;font:12px Consolas,monospace}
+#transport .markers{display:flex;gap:5px;margin-left:auto}
+#transport .markers button{font-size:12px;padding:4px 6px;white-space:nowrap}
+#tracks label span{overflow-wrap:anywhere}
+#tracks input,.drive input{margin:0;width:17px;height:17px}
+#tracks output{width:auto}
+#tracks output.original{color:var(--accent)}
+#tracks{max-height:280px;overflow:auto;margin-top:10px}
+aside .row button{flex:1;padding-inline:6px}
+.bounds label{display:flex;align-items:center;gap:6px}
+.bounds input{width:92px}
+#context{font-variant-numeric:tabular-nums}
+#notice{color:var(--accent)}
+#notice:empty{display:none}
+#recipe{color:var(--mint);font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+  h1{font-size:16px}header button{padding-inline:8px;flex-shrink:0}#name{margin-right:auto}
+  #preview{height:clamp(330px,59dvh,520px);padding:12px;gap:8px}#stage,.captions{gap:6px}
+  .captions,.captions output{font-size:12px}#transport{padding:8px}#chart{height:48px}
+  #clock{font-size:11px}#transport button{padding:5px}#play{width:46px}aside{padding:16px}
+}
+</style>
+<script type="importmap">__IMPORTS__</script>
+</head>
+<body>
+<header>
+  <h1><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v14m5-11v8m6-15v22m6-14v6m5-10v14"/></svg>录制对照</h1>
+  <span id="name"></span><span id="backend">本机离线 · 仅使用文件</span>
+  <button id="reset">恢复示例</button><button id="open">打开文件</button>
+  <input type="file" id="file" accept=".json,.svgrig,application/json" hidden>
+</header>
+<main>
+<section id="preview" aria-label="同步对照">
+  <div class="captions">
+    <div><i></i><span id="leftTitle">原录制</span><output id="leftValue" aria-live="off"></output></div>
+    <div><i></i><span id="rightTitle">修补预览</span><output id="rightValue" aria-live="off"></output></div>
+  </div>
+  <div id="stage"><div id="original"></div><div id="edited"></div></div>
+  <div id="transport">
+    <div class="row"><span id="traceLabel"></span>
+      <div class="markers"><button id="setFrom" disabled>定起点</button><button id="setTo" disabled>定终点</button></div>
+      <time id="clock"></time>
+    </div>
+    <div class="plot"><canvas id="chart" role="img" aria-label="原录制与修补曲线"></canvas><i id="cursor"></i></div>
+    <div class="row">
+      <button id="play" aria-pressed="false" disabled>播放</button>
+      <button id="previous" aria-label="上个采样" title="上个采样" disabled>◀</button>
+      <input id="position" type="range" min="0" max="1" step=".001" value="0" aria-label="播放位置" disabled>
+      <button id="next" aria-label="下个采样" title="下个采样" disabled>▶</button>
+    </div>
+  </div>
+</section>
+<aside aria-label="录制调试">
+  <h2>场记 <span id="count"></span></h2>
+  <div id="marks"></div>
+  <p id="status"></p>
+  <p id="notice" role="status"></p>
+  <hr>
+  <h2>局部桥接 <span id="context"></span></h2>
+  <div class="row bounds">
+    <label>起点 <input id="from" type="number" min="0" step="any" disabled></label>
+    <label>终点 <input id="to" type="number" min="0" step="any" disabled></label>
+  </div>
+  <div id="tracks"></div>
+  <label class="drive"><input id="drivePendulums" type="checkbox" checked disabled>让修补动作带动摆链</label>
+  <div class="row"><button id="bridge" disabled>预览桥接</button><button id="clear" disabled>移除修补</button></div>
+  <p>点参数旁的秒数查看峰值。预览桥接时，选中参数在两端间线性过渡，原录制保持不变。关闭摆链联动可保留发梢原有的惯性。</p>
+  <hr>
+  <h2>另存副本</h2>
+  <div class="row"><button id="project" disabled>可编辑工程</button><button id="page" disabled>离线对照页</button></div>
+  <p>对照页内含角色和原录制，可直接重开。工程交给 Studio 继续编辑。请妥善保存个人表演。</p>
+  <details>
+    <summary>录制源文件与 AI 请求</summary>
+    <p>打开 Studio 的录制 JSON。更换角色时，先打开对应的 .svgrig.json，再选录制。只回编匹配的面部参数。</p>
+    <button id="raw" disabled>下载原录制</button>
+    <p id="recordingId"></p>
+    <pre id="recipe"></pre>
+  </details>
+</aside>
+</main>
+<div id="note" role="alert" hidden></div>
+<script type="application/json" id="model">__MODEL__</script>
+<script type="application/json" id="profile">__PROFILE__</script>
+<script type="module">import 'studio/take-lab-page.mjs';</script>
+</body>
+</html>

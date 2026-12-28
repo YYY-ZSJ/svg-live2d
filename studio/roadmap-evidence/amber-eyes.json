@@ -1,0 +1,443 @@
+{
+  "editorImagesCounted": false,
+  "sourcePreparationCounted": false,
+  "codec": "o200k_base",
+  "replay": {
+    "calls": 9,
+    "uiActions": 0,
+    "inputBytes": 2952,
+    "outputBytes": 1933,
+    "inputTokens": 1081,
+    "outputTokens": 677,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 132,
+        "outputBytes": 80,
+        "inputTokens": 50,
+        "outputTokens": 32,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 85,
+        "outputBytes": 188,
+        "inputTokens": 26,
+        "outputTokens": 68,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 85,
+        "outputBytes": 188,
+        "inputTokens": 26,
+        "outputTokens": 68,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 108,
+        "outputBytes": 335,
+        "inputTokens": 34,
+        "outputTokens": 103,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 91,
+        "outputBytes": 430,
+        "inputTokens": 30,
+        "outputTokens": 155,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 1037,
+        "outputBytes": 123,
+        "inputTokens": 384,
+        "outputTokens": 37,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 1129,
+        "outputBytes": 215,
+        "inputTokens": 415,
+        "outputTokens": 65,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 190,
+        "outputBytes": 154,
+        "inputTokens": 80,
+        "outputTokens": 76,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 95,
+        "outputBytes": 220,
+        "inputTokens": 36,
+        "outputTokens": 73,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "equivalent": {
+    "short": {
+      "op": "ai",
+      "inputBytes": 1035,
+      "outputBytes": 121,
+      "inputTokens": 388,
+      "outputTokens": 37,
+      "rawSVGPaths": 0,
+      "recipeBytes": 951,
+      "recipeTokens": 359
+    },
+    "forms": {
+      "op": "ai",
+      "inputBytes": 2024,
+      "outputBytes": 91,
+      "inputTokens": 754,
+      "outputTokens": 27,
+      "rawSVGPaths": 0,
+      "recipeBytes": 1940,
+      "recipeTokens": 725
+    },
+    "raw": {
+      "op": "ai",
+      "inputBytes": 6983,
+      "outputBytes": 69,
+      "inputTokens": 2612,
+      "outputTokens": 21,
+      "rawSVGPaths": 0,
+      "recipeBytes": 6899,
+      "recipeTokens": 2583
+    }
+  },
+  "sha256": "0e50d85a14216ca79912a0deac3fe16d5c82dc1b0cc3215afe4b95e8c39de9be",
+  "audit": {
+    "passed": true,
+    "frames": 254,
+    "groups": 0,
+    "findings": 0,
+    "first": []
+  },
+  "scope": "琥珀金瞳工作坊稿。计量只涵盖定稿的九次命令行重放，不含研发过程、系统提示、读图或自动化验证。三种等价请求另以相同的命令和输出路径执行。",
+  "method": "数据来自 verify_cli_cost.Calls。两次 do 以 UTF-8 标准输入提供完整压紧的 JSON。逐条表单与全部 ops 也各以相同方式实测一次保存。",
+  "steps": [
+    "原稿三姿态",
+    "查左眼",
+    "查右眼",
+    "定位旧关键形",
+    "查看一侧三个单轴值",
+    "带完整配方试算并输出命令",
+    "带完整配方审片另存工程和双页",
+    "八姿态同框对照",
+    "复查改后键位"
+  ],
+  "equal": "三次另存的工程含历史逐字节相同。short 为成组输入，forms 保留同样的 head 与 identify 并展开 form.set，raw 为 16 条原生操作。",
+  "iterations": [
+    "共用内眼白裁外圈，眼角被裁成方块，原有闭眼线提早压住虹膜。",
+    "以大圆裁切全部绘片，虹膜边界过宽，半闭失去上沿。",
+    "内外分别拟合，闭合前有几何折角和边线残影。",
+    "改用椭圆解析下缘与独立眼框，半闭残留半透明闭眼线。",
+    "交叉淡变会让眼白透出皮肤颜色。",
+    "收窗并跟随原闭眼线，末梢两侧残留细线。",
+    "收窄两侧，0.224 秒还有高光小点。",
+    "提前切换，0.206 秒有两条分离的细线。",
+    "调整眼线高度和时机，沿用原有眉毛、发束和主轴。"
+  ],
+  "geometryFixture": {
+    "source": "test_eye_shapes.py",
+    "note": "Chrome 硬件模式，两只倾斜眼，一侧为独立外圈。coverage 为左右眼各自的 [alpha>127 像素数, 蓝色虹膜像素数]。strong 为预乘后任一通道绝对差超过 48 的像素比例。",
+    "viewport": [
+      640,
+      320
+    ],
+    "secondsPerStep": 0.25,
+    "frames": [
+      {
+        "i": 0,
+        "diff": {
+          "mae": 0.12021484375,
+          "strong": 0.00005859375,
+          "alphaMAE": 0.092841796875,
+          "alphaStrong": 0.000029296875
+        },
+        "coverage": {
+          "svg": [
+            [
+              18838,
+              4368
+            ],
+            [
+              10580,
+              4369
+            ]
+          ],
+          "gl": [
+            [
+              18813,
+              4366
+            ],
+            [
+              10543,
+              4362
+            ]
+          ]
+        }
+      },
+      {
+        "i": 1,
+        "diff": {
+          "mae": 0.124317626953125,
+          "strong": 0.0008056640625,
+          "alphaMAE": 0.1094677734375,
+          "alphaStrong": 0.0004736328125
+        },
+        "coverage": {
+          "svg": [
+            [
+              10736,
+              3030
+            ],
+            [
+              6050,
+              3119
+            ]
+          ],
+          "gl": [
+            [
+              10703,
+              3029
+            ],
+            [
+              6034,
+              3119
+            ]
+          ]
+        }
+      },
+      {
+        "i": 2,
+        "diff": {
+          "mae": 0,
+          "strong": 0,
+          "alphaMAE": 0,
+          "alphaStrong": 0
+        },
+        "coverage": {
+          "svg": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gl": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "i": 3,
+        "diff": {
+          "mae": 0.124317626953125,
+          "strong": 0.0008056640625,
+          "alphaMAE": 0.1094677734375,
+          "alphaStrong": 0.0004736328125
+        },
+        "coverage": {
+          "svg": [
+            [
+              10736,
+              3030
+            ],
+            [
+              6050,
+              3119
+            ]
+          ],
+          "gl": [
+            [
+              10703,
+              3029
+            ],
+            [
+              6034,
+              3119
+            ]
+          ]
+        }
+      },
+      {
+        "i": 4,
+        "diff": {
+          "mae": 0.12021484375,
+          "strong": 0.00005859375,
+          "alphaMAE": 0.092841796875,
+          "alphaStrong": 0.000029296875
+        },
+        "coverage": {
+          "svg": [
+            [
+              18838,
+              4368
+            ],
+            [
+              10580,
+              4369
+            ]
+          ],
+          "gl": [
+            [
+              18813,
+              4366
+            ],
+            [
+              10543,
+              4362
+            ]
+          ]
+        }
+      },
+      {
+        "i": 5,
+        "diff": {
+          "mae": 0.1125146484375,
+          "strong": 0.000107421875,
+          "alphaMAE": 0.09248046875,
+          "alphaStrong": 0.0000732421875
+        },
+        "coverage": {
+          "svg": [
+            [
+              18834,
+              4373
+            ],
+            [
+              10590,
+              3435
+            ]
+          ],
+          "gl": [
+            [
+              18813,
+              4373
+            ],
+            [
+              10561,
+              3428
+            ]
+          ]
+        }
+      },
+      {
+        "i": 6,
+        "diff": {
+          "mae": 0.10192626953125,
+          "strong": 0.00015625,
+          "alphaMAE": 0.0928857421875,
+          "alphaStrong": 0.0000732421875
+        },
+        "coverage": {
+          "svg": [
+            [
+              18834,
+              2730
+            ],
+            [
+              10586,
+              1032
+            ]
+          ],
+          "gl": [
+            [
+              18813,
+              2720
+            ],
+            [
+              10554,
+              1031
+            ]
+          ]
+        }
+      },
+      {
+        "i": 7,
+        "diff": {
+          "mae": 0.10376220703125,
+          "strong": 0.0001611328125,
+          "alphaMAE": 0.0930908203125,
+          "alphaStrong": 0.000068359375
+        },
+        "coverage": {
+          "svg": [
+            [
+              18834,
+              2684
+            ],
+            [
+              10586,
+              1012
+            ]
+          ],
+          "gl": [
+            [
+              18813,
+              2674
+            ],
+            [
+              10553,
+              1013
+            ]
+          ]
+        }
+      },
+      {
+        "i": 8,
+        "diff": {
+          "mae": 0.12021484375,
+          "strong": 0.00005859375,
+          "alphaMAE": 0.092841796875,
+          "alphaStrong": 0.000029296875
+        },
+        "coverage": {
+          "svg": [
+            [
+              18838,
+              4368
+            ],
+            [
+              10580,
+              4369
+            ]
+          ],
+          "gl": [
+            [
+              18813,
+              4366
+            ],
+            [
+              10543,
+              4362
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

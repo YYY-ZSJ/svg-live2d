@@ -105,7 +105,7 @@ def verify(out):
         result={'editing':edit_and_reopen(browser,work,source,editor,m),'mirroredLocal':mirrored_frame(browser,work,m,editor),
                 'density':density(browser,work,source,m),'independentOverlap':independent_overlay(browser,work,m),'compositorPng':[]}
         for camera,view,size in [('registered',cfg['view'],(1024,1024)),('crop',[411.5,148,27,25],(517,409))]:
-            live=truth_page(browser,editor,size,view)
+            live=truth_page(browser,editor,size,view,camera=True)
             for t in [0,.5,1.5]:
                 path=work/f'{camera}-{t}.png';compositor(source,path,view,size,t)
                 err=difference(pixels(path.read_bytes()),screenshot_surface(live,t))

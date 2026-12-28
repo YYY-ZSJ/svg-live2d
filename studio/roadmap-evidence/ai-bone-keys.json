@@ -1,0 +1,346 @@
+{
+  "encoding": "o200k_base",
+  "source": "examples/ai-arm.svgrig.json",
+  "request": {
+    "rig": [
+      {
+        "id": "arm",
+        "root": [
+          20,
+          40
+        ],
+        "targets": [
+          "sleeve"
+        ]
+      },
+      {
+        "id": "palm",
+        "parent": "arm",
+        "root": [
+          130,
+          45
+        ],
+        "targets": [
+          "hand"
+        ]
+      }
+    ],
+    "keys": {
+      "times": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "bones": {
+        "arm": {
+          "dAngle": [
+            0,
+            -8,
+            -16,
+            -12,
+            0
+          ],
+          "dy": [
+            0,
+            -1,
+            -3,
+            -1,
+            0
+          ]
+        },
+        "palm": {
+          "dAngle": [
+            0,
+            6,
+            18,
+            10,
+            0
+          ],
+          "dx": [
+            0,
+            1,
+            null,
+            2,
+            0
+          ],
+          "dy": [
+            0,
+            -5,
+            -7,
+            -4,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "patch": {
+    "keys": {
+      "snap": 0.005,
+      "bones": {
+        "palm": {
+          "dAngle": [
+            [
+              0.502,
+              21
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "steps": {
+    "calls": 8,
+    "uiActions": 0,
+    "inputBytes": 1468,
+    "outputBytes": 1581,
+    "inputTokens": 582,
+    "outputTokens": 588,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 58,
+        "outputBytes": 582,
+        "inputTokens": 21,
+        "outputTokens": 197,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 396,
+        "outputBytes": 124,
+        "inputTokens": 171,
+        "outputTokens": 38,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 417,
+        "outputBytes": 122,
+        "inputTokens": 177,
+        "outputTokens": 38,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 88,
+        "outputBytes": 152,
+        "inputTokens": 25,
+        "outputTokens": 56,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 104,
+        "outputBytes": 166,
+        "inputTokens": 41,
+        "outputTokens": 82,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 150,
+        "outputBytes": 176,
+        "inputTokens": 51,
+        "outputTokens": 62,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 104,
+        "outputBytes": 166,
+        "inputTokens": 41,
+        "outputTokens": 82,
+        "rawSVGPaths": 0
+      },
+      {
+        "op": "ai",
+        "inputBytes": 151,
+        "outputBytes": 93,
+        "inputTokens": 55,
+        "outputTokens": 33,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "baseline": {
+    "calls": 1,
+    "uiActions": 0,
+    "inputBytes": 1064,
+    "outputBytes": 102,
+    "inputTokens": 364,
+    "outputTokens": 32,
+    "rawSVGPaths": 0,
+    "steps": [
+      {
+        "op": "ai",
+        "inputBytes": 1064,
+        "outputBytes": 102,
+        "inputTokens": 364,
+        "outputTokens": 32,
+        "rawSVGPaths": 0
+      }
+    ]
+  },
+  "sha256": "f78ada9443f08c9b4557ec5f00aca3aa937d70f782b803b80f667ba243b8c2ab",
+  "table": {
+    "revision": 1,
+    "total": 2,
+    "cols": [
+      "id",
+      "parent",
+      "x",
+      "y"
+    ],
+    "rows": [
+      [
+        "arm",
+        null,
+        20,
+        40
+      ],
+      [
+        "palm",
+        "arm",
+        110,
+        5
+      ]
+    ],
+    "common": {
+      "kind": "bones",
+      "length": 1,
+      "angle": 0
+    }
+  },
+  "before": {
+    "revision": 1,
+    "columns": [
+      "seconds",
+      "world.palm"
+    ],
+    "rows": [
+      [
+        0,
+        [
+          1,
+          0,
+          0,
+          1,
+          130,
+          45
+        ]
+      ],
+      [
+        0.5,
+        [
+          0.999391,
+          0.034899,
+          -0.034899,
+          0.999391,
+          126.629404,
+          4.343911
+        ]
+      ],
+      [
+        1,
+        [
+          1,
+          0,
+          0,
+          1,
+          130,
+          45
+        ]
+      ]
+    ]
+  },
+  "after": {
+    "revision": 2,
+    "columns": [
+      "seconds",
+      "world.palm"
+    ],
+    "rows": [
+      [
+        0,
+        [
+          1,
+          0,
+          0,
+          1,
+          130,
+          45
+        ]
+      ],
+      [
+        0.5,
+        [
+          0.996195,
+          0.087156,
+          -0.087156,
+          0.996195,
+          126.629404,
+          4.343911
+        ]
+      ],
+      [
+        1,
+        [
+          1,
+          0,
+          0,
+          1,
+          130,
+          45
+        ]
+      ]
+    ]
+  },
+  "trial": {
+    "ok": true,
+    "mode": "preview",
+    "revision": 1,
+    "changed": true,
+    "commands": 9,
+    "keys": {
+      "count": 24
+    },
+    "rig": {
+      "samples": 17,
+      "maxError": 0
+    }
+  },
+  "receipt": {
+    "ok": true,
+    "mode": "saved",
+    "revision": 1,
+    "changed": true,
+    "commands": 9,
+    "keys": {
+      "count": 24
+    },
+    "rig": {
+      "samples": 17,
+      "maxError": 0
+    }
+  },
+  "refusal": {
+    "ok": false,
+    "error": "骨骼属性键越过奇异坐标系",
+    "at": "keys.bones.palm.scaleY[2]"
+  },
+  "commands": [
+    "help --find 骨骼关键帧",
+    "试算",
+    "另存",
+    "查骨",
+    "取三帧",
+    "吸附另存",
+    "复查三帧",
+    "拒写退化缩放"
+  ],
+  "counting": "verify_cli_cost.Calls, JSON argv incl. node and relative CLI path, stdin and reply, UTF-8. Baseline replaces keys with five absolute property-set commands, same rig. No UI, artwork, image or model reasoning costs."
+}

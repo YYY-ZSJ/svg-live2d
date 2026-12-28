@@ -1,0 +1,130 @@
+{
+  "sha256": {"cuff.svg":"381169b6bb62440ea2f8edca29a651cb8155527c6611fea6296ef2dbf4a7f633","turn.json":"b3d6f7a04061b89f8d7b5c6845c619728348d79cd87a2fd32fe05806cd68744f","fix.json":"ca36701d6199a33d6ac54c765f0e6d822e7814c33f3997798b83e843e54e7b03"},
+  "under": {
+    "revision": 1,
+    "size": [680,436],
+    "under": "hem",
+    "reason": null,
+    "cols": ["point","state","self","visible","front","below","belowAlpha","belowRGB"],
+    "rows": [
+      [[95,133],"clear",255,255,null,null,0,null],
+      [[123,133],"covered",255,0,"clasp",null,null,null],
+      [[202.5,133],"clear",255,255,null,null,0,null],
+      [[203.5,133],"backed",255,255,null,"turn",255,[158,41,51]],
+      [[250.5,133],"backed",255,255,null,"turn",255,[158,41,51]],
+      [[251.5,133],"clear",255,255,null,null,0,null]
+    ]
+  },
+  "edit": {
+    "old": "原画坐标显式渐变",
+    "box": "包围盒渐变",
+    "new": "keepBand",
+    "sameBytesOldNew": ["commands","project","matteSheet"],
+    "boxSamePng": true,
+    "operations": ["gradient.set","skin.bindRegions"],
+    "localAndRestoreMatch": ["source","view","pose","animation","rig","title"],
+    "rejected": {"ok":false,"error":"需要显式不透明 fill，支持 #RGB、#RRGGBB、无彩色名或整数 rgb(r,g,b)","at":"paint[0].hem.fill"}
+  },
+  "cost": {
+    "columns": ["inputBytes","outputBytes","inputTokens","outputTokens"],
+    "tokenizer": "o200k_base",
+    "method": "verify_cli_cost.py，紧凑 JSON 标准输入，pick 与审片参数内联，不计图像和模型内部用量",
+    "calls": {
+      "rig": [531,142,185,44],
+      "pick": [158,458,61,163],
+      "all": [119,68,44,21],
+      "naive": [163,68,63,21],
+      "local": [316,68,102,21],
+      "lost-color": [405,134,138,45],
+      "restore": [444,68,153,21],
+      "old": [719,374,249,140],
+      "new": [464,374,156,140],
+      "box": [662,374,221,140],
+      "audit-naive": [1443,824,461,290],
+      "audit-new": [1437,388,458,137],
+      "recover": [169,287,61,106],
+      "undo": [38,35,12,16],
+      "redo": [38,35,12,16]
+    },
+    "newRunIds": ["rig","pick","new"],
+    "newRun": [1153,974,402,347],
+    "verification15": [7106,3697,2376,1321],
+    "scope": "15 次为定稿回放和验证，含 1 次预期拒绝。不含前期试作、原生分支穷举、文档单点命令或封包。"
+  },
+  "contacts": {
+    "fps": 24,
+    "duration": 1.5,
+    "toleranceSvg": 0.01,
+    "originalPoints": [[203,131],[203,133],[203,135],[227,133],[251,131],[251,133],[251,135],[227,164],[203,179],[251,179]],
+    "seamPointCount": 7,
+    "tipPointCount": 3,
+    "columns": ["frames","groups","findings"],
+    "naive": [37,7,245],
+    "new": [37,0,0],
+    "peakGapSvg": {"slip":11.954705032670281,"pin":6.355287432313019e-14},
+    "peakTipErrorSvg": 6.355287432313019e-14,
+    "peakTipSwingSvg": 23.95031584386317,
+    "minSignedAreaRatio": 0.5838076985485708
+  },
+  "images": {
+    "paper": "#f5efe1",
+    "dark": "#172334",
+    "scale1": [340,218,"0–36"],
+    "scale2": [680,436,[0,6,12,18,24,30,36]],
+    "count": 1408,
+    "folded": 0,
+    "loopRgba": 0,
+    "fullToClear": 0,
+    "exactBandVsBoxEqualPngPairs": 220,
+    "pinRibbonTriangles": 50,
+    "pinMethods": {"source-affine":2,"bezier-paths":35},
+    "bendNativePaths": 1,
+    "bendSampledFramesMinMaxFaces": {"1":[35,15,20],"2":[5,15,20]},
+    "phase": {"rigid":"整体旋转","mesh":"两节骨骼网格","bend":"两种独立变形","slip":"未固定穿口","pin":"穿口跟随袖骨"},
+    "variant": {"full":"整条去纸色","band":"精确边界","quarter":"两侧各扩 0.25","half":"两侧各扩 0.5","wide":"两侧各扩 8"},
+    "columns": ["peak","over8","held","outsideChanges"],
+    "matrix": {
+      "1": {
+        "rigid": {"full":[135,12996,0,0],"band":[97,4427,0,0],"quarter":[56,4332,0,0],"half":[40,4274,1,0]},
+        "mesh": {"full":[135,12938,0,0],"band":[96,4320,0,0],"quarter":[56,4231,0,0],"half":[41,4174,4,0]},
+        "bend": {"full":[135,13077,0,0],"band":[87,5779,0,189],"quarter":[63,5728,0,189],"half":[63,5686,1,189]},
+        "slip": {"full":[135,13101,0,0],"band":[135,4976,411,0],"quarter":[135,4930,457,0],"half":[135,4886,481,0],"wide":[135,3825,2057,0]},
+        "pin": {"full":[135,12997,0,0],"band":[97,4426,0,0],"quarter":[57,4332,0,0],"half":[40,4274,2,0],"wide":[40,3803,2146,0]}
+      },
+      "2": {
+        "rigid": {"full":[135,7052,0,0],"band":[95,1252,0,0],"quarter":[40,1212,17,0],"half":[40,1208,71,0]},
+        "mesh": {"full":[135,7059,0,0],"band":[95,1260,0,0],"quarter":[41,1216,20,0],"half":[41,1210,72,0]},
+        "bend": {"full":[135,7108,0,0],"band":[99,1624,0,39],"quarter":[99,1596,31,39],"half":[99,1591,88,39]},
+        "slip": {"full":[135,7138,0,0],"band":[135,1662,318,0],"quarter":[135,1639,356,0],"half":[135,1613,388,0],"wide":[135,1120,1688,0]},
+        "pin": {"full":[135,7052,0,0],"band":[93,1252,0,0],"quarter":[40,1212,17,0],"half":[40,1208,71,0],"wide":[40,1078,1724,0]}
+      }
+    },
+    "flatOnly": "原稿同姿态 RGBA = 166,172,170,255",
+    "flatColumns": ["peak","over8","count"],
+    "flat": {
+      "1": {
+        "slip": {"full":[135,5544,21399],"band":[135,501,21399],"half":[135,453,21399],"wide":[135,16,21399],"quarter":[135,478,21399]},
+        "pin": {"full":[135,5461,21399],"band":[97,100,21399],"half":[4,0,21399],"wide":[4,0,21399],"quarter":[57,39,21399]}
+      },
+      "2": {
+        "slip": {"full":[135,4989,19661],"band":[135,384,19661],"half":[135,349,19661],"wide":[135,35,19661],"quarter":[135,368,19661]},
+        "pin": {"full":[135,4917,19661],"band":[93,31,19661],"half":[5,0,19661],"wide":[5,0,19661],"quarter":[5,0,19661]}
+      }
+    }
+  },
+  "offline": {
+    "offline": true,
+    "fields": ["source","rig","pose","animation","view","title","resources"],
+    "times": [0,0.5,1,1.5,0.5],
+    "downloadSha256": "f763e5416ef3819fd841f9206e9a1d3205efcb327241d0af1a9f93502db185e9",
+    "version": "159.0.8154.113",
+    "editorSave": 1,
+    "reopen": 1,
+    "undo": 1,
+    "redo": 1,
+    "playerPoseSamples": 5,
+    "loopRgba": 0,
+    "seekRgba": 0
+  },
+  "limits": ["局部共边抗锯齿仍有偏差，金饰随带尾弯折。","非线性袖口在新增渐变后会局部采样，需独立校样。","早期试作将单边变形设负值、将 rendering 用作公开审片选项被拒，改为回摆形态及公开审片字段后复验。"]
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观星仪 · 四轴画面页</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#163954,#091528);color:#dbeff6;font:16px/1.75 system-ui,sans-serif}
+  main{width:min(92vw,35rem);text-align:center;padding:2rem 0}
+  h1{font:500 2rem/1.6 serif;margin:.2rem;letter-spacing:.2em;color:#ffdf9b}
+  p{margin:.5rem 0;color:#b8d1df} small{color:#87c9c8;letter-spacing:.16em}
+  canvas{display:block;max-width:100%;height:auto}
+  #dial{padding:0;display:block;margin:0 auto;width:min(100%,48vh);border:0;background:none;cursor:crosshair;touch-action:none}
+  #dial:focus-visible{outline:2px solid #e5bd71;border-radius:50%}
+</style>
+<main>
+  <small>SVG LIVE2D STUDIO　/　画面页</small>
+  <h1>观星仪</h1>
+  <button id="dial" aria-label="移动指针转动目镜，按下眨眼"></button>
+  <p>移动指针转动目镜，按住闭眼。<br>用水晶精灵的左右、俯仰、侧倾和眨眼四轨驱动。</p>
+  <p>制作时把此文件用作 <code>--stage</code> 的输入。</p>
+</main>
+<script>
+const tau=2*Math.PI,rad=Math.PI/180;
+function dial(g,pose){
+  const {yaw,pitch,roll,blink}=pose;
+  if(![yaw,pitch,roll,blink].every(Number.isFinite))throw Error('观星仪需要 yaw、pitch、roll、blink 四轨');
+  const gold='#eeb869',light='#ffeba8',copper='#995637',teal='#60e0d6',night='#0a2236';
+  function circle(r,fill,stroke,width=1,x=0,y=0){
+    g.beginPath();g.arc(x,y,r,0,tau);
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.lineWidth=width;g.strokeStyle=stroke;g.stroke()}
+  }
+  function shape(d,fill,stroke,width=1){
+    const path=new Path2D(d);
+    if(fill){g.fillStyle=fill;g.fill(path)}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke(path)}
+  }
+  function lens(x,y,r,colors){
+    const tint=g.createRadialGradient(x,y,1,0,0,r);
+    colors.forEach((c,i)=>tint.addColorStop(i/(colors.length-1),c));
+    return tint;
+  }
+  g.lineJoin='round';g.lineCap='round';
+  g.translate(128,128);
+  circle(91,lens(-18,-45,92,['#315271','#102e49','#091b2a']),copper,5);
+  circle(92,null,gold,2.4);circle(84,null,'#588490',.65);
+  g.save();g.rotate(-roll*rad*2.2);
+  for(let i=0;i<72;i++){
+    g.rotate(tau/72);
+    if(i%6===0)shape('M0-92 L3-83 0-75 -3-83Z',i%18?gold:light);
+    else shape(i%3?'M0-88 V-85':'M0-89 V-82',null,i%3?'#75a6ae':gold,.9);
+  }
+  g.restore();
+  for(const side of [-1,1]){
+    g.save();g.scale(side,1);
+    shape('M84-18 Q96-5 116 0 Q96 5 84 18 L77 0Z',night,gold,1.7);
+    shape('M94-4 L106 0 94 4 89 0Z',teal);
+    g.restore();
+  }
+  g.save();g.translate(.36*yaw,.5*pitch);g.rotate(roll*rad);
+  circle(73,lens(-26,-37,73,['#2e6273','#175066','#0b2f45',night]),gold,1.8);
+  circle(68,null,'#5fabb2',.8);
+  for(const side of [-1,1]){
+    g.save();g.scale(1,side);
+    shape('M-49-40 Q0-81 49-40 M-37-43 Q0-69 37-43',null,'#a28256',1);
+    shape('M0-70 L4-58 14-54 4-50 0-39 -4-50 -14-54 -4-58Z',night,gold,1.4);
+    circle(2.4,light,null,0,0,-54);
+    g.restore();
+  }
+  const opening=1-Math.max(0,Math.min(1,blink)),h=51*opening;
+  const slit=new Path2D('M-62 0 Q0 '+(-1.4*h)+' 62 0 Q0 '+(1.28*h)+' -62 0Z');
+  g.save();g.clip(slit);
+  g.fillStyle='#071729';g.fillRect(-64,-50,128,100);
+  g.translate(1.32*yaw,1.16*pitch);
+  circle(36,lens(-12,-17,34,['#c0fff5','#42c6bd','#12748a','#143449']),light,1.9);
+  for(let k=0;k<36;k++){
+    g.rotate(tau/36);
+    shape(k%2?'M0-22 L1-29':'M0-20 L0-33',null,k%2?'#3bbab9':'#acf6df',.7);
+  }
+  circle(18,night,'#57eee2',2);
+  shape('M0-14 L3-3 13 0 3 3 0 14 -3 3 -13 0 -3-3Z',light);
+  circle(4.3,'#ffffff',null,0,-12,-14);circle(1.4,light,null,0,12,10);
+  g.restore();
+  g.lineWidth=3;g.strokeStyle=gold;g.stroke(slit);
+  shape('M-62 0 Q0 '+(-1.4*h)+' 62 0',null,light,1.1);
+  g.restore();
+  g.save();g.translate(0,85);g.rotate(-.85*yaw*rad);
+  circle(5,copper,light,1.5);
+  shape('M0 5 V17 M0 14 L7 23 0 33 -7 23Z',night,gold,1.8);
+  shape('M0 17 L4 23 0 29 -4 23Z',teal);
+  g.restore();
+}
+
+window.studioProof=({region:[left,top,w,h],width,height,pose})=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(width/w,height/h);ctx.translate(-left,-top);dial(ctx,pose);
+  return canvas;
+};
+if(location.protocol==='file:'&&parent===self){
+  const button=document.getElementById('dial');
+  function show(x=0,y=0,blink=0){
+    button.replaceChildren(studioProof({region:[0,0,256,256],width:768,height:768,
+      pose:{yaw:18*x,pitch:12*y,roll:6*x,blink}}));
+  }
+  function point(e){
+    const r=button.getBoundingClientRect(),unit=n=>Math.min(1,Math.max(-1,n*2-1));
+    show(unit((e.clientX-r.left)/r.width),unit((e.clientY-r.top)/r.height),e.buttons?1:0);
+  }
+  button.onpointermove=button.onpointerdown=button.onpointerup=point;
+  button.onpointerleave=button.onpointercancel=button.onblur=()=>show();
+  button.onkeydown=e=>{if(e.key===' '||e.key==='Enter')show(0,0,1)};
+  button.onkeyup=()=>show();
+  show();
+}
+</script>
+</html>

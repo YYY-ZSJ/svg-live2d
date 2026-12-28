@@ -1,14 +1,18 @@
+import {sampleSlot,slotTimelines} from './spine-slot-keys.mjs';
+import {writeAtlas} from './spine-atlas.mjs';
+import {rigMotionCheck} from './spine-motion-check.mjs';
 import {at,invert,mul} from './geometry.mjs';
 import {addSpineFiles,keyTime,packageFiles,spineHeader} from './spine-package.mjs';
-import {paintParts,screen} from './spine-layers.mjs';
+import {paintParts,partPoints,screen} from './spine-layers.mjs';
 import {createBones} from './spine-bones.mjs';
 import {createSpineMesh} from './spine-mesh.mjs';
 
 function collectWarnings(model){
   const {rig,animation}=model,warnings=new Set();
-  if(rig.eyes.length||rig.gazes?.length)warnings.add('眼睑路径、视线裁切使用原画，未重建逐帧形状');
-  if(rig.occlusion.length||rig.crossings?.length||rig.attachments?.some(a=>a.kind==='clip'))warnings.add('动态穿插、局部遮挡与裁切可能不同');
-  if(rig.materials?.length||animation.materials?.length)warnings.add('贴图保留原画色，动态材质没有转换');
+  for(const e of rig.eyes)warnings.add(e.surface+' 的眼睑路径与视线裁切使用原画，需要逐帧版保留形状');
+  for(const r of [...rig.occlusion,...rig.crossings??[],...rig.attachments?.filter(a=>a.kind==='clip')??[]])
+    warnings.add(r.id+' 的动态穿插、局部遮挡或裁切需要逐帧版');
+  for(const c of rig.composites??[])warnings.add(c.target+' 的离屏混合需要逐帧版');
   if(rig.slots?.length)warnings.add('换装拆为独立插槽，原有皮肤选择器未迁移');
   if(animation.events?.length||animation.clips?.length)warnings.add('只采样当前主动画，不迁移片段及事件定义');
   warnings.add('骨骼按采样时刻写入关键帧，约束、物理、参数控制及 SVG 路径请在原工程编辑');
@@ -29,11 +33,12 @@ function bindPart(part,svg,skeleton,stage,rig){
   const bone=skeleton.part('part/'+(id??region.name),bound??head,setup);
   const offset=mul(invert(mul(stage,part.matrix)),setup);
   const placement={x:center[0]-pivot[0],y:center[1]-pivot[1],width:region.width,height:region.height};
-  return {...part,node,bone,offset,placement,alpha:[]};
+  const groups=part.groups.map(g=>({...g,node:svg.getElementById(g.id)}));
+  return {...part,groups,svg,node,bone,offset,placement,alpha:[],colors:[]};
 }
 
 function bindMesh(part,report,bones,stage,warnings){
-  const {region,vertices,skin,id,bone}=part,observed=report.meshes[id];
+  const {region,vertices,skin,id,bone}=part,observed=report.meshes[part.surface??id];
   if(!skin?.mesh||!observed?.surfaceMap){
     if(observed)warnings.add(id+' 的派生曲面只保留仿射运动');
     return;
@@ -46,20 +51,18 @@ function bindMesh(part,report,bones,stage,warnings){
   }
 }
 
-function sampleParts(parts,report,stage,svgToSpine,time,world){
+function sampleParts(parts,report,stage,time,world){
+  const posed=new Map();
   for(const part of parts){
-    const {node,id,bone,offset,mesh}=part;
-    const map=report.meshes[id]?.surfaceMap;
+    const {node,bone,offset,mesh}=part;
+    const points=partPoints(part,report.modeling,stage,time);
+    if(points)posed.set(part,points);
     const matrix=mesh?bone.matrix:mul(mul(stage,screen(node)),offset);
     world.set(bone.index,matrix);
-    if(mesh)mesh.addKey(time,map.svg.map(v=>at(svgToSpine,v)),world);
-    const css=getComputedStyle(node);
-    const hidden=css.display==='none'||css.visibility==='hidden';
-    const opacity=part.opacity>0?Number(css.opacity)/part.opacity:1;
-    if(part.alpha.length&&part.hidden!==hidden)part.alpha.at(-1).curve='stepped';
-    part.hidden=hidden;
-    part.alpha.push({time,value:hidden?0:Math.min(1,opacity)});
+    if(mesh)mesh.addKey(time,points,world);
+    sampleSlot(part,report,time);
   }
+  return posed;
 }
 
 // Sort the actual drawn siblings after Studio applies order keys. An unnamed static
@@ -70,14 +73,16 @@ function drawOrderSampler(parts,svg,warnings){
     warnings.add('存在无法定位的绘制组，未迁移动画绘序');
     return;
   }
-  let previous=nodes;
+  const names=new Map(nodes.map((n,i)=>[n,parts[i].region.name]));
+  let previous=nodes,order=nodes.map(n=>names.get(n));
   return (time,keys)=>{
     const sorted=[...nodes].sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
-    if(sorted.every((n,i)=>n===previous[i]))return;
+    if(sorted.every((n,i)=>n===previous[i]))return order;
     previous=sorted;
     const indices=new Map(sorted.map((n,i)=>[n,i]));
     const offsets=nodes.map((n,i)=>({slot:parts[i].region.name,offset:indices.get(n)-i})).filter(o=>o.offset);
     keys.push({time,offsets});
+    order=sorted.map(n=>names.get(n));return order;
   };
 }
 
@@ -88,7 +93,11 @@ function assemble(spec,parts,skeleton,warnings,drawOrder){
     slots.push({name,bone:p.bone.name,attachment:name});
     attachments[name]={[name]:p.mesh?.attachment??{type:'region',...p.placement}};
     if(p.mesh?.deform.some(k=>k.vertices))deforms[name]={[name]:{deform:p.mesh.deform}};
-    if(p.alpha.some(k=>k.value!==1))tracks[name]={alpha:p.alpha};
+    if(p.splits)warnings.add(p.id+' 的嵌套网格'+(p.splits.length?'补采 '+p.splits.length+' 个点，':'')+'需核对父网格边界');
+    const keys=slotTimelines(p,slots.at(-1));
+    if(Object.keys(keys).length)tracks[name]=keys;
+    if(p.approximation)warnings.add((p.id??name)+' 的线性材质转为双色，采样色阶最大误差 '+
+      p.approximation.error.toFixed(2)+'/255 @ '+p.approximation.time.toFixed(4)+' 秒');
   }
   const first=slots[0].name,last=spec.frames.at(-1);
   tracks[first]={...tracks[first],attachment:[{time:0,name:first},{time:last.time+last.duration,name:first}]};
@@ -96,8 +105,9 @@ function assemble(spec,parts,skeleton,warnings,drawOrder){
   if(drawOrder.length)animation.drawOrder=drawOrder;
   if(Object.keys(deforms).length)animation.attachments={default:deforms};
   const data={skeleton:spineHeader(spec),bones:skeleton.bones,slots,skins:[{name:'default',attachments}],animations:{animation}};
-  const layers=parts.map(p=>({slot:p.region.name,target:p.id,objects:p.objects,bone:p.bone.name,mesh:Boolean(p.mesh)}));
-  return packageFiles(data,parts.map(p=>p.region),{...spec,mode:'rig',layers,warnings:[...warnings]});
+  const layers=parts.map(p=>({slot:p.region.name,target:p.id,objects:p.objects,bone:p.bone.name,mesh:Boolean(p.mesh),
+    ...p.mesh&&{surface:p.surface,splits:p.splits,embedded:p.embedded}}));
+  return {data,layers};
 }
 
 export async function exportSpineRig(model,frame,options,display,spec,zip,progress){
@@ -113,7 +123,7 @@ export async function exportSpineRig(model,frame,options,display,spec,zip,progre
   const parts=layers.map(p=>bindPart(p,frame.svg,skeleton,stage,model.rig));
   const drawOrder=[],order=model.rig.orders?.length?drawOrderSampler(parts,frame.svg,warnings):null;
   for(const part of parts)bindMesh(part,initial.modeling,skeleton.native,stage,warnings);
-  const last=spec.frames.at(-1);
+  const check=rigMotionCheck(parts,spec),last=spec.frames.at(-1);
   let lastYield=performance.now();
   for(let i=0;i<=spec.frames.length;i++){
     if(options.signal?.aborted)throw Error('导出已取消');
@@ -123,15 +133,21 @@ export async function exportSpineRig(model,frame,options,display,spec,zip,progre
     const report=i?frame.render(sourceTime,undefined,true):initial;
     const world=skeleton.sample(report);
     const key=end?time:keyTime(time);
-    order?.(key,drawOrder);
-    sampleParts(parts,report.modeling,stage,svgToSpine,key,world);
+    const names=order?.(key,drawOrder);
+    const points=sampleParts(parts,report,stage,key,world);
+    if(!end)check.sample(i,points,world,names);
     skeleton.key(key,world);
-    if(!end)progress(i+1,spec.frames.length);
+    if(!end&&i+1<spec.frames.length)progress(i+1,spec.frames.length);
     if(performance.now()-lastYield>100){
       await new Promise(resolve=>setTimeout(resolve,0));
       lastYield=performance.now();
     }
   }
-  await addSpineFiles(zip,assemble(spec,parts,skeleton,warnings,drawOrder));
+  if(options.atlasSize)spec.atlas=await writeAtlas(parts,zip,options);
+  const {data,layers:records}=assemble(spec,parts,skeleton,warnings,drawOrder);
+  const {image,motionCheck}=await check.finish(frame,data,options,zip);
+  const report={motionCheck,layers:records,warnings:[...warnings]};
+  await addSpineFiles(zip,packageFiles(data,parts.map(p=>p.region),{...spec,mode:'rig',...report}));
+  progress(spec.frames.length,spec.frames.length,{...report,image});
   return zip.finish();
 }

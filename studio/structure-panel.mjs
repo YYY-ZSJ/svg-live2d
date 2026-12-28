@@ -1,5 +1,6 @@
 import {mountEndpointPicker} from './hair-endpoint-panel.mjs';
 import {readBase64File} from './import-browser.mjs';
+import {openPinPanel} from './structure-pin-panel.mjs';
 import {addReviewForm} from './structure-review-panel.mjs';
 import {mountAnimeReview} from './vision-anime-panel.mjs';
 import {addInkPanel} from './ink-companion-panel.mjs';
@@ -15,7 +16,7 @@ import {mountPaintSuggestions} from './paint-suggestions-panel.mjs';
 
 export function mountStructurePanel({host,model,selected,getSelection,select,dispatch,notify,preview,restore,saveAs,service}) {
   const panel=document.createElement('details');
-  panel.innerHTML='<summary>结构分析与局部确认</summary><button data-scan>从 SVG 提取候选</button><button data-load>导入视觉候选</button><button data-vision>分析本图可见部件</button><input type="file" accept=".json" hidden><label>部件<select data-part></select></label><output data-evidence></output><label>归属<select data-kind></select></label><label>逻辑父部件<input data-owner placeholder="独立部件可留空"></label><label>转轴<select data-axis></select></label><label>确认依据<input data-note></label><button data-confirm>确认归属</button><button data-reject>拒绝候选</button><label>驱动参数<input data-driver value="motion"></label><button data-preview>预览绑定</button><button data-bind>应用绑定</button><button data-return>返回文档</button><label>连接候选<select data-link></select></label><button data-acceptlink>确认连接</button><button data-rejectlink>拒绝连接</button>';
+  panel.innerHTML='<summary>结构分析与局部确认</summary><button data-pin data-keywords="换轴 换绑 改轴 转轴 支点 框选动作 估轴 自动选片 联选 多片联绑">图上选片与换轴</button><button data-scan>从 SVG 提取候选</button><button data-load>导入视觉候选</button><button data-vision>分析本图可见部件</button><input type="file" accept=".json" hidden><label>部件<select data-part></select></label><output data-evidence></output><label>归属<select data-kind></select></label><label>逻辑父部件<input data-owner placeholder="独立部件可留空"></label><label>转轴<select data-axis></select></label><label>确认依据<input data-note></label><button data-confirm>确认归属</button><button data-reject>拒绝候选</button><label>驱动参数<input data-driver value="motion"></label><button data-preview>预览绑定</button><button data-bind>应用绑定</button><button data-return>返回文档</button><label>连接候选<select data-link></select></label><button data-acceptlink>确认连接</button><button data-rejectlink>拒绝连接</button>';
   host.append(panel);
   const field=k=>panel.querySelector('[data-'+k+']'),parts=field('part'),kind=field('kind'),file=panel.querySelector('[type=file]');
   for(const k of ['skin','body','face','hair','strand','clothing','accessory','unknown','background'])kind.add(new Option(k,k));
@@ -48,6 +49,10 @@ export function mountStructurePanel({host,model,selected,getSelection,select,dis
     detail();native?.();continuation?.();picker?.();refreshReviewJoints();
   }
   function action(name,fn){field(name).onclick=async()=>{try{await fn();refresh();}catch(e){notify(e.message);}};}
+  action('pin',()=>openPinPanel({model,selected:getSelection(),parameter:field('driver').value.trim()||'motion',initialKind:kind.value,
+    note:field('note').value,dispatch,onSave:(id,target,key)=>{
+      select(target);field('driver').value=key;control.value='rigid';refresh();parts.value=id;detail();
+    }}));
   action('scan',()=>dispatch({op:'structure.analyze'}));action('load',()=>file.click());
   file.onchange=async()=>{try{if(file.files[0])await dispatch({op:'structure.import',value:JSON.parse(await file.files[0].text())});refresh();}catch(e){notify(e.message);}file.value='';};
   const vision=field('vision');vision.hidden=document.body.dataset.live!=='true';

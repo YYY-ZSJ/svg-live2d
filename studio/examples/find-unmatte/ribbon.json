@@ -1,0 +1,23 @@
+{
+  "paint":[
+    {"id":"hem","attrs":{"fill":"#a6acaa"}},
+    {"id":"hem","unmatte":"#f5efe1"},
+    {"id":"red","attrs":{"d":"M184 119L185 120H231L232 119V163L208 148L184 163Z"}},
+    {"id":"turn","attrs":{"d":"M184 119H232V127L204 136L184 143Z"}}
+  ],
+  "ops":[
+    {"op":"skin.auto","value":{"id":"tie.ribbon","target":"ribbon","render":"path"},"bounds":[184,113,48,51],"cols":6,"rows":17,"bones":["arm"]},
+    {
+      "op":"skin.brush",
+      "id":"tie.ribbon",
+      "bone":"tie",
+      "weight":1,
+      "falloff":"constant",
+      "radius":32,
+      "path":[[208,119],[208,134],[208,137],[208,140],[208,143],[208,146]],
+      "pressures":[0,0.74,0.85,0.93,0.98,1]
+    },
+    {"op":"reparent","id":"gold","parent":"sleeve","before":"cloth"},
+    {"op":"skin.set","value":{"id":"tie.gold","target":"gold","weights":{"tie":1}}}
+  ]
+}

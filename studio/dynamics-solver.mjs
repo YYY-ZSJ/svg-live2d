@@ -3,7 +3,7 @@
 export const physicsHz=120;
 const checkpointTicks=physicsHz;
 
-function transition(w,z,dt) {
+export function transition(w,z,dt) {
   const a=z*w;
   let c,s;
   if (z<1) {
@@ -18,9 +18,20 @@ function transition(w,z,dt) {
   return [c+a*s,s,-w*w*s,c-a*s];
 }
 
-function advance([x,v], q0,q1,dt, H, drag) {
+export function advance([x,v], q0,q1,dt, H, drag) {
   const rate=(q1-q0)/dt, e=x-q0+drag*rate, u=v-rate;
   return [q1-drag*rate+H[0]*e+H[1]*u,rate+H[2]*e+H[3]*u];
+}
+
+export function liveSpring(spring){
+  const w=2*Math.PI*spring.frequency,z=spring.damping;
+  const local={};
+  return (input,dt,reset=false,memory=local)=>{
+    const q=input*spring.gain;
+    if(!memory.state||reset)memory.state=[q,0];
+    else if(dt>0)memory.state=advance(memory.state,memory.previous,q,dt,transition(w,z,dt),2*z/w);
+    memory.previous=q;return memory.state[0];
+  };
 }
 
 export function springPlayhead(spring,duration,driverAt) {

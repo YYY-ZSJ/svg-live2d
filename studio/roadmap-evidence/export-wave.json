@@ -1,0 +1,414 @@
+{
+  "cancel": {
+    "before": [
+      0,
+      1,
+      1,
+      2,
+      2
+    ],
+    "after": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "method": "同页两次启动并在收到时钟后立即关闭，按启动前、启动后、关闭后、再次启动后、再次关闭后记录 iframe 个数。"
+  },
+  "fixture": "原创星岚、双声道短测试脉冲和反向循环。见 examples/ai-export-movie.md。对照基线为 6cc89b4 的整段混音与原样保留的 exportWave。",
+  "compare": "独立旧版对照逐个核对原始浮点数组和总 WAV 的 SHA-256。空白或音量为零的区间不发送 PCM，按完整采样数补零后比较。block 表示分块的双声道采样帧数，peakPcm 和 lastPcm 是最大块和末块的 PCM 字节数。",
+  "reference": [
+    {
+      "name": "short",
+      "start": 0.07,
+      "end": 0.913,
+      "block": 67,
+      "frames": 40464,
+      "chunks": 604,
+      "peakPcm": 268,
+      "lastPcm": 252,
+      "bytes": 161900,
+      "wav": "c63fde62b46ba0fe488614154058b80cd52a3cf7833a6dcbb9d58aa3f026158a",
+      "floats": "2fadbaefc58f2f9ea4c261b999bb9d6ba519a7b0dc8ea6528d6f64882652d562"
+    },
+    {
+      "name": "long",
+      "start": 0.13,
+      "end": 63.917,
+      "block": 96000,
+      "frames": 3061776,
+      "chunks": 32,
+      "peakPcm": 384000,
+      "lastPcm": 343104,
+      "bytes": 12247148,
+      "wav": "28f75312180960275e414cca58e53c8403dcc8dcbb1b442078bfefa0f16eb34b",
+      "floats": "8ee6c9c05b48ab744374f41a4fd5d132bc042797a6ddbd8d2dfe1357363d6527"
+    },
+    {
+      "name": "full",
+      "start": 0,
+      "end": 65,
+      "block": 96000,
+      "frames": 3120000,
+      "chunks": 33,
+      "peakPcm": 384000,
+      "lastPcm": 192000,
+      "bytes": 12480044,
+      "wav": "ffe24220eac7492dd459658afad5ba580c8e53f62d5968fcbd5581c369bf430c",
+      "floats": "a986b7646300db16879250f9ef448799484464a4629ef418d1ecdd30ba89db34"
+    },
+    {
+      "name": "fades",
+      "start": 0.2000000001,
+      "end": 8.113234,
+      "block": 255,
+      "frames": 379835,
+      "chunks": 1490,
+      "peakPcm": 1020,
+      "lastPcm": 560,
+      "bytes": 1519384,
+      "wav": "f19071dad83daddb9ce400a8db068485568859756461cb15196acb4c70202735",
+      "floats": "60199422332975b43ffa5c2209b353ded6f2092cb80258d1a5bddd4a4561abee"
+    },
+    {
+      "name": "tail",
+      "start": 0.50001,
+      "end": 0.5000303,
+      "block": 1,
+      "frames": 1,
+      "chunks": 1,
+      "peakPcm": 4,
+      "lastPcm": 4,
+      "bytes": 48,
+      "wav": "ba80b0d9671920cd87e5b7cfb6853489efd1e380d7659b07125b1bffa12b2c9f",
+      "floats": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    {
+      "name": "silent",
+      "start": 0.09,
+      "end": 9.07023,
+      "block": 128,
+      "frames": 431051,
+      "chunks": 0,
+      "peakPcm": 0,
+      "lastPcm": 0,
+      "bytes": 1724248,
+      "wav": "f16ce85a19a4bc18ef1c50a87088df748dc31fa62e906d2ebfc493c413365243",
+      "floats": "b0d39d530ab587c546c36610d48252c725b80905ca9349caaec452c6d25a41e7"
+    },
+    {
+      "name": "muted",
+      "start": 0.55,
+      "end": 2.55567,
+      "block": 13,
+      "frames": 96272,
+      "chunks": 0,
+      "peakPcm": 0,
+      "lastPcm": 0,
+      "bytes": 385132,
+      "wav": "e22db3e3d40ed78a415dc67e12bebf39e68b6ae949c838af5d938eb3bf78a03e",
+      "floats": "890f2dccbccb421cd07a4d425061bb3e4a8f091b282f521133042101737c3773"
+    }
+  ],
+  "cliWav": [
+    {
+      "name": "long",
+      "start": 0.13,
+      "end": 63.917,
+      "frames": 3061776,
+      "hash": "28f75312180960275e414cca58e53c8403dcc8dcbb1b442078bfefa0f16eb34b",
+      "fileBytes": 12247148,
+      "progress": {
+        "phase": "done",
+        "frame": 0,
+        "frames": 0,
+        "percent": 100,
+        "elapsedMs": 9220
+      },
+      "seconds": 11.129
+    },
+    {
+      "name": "tail",
+      "start": 0.50001,
+      "end": 0.5000303,
+      "frames": 1,
+      "hash": "ba80b0d9671920cd87e5b7cfb6853489efd1e380d7659b07125b1bffa12b2c9f",
+      "fileBytes": 48,
+      "progress": {
+        "phase": "done",
+        "frame": 0,
+        "frames": 0,
+        "percent": 100,
+        "elapsedMs": 8016
+      },
+      "seconds": 11.247
+    },
+    {
+      "name": "silent",
+      "start": 0.07,
+      "end": 0.913,
+      "frames": 40464,
+      "hash": "f65126ddf0ce3449efb36dfbfcc0f242567271d5236c28cdb84f0d97e9c52d0f",
+      "fileBytes": 161900,
+      "progress": {
+        "phase": "done",
+        "frame": 0,
+        "frames": 0,
+        "percent": 100,
+        "elapsedMs": 6783
+      },
+      "seconds": 8.767
+    }
+  ],
+  "silence": "同一输入使用整段静音 WAV 或 FFmpeg anullsrc 并按样本截尾。数组为 ffprobe 读取的 H.264 和 AAC 两条流时长，单位 1/48000 秒。六组输入的最终 MP4 逐字节一致。",
+  "probe": [
+    {
+      "n": 1,
+      "fps": 12,
+      "ticks": 1,
+      "file": [
+        1,
+        1
+      ],
+      "virtual": [
+        1,
+        1
+      ],
+      "same": true
+    },
+    {
+      "n": 1,
+      "fps": 12,
+      "ticks": 3,
+      "file": [
+        3,
+        3
+      ],
+      "virtual": [
+        3,
+        3
+      ],
+      "same": true
+    },
+    {
+      "n": 1,
+      "fps": 12,
+      "ticks": 480,
+      "file": [
+        480,
+        480
+      ],
+      "virtual": [
+        480,
+        480
+      ],
+      "same": true
+    },
+    {
+      "n": 11,
+      "fps": 11.97,
+      "ticks": 40464,
+      "file": [
+        40464,
+        40464
+      ],
+      "virtual": [
+        40464,
+        40464
+      ],
+      "same": true
+    },
+    {
+      "n": 7,
+      "fps": 9.5,
+      "ticks": 30645,
+      "file": [
+        30645,
+        30645
+      ],
+      "virtual": [
+        30645,
+        30645
+      ],
+      "same": true
+    },
+    {
+      "n": 25,
+      "fps": 12,
+      "ticks": 96001,
+      "file": [
+        96001,
+        96001
+      ],
+      "virtual": [
+        96001,
+        96001
+      ],
+      "same": true
+    }
+  ],
+  "cliMovie": "显式读取短时占用重试的进度文件，记录阶段和更新次数。两个 CLI 导出均与之前的整段混音版本对比最终 MP4、解码 RGBA 和 PCM。三者相同。",
+  "clips": [
+    {
+      "name": "first",
+      "cmd": [
+        "node",
+        "../../../../studio/cli.mjs",
+        "export-media",
+        "actor.json",
+        "first.mp4",
+        "--start",
+        "0.07",
+        "--end",
+        "0.913",
+        "--width",
+        "175",
+        "--height",
+        "143",
+        "--fps",
+        "11.97",
+        "--supersample",
+        "2",
+        "--progress",
+        "first.json"
+      ],
+      "seconds": 19.975,
+      "elapsedMs": 17034,
+      "sha": "75feef2b66e4ce4b8b57a811b97155bb3d8315310f1df859927e5a48e8d05d64",
+      "bytes": 45867,
+      "updates": 17,
+      "stages": [
+        "loading",
+        "audio",
+        "render",
+        "encode",
+        "publish",
+        "done"
+      ],
+      "pngFrames": 0,
+      "temporary": [
+        ".html",
+        ".json",
+        ".mp4",
+        ".wav"
+      ],
+      "audioBytes": 161900,
+      "progress": {
+        "phase": "done",
+        "frame": 11,
+        "frames": 11,
+        "percent": 100,
+        "elapsedMs": 17034
+      },
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 176,
+          "height": 144,
+          "time_base": "1/48000",
+          "duration_ts": 40464,
+          "duration": "0.843000",
+          "nb_frames": "11",
+          "raw": "6d1c97aa75ac5f6bbcb6bf2f0abbe251813bc5f19232f31a3700c6d7cc783b9b"
+        },
+        {
+          "codec_name": "aac",
+          "time_base": "1/48000",
+          "duration_ts": 40464,
+          "duration": "0.843000",
+          "nb_frames": "41",
+          "raw": "ccddc825353e83200ce3f2d4355e5be8d9874a8004acd31dec0f78777a2fb5c1",
+          "nonzero": true
+        }
+      ]
+    },
+    {
+      "name": "take",
+      "cmd": [
+        "node",
+        "../../../../studio/cli.mjs",
+        "export-media",
+        "actor.json",
+        "take.mp4",
+        "--start",
+        "0.13",
+        "--end",
+        "63.917",
+        "--width",
+        "480",
+        "--height",
+        "360",
+        "--fps",
+        "12",
+        "--progress",
+        "take.json"
+      ],
+      "seconds": 331.0898,
+      "elapsedMs": 327679,
+      "sha": "da4d6841c2bd3f8a1e0259a8cd03ebca652a576c75bdb0d9af69c4684a2305c4",
+      "bytes": 7247108,
+      "updates": 654,
+      "stages": [
+        "loading",
+        "audio",
+        "render",
+        "encode",
+        "done"
+      ],
+      "pngFrames": 0,
+      "temporary": [
+        ".html",
+        ".json",
+        ".mp4",
+        ".wav"
+      ],
+      "audioBytes": 12247148,
+      "progress": {
+        "phase": "done",
+        "frame": 766,
+        "frames": 766,
+        "percent": 100,
+        "elapsedMs": 327679
+      },
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 480,
+          "height": 360,
+          "time_base": "1/48000",
+          "duration_ts": 3061776,
+          "duration": "63.787000",
+          "nb_frames": "766",
+          "raw": "905c2f9678a1b7934f235199a81537936e571c14442ac408a5c2bc771d4c198c"
+        },
+        {
+          "codec_name": "aac",
+          "time_base": "1/48000",
+          "duration_ts": 3061776,
+          "duration": "63.787000",
+          "nb_frames": "2992",
+          "raw": "48f39ee59452252a29abe592344276f834ab793d562af1925190558cb0d94ab5",
+          "nonzero": true
+        }
+      ]
+    }
+  ],
+  "held": {
+    "scope": "另测 72 帧 2× 透明遮罩与持续持帧，6cc89b4 持帧截图复用对照旧版 ZIP。源 RGBA、源 WAV、解码 RGBA、解码双声道 PCM、最终 MP4 同字节。",
+    "options": {
+      "format": "mp4",
+      "start": 0,
+      "end": 5.966,
+      "width": 456,
+      "height": 342,
+      "fps": 12,
+      "supersample": 2
+    },
+    "frames": 72,
+    "sha": "36f6c5911a41547061cf24516d8072b281bbfdaa5abdcbef0ef26f26280cf211",
+    "baselineSeconds": 70.4426,
+    "streamSeconds": 35.7056
+  },
+  "limits": "时长和更新数仅记录本机单轮结果。每块工作缓冲区为 2 × 96,000 个浮点数和 384,000 字节 PCM，另有源工程、原声、传输、浏览器和编码器开销。有声长片仍需临时 WAV。传统浏览器单独生成 Blob 与分场总线仍需额外内存。"
+}

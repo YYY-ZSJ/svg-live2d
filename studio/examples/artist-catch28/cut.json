@@ -1,0 +1,57 @@
+{
+  "revision": 1,
+  "ops": [
+    {"op":"reorder","id":"feather","before":"path3097"},
+    {"op":"reorder","id":"chestInk","before":"path3093"},
+    {"op":"reorder","id":"chestFill","before":"path3093"},
+    {"op":"reorder","id":"path3087","before":"chestInk"},
+    {"op":"reorder","id":"path3123","before":"path3093"},
+    {"op":"reorder","id":"path3121","before":"path3093"},
+    {"op":"reorder","id":"path3117"},
+    {"op":"reorder","id":"path3111"},
+    {"op":"reorder","id":"path3113"},
+    {"op":"reorder","id":"path3115"},
+    {
+      "op": "create",
+      "tag": "path",
+      "parent": "layer1",
+      "before": "path3139",
+      "id": "goldMask",
+      "attrs": {
+        "d": "M268.65 398.22 C254.65 371.22 265.65 339.22 279.65 339.22 C296.65 339.22 310.65 379.22 301.65 398.22 Q284.65 395.22 268.65 398.22Z M317.65 404.22 C299.65 358.22 323.65 316.22 353.65 322.22 C387.65 327.22 391.65 373.22 378.65 390.22 Q356.65 409.22 317.65 404.22Z",
+        "fill": "url(#linearGradient3955)"
+      }
+    },
+    {
+      "op": "create",
+      "tag": "path",
+      "parent": "layer1",
+      "before": "path3139",
+      "id": "rimL",
+      "attrs": {
+        "d": "M266 290 C253 269 254 228 273 230 C290 231 299 258 292 289 Q280 286 266 290Z",
+        "transform": "translate(6.6510695 111.2196)",
+        "fill": "#100e15",
+        "stroke": "none"
+      }
+    },
+    {
+      "op": "create",
+      "tag": "path",
+      "parent": "layer1",
+      "before": "path3139",
+      "id": "rimR",
+      "attrs": {
+        "d": "M316 295 C292 242 327 193 361 222 C378 236 379 265 375 269 Q342 313 316 295Z",
+        "transform": "translate(6.6510695 111.2196)",
+        "fill": "#100e15",
+        "stroke": "none"
+      }
+    }
+  ],
+  "separate": [
+    {"id":"path3085","newId":"feather","contour":0},
+    {"id":"path3093","newId":"chestInk","segments":[21,31],"join":[428,445,281,448],"back":[230,235,415,246],"space":"svg"},
+    {"id":"path3133","newId":"chestFill","segments":[17,28],"join":[421,441,281,442],"back":[236,247,412,256],"space":"svg"}
+  ]
+}

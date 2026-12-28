@@ -1,5 +1,7 @@
 # 花袖补全为什么被拒绝
 
+以下保留源坐标测量时的历史拒判。当前版本按网格精度核对，同一窗口确认曲段后通过静止全幅及运动检查。缩窄上下范围各 1.3 个后件单位后，第 67 列第 0 行仍会报告描边越界。[当前验收与命令](../sobek-flower/README.md) · [两种范围的面板检查](../sobek-flower/localized-span/diagnosis.json)
+
 Sobek 左侧花袖的同源三次曲线候选在采样窗顶边改变了一点**原路径的描边**。首个冲突是第 70 列、第 0 行，源路径 `path3336` 的局部坐标为 (179.3278, 416.5511)。默认姿态中，前件在这里的覆盖为 255/255。因为新增描边已碰到测量窗口边缘，现有采样不能证明变化止于哪个位置。此前笼统的“覆盖或显露证据不足”现在可以在画布上核对。[判定和实测](result.json)
 
 ![在完整角色上定位衣料采样点](sobek-contact-on-stage.png)
@@ -24,7 +26,7 @@ Sobek 左侧花袖的同源三次曲线候选在采样窗顶边改变了一点**
 
 ```powershell
 node --test studio/test_exposure_contour.mjs
-python studio/verify_cloth_contact_points.py studio/examples/exposure-evidence/cloth/contact-diagnosis
-python studio/verify_cloth_studies.py studio/examples/exposure-evidence/cloth/contact-diagnosis
-python studio/test_stage_history_width.py studio/examples/exposure-evidence/cloth/contact-diagnosis/stage-widths.json
+python studio/verify_cloth_contact_points.py ./花袖接触复测
+python studio/verify_cloth_studies.py ./花袖条件复测
+python studio/test_stage_history_width.py ./花袖舞台宽度.json
 ```

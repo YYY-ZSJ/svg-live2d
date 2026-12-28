@@ -49,7 +49,7 @@ export function replayTimeline(m,spec) {
 export async function replayTake(original,spec,progress=()=>{}) {
   spec=structuredClone(spec);
   const copy=replaySession(original,spec),{model}=copy,{times,events}=replayTimeline(model,spec);
-  const views=spec.views??[{id:'full',view:model.view}],images=sequenceZip();
+  const views=spec.views??[{id:'full'}],images=sequenceZip();
   if(!Array.isArray(views)||!views.length||views.some(v=>typeof v?.id!=='string'||!v.id.trim())||new Set(views.map(v=>v.id)).size!==views.length)throw Error('回放视窗需要不同的名称');
   if(views.length*times.length+3>65535)throw Error('回放超过普通 ZIP 条目上限，请分段');
   const inspected=(spec.inspect??[]).map(id=>copy.session.inspect(id));
@@ -57,7 +57,7 @@ export async function replayTake(original,spec,progress=()=>{}) {
     browser:{userAgent:navigator.userAgent,devicePixelRatio:window.devicePixelRatio},inspect:inspected,events,views:[]};
   let completed=0;
   for(const [j,region] of views.entries()){
-    const frame=await openExportFrame(model,{...region,readPixels:true});
+    const frame=await openExportFrame(model,{...region,clipView:region.view!=null,readPixels:true});
     try{
       const v={id:region.id,view:frame.view,width:frame.width,height:frame.height,frames:[]};report.views.push(v);
       for(const [i,time] of times.entries()){

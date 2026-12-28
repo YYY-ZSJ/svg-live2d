@@ -1,0 +1,30 @@
+[
+  {
+    "edited": false,
+    "comparisons": 726,
+    "maxVsStudio": 2.47947353670952E-06,
+    "maxVsOriginal": 2.0540119294309989E-07,
+    "peak": {
+      "name": "swing",
+      "skin": "default",
+      "t": 0.4083333333333333,
+      "k": 6,
+      "studio": 96.58146279526387,
+      "official": 96.58146031579034
+    }
+  },
+  {
+    "edited": true,
+    "comparisons": 726,
+    "maxVsStudio": 2.47947353670952E-06,
+    "maxVsOriginal": 8.44959679520366,
+    "peak": {
+      "name": "swing",
+      "skin": "default",
+      "t": 0.4083333333333333,
+      "k": 6,
+      "studio": 96.58146279526387,
+      "official": 96.58146031579034
+    }
+  }
+]

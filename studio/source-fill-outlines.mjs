@@ -47,7 +47,7 @@ export async function sourceFillOutlines(svg,fore,traces,full,front,grid,{boxInS
     let without;
     for(const [subpath,segments] of fragments.entries()){
       // SVG filling implicitly closes each subpath, including subpaths without an explicit Z.
-      const ring=segments.at(-1).type==='Z'?segments:[...segments,{type:'Z',command:'Z'}];
+      const ring=segments.at(-1).type==='Z'?segments:[...segments,{type:'Z',command:'Z',end:segments[0].end}];
       let points;
       try{points=flatten(svg,n,ring,grid).points;}catch(e){withheld.push({id:n.id,subpath,reason:e.message});continue;}
       if(points.length<3)continue;

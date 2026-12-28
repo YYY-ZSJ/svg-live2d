@@ -1,0 +1,1 @@
+{"keys":{"params":{"spread":[[2.04,11,[0.3333333,0,0.6666667,0.8863636]]]}},"expect":[{"at":1.4,"values":{"spread":0}},{"at":2.04,"values":{"spread":11}},{"at":2.6,"values":{"spread":0}}]}

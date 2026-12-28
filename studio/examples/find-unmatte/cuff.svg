@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="218" viewBox="0 0 340 218">
+  <g id="sleeve" transform="translate(19 16)">
+    <g id="ribbon">
+      <path id="red" fill="#d84738" d="M184 79H232V163L208 148L184 163Z"/>
+      <path id="turn" fill="#9e2933" d="M184 95H232V127L204 136L184 143Z"/>
+      <path id="gold" fill="#ffd690" d="M190 144L208 133L226 144V147L208 136L190 147Z"/>
+    </g>
+    <g id="cloth">
+      <path id="lining" fill="#143448" d="M45 115Q24 96 31 56L34 41C93 69 207 32 261 58Q277 82 261 115Z"/>
+      <path id="silk" fill="#2c6474" d="M38 47C96 73 212 39 256 61Q268 82 256 106H44Q31 78 38 47Z"/>
+      <path id="shade" fill="#1c4d61" d="M48 104C82 102 96 80 132 78L107 97C153 81 155 68 211 70L173 83Q224 76 251 98L249 106H48Z"/>
+      <path id="light" fill="#4a8992" d="M65 59Q102 65 154 58C132 61 108 76 65 59ZM174 57Q217 49 239 59Q207 55 189 62Z"/>
+      <path id="braid" fill="#eab461" d="M41 101H258V105H42ZM40 51Q97 69 157 58Q95 76 40 54Z"/>
+      <path id="hem" transform="translate(5 0) scale(.8 1)" fill="#a6acaa" d="M50 115H320V119H50Z"/>
+      <path id="strap" fill="#143448" d="M83 53L108 53C122 75 105 97 119 122L98 124Q82 89 83 53Z"/>
+      <path id="clasp" fill="#eab461" d="M87 55H104Q111 70 108 88L124 101L109 121H99L81 102L94 88Z"/>
+      <path id="jewel" fill="#ac3935" d="M102 87L118 101L104 116L87 102Z"/>
+      <path id="gleam" fill="#ffe2ab" d="M102 92L112 101L103 111L94 102ZM94 60H100L102 83H98Z"/>
+      <path id="fold" fill="#0e3547" d="M239 53L261 57C276 81 268 107 261 115H238C248 95 248 68 239 53Z"/>
+      <path id="facing" fill="#dea54e" d="M245 55L255 57Q271 81 256 114H246Q260 86 245 55Z"/>
+      <path id="stitch" fill="#ffe0a1" d="M250 59C260 74 261 93 252 109L253 102C258 83 252 69 250 59Z"/>
+    </g>
+  </g>
+</svg>

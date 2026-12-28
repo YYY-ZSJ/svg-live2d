@@ -1,0 +1,28 @@
+{
+  "title": "心跳接力",
+  "direction": "角色跑着冲进镜头，急停，身体差点没站稳，手里的长物还在晃。它确认站稳，换手接稳，得意地朝观众一挥，再迈出画面。",
+  "source": {"title":"Cartoon Robot","by":"Sirrob01","page":"https://openclipart.org/detail/170101/cartoon-robot","url":"https://openclipart.org/download/170101","license":"https://openclipart.org/share","sha256":"96bc2de01037ec265044b4299bb990104ab0fec05d2b9faafe87e9206085f6d2"},
+  "intervention": "首次接手。AI 从六张公开原稿试选、分件、补画、定点、编舞、看片和返修。无人工定点或改稿。",
+  "project": {"seconds":10,"fps":30,"revision":3,"history":3,"bones":21,"skins":24,"ik":4,"pins":2,"propertyTracks":34,"propertyKeys":1521,"sha256":"fb3265b6354ae57a59dbe99dbe1750345dc1bfce6b202aba59d4ac65ea2d8561"},
+  "movie": {"size":[1920,1080],"supersample":2,"decodedFrames":300,"videoStreams":1,"audioStreams":0,"seconds":[1.7,2.4,4.9,6.9],"coverAt":6.5,"studioMp4Sha256":"33360a933227442568a974eff073a943fbe211d7597b82d1295d6dfaaf704966","videoPayloadSha256":"5d8f71dcd8acb9412ac016e436b729e44c447e40aad7836eb2283ae7c55531c9","mutedMp4Sha256":"8f5cc271ff9c4e06b91fea033e1704f9f51b5b6921f9a90ec0b4c169fb26ff76"},
+  "observed": {"times":301,"stanceWindows":18,"soleChecks":395,"soleDrift":0,"gripSamples":311,"gripErrorBelow":0.000129,"ikErrorBelow":2e-13,"editorVsPlayerBoneDelta":0,"redoAt":6.9,"openLidScale":1,"closedLidScale":0.001,"originalVsRebuilt":"工程一致。不同工作区的运行库封装有变化，同类离线页逐帧序列化 SVG 后各 301 刻完全一致。"},
+  "counterexample": {"originalTake1Sha256":"ede44b3aec20c026189d0b1bfed4cafb6788f38ad6c26e01c627f39bd9e810ce","frames":[158,159,160,161],"layer":"baton","eyes":["path4171","path4173"],"initialCrownEyeCenterMin":18.47,"revisedCrownEyeCenterMin":66.49,"scope":"原首稿和成片的杖头与眼心几何距离，四舍五入。occlusion.json 只在成片副本补早期杖姿，眼皮仍按新版。"},
+  "units": ["utf8Bytes","o200k_base"],
+  "visit": {"calls":53,"failed":2,"kinds":{"help":6,"see":17,"find":7,"do":14,"sample":1,"pack":6,"export-media":2},"command":[6776,2151],"payload":[73295,37412],"generatedPayload":[58837,32610],"reply":[19353,7711],"total":[99424,47274]},
+  "replay": {"calls":3,"failed":0,"kinds":{"do":3},"command":[364,94],"payload":[11627,5749],"generatedPayload":[8552,4736],"reply":[318,97],"total":[12309,5940]},
+  "trialErrors": ["see.width 未识别，改用 region 或默认尺寸","see.times 超过 8 刻，拆成分段校样"],
+  "sourceScripts": {"play/assemble.py":{"versions":3,"last":[3412,1079],"allVersions":[8577,2725],"newLines":[3598,1149]},"play/acting.mjs":{"versions":5,"last":[6120,2695],"allVersions":[30346,13372],"newLines":[8417,3745]},"play/stadium.svg":{"versions":3,"last":[7899,3482],"allVersions":[23531,10394],"newLines":[8130,3574]},"recipe/verify.py":{"versions":1,"last":[2733,881],"allVersions":[2733,881],"newLines":[2732,880]},"log/":{"versions":8,"last":null,"allVersions":[12708,4025],"newLines":[7875,2456]}},
+  "scope": "每次 Studio CLI 的命令、另传请求文件与回执均单计，generatedPayload 包含在 payload 内。脚本和舞台 SVG 独列。图像、网页、素材、文档、包装工具、对话与模型内部用量不在 CLI 数字中。复跑只计重建工程的三次 do。",
+  "revised": {
+    "workflow": "五组节拍，修改眨眼后再独立调两次抬脚。project 与 movie 保留上方首次成片记录。",
+    "project": {"revision":5,"history":5,"tracks":34,"keys":1521,"sha256":"3efa215f7dc1e9abb1cd9e9d471336558c4a153bba7b5acbfcf3a2f62413561f"},
+    "movie": {"width":1920,"height":1080,"fps":30,"decodedFrames":300,"supersample":2,"audioStreams":0,"studioMp4Sha256":"9108215968fc26a35ea265d69bc4b686887b2f89b9101b31f63a18476365c642","videoPayloadSha256":"eb51950c0ef2ae3ff10a46c6f1a9e9f054a19f7d7eeef78da70a23bc5c1b9f4b","mutedMp4Sha256":"7f00f07f74d262cde6a3c8844fea1093eb17db6b4345fbae5dc530d9bd1e1e48"},
+    "strides": {"groups":5,"directRows":[663,439],"full":[8552,4736],"compact":[6329,3314],"withoutWhitespace":[6260,3286],"exceptions":[["footB",47],["handA",288,292],["beat",110,120,130,140,150,160]],"byteIdenticalBeforeAndAfterPatches":true},
+    "early": {"calls":3,"command":[416,108],"payload":[9405,4327],"reply":[318,97],"total":[10139,4532]},
+    "fiveStepsIncludingEarly": {"calls":5,"command":[754,195],"payload":[9591,4391],"reply":[490,151],"total":[10835,4737]},
+    "support": {"fps":120,"times":1201,"samplesPerPath":4096,"paths":["path4259","path4366"],"restAtFrame":120,"soleY":[448.636736,448.646730],"tolerance":0.05,"visibleWorst":[238.25,0.21050],"outsideWorst":[0,2.12213],"failedSamples":[8,0],"contactSamples":1526,"contactDrift":0},
+    "reopened": {"undo":3,"redo":3,"at":6.9,"boneDelta":0,"ikErrorBelow":2e-13,"gripErrorBelow":0.000129,"auditFrames":301,"findings":0},
+    "cache": {"coldWrites":300,"hits":289,"writes":11,"invalid":0,"changedSvgFrames":[0,1,2,3,237,238,239,240,241,242,243],"unchangedPng":293,"changedPngFrames":[237,238,239,240,241,242,243],"wallSeconds":[151.59,12.21],"scope":"同机、同版本、同尺寸完整编码，两次实测。逐字节比对编码前 PNG。"},
+    "occlusionExercise": {"pixels":[960,540],"peakContributionLoss":[[159,0.934263],[160,0.985641]],"noReference":[161],"scope":"仅在新版配方副本放入四帧旧杖姿，保留新版眼皮。"}
+  }
+}

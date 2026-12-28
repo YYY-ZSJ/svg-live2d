@@ -1,0 +1,8 @@
+{
+  "source": "first.scene.json",
+  "edits": [
+    {"shot":1, "caption":0, "text":"我在这里。"},
+    {"shot":1, "cue":0, "volume":0.21}
+  ],
+  "focus":{"shot":1,"caption":0}
+}

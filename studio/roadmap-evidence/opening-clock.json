@@ -1,0 +1,296 @@
+{
+  "scope": "公开琥珀，每页新建离线 Chrome，1140×830，设备比例 1，允许硬件加速。记录前 1.3 秒的刷新回调读数，不等同于实显独立帧数。时间受本机负载影响。",
+  "lookSeconds": [
+    0.468,
+    0.612
+  ],
+  "maxStepOrder": [
+    "seconds",
+    "from",
+    "to"
+  ],
+  "recipe": {
+    "source.json": "0509a57d67e3ea89dafa4598a2e61c40ce2d5e6f21e0362b354fe66a7306a8b1",
+    "script.json": "175eb7e91dad18ec8ee6f87ea0a0489c1adce93498e8293ac2f443b55f90ae16",
+    "amber.svgrig.json": "136a4f9882922e9ffa80c28f63c5f279a4111a2ab3b27c9309c5be5609e26455",
+    "amber.motion.json": "6c854e8b816de9de286ea9610ee40ee5f01a8083513216e06c52170fb516d530"
+  },
+  "before": {
+    "commit": "d8803116c8c0f43f5134de20b157834ac1bce949",
+    "clock": {
+      "one": {
+        "options": {
+          "start": 0.49,
+          "end": 0.5066666666666667,
+          "fps": 60
+        },
+        "samples": [
+          0.49,
+          0.5066666666666667
+        ],
+        "error": "主轴时钟无法区分相邻帧，请缩短起始时间或调整 fps"
+      },
+      "tail": {
+        "options": {
+          "start": 0.5066666666666667,
+          "end": 0.5233541666666668,
+          "fps": 60
+        },
+        "samples": [
+          0.5066666666666667,
+          0.5233333333333334
+        ],
+        "count": 2,
+        "ticks": 801
+      },
+      "subTick": {
+        "options": {
+          "start": 0,
+          "end": 1.0000000000000002,
+          "fps": 1
+        },
+        "samples": [
+          0
+        ],
+        "count": 1,
+        "ticks": 48000
+      },
+      "highRate": {
+        "options": {
+          "start": 600.125,
+          "end": 600.1250208333333,
+          "fps": 48000
+        },
+        "samples": [
+          600.125,
+          600.1250208333333
+        ],
+        "error": "主轴时钟无法区分相邻帧，请缩短起始时间或调整 fps"
+      }
+    },
+    "opening": [
+      {
+        "page": "watch.html",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 891.7,
+        "firstAdvanceMs": 1117.4,
+        "firstContentPresentedMs": 860,
+        "maxStep": [
+          0.407,
+          0.227,
+          0.634
+        ],
+        "lookSamples": 0
+      },
+      {
+        "page": "release.html",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 615.9,
+        "firstAdvanceMs": 723,
+        "firstContentPresentedMs": 1312,
+        "maxStep": [
+          0.613,
+          0.0848,
+          0.6978
+        ],
+        "lookSamples": 0
+      },
+      {
+        "page": "resume.html",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 1235.6,
+        "firstAdvanceMs": 1586.5,
+        "firstContentPresentedMs": 880,
+        "maxStep": [
+          0.279,
+          0.182,
+          0.461
+        ],
+        "lookSamples": 3
+      },
+      {
+        "page": "release.html?clean=1",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 422.1,
+        "firstAdvanceMs": 510.4,
+        "firstContentPresentedMs": 1100,
+        "maxStep": [
+          0.6069,
+          0.0687,
+          0.6756
+        ],
+        "lookSamples": 0
+      },
+      {
+        "page": "release.html?time=.125&autoplay=1",
+        "chrome": "159.0.8154.113",
+        "start": 0.125,
+        "firstSampleMs": 633,
+        "firstAdvanceMs": 701.6,
+        "firstContentPresentedMs": 1248,
+        "maxStep": [
+          0.5462,
+          0.1953,
+          0.7415
+        ],
+        "lookSamples": 0
+      }
+    ]
+  },
+  "after": {
+    "commit": "df84f55d00f0cf5adc4672a66f8d16163b685953",
+    "clock": {
+      "one": {
+        "options": {
+          "start": 0.49,
+          "end": 0.5066666666666667,
+          "fps": 60
+        },
+        "samples": [
+          0.49
+        ],
+        "count": 1,
+        "ticks": 800
+      },
+      "tail": {
+        "options": {
+          "start": 0.5066666666666667,
+          "end": 0.5233541666666668,
+          "fps": 60
+        },
+        "samples": [
+          0.5066666666666667,
+          0.5233333333333334
+        ],
+        "count": 2,
+        "ticks": 801
+      },
+      "subTick": {
+        "options": {
+          "start": 0,
+          "end": 1.0000000000000002,
+          "fps": 1
+        },
+        "samples": [
+          0,
+          1
+        ],
+        "error": "MP4 帧率或尾帧超出 48000 Hz 时钟精度，请调整 fps、start 或 end"
+      },
+      "highRate": {
+        "options": {
+          "start": 600.125,
+          "end": 600.1250208333333,
+          "fps": 48000
+        },
+        "samples": [
+          600.125
+        ],
+        "count": 1,
+        "ticks": 1
+      }
+    },
+    "opening": [
+      {
+        "page": "watch.html",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 685,
+        "firstAdvanceMs": 1490.7,
+        "firstContentPresentedMs": 1468,
+        "maxStep": [
+          0.012,
+          0.036,
+          0.048
+        ],
+        "lookSamples": 24
+      },
+      {
+        "page": "release.html",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 580.5,
+        "firstAdvanceMs": 1254.4,
+        "firstContentPresentedMs": 1224,
+        "maxStep": [
+          0.0296,
+          0.3038,
+          0.3334
+        ],
+        "lookSamples": 23
+      },
+      {
+        "page": "resume.html",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 1230,
+        "firstAdvanceMs": 1854.5,
+        "firstContentPresentedMs": 1824,
+        "maxStep": [
+          0.085,
+          0.018,
+          0.103
+        ],
+        "lookSamples": 17
+      },
+      {
+        "page": "release.html?clean=1",
+        "chrome": "159.0.8154.113",
+        "start": 0,
+        "firstSampleMs": 415.4,
+        "firstAdvanceMs": 927.9,
+        "firstContentPresentedMs": 900,
+        "maxStep": [
+          0.0364,
+          0.1634,
+          0.1998
+        ],
+        "lookSamples": 23
+      },
+      {
+        "page": "release.html?time=.125&autoplay=1",
+        "chrome": "159.0.8154.113",
+        "start": 0.125,
+        "firstSampleMs": 433.4,
+        "firstAdvanceMs": 1081.4,
+        "firstContentPresentedMs": 1060,
+        "maxStep": [
+          0.0304,
+          0.8286,
+          0.859
+        ],
+        "lookSamples": 24
+      }
+    ]
+  },
+  "delivery": {
+    "rebuilt": {
+      "amber.svgrig.json": "136a4f9882922e9ffa80c28f63c5f279a4111a2ab3b27c9309c5be5609e26455",
+      "amber.motion.json": "6c854e8b816de9de286ea9610ee40ee5f01a8083513216e06c52170fb516d530",
+      "edit.html": "b9a9a0b3d46d3391b9f7bebd05f963567e0fae1077a3648d9a662d21cb2f9169",
+      "watch.html": "3ad5472a0b7b0e8985780b84e50391cbca96f62aba1174e4cd9499fbe9a6c4da",
+      "release.html": "fa8a92dd5f61c46c1d8dd75d803214e82143440cf988c61b21bfbb5c6000a982"
+    },
+    "movieSha256": "b1da1d24b4b9a630fa39decbcd25bca99a88ff149a660e681cb8943d729bcc6f",
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1200,
+        "height": 1170,
+        "avg_frame_rate": "60/1",
+        "duration": "7.600000",
+        "nb_read_frames": "456"
+      },
+      {
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "duration": "7.600000",
+        "nb_read_frames": "357"
+      }
+    ]
+  }
+}

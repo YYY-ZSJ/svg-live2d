@@ -1,0 +1,28 @@
+{
+  "skeleton":{"spine":"4.2.121"},
+  "bones":[
+    {"name":"root","x":3,"y":12,"rotation":9,"scaleX":1.2,"scaleY":0.8,"shearY":8},
+    {"name":"handle","parent":"root","length":31,"x":85,"y":14,"rotation":37,"scaleX":0.86,"scaleY":1.38,"shearY":5},
+    {"name":"world","parent":"root","x":54,"y":10,"rotation":-11,"length":23,"scaleX":1.2,"scaleY":0.97,"shearY":7},
+    {"name":"add","parent":"root","x":54,"y":10,"rotation":-11,"length":23,"scaleX":1.2,"scaleY":0.97,"shearY":7},
+    {"name":"local","parent":"root","x":54,"y":10,"rotation":-11,"length":23,"scaleX":1.2,"scaleY":0.97,"shearY":7},
+    {"name":"stack","parent":"root","x":54,"y":10,"rotation":-11,"length":23,"scaleX":1.2,"scaleY":0.97,"shearY":7},
+    {"name":"ear","parent":"root","x":18,"y":43,"rotation":19,"length":15,"shearY":-8,"scaleX":0.9}
+  ],
+  "skins":[],
+  "transform":[
+    {"name":"world","bones":["world","ear"],"target":"handle","order":0,"relative":false,"local":false,"x":3,"y":-6,"rotation":15,"scaleX":0.25,"scaleY":0.1,"shearY":-3,"mixRotate":0.53,"mixX":0.47,"mixY":-0.29,"mixScaleX":0.28,"mixScaleY":0.32,"mixShearY":0.6},
+    {"name":"add","bones":["add"],"target":"handle","order":1,"relative":true,"local":false,"x":3,"y":-6,"rotation":15,"scaleX":0.25,"scaleY":0.1,"shearY":-3,"mixRotate":0.53,"mixX":0.47,"mixY":-0.29,"mixScaleX":0.28,"mixScaleY":0.32,"mixShearY":0.6},
+    {"name":"local","bones":["local"],"target":"handle","order":2,"relative":false,"local":true,"x":3,"y":-6,"rotation":15,"scaleX":0.25,"scaleY":0.1,"shearY":-3,"mixRotate":0.53,"mixX":0.47,"mixY":-0.29,"mixScaleX":0.28,"mixScaleY":0.32,"mixShearY":0.6},
+    {"name":"stack","bones":["stack"],"target":"handle","order":3,"relative":true,"local":true,"x":3,"y":-6,"rotation":15,"scaleX":0.25,"scaleY":0.1,"shearY":-3,"mixRotate":0.53,"mixX":0.47,"mixY":-0.29,"mixScaleX":0.28,"mixScaleY":0.32,"mixShearY":0.6}
+  ],
+  "animations":{
+    "lift":{"bones":{"handle":{"rotate":[{"value":-11},{"time":0.45,"value":17},{"time":1,"value":0}],"translate":[{},{"time":0.5,"x":11,"y":-2},{"time":1}]}}},
+    "ease":{"transform":{
+      "world":[{"mixRotate":0.6,"mixX":-0.3,"mixY":0.2,"mixScaleX":0,"mixShearY":0},{"time":0.45,"mixX":0.5,"mixScaleX":0.9,"mixScaleY":0.4,"mixShearY":0.7,"curve":"stepped"},{"time":0.8,"mixX":0.25,"mixScaleX":0.03,"mixShearY":0.15},{"time":1,"mixRotate":0.58,"mixX":-0.1,"mixScaleX":0.37}],
+      "add":[{"mixRotate":0.6,"mixX":-0.3,"mixY":0.2,"mixScaleX":0,"mixShearY":0},{"time":0.45,"mixX":0.5,"mixScaleX":0.9,"mixScaleY":0.4,"mixShearY":0.7,"curve":"stepped"},{"time":0.8,"mixX":0.25,"mixScaleX":0.03,"mixShearY":0.15},{"time":1,"mixRotate":0.58,"mixX":-0.1,"mixScaleX":0.37}],
+      "local":[{"mixRotate":0.6,"mixX":-0.3,"mixY":0.2,"mixScaleX":0,"mixShearY":0},{"time":0.45,"mixX":0.5,"mixScaleX":0.9,"mixScaleY":0.4,"mixShearY":0.7,"curve":"stepped"},{"time":0.8,"mixX":0.25,"mixScaleX":0.03,"mixShearY":0.15},{"time":1,"mixRotate":0.58,"mixX":-0.1,"mixScaleX":0.37}],
+      "stack":[{"mixRotate":0.6,"mixX":-0.3,"mixY":0.2,"mixScaleX":0,"mixShearY":0},{"time":0.45,"mixX":0.5,"mixScaleX":0.9,"mixScaleY":0.4,"mixShearY":0.7,"curve":"stepped"},{"time":0.8,"mixX":0.25,"mixScaleX":0.03,"mixShearY":0.15},{"time":1,"mixRotate":0.58,"mixX":-0.1,"mixScaleX":0.37}]
+    }}
+  }
+}

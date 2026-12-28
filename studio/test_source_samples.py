@@ -30,9 +30,12 @@ def file_sample(svg,work,points):
     return project,json.loads(out.read_bytes())
 
 
+REST_ART='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 64 64"><g transform="translate(2 2)"><rect id="paper" width="13" height="15" fill="white"/><rect id="veil" x="20" width="24" height="20" fill="red" opacity=".5"/><path id="ink" d="M32 0h10v20H32z" fill="blue" opacity=".5"/></g></svg>'
+REST_POINTS=[[4,4],[24,5],[36,5],[48,48],[54,54]]
+
+
 def run(work,browser):
-    source='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 64 64"><g transform="translate(2 2)"><rect id="paper" width="13" height="15" fill="white"/><rect id="veil" x="20" width="24" height="20" fill="red" opacity=".5"/><path id="ink" d="M32 0h10v20H32z" fill="blue" opacity=".5"/></g></svg>'
-    points=[[4,4],[24,5],[36,5],[48,48],[54,54]]
+    source,points=REST_ART,REST_POINTS
     project,result=file_sample(source,work,points)
     paper,veil,overlap,empty,outside=result['samples']
     assert (paper['target'],paper['alpha'],paper['whiteCompositeRGB'])==('paper',255,[255,255,255])

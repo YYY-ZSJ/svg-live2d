@@ -49,7 +49,7 @@ def compare_hair(browser, work, out):
     records = {}
     for name, view, size in [('full',cfg['view'],(1024,1024)),('crop',[411.5,148,27,25],(517,409))]:
         opts = {'width':size[0],'height':size[1],'view':view}
-        live = truth_page(browser,editor,size,view)
+        live = truth_page(browser,editor,size,view,camera=True)
         rows = []
         for t in [0,.5,1.5,2]:
             reference = screenshot_surface(live,t)
@@ -112,7 +112,7 @@ def character(browser, work, out, case, size, page):
     proof_panel.locator('summary').click()
     for field,n in zip(('w','h'),size):proof_panel.locator(f'[data-ex="{field}"]').fill(str(n))
     proof_panel.locator('[data-ex="preview"]').click()
-    proof=proof_panel.locator('dialog img')
+    proof=proof_panel.locator('[data-ex="proof"] img')
     proof.wait_for(state='visible')
     proof_bytes=proof.evaluate("""async img=>{await img.decode();const b=await (await fetch(img.src)).blob();
       return await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(b);});}""")

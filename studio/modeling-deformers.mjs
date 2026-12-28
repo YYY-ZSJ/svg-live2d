@@ -75,7 +75,7 @@ export function checkDeformers(rig,index,requireDrawing,checkForm) {
 }
 
 // Clamp displacement at the lattice boundary; the underlying point retains its own coordinate.
-function warpPoint([x,y],{bounds:[left,top,width,height],cols,rows},offsets){
+export function warpPoint([x,y],{bounds:[left,top,width,height],cols,rows},offsets){
   const u=Math.max(0,Math.min(cols,(x-left)*cols/width)),v=Math.max(0,Math.min(rows,(y-top)*rows/height));
   const i=Math.min(cols-1,Math.floor(u)),j=Math.min(rows-1,Math.floor(v)),s=u-i,t=v-j,a=j*(cols+1)+i;
   let dx=0,dy=0;
@@ -88,10 +88,13 @@ function warpPoint([x,y],{bounds:[left,top,width,height],cols,rows},offsets){
 export function makeDeformers(rig){
   const items=rig.deformers??[],{source,rest}=frames(items);
   const keyforms=new Map(items.map(d=>[d.id,buildKeyform(d)])),targets=new Map(items.flatMap(d=>d.targets.map(id=>[id,d.id])));
-  function solve(pose){
+  function solve(pose,stopAt){
     const poses=new Map();
     for(const [id,frame] of rest){
       const d=source.get(id),v=keyforms.get(id)(pose),undo=invert(frame),parent=poses.get(d.parent);
+      if(id===stopAt){
+        poses.set(id,{affine:undo,project:p=>at(undo,p)});continue;
+      }
       const deform=d.kind==='warp'&&v.offsets.some(p=>p[0]||p[1]);
       const posed=mul(frame,v.matrix),local=mul(posed,undo);
       const affine=!deform&&(!parent||parent.affine)?mul(parent?.affine??unit,local):null;
@@ -103,5 +106,5 @@ export function makeDeformers(rig){
     }
     return poses;
   }
-  return {targets,solve};
+  return {targets,solve,rest};
 }

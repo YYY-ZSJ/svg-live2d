@@ -1,7 +1,9 @@
 import {reparentDeformer} from './modeling-deformers.mjs';
+import {mountWarpBrush} from './modeling-warp-brush.mjs';
 
-export function mountDeformerPanel(host,{model,selected,dispatch,notify,measure,onSave}){
+export function mountDeformerPanel(host,{model,selected,dispatch,notify,measure,onSave,pause,observe,precision}){
   const section=document.createElement('details'),title=document.createElement('summary');
+  section.dataset.modelTool='deformer';section.dataset.keywords='Warp 变形笔刷 推拉 膨胀 平滑 扩边';
   title.textContent='父子旋转与弯曲变形器';section.append(title);host.append(section);
   const field=(text,tag='input',options=[])=>{
     const label=document.createElement('label'),node=document.createElement(tag);
@@ -47,6 +49,20 @@ export function mountDeformerPanel(host,{model,selected,dispatch,notify,measure,
     const before=current.keys.find(k=>k.at.join(',')===at.join(','))?.value??{},offsets=before.offsets?.map(p=>[...p])??Array.from({length:count},()=>[0,0]);
     offsets[v]=[dx.valueAsNumber,dy.valueAsNumber];await dispatch({op:'deformer.key',id:current.id,at,value:{...before,offsets}});onSave(current.id);
   });
+  const left=number('左扩格数',0),right=number('右扩格数',0),top=number('上扩格数',1),bottom=number('下扩格数',0);
+  const grow=button('扩展父格并保留各姿态',async()=>{
+    await dispatch({op:'deformer.grow',id:current.id,left:left.valueAsNumber,right:right.valueAsNumber,top:top.valueAsNumber,bottom:bottom.valueAsNumber});
+    onSave(current.id);
+  });
+  const mode=field('局部笔刷','select',[['move','按上方位移推拉'],['inflate','膨胀'],['smooth','平滑']]);
+  const cx=number('笔心 X',0),cy=number('笔心 Y',0),radius=number('软选区半径',30),strength=number('笔刷强度',.5);
+  const paint=button('应用到当前关键形',async()=>{
+    await dispatch({op:'deformer.brush',id:current.id,at:JSON.parse(key.value),center:[cx.valueAsNumber,cy.valueAsNumber],
+      radius:radius.valueAsNumber,strength:strength.valueAsNumber,mode:mode.value,delta:[dx.valueAsNumber,dy.valueAsNumber]});
+    onSave(current.id);
+  });
+  const brush=mountWarpBrush(section,{model,key,mode,radius,strength,notify,dispatch,onSave,pause,observe,precision});
+  let activeId;
   const refresh=(category,item,force=false)=>{
     section.hidden=category!=='deformer';current=item;
     if(section.hidden||!section.open)return;
@@ -55,9 +71,13 @@ export function mountDeformerPanel(host,{model,selected,dispatch,notify,measure,
     id.value=item?.id??('deformer-'+n);kind.value=item?.kind??'rotation';
     parent.replaceChildren(new Option('SVG 根空间',''),...list.filter(d=>d!==item).map(d=>new Option(d.id,d.id)));parent.value=item?.parent??'';
     axis.replaceChildren(...Object.keys(model().rig.parameters).map(p=>new Option(p,p)));
-    if(item){axis.value=item.axes[0].parameter;key.value=JSON.stringify(item.axes.map(a=>a.keys.at(-1)));}
+    if(item){
+      axis.value=item.axes[0].parameter;
+      if(activeId!==item.id||!key.value)key.value=JSON.stringify(item.axes.map(a=>a.keys.at(-1)));
+    }
+    activeId=item?.id;brush(item);
     if(item?.grid){cols.value=item.grid.cols;rows.value=item.grid.rows;}
-    create.disabled=Boolean(item);changeParent.disabled=attach.disabled=!item;edit.disabled=!item?.grid;
+    create.disabled=Boolean(item);changeParent.disabled=attach.disabled=!item;grow.disabled=paint.disabled=edit.disabled=!item?.grid;
   };
   section.ontoggle=()=>{if(section.open)refresh('deformer',current,true);};return refresh;
 }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从原画到动作 · SVG Live2D Studio</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16l14 8 14-8M2 22l14 8 14-8M2 10l14 8 14-8-14-8Z"/></svg>SVG Live2D <b>Studio</b></div>
+  <span class="local">离线作品台</span>
+</div></header>
+<main class="wrap">
+  <div class="title"><h1>从原画到动作</h1><p>看成片，比较同一帧，再动手复做。</p></div>
+  <nav id="examples" aria-label="选择作品"></nav>
+  <div class="workspace">
+    <section class="viewer" aria-label="动作对照">
+      <div class="view-head">
+        <div id="versions" role="group" aria-label="选择同帧版本">
+          <button value="start">原画</button><button value="complete">改前</button><button value="draft">改后</button>
+        </div>
+        <span id="clock"></span>
+      </div>
+      <div id="canvas"></div>
+      <div class="transport">
+        <button id="toggle" aria-label="播放"></button>
+        <input id="time" type="range" min="0" step="0.001" aria-label="预演时间">
+        <span id="seconds"></span>
+        <button id="focus" class="minor" aria-pressed="false">看局部</button>
+      </div>
+      <div id="marks" class="marks" role="group" aria-label="关键姿态"></div>
+    </section>
+    <section class="bench">
+      <div class="identity"><p id="tech"></p><span id="summary"></span></div>
+      <h2 id="title"></h2>
+      <p id="goal"></p>
+      <div class="actions">
+        <button class="primary" id="film">看成片</button>
+        <button id="detail">对照问题处</button>
+      </div>
+      <dl class="problem">
+        <dt>看到的问题</dt><dd id="issue"></dd>
+        <dt>改了哪里</dt><dd id="fix"></dd>
+        <dt>怎样复核</dt><dd id="check"></dd>
+      </dl>
+      <div class="links"><a id="editor" target="_blank" rel="noopener">打开编辑器 ↗</a><a id="project" download>下载工程</a><a id="original" download>原画 SVG</a></div>
+      <p id="credit"></p>
+    </section>
+  </div>
+  <div class="workspace follow">
+    <section id="method">
+      <h2>在本机重放</h2>
+      <div class="actions" id="tasks" role="group" aria-label="选择复做步骤">
+        <button value="query">查局部</button>
+        <button value="repair">改一处</button>
+        <button value="steps">从原画重做</button>
+      </div>
+      <p id="tip"></p>
+      <div class="command"><code id="command"></code><button id="copy">复制</button></div>
+      <div id="copyNote" role="status"></div>
+      <div class="actions">
+        <button id="run" class="primary">执行</button>
+        <button id="save" disabled>下载重放工程</button>
+        <a id="recipe" download>下载请求</a>
+      </div>
+      <div id="result" role="status"></div>
+      <pre id="reply" hidden></pre>
+      <details><summary>查看这一步的请求</summary><pre id="request"></pre></details>
+      <p>点执行即可在本页复做。命令行用户请把作品目录放在源码仓库根目录，命名为 <code>art-desk</code>。重复运行时另取输出名。</p>
+    </section>
+    <section class="cost">
+      <div class="cost-title"><h2 id="costTitle">实作成本 · Token</h2><button class="minor" id="bytes">看字节</button></div>
+      <table aria-labelledby="costTitle"><thead><tr><th>阶段</th><th>调用</th><th>输入</th><th>回执</th></tr></thead><tbody id="records"></tbody></table>
+      <p id="scope"></p>
+      <p>各行范围有重叠，请勿相加。使用 <code>o200k_base</code> 统计 Studio 命令与实际回执，不含看图、对话和验证脚本。所列数字取自创作记录。</p>
+      <details><summary>原画来源与作品文件</summary>
+        <p id="origin"></p>
+        <div class="links"><a id="notes">制作记录</a><a id="player" target="_blank" rel="noopener">基础工程播放页 ↗</a><a id="movie" target="_blank" rel="noopener">打开 MP4 ↗</a></div>
+      </details>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span>SVG Live2D Studio</span><a href="README.md">独立重建说明</a><a href="LICENSE.txt">软件许可</a></footer>
+<dialog aria-labelledby="filmName">
+  <div class="view-head"><strong id="filmName"></strong><button id="close" autofocus>关闭</button></div>
+  <video controls muted playsinline loop preload="none" aria-label="静音成片"></video>
+  <div class="film-tools">
+    <button id="previous" aria-label="上一帧">上一帧</button>
+    <button id="next" aria-label="下一帧">下一帧</button>
+    <span id="filmClock"></span>
+    <a id="filmEdit" target="_blank" rel="noopener">编辑这一帧 ↗</a>
+  </div>
+  <p id="filmStatus" role="status"></p>
+</dialog>
+<script type="application/json" id="cards">__CARDS__</script>
+<script type="importmap">__IMPORTS__</script>
+<script type="module">import 'studio/art-desk/page.mjs';</script>
+</body>
+</html>

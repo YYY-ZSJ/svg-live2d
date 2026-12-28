@@ -38,7 +38,7 @@ def editor(browser,work,model,name):
 def exercise(browser,work,doc,out,candidate_id=None):
     pg=editor(browser,work,doc,'make')
     candidate=pg.evaluate("id=>{const c=studio.snapshot().structure.connections;return id?c.find(x=>x.id===id):c[0];}",candidate_id)
-    pg.locator('[data-link]').select_option(candidate['id']);pg.locator('[data-driver]').fill('swing')
+    pg.locator('select[data-link]').select_option(candidate['id']);pg.locator('input[data-driver]').fill('swing')
     pg.get_by_role('textbox',name='确认依据',exact=True).first.fill('两段可见线的端点已核对，隐藏段为推测')
     assert pg.locator('[data-hair-picture] svg polyline').count()==2
     bind={'op':'structure.bindConnection','id':candidate['id'],'root':'part','parameter':'swing'}
@@ -79,12 +79,12 @@ def ambiguous(browser,work,protocol):
     pg=editor(browser,work,doc,'ambiguous')
     choices=pg.evaluate("studio.snapshot().structure.connections.filter(x=>x.hypothesis==='alternative')")
     overlap=next((a,b) for i,a in enumerate(choices) for b in choices[i+1:] if any(x in b['ends'] for x in a['ends']))
-    a,b=overlap;pg.locator('[data-link]').select_option(a['id'])
+    a,b=overlap;pg.locator('select[data-link]').select_option(a['id'])
     assert pg.locator('[data-hair-picture] svg path').count()>=2
     pg.locator('[data-acceptlink]').click()
     fail=error_for(pg,{'op':'structure.connection','id':b['id'],'status':'confirmed'})
     assert '已确认续线' in fail,fail
-    pg.locator('[data-hair-withdraw]').click();pg.locator('[data-link]').select_option(b['id'])
+    pg.locator('[data-hair-withdraw]').click();pg.locator('select[data-link]').select_option(b['id'])
     pg.locator('[data-acceptlink]').click()
     assert pg.evaluate("id=>studio.snapshot().structure.connections.find(c=>c.id===id).status",b['id'])=='confirmed'
     pg.close();return {'alternatives':[a['id'],b['id']],'simultaneousRejected':True,'withdrawAndChooseOther':True}
@@ -103,13 +103,13 @@ def missed_pair(browser,work,protocol):
     pg.locator('[data-end-save]').click()
     before=pg.evaluate('studio.snapshot().structure.connections')
     assert len(before)==1 and before[0]['hypothesis']=='local-proposal',pg.locator('#msg').inner_text()
-    c=before[0];assert pg.locator('[data-link]').input_value()==c['id']
+    c=before[0];assert pg.locator('select[data-link]').input_value()==c['id']
     pg.locator('[data-hair-bind]').click()
     assert rig(pg)['curves'][0]['evidence']['continuation']==c['id'],pg.locator('#msg').inner_text()
     exec_cmd(pg,{'op':'structure.analyze'})
     current=pg.evaluate("studio.snapshot().structure.connections.find(c=>c.hypothesis==='local-proposal')")
     assert current['currentInference']=='not-reproduced' and current['review']['visibleContours'] and current['status']=='confirmed'
-    pg.locator('[data-link]').select_option(c['id']);pg.locator('[data-hair-withdraw]').click()
+    pg.locator('select[data-link]').select_option(c['id']);pg.locator('[data-hair-withdraw]').click()
     assert not rig(pg)['curves']
     exec_cmd(pg,{'op':'undo'});assert rig(pg)['curves']
     pg.close();return {'case':'hand-right','pairFromOriginalArtistReference':pair,'algorithmOfferedThisPair':False,'manualId':c['id'],

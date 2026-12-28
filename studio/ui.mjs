@@ -1,60 +1,51 @@
+import {attachmentQueries} from './runtime-queries.mjs';
+import {addParameterFilter} from './parameter-filter.mjs';
 import {documentSession,pointsOf,svgXml,checkedPose} from './model.mjs';
 import {mountDrawing} from './runtime.mjs';
 import {connectLive,requestCommand} from './live-client.mjs';
 import {playbackTime,sampleAuthoredMotion} from './motion-runtime.mjs';
-import {motionEventCursor,motionEventsBetween} from './motion-events.mjs';
+import {openingTime} from './opening-position.mjs';
+import {timelinePlayback} from './timeline-playback.mjs';
+import {motionEventsBetween} from './motion-events.mjs';
+import {keyPreviewTime} from './control-key.mjs';
 import {propertiesAt} from './property-tracks.mjs';
 import {physicsAt} from './dynamics.mjs';
 import {readSelection,writeSelection} from './workspace-selection.mjs';
 import {installWorkspaceKeys,workspaceIndicator} from './workspace-input.mjs';
 import {boxSelection} from './vector-selection.mjs';
+import {pinPlan} from './structure-pin.mjs';
+import {poseAxis} from './structure-pose-axis.mjs';
 import {inspectStructure} from './structure-inspection.mjs';
 import {capabilities} from './capabilities.mjs';
 import {measureFrames} from './frame-performance.mjs';
+import {playbackRenderer} from './playback-renderer.mjs';
 import {svgSupport} from './svg-support.mjs';
-import {layerBrowser} from './layer-tree.mjs';
+import {layerBrowser,mountLayerDrawer} from './layer-tree.mjs';
 import {exportMedia} from './export-media.mjs';
-import {mountExportPanel} from './export-panel.mjs';
-import {mountToolSearch} from './tool-search.mjs';
-import {mountReplayPanel} from './replay-panel.mjs';
 import {auditMotion} from './motion-audit.mjs';
 import {replayIdentity,replayTake} from './replay-take.mjs';
 import {reviewClock} from './review-clock.mjs';
-import {mountReviewClock} from './review-clock-panel.mjs';
 import {referenceArtwork} from './review-reference.mjs';
-import {mountDriverPanel} from './parameter-driver-panel.mjs';
-import {mountTransferPanel} from './keyform-transfer-panel.mjs';
-import {mountCrossingPanel} from './crossing-panel.mjs';
 import {effectiveStyle} from './vector-style.mjs';
-import {mountVectorPanel} from './vector-panel.mjs';
 import {mountPosedPathHandle,nearestPosedEndpoint,pointSpace} from './posed-path-handle.mjs';
 import {clipContourCandidates,clipLocalMap} from './clip-instance.mjs';
-import {mountModelingPanel} from './modeling-panel.mjs';
 import {pickedSource} from './skin-surface.mjs';
-import {mountMotionPanel} from './motion-panel.mjs';
-import {mountPerformancePanel} from './performance-panel.mjs';
+import {stageHits,recordParts} from './stage-hit.mjs';
 import {performanceAudio} from './performance-audio.mjs';
-import {mountAuthoringPanel} from './authoring-panel.mjs';
-import {mountStructurePanel} from './structure-panel.mjs';
-import {mountContactBindingPanel} from './contact-binding-panel.mjs';
-import {mountSourceStrokePanel} from './source-stroke-panel.mjs';
 import {inspectSourceStrokes} from './source-stroke.mjs';
-import {mountInteropPanel} from './interop-panel.mjs';
-import {importSvgFile} from './import-browser.mjs';
-import {mountResourcePanel} from './resource-panel.mjs';
+import {readProjectFile} from './import-browser.mjs';
 import {resourceInfo} from './resource-commands.mjs';
-import {mountViewPanel} from './view-panel.mjs';
 import {forecastView} from './view-forecast.mjs';
-import {mountExposurePanel} from './exposure-panel.mjs';
 import {analyzeExposure} from './exposure.mjs';
-import {mountProjectPanel} from './project-panel.mjs';
-import {offlineRecovery,mountRecoveryPanel,previousLiveProject} from './recovery-panel.mjs';
 
 const $=id=>document.getElementById(id);
 const editor=document.body.dataset.mode==='editor';
+const openingOptions=new URLSearchParams(location.search);
+const parts=openingOptions.get('trace')==='parts'?new WeakMap():null;
+const {editorAI,editorPanels,mountProjectEntry,offlineRecovery,previousLiveProject,mountRecoveryPanel,mountToolSearch,mountViewport,selectionBounds}=editor?await import('studio/editor-tools.mjs'):{};
 const currentCapabilities=op=>capabilities(document.body.dataset.live==='true'?'live':document.body.dataset.mode,op);
 const recovery=editor&&document.body.dataset.live!=='true'?offlineRecovery(location.pathname):null;
-let session,drawing,selected,pointIndex=0,time=0,playing=false,clockStart=0,frame=0,mode='pose',showHandle=false,report;
+let session,drawing,selected,pointIndex=0,time=0,mode='pose',showHandle=false,report;
 let sendLive,draftModel,displayOptions,displayPose;
 const panels=[];
 const refreshPanels=()=>panels.forEach(refresh=>refresh());
@@ -63,6 +54,9 @@ const indicator=workspaceIndicator($('viewLabel'));
 const stageHandle=editor&&mountPosedPathHandle({handle:$('handle'),button:$('editMode'),commit:dispatch,select:(id,i)=>setSelection([id],i),notify,
   fields:([x,y])=>{$('px').value=+x.toFixed(4);$('py').value=+y.toFixed(4);}});
 const voice=performanceAudio(notify);
+const transport=timelinePlayback({voice,seek,pause,notify});
+const accelerator=playbackRenderer({button:$('accelerate'),host:$('playbackCanvas'),model:()=>draftModel??session.model,notify,
+  requested:openingOptions.get('render')==='webgl'});
 const review=reviewClock();
 const assessment={begin(opts){review.begin(opts);review.opened(session.model,'already-open');return review.read();},change:(action,note)=>review.change(action,note,session.model),read:review.read,
   referenceView:(reference,png)=>referenceArtwork(reference,png,session.model.source.sha256)};
@@ -73,74 +67,116 @@ function saveAs(name,data,type) {
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function showMode(){
-  if(draftModel)return indicator.mode(playing?'草案播放':'草案预览');
-  if(playing)return indicator.mode('动画播放');
+  if(draftModel)return indicator.mode(transport.playing?'草案播放':'草案预览');
+  if(transport.playing)return indicator.mode(transport.onTimeline?'动画播放':'片段试听');
+  if(displayOptions?.clipPreview)return indicator.mode('片段试摆 · '+displayOptions.clipPreview);
   if(displayOptions?.previewPose)return indicator.mode('姿态预览');
   indicator.mode(mode==='animation'?'动画暂停':editor?'姿态编辑':'角色姿态');
 }
-function pause() {
-  const wasPlaying=playing;playing=false;cancelAnimationFrame(frame);voice.stop();
+function stopPlayback(){
+  transport.stop();
   $('play').textContent='▶';$('play').setAttribute('aria-label','播放');showMode();
-  if(wasPlaying&&showHandle)updateHandle();
 }
-function display(p, options) {
-  report=drawing.draw(p,options);
+function pause(){
+  const wasPlaying=transport.playing;stopPlayback();
+  if(accelerator.hide())display(displayPose,displayOptions);
+  else if(wasPlaying&&showHandle)updateHandle();
+}
+function display(p,options,accelerate=false) {
+  const preview=accelerate&&accelerator.frame(p,options);
+  if(!preview)accelerator.hide();
+  report=preview||drawing.draw(p,options);
   displayPose=p;displayOptions=options;showMode();
   $('time').value=time;$('current').textContent=time.toFixed(2);
   for(const [name,value] of Object.entries(report.pose)) {
     const field=$('param-'+name);
-    if(field){field.value=value;$('out-'+name).value=(name==='blink'?value.toFixed(2):value.toFixed(1))+((draftModel??session.model).rig.parameters[name]?.unit??'');}
+    if(field){
+      const digits=Math.min(6,Math.max(1,Math.ceil(-Math.log10(Number(field.step)))));
+      field.value=value;$('out-'+name).value=value.toFixed(digits)+((draftModel??session.model).rig.parameters[name]?.unit??'');
+    }
   }
   updateHandle();panels.forEach(panel=>panel.observe?.(report));return report;
 }
-function seek(seconds) {
+function seek(seconds,accelerate=transport.playing) {
   const m=draftModel??session.model,d=m.animation.duration;
   if(!Number.isFinite(seconds)) throw Error('时间必须为数值');
   time=Math.max(0,Math.min(d,seconds));mode='animation';
-  return display(sampleAuthoredMotion(m,time),{time,animation:true});
+  return display(sampleAuthoredMotion(m,time),{time,animation:true},accelerate);
 }
-async function benchmark(options={}) {
-  if(draftModel)throw Error('请先结束草案预览再测量工程');
-  const before={time,mode,playing};
-  const source=session.model,revision=source.revision;
+function drawClip(m,id,local,quick,values){
+  const live=[{clip:id,local,weight:1,mode:'override'}];
+  const isolated={...m,animation:{...m.animation,tracks:{},layers:[]}};
+  const pose=sampleAuthoredMotion(isolated,0,live);
+  if(values)Object.assign(pose,checkedPose(m.rig,values));
+  return display(pose,{live,clipPreview:id,sequenceTime:local},quick);
+}
+function prepareScrub(owner,quick){
+  if(owner!==(draftModel??session.model))throw Error('请先结束草案预览');
+  if(quick){if(transport.playing)stopPlayback();}else pause();
+}
+function posePanel(owner,values,quick=false){
+  prepareScrub(owner,quick);
+  return display({...owner.pose,...checkedPose(owner.rig,values)},{previewPose:true},quick);
+}
+function seekClip(id,local,quick=false,values,owner=session.model){
+  prepareScrub(owner,quick);
+  const clip=owner.animation.clips?.find(c=>c.id===id);
+  return drawClip(owner,id,clip?keyPreviewTime(owner,local,clip):local,quick,values);
+}
+function auditionClip(owner,id,from,until,onFrame){
+  if(owner!==(draftModel??session.model))throw Error('请先结束草案预览');
+  const clip=owner.animation.clips?.find(c=>c.id===id);
+  if(!clip)throw Error('请先选择片段');
   pause();
+  transport.audition(owner,clip,from,until,t=>{drawClip(owner,id,t,true);onFrame?.(t);});
+  showPlaying();
+}
+let measuring=false;
+async function benchmark(options={}) {
+  if(draftModel||measuring)throw Error('请先结束草案预览或当前测量');
+  const {renderer=accelerator.enabled?'webgl':'svg'}=options;
+  if(!['svg','webgl'].includes(renderer))throw Error('渲染方式需要 svg 或 webgl');
+  const gpu=renderer==='webgl',temporary=gpu&&!accelerator.enabled;
+  const before={time,mode,playing:transport.onTimeline,pose:displayPose,options:displayOptions};
+  const source=session.model,revision=source.revision;
+  const unchanged=()=>!draftModel&&session.model===source&&source.revision===revision;
+  pause();measuring=true;
   try{
-    return await measureFrames({...options,duration:source.animation.duration,svg:()=>drawing.svg,seek:t=>{
-      if(session.model!==source||source.revision!==revision)throw Error('测量期间工程已变更');
-      seek(t);
+    if(gpu&&!(await accelerator.set(true)))throw Error(accelerator.state().issue||'预览准备已取消');
+    const surface=()=>gpu?$('playbackCanvas').firstElementChild:drawing.svg;
+    const result=await measureFrames({...options,duration:source.animation.duration,svg:surface,seek:t=>{
+      if(!unchanged()||transport.playing)throw Error('测量期间工程或播放状态已变更');
+      seek(t,gpu);
+      if(gpu&&!accelerator.active)throw Error(accelerator.state().issue||'WebGL 测量已中止');
     }});
+    return {...result,renderer,...gpu&&{webgl:accelerator.state().stats}};
   }finally{
-    if(session.model===source&&source.revision===revision){time=before.time;mode=before.mode;
-      if(mode==='animation')seek(time);else display(source.pose);
-      if(before.playing)play();}
+    measuring=false;
+    if(temporary)accelerator.set(false);
+    if(unchanged()&&!transport.playing){
+      time=before.time;mode=before.mode;display(before.pose,before.options);
+      if(before.playing)play();
+    }
   }
 }
 function play(liveClock) {
-  if(playing) {pause();updateHandle();return;}
-  if(time>=session.model.animation.duration) time=0;
-  const start=liveClock?.elapsed??time;
-  const cursor=motionEventCursor(draftModel??session.model,liveClock?.from??time,{includeStart:liveClock?.includeStart??time===0});
-  playing=true;clockStart=performance.now()-1000*start;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','暂停');
-  showMode();
-  voice.start(draftModel??session.model,start);
-  function tick(now){
-    if(!playing)return;
-    const elapsed=Math.max(start,(now-clockStart)/1000),sampled=playbackTime(draftModel??session.model,elapsed);
-    seek(sampled.time);
-    voice.sync(draftModel??session.model,elapsed);
-    try{for(const detail of cursor.advance(elapsed)){
-      if(!playing)return;
-      window.dispatchEvent(new CustomEvent('studio-motion-event',{detail}));
-    }}catch(e){pause();notify(e.message);return;}
-    if(sampled.ended)pause();else frame=requestAnimationFrame(tick);
-  }
-  frame=requestAnimationFrame(tick);
+  if(transport.playing){pause();return;}
+  const model=draftModel??session.model;
+  if(time>=model.animation.duration)time=0;
+  transport.start(model,time,liveClock);
+  showPlaying();
+}
+function showPlaying(){
+  $('play').textContent='Ⅱ';$('play').setAttribute('aria-label','暂停');
+  showMode();accelerator.prepare();
 }
 function rebuild() {
-  draftModel=null;
-  drawing=mountDrawing($('drawing'),session.model);
+  accelerator.reset();draftModel=null;
+  drawing=mountDrawing($('drawing'),session.model,parts?{onSource:svg=>recordParts(svg,parts)}:undefined);
   $('docTitle').textContent=session.model.title;$('workTitle').textContent=session.model.title;document.title=session.model.title+' · SVG Live2D Studio';
-  $('board').style.setProperty('--ratio',session.model.view[2]/session.model.view[3]);
+  const [,,width,height]=session.model.view;
+  $('viewSize').textContent=width+' × '+height;
+  $('board').style.setProperty('--ratio',width/height);
   $('handles').setAttribute('viewBox',session.model.view.join(' '));
 }
 function dispatch(command) {
@@ -154,14 +190,15 @@ function setsPose(command){return command.op==='pose'||(command.op==='batch'&&co
 function editDocument(command) {
   if(draftModel)restoreDocument();
   if(sendLive)return sendLive(command);
-  const wasPlaying=playing,previous=session.model.revision;pause();
+  const wasPlaying=transport.onTimeline,previous=session.model.revision;pause();
   const rev=session.dispatch(command);
   if(rev===previous){if(wasPlaying)play();return rev;}
   // Edits to authoring data always rebuild derived geometry from the new rest drawing.
   const poseOnly=command.op==='pose';
+  if(poseOnly)accelerator.reset();
   if(!poseOnly){selected=readSelection(session.model,session.index).ids.at(-1);rebuild();controls();timelineSettings();refreshPanels();}
   if(setsPose(command)) {mode='pose';display(session.model.pose);}
-  else if(mode==='animation') seek(time); else display(session.model.pose);
+  else if(mode==='animation') seek(keyPreviewTime(session.model,time)); else display(session.model.pose);
   inspector();historyState();layers();refreshDepth();
   if(wasPlaying && !setsPose(command)) play();
   if(recovery)recovery.save(snapshot()).catch(e=>notify('本机自动保存失败，请使用保存工程 · '+e.message));
@@ -193,8 +230,9 @@ function pick(id,extend){
   const ids=getSelection();return setSelection(ids.includes(id)?ids.filter(v=>v!==id):[...ids,id]);
 }
 function stageGeometry(){
+  if(accelerator.active)pause();
   if(Object.values(report.modeling.meshes).some(m=>!m.affine&&!m.surfaceMap))
-    report=drawing.draw(report.pose,{...displayOptions,inspectGeometry:true});
+    report=drawing.draw(displayPose,{...displayOptions,inspectGeometry:true});
   return report;
 }
 function clipContours(paint,point){
@@ -204,7 +242,7 @@ function clipContours(paint,point){
 function updateHandle(){
   if(!stageHandle)return;
   if(document.getElementById('pickClipContour')?.getAttribute('aria-pressed')==='true'){stageHandle.refresh(null);return;}
-  const path=showHandle&&!playing&&!draftModel&&activePath(),d=path&&path[1].d,point=d&&pointsOf(d)[pointIndex];
+  const path=showHandle&&!transport.playing&&!accelerator.active&&!draftModel&&activePath(),d=path&&path[1].d,point=d&&pointsOf(d)[pointIndex];
   if(!point||!report){stageHandle.refresh(null);return;}
   stageHandle.refresh({svg:drawing.svg,id:selected,index:pointIndex,d,point,revision:session.model.revision,frame:stageGeometry(),clipInstance:readSelection(session.model,session.index).clipInstance});
 }
@@ -224,20 +262,29 @@ function layers(){
   if(editor)layerView.refresh();
 }
 function controls(){
-  const box=$('params');box.replaceChildren();
+  const box=$('params'),filter=addParameterFilter(box,session.model.rig);
   for(const [id,p] of Object.entries(session.model.rig.parameters)){
-    const row=document.createElement('div');row.className='param';
+    const row=document.createElement('div');row.className='param';row.dataset.parameter=id;
     const head=document.createElement('div');head.className='param-head';
     const label=document.createElement('label');label.htmlFor='param-'+id;label.textContent=p.label??id;
     const out=document.createElement('output');out.id='out-'+id;head.append(label,out);
     const range=document.createElement('input');
-    Object.assign(range,{id:'param-'+id,type:'range',min:p.min,max:p.max,step:id==='blink'?.01:.1});
+    Object.assign(range,{id:'param-'+id,type:'range',min:p.min,max:p.max,step:Math.min(.1,(p.max-p.min)/100)});
     const driver=session.model.rig.parameterDrivers?.find(d=>d.target===id);
     if(driver){range.disabled=true;label.textContent+=' ← '+driver.source;}
-    range.oninput=()=>{pause();display({...report.pose,[id]:Number(range.value)},{previewPose:true});};
-    range.onchange=safe(()=>dispatch({op:'pose',values:{[id]:Number(range.value)}}));
+    range.oninput=safe(()=>{
+      if(transport.playing)stopPlayback();
+      display({...displayPose,[id]:Number(range.value)},{previewPose:true},range.matches(':active'));
+    });
+    range.onchange=safe(async()=>{
+      const value=Number(range.value),key=panels.find(p=>p.autoKey)?.autoKey(id,value);
+      if(!key)return dispatch({op:'pose',values:{[id]:value}});
+      await dispatch(key);
+      if(key.clip)seekClip(key.clip,key.time);else seek(key.time);
+    });
     row.append(head,range);box.append(row);
   }
+  filter?.();
   const sel=$('surface');sel.replaceChildren();
   for(const s of session.model.rig.surfaces){const o=document.createElement('option');o.value=s.id;o.textContent=s.id;sel.append(o);}
   $('depthPanel').hidden=!sel.length;refreshDepth();
@@ -245,7 +292,7 @@ function controls(){
 function refreshDepth(){const s=session.model.rig.surfaces.find(v=>v.id===$('surface').value);$('depth').value=s?.depth??'';}
 function snapshot(){
   const m=structuredClone(session.model);
-  m.workspace={...m.workspace,time,mode,playing,selected:selected??null,selection:getSelection(),point:pointIndex};
+  m.workspace={...m.workspace,time,mode,playing:transport.onTimeline,selected:selected??null,selection:getSelection(),point:pointIndex};
   return m;
 }
 async function localDisplayPng(source) {
@@ -265,12 +312,15 @@ function restoreDocument(){
   pause();rebuild();if(mode==='animation')seek(time);else display(session.model.pose);
   notify('已返回工程');
 }
-function previewCommand(command){
-  const draft=session.preview(command);
-  pause();draftModel=draft.model;
+function previewCommand(command,atTime){
+  return displayDraft(command,session.preview(command),atTime);
+}
+function displayDraft(command,draft,atTime){
+  pause();accelerator.reset();draftModel=draft.model;
   try{
     drawing=mountDrawing($('drawing'),draftModel);
-    if(setsPose(command))display(draftModel.pose,{previewPose:true});
+    if(Number.isFinite(atTime))seek(keyPreviewTime(draftModel,atTime));
+    else if(setsPose(command))display(draftModel.pose,{previewPose:true});
     else if(mode==='animation')seek(time);
     else display(draftModel.pose);
   }
@@ -278,32 +328,76 @@ function previewCommand(command){
   notify('草案预览 · 基于 rev '+draft.baseRevision);
   return {baseRevision:draft.baseRevision,revision:draft.revision,report};
 }
+function previewPanel(command,atTime){
+  const result=previewCommand(command,atTime),owner=draftModel;
+  return {...result,model:owner,active:()=>draftModel===owner,cancel(){if(draftModel===owner)restoreDocument();}};
+}
 function loadProject(m,via='open') {
-  pause();const next=documentSession(m);
+  const next=documentSession(m),w=m.workspace??{};
+  const start=!session&&document.body.dataset.live!=='true'?openingTime(openingOptions,m.animation.duration):undefined;
+  if(!Number.isFinite(w.time??0))throw Error('工程保存的播放位置无效');
+  const selection=readSelection(m,next.index);
+  pause();
   // Stage a full mount while the existing asset is still available to roll back on invalid rig data.
   const old=session, oldDrawing=drawing;
   try {session=next;rebuild();} catch(e) {session=old;drawing=oldDrawing;if(oldDrawing)$('drawing').replaceChildren(oldDrawing.svg);throw e;}
-  const w=m.workspace??{},selection=readSelection(m,session.index);selected=selection.ids.at(-1);
-  pointIndex=selection.point;time=w.time??0;mode=w.mode??'pose';
-  $('docTitle').textContent=m.title;$('workTitle').textContent=m.title;document.title=m.title+' · SVG Live2D Studio';
+  selected=selection.ids.at(-1);
+  pointIndex=selection.point;time=start??w.time??0;mode=start!=null||w.mode==='animation'?'animation':'pose';
+  const auto=w.playing===true&&mode==='animation'||!old&&!editor&&w.playing===undefined;
+  const shouldPlay=start==null&&auto&&document.body.dataset.live!=='true';
+  if(shouldPlay){mode='animation';if(time>=m.animation.duration)time=0;}
   timelineSettings();refreshPanels();
   controls();if(mode==='animation')seek(time);else display(m.pose);
   inspector();layers();historyState();
+  if(old&&via!=='live-sync')viewport?.reset();
   review.opened(m,via);
   const issueCount=svgSupport(m).issues.length;
   notify(m.source.name+(issueCount?' · '+issueCount+' 项 SVG 说明可在「工程与画幅」中查看':' · SVG'));
   recovery?.opened();
-  if(w.playing===true&&mode==='animation'&&document.body.dataset.live!=='true')play();
+  if(shouldPlay)play({opening:!old});
 }
 function setTransport(t,running,kind='animation'){
+  if(!running&&kind==='animation')t=keyPreviewTime(draftModel??session.model,t);
   if(sendLive)return sendLive({op:'transport',time:t,playing:running,mode:kind});
+  if(transport.playing&&!running&&t===time&&kind==='animation')return pause();
   pause();if(kind==='pose'){time=0;mode='pose';display(session.model.pose);}else {seek(t);if(running)play();}
 }
-$('play').onclick=safe(()=>setTransport(time,!playing));$('time').oninput=safe(()=>setTransport(+$('time').value,false));
+function scrub(t,clip){
+  if(clip)return seekClip(clip,t,true);
+  if(sendLive)return setTransport(t,false);
+  if(transport.playing)stopPlayback();
+  return seek(t,true);
+}
+function finishScrub(){
+  if(!transport.playing&&!measuring&&accelerator.hide())display(displayPose,displayOptions);
+}
+$('play').onclick=safe(()=>setTransport(time,!transport.playing));
+$('time').oninput=safe(e=>e.target.matches(':active')?scrub(e.target.valueAsNumber):setTransport(e.target.valueAsNumber,false));
+for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,safe(finishScrub));
 $('rest').onclick=safe(()=>setTransport(0,false,'pose'));
-$('open').onclick=()=>$('file').click();$('file').onchange=async()=>{
-  try{const file=$('file').files[0];if(file)loadProject(/\.svg$/i.test(file.name)?await importSvgFile(file):JSON.parse(await file.text()));}catch(e){notify(e.message);}
-  $('file').value='';
+async function setAcceleration(enabled){
+  if(!enabled&&accelerator.hide())display(displayPose,displayOptions);
+  await accelerator.set(enabled);
+  return accelerator.state();
+}
+$('accelerate').onclick=safe(async()=>{
+  const enable=!accelerator.enabled;
+  notify(enable?'正在准备 WebGL 预览，可再次点击取消':'已切回 SVG 预览');
+  const state=await setAcceleration(enable);
+  if(enable&&state.ready)notify('WebGL 已就绪 · 播放时启用，暂停后编辑原稿');
+});
+addEventListener('pagehide',event=>{if(!event.persisted){accelerator.reset();voice.dispose();}});
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const input=$('file'),file=input.files[0],prior=session,revision=prior.model.revision;
+  if(!file)return;
+  try{
+    const data=await readProjectFile(file);
+    if(file!==input.files[0])return;
+    if(prior!==session||revision!==session.model.revision)throw Error('读取文件时工程已变更，请重新选择文件');
+    loadProject(data);
+  }catch(e){if(file===input.files[0])notify(e.message);}
+  finally{if(file===input.files[0])input.value='';}
 };
 $('save').onclick=()=>saveAs(session.model.title+'.svgrig.json',JSON.stringify(snapshot()),'application/json');
 $('export').onclick=()=>saveAs(session.model.title+'.svg',svgXml(session.model.source.svg),'image/svg+xml');
@@ -320,7 +414,7 @@ $('applyPoint').onclick=safe(()=>dispatch({op:'point',id:selected,index:pointInd
 $('applyStyle').onclick=safe(()=>dispatch({op:'style',id:selected,name:'fill',value:$('fill').value.trim()}));
 $('swatch').oninput=()=>{$('fill').value=$('swatch').value;};
 $('drawing').onclick=safe(e=>{
-  if(!editor||playing)return;
+  if(!editor||transport.playing)return;
   const multi=e.shiftKey||e.ctrlKey||e.metaKey;
   const id=pickedSource(drawing.svg,e,session.index,showHandle&&!draftModel&&!multi);
   if(!id)return;
@@ -345,43 +439,69 @@ function locateSelection(){
   return true;
 }
 function stepPoint(step){
-  const path=activePath();if(!path||playing)return false;
+  const path=activePath();if(!path||transport.playing)return false;
   const count=pointsOf(path[1].d).length;if(!count)return false;
   const next=Math.max(0,Math.min(count-1,pointIndex+step)),state=readSelection(session.model,session.index);
   return Promise.resolve(setSelection(state.ids,next,{expectRevision:session.model.revision,expectSelectionSequence:state.sequence})).then(locateSelection);
 }
-const workspaceActions={play:()=>setTransport(time,!playing)};
+const viewport=editor?mountViewport({
+  board:$('board'),header:document.querySelector('.history'),notify,pause,refresh:updateHandle,crop:accelerator.crop,
+  frame:()=>selectionBounds(drawing.svg,readSelection(session.model,session.index),stageGeometry()),
+  timeline:()=>panels.find(p=>p.toggleSheet)?.toggleSheet()
+}):null;
+const workspaceActions={play:()=>setTransport(time,!transport.playing),...viewport?.actions};
 if(editor)Object.assign(workspaceActions,{
   undo:()=>$('undo').disabled?false:dispatch({op:'undo'}),
   redo:()=>$('redo').disabled?false:dispatch({op:'redo'}),
-  escape:()=>draftModel?restoreDocument():getSelection().length?setSelection([]):false,
+  escape:()=>viewport.cancel()?true:draftModel?restoreDocument():getSelection().length?setSelection([]):false,
+  tools:()=>{const input=$('toolSearch');if(!input.getClientRects().length)return false;input.focus();input.select();},
   locate:locateSelection,previous:()=>stepPoint(-1),next:()=>stepPoint(1)
 });
 installWorkspaceKeys({board:$('board'),layers:$('layerList'),actions:workspaceActions,onError:notify});
 // The antialiasing apron of a deformed SVG surface uses device pixels.
 // A paused pose also needs its screen-space clips refreshed after a layout change.
 new ResizeObserver(([entry])=>{
-  if(report&&!playing&&entry.contentRect.width>0&&entry.contentRect.height>0)display(report.pose,displayOptions);
+  if(report&&!transport.playing&&entry.contentRect.width>0&&entry.contentRect.height>0)display(displayPose,displayOptions);
 }).observe($('board'));
+document.body.style.visibility='';
 loadProject(JSON.parse($('project').textContent));
+if(accelerator.enabled)accelerator.prepare();
 if(editor){
-  const ctx={service:cmd=>requestCommand({...cmd,expectRevision:session.model.revision}),model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
-    inspectGeometry:()=>{pause();return drawing.draw(report.pose,{animation:mode==='animation',time,inspectGeometry:true});},
-    pause,select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
-    exportDisplayedMedia,dispatch,notify,saveAs,preview:previewCommand,restore:restoreDocument,seek:s=>setTransport(s,false)};
-  for(const mount of [mountAuthoringPanel,mountDriverPanel,mountVectorPanel,mountModelingPanel,mountTransferPanel,mountMotionPanel,mountPerformancePanel,mountStructurePanel,mountContactBindingPanel,mountSourceStrokePanel,mountCrossingPanel,mountExposurePanel,mountViewPanel,mountResourcePanel,mountInteropPanel,mountProjectPanel,mountExportPanel,mountReplayPanel,mountReviewClock]){
+  mountLayerDrawer($('layersPane'));
+  const ctx={scrub,precision:viewport.precision,service:cmd=>requestCommand({...cmd,expectRevision:session.model.revision}),model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
+    stopAudition:()=>{if(transport.playing&&!transport.onTimeline)pause();},
+    playRange:(from,until)=>{pause();seek(from);play({from,until,includeStart:true});},
+    inspectGeometry:()=>{pause();return drawing.draw(displayPose,{...displayOptions,inspectGeometry:true});},
+    previewWarmup:seconds=>display(sampleAuthoredMotion(draftModel??session.model,time),{time,animation:true,delta:0,warmupSeconds:seconds}),
+    exportPose:()=>({time,pose:displayPose}),isPlaying:()=>transport.playing,frameRate:()=>panels.find(p=>p.frameRate)?.frameRate(),pause,seekClip,auditionClip,select:selectPath,getSelection,setSelection,observe:()=>report,capabilities:currentCapabilities,benchmark,
+    exportDisplayedMedia,dispatch,notify,saveAs,posePanel,preview:previewPanel,restore:restoreDocument,seek:s=>setTransport(s,false)};
+  if($('psd-decoder')){
+    const {mountPsdPanel}=await import('studio/psd-panel.mjs');
+    const host=document.createElement('div');$('tools').append(host);
+    panels.push(mountPsdPanel({...ctx,host,load:loadProject,decoder:globalThis.agPsd}));
+  }
+  for(const mount of editorPanels){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
-  mountToolSearch($('toolSearch'),$('toolResults'));
-  if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}
+  mountToolSearch($('toolSearch'),$('toolResults'),panels.find(p=>p.modelTools)?.modelTools,notify);
+  if(recovery){
+    const refreshEntry=mountProjectEntry({canvas:$('board').parentNode,model:ctx.model,load:loadProject,save:()=>$('save').click()});
+    if(refreshEntry)panels.push(refreshEntry);
+    const host=document.createElement('div');$('tools').append(host);
+    mountRecoveryPanel({...ctx,host,recovery,load:loadProject});
+  }
   else{
     const button=document.createElement('button');button.textContent='下载上一次修改前的工程';
     button.onclick=safe(async()=>{const m=await previousLiveProject();saveAs(m.title+'.recovered.svgrig.json',JSON.stringify(m),'application/json');});
     $('tools').append(button);
   }
 }
-window.studio={dispatch,reviewStructure:id=>inspectStructure(session.model,id),inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),forecastView:(cmd,size)=>forecastView(session.model,cmd,size),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
-  capabilities:currentCapabilities,assessment,benchmark,audioState:()=>voice.state(),diagnostics:()=>svgSupport(session.model),layers:options=>layerView.query(options),
+window.studio={...editor&&{ai:editorAI({session:()=>session,draft:()=>draftModel,display:displayDraft,dispatch,restore:restoreDocument})},
+  ...attachmentQueries(()=>({svg:drawing.svg,screen:accelerator.screen,attachments:report.modeling.attachments})),dispatch,
+  stageHits:(points,pixels)=>stageHits(drawing.svg,session,report,points,pixels,parts),
+  poseAxis:(posed,ids)=>poseAxis(session.model,posed,ids),
+  pinPlan:options=>pinPlan(session.model,options),reviewStructure:id=>inspectStructure(session.model,id),inspect:id=>session.inspect(id),resources:uri=>resourceInfo(session.model,uri),exposure:rule=>analyzeExposure(session.model,rule),forecastView:(cmd,size)=>forecastView(session.model,cmd,size),previewCommand,discardPreview:restoreDocument,load:loadProject,snapshot,seek:s=>{pause();return seek(s);},play,pause,observe:()=>structuredClone(report),
+  capabilities:currentCapabilities,assessment,benchmark,setAcceleration,rendererState:accelerator.state,audioState:()=>voice.state(),diagnostics:()=>svgSupport(session.model),layers:options=>layerView.query(options),
   exportMedia:exportDisplayedMedia,
   replayIdentity:()=>replayIdentity(draftModel??session.model),replay:spec=>replayTake(draftModel??session.model,spec),
   auditMotion:spec=>auditMotion(draftModel??session.model,spec),
@@ -397,7 +517,7 @@ if(document.body.dataset.live==='true'){
   sendLive=connectLive({
     currentRevision:()=>session.model.revision, notify,
     replace:m=>{
-      const running=playing, poseChanged=JSON.stringify(session.model.pose)!==JSON.stringify(m.pose);
+      const running=transport.onTimeline, poseChanged=JSON.stringify(session.model.pose)!==JSON.stringify(m.pose);
       m.workspace={...m.workspace,time,mode:poseChanged?'pose':mode};
       loadProject(m,'live-sync');if(running&&!poseChanged)play();
       notify('已同步到本地工程');
@@ -415,4 +535,4 @@ if(document.body.dataset.live==='true'){
       seek(sampled.time);if(c.playing&&!sampled.ended)play({elapsed,from:initial?elapsed:c.time,includeStart:!initial&&c.time===0});
     }
   });
-}else if(!editor&&session.model.workspace?.playing===undefined)play();
+}

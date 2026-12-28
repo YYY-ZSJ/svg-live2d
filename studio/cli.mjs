@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {home,pack,mutateFile,recoverFile} from './storage.mjs';
+import {home,pack,exportSdk,phaserEntries,mutateFile,recoverFile} from './storage.mjs';
+import {exportStream} from './stream-export.mjs';
+import {exportScene} from './scene-export.mjs';
 import {serve,postLive} from './server.mjs';
 import {spawnSync} from 'node:child_process';
 import {documentSession,pointsOf,svgXml,sample} from './model.mjs';
@@ -20,7 +22,7 @@ import {vectorArtIssues} from '../svg-live2d/template/vector-art.mjs';
 import {svgSupport} from './svg-support.mjs';
 import {indexLayers,queryLayers} from './layer-tree.mjs';
 
-const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-anime':'vision_anime_refine.py','review-paint':'vision_review.py','review-footwear':'vision_footwear.py',
+const pythonTools={exposure:'exposure.py',psd:'psd_cli.py','scene-render':'scene_render.py',analyze:'vision_structure.py','analyze-anime':'vision_anime_structure.py','review-anime':'vision_anime_refine.py','review-paint':'vision_review.py','review-footwear':'vision_footwear.py',
   'native-pairs':'native_strand_pairs.py',
   'source-samples':'source_samples.py',
   'motion-targets':'vision_motion_targets.py',
@@ -30,9 +32,22 @@ const pythonTools={analyze:'vision_structure.py','analyze-anime':'vision_anime_s
   'pair-materials':'native_pair_materials.py',
   'crossing-coverage':'crossing_coverage.py','native-orders':'vision_native_orders.py','ink-companions':'vision_ink_companions.py','limb-ownership':'limb_ownership.py','source-stroke':'source_stroke.py','export-media':'export_media.py',replay:'replay_take.py','audit-motion':'audit_motion.py'};
 const [op,file,arg,...rest]=process.argv.slice(2);
+const brief=['ai','interact','face-plan','scene-plan','asset','binding-brief','binding-plan'].includes(op);
 async function run() {
+  if(op==='ai'){
+    const result=await (await import('./ai-cli.mjs')).runAI(process.argv.slice(3));
+    if(result?.ok===false){console.error(JSON.stringify(result));process.exitCode=2;return;}
+    return result;
+  }
+  if(op==='interact')return (await import('./interaction-plan.mjs')).interactionCommand(file,arg,...rest);
+  if(op==='face-plan')return (await import('./face-plan.mjs')).facePlanCommand(file,arg,...rest);
+  if(op==='scene-plan')return (await import('./scene-plan.mjs')).scenePlan(file,arg,...rest);
+  if(op==='asset')return (await import('./interop-asset.mjs')).assetCommand(process.argv.slice(3));
+  if(op==='binding-brief'||op==='binding-plan')return (await import('./binding-brief.mjs')).bindingFile(op,file,arg,...rest);
   if(op==='capabilities')return capabilities('file',file);
-  if(!op || !file) throw Error('用法：node studio/cli.mjs new|info|inspect|selection|box-selection|points|preview|apply|undo|redo|sample|events|svg|pack|observe|render|serve|live|recover|resources|analyze|review-paint 工程 [参数]');
+  if(!op || !file) throw Error('用法：node studio/cli.mjs ai|new|info|inspect|selection|box-selection|points|preview|apply|undo|redo|sample|events|svg|pack|psd-editor|sdk|stream|scene|scene-render|observe|render|serve|live|recover|resources|analyze|review-paint 工程 [参数]');
+  if(op==='psd-editor')return (await import('./psd-editor.mjs')).exportPsdEditor(file,arg);
+  if(op==='scene')return exportScene(JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')),arg);
   if(op==='recover'){
     if(rest.length && (rest.length!==1 || rest[0]!=='--latest-valid'))throw Error('用法：recover 原工程 新文件 [--latest-valid]');
     return recoverFile(file,arg,rest.length===1);
@@ -44,7 +59,7 @@ async function run() {
   if(op==='serve') { await serve(file,Number(arg??4173));return; }
   if(Object.hasOwn(pythonTools,op)){
     const python=(op==='analyze-anime'&&process.env.SVG_STUDIO_ANIME_PYTHON)||process.env.PYTHON||'python';
-    const result=spawnSync(python,['-B','-X','utf8',path.join(home,pythonTools[op]),file,arg,...rest],{stdio:'inherit'});
+    const result=spawnSync(python,['-B','-X','utf8',path.join(home,pythonTools[op]),...process.argv.slice(3)],{stdio:'inherit'});
     if(result.error)throw result.error;if(result.status!==0)process.exitCode=result.status??1;return;
   }
   if(op==='live') return postLive(file,JSON.parse(fs.readFileSync(arg==='-'?0:arg,'utf8').replace(/^\uFEFF/,'')));
@@ -86,6 +101,13 @@ async function run() {
   if(op==='points') {const n=session.index.get(arg);if(n?.[0]!=='path')throw Error('需要 path ID');return pointsOf(n[1].d).map(({span,...p},i)=>({index:i,...p}));}
   if(op==='sample') return sample(model,Number(arg));
   if(op==='svg') {fs.writeFileSync(arg,svgXml(model.source.svg));return {svg:arg};}
+  if(op==='stream'){
+    const options=[...rest],folder=options[0]==='--profile'?null:options.shift();
+    if(options.length&&(options.length!==2||options[0]!=='--profile'))
+      throw Error('用法：stream 工程 直播页 [本机识别目录] [--profile 直播设置.json]');
+    return exportStream(model,arg,folder,options[1]);
+  }
+  if(op==='sdk')return exportSdk(model,arg,rest.includes('--phaser')?phaserEntries:[]);
   if(op==='pack') {fs.writeFileSync(arg,pack(model,rest[0]??'editor'));return {html:arg};}
   if(['observe','render'].includes(op)) {
     const result=spawnSync(process.env.PYTHON??'python',['-X','utf8',path.join(home,'observe.py'),op,file,arg,...rest],{stdio:'inherit'});
@@ -93,5 +115,9 @@ async function run() {
   }
   throw Error('未知命令 '+op);
 }
-try { const result=await run();if(result) console.log(JSON.stringify(result,null,2)); }
-catch(e) {console.error(e.message);process.exitCode=1;}
+try { const result=await run();if(result) console.log(JSON.stringify(result,null,brief?0:2)); }
+catch(e) {
+  if(brief)console.error(JSON.stringify({ok:false,error:String(e.message).slice(0,480),at:e.at,hint:e.hint}));
+  else console.error(e.message);
+  process.exitCode=1;
+}
