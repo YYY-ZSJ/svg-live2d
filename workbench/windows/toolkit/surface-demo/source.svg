@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+<title>松风铃</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#a6d7d9"/><stop offset=".67" stop-color="#fff1c9"/><stop offset="1" stop-color="#f6be95"/>
+  </linearGradient>
+  <linearGradient id="copper" x2="1" y2=".2">
+    <stop stop-color="#983d36"/><stop offset=".34" stop-color="#ffc175"/><stop offset=".59" stop-color="#f99051"/><stop offset="1" stop-color="#a9473d"/>
+  </linearGradient>
+  <linearGradient id="jade" x2="1" y2=".4">
+    <stop stop-color="#16495a"/><stop offset=".38" stop-color="#399d93"/><stop offset=".83" stop-color="#226e73"/><stop offset="1" stop-color="#123c56"/>
+  </linearGradient>
+</defs>
+<g id="landscape">
+  <path fill="url(#sky)" d="M0 0h480v320H0z"/>
+  <circle cx="383" cy="89" r="43" fill="#fff9cf"/>
+  <path fill="#fff4d6" d="M0 83h42q8-25 43-17 30-27 53 2h71q6 0 6 5t-6 5h-80q-11 0-11 10H0zM355 122q12-9 35-9 21-19 44-6 20-8 46-1v16z"/>
+  <path fill="#94bab2" d="M0 185Q32 167 62 178Q99 130 134 156T212 195Q268 201 304 165T365 154Q390 139 424 157T480 164V320H0Z"/>
+  <path fill="#5b9291" d="M0 219Q37 190 95 219T201 221Q269 183 321 196T402 199Q431 190 480 214V320H0Z"/>
+  <path fill="#316b73" d="M0 233Q69 226 109 264T234 271Q310 261 389 235T480 241V320H0Z"/>
+  <path fill="#1d4658" d="M0 251Q94 253 199 297T480 251V320H0Z"/>
+  <g fill="none" stroke="#3b6766" stroke-width="2.2" stroke-linecap="round">
+    <path d="M66 109q9-2 15 5 3-10 12-11M108 97q7-2 12 4 3-8 10-9"/>
+  </g>
+</g>
+<g id="cord" fill="none" stroke="#214556" stroke-width="5">
+  <path d="M240 0V54M240 114v31"/>
+  <circle cx="240" cy="45" r="10" stroke="#72493d" fill="#ffd07b"/>
+  <circle cx="240" cy="132" r="8" stroke="#72493d" fill="#ffd07b"/>
+</g>
+<g id="paper">
+  <path d="M237 138c1 16-38 43-42 72s2 57-4 74l20-7 15 11c17-34-2-62 4-88s22-44 13-62Z" fill="#872f37"/>
+  <path d="M237 138c1 16-37 43-41 72s2 57-4 71l19-7 14 11c15-34-3-61 3-86s22-44 15-61Z" fill="#f57953"/>
+  <path d="M238 143Q236 153 218 178T202 222L202 261" fill="none" stroke="#ffd491" stroke-width="3"/>
+  <path d="M211 221l4 10 8 3-8 3-4 10-4-10-8-3 8-3z" fill="#fff4c0"/>
+  <circle cx="213" cy="252" r="3.4" fill="#ffd491"/>
+</g>
+<g id="silk">
+  <path d="M235 139Q273 180 211 211T145 266L161 254 171 267Q163 250 214 229T271 179Q269 161 245 138Z" fill="#144a61"/>
+  <path d="M235 139Q272 181 211 209T145 263L160 251 170 263Q166 247 214 226T270 177Q266 155 245 138Z" fill="#228886"/>
+  <path d="M245 150Q282 195 208 219T153 253" fill="none" stroke="#98e1c0" stroke-width="3"/>
+</g>
+<g id="bell" stroke="#1d4351" stroke-linejoin="round">
+  <path d="M182 113q14-7 17-36c9-46 72-49 82 0q3 26 17 36Z" fill="url(#jade)" stroke-width="3.5"/>
+  <path d="M203 90q3-29 27-34" stroke="#a6e0bc" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M189 104q51-23 102 0l10 10q-61 23-122 0Z" fill="url(#copper)" stroke-width="3"/>
+  <path d="M184 114q56-13 112 0-56 15-112 0Z" fill="#12354b" stroke-width="2"/>
+  <path d="M240 63l5 13 10 4-10 4-5 13-5-13-10-4 10-4Z" fill="#ffe2a0" stroke-width="1"/>
+</g>
+</svg>

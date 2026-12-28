@@ -1,0 +1,126 @@
+@media(min-width:1670px){
+ #desk[open]{grid-template-columns:242px minmax(0,1fr)}
+ #content{padding-top:40px}.hero{min-height:320px}
+ .quick-card{min-height:96px}
+ .quick-card span b{font-size:16px}
+ .skill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:1300px){
+ #desk[open]{grid-template-columns:188px minmax(0,1fr)}
+ .rail{padding:25px 12px}.logo{padding-inline:4px}.logo b{font-size:18px}
+ .quick,.films{gap:13px}
+ header{padding-inline:26px}
+ #content{padding:23px 24px 40px}
+ .quick-card{padding:13px;gap:10px}.quick-card>svg{display:none}
+ .quick-card span b{font-size:14px}.quick-card span small{font-size:11px}
+ .quick-card i{width:35px;height:35px;border-radius:9px}
+ .film-info{padding:12px 12px 0}.film-info h3{font-size:14px}
+ .compact .film-info{padding-bottom:12px}
+}
+@media(max-width:1110px){
+ #desk[open]{grid-template-columns:85px minmax(0,1fr)}
+ .rail{padding:19px 5px 13px}.rail nav button,.rail-end button{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:0;font-size:12px}
+ .rail nav button:last-child{margin-top:1px}
+ .logo{padding:0 0 24px;justify-content:center}.logo b{display:none}
+ .rail-end{padding:0;text-align:center}.repo-link{font-size:11px;padding:5px 0}.rail-end button{width:100%}.rail-end button span{font-size:10px}
+ .thumb{aspect-ratio:1.4}.hero-body{padding-inline:30px}
+ .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:920px){
+ .quick,.films{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-card{min-height:65px}.quick-card>svg{display:block}
+ .quick-card small{display:none}
+ .hero-body{padding:24px;max-width:66%}.hero h1{font-size:31px}
+ .hero p{font-size:13px}
+ .start-links{gap:12px}.start-links a,.start-links button{font-size:12px}
+ .start-row button{padding:9px 13px;font-size:13px}
+ .hero{min-height:242px}
+ .thumb{aspect-ratio:1.74}
+ #current small{display:none}
+ .query{max-width:345px}
+ .work{grid-template-rows:61px minmax(0,1fr)}
+ #current span{max-width:110px}
+ .skill{padding:15px}.skill-head i{width:48px;height:54px}
+ .skill-head img{width:48px;height:54px}
+ .skill h3{font-size:14px}
+ .skill-head{gap:10px}
+ .skill code{font-size:11px}
+ .skill .bookmark{top:5px;right:5px}
+}
+@media(max-width:740px){
+ #desk[open]{display:flex;flex-direction:column}
+ .rail{display:flex;flex-direction:row;align-items:center;padding:0 8px;min-height:62px;flex-shrink:0}
+ .logo{padding:0 11px 0 5px}.logo img{width:28px}
+ .rail nav{flex-direction:row;align-items:center;flex:1;gap:2px}
+ .rail nav button{flex:1;white-space:nowrap;min-height:50px;padding:4px;font-size:11px;gap:3px}
+ .rail-end{display:none}
+ .compact-about{display:flex;justify-content:space-between;margin-top:18px}
+ .work{flex:1;grid-template-rows:56px minmax(0,1fr)}
+ header{gap:10px;padding-inline:16px}
+ #content{padding:16px 16px 39px;scrollbar-gutter:auto}
+ .query{max-width:none;min-width:0;height:36px}
+ .query input{font-size:12px}.query kbd{display:none}
+ #current{display:none}
+ .back-to{font-size:12px;padding:7px;gap:5px}
+ .hero{min-height:208px}
+ .hero-body{padding:20px;max-width:70%}
+ .hero p{display:none}.hero h1{font-size:28px;margin-top:9px}
+ .start-row{margin-top:16px}.start-links{margin-top:12px}
+ .start-links button:last-child{display:none}
+ .watch-hero{padding:6px 10px;font-size:12px}
+ .watch-hero time{display:none}
+ .section{margin-top:22px}.section h2{font-size:17px}
+ .skill-grid{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+ .page-title{flex-wrap:wrap;gap:12px}.page-title h1{font-size:23px}.page-title p{font-size:13px}
+ .method{display:block}.method div{margin-top:6px}
+ #assist{top:58px;right:3vw}.doc{gap:9px;padding:12px}.doc label{display:none}
+ .doc>svg:last-child{margin-left:auto}
+}
+@media(max-width:535px){
+ .rail{padding:4px;min-height:58px}.logo{display:none}
+ .rail nav{gap:1px}
+ .rail nav button{white-space:normal;font-size:10px;line-height:1.2;padding:3px 1px;text-align:center}
+ .rail nav button span{word-break:keep-all}
+ .rail nav button svg{width:16px}
+ #content{padding:12px 12px 36px}
+ header{padding-inline:12px}
+ .query{padding-inline:10px;gap:6px}
+ .get-studio span,.back-to span{display:none}
+ .hero{border-radius:12px;min-height:200px}
+ .hero-body{padding:17px 0 17px 16px;max-width:68%}
+ .hero h1{font-size:24px}
+ .eyebrow{font-size:9px;letter-spacing:1px}.eyebrow i{width:12px}
+ .start-row{gap:6px;margin-top:14px;align-items:flex-start;flex-direction:column}
+ .start-row button{padding:6px 12px;font-size:12px;min-height:31px}
+ .start-row button svg{width:15px}
+ .start-links{gap:12px}.start-links a,.start-links button{font-size:11px}
+ .watch-hero{font-size:11px;gap:4px}
+ .watch-hero svg{width:13px}
+ .quick{margin-top:12px;gap:9px}
+ .quick-card{padding:10px;min-height:57px;gap:8px;border-radius:10px}
+ .quick-card span b{font-size:13px}
+ .quick-card>svg{display:none}.quick-card i{width:32px;height:32px}
+ .films{gap:10px}
+ .thumb{aspect-ratio:1.12}
+ .film-info{display:block;padding:10px 11px 0}.film-info h3{font-size:13px}
+ .film .edit{margin-top:7px;width:100%;font-size:12px}
+ .film small,.film-bottom,.film-bottom .textlink{font-size:11px}
+ .film>p{font-size:12px;padding:7px 11px}
+ .film-bottom{gap:4px;flex-wrap:wrap;padding:9px}
+ .badge{font-size:10px;top:8px;left:8px}
+ .film .bookmark{top:6px;right:6px}
+ .image-play{left:8px;bottom:8px;width:31px;height:31px}
+ .chips{gap:3px}.chips button{padding:5px 8px;font-size:12px}
+ .lab-cards{grid-template-columns:1fr}.lab .thumb{aspect-ratio:1.75}.lab .film-info>svg{display:none}
+ .pop-content{padding:14px 17px 21px}.pop-title{padding:12px 17px}.pop-content .row{gap:8px}
+}
+@media(max-width:370px){
+ .rail nav button{font-size:9px}
+ .start-links{gap:8px}.start-links svg{display:none}
+ .quick-card{gap:6px;padding:9px}.quick-card span b{font-size:12px}
+ .film-info h3{font-size:12px}
+ .film-bottom{display:grid;justify-content:flex-start;justify-items:start}
+ .film-bottom a{margin-top:3px}
+ .soft,.primary{padding:7px 9px}
+}
+@media(min-width:601px) and (max-width:859px){.watch-hero{padding:7px 10px}.watch-hero time{display:none}}

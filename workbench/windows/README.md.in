@@ -1,0 +1,82 @@
+# SVG Live2D Studio 0.2.0 · Windows x64
+
+[在线工作台](https://yyy-zsj.github.io/svg-live2d/) · [源代码](https://github.com/YYY-ZSJ/svg-live2d) · [版本与下载](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.2.0)
+
+将 ZIP 完整解压到可写的短路径，例如 `D:\Studio`。建议将自己的作品另存到套件外。
+
+- **马上开始**　双击 [index.html](index.html)，本机浏览器即可打开编辑器、分层 PSD、剪辑台、示例、技能库和手册。
+- **桌面与出片**　首次双击 `setup-windows.cmd`，校验并从上游安装 Chromium、FFmpeg 与视频解码插件，合计约 425 MiB。安装完成后双击 **打开 SVG Live2D Studio.cmd**。后续启动可离线使用。详情和离线缓存用法见[安装说明](setup-windows.md)。
+- **校验**　在本目录的 PowerShell 中执行 `.\svg-live2d.cmd check` 校验基础包，`.\setup-windows.cmd --check` 复查选装组件。随包提供 Python 和 Node.js，不需要修改系统 PATH。
+
+## 作品展示
+
+从首页点击主画面或精选封面即可播放。也可直接打开 [全部作品](index.html#showcase)、[召唤动画](index.html#showcase/summon)、[木偶动画](index.html#showcase/puppet) 或 [Studio 示例](index.html#showcase/examples)。在作品页搜索角色、动作或版本，再点「顺序播放」即可连看当前结果。播放时可以重播、循环单片或切换作品。按 Esc 关闭播放器。
+
+这里有琥珀的闭眼点头、星枭的登场动画和 17 部 Studio 示例。带「进入编辑」的作品可打开对应的原生工程。
+
+## 从一次小改开始
+
+1. 在「开始」选择「试调头像」，进入巡夜猫画布。按 `Ctrl + K` 返回工作台，当前工程会留在画布中。
+2. 打开「AI 局部试算」，在当前工程试算，点「眨眼示例」。先看预览，再决定丢弃还是应用。可撤销、重做或另存工程。这里执行 Studio 操作请求，没有附带聊天模型或账号。
+3. 在「制作工具」选「工程与三帧校样」，以当前画布制作校样。要交付时再选「成片与交付检查」。左下角点「本机工具已连接」可改本次保存目录。默认在 Windows 文档目录下的 `SVG Live2D Studio 作品` 中为每项任务新建子目录。
+4. 选「示例工程」打开多幕作品，或从「打开文件」载入自己的 `.scene.json`。可在剪辑台定位、修改和另存。角色工程用 `.svgrig.json`，分场用 `.scene.json`。网页另存请关注浏览器下载记录。
+
+`Ctrl + K` 在工作台与画布之间切换。`/` 定位搜索框。`Esc` 退出当前弹层。更换工程前请先保存，恢复记录仅作应急。作品请保存在安装目录外，以便替换或校验套件。
+
+## 一套工具怎么用
+
+| 要做的事 | 从哪里开始 |
+| --- | --- |
+| 原画拆分、材质、补画、描边 | 「制作工具」的原画与分层区。分层 SVG 直接拖入，普通位图需先准备分件与结构 |
+| 分层 PSD 打开与换稿 | 拖入本地 RGB 8 位 PSD，或点首页「分层 PSD」。换稿先试放，按图层编号核对后整批应用。复杂效果请对照原图，像素图层保留为贴图 |
+| 角色结构与细节 | 「技能库」内的六个建模试摆。可将当前矢量姿态送回主画布继续绘制。此操作传递该帧 SVG，原试摆的骨架与时间轴不会自动转移 |
+| 骨骼、网格、关键形、物理、表情与动作 | 从「制作工具」定位画布里的相关面板。看校样，针对具体现象回到局部修正 |
+| 分场、音轨、录制、互动和播放器 | 进入「示例工程」与「专项练习」。直播演示有模拟信号，真实摄像头识别需自备受支持的本机模型并授权设备 |
+| 材质表面运动、专项回归、角色交付 | 「制作工具」运行松风铃、建模复建或当前工程。视频转 Spine 保留逐帧附件和时间线，不推测骨架 |
+| 导入导出与外部对接 | 详见 [资产迁移](Studio/source/studio/interop.md)。支持范围依格式和属性而定。官方 `.moc3`、`.cmo3` 完整原稿迁移尚未提供，日常创作不依赖这些文件或官方 SDK |
+
+## 让 AI 按项目方法制作
+
+先给 AI 原画、目标动作和验收要求。让它观察支点、材质、遮挡与构图，查局部信息，批量试算，对照关键姿态，只返修异常处，另存后重开验证。用户只要求看效果时先交校样。完整出片要核对实际帧数、全段动作、边缘、声画和作品授权。
+
+总入口为 [svg-live2d-studio](.agents/skills/svg-live2d-studio/SKILL.md)。其余七个项目技能在同一目录提供短入口，完整脚本与参考文档由 Studio 共享。技能库支持按关键词查找、收藏、复制任务或另存到全新目录。不会改写个人的全局 Skill。
+
+| Skill | 主要用途 |
+| --- | --- |
+| `svg-live2d` | 观察原画、拆片、脸发与头像表演 |
+| `svg-live2d-hands` | 手型、掌面、指节、接腕 |
+| `svg-live2d-limbs` | 肩肘、腿脚、鞋靴与关节连续性 |
+| `svg-live2d-torso` | 胸腔、骨盆、扭转与遮挡 |
+| `svg-live2d-garments` | 衣装、褶皱、袖口和随动 |
+| `svg-live2d-skin-wash` | 肤色、晕染与交界 |
+| `mdpro3-summon` | 自备素材的登场镜头、名条、粒子与声音对齐 |
+
+随包提供 227 条通用制作摘记与 742 条通用资料。另有 7 条专项摘记与 58 条专业文字索引，单独列在「专业解剖」。历史许可标记仅供核查。外部引用需自行确认适用条件，点击外部资料才会访问对应站点。详细说明见 [制作手册](Guide/index.html)。
+
+## 从命令行调用
+
+安装桌面组件后，在本目录打开 PowerShell。下面每条命令可单独执行。示例输出放在上一级新目录，已存在的目标请换名称。
+
+```powershell
+.\svg-live2d.cmd doctor
+.\svg-live2d.cmd check
+.\svg-live2d.cmd skills 翻掌接腕 --json
+.\svg-live2d.cmd skills --notes 袖口 --limit 3 --json
+.\svg-live2d.cmd tools 骨骼 --json
+.\svg-live2d.cmd skills export --out "..\我的项目技能"
+.\svg-live2d.cmd make "Studio\source\studio\examples\ai-leaf.svg" --out "..\叶片校样"
+.\svg-live2d.cmd make "Library\cases\night\project.scene.json" --out "..\巡夜猫剪辑"
+.\svg-live2d.cmd make "Studio\source\studio\examples\ai-ribbon.svgrig.json" --out "..\绸带交付" --release
+.\svg-live2d.cmd flow verify --project "..\绸带交付"
+.\svg-live2d.cmd surfaces demo --out "..\风铃试片"
+```
+
+`make` 将可重开源稿、独立编辑页与校样写入新目录，输出路径记录在 `打开.json`。加 `--release` 时，角色输出 MP4、GIF 与核验记录，分场输出 MP4。单独的 `flow` 可进行版本派生、局部预览和复验。角色的 `--release` 会锁定通过核验的版本，在本机生成交付物。要续作时执行一次 `flow fork --project "作品目录"`。
+
+默认按纯矢量要求检查。选取 PSD 会自动保留贴图。已有混合工程可在「含位图的角色工程」区操作，或为 `make` 加 `--with-images`。支持工程资源表、工程内的相对图像和内联 Base64 图片，按 PNG、JPEG、WebP 的单帧格式检查并解码，资源表另核摘要。像素分析草稿仍需重绘。`studio diagnostics 工程.svgrig.json --pure-vector` 可独立核对纯矢量条件。
+
+## 故障与使用范围
+
+- 启动失败时先确认 ZIP 已完整解压。用 `doctor` 看运行环境，`check` 核对发行文件。请保留 `runtime`、`node_modules` 与 `Studio` 等目录的位置。大稿载入需要时间，首屏出现前请勿重复启动同一副本。
+- 部分研究脚本、三维源稿、授权模型及外部编辑器适配需要对应软件或素材。随包的浏览器试摆与常用命令可独立使用。请按素材来源分别判断可用范围。
+- 代码许可见 [LICENSE](LICENSE)，案例和原画来源见 [RIGHTS](Studio/source/docs/RIGHTS.md)，运行组件见[第三方声明](licenses/THIRD_PARTY.md)与 [PSD 依赖](licenses/extras-psd.md)。保留了浏览器驱动，省略了驱动自附的第三方 Skill 教程。双手练习副本清理了文件浏览路径与一处案例题名，保留原始网格、骨架和动作。重分发前请分别核对相关条款。

@@ -1,6 +1,7 @@
 """在本地管理 SVG Live2D 作品。默认只读，release 仅生成本机交付件。"""
 import argparse
 from pathlib import Path
+from os.path import relpath
 import sys
 
 sys.dont_write_bytecode = True
@@ -50,18 +51,18 @@ def advise(request, data, source, previous):
         print(f"V{data['published']} 已核验 · {v['layers']} 顶层组 · {v['bones']} 骨 · {v['tracks']} 轨道")
 
 
-def stages(b, source, target, crop):
+def stages(b, source, target, crop, art):
     out = local(b.root, OUTPUT)
     cmd = [sys.executable,'-B','-X','utf8',WORKER]
     studio = ROOT/'studio'
     modules = ('*.mjs','*.html','*.css','import_svg.py','release_assets.py','observe.py','export_movie.py')
     tools = digest({p.name:sha(p) for mask in modules for p in studio.glob(mask) if p.is_file()})
-    recipe = [sha(source),source.name,tools,sha(WORKER)]
+    recipe = [sha(source),source.name,tools,sha(WORKER),art]
     if 'pack' not in b.hits:
-        b.step('pack', recipe, [OUTPUT+'/Studio.html',OUTPUT+'/播放.html'], [*cmd,'pack',source,out])
+        b.step('pack', recipe, [OUTPUT+'/Studio.html',OUTPUT+'/播放.html'], [*cmd,'pack',source,out,art])
     if target=='preview':
         # 小图放入缓存，已发布版本保持只读。
-        b.step('preview', [recipe,crop], [str(b.cache/'关键帧.png')],
+        b.step('preview', [recipe,crop], [relpath(b.cache/'关键帧.png',b.root)],
                [*cmd,'preview',source,b.cache,out/'播放.html',*map(str,crop)])
     if target=='release':
         b.step('video', recipe, [OUTPUT+'/作品.mp4',OUTPUT+'/作品.gif'], [*cmd,'video',source,out])
@@ -74,12 +75,13 @@ def execute(args, data, path, b, source):
         raise ValueError('只有原画，需先制作分层 SVG 或 Studio 动画工程')
     target = {'plan': args.target, 'verify':'release'}.get(args.action,args.action)
     published = data['version']==data['published']
+    art = data.get('artPolicy','vector')
     if published and args.action=='preview':
-        stages(b,source,'motion',args.crop)
+        stages(b,source,'motion',args.crop,art)
         if b.changed:
             raise ValueError('已发布版本或工具发生变化，请用 fork 在草稿中预览')
         b.plan = False
-    out = stages(b,source,target,args.crop)
+    out = stages(b,source,target,args.crop,art)
     print('待执行' if b.plan else '已执行',' '.join(b.changed) or '无','｜复用', ' '.join(b.hits) or '无')
     if args.action=='plan':
         return
@@ -89,7 +91,8 @@ def execute(args, data, path, b, source):
         report = read_json(out/'核验.json')
         if not report['passed']:
             raise ValueError('核验失败')
-        print('纯矢量 PASS ｜离线页面 PASS ｜MP4 / GIF 解码帧数 PASS',report['expected'])
+        kind = f"内嵌图片 {report['images']} 层" if report.get('images') else '纯矢量'
+        print(kind, 'PASS ｜离线页面 PASS ｜MP4 / GIF 解码帧数 PASS',report['expected'])
     if not published and not b.plan:
         b.state['source'] = sha(source)
         save_json(b.path,b.state)

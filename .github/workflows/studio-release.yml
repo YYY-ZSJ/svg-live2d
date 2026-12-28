@@ -2,6 +2,7 @@ name: Studio release verification
 
 on:
   push:
+    branches-ignore: [gh-pages]
   pull_request:
   workflow_dispatch:
 
@@ -32,6 +33,8 @@ jobs:
           }
           ffmpeg -version
           ffprobe -version
+      - name: Check workbench compiler and online module packaging
+        run: python -B -X utf8 -m unittest discover -s workbench
       - name: Check clean commit and exercise the offline package
         run: python -B -X utf8 studio/verify_release.py verified
       - name: Keep logs and evidence
@@ -55,3 +58,21 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+
+
+  web:
+    name: Public Studio in Chrome
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.6'
+      - name: Install Playwright
+        run: python -m pip install "$(grep '^playwright==' studio/requirements-release.txt)"
+      - name: Open the public site and verify playback and editing
+        run: python -B -X utf8 workbench/tests/check_web.py --url https://yyy-zsj.github.io/svg-live2d/ --chrome "$(command -v google-chrome)"

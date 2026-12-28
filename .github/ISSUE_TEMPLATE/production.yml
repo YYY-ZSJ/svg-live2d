@@ -1,0 +1,22 @@
+name: 制作需求 · Workflow request
+description: 描述要完成的动画、当前做法与期望的改进。
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想做什么动画 / Creative goal
+      description: 例如让角色抬手遮眼，转头后袖口跟随，同时保持发丝层次。
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: 哪一步受阻 / Current limitation
+      description: 请说明使用了哪些编辑器操作、命令或技能。示例素材请使用可公开内容。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 怎样算做成 / Acceptance criteria
+      description: 可描述要检查的姿态、导出结果或希望减少的操作。

@@ -1,0 +1,389 @@
+[
+  {
+    "action": "new",
+    "command": ".\\svg-live2d.cmd studio new 新工程.svgrig.json 新工程 1280 720",
+    "group": "原画与分层",
+    "id": "new",
+    "keywords": "画布 宽高 空白",
+    "summary": "设定画幅，在当前 Studio 开始画稿。",
+    "title": "新建工程"
+  },
+  {
+    "action": "open",
+    "group": "原画与分层",
+    "guide": "Guide/read/studio--README.html",
+    "id": "open",
+    "keywords": "导入 svg svgrig json psd scene 分场",
+    "summary": "矢量和分层 PSD 进入画布，分场文件进入剪辑台。",
+    "title": "打开画稿或工程"
+  },
+  {
+    "action": "psd",
+    "command": ".\\svg-live2d.cmd studio psd \"立绘.psd\" --out 角色.svgrig.json --sheet 分层.png --report 导入.json",
+    "group": "原画与分层",
+    "guide": "Guide/read/studio--分层PSD.html",
+    "id": "psd",
+    "job": "psd",
+    "keywords": "Photoshop 改稿 psd",
+    "summary": "保留图层编号，生成分层图、编辑工程和校样。",
+    "title": "分层 PSD"
+  },
+  {
+    "command": ".\\svg-live2d.cmd split toolkit\\example\\原图.png toolkit\\example\\parts.json toolkit\\example\\strands.json 六图",
+    "group": "原画与分层",
+    "guide": "Guide/read/svg-live2d--references--01_拆分与参考图.html",
+    "id": "split",
+    "job": "split",
+    "keywords": "masks occlusion strands 分件 头发 头发丝 遮挡 空缺",
+    "summary": "用原画、部件和发缕标注检查分区与遮挡。",
+    "title": "拆分六图"
+  },
+  {
+    "command": ".\\svg-live2d.cmd review toolkit\\example\\character.svg toolkit\\example\\原图.png --out 审核",
+    "group": "原画与分层",
+    "guide": "Guide/read/svg-live2d--references--03_审核.html",
+    "id": "review",
+    "job": "review",
+    "keywords": "审核 轮廓 review 还原",
+    "summary": "将分层 SVG 对回原画，查重影和偏位。",
+    "title": "原画与矢量比对"
+  },
+  {
+    "command": ".\\svg-live2d.cmd surface sample toolkit\\example\\character.svg body --out 取色",
+    "group": "原画与分层",
+    "guide": "Guide/read/svg-live2d--references--05_按原画还原材质.html",
+    "id": "paint",
+    "keywords": "paint surface sample 校色 色差 渐变",
+    "summary": "按部件可见面取样，比较明暗和高光。",
+    "title": "材质与渐变拟合"
+  },
+  {
+    "command": ".\\svg-live2d.cmd surfaces demo --out 风铃",
+    "group": "原画与分层",
+    "id": "surfaces",
+    "job": "surfaces",
+    "keywords": "局部遮挡 表面复核 表面形变 原生 surface motion SMIL 风铃",
+    "summary": "生成松风铃，检查纸签与丝带交换前后顺序时的轮廓和循环。",
+    "title": "原生 SVG 表面动画"
+  },
+  {
+    "command": ".\\svg-live2d.cmd outlines toolkit\\example\\character.svg 描边.svg",
+    "group": "原画与分层",
+    "guide": "Guide/read/svg-live2d--references--发组与发片观察.html",
+    "id": "outline",
+    "keywords": "发丝 轮廓 描边 strands outlines",
+    "summary": "从分层 SVG 提取可复核的发片描边。",
+    "title": "发缕轮廓"
+  },
+  {
+    "find": "路径",
+    "group": "原画与分层",
+    "guide": "Guide/read/studio--vector-editing.html",
+    "id": "draw",
+    "keywords": "拆分 补画 路径 贝塞尔 控制点",
+    "summary": "编辑节点、拆片、补形，核对前后遮挡。",
+    "title": "矢量编辑与补画"
+  },
+  {
+    "group": "原画与分层",
+    "guide": "Guide/read/studio--examples--ai-part-sheet.html",
+    "href": "Labs/parts/index.html",
+    "id": "parts",
+    "keywords": "编号 分组 局部 矢量 ai parts",
+    "summary": "在猫头鹰的 39 个部件间切换，找到要改的路径。",
+    "title": "分件图与编号"
+  },
+  {
+    "command": ".\\svg-live2d.cmd init 水晶示范",
+    "group": "原画与分层",
+    "guide": "Guide/read/svg-live2d--references--04_动画.html",
+    "id": "crystal",
+    "job": "example",
+    "keywords": "旧版 兼容 教程 init still video",
+    "summary": "查看原图、标注、分层、材质和两帧校样。",
+    "title": "水晶示范工程"
+  },
+  {
+    "action": "portrait",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--头像制作.html",
+    "id": "portrait",
+    "keywords": "Live2D 头部 五官 眼睛 说话",
+    "summary": "在巡夜猫上调整转头、视线、眨眼和口型。",
+    "title": "头像表演"
+  },
+  {
+    "action": "skills",
+    "command": ".\\svg-live2d.cmd model rebuild --out 模型复建 --all",
+    "group": "建模与表演",
+    "guide": "Guide/read/modeling--README.html",
+    "id": "model",
+    "job": "model",
+    "keywords": "建模 角色 参考 技能 量体",
+    "summary": "按脸发、双手、四肢、躯干、衣装和肤色生成试摆。",
+    "title": "六项建模复建"
+  },
+  {
+    "find": "骨骼",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--modeling.html",
+    "id": "bones",
+    "keywords": "Spine IK FK 转轴 层级 运动学 约束",
+    "summary": "装骨、设置支点，核对正反向运动。",
+    "title": "骨骼与约束"
+  },
+  {
+    "find": "网格",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--modeling.html",
+    "id": "mesh",
+    "keywords": "骨骼 权重 胶水 Glue 网格 蒙皮 变形笔刷",
+    "summary": "局部刷权重，检查贴合与变形范围。",
+    "title": "网格、权重与接缝"
+  },
+  {
+    "find": "参数",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--参数管理.html",
+    "id": "params",
+    "keywords": "参数管理 Live2D Cubism 关键形",
+    "summary": "管理表达范围，联动面部和姿态。",
+    "title": "参数与关键形"
+  },
+  {
+    "find": "关键帧",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--motion.html",
+    "id": "timing",
+    "keywords": "轨道 时间轴 关键帧 贝塞尔 插值 动作",
+    "summary": "定位插值和缓动，调整动作的轻重。",
+    "title": "关键帧与曲线"
+  },
+  {
+    "find": "物理",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--motion.html",
+    "id": "physics",
+    "keywords": "物理 惯性 摆锤 外力 约束 二级运动",
+    "summary": "调整发梢、饰物和衣摆的惯性。",
+    "title": "物理与摆动"
+  },
+  {
+    "find": "部件",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--部件切换.html",
+    "id": "skin",
+    "keywords": "skin 换装 插槽 附件 部件",
+    "summary": "管理可见性、挂点与衣装组合。",
+    "title": "换装与部件切换"
+  },
+  {
+    "action": "ai",
+    "command": ".\\svg-live2d.cmd ai help --find \"拆片+单眼眨眼+保护前后\"",
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--AI制作.html",
+    "id": "ai",
+    "keywords": "ai do sample query 批量 试算 撤销 redo 回复",
+    "summary": "在当前工程查对象，预览操作后整批应用或丢弃。",
+    "title": "AI 局部试算"
+  },
+  {
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--art-desk--README.html",
+    "href": "Library/art-desk/index.html",
+    "id": "desk",
+    "keywords": "小样 AI 返修 练习 拆分",
+    "summary": "从原稿复做五个案例，对照第一次动作与局部返工。",
+    "title": "原画返修台"
+  },
+  {
+    "group": "建模与表演",
+    "guide": "Guide/read/studio--离线创作台.html",
+    "href": "Library/workshop/index.html",
+    "id": "workshop",
+    "keywords": "练习 案例 绑定 双图",
+    "summary": "从双稿支点到飘带、转角和接缝。",
+    "title": "八项制作练习"
+  },
+  {
+    "command": ".\\svg-live2d.cmd studio stream Library\\cases\\amber\\project.svgrig.json 直播.html",
+    "group": "录制与分场",
+    "guide": "Guide/read/studio--直播面捕.html",
+    "href": "Show/stream/index.html",
+    "id": "live",
+    "job": "stream",
+    "keywords": "摄像头 麦克风 直播 面捕 口型 录制",
+    "summary": "用试播信号调参数。使用真实设备时另行授权。",
+    "title": "直播与校准"
+  },
+  {
+    "group": "录制与分场",
+    "guide": "Guide/read/studio--录制返修.html",
+    "href": "Library/workshop/take-lab.html",
+    "id": "take",
+    "keywords": "录制 对比 调音台 失跟",
+    "summary": "按同一时刻对照录制曲线，复听后修补。",
+    "title": "录制返修"
+  },
+  {
+    "group": "录制与分场",
+    "guide": "Guide/read/studio--录制返修.html",
+    "href": "Labs/tracking/index.html",
+    "id": "tracking",
+    "keywords": "失跟 物理 发梢 惯性 drivePendulums",
+    "summary": "比较原始跟踪、修订轨和发梢联动。",
+    "title": "失跟与发梢"
+  },
+  {
+    "command": ".\\svg-live2d.cmd studio scene Library\\cases\\night\\project.scene.json 分场.html",
+    "group": "录制与分场",
+    "guide": "Guide/read/studio--分场剪辑.html",
+    "href": "Library/cases/night/edit.html",
+    "id": "scene",
+    "keywords": "场景 多幕 多角色 字幕 对白 转场",
+    "summary": "直接剪辑巡夜猫，管理镜头、字幕、音轨和角色。",
+    "title": "分场剪辑"
+  },
+  {
+    "group": "录制与分场",
+    "guide": "Guide/read/studio--分场剪辑.html",
+    "href": "Library/cases/reply/edit.html",
+    "id": "audio",
+    "keywords": "音频 配音 音效 多幕 音量 混音",
+    "summary": "查看三幕剪辑中的对白、提示音与音效。",
+    "title": "多幕与声音"
+  },
+  {
+    "command": ".\\svg-live2d.cmd summon compose --demo --out 星枭.mp4",
+    "group": "录制与分场",
+    "guide": "Guide/read/mdpro3-summon--README.html",
+    "id": "summon",
+    "job": "summon",
+    "keywords": "召唤 索引 卡片 透明 webm 60fps mdpro3",
+    "summary": "用透明角色、名条和原创底效合成星枭登场。",
+    "title": "MDPro3 召唤动画"
+  },
+  {
+    "command": ".\\svg-live2d.cmd summon lookup attribute 暗",
+    "group": "录制与分场",
+    "guide": "Guide/read/mdpro3-summon--references--特效总览.html",
+    "id": "lookup",
+    "keywords": "卡片 属性 声音 特效 线索 时间点 lookup",
+    "summary": "按卡号、属性和召唤条件查询本地目录。",
+    "title": "召唤特效索引"
+  },
+  {
+    "command": ".\\svg-live2d.cmd flow plan --project \"我的作品\" --target preview",
+    "group": "导出与迁移",
+    "guide": "Guide/read/workflow--README.html",
+    "id": "flow",
+    "keywords": "flow auto plan fork verify 发布 工程 撤销 历史 版本",
+    "summary": "查看制作范围、从交付版开新草稿，按需复用结果。",
+    "title": "项目版本管理"
+  },
+  {
+    "command": ".\\svg-live2d.cmd make Studio\\source\\studio\\examples\\ai-leaf.svg --out 叶片校样",
+    "group": "导出与迁移",
+    "guide": "Guide/read/workflow--README.html",
+    "id": "make",
+    "job": "make",
+    "keywords": "make 创建 预览 试片 另存 重开",
+    "summary": "选 SVG、PSD、角色或分场，另存工程、编辑页与关键姿态。",
+    "title": "工程与三帧校样"
+  },
+  {
+    "action": "export",
+    "command": ".\\svg-live2d.cmd make Library\\cases\\cuff\\project.svgrig.json --out 绸带成片 --release",
+    "group": "导出与迁移",
+    "guide": "Guide/read/studio--export.html",
+    "id": "movie",
+    "job": "release",
+    "keywords": "release 渲染 视频 编码 导出 成片 预览 检查",
+    "summary": "导出角色 MP4 和 GIF，或制作多幕 MP4。",
+    "title": "成片与交付检查"
+  },
+  {
+    "command": ".\\svg-live2d.cmd gif Library\\cases\\cuff\\film.mp4 绸带.gif",
+    "group": "导出与迁移",
+    "id": "gif",
+    "job": "gif",
+    "keywords": "gif 视频 转码",
+    "summary": "把本地成片转换为循环动图。",
+    "title": "循环 GIF"
+  },
+  {
+    "command": ".\\svg-live2d.cmd frames Library\\cases\\cuff\\film.mp4 --out 绸带帧包.zip",
+    "group": "导出与迁移",
+    "guide": "Guide/read/studio--interop.html",
+    "id": "frames",
+    "job": "frames",
+    "keywords": "Spine 4.2 atlas 帧动画 视频 导出",
+    "summary": "由视频或 PNG 序列打包逐帧附件、图集和时间线。",
+    "title": "成片转 Spine"
+  },
+  {
+    "command": ".\\svg-live2d.cmd asset formats export",
+    "group": "导出与迁移",
+    "guide": "Guide/read/studio--interop.html",
+    "href": "Labs/exchange/index.html",
+    "id": "interop",
+    "keywords": "Spine Deform Live2D Cubism 外部导入 moc3 cmo3 motion3",
+    "summary": "查可编辑网格、参数、动作与表情的往返示例。",
+    "title": "Spine 与 Cubism 迁移"
+  },
+  {
+    "command": ".\\svg-live2d.cmd studio sdk Library\\cases\\amber\\project.svgrig.json 播放库",
+    "group": "导出与迁移",
+    "guide": "Guide/read/studio--Web运行库.html",
+    "href": "Show/sdk/index.html",
+    "id": "sdk",
+    "job": "sdk",
+    "keywords": "Web SDK JavaScript 集成 运行时",
+    "summary": "导出自己的播放器和模型，或查看 SDK 接入示例。",
+    "title": "Web 播放库"
+  },
+  {
+    "group": "导出与迁移",
+    "guide": "Guide/read/studio--互动制作.html",
+    "href": "Show/interaction/index.html",
+    "id": "interaction",
+    "keywords": "热点 hit 交互 点击 触发",
+    "summary": "触碰巡夜猫耳朵和脸颊，观察不同反应。",
+    "title": "点击互动"
+  },
+  {
+    "group": "导出与迁移",
+    "guide": "Guide/read/studio--Web运行库.html",
+    "href": "Show/game/index.html",
+    "id": "game",
+    "keywords": "游戏 WebGL Phaser 3.90",
+    "summary": "试用同屏多角色、换装与命中事件。",
+    "title": "Phaser 试场"
+  },
+  {
+    "command": ".\\svg-live2d.cmd match 参考.png 成片.mp4 --fps 60",
+    "group": "导出与迁移",
+    "id": "findframe",
+    "keywords": "match reference 找帧 逐帧 比对",
+    "summary": "从参考图找到成片中的匹配时刻。",
+    "title": "以图找帧"
+  },
+  {
+    "command": ".\\svg-live2d.cmd doctor",
+    "group": "导出与迁移",
+    "id": "doctor",
+    "job": "doctor",
+    "keywords": "诊断 运行库 环境 doctor",
+    "summary": "验证本地引擎、浏览器、字体和媒体工具。",
+    "title": "运行环境检查"
+  },
+  {
+    "command": ".\\svg-live2d.cmd check",
+    "group": "导出与迁移",
+    "id": "check",
+    "job": "check",
+    "keywords": "check SHA256 校验 完整性",
+    "summary": "按清单核对文件摘要，定位缺失和变动。",
+    "title": "套件完整性"
+  }
+]

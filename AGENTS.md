@@ -1,5 +1,7 @@
 # 接续 Studio 研发
 
+从[工作台](workbench/README.md)进入新版界面开发。主分支保留编辑器与制作工具源码，完整在线版在 `gh-pages`。开发工具与用户解压的 Windows 套件目录不同。改界面先用 `python -B -m unittest discover -s workbench`，再按[浏览器回归](workbench/tests/README.md)分别检查断网与站点。发布前分清公开素材与本机工程。
+
 ## 核心研发标准
 
 产品目标是 Live2D 的头像表现能力 + Spine 的骨骼动画能力 + SVG 的可编程性 + AI 原生的低 Token 制作流程。自有引擎独立开发和运行，第三方格式属于可选迁移能力。

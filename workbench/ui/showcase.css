@@ -1,0 +1,53 @@
+.hero-art:focus-visible{outline-offset:-4px}
+.hero-body button{pointer-events:auto}
+#spotlight .section{justify-content:flex-start;gap:22px;flex-wrap:wrap;margin-top:23px}
+#spotlight .chips{margin:0;gap:2px}
+#spotlight .textlink{margin-left:auto}
+.film-tabs span{font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
+.reel .thumb{aspect-ratio:16/9;background:#16273a}
+.still{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.still:focus-visible{outline-offset:-3px}
+.still:not(.crop) img:not(.backdrop){object-fit:contain;object-position:center}
+.still img.backdrop{filter:blur(14px) brightness(.74);transform:scale(1.3)}
+.still i,.still time{position:absolute;display:grid;place-items:center;color:white;bottom:9px;background:#08192bc7;border-radius:6px}
+.still i{left:10px;width:27px;height:27px;border-radius:50%;border:1px solid #ffffff7a}
+.still svg{fill:currentColor}
+.still time{right:10px;font-size:11px;font-weight:550;padding:3px 7px;font-variant-numeric:tabular-nums}
+.still:hover i,.still:focus-visible i{background:#0c7a70}
+.reel .film-info{flex:1;flex-direction:column;gap:7px;align-items:stretch;padding:12px 14px 14px}
+.reel h3 button{text-align:left;font-weight:650;line-height:1.5}
+.reel h3 button:hover{color:var(--teal)}
+.reel small{margin:0;display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.reel small span{color:#678097;white-space:nowrap;font-variant-numeric:tabular-nums}
+.playback{border-top:1px solid #edf1f5;padding-top:13px}
+.playback select{font:inherit;font-size:13px;color:#355165;background:white;border:1px solid #dce5ec;border-radius:7px;padding:7px 8px;cursor:pointer}
+.playback [data-op=replay]{margin-left:auto}
+@media(max-width:1110px){
+ .watch-hero{left:auto;right:14px;bottom:12px}
+ .rail nav{min-height:0}
+}
+@media(max-width:740px){
+ .hero-art{width:52%}
+ #spotlight .section{gap:8px}
+ .rail nav button{padding-inline:1px}
+ .rail nav button span{line-height:1.2}
+ .playback [data-op=replay]{margin-left:0}
+ .reel small span{display:none}
+}
+@media(max-width:535px){
+ .hero-art{width:60%}
+ .hero-art img,.hero-art video{mask-image:linear-gradient(90deg,transparent,#000 14%)}
+ .watch-hero{bottom:8px;right:8px;padding:5px 9px}
+ #spotlight .chips{width:100%;order:3}
+ .reel .film-info{padding:9px 10px 11px;gap:4px}
+ .still i{width:21px;height:21px;left:6px;bottom:6px}
+ .still time{right:6px;bottom:6px;padding:2px 6px}
+ .film-tabs{gap:3px}
+ .film-tabs button{gap:3px;padding:4px 5px}
+ .film-tabs span{display:none}
+}
+@media(max-width:390px){
+ .rail nav button span{word-break:break-all;max-width:2.2em}
+ .watch-hero{font-size:10px}
+ .hero-body{padding-inline-start:12px}
+}

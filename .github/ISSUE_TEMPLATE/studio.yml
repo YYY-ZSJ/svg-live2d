@@ -1,0 +1,39 @@
+name: Studio 使用问题 · Bug report
+description: 报告编辑、预览、导出或安装时遇到的具体问题。
+body:
+  - type: markdown
+    attributes:
+      value: 这是公开页面。请使用可分享的小样，移除账号、私人原稿、录制素材和本机路径。
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 使用的版本 / Edition
+      options:
+        - 在线工作台 / Web
+        - 离线网页版 / Offline
+        - Windows x64
+        - 单文件编辑器 / Single HTML
+        - 源码或技能 / Source or skills
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Studio 版本、系统和浏览器 / Version and environment
+      placeholder: v0.2.0 · Windows 11 · Edge
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 如何复现 / Steps to reproduce
+      description: 从入口、示例名称或输入格式写起。请注明具体帧或操作位置。
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+      description: 如果有报错，请附第一条错误和脱敏后的最小示例。
+    validations:
+      required: true

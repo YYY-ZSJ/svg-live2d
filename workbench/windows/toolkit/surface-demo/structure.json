@@ -1,0 +1,49 @@
+{
+  "asset_sha256": "3f9245c40485c469964f4aaed7ece03e8163ab3b8c1915c1a5d9004e0651688f",
+  "loop_seconds": 2,
+  "controls": {
+    "tassel": {
+      "root_y": 145,
+      "tip_y": 270,
+      "root_gain": 0,
+      "tip_gain": 1,
+      "driver": "wind"
+    }
+  },
+  "parameters": {
+    "wind": {
+      "amplitude_px": 48,
+      "wave": "sin"
+    }
+  },
+  "surfaces": [
+    {
+      "id": "paper",
+      "svg_ids": [
+        "paper"
+      ],
+      "binding": "tassel"
+    },
+    {
+      "id": "silk",
+      "svg_ids": [
+        "silk"
+      ],
+      "binding": null
+    }
+  ],
+  "local_occlusion": {
+    "fragment_order": [
+      {
+        "scope": "whole_fragment",
+        "front": "paper",
+        "back": "silk",
+        "when": {
+          "parameter": "wind",
+          "min": 0.28,
+          "max": 1
+        }
+      }
+    ]
+  }
+}

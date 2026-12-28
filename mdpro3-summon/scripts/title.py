@@ -17,6 +17,11 @@ def find_font(spec):
         if not path.is_file():
             raise ValueError(f"找不到字体 {path}")
         return path
+    parents = Path(__file__).resolve().parents
+    if len(parents) > 4 and parents[2].name == "source":
+        font = parents[4] / "runtime/fonts/NotoSansCJKsc-Regular.otf"
+        if font.is_file():
+            return font
     for path in (
         "C:/Windows/Fonts/msyhbd.ttc",
         "/System/Library/Fonts/PingFang.ttc",
@@ -119,6 +124,10 @@ def layout(spec, folder):
 
 def draw_title(spec, target, total, folder):
     base, icon, count, direction = layout(spec, folder)
+    flash = spec.get("badgeFlash", False)
+    if not isinstance(flash, bool):
+        raise ValueError("badgeFlash 须用 true 或 false")
+    light = Image.new("RGBA", icon.size, "white") if flash and spec["form"] != "link" else None
     command = [
         "ffmpeg",
         "-v",
@@ -151,7 +160,7 @@ def draw_title(spec, target, total, folder):
                     continue
                 picture = icon
                 if progress < 1:
-                    picture = icon.copy()
+                    picture = Image.blend(light, icon, progress) if light is not None else icon.copy()
                     picture.putalpha(icon.getchannel("A").point(lambda a, opacity=progress: round(a * opacity)))
                 x = round(WIDTH / 2 + (j - (count - 1) / 2) * 39.5 - picture.width / 2)
                 layer.alpha_composite(picture, (x, 47 - picture.height // 2))

@@ -1,16 +1,18 @@
 # 离线发行
 
-[Studio v0.1.0-alpha.2](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2) 的工作台在 `Studio/index.html`，根目录的 `启动 Studio.html` 是单文件编辑器。开发者按下文打包生成的 ZIP 则从 `index.html` 或 `start.html` 进入。`start.html#new` 新建工程，`start.html#open` 选文件，`start.html#portrait` 打开头像练习。编辑和播放均可离线运行。
+打开 [SVG Live2D Studio 工作台](https://yyy-zsj.github.io/svg-live2d/)，或从 [v0.2.0 发行页](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.2.0) 下载网页版或 Windows x64 套件。两种 ZIP 都要完整解压，然后双击根目录的 `index.html`。离线编辑和播放请保留原有目录结构。
 
-下载 [Studio 2026-12-18.1](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)，全部解压后打开 `index.html`。首页提供千夏的全幅与特写成片、六个独立建模工具和七个可编辑工程。围巾教程所用的原始画稿、重放脚本和成片在 `projects/neko/assets/`。自有程序见 `source/LICENSE`，各类示例与外部资料见 `source/docs/RIGHTS.md`。
+「作品展示」可以看成片，「示例工程」可以打开角色再编辑。[技能库](https://yyy-zsj.github.io/svg-live2d/#skills)提供任务说明和六项建模试摆。随包源码在 `Studio/source/`，围巾教程的原始画稿、重放脚本和成片在 `Studio/projects/neko/assets/`。自有程序许可见 `LICENSE`，各类示例与外部资料见 `Studio/source/docs/RIGHTS.md`。
 
-想用自己的参数复建时，可单独下载[六项技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)或[主技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip)。[发行说明](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1)和 [SHA-256 摘要](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt)可用于核对下载。
+Windows 桌面、视频和校样功能需要额外组件。首次双击 `setup-windows.cmd` 安装，完成后双击「打开 SVG Live2D Studio.cmd」。离线安装见同目录的 `setup-windows.md`。根目录的 `SHA256SUMS` 记录发行文件的校验值。
 
-在编辑器顶栏点「导出动画」，可以选择 [Spine 4.2 逐帧保真或可编辑骨架](export.md#spine)。Windows 用户可另用包内的 `成片转Spine.cmd` 转换视频和 PNG 序列，环境要求见包内使用说明。
+在编辑器顶栏点「导出动画」，可以选择 [Spine 4.2 逐帧保真或可编辑骨架](export.md#spine)。需要转换已有视频或 PNG 序列时，在 Windows 套件中运行 `Studio/成片转Spine.cmd`。
 
 ## 从当前源码打包
 
-当前源码重新生成的编辑器支持[原生独立交付](export.md#从当前工程独立交付)。无需安装 Spine 或 Cubism。上方历史发行包维持原状。[单工程便携包实测](roadmap-evidence/source-rebuild.json)从压缩包内的源码重新生成编辑器、播放器，再修改、撤销、下载和重开。
+以下步骤单独构建内核和教学示例。完整工作台和桌面组件请使用上方发行包。内核包从 `index.html` 或 `start.html` 进入。`start.html#new` 新建工程，`start.html#open` 选文件，`start.html#portrait` 打开头像练习。
+
+当前源码重新生成的编辑器支持[原生独立交付](export.md#从当前工程独立交付)。无需安装 Spine 或 Cubism。[单工程便携包实测](roadmap-evidence/source-rebuild.json)从压缩包内的源码重新生成编辑器、播放器，再修改、撤销、下载和重开。
 
 在仓库根目录用 Python 3.11+ 和 Node.js 24 运行以下命令。输出使用新文件名，避免覆盖历史包。
 
@@ -19,7 +21,7 @@ python -B -X utf8 studio/release.py studio/examples/creator-release.json Studio.
 python -B -X utf8 studio/package_skills.py downloads
 ```
 
-第一条生成 Studio，第二条在 `downloads/` 生成主技能和六项合集。正式清单启用 `"modeling": true`，现场从将要发出的六个技能重建示例，检查来源和几何再提取离线页。`"showcase": "sunna-v14"` 将仓库已有的两张演示 GIF 放在启动页首位。自选工程清单可以省略这两项，保留原有的工程与主技能。
+第一条生成内核示例包，第二条在 `downloads/` 生成主技能和六项合集。正式清单启用 `"modeling": true`，现场从将要发出的六个技能重建示例，检查来源和几何再提取离线页。历史清单的 `showcase` 选项用于仓库中的两张演示 GIF。完整套件未附这两份历史演示文件，使用随包源码复建时请省略该字段。自选工程清单可按需保留建模练习。
 
 在解压后的 `source/` 或六项合集根目录，运行 `node modeling/rebuild.mjs --input modeling/example --out study`，再用 `node modeling/rebuild.mjs --check study` 回读。详见[建模练习](../modeling/README.md)。
 

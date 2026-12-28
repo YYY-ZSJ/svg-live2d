@@ -1,5 +1,7 @@
 # SVG Live2D Studio 总任务
 
+[在线创作](https://yyy-zsj.github.io/svg-live2d/) · [版本与安装](../README.md#downloads) · [工作台构建](../workbench/README.md) · [内核验收](../studio/release.md)
+
 ## 产品目标与完成标准
 
 **Live2D 的头像表现能力 + Spine 的骨骼动画能力 + SVG 的可编程性 + AI 原生的低 Token 制作流程。**
