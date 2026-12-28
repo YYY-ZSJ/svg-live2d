@@ -14,7 +14,7 @@
 
 | [호박 · 눈을 감고 끄덕이기　/　퍼펫 애니메이션](https://yyy-zsj.github.io/svg-live2d/#showcase/puppet) | [별부엉이 · 등장　/　소환 연출](https://yyy-zsj.github.io/svg-live2d/#showcase/summon) |
 |:---:|:---:|
-| [![호박 · 눈을 감고 끄덕이기　/　퍼펫 애니메이션](examples/previews/v0.2.0/amber-nod.gif)](https://yyy-zsj.github.io/svg-live2d/#showcase/puppet) | [![별부엉이 · 등장　/　소환 연출](examples/previews/v0.2.0/star-owl.gif)](https://yyy-zsj.github.io/svg-live2d/#showcase/summon) |
+| <a href="https://yyy-zsj.github.io/svg-live2d/#showcase/puppet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/previews/v0.2.0/amber-nod-still.webp"><img src="examples/previews/v0.2.0/amber-nod.webp" width="416" alt="호박 · 눈을 감고 끄덕이기　/　퍼펫 애니메이션"></picture></a> | <a href="https://yyy-zsj.github.io/svg-live2d/#showcase/summon"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/previews/v0.2.0/star-owl-still.webp"><img src="examples/previews/v0.2.0/star-owl.webp" width="416" alt="별부엉이 · 등장　/　소환 연출"></picture></a> |
 
 <a name="tutorial"></a>
 

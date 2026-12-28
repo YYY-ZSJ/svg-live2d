@@ -14,7 +14,7 @@ The [gallery](https://yyy-zsj.github.io/svg-live2d/#showcase) has 19 playable cl
 
 | [Amber · A sleepy nod　/　Puppet animation](https://yyy-zsj.github.io/svg-live2d/#showcase/puppet) | [Star Owl · Entrance　/　Summoning sequence](https://yyy-zsj.github.io/svg-live2d/#showcase/summon) |
 |:---:|:---:|
-| [![Amber · A sleepy nod　/　Puppet animation](examples/previews/v0.2.0/amber-nod.gif)](https://yyy-zsj.github.io/svg-live2d/#showcase/puppet) | [![Star Owl · Entrance　/　Summoning sequence](examples/previews/v0.2.0/star-owl.gif)](https://yyy-zsj.github.io/svg-live2d/#showcase/summon) |
+| <a href="https://yyy-zsj.github.io/svg-live2d/#showcase/puppet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/previews/v0.2.0/amber-nod-still.webp"><img src="examples/previews/v0.2.0/amber-nod.webp" width="416" alt="Amber · A sleepy nod　/　Puppet animation"></picture></a> | <a href="https://yyy-zsj.github.io/svg-live2d/#showcase/summon"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/previews/v0.2.0/star-owl-still.webp"><img src="examples/previews/v0.2.0/star-owl.webp" width="416" alt="Star Owl · Entrance　/　Summoning sequence"></picture></a> |
 
 <a name="tutorial"></a>
 

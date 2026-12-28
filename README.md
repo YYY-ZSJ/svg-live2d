@@ -14,7 +14,7 @@
 
 | [琥珀 · 闭眼点头　/　木偶动画](https://yyy-zsj.github.io/svg-live2d/#showcase/puppet) | [星枭 · 登场　/　召唤动画](https://yyy-zsj.github.io/svg-live2d/#showcase/summon) |
 |:---:|:---:|
-| [![琥珀 · 闭眼点头　/　木偶动画](examples/previews/v0.2.0/amber-nod.gif)](https://yyy-zsj.github.io/svg-live2d/#showcase/puppet) | [![星枭 · 登场　/　召唤动画](examples/previews/v0.2.0/star-owl.gif)](https://yyy-zsj.github.io/svg-live2d/#showcase/summon) |
+| <a href="https://yyy-zsj.github.io/svg-live2d/#showcase/puppet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/previews/v0.2.0/amber-nod-still.webp"><img src="examples/previews/v0.2.0/amber-nod.webp" width="416" alt="琥珀 · 闭眼点头　/　木偶动画"></picture></a> | <a href="https://yyy-zsj.github.io/svg-live2d/#showcase/summon"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/previews/v0.2.0/star-owl-still.webp"><img src="examples/previews/v0.2.0/star-owl.webp" width="416" alt="星枭 · 登场　/　召唤动画"></picture></a> |
 
 <a name="tutorial"></a>
 
