@@ -74,7 +74,7 @@ function editorManifest(imports){
   return '<script type="application/json" id="releaseManifest">'+scriptJson(config)+'</script>';
 }
 
-export function pack(model,mode,live=false,extraEditors=[]) {
+export function pack(model,mode,live=false,extraEditors=[],starter) {
   if(!['editor','player','release'].includes(mode))throw Error('模式应为 editor、player 或 release');
   if(mode==='release'){
     const {config,imports}=outputTemplate('release');
@@ -86,12 +86,13 @@ export function pack(model,mode,live=false,extraEditors=[]) {
   if(editor)addModules(imports,'editor-tools.mjs',...extraEditors);
   const data={
     MODE:mode,LIVE:String(live),RELEASE_MANIFEST:manifest,
+    STARTER:editor&&starter?`<script type="application/json" id="starter">${scriptJson(starter)}</script>`:'',
     PROJECT_JSON:scriptJson(editor?model:{...model,history:{cursor:0,entries:[]}}),
     STUDIO_IMPORTS:JSON.stringify({imports})
   };
   const css=read('studio.css')+(editor?'\n'+read('timeline-sheet.css')+'\n'+read('project-entry.css'):'');
   return read('shell.html').replace('/*__STUDIO_CSS__*/',()=>css)
-    .replace(/__(MODE|LIVE|RELEASE_MANIFEST|PROJECT_JSON|STUDIO_IMPORTS)__/g,(_,key)=>data[key]);
+    .replace(/__(MODE|LIVE|RELEASE_MANIFEST|STARTER|PROJECT_JSON|STUDIO_IMPORTS)__/g,(_,key)=>data[key]);
 }
 export function mutateFile(file,command) {
   const lock=file+'.lock';

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$heading</title>
+<link rel="stylesheet" href="source/studio/launcher.css">
+</head>
+<body>
+<header><div>
+  <h1><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 10 15 3l12 7-12 7z M3 15l12 7 12-7 M3 20l12 7 12-7"/></svg>SVG Live2D <span>Studio</span></h1>
+  <nav aria-label="工作台导航"><a href="#projects">示例工程</a>$tool_link<a href="#guide">AI 制作</a>$films<a href="使用说明.txt">使用说明</a></nav>
+</div></header>
+<main>
+  <section class="start">
+    <div class="headline">
+      <strong>离线工作台</strong>
+      <h2>从一张 SVG 开始</h2>
+      <p>调整表情、绑定骨骼、编排动作，或继续上次保存的工程。</p>
+      <nav aria-label="开始制作">
+        <a href="start.html#open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15V4h6l2 2h7v3M2 16l2-7h14l-2 7z"/></svg>打开 SVG 或工程</a>
+        <a href="start.html#new"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>新建工程</a>
+      </nav>
+    </div>
+    <a class="portrait" href="start.html#portrait" aria-label="编辑巡夜猫头像示例">
+      <svg viewBox="0 0 480 300" aria-hidden="true">
+        <ellipse cx="231" cy="148" rx="202" ry="108" transform="rotate(-17 231 148)"/>
+        <path d="M1 236C105 20 291 336 479 26"/>
+        <path class="tangent" d="M329 80L437 110M9 140L135 176"/>
+        <circle cx="9" cy="140" r="3"/><circle cx="135" cy="176" r="3"/>
+        <circle cx="437" cy="110" r="3"/><circle cx="329" cy="80" r="3"/>
+        <path class="node" d="M67 153h10v10H67zM378 90h10v10h-10z"/>
+      </svg>
+      <img src="source/studio/examples/face-plan.svg" alt="巡夜猫分层头像">
+      <span><b>巡夜猫</b> 编辑头像示例 ↗</span>
+    </a>
+  </section>
+  <section id="projects">
+    <div class="section-heading">
+      <h2>示例工程 <small>$count</small></h2>
+      <label class="layout"><input type="checkbox" id="compact"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h1m3 0h10M3 10h1m3 0h10M3 15h1m3 0h10"/></svg>紧凑列表</label>
+    </div>
+    <div class="projects grid">$cards</div>
+  </section>
+  $tools
+  <section id="guide"><h2>AI 制作</h2>$prompts</section>
+  $intro
+  <aside><b>已有视频或 GIF？</b> 在 Windows 双击包内的「成片转Spine.cmd」可转换为逐帧版。所需环境见<a href="使用说明.txt">使用说明</a>。网页内导出工程无需安装工具。</aside>
+</main>
+<footer><a href="manifest.json">素材来源与校验清单</a><a href="source/LICENSE">代码许可</a><a href="source/docs/RIGHTS.md">素材与第三方声明</a></footer>
+$downloads
+</body>
+</html>

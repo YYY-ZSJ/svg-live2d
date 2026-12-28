@@ -7,9 +7,11 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from string import Template
 from urllib.parse import quote
 
 from release_assets import collect
@@ -175,6 +177,8 @@ def showcase(has_labs):
 
 def landing(root,title,entries,*,has_films=False):
     first=entries[0]['id']
+    subprocess.run(['node',str(HERE/'pack-start.mjs'),str(root/'start.html')],check=True,
+                   env={**os.environ,'PYTHON':sys.executable})
     has_labs=(root/'modeling').is_dir()
     intro=showcase(has_labs) if (root/'source/examples/previews/sunna-v14.gif').is_file() else ''
     tools=modeling_section(read_tools(root/'source')) if has_labs else ''
@@ -187,19 +191,14 @@ def landing(root,title,entries,*,has_films=False):
                              input=json.dumps(paths),capture_output=True,text=True,encoding='utf8',check=True).stdout
     heading=html.escape(title)
     films='<a href="films.html">放映室 · 逐帧回编</a>' if has_films else ''
-    (root/'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading}</title>
-<link rel="stylesheet" href="source/studio/launcher.css">
-<header><div><h1>SVG Live2D Studio</h1>{films}<a href="使用说明.txt">使用说明</a></div></header>
-<main>{intro}{tools}
-<section id="projects"><h2>{'示例工程' if intro else heading}</h2>
-<p>打开编辑器，修改图层与动作，再从「导出动画」保存画面或导出 Spine 4.2 动画。</p>
-<div class="projects grid">{cards}</div></section>
-{prompt_section(root)}
-<aside><b>已有视频或 GIF？</b> 在 Windows 双击包内的「成片转Spine.cmd」可转换为逐帧版。所需环境见<a href="使用说明.txt">使用说明</a>。网页内导出工程无需安装工具。</aside></main>
-<footer><a href="manifest.json">素材来源与校验清单</a><a href="source/LICENSE">代码许可</a><a href="source/docs/RIGHTS.md">素材与第三方声明</a></footer>{downloads}</html>''',encoding='utf-8',newline='\n')
+    template=Template((HERE/'launcher.html').read_text(encoding='utf-8'))
+    tool_link='<a href="#tools">建模试摆</a>' if has_labs else ''
+    page=template.substitute(heading=heading,tool_link=tool_link,films=films,count=len(entries),cards=cards,
+                             tools=tools,prompts=prompt_section(root),intro=intro,downloads=downloads)
+    (root/'index.html').write_text(page,encoding='utf-8',newline='\n')
     (root/'使用说明.txt').write_text(f'''{title}
 
-解压全部文件，用 Chrome 或 Edge 打开 index.html，选择工程的编辑器或播放器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
+解压全部文件，用 Chrome 或 Edge 打开 index.html，可以新建工程、打开 SVG，或编辑巡夜猫头像。单独运行 start.html 也可以进入编辑器。页面、模块、可编辑 SVG、绑定和已登记的资源都在本地。编辑后点击“保存工程”，可用“打开工程”读回下载的 JSON。
 
 {instructions}智能体拆图、绑定与补画的提示词见 source/{AI_GUIDE}。可以将 source/svg-live2d 整个目录复制到项目的 .agents/skills/ 下，也可直接请智能体读取 source/svg-live2d/SKILL.md。请保留 source/studio 供工程命令使用。六图脚本使用 Python、NumPy、OpenCV 和 Pillow。离线页面本身不连接 AI 服务。
 

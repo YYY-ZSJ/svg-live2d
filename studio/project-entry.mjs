@@ -1,3 +1,4 @@
+import {svgXml} from './model.mjs';
 import {blankProject} from './project-settings.mjs';
 import {readProjectFile} from './import-browser.mjs';
 
@@ -46,9 +47,16 @@ export function mountProjectEntry({canvas,load,model,save}){
   }
   for(const [name,width,height] of [['横屏',1920,1080],['竖屏',1080,1920],['方形',1024,1024]]){
     const preset=document.createElement('button');preset.type='button';preset.textContent=name;
-    preset.onclick=()=>{fields.width.value=width;fields.height.value=height;};
+    preset.title=width+' × '+height;
+    preset.onclick=()=>{
+      fields.width.value=width;fields.height.value=height;
+      for(const button of field('.presets').children)button.setAttribute('aria-pressed',button===preset);
+    };
     field('.presets').append(preset);
   }
+  field('.sizes').oninput=()=>{
+    for(const button of field('.presets').children)button.removeAttribute('aria-pressed');
+  };
   field('[data-backup]').onclick=save;
   field('[data-cancel]').onclick=()=>dialog.close();
   dialog.onclose=()=>{if(dialog.open)return;attempt++;file=null;fields.file.value='';};
@@ -78,5 +86,44 @@ export function mountProjectEntry({canvas,load,model,save}){
     });
   }
   document.body.append(dialog);
+  const button=document.getElementById('newProject');
+  button.hidden=false;button.onclick=()=>show(true);
+  const refresh=mountStart(canvas,model,button.onclick,()=>document.getElementById('open').click(),load);
   if(location.hash==='#open'||location.hash==='#new')show(location.hash==='#new');
+  return refresh;
+}
+
+function mountStart(canvas,model,create,open,load){
+  const example=document.getElementById('starter');
+  if(!example)return;
+  const starter=JSON.parse(example.textContent),initial=model();
+  if(location.hash==='#portrait'){
+    load(starter);
+    return;
+  }
+  const welcome=document.createElement('section');
+  welcome.className='start-panel';
+  welcome.setAttribute('aria-label','开始创作');
+  welcome.innerHTML=`<div class="start-actions">
+    <div class="start-art" aria-hidden="true"><svg viewBox="0 0 150 54">
+      <path d="M7 44Q46 -18 80 25T143 9" fill="none" stroke="#0c8a7f" stroke-width="2.5"/>
+      <path d="M59 4 100 46" stroke="#7e97b0" stroke-width="1.5"/>
+      <g fill="#fff" stroke="#008275" stroke-width="2"><circle cx="59" cy="4" r="3"/><circle cx="100" cy="46" r="3"/>
+      <path d="M3 40h8v8H3zM139 5h8v8h-8z"/><path fill="#26cbb1" d="M75 20h10v10H75z"/></g></svg></div>
+    <h2>开始创作</h2>
+    <p>将 SVG 或工程文件拖到这里</p>
+    <div class="start-buttons"><button data-choose>打开文件</button><button data-new>新建画布</button></div>
+    <button class="start-example"><img alt=""><span><b>巡夜猫</b>试调转头、眨眼和视线</span><span aria-hidden="true">↗</span></button>
+    <button class="start-skip">进入空白画布</button>
+  </div>`;
+  const find=selector=>welcome.querySelector(selector);
+  find('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgXml(starter.source.svg));
+  find('[data-new]').onclick=create;
+  find('[data-choose]').onclick=open;
+  find('.start-example').onclick=()=>load(starter);
+  find('.start-skip').onclick=()=>welcome.remove();
+  canvas.append(welcome);
+  return ()=>{
+    if(model()!==initial||model().revision)welcome.remove();
+  };
 }

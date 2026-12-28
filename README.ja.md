@@ -2,9 +2,15 @@
 
 [简体中文](README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md)
 
-一枚の立ち絵をパーツごとに動かせる SVG に描き起こします。ブラウザーで毛束のカーブや関節の支点を調整し、動きを付けて MP4、ループ GIF、Spine 4.2 形式に書き出せます。
+ブラウザーで SVG のキャラクターに表情や動きを付けられます。視線や口の形を調整し、手足にボーンを設定して、Web ページ、動画、Spine アニメーションに書き出せます。
 
-**[Studio をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [モデリングツール](#modeling) · [編集チュートリアル](#tutorial) · [Spine 4.2](#spine) · [ダウンロード一覧](#downloads)
+**[Studio Alpha をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip)**　·　[単体エディター](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html)　·　[安定版 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)　·　[リリース情報と既知の問題](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)
+
+[<img src="examples/previews/studio-v0.1.0-alpha.2.png" width="880" alt="Studio Alpha の編集画面。レイヤー、プレビュー、タイムライン、顔の向きやまばたき、視線の調整パネル">](examples/previews/studio-v0.1.0-alpha.2.png)
+
+**v0.1.0-alpha.2**　`启动 Studio.html` に SVG をドラッグするか、「巡夜猫」で顔の向きや視線、まばたきを調整します。ZIP をすべて展開して `Studio/index.html` を開くと、7 つの作例と 6 種類のモデリングツールを使えます。
+
+[ワークスペースを見る](examples/previews/studio-v0.1.0-alpha.2-workbench.png) · [AI での制作と修正](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/AI制作.md) · [制作 Skill](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/svg-live2d/SKILL.md) · [Web ランタイム](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/Web运行库.md) · [モデリングツール](#modeling) · [編集チュートリアル](#tutorial) · [Spine 4.2](#spine) · [ダウンロード一覧](#downloads)
 
 ## 『ゼンレスゾーンゼロ』千夏 · 6秒のループ
 
@@ -18,7 +24,7 @@
 
 ## 6 つのモデリングツール
 
-Studio を展開して `index.html` を開き、「建模试摆」からツールを選びます。「衣装」で「抬臂」を動かして腕を上げ、袖口の縫い目の長さと画面上の幅、肘に寄るひだを見比べてみましょう。
+Alpha 版は `Studio/index.html`、安定版は `index.html` を開き、「建模试摆」からツールを選びます。「衣装」で「抬臂」を動かして腕を上げ、袖口の縫い目の長さと画面上の幅、肘に寄るひだを見比べてみましょう。
 
 [<img src="examples/previews/modeling-tools.png" width="850" alt="顔と髪、手、四肢と靴、胴体、衣装、肌の色合いを試せる 6 つのツール">](modeling/README.md)
 
@@ -28,20 +34,25 @@ Studio を展開して `index.html` を開き、「建模试摆」からツー�
 
 ## ダウンロードと設定
 
+> [Alpha 版リリース情報](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)　Chrome または Edge の新しいバージョンをご利用ください。編集は端末内で完結します。
+
 | 用途 | 入手先 | 最初の操作 |
 | --- | --- | --- |
+| オフライン版 · Alpha | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip) | `Studio/index.html` で新規作成または SVG の読み込みができます。単体エディターにも編集可能な作例が入っています。 |
+| 単体エディター | [HTML](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html) | ダウンロードした HTML ファイルをブラウザーで開きます。 |
+| Alpha のソース | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/svg-live2d-0.1.0-alpha.2-source.zip) · [ソースを表示](https://github.com/YYY-ZSJ/svg-live2d/tree/v0.1.0-alpha.2) | このバージョンのソース、テスト、作例を収録。 [チェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt) |
 | Studio 正式版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | すべて展開してデスクトップ版 Chrome または Edge で `index.html` を開きます。ツール 6 種と編集用プロジェクト 7 点を収録。画面は中国語です。 |
 | モデリングスキル 6 種 | [一括ダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | 6 個の `svg-live2d*` フォルダーを `.agents/skills/` にコピーします。作例を再生成するには、展開先で `modeling/` とスキルを同じ階層に置いてください。 |
 | AI スキル単体 | [スキルの ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 展開した `svg-live2d/` を `.agents/skills/` にコピーし、Codex で `$svg-live2d` を呼び出します。 |
 | Spine 4.2 の作例 | [作例の ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-spine-examples.zip) · 2026-12-18.1 | 展開後、連番 PNG 版の `frames/skeleton.json` または編集可能なスケルトンの `rig/skeleton.json` をスケール 1 でインポートします。 |
 | MDPro3 召喚演出スキル | [ZIP をダウンロード](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/` に展開し、`$mdpro3-summon` で透過キャラクター、属性エフェクト、カード名、音声を MP4 に合成します。[導入とデモ（中国語）](mdpro3-summon/) |
 | Windows x64 ポータブル版 | [ZIP を取得](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 展開後に `svg-live2d.cmd doctor` を実行。Python、Node.js、Chromium、FFmpeg が同梱されています。 |
-| 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | 「打开 SVG 或工程」で `projects/neko/assets/stilg4r.svgrig.json` を開きます。 |
+| 作例と素材 | [マフラーの制作例](examples/chibi-neko/README.md) | Alpha 版では `Studio/projects/neko/assets/stilg4r.svgrig.json` を開きます。 |
 | Studio 開発検証版 | [検証済みビルド](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub にログインし、main の最新の成功した実行から `studio-creator-…` を取得。展開後、Chrome または Edge で `index.html` を開きます。 |
 
 [リリース情報とチェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1) · 開発検証版の保存期間は 14 日です。オフラインページは AI サービスに接続しません。
 
-[チェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [ローカルでのビルド](studio/release.md) · [作品管理と出力](workflow/README.md) · [スキルのソース](svg-live2d/) · [コードの MIT ライセンス](LICENSE) · [素材と第三者の権利](docs/RIGHTS.md) · [過去の 7 キャラクター体験版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+[安定版のチェックサム](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [ローカルでのビルド](studio/release.md) · [作品管理と出力](workflow/README.md) · [スキルのソース](svg-live2d/) · [コードの MIT ライセンス](LICENSE) · [素材と第三者の権利](docs/RIGHTS.md) · [過去の 7 キャラクター体験版](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
 <a name="tutorial"></a>
 

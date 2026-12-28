@@ -59,7 +59,7 @@ if errorlevel 1 (
                 'studio.css','timeline-sheet.css','project-entry.css','stream.css','scene.css','interaction.css',
                 'showcase.html','showcase.css','films.html','films.css','workshop.html','workshop.css','take-lab.html',
                 'example-avatar.html','example-game.html',
-                'motion-mouse.json','exposure-pink.json','requirements-release.txt','launcher.css'}:
+                'motion-mouse.json','exposure-pink.json','requirements-release.txt','launcher.css','launcher.html'}:
             shutil.copyfile(path,target/path.name)
     for area in ('vision','examples','art-desk','roadmap-evidence'):
         for path in (HERE/area).rglob('*'):

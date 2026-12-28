@@ -74,6 +74,12 @@ export function mountToolSearch(input,results,modelTools,notify){
     if(!results.childElementCount)results.textContent='未找到工具，请换个关键词';
     results.hidden=false;
   };
+  for(const shortcut of input.parentElement.querySelectorAll('.quick-tools button')){
+    shortcut.onclick=()=>{
+      input.value=shortcut.textContent;
+      input.oninput();input.focus();input.select();
+    };
+  }
   input.parentElement.onkeydown=e=>{
     if(e.isComposing||e.keyCode===229)return;
     if(e.key==='Escape'){

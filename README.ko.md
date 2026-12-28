@@ -2,9 +2,15 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어**
 
-캐릭터 일러스트를 부위별로 움직이는 SVG로 다시 그립니다. 브라우저에서 머리카락 곡선과 관절의 회전축을 조절하고 동작을 만든 뒤 MP4, 반복 GIF 또는 Spine 4.2 형식으로 내보낼 수 있습니다.
+브라우저에서 SVG 캐릭터에 표정과 움직임을 더하세요. 시선과 입 모양을 조절하고 팔다리에 본을 연결한 뒤 웹 페이지, 동영상 또는 Spine 애니메이션으로 내보낼 수 있습니다.
 
-**[Studio 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)** · [모델링 도구](#modeling) · [편집 실습](#tutorial) · [Spine 4.2](#spine) · [전체 다운로드](#downloads)
+**[Studio Alpha 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip)**　·　[단일 파일 편집기](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html)　·　[안정판 ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)　·　[릴리스 설명 및 알려진 문제](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)
+
+[<img src="examples/previews/studio-v0.1.0-alpha.2.png" width="880" alt="Studio Alpha의 레이어 목록, 캐릭터 미리 보기, 타임라인, 머리 방향과 눈 깜박임 및 시선 조절 패널">](examples/previews/studio-v0.1.0-alpha.2.png)
+
+**v0.1.0-alpha.2**　`启动 Studio.html`을 열고 SVG를 끌어 놓거나 ‘巡夜猫’를 선택해 머리 방향, 시선, 눈 깜박임을 조절하세요. 전체 ZIP을 풀고 `Studio/index.html`을 열면 예제 7개와 모델링 도구 6종을 이용할 수 있습니다.
+
+[작업 화면 보기](examples/previews/studio-v0.1.0-alpha.2-workbench.png) · [AI 제작 및 수정](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/AI制作.md) · [제작 Skill](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/svg-live2d/SKILL.md) · [웹 런타임](https://github.com/YYY-ZSJ/svg-live2d/blob/v0.1.0-alpha.2/studio/Web运行库.md) · [모델링 도구](#modeling) · [편집 실습](#tutorial) · [Spine 4.2](#spine) · [전체 다운로드](#downloads)
 
 ## 〈젠레스 존 제로〉 수나 · 6초 루프
 
@@ -18,7 +24,7 @@
 
 ## 모델링 도구 6종
 
-Studio 압축을 풀고 `index.html`을 열어 ‘建模试摆’에서 도구를 선택하세요. ‘衣装’에서 ‘抬臂’ 슬라이더로 팔을 올리며 소맷단의 둘레와 화면에 보이는 폭을 비교하고 팔꿈치에 생기는 주름을 살펴보세요.
+Alpha 버전에서는 `Studio/index.html`, 안정판에서는 `index.html`을 열고 ‘建模试摆’에서 도구를 선택하세요. ‘衣装’에서 ‘抬臂’ 슬라이더로 팔을 올리며 소맷단의 둘레와 화면에 보이는 폭을 비교하고 팔꿈치에 생기는 주름을 살펴보세요.
 
 [<img src="examples/previews/modeling-tools.png" width="850" alt="얼굴과 머리카락, 양손, 팔다리와 신발, 몸통, 의상, 피부색을 다루는 오프라인 모델링 도구">](modeling/README.md)
 
@@ -28,20 +34,25 @@ Studio 압축을 풀고 `index.html`을 열어 ‘建模试摆’에서 도구�
 
 ## 다운로드 및 설치
 
+> [Alpha 릴리스 정보](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2)　최신 Chrome 또는 Edge에서 여세요. 작업 파일은 기기 안에서 처리됩니다.
+
 | 용도 | 다운로드 | 시작 방법 |
 | --- | --- | --- |
+| 오프라인 Studio · Alpha | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2.zip) | `Studio/index.html`에서 프로젝트를 만들거나 SVG를 여세요. 단일 파일 편집기에도 편집 가능한 예제가 포함되어 있습니다. |
+| 단일 파일 편집기 | [HTML](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SVG-Live2D-Studio-v0.1.0-alpha.2-editor.html) | 내려받은 HTML 파일을 브라우저에서 바로 여세요. |
+| Alpha 소스 | [ZIP](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/svg-live2d-0.1.0-alpha.2-source.zip) · [소스 보기](https://github.com/YYY-ZSJ/svg-live2d/tree/v0.1.0-alpha.2) | 이번 버전의 소스, 테스트 및 예제입니다. [체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt) |
 | Studio 정식 버전 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip) · 2026-12-18.1 | 압축을 모두 풀고 데스크톱 Chrome이나 Edge에서 `index.html`을 여세요. 모델링 도구 6종과 편집 가능한 프로젝트 7개가 들어 있습니다. 화면 언어는 중국어입니다. |
 | 모델링 스킬 6종 | [묶음 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip) · 2026-12-18.1 | `svg-live2d*` 폴더 6개를 `.agents/skills/`에 복사하세요. 예제를 다시 생성할 때는 압축을 푼 곳에서 `modeling/`과 스킬 폴더를 같은 경로에 두세요. |
 | 독립 AI 스킬 | [스킬 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip) · 2026-12-18.1 | 압축을 푼 `svg-live2d/`를 `.agents/skills/`에 복사하고 Codex에서 `$svg-live2d`를 호출하세요. |
 | Spine 4.2 예제 | [예제 ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-spine-examples.zip) · 2026-12-18.1 | 압축을 푼 뒤 프레임 방식은 `frames/skeleton.json`을, 편집 가능한 리그는 `rig/skeleton.json`을 가져오세요. 배율은 1로 설정하세요. |
 | MDPro3 소환 연출 스킬 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/mdpro3-summon-v1.0.0/mdpro3-summon.zip) · v1.0.0 | `.agents/skills/`에 압축을 풀고 `$mdpro3-summon`으로 투명 캐릭터, 속성 효과, 카드 이름과 사운드를 MP4로 합성합니다. [설치와 예제(중국어)](mdpro3-summon/) |
 | Windows x64 포터블 도구 | [ZIP 다운로드](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-05.1/svg-live2d-toolkit-windows-x64.zip) · 2026-12-05.1 | 압축을 풀고 `svg-live2d.cmd doctor`를 실행하세요. Python, Node.js, Chromium, FFmpeg가 포함됩니다. |
-| 예제 및 소재 | [목도리 제작 예제](examples/chibi-neko/README.md) | 편집기의 “打开 SVG 或工程”에서 `projects/neko/assets/stilg4r.svgrig.json`을 여세요. |
+| 예제 및 소재 | [목도리 제작 예제](examples/chibi-neko/README.md) | Alpha 버전에서는 `Studio/projects/neko/assets/stilg4r.svgrig.json`을 여세요. |
 | Studio 개발 검증판 | [검증된 빌드](https://github.com/YYY-ZSJ/svg-live2d/actions/workflows/studio-release.yml?query=branch%3Amain+is%3Asuccess) | GitHub에 로그인해 main에서 최근 성공한 실행의 `studio-creator-…`를 받으세요. 압축을 풀고 Chrome이나 Edge에서 `index.html`을 여세요. |
 
 [릴리스 설명 및 체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1) · 개발 검증판은 14일간 보관됩니다. 오프라인 페이지는 AI 서비스에 연결하지 않습니다.
 
-[체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [로컬 빌드](studio/release.md) · [프로젝트 버전 및 내보내기](workflow/README.md) · [스킬 소스](svg-live2d/) · [코드 MIT 라이선스](LICENSE) · [소재 및 타사 이용 조건](docs/RIGHTS.md) · [이전 캐릭터 7종 체험판](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
+[안정판 체크섬](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt) · [로컬 빌드](studio/release.md) · [프로젝트 버전 및 내보내기](workflow/README.md) · [스킬 소스](svg-live2d/) · [코드 MIT 라이선스](LICENSE) · [소재 및 타사 이용 조건](docs/RIGHTS.md) · [이전 캐릭터 7종 체험판](https://github.com/YYY-ZSJ/svg-live2d/releases/download/studio-creator-3f04c9e/svg-live2d-studio-creator-3f04c9e.zip)
 
 <a name="tutorial"></a>
 

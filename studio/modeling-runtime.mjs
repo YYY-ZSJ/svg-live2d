@@ -162,7 +162,9 @@ export function mountModeling(svg,model,pixelRatio,output) {
     }
     const motion=Object.fromEntries(Array.from(curvePose,([id,{centers,tipTravel}])=>
       [id,{root:centers[0],tip:centers.at(-1),tipTravel}]));
-    return {curves:motion,...context.sliders&&{sliders:context.sliders},activeBones:[...skeleton.activeBones],...boneReport(skeleton),bonePhysics:skeleton.physics,constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,slots,slotTints,slotDetails,outfitStack,attachments:attachments(skeleton,slots,properties.bounds,properties.orders,pose),
+    return {curves:motion,...context.sliders&&{sliders:context.sliders},activeBones:[...skeleton.activeBones],...boneReport(skeleton),
+      ...skeleton.physics&&{bonePhysics:skeleton.physics},constraintError:skeleton.errors,ik:skeleton.ik,paths:skeleton.paths,
+      slots,...slotTints&&{slotTints},slotDetails,outfitStack,attachments:attachments(skeleton,slots,properties.bounds,properties.orders,pose),
       orders:orders.map((f,i)=>f(pose,properties.orders[orderRows[i].id])),properties,meshes,folded,foldDetails,seams,sharedEdges};
   }
   draw.bindPhysics=id=>{

@@ -46,7 +46,9 @@ function headless(model){
     const pose=evaluate(values,context),frame=sliders(pose,context);
     const p=properties(context.time,frame.live),s=solve(pose,p,frame);
     const active=slots(pose,p.slots,context.time,p.tints);
-    return {pose,physics:dynamics?.sample(pose,frame),modeling:{properties:p,...frame.sliders&&{sliders:frame.sliders},activeBones:[...s.activeBones],...boneReport(s),bonePhysics:s.physics,ik:s.ik,constraintError:s.errors,paths:s.paths,slots:active.slots,slotDetails:active.slotDetails,outfitStack:active.outfitStack,slotTints:active.slotTints,attachments:attachments(s,active.slots,p.bounds,p.orders,pose)}};
+    return {pose,physics:dynamics?.sample(pose,frame),modeling:{properties:p,...frame.sliders&&{sliders:frame.sliders},activeBones:[...s.activeBones],...boneReport(s),
+      ...s.physics&&{bonePhysics:s.physics},ik:s.ik,constraintError:s.errors,paths:s.paths,slots:active.slots,slotDetails:active.slotDetails,
+      outfitStack:active.outfitStack,...active.slotTints&&{slotTints:active.slotTints},attachments:attachments(s,active.slots,p.bounds,p.orders,pose)}};
   }};
 }
 

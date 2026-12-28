@@ -1,5 +1,7 @@
 # 离线发行
 
+[Studio v0.1.0-alpha.2](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/v0.1.0-alpha.2) 的工作台在 `Studio/index.html`，根目录的 `启动 Studio.html` 是单文件编辑器。开发者按下文打包生成的 ZIP 则从 `index.html` 或 `start.html` 进入。`start.html#new` 新建工程，`start.html#open` 选文件，`start.html#portrait` 打开头像练习。编辑和播放均可离线运行。
+
 下载 [Studio 2026-12-18.1](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-studio.zip)，全部解压后打开 `index.html`。首页提供千夏的全幅与特写成片、六个独立建模工具和七个可编辑工程。围巾教程所用的原始画稿、重放脚本和成片在 `projects/neko/assets/`。自有程序见 `source/LICENSE`，各类示例与外部资料见 `source/docs/RIGHTS.md`。
 
 想用自己的参数复建时，可单独下载[六项技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d-modeling.zip)或[主技能](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/svg-live2d.zip)。[发行说明](https://github.com/YYY-ZSJ/svg-live2d/releases/tag/2026-12-18.1)和 [SHA-256 摘要](https://github.com/YYY-ZSJ/svg-live2d/releases/download/2026-12-18.1/SHA256SUMS.txt)可用于核对下载。

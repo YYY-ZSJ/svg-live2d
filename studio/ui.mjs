@@ -20,7 +20,7 @@ import {capabilities} from './capabilities.mjs';
 import {measureFrames} from './frame-performance.mjs';
 import {playbackRenderer} from './playback-renderer.mjs';
 import {svgSupport} from './svg-support.mjs';
-import {layerBrowser} from './layer-tree.mjs';
+import {layerBrowser,mountLayerDrawer} from './layer-tree.mjs';
 import {exportMedia} from './export-media.mjs';
 import {auditMotion} from './motion-audit.mjs';
 import {replayIdentity,replayTake} from './replay-take.mjs';
@@ -174,7 +174,9 @@ function rebuild() {
   accelerator.reset();draftModel=null;
   drawing=mountDrawing($('drawing'),session.model,parts?{onSource:svg=>recordParts(svg,parts)}:undefined);
   $('docTitle').textContent=session.model.title;$('workTitle').textContent=session.model.title;document.title=session.model.title+' · SVG Live2D Studio';
-  $('board').style.setProperty('--ratio',session.model.view[2]/session.model.view[3]);
+  const [,,width,height]=session.model.view;
+  $('viewSize').textContent=width+' × '+height;
+  $('board').style.setProperty('--ratio',width/height);
   $('handles').setAttribute('viewBox',session.model.view.join(' '));
 }
 function dispatch(command) {
@@ -465,6 +467,7 @@ document.body.style.visibility='';
 loadProject(JSON.parse($('project').textContent));
 if(accelerator.enabled)accelerator.prepare();
 if(editor){
+  mountLayerDrawer($('layersPane'));
   const ctx={scrub,precision:viewport.precision,service:cmd=>requestCommand({...cmd,expectRevision:session.model.revision}),model:()=>session.model,index:()=>session.index,selected:()=>selected,svg:()=>drawing.svg,assessment,
     stopAudition:()=>{if(transport.playing&&!transport.onTimeline)pause();},
     playRange:(from,until)=>{pause();seek(from);play({from,until,includeStart:true});},
@@ -481,8 +484,12 @@ if(editor){
     const host=document.createElement('div');$('tools').append(host);panels.push(mount({...ctx,host}));
   }
   mountToolSearch($('toolSearch'),$('toolResults'),panels.find(p=>p.modelTools)?.modelTools,notify);
-  if(recovery)mountProjectEntry({canvas:$('board').parentNode,model:ctx.model,load:loadProject,save:()=>$('save').click()});
-  if(recovery){const host=document.createElement('div');$('tools').append(host);mountRecoveryPanel({...ctx,host,recovery,load:loadProject});}
+  if(recovery){
+    const refreshEntry=mountProjectEntry({canvas:$('board').parentNode,model:ctx.model,load:loadProject,save:()=>$('save').click()});
+    if(refreshEntry)panels.push(refreshEntry);
+    const host=document.createElement('div');$('tools').append(host);
+    mountRecoveryPanel({...ctx,host,recovery,load:loadProject});
+  }
   else{
     const button=document.createElement('button');button.textContent='下载上一次修改前的工程';
     button.onclick=safe(async()=>{const m=await previousLiveProject();saveAs(m.title+'.recovered.svgrig.json',JSON.stringify(m),'application/json');});

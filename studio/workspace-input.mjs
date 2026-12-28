@@ -35,7 +35,7 @@ export function installWorkspaceKeys({board,layers,actions,onError}){
   board.addEventListener('pointerdown',e=>{if(e.button===0)board.focus({preventScroll:true});});
   document.addEventListener('keydown',e=>{
     // Disabling a focused button can leave focus on body while a modal is active.
-    if(document.querySelector('dialog:modal'))return;
+    if(document.querySelector('dialog:modal')||layers.closest('[popover]')?.matches(':popover-open'))return;
     const key=workspaceShortcut(e,board,layers);
     if(!key||!actions[key])return;
     if(e.repeat&&!['next','previous'].includes(key)){e.preventDefault();return;}
